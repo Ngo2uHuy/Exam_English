@@ -129,20 +129,30 @@ Audio Listening phát bằng `speechSynthesis` của trình duyệt, chọn gi�
 - [x] API hồ sơ mục tiêu, catalog, luyện Nghe/Đọc, nộp bài idempotent, lịch sử; ghi mastery và câu sai.
 - [x] SPA ban đầu: đăng ký/đăng nhập, mục tiêu, dashboard, luyện Nghe/Đọc với TTS, xem lời giải, bài học, từ vựng.
 - [x] Sửa 10 trường mảng `null` trong dữ liệu IELTS đã có; không thay đổi nội dung đề.
-- [x] Quy đổi IELTS L/R Academic và làm tròn overall; TOEIC hiện chỉ có công thức tuyến tính tham khảo, cần thay bằng bảng ước tính theo từng phần.
+- [x] Quy đổi IELTS L/R Academic và làm tròn overall; backend hiện có bảng mốc TOEIC tham khảo riêng Listening/Reading.
 - [ ] Bổ sung nội dung còn thiếu theo số lượng bên trên; chưa có đủ đề thi TOEIC/IELTS theo plan.
-- [ ] Tiếp theo: learning engine (SM-2, ôn lỗi 1/3/7 ngày, adaptive theo mastery), chẩn đoán và lộ trình hằng ngày.
-- [ ] API/mock có đồng hồ và lưu tiến độ; Writing/Speaking heuristic, chuỗi sửa bài, phản hồi theo kỹ năng.
-- [ ] AI tuỳ chọn, giao diện ghi âm/dictation/shadowing, review và kiểm thử tích hợp toàn bộ.
+- [x] Nối SPA vào learning engine hiện có: dashboard/lộ trình, hoàn thành nhiệm vụ, SRS hai chiều, ôn lỗi theo lịch và chọn bài adaptive/drill/mixed.
+- [x] Nối API thi thử/chẩn đoán vào SPA: đồng hồ theo server, lưu nháp tuần tự, thử lại khi lỗi, mở lại theo mã, audio một lượt và xem kết quả sau nộp.
+- [x] Giao diện Writing/Speaking heuristic: dàn ý, đồng hồ, checklist, phản hồi theo tiêu chí, bài mẫu sau nộp, chuỗi sửa bài và so sánh.
+- [x] Ghi âm, nghe lại/tải về, transcript tùy chọn, luyện nói 120/90/60 giây, dictation/shadowing và tự đánh giá nguyên nhân sai.
+- [x] Nút chấm AI có thao tác gửi bài rõ ràng và hạn mức; không tự gọi API tính phí.
+- [ ] Kiểm thử tích hợp lại toàn bộ với server Rust/SQLite thật; nghe TTS, micro và nhận dạng giọng nói thật trên thiết bị.
+- [ ] Hoàn thiện nội dung, ảnh/audio thật, biểu đồ tiến bộ và các vòng học chuyên sâu còn thiếu theo mục tiêu tổng thể.
 
 Hợp đồng API và cách chạy hiện tại: xem `README.md`. Các bước gốc dưới đây vẫn là mục tiêu tổng thể; chưa đánh dấu hoàn tất toàn hệ thống.
 
-Kiểm chứng mốc hiện tại:
+Kiểm chứng mốc backend ban đầu (ghi nhận từ lần triển khai trước, chưa chạy lại trên máy hiện tại):
 - `cargo build`, `cargo test --all-targets`: pass, 11 test; gồm auth/session, cách ly user, nộp bài lặp/rollback, validator và quy đổi điểm.
 - `validate` / `stats`: 30 file, 147 item, 283 câu hỏi, 60 task, 166 từ, 23 bài học; 0 lỗi, 0 cảnh báo nội dung.
 - Smoke HTTP server thật với SQLite tạm: 18 check pass, gồm auth → hồ sơ → TOEIC Reading → nộp/lịch sử → IELTS Listening và static assets.
 - `node --check static/app.js`, `cargo fmt --check`, `cargo clippy --all-targets`: pass; Clippy còn warning về thành phần scaffold chưa sử dụng và style có sẵn.
 - Chưa kiểm tra thao tác giao diện/phát âm thực tế: runtime Computer Use không kết nối native pipe và không có browser khả dụng.
+
+Mốc tiếp nối giao diện:
+- `node --check static/app.js`; `node --test tests/frontend.test.cjs`: 5 kiểm tra logic lưu nháp, lỗi mạng, chờ lưu trước nộp, đồng hồ và hủy chuỗi TTS.
+- `node --test tests/frontend.browser.cjs`: 8 kịch bản Chromium với API fixture: dashboard/Đọc/bằng chứng/SRS/ôn lỗi; Viết/AI thao tác rõ ràng/bản sửa; ghi âm và giải phóng micro; lưu/khôi phục/nộp nháp; chặn chuyển trang khi lưu lỗi; tự nộp hết giờ/màn hình nhỏ; transcript/dictation/shadowing; audio thi thử một lượt.
+- Kiểm tra JSON bằng Node: 39 file, 191 item, 452 câu hỏi, 115 task, 166 từ, 23 bài học. Đây là đếm/kiểm tra parse và kiểu mảng, chưa thay thế validator Rust.
+- Máy hiện tại không có `cargo` trong PATH hoặc các vị trí toolchain thông thường; chưa chạy lại build/test/validate Rust. Browser test dùng API và thiết bị giả lập, chưa xác minh tích hợp backend, âm thanh thật hay gọi AI thật.
 
 1. **Scaffold**: `cargo new`, deps, kiểu content và validator (`cargo run -- validate`), migrations. Tôi tự làm.
 2. **Nội dung**: 10 agent `implementer` song song (chi tiết từng bộ đã soạn), chạy cùng lúc với bước 3–5.
