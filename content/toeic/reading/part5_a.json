@@ -30,7 +30,7 @@
      "answer": "C",
      "word_limit": null,
      "explanation_vi": "Đáp án C (warmly). Chỗ trống nằm giữa trợ động từ 'were' và phân từ 'welcomed' nên cần trạng từ bổ nghĩa cho động từ: warmly. 'warm' là tính từ/động từ, 'warmth' là danh từ, 'warmer' là dạng so sánh hơn nên đều sai vị trí.",
-     "evidence": "",
+     "evidence": "The new employees were ------ welcomed by the department manager on their first day.",
      "skill_tag": "grammar_word_form",
      "trap_vi": "Học viên hay chọn tính từ 'warm' vì nghĩ 'chào đón ấm áp' đi với tính từ; nhưng từ bổ nghĩa cho động từ phải là trạng từ (-ly)."
     }
@@ -80,7 +80,7 @@
      "answer": "A",
      "word_limit": null,
      "explanation_vi": "Đáp án A (resignation). Sau tính từ sở hữu 'her' cần một danh từ làm tân ngữ của 'submitted': resignation (đơn từ chức). 'resign' là động từ, 'resigned' và 'resigning' là dạng động từ/tính từ nên không đứng được sau 'her' để làm tân ngữ.",
-     "evidence": "",
+     "evidence": "Ms. Tanaka submitted her ------ from the finance team yesterday afternoon.",
      "skill_tag": "grammar_word_form",
      "trap_vi": "Thấy 'from the finance team' nên nhiều bạn chọn động từ 'resign'; cần nhớ sau sở hữu cách (her, his, the) phải là danh từ."
     }
@@ -130,7 +130,7 @@
      "answer": "D",
      "word_limit": null,
      "explanation_vi": "Đáp án D (submit). 'submit something to somebody' = nộp cái gì cho ai, hợp với 'timesheet' và 'to the payroll office'. 'admit' (thừa nhận/cho vào), 'permit' (cho phép), 'commit' (cam kết) không đi với tân ngữ 'timesheet' theo nghĩa này.",
-     "evidence": "",
+     "evidence": "Please ------ your timesheet to the payroll office by noon on Friday.",
      "skill_tag": "collocation",
      "trap_vi": "'admit', 'permit', 'commit' có đuôi -mit giống 'submit' nên dễ nhầm do hình thức."
     }
@@ -180,7 +180,7 @@
      "answer": "B",
      "word_limit": null,
      "explanation_vi": "Đáp án B (between). Cấu trúc 'between X and Y' chỉ khoảng thời gian từ X đến Y. 'among' dùng với từ ba đối tượng trở lên, 'during' đi với một danh từ chỉ khoảng thời gian, 'within' đi với một khoảng thời gian (within two days), không đi với 'and'.",
-     "evidence": "",
+     "evidence": "The maintenance crew will be on site ------ 8 a.m. and noon on Saturday.",
      "skill_tag": "grammar_preposition",
      "trap_vi": "Thấy 'and' mà không nhớ cặp 'between … and' nên chọn 'during' vì nghĩa 'trong lúc'."
     }
@@ -230,7 +230,7 @@
      "answer": "B",
      "word_limit": null,
      "explanation_vi": "Đáp án B (Although). Sau chỗ trống là một mệnh đề đầy đủ (the supplier raised its prices) nên cần liên từ phụ thuộc chỉ nhượng bộ: Although. 'Despite' đi với danh từ/V-ing, 'Nevertheless' là trạng từ liên kết đứng giữa hai câu, 'Instead' là trạng từ nghĩa 'thay vào đó'.",
-     "evidence": "",
+     "evidence": "------ the supplier raised its prices, Hartley Foods decided to renew the contract.",
      "skill_tag": "grammar_conjunction",
      "trap_vi": "Despite và Although cùng nghĩa 'mặc dù' nhưng Despite chỉ đi với cụm danh từ, rất hay bị chọn nhầm."
     }
@@ -280,7 +280,7 @@
      "answer": "D",
      "word_limit": null,
      "explanation_vi": "Đáp án D (will have completed). Cụm 'By the time + hiện tại đơn (arrive) next week' báo hiệu một hành động sẽ hoàn tất trước một mốc tương lai, nên dùng tương lai hoàn thành: will have completed. Quá khứ đơn, hiện tại hoàn thành và quá khứ tiếp diễn không hợp với 'next week'.",
-     "evidence": "",
+     "evidence": "By the time the auditors arrive next week, the accounting team ------ all the quarterly records.",
      "skill_tag": "grammar_tense",
      "trap_vi": "Thấy động từ 'arrive' ở hiện tại nên chọn 'has completed'; cần nhớ 'by the time' + mốc tương lai thì mệnh đề chính dùng future perfect."
     }
@@ -330,7 +330,7 @@
      "answer": "A",
      "word_limit": null,
      "explanation_vi": "Đáp án A (themselves). Chủ ngữ của hành động 'introduce' là 'the interns' và chính họ cũng là tân ngữ, nên dùng đại từ phản thân: themselves. 'them' chỉ những người khác, 'their' là tính từ sở hữu, 'theirs' là đại từ sở hữu, đều không làm tân ngữ phản thân được.",
-     "evidence": "",
+     "evidence": "Mr. Okafor asked the interns to introduce ------ to the staff in the sales department.",
      "skill_tag": "grammar_pronoun",
      "trap_vi": "Học viên hay chọn 'them' vì dịch 'giới thiệu họ'; khi chủ thể và đối tượng là một thì phải dùng -self/-selves."
     }
@@ -380,7 +380,7 @@
      "answer": "C",
      "word_limit": null,
      "explanation_vi": "Đáp án C (more durable). Từ 'than' báo hiệu so sánh hơn nên cần tính từ dạng so sánh: more durable. 'most durable' là so sánh nhất (cần 'the'), 'durably' là trạng từ, 'as durable' phải đi với 'as' chứ không phải 'than'.",
-     "evidence": "",
+     "evidence": "The Delano 5 printer is ------ than any other model in its price range.",
      "skill_tag": "grammar_comparison",
      "trap_vi": "Nhầm giữa so sánh hơn và so sánh nhất vì 'any other' mang nghĩa 'nhất'."
     }
@@ -430,7 +430,7 @@
      "answer": "C",
      "word_limit": null,
      "explanation_vi": "Đáp án C (practical). Trước danh từ 'knowledge' cần một tính từ: practical (thực tế, thiết thực). 'practically' là trạng từ, 'practice' là danh từ/động từ, 'practiced' nghĩa 'lão luyện' và không hợp với 'knowledge'.",
-     "evidence": "",
+     "evidence": "Employees who attend the workshop will gain ------ knowledge of the new inventory software.",
      "skill_tag": "grammar_word_form",
      "trap_vi": "Do 'practice' xuất hiện thường xuyên nên dễ chọn nhầm danh từ ghép 'practice knowledge'."
     }
@@ -480,7 +480,7 @@
      "answer": "A",
      "word_limit": null,
      "explanation_vi": "Đáp án A (commitment). Sau sở hữu cách 'company's' cần danh từ làm chủ ngữ, và 'commitment to' là cụm cố định. 'committed' (tính từ/quá khứ), 'commit' (động từ), 'committing' (V-ing) không làm chủ ngữ ở vị trí này.",
-     "evidence": "",
+     "evidence": "The company's ------ to environmental standards has attracted several new investors.",
      "skill_tag": "grammar_word_form",
      "trap_vi": "Cụm 'be committed to' quen thuộc khiến người học chọn 'committed', bỏ qua việc cần danh từ sau sở hữu cách."
     }
@@ -530,7 +530,7 @@
      "answer": "D",
      "word_limit": null,
      "explanation_vi": "Đáp án D (delayed). 'was delayed by two days' = bị chậm hai ngày, hợp nghĩa với lý do tuyết dày. 'resumed' (tiếp tục lại), 'retained' (giữ lại), 'prevented' (ngăn cản) không đi với 'by two days' theo nghĩa bị trễ.",
-     "evidence": "",
+     "evidence": "Because of the heavy snow, the shipment of replacement parts was ------ by two days.",
      "skill_tag": "vocabulary_in_context",
      "trap_vi": "'prevented' gợi nghĩa tiêu cực do tuyết nhưng 'prevent' cần tân ngữ và giới từ 'from'."
     }
@@ -580,7 +580,7 @@
      "answer": "B",
      "word_limit": null,
      "explanation_vi": "Đáp án B (in). Cụm cố định 'experience in + lĩnh vực' (experience in project management). 'on', 'for', 'at' không tạo thành cụm này.",
-     "evidence": "",
+     "evidence": "Applicants must have at least three years of experience ------ project management.",
      "skill_tag": "grammar_preposition",
      "trap_vi": "Tiếng Việt nói 'kinh nghiệm về/trong' nên nhiều bạn chọn 'on' do dịch 'về'."
     }
@@ -630,7 +630,7 @@
      "answer": "B",
      "word_limit": null,
      "explanation_vi": "Đáp án B (announce). Sau 'to' trong 'be pleased to' cần động từ nguyên mẫu: announce. 'announcement' là danh từ, 'announcing' là V-ing, 'announced' là quá khứ nên không đứng sau 'to' ở cấu trúc này.",
-     "evidence": "",
+     "evidence": "The board is pleased to ------ that Ms. Ruiz will become the new chief financial officer.",
      "skill_tag": "grammar_word_form",
      "trap_vi": "Thấy 'that' sau chỗ trống mà nghĩ cần danh từ 'announcement'; nhưng 'to' đứng trước thì phải là động từ."
     }
@@ -680,7 +680,7 @@
      "answer": "D",
      "word_limit": null,
      "explanation_vi": "Đáp án D (if). Chỗ trống nối mệnh đề điều kiện 'you have trouble…' với mệnh lệnh phía trước: if (nếu). 'during' là giới từ (cần danh từ), 'whereas' chỉ sự đối lập, 'otherwise' là trạng từ nghĩa 'nếu không thì'.",
-     "evidence": "",
+     "evidence": "Please call the help desk ------ you have trouble logging in to the network.",
      "skill_tag": "grammar_conjunction",
      "trap_vi": "'otherwise' hay bị chọn vì gắn với ý điều kiện, nhưng nó không nối được hai mệnh đề trong một câu như liên từ."
     }
@@ -730,7 +730,7 @@
      "answer": "A",
      "word_limit": null,
      "explanation_vi": "Đáp án A (streamline). Cụm 'streamline the supply chain' = tinh gọn chuỗi cung ứng, hợp với mục đích cắt giảm chi phí. 'attend' (tham dự), 'pursue' (theo đuổi), 'reside' (cư trú, nội động từ) không đi với tân ngữ 'supply chain'. Động từ nguyên mẫu đúng vì 'recommend that + S + V (bare)'.",
-     "evidence": "",
+     "evidence": "The consultant recommended that the firm ------ its supply chain to cut shipping costs.",
      "skill_tag": "collocation",
      "trap_vi": "'pursue' nghe có vẻ 'theo đuổi mục tiêu' nhưng không phải collocation với 'supply chain'."
     }
@@ -780,7 +780,7 @@
      "answer": "C",
      "word_limit": null,
      "explanation_vi": "Đáp án C (steadily). Sau động từ 'have grown' (đã đủ nghĩa) cần trạng từ chỉ cách thức: steadily (đều đặn). 'steady' là tính từ, 'steadiness' là danh từ, 'steadied' là quá khứ của động từ 'steady'.",
-     "evidence": "",
+     "evidence": "Sales of the company's organic line have grown ------ over the past three quarters.",
      "skill_tag": "grammar_word_form",
      "trap_vi": "'grow' có thể đi với tính từ khi nghĩa 'trở nên' (grow old), nên dễ chọn 'steady'; ở đây nghĩa là 'tăng trưởng' nên cần trạng từ."
     }
@@ -830,7 +830,7 @@
      "answer": "C",
      "word_limit": null,
      "explanation_vi": "Đáp án C (whose). Chỗ trống nối danh từ 'Applicants' với danh từ 'résumés' (sở hữu), nên cần đại từ quan hệ sở hữu: whose. 'who' thiếu nghĩa sở hữu, 'which' dùng cho vật, 'their' không làm đại từ quan hệ.",
-     "evidence": "",
+     "evidence": "Applicants ------ résumés are received after the deadline will not be considered.",
      "skill_tag": "grammar_relative_clause",
      "trap_vi": "Học viên chọn 'who' vì 'Applicants' là người, quên rằng quan hệ sở hữu cần 'whose'."
     }
@@ -880,7 +880,7 @@
      "answer": "A",
      "word_limit": null,
      "explanation_vi": "Đáp án A (were distributed). Chủ ngữ 'guidelines' là vật bị phân phát, có 'by e-mail' và 'last Monday' (quá khứ) nên dùng bị động quá khứ: were distributed. 'distributed' đơn thuần là chủ động, 'distributing' thiếu trợ động từ, 'are distributing' sai thì và thể.",
-     "evidence": "",
+     "evidence": "The revised safety guidelines ------ to all staff members by e-mail last Monday.",
      "skill_tag": "grammar_tense",
      "trap_vi": "Đề hay gài 'distributed' vì có dạng giống quá khứ phân từ nhưng thiếu 'were'."
     }
@@ -930,7 +930,7 @@
      "answer": "D",
      "word_limit": null,
      "explanation_vi": "Đáp án D (disciplined). Trước danh từ 'approach' cần tính từ: disciplined (có kỷ luật, nghiêm túc). 'discipline' là danh từ, 'disciplinarily' là trạng từ, 'disciplining' là V-ing không hợp nghĩa.",
-     "evidence": "",
+     "evidence": "Mr. Chen's ------ approach to budgeting helped the department save nearly 15 percent.",
      "skill_tag": "grammar_word_form",
      "trap_vi": "Danh từ 'discipline' có thể bổ nghĩa như danh từ ghép nhưng không tự nhiên ở đây, dễ gây phân vân."
     }
@@ -980,7 +980,7 @@
      "answer": "B",
      "word_limit": null,
      "explanation_vi": "Đáp án B (reduced). 'reduced rates' = giá ưu đãi/giảm, hợp ngữ cảnh đặt trước. 'conducted' (được tiến hành), 'assembled' (được lắp ráp/tập hợp), 'reserved' (được đặt trước) không kết hợp với 'rates' để chỉ giá.",
-     "evidence": "",
+     "evidence": "The hotel offers ------ rates to guests who book more than a month in advance.",
      "skill_tag": "collocation",
      "trap_vi": "'reserved' liên quan tới 'book' nên dễ chọn nhầm, nhưng 'reserved rates' không phải cụm tự nhiên."
     }
@@ -1030,7 +1030,7 @@
      "answer": "B",
      "word_limit": null,
      "explanation_vi": "Đáp án B (their). Trước danh từ 'badges' cần tính từ sở hữu: their. 'them' là tân ngữ, 'they' là chủ ngữ, 'theirs' là đại từ sở hữu (không đi kèm danh từ).",
-     "evidence": "",
+     "evidence": "Employees who forget ------ badges must ask the security officer for a temporary pass.",
      "skill_tag": "grammar_pronoun",
      "trap_vi": "Dễ chọn 'them' vì sau 'forget' thường là tân ngữ, nhưng ở đây còn có danh từ 'badges' cần tính từ sở hữu."
     }
@@ -1080,7 +1080,7 @@
      "answer": "D",
      "word_limit": null,
      "explanation_vi": "Đáp án D (has). 'The number of + danh từ số nhiều' là chủ ngữ số ít (số lượng), nên động từ số ít: has increased (hiện tại hoàn thành vì có 'since'). 'have' sai chia số; 'are/were' không tạo được thì hoàn thành.",
-     "evidence": "",
+     "evidence": "The number of applicants for the sales positions ------ increased since the ad was posted.",
      "skill_tag": "grammar_agreement",
      "trap_vi": "Thấy 'applicants' (số nhiều) ngay trước động từ nên chọn 'have'; nhưng chủ ngữ chính là 'the number'."
     }
@@ -1130,7 +1130,7 @@
      "answer": "A",
      "word_limit": null,
      "explanation_vi": "Đáp án A (coordinator). Sau 'the' cần danh từ, và 'serve as' đi với danh từ chỉ chức danh/người: coordinator. 'coordination' là danh từ chỉ sự điều phối (không chỉ người), 'coordinate' là động từ, 'coordinated' là quá khứ/tính từ.",
-     "evidence": "",
+     "evidence": "Ms. Garcia will serve as the ------ for the Marketing Department's trade show booth.",
      "skill_tag": "grammar_word_form",
      "trap_vi": "'coordination' cũng là danh từ nên dễ chọn, nhưng 'serve as' đòi hỏi danh từ chỉ người giữ vai trò."
     }
@@ -1180,7 +1180,7 @@
      "answer": "C",
      "word_limit": null,
      "explanation_vi": "Đáp án C (Until). Chỗ trống nối mệnh đề 'the merger is approved…' nên cần liên từ: Until (cho đến khi). 'Besides', 'Despite' và 'Regarding' đều là giới từ, không đi với một mệnh đề đầy đủ.",
-     "evidence": "",
+     "evidence": "------ the merger is approved by regulators, the two firms will continue to operate separately.",
      "skill_tag": "grammar_conjunction",
      "trap_vi": "Ba phương án sai đều là giới từ; người học thường bỏ qua việc kiểm tra sau chỗ trống là mệnh đề hay cụm danh từ."
     }

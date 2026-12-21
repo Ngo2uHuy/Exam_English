@@ -1,13 +1,13 @@
 // Vietnamese translations of original example sentences.
 module.exports = {
-  "itinerary": "Hướng dẫn đã gửi email hành trình sửa đổi của chúng tôi trước khi khởi hành.",
+  "itinerary": "Hướng dẫn viên đã gửi lịch trình đã chỉnh sửa qua email trước khi khởi hành.",
   "departure": "Bảng khởi hành cho thấy sự chậm trễ hai mươi phút.",
   "arrival": "Vui lòng nhắn tin cho tôi sau khi bạn đến Hà Nội.",
-  "boarding": "Lên máy bay bắt đầu ở cổng mười hai trong mười phút nữa.",
+  "boarding": "Việc lên máy bay sẽ bắt đầu tại cổng số 12 sau mười phút nữa.",
   "layover": "Thời gian dừng chân ở Seoul của chúng tôi đủ lâu để ăn trưa.",
-  "connection": "Một chuyến tàu muộn có thể khiến chúng ta lỡ chuyến.",
+  "connection": "Một chuyến tàu đến muộn có thể khiến chúng ta lỡ chuyến nối tiếp.",
   "terminal": "Xe đưa đón chạy giữa hai nhà ga.",
-  "concourse": "Quán cà phê nằm ở cuối hành lang.",
+  "concourse": "Quán cà phê nằm ở cuối sảnh hành khách.",
   "platform": "Hành khách đợi chuyến tàu tốc hành ở sân ga số 4.",
   "carriage": "Xe đạp được phép ở toa cuối cùng.",
   "fare": "Giá vé khứ hồi rẻ hơn khi đặt trực tuyến.",

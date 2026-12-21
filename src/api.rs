@@ -400,7 +400,22 @@ async fn practice_start(
             + (f64::from(item.level) - target_level).max(0.) * 0.1)
             * 10000.) as i64
     };
-    if input.mode.as_deref() == Some("drill") {
+    if input.mode.as_deref() == Some("mixed") {
+        let mut statement = conn.prepare("SELECT section,MAX(id) FROM attempts WHERE user_id=?1 AND exam=?2 AND skill=?3 AND kind='practice' GROUP BY section")?;
+        let sections_seen: HashMap<String, i64> = statement
+            .query_map(
+                params![user_id, input.exam.as_str(), input.skill.as_str()],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )?
+            .collect::<Result<_, _>>()?;
+        candidates.sort_by_key(|item| {
+            (
+                sections_seen.get(&item.section).copied().unwrap_or(0),
+                rank(item),
+                seen.get(&item.id).copied().unwrap_or(0),
+            )
+        });
+    } else if input.mode.as_deref() == Some("drill") {
         candidates.sort_by_key(|item| seen.get(&item.id).copied().unwrap_or(0));
     } else {
         candidates.sort_by_key(|item| (rank(item), seen.get(&item.id).copied().unwrap_or(0)));
@@ -508,9 +523,9 @@ async fn practice_submit(
         tx.execute("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
             params![id,user_id,item.id,question.id,item.exam.as_str(),item.section,question.skill_tag,item.level,response,ok])?;
         if !ok {
-            tx.execute("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,date('now','+1 day'))
+            tx.execute("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,?5)
                 ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,stage=0,resolved=0,wrong_count=wrong_count+1,due_at=excluded.due_at,updated_at=datetime('now')",
-                params![user_id,item.id,question.id,response])?;
+                params![user_id,item.id,question.id,response,db::after_days(1)])?;
         }
         let rating: f64 = tx.query_row("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4",
             params![user_id,item.exam.as_str(),item.section,question.skill_tag],|r| r.get(0)).optional()?.unwrap_or(2.5);
@@ -566,8 +581,8 @@ async fn progress(
     let mut stmt = conn.prepare("SELECT id,exam,skill,section,total,correct,finished_at FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 20")?;
     let history = stmt.query_map([user_id],|r| Ok(json!({"id":r.get::<_,i64>(0)?,"exam":r.get::<_,String>(1)?,"skill":r.get::<_,String>(2)?,"section":r.get::<_,String>(3)?,"total":r.get::<_,i64>(4)?,"correct":r.get::<_,i64>(5)?,"finished_at":r.get::<_,String>(6)?})))?.collect::<Result<Vec<_>,_>>()?;
     let due: i64 = conn.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=date('now')",
-        [user_id],
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam=(SELECT exam FROM profiles WHERE user_id=?1))",
+        params![user_id, db::today()],
         |r| r.get(0),
     )?;
     Ok(Json(

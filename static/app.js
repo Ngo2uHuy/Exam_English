@@ -234,6 +234,15 @@ async function renderDashboard() {
     const errors = el('section',undefined,'card'); errors.append(el('h2','Hồ sơ lỗi viết/nói'));
     for (const error of dashboard.error_profile) errors.append(el('p',`${error.category}: ${error.count} lần nhận diện`)); view.append(errors);
   }
+  if (dashboard.reflections?.length) {
+    const reasons = {listening:['Chưa nghe ra âm','Nghe lại câu sai, chép chính tả rồi shadowing.','practice'],vocabulary:['Chưa hiểu từ','Ôn cụm từ bằng flashcard rồi đặt câu mới.','srs'],time:['Thiếu thời gian','Luyện skimming/scanning có đồng hồ.','study'],trap:['Mắc bẫy','Tìm bằng chứng và đối chiếu paraphrase trong lời giải.','errors'],grammar:['Ngữ pháp','Ôn quy tắc rồi sửa lại câu đã viết.','lessons'],other:['Nguyên nhân khác','Đọc lại lời giải và thử một bài mới.','practice']};
+    const box = el('section',undefined,'card'); box.append(el('h2','Nguyên nhân sai tự đánh giá'));
+    for (const reflection of dashboard.reflections) {
+      const [label,advice,target] = reasons[reflection.reason] || reasons.other;
+      const row = el('div',undefined,'row'); row.append(el('p',`${label}: ${reflection.count} lần · ${advice}`),button('Luyện cách khắc phục',() => navigate(target),true)); box.append(row);
+    }
+    view.append(box);
+  }
   if (dashboard.dictation_errors?.length) view.append(progressChart('Lỗi đối chiếu nghe chép/shadowing · tín hiệu văn bản',dashboard.dictation_errors.map(e => ({label:({ending_spelling:'Khác âm cuối -s/-ed',possible_homophone:'Có thể nhầm đồng âm',missing_function_word:'Thiếu từ chức năng',substitution:'Thay từ',missing:'Thiếu từ',extra:'Thừa từ'})[e.category] || e.category,value:e.count})),'lần'));
   if (dashboard.study?.length) view.append(progressChart('Tốc độ đọc/nghe tự luyện · 20 phiên gần nhất',dashboard.study.slice().reverse().map(s => ({label:s.item_id,value:Math.round(s.words*60/s.seconds)})),'từ/phút'));
 }
@@ -628,13 +637,14 @@ function recorder(view, transcript, duration, limit = 0) {
 }
 
 function addListeningReview(view, item) {
-  if (!item.audio_script?.length) return;
+  const lines = practiceAudio(item);
+  if (!lines.length) return;
   const box = el('section',undefined,'card stack'); box.append(el('h2','Nghe lại → chép chính tả → shadowing'));
-  const line = select(item.audio_script.map((part,index) => [String(index),`Câu ${index + 1}${part.speaker ? ` · ${part.speaker}` : ''}`]));
+  const line = select(lines.map((part,index) => [String(index),`Câu ${index + 1}${part.speaker ? ` · ${part.speaker}` : ''}`]));
   const speed = select([['0.8','0.8×'],['1','1.0×'],['1.1','1.1×']]);
   const text = el('textarea'); text.rows = 3; text.maxLength = 4000;
   const result = el('div');
-  box.append(field('Chọn câu',line),field('Tốc độ',speed),button('▶ Nghe câu này',() => speak([item.audio_script[Number(line.value)]],Number(speed.value))),field('Chép lại câu bạn nghe được',text),button('Đối chiếu',async () => {
+  box.append(field('Chọn câu',line),field('Tốc độ',speed),button('▶ Nghe câu này',() => speak([lines[Number(line.value)]],Number(speed.value))),field('Chép lại câu bạn nghe được',text),button('Đối chiếu',async () => {
     const data = await api('/dictation','POST',{item_id:item.id,line_index:Number(line.value),text:text.value});
     if (box.isConnected) result.replaceChildren(renderDiff(data));
   }),result);
@@ -725,7 +735,7 @@ async function renderErrors() {
     const box = el('details',undefined,'card');
     box.append(el('summary',`${item.title} · ${row.due ? 'Đến hạn' : `Hẹn ${row.due_at}`} · Lượt ${row.stage + 1}/3`));
     appendContext(box,item);
-    if (item.audio_script?.length) box.append(button('Nghe lại',() => speak(practiceAudio(item)),true));
+    if (practiceAudio(item).length) box.append(button('Nghe lại',() => speak(practiceAudio(item)),true));
     const form = el('form'); form.append(questionField(question,'response','',!row.due,item.options_audio_only));
     const submit = el('button','Trả lời & đối chiếu','btn'); submit.type = 'submit'; submit.disabled = !row.due; form.append(submit); box.append(form);
     form.addEventListener('submit',async event => {
@@ -768,7 +778,7 @@ async function renderTests() {
   const skill = select([['general','Nghe + Đọc'],['listening','Nghe'],['reading','Đọc']]);
   const mode = select([['mini','Thi thử ngắn'],['full','Đề đầy đủ Nghe/Đọc'],['diagnostic','Chẩn đoán đầu vào']]);
   const submit = el('button','Bắt đầu bài mới','btn'); submit.type = 'submit';
-  form.append(field('Kỹ năng',skill),field('Chế độ',mode),el('p','Audio TTS cấp một lượt cho mỗi bài nghe. Kiểm tra loa và giọng tiếng Anh trước khi bắt đầu. Giới hạn giờ của Nghe + Đọc là tổng thời gian; chưa tách đồng hồ từng phần.','footnote'),submit);
+  form.append(field('Kỹ năng',skill),field('Chế độ',mode),el('p','Audio TTS cấp một lượt cho mỗi bài nghe. Kiểm tra loa và giọng tiếng Anh trước khi bắt đầu. Đề đầy đủ Nghe + Đọc khóa từng phần theo đồng hồ server: làm Nghe trước, sau đó chuyển sang Đọc. Bài mini/chẩn đoán dùng tổng thời gian.','footnote'),submit);
   form.addEventListener('submit',async event => {
     event.preventDefault(); submit.disabled = true;
     try {
@@ -915,8 +925,8 @@ function renderTest(data) {
       section.append(fieldset);
     }
     form.append(section);
-    if (result && item.audio_script?.length) {
-      section.append(details('Transcript',item.audio_script.map(line => `${line.speaker || ''}: ${line.text}`).join('\n')));
+    if (result && practiceAudio(item).length) {
+      section.append(details('Transcript',practiceAudio(item).map(line => `${line.speaker || ''}: ${line.text}`).join('\n')));
     }
   }
   if (result) {

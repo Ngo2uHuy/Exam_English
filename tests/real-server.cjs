@@ -6,7 +6,7 @@ const net = require('node:net');
 const {spawn} = require('node:child_process');
 const {DatabaseSync} = require('node:sqlite');
 
-async function startServer() {
+async function startServer({legacyDatabase=false}={}) {
   const root = path.resolve(__dirname,'..');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),'exam-english-integration-'));
   const probe = net.createServer();
@@ -14,7 +14,15 @@ async function startServer() {
   const port = probe.address().port;
   await new Promise(resolve => probe.close(resolve));
   const dbPath = path.join(dir,'test.sqlite');
-  const executable = process.env.EXAM_ENGLISH_BINARY || path.join(root,'target','debug',process.platform === 'win32' ? 'exam_english.exe' : 'exam_english');
+  if (legacyDatabase) {
+    const db = new DatabaseSync(dbPath);
+    for (const file of ['001_init.sql','002_learning.sql']) db.exec(fs.readFileSync(path.join(root,'migrations',file),'utf8'));
+    db.exec("PRAGMA user_version=2; INSERT INTO users(username,display_name,password_hash) VALUES('legacy','Existing learner','test-only'); INSERT INTO review_cards(user_id,word,direction,context,due_at) VALUES(1,'legacy word','en_vi','existing context','2026-01-01');");
+    db.close();
+  }
+  const sourceExecutable = process.env.EXAM_ENGLISH_BINARY || path.join(root,'target','debug',process.platform === 'win32' ? 'exam_english.exe' : 'exam_english');
+  const executable = path.join(dir,path.basename(sourceExecutable));
+  fs.copyFileSync(sourceExecutable,executable);
   const env = {...process.env,PORT:String(port),DB_PATH:dbPath,CONTENT_DIR:path.join(root,'content'),ANTHROPIC_API_KEY:'',COOKIE_SECURE:'0'};
   // AI is never called by these tests, including machines authenticated by the CLI.
   const child = spawn(executable,[],{cwd:root,env,windowsHide:true,stdio:['ignore','pipe','pipe']});
@@ -39,7 +47,10 @@ async function startServer() {
       if (child.exitCode === null) { const stopped = new Promise(resolve => child.once('exit',resolve)); child.kill(); await stopped; }
       fs.rmSync(dir,{recursive:true,force:true});
     }};
-  } catch (error) { child.kill(); fs.rmSync(dir,{recursive:true,force:true}); throw error; }
+  } catch (error) {
+    if (child.exitCode === null && !failed) { const stopped = new Promise(resolve => child.once('exit',resolve)); child.kill(); await stopped; }
+    fs.rmSync(dir,{recursive:true,force:true}); throw error;
+  }
 }
 
 function client(base) {

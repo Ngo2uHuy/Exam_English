@@ -802,6 +802,20 @@ copyright|bản quyền|noun|The publisher obtained copyright permission for the
 };
 
 const newWords = [];
+const phonetics = require('./_phonetics.cjs');
+const vietnameseExamples = require('./_example_vi.cjs');
+function pronunciationNote(word, ipa) {
+  const lower = word.toLowerCase();
+  if (lower.includes(' ')) return 'Đây là một cụm từ; đọc liền theo nhịp, nhấn các thành tố có dấu ˈ trong IPA Mỹ.';
+  if (lower.endsWith('tion')) return 'Đuôi -tion đọc /ʃən/; xem dấu ˈ để đặt trọng âm trước đuôi.';
+  if (lower.endsWith('sion')) return 'Đuôi -sion có thể đọc /ʒən/ hoặc /ʃən/; nghe TTS và so với IPA Mỹ.';
+  if (lower.endsWith('ity')) return 'Đuôi -ity thường kéo trọng âm về âm tiết ngay trước nó; đối chiếu dấu ˈ trong IPA.';
+  if (lower.endsWith('able') || lower.endsWith('ible')) return 'Đuôi -able/-ible thường có âm /bəl/ yếu; tránh nhấn âm cuối.';
+  if (lower.endsWith('ed')) return 'Chú ý cách đọc -ed theo âm đứng trước: /t/, /d/ hoặc /ɪd/; nghe mẫu trong ngữ cảnh.';
+  if (lower.endsWith('s') && !lower.endsWith('ss')) return 'Giữ rõ âm cuối; nghe xem chữ -s được đọc /s/, /z/ hay /ɪz/.';
+  const final = ipa.slice(1,-1).match(/(tʃ|dʒ|[ptkbdɡfvθðszʃʒmnŋlɹ])$/)?.[0];
+  return final ? `Giữ rõ âm cuối /${final}/; đặt trọng âm theo dấu ˈ trong IPA Mỹ.` : 'Không thêm phụ âm cuối; đặt trọng âm theo dấu ˈ trong IPA Mỹ.';
+}
 const seenWords = new Set(
   fs.readdirSync(path.join(__dirname, 'vocab'))
     .filter(name => name.startsWith('toeic_') && name.endsWith('.json'))
@@ -814,7 +828,10 @@ for (const [topic, block] of Object.entries(lexicalSets)) {
     if (!word || !meaning_vi || !pos || !example || !collocation) throw Error(`incomplete lexical row: ${line}`);
     if (seenWords.has(word.toLowerCase())) continue;
     seenWords.add(word.toLowerCase());
-    newWords.push({word,ipa:'',pos,meaning_vi,example,example_vi:'',collocations:[collocation],exam:topic === 'environment_energy' ? 'ielts':'both',level:topic === 'environment_energy' ? 3:2,topic,note_vi:null});
+    const ipa = phonetics[word];
+    const example_vi = vietnameseExamples[word];
+    if (!ipa || !example_vi) throw Error(`missing IPA or Vietnamese example: ${word}`);
+    newWords.push({word,ipa,pos,meaning_vi,example,example_vi,collocations:[collocation],exam:topic === 'environment_energy' ? 'ielts':'both',level:topic === 'environment_energy' ? 3:2,topic,note_vi:pronunciationNote(word,ipa)});
   }
 }
 if (newWords.length !== 584) throw Error(`Expected 584 new words, got ${newWords.length}`);

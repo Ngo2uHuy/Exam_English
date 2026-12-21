@@ -398,6 +398,12 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
             .chain(
                 it.questions
                     .iter()
+                    .filter(|_| it.section == "part5")
+                    .map(|q| q.prompt.as_str()),
+            )
+            .chain(
+                it.questions
+                    .iter()
                     .filter(|_| it.options_audio_only)
                     .flat_map(|q| q.options.iter().map(String::as_str)),
             )
@@ -519,6 +525,36 @@ pub fn render_markdown(md: &str) -> String {
     let mut out = String::new();
     html::push_html(&mut out, parser);
     out
+}
+
+/// Spoken lines in the same order as the browser's practiceAudio, including Part 1/2 options.
+pub fn practice_audio(item: &Item) -> Vec<AudioLine> {
+    let mut lines = item.audio_script.clone();
+    if item.options_audio_only {
+        let voice = lines
+            .first()
+            .map(|line| line.voice.clone())
+            .unwrap_or_else(|| "en-US".into());
+        for question in &item.questions {
+            if !question.prompt.is_empty() {
+                lines.push(AudioLine {
+                    speaker: String::new(),
+                    voice: voice.clone(),
+                    gender: None,
+                    text: question.prompt.clone(),
+                });
+            }
+            for (label, option) in question.labels().iter().zip(&question.options) {
+                lines.push(AudioLine {
+                    speaker: String::new(),
+                    voice: voice.clone(),
+                    gender: None,
+                    text: format!("{label}. {option}"),
+                });
+            }
+        }
+    }
+    lines
 }
 
 /// Item as sent to the learner before answering: no keys, explanations or evidence.

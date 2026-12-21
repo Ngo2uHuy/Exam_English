@@ -53,3 +53,7 @@ impl Db {
 pub fn today() -> String {
     chrono::Local::now().format("%Y-%m-%d").to_string()
 }
+
+pub fn after_days(days: i64) -> String {
+    (chrono::Local::now().date_naive() + chrono::Duration::days(days)).to_string()
+}

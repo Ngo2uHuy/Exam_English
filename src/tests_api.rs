@@ -468,7 +468,7 @@ fn finish(
             counts.1 += 1;
             c.execute("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",params![id,u,it.id,q.id,it.exam.as_str(),it.section,q.skill_tag,it.level,response,ok])?;
             if !ok {
-                c.execute("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,date('now','+1 day')) ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,due_at=excluded.due_at,stage=0,resolved=0,wrong_count=wrong_count+1",params![u,it.id,q.id,response])?;
+                c.execute("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,?5) ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,due_at=excluded.due_at,stage=0,resolved=0,wrong_count=wrong_count+1",params![u,it.id,q.id,response,db::after_days(1)])?;
             }
             let rating:f64=c.query_row("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4",params![u,it.exam.as_str(),it.section,q.skill_tag],|r|r.get(0)).optional()?.unwrap_or(2.5);
             let expected = 1.0 / (1.0 + (f64::from(it.level) - rating).exp());

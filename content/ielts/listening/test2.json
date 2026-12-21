@@ -25,6 +25,16 @@
         {
           "speaker": "Receptionist",
           "voice": "en-GB",
+          "text": "Of course. Many of our guests attend short university courses. We have a desk in every room, and the common room stays open for quiet study until ten in the evening. Will you be travelling alone?"
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "Yes, just me. I will bring a laptop, so a desk would be helpful. I may arrive with a suitcase, though, and I would rather not climb several flights of stairs."
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
           "text": "Certainly. I can check availability. May I take your surname first?"
         },
         {
@@ -41,6 +51,16 @@
           "speaker": "Caller",
           "voice": "en-AU",
           "text": "It is environmental design. I nearly applied for environmental management, but the design course fits my work better."
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "That sounds interesting. The environmental design students often visit the riverside building as part of their course. It is across town, so I can explain the transport options after we finish the booking."
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "Thank you. The course organiser sent a campus map, but I have never stayed in this part of town. Knowing the easiest route would take away one small worry."
         },
         {
           "speaker": "Receptionist",
@@ -63,6 +83,16 @@
           "text": "On the twenty-second, after breakfast. That makes five nights, from the seventeenth through the night of the twenty-first."
         },
         {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "I might need to leave my bag with you on the final morning, since my train is in the afternoon. Is there a secure place for luggage after checkout?"
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "Yes. Reception can hold a labelled bag until six that evening. We give you a claim ticket, and you show it when you collect your bag. There is no charge for this service."
+        },
+        {
           "speaker": "Receptionist",
           "voice": "en-GB",
           "text": "Exactly. We have a standard room and a quiet room. The standard room faces the road and costs sixty-four pounds per night. The quiet room overlooks the courtyard and costs seventy-two pounds."
@@ -78,6 +108,16 @@
           "text": "The quiet room at seventy-two pounds per night. Breakfast is included. We serve it from seven fifteen until nine thirty."
         },
         {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "The breakfast room is on the ground floor. There is hot food as well as fruit and cereal, and we can provide a vegetarian option if you tell us when you arrive."
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "That should work well. I usually leave early when I have a presentation, but on the other days I can take my time and eat before going to the university."
+        },
+        {
           "speaker": "Caller",
           "voice": "en-AU",
           "text": "Great. My first class is at nine. Is the university within walking distance?"
@@ -91,6 +131,16 @@
           "speaker": "Caller",
           "voice": "en-AU",
           "text": "I will take the forty-two. One more thing: could I have a firm pillow? Soft ones give me neck pain."
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "The bus stop has a shelter, and the service runs every fifteen minutes on weekdays. You can pay the driver with a contactless card, so you do not need to buy a ticket in advance."
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "Good. I will try the walk on my first free afternoon, but the bus sounds better when I am carrying course materials or the weather is poor."
         },
         {
           "speaker": "Receptionist",
@@ -249,6 +299,11 @@
           "text": "Welcome to Greystone Nature Reserve. Before we set off, I will explain the facilities and a few rules that keep both visitors and wildlife safe. The reserve began as farmland, and the old stone barn you passed at the entrance is now our education center. The visitor center is the newer wooden building beyond it."
         },
         {
+          "speaker": "Guide",
+          "voice": "en-GB",
+          "text": "The site is open through most of the year, but the character of each visit changes with the seasons. Spring brings flowers along the lower path, while in late summer the open grassland is usually drier underfoot. Before choosing a route, think about your walking pace and the weather. You can return by the same path if you become tired; there is no need to complete a full circuit."
+        },
+        {
           "speaker": "Ranger",
           "voice": "en-GB",
           "text": "The wetland is especially important for migrating birds. A new bird hide will open in October, after the nesting season. We had originally hoped to finish it in August, but construction would have disturbed the birds. In the meantime, the older hide beside the reeds remains open."
@@ -259,6 +314,11 @@
           "text": "There are three marked routes. The short woodland loop takes about forty minutes. The lake path is 3.6 kilometers long and takes roughly an hour. The ridge route is steeper, and we recommend it only to experienced walkers wearing sturdy shoes. If you are visiting with young children, the woodland loop is easiest."
         },
         {
+          "speaker": "Guide",
+          "voice": "en-GB",
+          "text": "All three routes have coloured signs at junctions. If you follow the shorter one, look for the green markers. The longer path crosses an exposed stretch beside the water, where wind can feel stronger than it does here at the visitor centre. The ridge path offers wide views, but its uneven stones can be slippery after rain. We keep a daily notice of path conditions near the entrance."
+        },
+        {
           "speaker": "Ranger",
           "voice": "en-GB",
           "text": "On the map, the picnic lawn is just beyond the education center. You may eat there, but please take all rubbish home; we do not put bins near the wetland because food waste attracts foxes. Dogs are welcome on the lake path if kept on a short lead. They are not permitted on the ridge route, where ground-nesting birds are vulnerable."
@@ -267,6 +327,11 @@
           "speaker": "Ranger",
           "voice": "en-GB",
           "text": "If you would like a closer view of the birds, you can borrow binoculars at the information desk. There is no hire charge; just leave a photo ID while you use them. Please return them before the visitor center closes at five. The old boardwalk across the marsh became slippery in winter. Its replacement uses recycled plastic, which is more durable than untreated timber and does not require chemical coating. Work should finish in September."
+        },
+        {
+          "speaker": "Guide",
+          "voice": "en-GB",
+          "text": "Please watch birds from a distance and speak quietly near the reed beds. Some species feed along the waterline and may leave if a group approaches too quickly. Photography is welcome, but drones are not allowed because their noise disturbs wildlife. Volunteers lead short family activities on selected weekends; ask at the desk if you would like a timetable. These activities are separate from the guided walks mentioned later."
         },
         {
           "speaker": "Ranger",
@@ -442,6 +507,16 @@
         {
           "speaker": "Tutor",
           "voice": "en-GB",
+          "text": "That comparison gives you a clearer question. Are the chosen streets otherwise similar enough for the differences to be meaningful? A shaded lane with almost no buildings would not be a fair match for a narrow street surrounded by tall blocks."
+        },
+        {
+          "speaker": "Maya",
+          "voice": "en-GB",
+          "text": "We checked building height and road width before making the final choice. They are not identical, of course, so we will describe those differences in our method rather than pretending that trees are the only factor."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
           "text": "That is sensible. What are you measuring?"
         },
         {
@@ -458,6 +533,16 @@
           "speaker": "Ben",
           "voice": "en-GB",
           "text": "We thought of noon, when it is hottest, and a morning reading. But the professor said we should include the late afternoon to see whether shaded streets cool at a different rate. So we will measure in the morning and late afternoon."
+        },
+        {
+          "speaker": "Ben",
+          "voice": "en-GB",
+          "text": "We also considered putting a sensor at each site for a whole week. That would give us more readings, but we cannot borrow enough equipment. Taking measurements ourselves on the same days seems more realistic."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
+          "text": "Then write down the exact procedure. If one student holds the thermometer in direct sunlight and another stands in shade, the comparison will be unreliable even if the streets were chosen carefully."
         },
         {
           "speaker": "Tutor",
@@ -478,6 +563,16 @@
           "speaker": "Ben",
           "voice": "en-GB",
           "text": "I found that article yesterday. It also warns that the color of a pavement can affect a surface reading, so we should record pavement color in our notes."
+        },
+        {
+          "speaker": "Maya",
+          "voice": "en-GB",
+          "text": "I will add that article to the review and explain why surface material matters. We can photograph the ground at each point, but we should avoid capturing residents in those pictures."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
+          "text": "Agreed. A photograph of the measuring spot can support your notes, but privacy still matters. Store the images in the university folder and remove any accidental identifying details before the presentation."
         },
         {
           "speaker": "Tutor",
@@ -503,6 +598,16 @@
           "speaker": "Tutor",
           "voice": "en-GB",
           "text": "Yes, as long as it identifies the four streets without showing anyone’s home address. Send your draft slides by next Tuesday, and we can discuss the graph before you present."
+        },
+        {
+          "speaker": "Ben",
+          "voice": "en-GB",
+          "text": "We will put the graph beside a short description of the four streets, then end with the limitations. We cannot claim that a few afternoon readings represent every season."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
+          "text": "Exactly. A modest conclusion based on your actual measurements will be stronger than a dramatic claim. Keep the detailed table for questions after the talk, where it can support your explanation if someone asks."
         }
       ],
       "questions": [
@@ -666,6 +771,11 @@
         {
           "speaker": "Lecturer",
           "voice": "en-GB",
+          "text": "To understand why a marsh matters, imagine a low, open edge between land and sea rather than a solid wall. Water spreads across the surface, loses speed and leaves behind particles. The process takes time and depends on the tide, the shape of the coast and the plants that establish there. I will first describe what happened to the site, then the practical steps of restoration and finally the evidence we collect."
+        },
+        {
+          "speaker": "Lecturer",
+          "voice": "en-GB",
           "text": "In the nineteenth and twentieth centuries, many marshes were drained to create farmland. Farmers built low embankments and channels to keep tidal water out. Some fields remained productive for decades, but others gradually lost their soil quality. Modern restoration projects have to work with that history. In some locations, the first step is removing old embankments so water can reach the land again. Elsewhere, the embankments protect houses and cannot simply be taken away."
         },
         {
@@ -687,6 +797,11 @@
           "speaker": "Lecturer",
           "voice": "en-GB",
           "text": "The first clear changes in vegetation appeared after three years, later than some funders expected. By year five, the new grasses had trapped enough sediment to raise parts of the marsh surface. This result matters because rising sea levels may otherwise leave low marshes underwater for too long. We cannot assume every site will respond at the same pace, though."
+        },
+        {
+          "speaker": "Lecturer",
+          "voice": "en-GB",
+          "text": "These results should be interpreted with care. A new patch of grass is encouraging, but a healthy marsh also needs suitable water movement and a range of animals. That is why the team keeps observations in the same places each year, even when a season looks uneventful. A single visit after a storm might create a misleading impression of long-term change."
         },
         {
           "speaker": "Lecturer",

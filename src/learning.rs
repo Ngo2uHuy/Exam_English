@@ -157,7 +157,7 @@ async fn review_card(
         ));
     }
     let (ef, interval, reps) = sm2(ef, interval, reps, i.quality);
-    let due = (chrono::Local::now().date_naive() + chrono::Duration::days(interval)).to_string();
+    let due = db::after_days(interval);
     tx.execute("UPDATE review_cards SET ef=?1,interval_days=?2,reps=?3,lapses=lapses+?4,due_at=?5,version=version+1 WHERE user_id=?6 AND word=?7 AND direction=?8",params![ef,interval,reps,i.quality<3,due,u,i.word,i.direction])?;
     tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,30) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+30",params![u,db::today()])?;
     tx.commit()?;
@@ -170,7 +170,7 @@ async fn errors(
     CurrentUser(u): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
-    let mut st=c.prepare("SELECT item_id,question_id,stage,due_at,wrong_count FROM error_log WHERE user_id=?1 AND resolved=0 ORDER BY due_at LIMIT 100")?;
+    let mut st=c.prepare("SELECT item_id,question_id,stage,due_at,wrong_count FROM error_log WHERE user_id=?1 AND resolved=0 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam=(SELECT exam FROM profiles WHERE user_id=?1)) ORDER BY due_at LIMIT 100")?;
     let rows=st.query_map([u],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"question_id":r.get::<_,String>(1)?,"stage":r.get::<_,i64>(2)?,"due_at":r.get::<_,String>(3)?,"wrong_count":r.get::<_,i64>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
     Ok(Json(
         json!({"errors":rows.into_iter().map(|mut v|{v["item"]=s.library.item(v["item_id"].as_str().unwrap_or("")).map(content::item_public).unwrap_or(Value::Null);v["due"]=json!(v["due_at"].as_str().unwrap_or("")<=db::today().as_str());v}).collect::<Vec<_>>()}),
@@ -212,7 +212,7 @@ async fn review_error(
     } else {
         1
     };
-    let due = (chrono::Local::now().date_naive() + chrono::Duration::days(days)).to_string();
+    let due = db::after_days(days);
     tx.execute("UPDATE error_log SET stage=?1,due_at=?2,resolved=?3,last_response=?4,wrong_count=wrong_count+?5,updated_at=datetime('now') WHERE user_id=?6 AND item_id=?7 AND question_id=?8",params![next,due,next>=3,i.response,!correct,u,i.item_id,i.question_id])?;
     tx.commit()?;
     Ok(Json(
@@ -299,10 +299,8 @@ async fn dictation(
         return Err(ApiError::bad_request("Tối đa 4000 byte"));
     }
     let item = s.library.item(&i.item_id).ok_or_else(ApiError::not_found)?;
-    let line = item
-        .audio_script
-        .get(i.line_index)
-        .ok_or_else(ApiError::not_found)?;
+    let lines = content::practice_audio(item);
+    let line = lines.get(i.line_index).ok_or_else(ApiError::not_found)?;
     if tokens(&line.text).len() > 500 {
         return Err(ApiError::bad_request("Chọn đoạn ngắn hơn"));
     }
@@ -509,13 +507,36 @@ async fn dashboard(
     }
     let mut st=c.prepare("SELECT skill_tag,section,rating,n,correct FROM mastery WHERE user_id=?1 AND exam=(SELECT exam FROM profiles WHERE user_id=?1) ORDER BY rating LIMIT 8")?;
     let weak=st.query_map([u],|r|Ok(json!({"skill_tag":r.get::<_,String>(0)?,"section":r.get::<_,String>(1)?,"rating":r.get::<_,f64>(2)?,"n":r.get::<_,i64>(3)?,"correct":r.get::<_,i64>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
-    let srs: i64 = c.query_row(
-        "SELECT COUNT(*) FROM review_cards WHERE user_id=?1 AND due_at<=?2",
-        params![u, db::today()],
-        |r| r.get(0),
-    )?;
+    let current_exam = profile
+        .as_ref()
+        .and_then(|p| p["exam"].as_str())
+        .and_then(Exam::parse);
+    let mut cards =
+        c.prepare("SELECT word,entry_json,exam FROM review_cards WHERE user_id=?1 AND due_at<=?2")?;
+    let srs = cards
+        .query_map(params![u, db::today()], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, Option<String>>(1)?,
+                r.get::<_, Option<String>>(2)?,
+            ))
+        })?
+        .collect::<Result<Vec<_>, _>>()?
+        .iter()
+        .filter(|(word, entry, exam)| {
+            current_exam.is_some_and(|current| {
+                if entry.is_some() {
+                    exam.as_deref() == Some(current.as_str())
+                } else {
+                    s.library
+                        .word(word)
+                        .is_some_and(|word| word.exam.matches(current))
+                }
+            })
+        })
+        .count();
     let errors: i64 = c.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2",
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam=(SELECT exam FROM profiles WHERE user_id=?1))",
         params![u, db::today()],
         |r| r.get(0),
     )?;
