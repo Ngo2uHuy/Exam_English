@@ -6,6 +6,7 @@ use rusqlite::Connection;
 const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/001_init.sql"),
     include_str!("../migrations/002_learning.sql"),
+    include_str!("../migrations/003_study.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.
@@ -18,6 +19,7 @@ impl Db {
         Self::init(conn)
     }
 
+    #[cfg(test)]
     pub fn open_in_memory() -> anyhow::Result<Db> {
         Self::init(Connection::open_in_memory()?)
     }
@@ -50,8 +52,4 @@ impl Db {
 
 pub fn today() -> String {
     chrono::Local::now().format("%Y-%m-%d").to_string()
-}
-
-pub fn now_sql() -> String {
-    chrono::Utc::now().format("%Y-%m-%d %H:%M:%S").to_string()
 }

@@ -95,6 +95,8 @@ pub struct Item {
     #[serde(default)]
     pub image_description: Option<String>,
     #[serde(default)]
+    pub image: Option<String>,
+    #[serde(default)]
     pub graphic: Option<String>,
     #[serde(default)]
     pub audio_script: Vec<AudioLine>,
@@ -252,6 +254,8 @@ pub fn normalize_answer(s: &str) -> String {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Task {
+    #[serde(default)]
+    pub image: Option<String>,
     pub id: String,
     pub exam: Exam,
     pub skill: Skill,
@@ -560,11 +564,3 @@ pub const SKILL_TAGS: &[(&str, &str)] = &[
     ("summary_completion", "Hoàn thành tóm tắt"),
     ("writer_view", "Quan điểm tác giả"),
 ];
-
-pub fn skill_tag_name(tag: &str) -> &str {
-    SKILL_TAGS
-        .iter()
-        .find(|(t, _)| *t == tag)
-        .map(|(_, n)| *n)
-        .unwrap_or(tag)
-}

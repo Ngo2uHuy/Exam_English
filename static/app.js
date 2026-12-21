@@ -114,7 +114,7 @@ function shell(title, subtitle) {
   root.querySelector('main h1').textContent = title;
   root.querySelector('#subtitle').textContent = subtitle;
   root.querySelector('.badge').textContent = profile ? `${profile.exam.toUpperCase()} · Mục tiêu ${profile.target}` : 'Bước đầu tiên';
-  for (const [id, label] of [['dashboard','Tổng quan'],['practice','Luyện tập'],['tests','Thi thử & chẩn đoán'],['writing','Luyện Viết'],['speaking','Luyện Nói'],['srs','Ôn flashcard'],['errors','Sổ lỗi sai'],['lessons','Bài học'],['vocab','Từ vựng'],['profile','Mục tiêu của tôi']]) {
+  for (const [id, label] of [['dashboard','Tổng quan'],['practice','Luyện tập'],['study','Đọc/nghe mở rộng'],['tests','Thi thử & chẩn đoán'],['writing','Luyện Viết'],['speaking','Luyện Nói'],['srs','Ôn flashcard'],['errors','Sổ lỗi sai'],['lessons','Bài học'],['vocab','Từ vựng'],['profile','Mục tiêu của tôi']]) {
     const node = button(label, () => navigate(id));
     node.className = page === id ? 'active' : '';
     node.disabled = !profile && id !== 'profile';
@@ -146,6 +146,7 @@ async function navigate(next) {
   if (page === 'srs') return renderCards();
   if (page === 'errors') return renderErrors();
   if (page === 'tests') return renderTests();
+  if (page === 'study') return renderStudy();
   if (page === 'writing' || page === 'speaking') return renderTasks(page);
   return renderDashboard();
 }
@@ -200,7 +201,7 @@ async function renderDashboard() {
     row.append(el('span',`${task.done ? '✓ ' : ''}${task.title} · ${task.minutes} phút`));
     if (!task.done) {
       const actions = el('div',undefined,'actions');
-      actions.append(button('Mở bài',() => navigate(task.kind === 'srs' ? 'srs' : ['writing','speaking'].includes(task.payload.skill) ? task.payload.skill : 'practice'),true),button('Đánh dấu xong',async () => { await api(`/plan/${task.id}/done`,'POST',{}); await renderDashboard(); },true));
+      actions.append(button('Mở bài',() => navigate(task.kind === 'srs' ? 'srs' : task.kind === 'followup' ? ['writing','speaking'].includes(task.payload.skill) ? task.payload.skill : 'errors' : task.payload.mode === 'mock' ? 'tests' : ['writing','speaking'].includes(task.payload.skill) ? task.payload.skill : task.payload.mode === 'foundation' ? 'study' : 'practice'),true),button('Đánh dấu xong',async () => { await api(`/plan/${task.id}/done`,'POST',{}); await renderDashboard(); },true));
       row.append(actions);
     }
     today.append(row);
@@ -227,6 +228,106 @@ async function renderDashboard() {
     row.append(el('span',`${item.exam.toUpperCase()} · ${item.section}`),button(`${item.correct}/${item.total} đúng · Xem lại`,() => item.section === 'mixed' ? openTest(item.id) : openAttempt(item.id),true)); history.append(row);
   }
   view.append(history);
+  view.append(progressChart('Thời gian học · 14 ngày có hoạt động gần nhất',(dashboard.activity || []).slice(0,14).reverse().map(a => ({label:a.day,value:Math.round(a.seconds/60)})),'phút'));
+  for (const skill of ['listening','reading']) view.append(progressChart(`${skillNames[skill]} · độ chính xác các bài gần đây`,data.history.filter(a => a.exam === profile.exam && a.skill === skill && a.total).reverse().map(a => ({label:`#${a.id}`,value:Math.round(a.correct/a.total*100)})),'%'));
+  if (dashboard.error_profile?.length) {
+    const errors = el('section',undefined,'card'); errors.append(el('h2','Hồ sơ lỗi viết/nói'));
+    for (const error of dashboard.error_profile) errors.append(el('p',`${error.category}: ${error.count} lần nhận diện`)); view.append(errors);
+  }
+  if (dashboard.dictation_errors?.length) view.append(progressChart('Lỗi đối chiếu nghe chép/shadowing · tín hiệu văn bản',dashboard.dictation_errors.map(e => ({label:({ending_spelling:'Khác âm cuối -s/-ed',possible_homophone:'Có thể nhầm đồng âm',missing_function_word:'Thiếu từ chức năng',substitution:'Thay từ',missing:'Thiếu từ',extra:'Thừa từ'})[e.category] || e.category,value:e.count})),'lần'));
+  if (dashboard.study?.length) view.append(progressChart('Tốc độ đọc/nghe tự luyện · 20 phiên gần nhất',dashboard.study.slice().reverse().map(s => ({label:s.item_id,value:Math.round(s.words*60/s.seconds)})),'từ/phút'));
+}
+
+function addPhraseCard(view, phrase = '', meaning = '', sourceItem, title = 'Lưu cụm từ vào SRS') {
+  const box = el('details',undefined,'card'); box.append(el('summary',title));
+  const front = el('input'), back = el('textarea'); front.maxLength = 300; back.maxLength = 1000;
+  front.value = phrase.slice(0,300); back.value = meaning.slice(0,1000);
+  const status = el('p',undefined,'muted');
+  box.append(field('Cụm tiếng Anh',front),field('Nghĩa tiếng Việt hoặc cách diễn đạt tương đương',back),button('Thêm hai chiều vào SRS',async () => {
+    await api('/srs','POST',{word:front.value.trim(),meaning_vi:back.value.trim(),exam:profile.exam,context:meaning.slice(0,2000),source_item:sourceItem});
+    status.textContent = 'Đã lưu hai chiều. Ôn lại và dùng cụm trong câu mới.';
+  },true),status); view.append(box); return {front,back,box,status};
+}
+
+async function renderStudy() {
+  const view = shell('Đọc/nghe mở rộng','Chọn bài dễ hiểu; nếu phải tra quá nhiều từ, giảm level. Skim lấy ý chính, scan tìm thông tin; không tính điểm thi.');
+  const skill = select([['reading','Đọc'],['listening','Nghe']]), level = select([['1','Level 1'],['2','Level 2'],['3','Level 3'],['4','Level 4'],['5','Level 5']]);
+  level.value = '3'; const list = el('div',undefined,'grid');
+  view.append(field('Kỹ năng',skill),field('Độ khó tối đa',level),list);
+  let loadVersion = 0;
+  async function load() {
+    const version = ++loadVersion, data = await api(`/study?exam=${profile.exam}&skill=${skill.value}&level=${level.value}`);
+    if (!view.isConnected || version !== loadVersion) return;
+    list.replaceChildren();
+    for (const item of data.items) {
+      const card = el('section',undefined,'card'); card.append(el('h3',item.title),el('p',`${skillNames[item.skill]} · Level ${item.level}${item.id.startsWith('extensive-') ? ' · Tiếng Anh chung' : ''}`),button('Mở bài',() => openStudy(item))); list.append(card);
+    }
+    if (!data.items.length) list.append(el('p','Chưa có bài ở level này.'));
+  }
+  skill.addEventListener('change',() => { void load().catch(showError); }); level.addEventListener('change',() => { void load().catch(showError); }); await load();
+}
+
+function openStudy(item) {
+  const view = shell(item.title,'Đọc/nghe để hiểu ý chính. Bắt đầu phiên, hoàn thành bài rồi ghi nhận thời gian.');
+  const mode = select(item.skill === 'reading' ? [['extensive','Đọc mở rộng'],['skim','Skimming · 60 giây'],['scan','Scanning · 30 giây']] : [['extensive','Nghe mở rộng']]);
+  const status = el('p'), body = el('div'); body.hidden = true;
+  const lookup = addPhraseCard(body,'','',item.id,'Tra từ hoặc lưu cụm trong bài');
+  let session, started, timer, active = false;
+  async function lookupWord(word) {
+    lookup.box.open = true; lookup.front.value = word;
+    const data = await api(`/vocab?exam=${profile.exam}&q=${encodeURIComponent(word)}`);
+    if (!view.isConnected) return;
+    const entry = data.words.find(w => w.word.toLowerCase() === word.toLowerCase());
+    if (entry) {
+      lookup.back.value = entry.meaning_vi;
+      await api('/srs','POST',{word:entry.word,context:entry.example,source_item:item.id});
+      if (view.isConnected) lookup.status.textContent = `${entry.meaning_vi} · ${entry.example} · Đã thêm SRS.`;
+    } else { lookup.back.value = ''; lookup.status.textContent = 'Chưa có nghĩa trong kho. Nhập nghĩa đã xác minh rồi lưu cụm.'; }
+  }
+  for (const passage of item.passages || []) {
+    const text = el('p',undefined,'passage');
+    for (const token of passage.text.split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/u)) {
+      if (/^[A-Za-z]/u.test(token)) { const word = el('span',token,'study-word'); word.tabIndex = 0; word.setAttribute('role','button'); word.addEventListener('click',() => { void lookupWord(token).catch(showError); }); word.addEventListener('keydown',event => { if (event.key === 'Enter') { event.preventDefault(); void lookupWord(token).catch(showError); } }); text.append(word); }
+      else text.append(document.createTextNode(token));
+    }
+    body.append(text);
+  }
+  if (item.audio_script?.length) body.append(button('Nghe bài',() => speak(item.audio_script),true),details('Transcript để đối chiếu',item.audio_script.map(l => l.text).join('\n')));
+  const response = el('textarea'); response.rows = 3; response.placeholder = 'Một câu tóm tắt ý chính, hoặc thông tin bạn tìm được…'; body.append(field('Ghi nhớ sau khi đọc/nghe',response));
+  const finish = button('Hoàn thành và lưu thời gian',async () => {
+    if (!session) return;
+    const result = await api(`/study/${session.id}/finish`,'POST',{seconds:Math.floor((performance.now()-started)/1000)});
+    active = false; clearInterval(timer); stopAudio(); finish.disabled = true; finish.dataset.keepDisabled = 'true';
+    status.textContent = `Đã lưu ${result.seconds} giây · ${result.words} từ · ${Math.round(result.wpm)} từ/phút (ước tính theo toàn bài).`;
+  });
+  finish.disabled = true;
+  const start = button('Bắt đầu phiên',async () => {
+    session = await api('/study','POST',{item_id:item.id,mode:mode.value});
+    if (!view.isConnected) return;
+    started = performance.now(); active = true; body.hidden = false; mode.disabled = true; start.disabled = true; start.dataset.keepDisabled = 'true'; finish.disabled = false;
+    const limit = mode.value === 'skim' ? 60 : mode.value === 'scan' ? 30 : 0;
+    status.textContent = limit ? `Còn ${limit} giây; ${mode.value === 'skim' ? 'tìm ý chính' : 'chọn một tên/số/ngày trong bài để định vị'}.` : 'Đang học…';
+    timer = setInterval(() => {
+      const elapsed = Math.floor((performance.now()-started)/1000);
+      status.textContent = limit ? `Còn ${Math.max(0,limit-elapsed)} giây` : `Đã học ${clock(elapsed)}`;
+      if (limit && elapsed >= limit) { clearInterval(timer); body.querySelectorAll('.passage').forEach(p => { p.hidden = true; }); status.textContent = 'Hết giờ. Ghi ý chính/thông tin tìm được rồi hoàn thành.'; }
+    },1000);
+  });
+  view.prepend(field('Chế độ',mode),start,status); view.append(body,finish,button('← Chọn bài',renderStudy,true));
+  const leave = event => { if (active) { event.preventDefault(); event.returnValue = ''; } }; window.addEventListener('beforeunload',leave);
+  cleanups.push(() => { clearInterval(timer); window.removeEventListener('beforeunload',leave); });
+}
+
+function progressChart(title, points, unit) {
+  const box = el('section',undefined,'card'); box.append(el('h2',title));
+  if (!points.length) { box.append(el('p','Chưa có dữ liệu.','muted')); return box; }
+  const list = el('div',undefined,'progress-chart'), max = Math.max(1,...points.map(p => p.value));
+  for (const point of points) {
+    const row = el('div',undefined,'chart-row'), bar = el('span',undefined,'chart-bar'); bar.style.width = `${Math.max(1,point.value/max*100)}%`;
+    const track = el('span',undefined,'chart-track'); track.append(bar);
+    row.append(el('span',point.label),track,el('strong',`${point.value} ${unit}`)); list.append(row);
+  }
+  box.append(list); return box;
 }
 
 async function renderPracticeList() {
@@ -284,9 +385,12 @@ function renderAttempt(attempt) {
   const audioLines = [...(item.audio_script || [])];
   if (item.options_audio_only) audioLines.splice(0,audioLines.length,...practiceAudio(item));
   const view = shell(item.title,`${item.exam.toUpperCase()} · ${item.section} · ${item.questions.length} câu`);
+  if (!result && item.skill === 'reading') addCountdown(view,item.exam === 'ielts' ? 1200 : item.questions.length * 60,'Định mức đọc');
+  if (!result && item.skill === 'listening') view.append(el('p','Trước khi nghe: đọc câu hỏi, dự đoán loại thông tin (tên, số, thời gian, lý do) và chú ý câu tự sửa.','card'));
   view.append(button('← Chọn phần khác',() => navigate('practice'),true));
   if (item.context) view.append(el('p',item.context,'passage'));
-  if (item.image_description) view.append(el('p',`Mô tả tranh: ${item.image_description}`,'passage'));
+  if (item.image) appendImage(view,item.image);
+  if (item.image_description && (!item.image || result)) view.append(el('p',`Mô tả tranh: ${item.image_description}`,'passage'));
   if (item.graphic) view.append(el('pre',item.graphic,'passage'));
   if (audioLines.length) {
     const audio = el('div',undefined,'audio');
@@ -336,7 +440,8 @@ function renderAttempt(attempt) {
         box.append(el('strong',`${feedback.correct ? '✓ Đúng' : 'Cần xem lại'} · Đáp án: ${feedback.answer}`),el('p',feedback.explanation_vi));
         if (feedback.evidence) box.append(el('p',`Bằng chứng: ${feedback.evidence}`));
         if (feedback.trap_vi) box.append(el('p',`Lưu ý: ${feedback.trap_vi}`));
-        if (feedback.selected_evidence) box.append(el('p',`Bạn đã chọn: ${feedback.selected_evidence} · ${feedback.evidence_match ? 'khớp bằng chứng' : 'cần đối chiếu lại'}`));
+        if (feedback.selected_evidence) box.append(el('p',`Bạn đã chọn: ${feedback.selected_evidence} · ${feedback.evidence_match ? `khớp bằng chứng · ${feedback.correct ? 'định vị và hiểu đúng' : 'đã định vị; kiểm tra cách hiểu/paraphrase'}` : 'cần luyện định vị thông tin'}`));
+        if (feedback.evidence) addPhraseCard(box,question.prompt || '',feedback.evidence,item.id,'Đối chiếu câu hỏi ↔ bằng chứng; chọn cụm tương đương để ôn');
         field.append(box);
       }
     }
@@ -360,6 +465,7 @@ function renderAttempt(attempt) {
   if (result) {
     const summary = el('section',undefined,'card hero');
     summary.append(el('p','Hoàn thành bài luyện','eyebrow'),el('h2',`${result.correct}/${result.total} câu trả lời đúng`),el('p',`Điểm quy đổi tham khảo: ${result.score.value}`),el('small',result.score.note_vi));
+    if (result.reading_wpm != null) summary.append(el('p',`${Math.round(result.reading_wpm)} từ/phút · gồm thời gian trả lời câu hỏi`));
     view.append(summary);
   }
   view.append(form);
@@ -382,7 +488,10 @@ async function renderLessons() {
   if (!view.isConnected) return;
   for (const lesson of lessons) {
     const details = el('details',undefined,'card');
-    details.append(el('summary',lesson.title),el('div',lesson.body_md,'lesson')); view.append(details);
+    const body = el('div',undefined,'lesson');
+    if (lesson.body_html) body.innerHTML = lesson.body_html; // Server escapes raw HTML and blocks active/remote image URLs.
+    else body.textContent = lesson.body_md;
+    details.append(el('summary',lesson.title),body); view.append(details);
   }
   if (!lessons.length) view.append(el('p','Bài học đang được bổ sung.','empty'));
 }
@@ -515,7 +624,7 @@ function recorder(view, transcript, duration, limit = 0) {
   box.append(option,el('p',Recognition ? 'Transcript tự động có thể sai. Chấm offline dùng văn bản, không phân tích phát âm.' : 'Trình duyệt chưa có nhận dạng giọng nói; nhập transcript sau khi nghe lại.','footnote'));
   const actions = el('div',undefined,'actions'); actions.append(startButton,stopButton); box.append(actions,status,player,download); view.append(box);
   cleanups.push(() => { live = false; stop(); player.pause(); if (url) URL.revokeObjectURL(url); });
-  return {stop,isRecording:() => !!started};
+  return {stop,isRecording:() => !!started,position:() => player.currentTime};
 }
 
 function addListeningReview(view, item) {
@@ -532,7 +641,12 @@ function addListeningReview(view, item) {
   const transcript = el('textarea'); transcript.rows = 2;
   const duration = el('input'); duration.type = 'number'; duration.min = 1; duration.max = 14400;
   box.append(el('h3','Nhại lại câu vừa nghe'),field('Transcript (tùy chọn)',transcript),field('Thời lượng ghi (giây)',duration));
-  view.append(box); recorder(box,transcript,duration);
+    view.append(box); recorder(box,transcript,duration);
+    const shadowResult = el('div');
+    box.append(button('Đối chiếu shadowing',async () => {
+      const data = await api('/dictation','POST',{item_id:item.id,line_index:Number(line.value),text:transcript.value});
+      if (box.isConnected) shadowResult.replaceChildren(renderDiff(data));
+    },true),el('small','So khớp transcript nhận dạng/tự nhập; không đo trực tiếp âm vị, trọng âm hay ngữ điệu.'),shadowResult);
 }
 
 async function renderCards() {
@@ -584,13 +698,18 @@ function questionField(question, name, value = '', disabled = false, hideOptions
 }
 
 function appendContext(view, item) {
+  if (item.image) appendImage(view,item.image);
   if (item.context) view.append(el('p',item.context,'passage'));
-  if (item.image_description) view.append(el('p',`Mô tả tranh: ${item.image_description}`,'passage'));
+  if (item.image_description && !item.image) view.append(el('p',`Mô tả tranh: ${item.image_description}`,'passage'));
   if (item.graphic) view.append(el('pre',item.graphic,'passage'));
   for (const passage of item.passages || []) {
     if (passage.label) view.append(el('h3',passage.label));
     view.append(el('div',passage.text,'passage'));
   }
+}
+
+function appendImage(view, filename) {
+  const image = el('img'); image.src = `/api/assets/${encodeURIComponent(filename)}`; image.alt = 'Tranh minh họa cho câu hỏi'; image.className = 'task-image'; view.append(image);
 }
 
 async function renderErrors() {
@@ -735,7 +854,7 @@ function renderTest(data) {
     window.addEventListener('beforeunload',leave);
     cleanups.push(() => { closed = true; if (pendingSave === flush) pendingSave = null; window.removeEventListener('beforeunload',leave); });
   }
-  function disableAnswers(value) { for (const input of form.querySelectorAll('input,textarea,button')) input.disabled = value; }
+  function disableAnswers(value) { for (const input of form.querySelectorAll('input,textarea,button')) input.disabled = value || input.dataset.keepDisabled === 'true' || input.closest('[data-section-locked="true"]') != null; }
   async function finish(expired = false) {
     if (closed || submitting) return;
     submitting = true; disableAnswers(true); stopAudio();
@@ -762,6 +881,7 @@ function renderTest(data) {
   let number = 0;
   for (const item of data.items) {
     const section = el('section',undefined,'card test-item');
+    section.dataset.skill = item.skill;
     section.append(el('h2',`${skillNames[item.skill]} · ${item.section} · ${item.title}`)); appendContext(section,item);
     if (item.skill === 'listening') {
       if (result) section.append(button('Nghe lại',() => speak(practiceAudio(item)),true));
@@ -808,10 +928,23 @@ function renderTest(data) {
     addReflection(view,{attempt_id:data.attempt_id});
     view.append(button('← Chọn bài thi',() => navigate('tests'),true)); return;
   }
+  const windows = data.section_windows || [];
+  const windowKey = now => windows.filter(w => now >= w.starts_at && now < w.deadline).map(w => w.skill).join(',');
+  const initialWindow = windowKey(data.server_now); let transitioning = false;
   function tick() {
     if (closed) return;
     const remaining = remainingTime(data.deadline,data.server_now,startedAt);
-    timer.textContent = `Còn ${clock(remaining)}`;
+    const now = data.deadline - remaining, current = windows.find(w => now >= w.starts_at && now < w.deadline);
+    timer.textContent = current ? `${skillNames[current.skill]} còn ${clock(current.deadline-now)} · Tổng ${clock(remaining)}` : `Còn ${clock(remaining)}`;
+    for (const section of form.querySelectorAll('.test-item')) {
+      const window = windows.find(w => w.skill === section.dataset.skill), locked = !!window && (now < window.starts_at || now >= window.deadline);
+      section.dataset.sectionLocked = String(locked); section.hidden = locked;
+      for (const input of section.querySelectorAll('input,textarea,button')) input.disabled = locked || submitting || input.dataset.keepDisabled === 'true';
+    }
+    if (remaining && windowKey(now) !== initialWindow && !transitioning) {
+      transitioning = true; stopAudio(); status.textContent = 'Đang chuyển phần; phần trước đã khóa theo đồng hồ server.';
+      void saver.flush().then(() => openTest(data.attempt_id)).catch(error => { transitioning = false; showError(error); });
+    }
     timer.className = remaining < 60 ? 'deadline-warning' : '';
     if (!remaining) {
       disableAnswers(true); stopAudio();
@@ -834,20 +967,42 @@ async function renderTasks(skill, diagnostic = false) {
   const grid = el('div',undefined,'grid');
   for (const task of data.tasks) {
     const card = el('section',undefined,'card');
-    card.append(el('small',task.section),el('h3',task.title),el('p',task.topic || '', 'muted'),button('Mở đề',() => renderTaskEditor(task,null,mode.checked))); grid.append(card);
+    card.append(el('small',task.shared ? 'Phát âm tiếng Anh chung · không dùng chẩn đoán' : task.section),el('h3',task.title),el('p',task.topic || '', 'muted'),button('Mở đề',() => renderTaskEditor(task,null,task.shared ? false : mode.checked))); grid.append(card);
   }
   view.append(grid,el('h2','Bài đã nộp','section-header'));
   for (const submission of history.submissions.filter(s => s.exam === profile.exam && s.skill === skill)) {
     const row = el('div',undefined,'row');
     row.append(el('span',`${submission.section} · ${submission.created_at}${submission.parent_id ? ' · Bản sửa' : ''}`),button(`Xem bài #${submission.id}`,() => openSubmission(submission.id),true)); view.append(row);
   }
+  if (skill === 'speaking') {
+    const recent = history.submissions.filter(s => s.exam === profile.exam && s.skill === skill).slice().reverse();
+    const byTask = new Map(); for (const s of recent) { if (!byTask.has(s.task_id)) byTask.set(s.task_id,[]); byTask.get(s.task_id).push(s); }
+    for (const [taskId,rounds] of byTask) if (rounds.length >= 2) {
+      view.append(progressChart(`Cùng chủ đề ${taskId} · tốc độ`,rounds.map(s => ({label:`#${s.id} · ${s.metrics.duration_sec}s`,value:Math.round(s.metrics.wpm)})),'từ/phút'),progressChart('Từ đệm trong các lượt (không đo khoảng dừng)',rounds.map(s => ({label:`#${s.id}`,value:s.metrics.fillers})),'lần'));
+    }
+  }
+}
+
+function genreParts(task) {
+  if (task.section === 'task1_academic') return ['Mở bài: diễn đạt lại dữ liệu','Overview: hai xu hướng/đặc điểm nổi bật','Chi tiết 1: so sánh kèm số liệu','Chi tiết 2: đối chiếu nhóm còn lại'];
+  if (task.section.includes('email')) return ['Lời chào và mục đích','Trả lời từng yêu cầu + chi tiết','Hành động tiếp theo và lời kết'];
+  if (task.section.includes('picture')) return ['Chủ thể + hành động + địa điểm; dùng đủ từ khóa'];
+  return ['Mở bài: chủ đề và lập trường','Luận điểm 1 → lý do → ví dụ','Luận điểm 2/ý đối lập → bằng chứng','Kết luận: tổng hợp, không thêm ý mới'];
+}
+
+function structuredModel(task, sample) {
+  const box = el('details',undefined,'card'); box.append(el('summary',`Phân tích bài mẫu ${sample.score}`),el('p','Màu phân biệt các đoạn; nhãn chức năng là gợi ý để tự đối chiếu với nội dung.','footnote'));
+  const parts = genreParts(task), paragraphs = sample.text.split(/\n\s*\n/u);
+  paragraphs.forEach((paragraph,i) => { const part = el('div',undefined,'model-part'); part.append(el('strong',parts[Math.min(i,parts.length-1)]),el('p',paragraph)); box.append(part); });
+  box.append(el('p',sample.comment_vi)); return box;
 }
 
 function renderTaskEditor(task, parent = null, diagnostic = false) {
   page = task.skill;
   const view = shell(task.title,`${task.exam.toUpperCase()} · ${skillNames[task.skill]} · ${parent ? 'Sửa bài đã nộp' : diagnostic ? 'Chẩn đoán đầu vào' : 'Thực hành'}`);
   view.append(button('← Chọn đề',() => renderTasks(task.skill,diagnostic),true),el('div',task.prompt,'passage'));
-  if (task.data) view.append(el('pre',task.data,'passage'));
+  if (task.image) appendImage(view,task.image);
+  if (task.data && !(task.image && ['w_picture','s_describe_picture'].includes(task.section))) view.append(el('pre',task.data,'passage'));
   if (task.questions?.length) for (const question of task.questions) view.append(el('p',question));
   if (task.keywords?.length) view.append(el('p',`Từ gợi ý: ${task.keywords.join(' · ')}`));
   if (task.outline_vi) view.append(details('Gợi ý lập dàn ý',task.outline_vi));
@@ -862,12 +1017,26 @@ function renderTaskEditor(task, parent = null, diagnostic = false) {
   text.addEventListener('input',updateCount); updateCount();
   const outline = el('textarea'); outline.rows = 3; outline.placeholder = 'Ý chính → lý do → ví dụ';
   form.append(field('Dàn ý riêng (không chấm, không lưu)',outline),field(task.skill === 'speaking' ? 'Transcript có thể chỉnh sửa' : 'Bài làm',text),counter,field('Thời lượng thực hành (giây)',duration));
+  if (task.skill === 'writing') {
+    const scaffold = el('details',undefined,'card'); scaffold.append(el('summary','Điền khung trước khi viết độc lập'));
+    const parts = genreParts(task), fields = parts.map(label => { const input = el('textarea'); input.rows = 2; scaffold.append(field(label,input)); return input; });
+    scaffold.append(button('Chuyển khung thành dàn ý',() => { outline.value = fields.map((input,i) => `${parts[i]}: ${input.value}`).join('\n'); },true)); form.prepend(scaffold);
+    if (!diagnostic) {
+      const models = el('div'); const learn = button('Học theo mẫu trước khi viết',async () => {
+        const data = await api(`/tasks/${task.id}/model`); if (!view.isConnected) return;
+        models.replaceChildren(el('p',data.note_vi),...data.samples.map(sample => structuredModel(task,sample)));
+      },true); form.prepend(learn,models);
+    }
+    addCountdown(form,300,'Lập dàn ý');
+  }
+  const selfReview = el('textarea'); selfReview.rows = 2; selfReview.maxLength = 2000; selfReview.value = parent?.heuristic?.self_review || '';
   let capture;
   if (task.skill === 'speaking') {
     if (task.prep_seconds) addCountdown(form,task.prep_seconds,'Chuẩn bị');
     const limit = select([['0','Tự dừng'],['120','Lượt 1 · 2 phút'],['90','Lượt 2 · 90 giây'],['60','Lượt 3 · 1 phút'],...(task.response_seconds ? [[String(task.response_seconds),`Theo đề · ${task.response_seconds} giây`]] : [])]);
     form.append(field('Lặp cùng chủ đề: chọn giới hạn rồi ghi từng lượt',limit));
     capture = recorder(form,text,duration,() => Number(limit.value));
+    form.append(field('Tự nghe: đánh dấu thời điểm ngập ngừng/âm cuối và cách sửa',selfReview),button('Đánh dấu thời điểm đang nghe',() => { selfReview.value += `${selfReview.value ? '\n' : ''}${clock(capture.position())}: `; selfReview.focus(); },true));
     form.append(el('p','Mỗi lượt nói có thể nộp thành một phiên bản mới để so sánh WPM và từ đệm. Tải bản ghi trước khi nộp.','footnote'));
   } else {
     addCountdown(form,(task.time_minutes || 20) * 60,'Thời gian viết');
@@ -883,7 +1052,7 @@ function renderTaskEditor(task, parent = null, diagnostic = false) {
     if (new TextEncoder().encode(text.value).length > 30000) { showError(new Error('Bài làm vượt giới hạn 30000 byte.')); return; }
     submit.disabled = true;
     try {
-      const result = await api('/submissions','POST',{task_id:task.id,text:text.value,duration_sec:duration.value ? Number(duration.value) : undefined,parent_id:parent?.id,diagnostic});
+      const result = await api('/submissions','POST',{task_id:task.id,text:text.value,duration_sec:duration.value ? Number(duration.value) : undefined,parent_id:parent?.id,diagnostic,self_review:selfReview.value});
       if (view.isConnected) await renderSubmission(result);
     } catch (error) { showError(error); } finally { submit.disabled = false; }
   });
@@ -945,7 +1114,12 @@ async function renderSubmission(data) {
     if (data.task.skill === 'speaking') box.append(el('p',`Từ/phút: ${Math.round(comparison.before_metrics.wpm)} → ${Math.round(metrics.wpm)} · Từ đệm: ${comparison.before_metrics.fillers} → ${metrics.fillers}`));
     view.append(box);
   }
-  for (const sample of data.samples || []) view.append(details(`Bài mẫu ${sample.score}`,`${sample.text}\n\n${sample.comment_vi}`));
+  if (heuristic.self_review) view.append(details('Tự nhận xét trước khi xem phản hồi',heuristic.self_review));
+  for (const sample of data.samples || []) view.append(data.task.skill === 'writing' ? structuredModel(data.task,sample) : details(`Bài mẫu ${sample.score}`,`${sample.text}\n\n${sample.comment_vi}`));
+  if (data.task.skill === 'speaking' && data.samples?.length) {
+    const gap = el('section',undefined,'grid card'); gap.append(details('Lời mình nói',data.text),details('Đối chiếu bài mẫu; chọn cụm để nói lại',data.samples[0].text)); view.append(gap);
+  }
+  for (const phrase of data.task.useful_language || []) addPhraseCard(view,phrase,'',undefined,`Ôn cụm: ${phrase}`);
   view.append(button('Sửa bài & nộp phiên bản tiếp theo',() => renderTaskEditor(data.task,data)),button('← Danh sách đề',() => renderTasks(data.task.skill),true));
   addReflection(view,{submission_id:data.id});
   await addAiGrading(view,data);

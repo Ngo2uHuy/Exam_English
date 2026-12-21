@@ -49,12 +49,12 @@ fn select_exact<'a>(items: &[&'a Item], target: usize) -> Option<Vec<&'a Item>> 
             continue;
         }
         for sum in (n..=target).rev() {
-            if paths[sum].is_none() {
-                if let Some(p) = &paths[sum - n] {
-                    let mut next = p.clone();
-                    next.push(idx);
-                    paths[sum] = Some(next)
-                }
+            if paths[sum].is_none()
+                && let Some(p) = &paths[sum - n]
+            {
+                let mut next = p.clone();
+                next.push(idx);
+                paths[sum] = Some(next)
             }
         }
     }
@@ -82,7 +82,11 @@ fn select_items<'a>(s: &'a AppState, i: &Start) -> Result<Vec<&'a Item>, ApiErro
         )?);
         return Ok(items);
     }
-    let mut available: Vec<_> = s.library.items_in(i.exam, Some(i.skill), None).collect();
+    let mut available: Vec<_> = s
+        .library
+        .items_in(i.exam, Some(i.skill), None)
+        .filter(|item| !item.id.starts_with("extensive-"))
+        .collect();
     available.shuffle(&mut rand::rng());
     if i.mode == "full" {
         if i.exam == Exam::Ielts {
@@ -164,12 +168,12 @@ fn public_item(item: &Item, reveal: bool) -> Value {
     let mut v = content::item_public(item);
     if !reveal {
         v["audio_script"] = json!([]);
-        if item.options_audio_only {
-            if let Some(qs) = v["questions"].as_array_mut() {
-                for q in qs {
-                    q["prompt"] = json!("");
-                    q["options"] = json!([]);
-                }
+        if item.options_audio_only
+            && let Some(qs) = v["questions"].as_array_mut()
+        {
+            for q in qs {
+                q["prompt"] = json!("");
+                q["options"] = json!([]);
             }
         }
     }
@@ -234,8 +238,54 @@ struct Record {
     kind: String,
     duration: i64,
 }
+// Combined full mocks have a fixed listening window followed by reading.
+// Derive windows from persisted timestamps so reloads cannot reset either clock.
+fn section_window(r: &Record, skill: Skill) -> (i64, i64) {
+    let start = r.deadline - r.duration;
+    if r.kind != "mock_full" || r.skill != Skill::General {
+        return (start, r.deadline);
+    }
+    let split = start + if r.exam == Exam::Toeic { 2700 } else { 2400 };
+    if skill == Skill::Listening {
+        (start, split)
+    } else {
+        (split, r.deadline)
+    }
+}
+fn active_answers(
+    s: &AppState,
+    r: &Record,
+    input: &Answers,
+    now: i64,
+) -> Result<Answers, ApiError> {
+    validate(s, r, input)?;
+    let mut result = r.draft.clone();
+    for id in &r.ids {
+        let item = s.library.item(id).ok_or_else(ApiError::not_found)?;
+        let (start, end) = section_window(r, item.skill);
+        if now >= start
+            && now < end
+            && let Some(answers) = input.get(id)
+        {
+            result.insert(id.clone(), answers.clone());
+        }
+        // Keep the saved snapshot for locked sections. Late/out-of-order network
+        // requests must not overwrite answers after their section deadline.
+    }
+    Ok(result)
+}
 fn record(c: &rusqlite::Connection, u: i64, id: i64) -> Result<Record, ApiError> {
-    let row:Option<(String,Option<String>,i64,String,String,String,String,i64)>=c.query_row("SELECT items_json,score_json,deadline,draft_json,exam,skill,kind,duration_sec FROM attempts WHERE id=?1 AND user_id=?2 AND kind IN ('mock_mini','mock_full','diagnostic')",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?))).optional()?;
+    type AttemptRecord = (
+        String,
+        Option<String>,
+        i64,
+        String,
+        String,
+        String,
+        String,
+        i64,
+    );
+    let row:Option<AttemptRecord>=c.query_row("SELECT items_json,score_json,deadline,draft_json,exam,skill,kind,duration_sec FROM attempts WHERE id=?1 AND user_id=?2 AND kind IN ('mock_mini','mock_full','diagnostic')",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?))).optional()?;
     let (ids, score, deadline, draft, exam, skill, kind, duration) =
         row.ok_or_else(ApiError::not_found)?;
     Ok(Record {
@@ -277,7 +327,15 @@ fn view(s: &AppState, u: i64, id: i64) -> Result<Json<Value>, ApiError> {
         st.query_map([id], |r| r.get::<_, String>(0))?
             .collect::<Result<Vec<_>, _>>()?
     };
-    let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"deadline":r.deadline,"server_now":chrono::Utc::now().timestamp(),"duration_sec":r.duration,"answers":r.draft,"audio_claimed":claimed,"items":r.ids.iter().filter_map(|id|s.library.item(id)).map(|it|public_item(it,r.score.is_some())).collect::<Vec<_>>(),"result":r.score});
+    let windows: Vec<_> = [Skill::Listening, Skill::Reading]
+        .into_iter()
+        .filter(|skill| r.skill == Skill::General || r.skill == *skill)
+        .map(|skill| {
+            let (start, end) = section_window(&r, skill);
+            json!({"skill":skill,"starts_at":start,"deadline":end})
+        })
+        .collect();
+    let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"deadline":r.deadline,"server_now":chrono::Utc::now().timestamp(),"duration_sec":r.duration,"section_windows":windows,"answers":r.draft,"audio_claimed":claimed,"items":r.ids.iter().filter_map(|id|s.library.item(id)).map(|it|public_item(it,r.score.is_some())).collect::<Vec<_>>(),"result":r.score});
     tx.commit()?;
     Ok(Json(result))
 }
@@ -303,13 +361,15 @@ async fn draft(
             "Bài thi đã hết giờ hoặc đã nộp".into(),
         ));
     }
-    validate(&s, &r, &i.answers)?;
+    let answers = active_answers(&s, &r, &i.answers, chrono::Utc::now().timestamp())?;
     tx.execute(
         "UPDATE attempts SET draft_json=?1 WHERE id=?2 AND user_id=?3",
-        params![json!(i.answers).to_string(), id, u],
+        params![json!(answers).to_string(), id, u],
     )?;
     tx.commit()?;
-    Ok(Json(json!({"saved":true,"deadline":r.deadline})))
+    Ok(Json(
+        json!({"saved":true,"deadline":r.deadline,"answers":answers}),
+    ))
 }
 #[derive(Deserialize)]
 struct Audio {
@@ -333,6 +393,14 @@ async fn audio(
     let it = s.library.item(&i.item_id).ok_or_else(ApiError::not_found)?;
     if it.skill != Skill::Listening {
         return Err(ApiError::bad_request("Item không có audio"));
+    }
+    let (start, end) = section_window(&r, it.skill);
+    let now = chrono::Utc::now().timestamp();
+    if now < start || now >= end {
+        return Err(ApiError(
+            StatusCode::CONFLICT,
+            "Phần Nghe đang khóa hoặc đã hết giờ".into(),
+        ));
     }
     if tx.execute(
         "INSERT OR IGNORE INTO audio_claims(attempt_id,item_id) VALUES(?1,?2)",
@@ -362,9 +430,12 @@ async fn submit(
         return Ok(Json(score));
     }
     let expired = chrono::Utc::now().timestamp() >= r.deadline;
-    let answers = if expired { &r.draft } else { &i.answers };
-    validate(&s, &r, answers)?;
-    let result = finish(&s, &tx, u, id, &r, answers, expired)?;
+    let answers = if expired {
+        r.draft.clone()
+    } else {
+        active_answers(&s, &r, &i.answers, chrono::Utc::now().timestamp())?
+    };
+    let result = finish(&s, &tx, u, id, &r, &answers, expired)?;
     tx.commit()?;
     Ok(Json(result))
 }
@@ -460,5 +531,27 @@ mod tests {
                 it.questions.len()
             );
         }
+    }
+    #[test]
+    fn combined_full_section_boundaries_survive_reload() {
+        let mut record = Record {
+            ids: vec![],
+            score: None,
+            deadline: 17200,
+            draft: Answers::new(),
+            exam: Exam::Toeic,
+            skill: Skill::General,
+            kind: "mock_full".into(),
+            duration: 7200,
+        };
+        assert_eq!(section_window(&record, Skill::Listening), (10000, 12700));
+        assert_eq!(section_window(&record, Skill::Reading), (12700, 17200));
+        record.exam = Exam::Ielts;
+        record.duration = 6000;
+        record.deadline = 16000;
+        assert_eq!(section_window(&record, Skill::Listening), (10000, 12400));
+        assert_eq!(section_window(&record, Skill::Reading), (12400, 16000));
+        record.kind = "mock_mini".into();
+        assert_eq!(section_window(&record, Skill::Reading), (10000, 16000));
     }
 }

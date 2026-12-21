@@ -91,6 +91,7 @@ impl IntoResponse for ApiError {
 
 pub fn router(state: AppState) -> Router {
     Router::new()
+        .route("/api/assets/{filename}", get(asset))
         .route(
             "/",
             get(|| async { Html(include_str!("../static/index.html")) }),
@@ -133,6 +134,50 @@ pub fn router(state: AppState) -> Router {
         .layer(DefaultBodyLimit::max(64 * 1024))
         .layer(middleware::from_fn(security))
         .with_state(state)
+}
+
+async fn asset(
+    State(state): State<AppState>,
+    _user: CurrentUser,
+    Path(filename): Path<String>,
+) -> Result<Response, ApiError> {
+    let mime = if filename.ends_with(".png") {
+        "image/png"
+    } else if filename.ends_with(".jpg") || filename.ends_with(".jpeg") {
+        "image/jpeg"
+    } else if filename.ends_with(".webp") {
+        "image/webp"
+    } else {
+        return Err(ApiError::not_found());
+    };
+    if filename.len() > 120
+        || !filename
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"-_.".contains(&b))
+        || filename.starts_with('.')
+    {
+        return Err(ApiError::not_found());
+    }
+    let root = tokio::fs::canonicalize(state.config.content_dir.join("assets"))
+        .await
+        .map_err(|_| ApiError::not_found())?;
+    let path = tokio::fs::canonicalize(root.join(&filename))
+        .await
+        .map_err(|_| ApiError::not_found())?;
+    if !path.starts_with(&root) {
+        return Err(ApiError::not_found());
+    }
+    let bytes = tokio::fs::read(path)
+        .await
+        .map_err(|_| ApiError::not_found())?;
+    Ok((
+        [
+            (header::CONTENT_TYPE, mime),
+            (header::CACHE_CONTROL, "private, max-age=3600"),
+        ],
+        bytes,
+    )
+        .into_response())
 }
 
 async fn security(request: Request, next: Next) -> Response {
@@ -429,25 +474,28 @@ async fn practice_submit(
     }
     let mut correct = 0;
     let mut feedback = Vec::new();
-    if let Some(evidence) = &input.evidence {
-        if evidence.values().any(|v| v.len() > 4000)
+    if item.skill == Skill::Reading
+        && item.section != "part5"
+        && item.questions.iter().any(|q| {
+            !q.evidence.trim().is_empty()
+                && input
+                    .evidence
+                    .as_ref()
+                    .and_then(|e| e.get(&q.id))
+                    .is_none_or(|s| s.trim().is_empty())
+        })
+    {
+        return Err(ApiError::bad_request(
+            "Chọn câu làm bằng chứng cho mỗi câu hỏi trước khi xem đáp án",
+        ));
+    }
+    if let Some(evidence) = &input.evidence
+        && (evidence.values().any(|v| v.len() > 4000)
             || evidence
                 .keys()
-                .any(|id| !item.questions.iter().any(|q| &q.id == id))
-        {
-            return Err(ApiError::bad_request("Bằng chứng không hợp lệ"));
-        }
-        if item.skill == Skill::Reading
-            && item.section != "part5"
-            && item.questions.iter().any(|q| {
-                !q.evidence.trim().is_empty()
-                    && evidence.get(&q.id).is_none_or(|s| s.trim().is_empty())
-            })
-        {
-            return Err(ApiError::bad_request(
-                "Chọn câu làm bằng chứng cho mỗi câu hỏi trước khi xem đáp án",
-            ));
-        }
+                .any(|id| !item.questions.iter().any(|q| &q.id == id)))
+    {
+        return Err(ApiError::bad_request("Bằng chứng không hợp lệ"));
     }
     for question in &item.questions {
         let response = input
@@ -475,11 +523,34 @@ async fn practice_submit(
         let evidence_match = selected.map(|e| {
             let e = content::normalize_answer(e);
             let canonical = content::normalize_answer(&question.evidence);
-            !e.is_empty() && (canonical.contains(&e) || e.contains(&canonical))
+            let passage = content::normalize_answer(
+                &item
+                    .passages
+                    .iter()
+                    .map(|p| p.text.as_str())
+                    .chain(item.context.iter().map(String::as_str))
+                    .collect::<Vec<_>>()
+                    .join(" "),
+            );
+            let words = crate::learning::tokens(&e);
+            let canonical_words = crate::learning::tokens(&canonical);
+            let overlap = canonical_words.iter().filter(|w| words.contains(w)).count();
+            !e.is_empty()
+                && words.len() >= canonical_words.len().min(3)
+                && passage.contains(&e)
+                && overlap * 2 >= canonical_words.len().max(1)
         });
         feedback.push(json!({"id":question.id,"response":response,"correct":ok,"answer":question.answer_display(),"explanation_vi":question.explanation_vi,"evidence":question.evidence,"selected_evidence":selected,"evidence_match":evidence_match,"trap_vi":question.trap_vi,"skill_tag":question.skill_tag}));
     }
-    let result = json!({"attempt_id":id,"correct":correct,"total":item.questions.len(),"score":scoring::estimate(item.exam,item.skill,correct,item.questions.len()),"feedback":feedback});
+    let reading_wpm = (item.skill == Skill::Reading && seconds > 0).then(|| {
+        item.passages
+            .iter()
+            .map(|p| crate::learning::tokens(&p.text).len())
+            .sum::<usize>() as f64
+            * 60.0
+            / seconds as f64
+    });
+    let result = json!({"attempt_id":id,"correct":correct,"total":item.questions.len(),"score":scoring::estimate(item.exam,item.skill,correct,item.questions.len()),"feedback":feedback,"reading_wpm":reading_wpm});
     tx.execute("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3 WHERE id=?4 AND user_id=?5", params![item.questions.len() as i64,correct as i64,serde_json::to_string(&result)?,id,user_id])?;
     tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![user_id,db::today(),seconds.min(3600)])?;
     tx.commit()?;
@@ -509,7 +580,7 @@ async fn lessons(
     _user: CurrentUser,
     Query(query): Query<ExamQuery>,
 ) -> Json<Value> {
-    let mut lessons: Vec<_> = state.library.lessons.iter().filter(|l| l.exam.matches(query.exam)).map(|l| json!({"id":l.id,"title":l.title,"skill":l.skill,"body_md":l.body_md,"order":l.order})).collect();
+    let mut lessons: Vec<_> = state.library.lessons.iter().filter(|l| l.exam.matches(query.exam)).map(|l| json!({"id":l.id,"title":l.title,"skill":l.skill,"body_md":l.body_md,"body_html":l.body_html,"order":l.order})).collect();
     lessons.sort_by_key(|l| l["order"].as_i64().unwrap_or(0));
     Json(json!(lessons))
 }
@@ -517,6 +588,7 @@ async fn lessons(
 #[derive(Deserialize)]
 struct VocabQuery {
     exam: Exam,
+    q: Option<String>,
     #[serde(default)]
     offset: usize,
 }
@@ -530,7 +602,13 @@ async fn vocab(
         .library
         .words
         .iter()
-        .filter(|w| w.exam.matches(query.exam))
+        .filter(|w| {
+            w.exam.matches(query.exam)
+                && query
+                    .q
+                    .as_ref()
+                    .is_none_or(|q| w.word.eq_ignore_ascii_case(q.trim()))
+        })
         .collect();
     Json(
         json!({"total":words.len(),"words":words.into_iter().skip(query.offset).take(30).collect::<Vec<_>>()}),

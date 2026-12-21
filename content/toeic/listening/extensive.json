@@ -1,0 +1,544 @@
+{
+  "items": [
+    {
+      "id": "extensive-listening-01",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 1,
+      "title": "A delayed parcel",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-US",
+          "text": "Hello, this is Lena from Valley Books. I am calling about the dictionary you ordered on Tuesday. Our delivery company has found the parcel, but the label was damaged, so it did not leave the depot yesterday. We can send it again tomorrow for delivery on Friday. If you need the book sooner, I can reserve a copy at our High Street shop for collection this afternoon. Please call us before four to choose an option. There is no extra charge."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why did the parcel not leave the depot?",
+          "options": [
+            "The label was damaged",
+            "The shop closed early",
+            "The customer changed address",
+            "The book was out of stock"
+          ],
+          "answer": "A",
+          "explanation_vi": "A là nguyên nhân được nêu; B, C, D không có bằng chứng.",
+          "evidence": "the label was damaged",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-02",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 1,
+      "title": "Museum ticket reminder",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-GB",
+          "text": "Good morning. If you have booked a ticket for the railway museum today, please use the west entrance beside the old clock. The main entrance is being repaired until Thursday. Printed and digital tickets are both accepted. The guided tour starts at eleven, but the galleries open at ten. Visitors joining the tour should meet the guide near the model trains five minutes early. The café is open, although hot food will not be served before noon."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Where should tour visitors meet?",
+          "options": [
+            "At the café",
+            "Near the model trains",
+            "At the main entrance",
+            "Beside the ticket office"
+          ],
+          "answer": "B",
+          "explanation_vi": "B là điểm hẹn; A chỉ nói giờ đồ ăn, C đang sửa, D không được nêu.",
+          "evidence": "meet the guide near the model trains",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-03",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 1,
+      "title": "Train platform change",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-US",
+          "text": "Attention, passengers for the 8:40 service to Lakeford. Your train will leave from platform five, not platform two as shown on some printed timetables. The departure time has not changed. If you need step-free access, please use the lift beside the ticket barriers. Station staff will be waiting on platform five to help with luggage. We apologise for the late announcement and ask you to keep the stairway clear."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What has changed?",
+          "options": [
+            "The destination",
+            "The departure time",
+            "The platform",
+            "The ticket price"
+          ],
+          "answer": "C",
+          "explanation_vi": "C là thay đổi duy nhất; A, D không nêu, B được nói rõ là không đổi.",
+          "evidence": "leave from platform five, not platform two",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-04",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 2,
+      "title": "Library workshop booking",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-GB",
+          "text": "Hi, this is Theo at the library. You asked about our beginner photography workshop. The Saturday morning class is full, but there are places in the Tuesday evening group. Both classes cover the same material, and you can borrow a camera during the session. Please bring a memory card if you have one; the library has a few spare cards. To confirm a place, reply to the email I sent today rather than calling the front desk."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "How should a listener confirm a place?",
+          "options": [
+            "Visit on Saturday",
+            "Reply to an email",
+            "Call the front desk",
+            "Bring a camera"
+          ],
+          "answer": "B",
+          "explanation_vi": "B là cách xác nhận; A đã đầy chỗ, C bị loại, D không cần vì có máy cho mượn.",
+          "evidence": "reply to the email I sent today",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-05",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 2,
+      "title": "Garden volunteer update",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-US",
+          "text": "Hello, volunteers. Tomorrow’s tree planting will begin at nine thirty instead of nine because the soil delivery is arriving later than expected. We will still meet by the north gate. Please wear strong shoes and bring water. The council will provide gloves and tools. If rain becomes heavy, we will plant the smaller trees under the shelter first, but the event will continue. Sandwiches will be available at midday."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why is the start later?",
+          "options": [
+            "Heavy rain is forecast",
+            "The soil delivery is late",
+            "The gate is closed",
+            "The volunteers need training"
+          ],
+          "answer": "B",
+          "explanation_vi": "B là lý do; A chỉ là phương án nếu mưa, C và D không được nêu.",
+          "evidence": "soil delivery is arriving later than expected",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-06",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 2,
+      "title": "Health clinic hours",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-GB",
+          "text": "This is a message from Northside Clinic. From next Monday, our reception desk will open at eight thirty, half an hour earlier than before. Doctor appointments will still begin at nine. Patients collecting test results should use the side window, which opens at ten. Please do not come to the clinic for routine prescription renewals; you can request those through the website. If you cannot use the internet, call us after two in the afternoon."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What can patients request online?",
+          "options": [
+            "Test results",
+            "Prescription renewals",
+            "Earlier doctor appointments",
+            "A new side window"
+          ],
+          "answer": "B",
+          "explanation_vi": "B đúng; A lấy ở cửa sổ bên, C giờ khám không đổi, D không phải dịch vụ.",
+          "evidence": "request those through the website",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-07",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 3,
+      "title": "A campus shuttle",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-US",
+          "text": "Welcome to the campus shuttle. This bus goes first to the science building and then to the sports centre. The library stop is temporarily closed because of road repairs. If you are going to the library, get off at the science building and follow the blue signs for a five-minute walk. The shuttle is free for students and staff who show an ID card. Visitors can buy a day ticket from the driver."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Where should library users get off?",
+          "options": [
+            "At the science building",
+            "At the sports centre",
+            "At the closed library stop",
+            "At the main station"
+          ],
+          "answer": "A",
+          "explanation_vi": "A là hướng dẫn cụ thể; B là điểm sau đó, C đóng, D không nhắc.",
+          "evidence": "get off at the science building",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-08",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 3,
+      "title": "The community concert",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-GB",
+          "text": "Good evening, and thank you for coming to the park concert. The youth orchestra will play first, followed by the jazz trio after a short break. Please keep the path behind the stage open for performers carrying equipment. You may take photographs without flash, but recording the full concert is not permitted. A collection box near the exit supports next year’s free events. The forecast is clear, so we expect to finish outdoors at nine."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What may the audience do?",
+          "options": [
+            "Record the entire concert",
+            "Use flash photography",
+            "Take photographs without flash",
+            "Block the rear path"
+          ],
+          "answer": "C",
+          "explanation_vi": "C được cho phép; A và B bị cấm, D trái với yêu cầu giữ lối đi thông.",
+          "evidence": "take photographs without flash",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-09",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 3,
+      "title": "New recycling bins",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-US",
+          "text": "Residents of Birch Lane will receive two new recycling bins this week. The blue bin is for paper and clean cardboard; the yellow bin is for metal cans and plastic bottles. Glass still goes to the collection point outside the supermarket. Please rinse containers before placing them in a bin. The old mixed-recycling bags will be collected one final time on Friday. After that, crews will leave any such bags at the curb."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Where should residents put glass?",
+          "options": [
+            "In the blue bin",
+            "In the yellow bin",
+            "Outside the supermarket",
+            "In the old bags"
+          ],
+          "answer": "C",
+          "explanation_vi": "C đúng; A, B dành cho vật liệu khác, D sắp ngừng nhận.",
+          "evidence": "collection point outside the supermarket",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-10",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 4,
+      "title": "Water-saving notice",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-GB",
+          "text": "Hello, residents. Maintenance staff will check the water meters in this building on Wednesday between ten and noon. You do not need to stay at home because the meters are in the basement. If you have noticed a dripping tap, please report it through the building app by Tuesday evening. Repairs will be scheduled separately; the meter check itself will not interrupt your water supply. Notices with the final readings will be placed in the lobby on Thursday."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Will residents lose water during the check?",
+          "options": [
+            "Yes, all morning",
+            "Yes, for one hour",
+            "No, supply continues",
+            "Only on Thursday"
+          ],
+          "answer": "C",
+          "explanation_vi": "C được khẳng định trực tiếp; A, B, D đều trái thông báo.",
+          "evidence": "will not interrupt your water supply",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-11",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 4,
+      "title": "A lost umbrella",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-US",
+          "text": "Hi, this is the reception desk at the Green Hotel. A guest left a dark green umbrella in the breakfast room this morning. It has a wooden handle and a small silver label with the initials M.K. If it belongs to you, please come to reception with your room number. We can keep it until Sunday, after which it will go to our central lost-property office. We have not found the blue coat reported yesterday."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Which item has been found?",
+          "options": [
+            "A blue coat",
+            "A green umbrella",
+            "A silver watch",
+            "A wooden suitcase"
+          ],
+          "answer": "B",
+          "explanation_vi": "B đúng; A được nói là chưa tìm thấy, C và D không xuất hiện.",
+          "evidence": "left a dark green umbrella",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-12",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 4,
+      "title": "Morning market report",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-GB",
+          "text": "Good morning. At today’s farmers’ market, the first strawberry harvest sold out by ten. Growers say the cool spring delayed the fruit by two weeks, but its quality is excellent. More strawberries are expected next Saturday. The fish stall will close early today because its refrigeration unit needs servicing. All other stalls remain open until two. Visitors who drove here should remember that the car park closes at three for a street festival."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why will the fish stall close early?",
+          "options": [
+            "Its refrigeration needs servicing",
+            "It sold all its fruit",
+            "A festival has begun",
+            "The car park is full"
+          ],
+          "answer": "A",
+          "explanation_vi": "A đúng; B nói về dâu, C diễn ra sau, D không được nêu.",
+          "evidence": "refrigeration unit needs servicing",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-13",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 5,
+      "title": "Book club change",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-US",
+          "text": "Hello, book club members. Our meeting about The River House has moved from Thursday to Friday evening because the author can join us then by video. We will meet in the same room at seven. You can send questions in advance through the club page, but there will also be time to ask them live. Please finish only the first six chapters; we will discuss the ending next month. Tea and coffee will be available from six forty-five."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why was the meeting moved?",
+          "options": [
+            "The room is unavailable",
+            "The author can join on Friday",
+            "Members need longer to read",
+            "The club page is closed"
+          ],
+          "answer": "B",
+          "explanation_vi": "B là lý do; A, C, D không có trong lời nhắn.",
+          "evidence": "author can join us then by video",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-14",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 5,
+      "title": "Harbour safety message",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-GB",
+          "text": "Attention, ferry passengers. Strong winds are expected later this afternoon, so the final return ferry will depart at four thirty instead of five fifteen. Outbound trips this morning are running normally. If you have a ticket for the later return, staff at the pier will help change it without a fee. Please check the notice board before walking to the beach, because conditions may change again. Bicycle spaces on the ferry are limited as usual."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What should passengers with later tickets do?",
+          "options": [
+            "Pay a new fee",
+            "Speak to pier staff",
+            "Leave bicycles at home",
+            "Wait until five fifteen"
+          ],
+          "answer": "B",
+          "explanation_vi": "B là hướng dẫn; A sai vì miễn phí, C không bắt buộc, D là giờ cũ.",
+          "evidence": "staff at the pier will help change it without a fee",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-listening-15",
+      "exam": "toeic",
+      "skill": "listening",
+      "section": "part4",
+      "level": 5,
+      "title": "Evening language class",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [],
+      "audio_script": [
+        {
+          "speaker": "Narrator",
+          "voice": "en-US",
+          "text": "Hello, this is Maya from the adult learning centre. Your intermediate English class begins next Tuesday. The first session is in room twelve on the ground floor, not room twenty as printed in the old brochure. Please bring a notebook; the centre will provide reading materials. The teacher will ask everyone to introduce a place they know well, so you may prepare a few ideas, but no written homework is required. Classes finish at eight thirty."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Which room should learners use?",
+          "options": [
+            "Room twelve",
+            "Room twenty",
+            "The library",
+            "The upstairs studio"
+          ],
+          "answer": "A",
+          "explanation_vi": "A là phòng mới; B là thông tin cũ, C và D không nhắc.",
+          "evidence": "in room twelve on the ground floor",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    }
+  ]
+}

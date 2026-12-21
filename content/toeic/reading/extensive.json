@@ -1,0 +1,529 @@
+{
+  "items": [
+    {
+      "id": "extensive-reading-01",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 1,
+      "title": "The seed library",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "At the Oak Street library, visitors can borrow packets of vegetable seeds without paying a fee. They plant the seeds at home and, if the crop grows well, save a few seeds to return in autumn. Librarian Nia says the project is less about perfect gardening than about sharing practical knowledge. On Saturday mornings, volunteers explain how much sunlight each plant needs. Beginners often start with beans because they grow quickly in small containers."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What is the main purpose of the project?",
+          "options": [
+            "To sell gardening equipment",
+            "To share seeds and growing knowledge",
+            "To replace the public library",
+            "To test new vegetables"
+          ],
+          "answer": "B",
+          "explanation_vi": "B nói đúng mục tiêu chia sẻ hạt giống và kiến thức; A sai vì không bán hàng, C sai vì thư viện vẫn hoạt động, D sai vì không thử giống mới.",
+          "evidence": "sharing practical knowledge",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-02",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 1,
+      "title": "A quieter bus stop",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "The city moved the bus stop outside Hill School by forty metres. Previously, buses waited beside the main gate, where children crossed the road at the same time. The new stop has a covered shelter and a wider pavement. Parents initially worried that younger pupils would have to walk farther, but teachers now guide a small group to the shelter after classes. Traffic officers will review the arrangement at the end of the term."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why was the stop moved?",
+          "options": [
+            "To reduce conflict near the school gate",
+            "To shorten the bus route",
+            "To close the shelter",
+            "To increase parking spaces"
+          ],
+          "answer": "A",
+          "explanation_vi": "A phản ánh lý do an toàn quanh cổng; B không được nêu, C trái với việc có mái che mới, D không nhắc chỗ đỗ xe.",
+          "evidence": "children crossed the road at the same time",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-03",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 1,
+      "title": "Repair café",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "Every second Sunday, neighbours bring broken household objects to the community hall. Volunteers help diagnose problems with lamps, bicycles and small appliances. Owners do the simple repairs themselves, so they learn skills rather than receive a free replacement service. Last month, one family fixed a radio by cleaning a loose connection. Items that cannot be repaired are taken to a certified recycling centre, where useful materials can be recovered."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What do owners usually do at the café?",
+          "options": [
+            "Buy a replacement",
+            "Learn to repair their own objects",
+            "Leave objects for a week",
+            "Sell old appliances"
+          ],
+          "answer": "B",
+          "explanation_vi": "B khớp câu chủ sở hữu tự sửa; A sai vì không bán thay thế, C sai vì không nói gửi đồ, D sai vì không có hoạt động mua bán.",
+          "evidence": "Owners do the simple repairs themselves",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-04",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 2,
+      "title": "The night market map",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "Riverside Night Market is changing its layout this Friday. Food stalls will move closer to the river, while craft sellers will remain near the railway entrance. The organisers hope the change will leave a clear path for emergency vehicles through the centre. Visitors can collect a printed map at either entrance, but the online version will be updated first if heavy rain forces another change. The market opens at six as usual."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Where will craft sellers be?",
+          "options": [
+            "Beside the river",
+            "Near the railway entrance",
+            "In the emergency lane",
+            "At the town hall"
+          ],
+          "answer": "B",
+          "explanation_vi": "B là vị trí giữ nguyên; A thuộc quầy đồ ăn, C là lối xe khẩn cấp, D không xuất hiện.",
+          "evidence": "craft sellers will remain near the railway entrance",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-05",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 2,
+      "title": "A bicycle lending scheme",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "Students at Westbrook College can now borrow a bicycle for up to three days. Each bicycle has a small front basket and lights, but borrowers must bring their own helmet. The college began with twenty bicycles and plans to add more if repairs remain manageable. A maintenance team checks brakes every Monday. Students who report a fault promptly do not pay a repair charge; damage caused by careless riding is treated differently."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What must a student provide?",
+          "options": [
+            "A front basket",
+            "A helmet",
+            "Bicycle lights",
+            "Brake tools"
+          ],
+          "answer": "B",
+          "explanation_vi": "B được yêu cầu rõ; A và C đã có trên xe, D do đội bảo trì đảm nhiệm.",
+          "evidence": "borrowers must bring their own helmet",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-06",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 2,
+      "title": "Community weather station",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "A group of neighbours installed a small weather station on the roof of their shared workshop. It records rainfall and temperature every hour, sending the data to an open website. Local gardeners use the records to choose watering days, while a primary school compares seasons in science lessons. The volunteers check the instruments monthly because dust can distort measurements. They do not use the station to issue official storm warnings."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Who uses the records in school?",
+          "options": [
+            "Science pupils",
+            "Storm forecasters",
+            "Workshop electricians",
+            "Bus drivers"
+          ],
+          "answer": "A",
+          "explanation_vi": "A khớp lớp khoa học; B sai vì trạm không phát cảnh báo chính thức, C và D không được nêu.",
+          "evidence": "a primary school compares seasons in science lessons",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-07",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 3,
+      "title": "Borrowing a telescope",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "The town library has added two telescopes to its lending collection. Members attend a short safety demonstration before their first loan. Each telescope comes with a guide to bright objects visible from local parks. People should never point it at the sun, even on cloudy days. Because demand is high, loans last only four nights; books still follow the normal three-week rule. Reservations open on the first day of each month."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "How long may a member keep a telescope?",
+          "options": [
+            "One night",
+            "Four nights",
+            "Three weeks",
+            "One month"
+          ],
+          "answer": "B",
+          "explanation_vi": "B đúng; C là thời hạn mượn sách, A và D không phải thời hạn của kính.",
+          "evidence": "loans last only four nights",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-08",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 3,
+      "title": "School garden compost",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "At Parkside School, fruit peels from lunch are collected in a green container. Twice a week, older students carry the contents to a compost bin behind the garden. The science teacher asks them to mix in dry leaves, which help keep air moving through the pile. After several months, the finished compost is spread around young trees. Food containing meat is excluded because it can attract pests."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why are dry leaves added?",
+          "options": [
+            "To colour the soil",
+            "To help air circulate",
+            "To feed pests",
+            "To mark the bin"
+          ],
+          "answer": "B",
+          "explanation_vi": "B nêu đúng chức năng; A và D không có trong bài, C trái với mục tiêu tránh sâu hại.",
+          "evidence": "dry leaves, which help keep air moving",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-09",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 3,
+      "title": "A flexible workday",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "Mira works for a small design company that lets staff choose when to begin between seven and ten in the morning. Everyone must still attend the daily planning call at ten thirty. Mira starts early on days when she collects her daughter from school, and later when she has an evening client meeting. Her manager says the policy works because teams record decisions in a shared document. It does not reduce the number of hours staff work."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What makes the policy workable?",
+          "options": [
+            "A shorter workweek",
+            "A shared decision record",
+            "No client meetings",
+            "A fixed start at seven"
+          ],
+          "answer": "B",
+          "explanation_vi": "B là lý do người quản lý đưa ra; A sai vì giờ làm không giảm, C sai vì có họp khách, D trái với giờ linh hoạt.",
+          "evidence": "teams record decisions in a shared document",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-10",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 4,
+      "title": "Restoring a stream",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "A neighbourhood group cleared rubbish from a narrow stream over two weekends. They then planted native reeds along one bank to hold soil during heavy rain. The other bank was left open so maintenance workers could reach the water. Volunteers will count insects in spring as a simple sign of whether the habitat is improving. They know that one clean-up cannot solve pollution from roads upstream, so they also asked the council to inspect drains."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why was one bank left open?",
+          "options": [
+            "For maintenance access",
+            "For a car park",
+            "To increase pollution",
+            "For planting trees"
+          ],
+          "answer": "A",
+          "explanation_vi": "A là lý do trực tiếp; B và D không nói đến, C trái với mục tiêu phục hồi.",
+          "evidence": "maintenance workers could reach the water",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-11",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 4,
+      "title": "An oral history project",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "The museum invited retired factory workers to record memories of their first jobs. Interviewers prepared open questions, but allowed speakers to follow their own stories. The recordings include everyday details that payroll records rarely show, such as shared meals and the sound of machines at shift change. Staff will ask each participant to approve a transcript before it appears online. Some recordings will remain private at the speaker’s request."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What must happen before a transcript goes online?",
+          "options": [
+            "A worker must approve it",
+            "A payroll record must be found",
+            "All recordings must become public",
+            "The machines must be repaired"
+          ],
+          "answer": "A",
+          "explanation_vi": "A là điều kiện rõ; B không được yêu cầu, C sai vì có bản ghi riêng tư, D không liên quan.",
+          "evidence": "approve a transcript before it appears online",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-12",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 4,
+      "title": "The rain garden",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "A new garden beside the sports centre collects water that runs off the car park. Shallow channels carry rain into beds of plants that tolerate both wet and dry periods. During storms, the beds hold water briefly before it soaks into the ground. A sign explains that the garden is not a pond and may be dry for weeks. The centre will measure whether less water now reaches the road."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Where does water enter the garden from?",
+          "options": [
+            "The roof of a school",
+            "The car park",
+            "A permanent pond",
+            "A drinking fountain"
+          ],
+          "answer": "B",
+          "explanation_vi": "B là nguồn nước; A và D không xuất hiện, C sai vì vườn không phải ao.",
+          "evidence": "water that runs off the car park",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-13",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 5,
+      "title": "A market for imperfect fruit",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "A farm shop has introduced a shelf for fruit that is safe to eat but unusually shaped. Customers pay a lower price, and the farm avoids wasting food that supermarkets might reject for appearance. Staff place recipe cards nearby because some large pears are easier to cook than to eat raw. The shelf is restocked on harvest days, not on a fixed weekday. The farm still checks every piece for bruises and spoilage."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why is the fruit cheaper?",
+          "options": [
+            "It has unusual shapes",
+            "It is spoiled",
+            "It is imported",
+            "It is sold only on Mondays"
+          ],
+          "answer": "A",
+          "explanation_vi": "A nêu nguyên nhân; B sai vì có kiểm tra hư hỏng, C và D không có trong bài.",
+          "evidence": "fruit that is safe to eat but unusually shaped",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-14",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 5,
+      "title": "A translation club",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "At the monthly translation club, members bring a short paragraph they have written in their first language. They discuss several English versions and how each changes the tone. The group does not choose one perfect translation; its aim is to notice choices. Last week, members compared a direct request with a more polite email sentence. The organiser encourages participants to keep a notebook of useful phrases and the situations where each phrase fits."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What is the club’s main aim?",
+          "options": [
+            "To find one perfect sentence",
+            "To notice choices in tone",
+            "To test spelling only",
+            "To publish a dictionary"
+          ],
+          "answer": "B",
+          "explanation_vi": "B đúng mục tiêu; A bị phủ định trực tiếp, C quá hẹp, D không nhắc xuất bản.",
+          "evidence": "its aim is to notice choices",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-reading-15",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 5,
+      "title": "A small solar roof",
+      "topic": "everyday life",
+      "context": "Đọc/nghe để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Short text",
+          "text": "The community theatre installed solar panels above its rehearsal room. On sunny afternoons, they supply part of the electricity used for lighting and ventilation. The theatre still draws power from the grid at night, and its manager warns against claiming the building is fully independent. Students in a local engineering course will compare monthly output with weather records. The first results will be published after a full year."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What will students compare?",
+          "options": [
+            "Ticket sales and weather",
+            "Electricity output and weather",
+            "Actors and engineers",
+            "Night and day attendance"
+          ],
+          "answer": "B",
+          "explanation_vi": "B đúng; A, C, D ghép các chi tiết không liên quan hoặc không xuất hiện.",
+          "evidence": "compare monthly output with weather records",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    }
+  ]
+}

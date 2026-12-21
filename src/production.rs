@@ -18,6 +18,7 @@ pub fn routes() -> Router<AppState> {
     Router::new()
         .route("/api/tasks", get(tasks))
         .route("/api/tasks/{id}", get(task))
+        .route("/api/tasks/{id}/model", get(model))
         .route("/api/submissions", get(history).post(submit))
         .route("/api/submissions/{id}", get(get_submission))
 }
@@ -33,7 +34,7 @@ async fn tasks(
     Query(q): Query<TaskQuery>,
 ) -> Json<Value> {
     Json(
-        json!({"tasks":s.library.tasks.iter().filter(|t|t.exam==q.exam&&t.skill==q.skill&&q.section.as_ref().is_none_or(|sec|&t.section==sec)).map(content::task_public).collect::<Vec<_>>()}),
+        json!({"tasks":s.library.tasks.iter().filter(|t|(t.exam==q.exam || t.id.starts_with("pronunciation-"))&&t.skill==q.skill&&q.section.as_ref().is_none_or(|sec|&t.section==sec)).map(|t| {let mut value=content::task_public(t); if t.id.starts_with("pronunciation-") {value["exam"]=json!(q.exam);value["shared"]=json!(true);} value}).collect::<Vec<_>>()}),
     )
 }
 async fn task(
@@ -44,6 +45,17 @@ async fn task(
     Ok(Json(content::task_public(
         s.library.task(&id).ok_or_else(ApiError::not_found)?,
     )))
+}
+
+async fn model(
+    State(s): State<AppState>,
+    _: CurrentUser,
+    Path(id): Path<String>,
+) -> Result<Json<Value>, ApiError> {
+    let task = s.library.task(&id).ok_or_else(ApiError::not_found)?;
+    Ok(Json(
+        json!({"samples":task.samples,"note_vi":"Chế độ học theo mẫu; không dùng làm chẩn đoán đầu vào."}),
+    ))
 }
 
 fn mtld_direction(words: &[String]) -> f64 {
@@ -248,10 +260,10 @@ pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library)
     feedback.push("Chọn tối đa ba nhóm lỗi dưới đây, sửa rồi nộp lại cùng đề.".into());
     let mut revised = text.to_string();
     for error in &errors {
-        if let (Some(a), Some(b)) = (error["original"].as_str(), error["correction"].as_str()) {
-            if a.len() < 40 {
-                revised = revised.replace(a, b)
-            }
+        if let (Some(a), Some(b)) = (error["original"].as_str(), error["correction"].as_str())
+            && a.len() < 40
+        {
+            revised = revised.replace(a, b)
         }
     }
     let read_aloud = if task.section == "s_read_aloud" {
@@ -273,6 +285,8 @@ struct SubmissionInput {
     parent_id: Option<i64>,
     #[serde(default)]
     diagnostic: bool,
+    #[serde(default)]
+    self_review: String,
 }
 async fn submit(
     State(s): State<AppState>,
@@ -283,6 +297,7 @@ async fn submit(
     if i.text.trim().is_empty()
         || i.text.len() > 30_000
         || i.duration_sec.is_some_and(|d| d > 14400)
+        || i.self_review.len() > 2000
     {
         return Err(ApiError::bad_request(
             "Bài cần nội dung, tối đa 30000 byte; thời lượng tối đa 4 giờ",
@@ -292,6 +307,7 @@ async fn submit(
         return Err(ApiError::bad_request("Nhập thời lượng nói lớn hơn 0"));
     }
     let mut result = grade(task, &i.text, i.duration_sec.unwrap_or(0), &s.library);
+    result["heuristic"]["self_review"] = json!(i.self_review);
     let mut c = s.db.conn();
     let tx = c.transaction()?;
     let profile: Option<String> = tx
@@ -299,9 +315,20 @@ async fn submit(
             r.get(0)
         })
         .optional()?;
-    if profile.as_deref() != Some(task.exam.as_str()) {
+    let shared = task.id.starts_with("pronunciation-");
+    if shared && i.diagnostic {
+        return Err(ApiError::bad_request(
+            "Bài phát âm chung không dùng làm chẩn đoán kỳ thi",
+        ));
+    }
+    if profile.is_none() || (!shared && profile.as_deref() != Some(task.exam.as_str())) {
         return Err(ApiError::bad_request("Lưu hồ sơ đúng kỳ thi trước khi nộp"));
     }
+    let submission_exam = if shared {
+        profile.as_deref().unwrap_or(task.exam.as_str())
+    } else {
+        task.exam.as_str()
+    };
     let parent = if let Some(id) = i.parent_id {
         Some(tx.query_row("SELECT metrics_json,heuristic_json FROM submissions WHERE id=?1 AND user_id=?2 AND task_id=?3",params![id,u,i.task_id],|r|Ok((r.get::<_,String>(0)?,r.get::<_,String>(1)?))).optional()?.ok_or_else(ApiError::not_found)?)
     } else {
@@ -334,8 +361,18 @@ async fn submit(
         .take(3)
         .collect();
     result["heuristic"]["focused_errors"] = json!(focused);
+    result["heuristic"]["error_profile"] = json!(profile_errors);
+    if !focused.is_empty() {
+        result["heuristic"]["next_exercises"] = json!(focused.iter().map(|e| match e["category"].as_str().unwrap_or("") {
+            "uncountable" => "Viết lại: These equipments provide useful informations. Sau đó đặt hai câu với advice và information.",
+            "agreement" => "Sửa và giải thích: People is ready. He go to work daily. Sau đó đổi chủ ngữ sang they.",
+            "article" => "Sửa: I need a information and a advice. Viết hai câu có a/an với danh từ đếm được.",
+            "linking" => "Viết hai ý đối lập bằng on the other hand; nối lại bằng although.",
+            _ => "Tách hai mệnh đề: The service is fast, I use it daily. Ghép lại bằng because hoặc so."
+        }).collect::<Vec<_>>());
+    }
     result["error_profile"] = json!(profile_errors);
-    tx.execute("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,duration_sec,metrics_json,heuristic_json,parent_id,diagnostic) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)",params![u,task.id,task.exam.as_str(),task.skill.as_str(),task.section,i.text,i.duration_sec,result["metrics"].to_string(),result["heuristic"].to_string(),i.parent_id,i.diagnostic])?;
+    tx.execute("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,duration_sec,metrics_json,heuristic_json,parent_id,diagnostic) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)",params![u,task.id,submission_exam,task.skill.as_str(),task.section,i.text,i.duration_sec,result["metrics"].to_string(),result["heuristic"].to_string(),i.parent_id,i.diagnostic])?;
     let id = tx.last_insert_rowid();
     if i.diagnostic {
         let low = result["heuristic"]["band_range"]["low"]
@@ -357,6 +394,8 @@ async fn submit(
     tx.commit()?;
     result["id"] = json!(id);
     result["task"] = content::task_public(task);
+    result["task"]["exam"] = json!(submission_exam);
+    result["task"]["shared"] = json!(shared);
     result["text"] = json!(i.text);
     result["samples"] = json!(task.samples);
     result["parent_id"] = json!(i.parent_id);
@@ -369,12 +408,25 @@ pub fn update_diagnostic(c: &rusqlite::Connection, u: i64) -> Result<(), rusqlit
 }
 pub fn submission(s: &AppState, u: i64, id: i64) -> Result<Value, ApiError> {
     let c = s.db.conn();
-    let record:Option<(String,String,String,String,Option<String>,Option<i64>,String)>=c.query_row("SELECT task_id,text,metrics_json,heuristic_json,ai_json,parent_id,created_at FROM submissions WHERE id=?1 AND user_id=?2",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?))).optional()?;
-    let (t, text, metrics, heuristic, ai, parent, created) =
+    type SubmissionRecord = (
+        String,
+        String,
+        String,
+        String,
+        Option<String>,
+        Option<i64>,
+        String,
+        String,
+    );
+    let record:Option<SubmissionRecord>=c.query_row("SELECT task_id,text,metrics_json,heuristic_json,ai_json,parent_id,created_at,exam FROM submissions WHERE id=?1 AND user_id=?2",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?))).optional()?;
+    let (t, text, metrics, heuristic, ai, parent, created, exam) =
         record.ok_or_else(ApiError::not_found)?;
     let task = s.library.task(&t).ok_or_else(ApiError::not_found)?;
+    let mut public_task = content::task_public(task);
+    public_task["exam"] = json!(exam);
+    public_task["shared"] = json!(task.id.starts_with("pronunciation-"));
     Ok(
-        json!({"id":id,"text":text,"task":content::task_public(task),"samples":task.samples,"metrics":serde_json::from_str::<Value>(&metrics)?,"heuristic":serde_json::from_str::<Value>(&heuristic)?,"ai":ai.map(|v|serde_json::from_str::<Value>(&v)).transpose()?,"parent_id":parent,"created_at":created}),
+        json!({"id":id,"text":text,"task":public_task,"samples":task.samples,"metrics":serde_json::from_str::<Value>(&metrics)?,"heuristic":serde_json::from_str::<Value>(&heuristic)?,"ai":ai.map(|v|serde_json::from_str::<Value>(&v)).transpose()?,"parent_id":parent,"created_at":created}),
     )
 }
 async fn get_submission(

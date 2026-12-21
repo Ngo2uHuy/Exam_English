@@ -76,6 +76,277 @@ fn ok(response: (StatusCode, Value)) -> Value {
 }
 
 #[tokio::test]
+async fn study_time_custom_srs_and_required_evidence() {
+    let (s, app, c1, c2) = setup();
+    ok(req(&app,&c1,"POST","/api/srs",json!({"word":"an authored study phrase","meaning_vi":"cụm tự học","exam":"toeic","context":"A phrase from my reading."})).await);
+    let cards = ok(req(&app, &c1, "GET", "/api/srs?exam=toeic", json!({})).await);
+    assert_eq!(cards["cards"].as_array().unwrap().len(), 2);
+    assert_eq!(cards["cards"][0]["entry"]["meaning_vi"], "cụm tự học");
+    assert!(
+        ok(req(&app, &c2, "GET", "/api/srs?exam=toeic", json!({})).await)["cards"]
+            .as_array()
+            .unwrap()
+            .is_empty()
+    );
+    assert!(
+        ok(req(&app, &c1, "GET", "/api/srs?exam=ielts", json!({})).await)["cards"]
+            .as_array()
+            .unwrap()
+            .is_empty()
+    );
+    let material = s
+        .library
+        .items
+        .iter()
+        .find(|it| it.skill == Skill::Reading && !it.passages.is_empty())
+        .unwrap();
+    let session = ok(req(
+        &app,
+        &c1,
+        "POST",
+        "/api/study",
+        json!({"item_id":material.id,"mode":"extensive"}),
+    )
+    .await);
+    let id = session["id"].as_i64().unwrap();
+    assert_eq!(
+        req(
+            &app,
+            &c2,
+            "POST",
+            &format!("/api/study/{id}/finish"),
+            json!({"seconds":5})
+        )
+        .await
+        .0,
+        StatusCode::NOT_FOUND
+    );
+    s.db.conn()
+        .execute(
+            "UPDATE study_sessions SET started_at=unixepoch('now')-10 WHERE id=?1",
+            [id],
+        )
+        .unwrap();
+    let result = ok(req(
+        &app,
+        &c1,
+        "POST",
+        &format!("/api/study/{id}/finish"),
+        json!({"seconds":9999}),
+    )
+    .await);
+    assert!((10..=11).contains(&result["seconds"].as_i64().unwrap()));
+    assert_eq!(
+        result,
+        ok(req(
+            &app,
+            &c1,
+            "POST",
+            &format!("/api/study/{id}/finish"),
+            json!({"seconds":9999})
+        )
+        .await)
+    );
+    let activity: i64 =
+        s.db.conn()
+            .query_row("SELECT seconds FROM activity WHERE user_id=1", [], |r| {
+                r.get(0)
+            })
+            .unwrap();
+    assert_eq!(activity, result["seconds"].as_i64().unwrap());
+    let practice = ok(req(
+        &app,
+        &c1,
+        "POST",
+        "/api/practice",
+        json!({"exam":"toeic","skill":"reading","section":"part7_single","mode":"drill"}),
+    )
+    .await);
+    let url = format!("/api/practice/{}/submit", practice["attempt_id"]);
+    assert_eq!(
+        req(&app, &c1, "POST", &url, json!({"answers":{}})).await.0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        req(&app, &c1, "POST", &url, json!({"answers":{},"evidence":{}}))
+            .await
+            .0,
+        StatusCode::BAD_REQUEST
+    );
+    let item = s
+        .library
+        .item(practice["item"]["id"].as_str().unwrap())
+        .unwrap();
+    let evidence: serde_json::Map<_, _> = item
+        .questions
+        .iter()
+        .map(|q| (q.id.clone(), json!("a")))
+        .collect();
+    let result = ok(req(
+        &app,
+        &c1,
+        "POST",
+        &url,
+        json!({"answers":{},"evidence":evidence}),
+    )
+    .await);
+    assert!(
+        result["feedback"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|f| f["evidence_match"] == false)
+    );
+}
+
+#[tokio::test]
+async fn combined_mock_locks_future_and_completed_sections() {
+    let (s, app, c1, _) = setup();
+    let test = ok(req(
+        &app,
+        &c1,
+        "POST",
+        "/api/tests",
+        json!({"exam":"toeic","mode":"full"}),
+    )
+    .await);
+    let id = test["attempt_id"].as_i64().unwrap();
+    let items = test["items"].as_array().unwrap();
+    let listening = s
+        .library
+        .item(
+            items.iter().find(|i| i["skill"] == "listening").unwrap()["id"]
+                .as_str()
+                .unwrap(),
+        )
+        .unwrap();
+    let reading = s
+        .library
+        .item(
+            items.iter().find(|i| i["skill"] == "reading").unwrap()["id"]
+                .as_str()
+                .unwrap(),
+        )
+        .unwrap();
+    let answers = json!({listening.id.clone():{listening.questions[0].id.clone():"A"},reading.id.clone():{reading.questions[0].id.clone():"B"}});
+    let saved = ok(req(
+        &app,
+        &c1,
+        "PUT",
+        &format!("/api/tests/{id}/draft"),
+        json!({"answers":answers}),
+    )
+    .await);
+    assert!(saved["answers"].get(&reading.id).is_none());
+    s.db.conn()
+        .execute(
+            "UPDATE attempts SET deadline=unixepoch('now')+4499 WHERE id=?1",
+            [id],
+        )
+        .unwrap();
+    let changed = json!({listening.id.clone():{listening.questions[0].id.clone():"D"},reading.id.clone():{reading.questions[0].id.clone():"B"}});
+    let saved = ok(req(
+        &app,
+        &c1,
+        "PUT",
+        &format!("/api/tests/{id}/draft"),
+        json!({"answers":changed}),
+    )
+    .await);
+    assert_eq!(
+        saved["answers"][&listening.id][&listening.questions[0].id],
+        "A"
+    );
+    assert_eq!(saved["answers"][&reading.id][&reading.questions[0].id], "B");
+    assert_eq!(
+        req(
+            &app,
+            &c1,
+            "POST",
+            &format!("/api/tests/{id}/audio"),
+            json!({"item_id":listening.id})
+        )
+        .await
+        .0,
+        StatusCode::CONFLICT
+    );
+}
+
+#[test]
+fn imported_markdown_never_renders_active_content() {
+    let html = crate::content::render_markdown(
+        "# Lesson\n\n<script>alert(1)</script>\n\n[bad](javascript:alert%281%29) ![label](data:image/svg+xml,bad)\n\n**bold**",
+    );
+    assert!(!html.contains("<script"));
+    assert!(!html.contains("href=\"javascript:"));
+    assert!(!html.contains("<img"));
+    assert!(html.contains("<h1>Lesson</h1>") && html.contains("<strong>bold</strong>"));
+}
+
+#[tokio::test]
+async fn shared_pronunciation_is_available_for_ielts_without_diagnostic_contamination() {
+    let (s, app, c1, _) = setup();
+    s.db.conn()
+        .execute(
+            "UPDATE profiles SET exam='ielts',target=6.5 WHERE user_id=1",
+            [],
+        )
+        .unwrap();
+    let resources = ok(req(
+        &app,
+        &c1,
+        "GET",
+        "/api/study?exam=ielts&skill=reading&level=1",
+        json!({}),
+    )
+    .await);
+    assert!(
+        resources["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|i| i["id"].as_str().unwrap().starts_with("extensive-"))
+    );
+    let tasks = ok(req(
+        &app,
+        &c1,
+        "GET",
+        "/api/tasks?exam=ielts&skill=speaking",
+        json!({}),
+    )
+    .await);
+    let task = tasks["tasks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["shared"] == true)
+        .unwrap();
+    assert_eq!(task["exam"], "ielts");
+    let payload = json!({"task_id":task["id"],"text":"Please read these words aloud.","duration_sec":20,"diagnostic":true});
+    assert_eq!(
+        req(&app, &c1, "POST", "/api/submissions", payload.clone())
+            .await
+            .0,
+        StatusCode::BAD_REQUEST
+    );
+    let mut payload = payload;
+    payload["diagnostic"] = json!(false);
+    payload["self_review"] = json!("00:03: check final s");
+    let result = ok(req(&app, &c1, "POST", "/api/submissions", payload).await);
+    assert_eq!(result["task"]["exam"], "ielts");
+    let saved = ok(req(
+        &app,
+        &c1,
+        "GET",
+        &format!("/api/submissions/{}", result["id"]),
+        json!({}),
+    )
+    .await);
+    assert_eq!(saved["task"]["exam"], "ielts");
+    assert_eq!(saved["heuristic"]["self_review"], "00:03: check final s");
+}
+
+#[tokio::test]
 async fn full_mocks_exact_counts_privacy_draft_deadline_and_retries() {
     let (s, app, c1, c2) = setup();
     let test = ok(req(
@@ -483,7 +754,9 @@ async fn submissions_parent_ownership_samples_reflections_and_four_skill_diagnos
         .library
         .tasks
         .iter()
-        .find(|t| t.exam == task.exam && t.skill == Skill::Speaking)
+        .find(|t| {
+            t.exam == task.exam && t.skill == Skill::Speaking && !t.id.starts_with("pronunciation-")
+        })
         .unwrap();
     let speech=ok(req(&app,&c1,"POST","/api/submissions",json!({"task_id":speaking.id,"text":"I like my city because there are many interesting parks and places to visit with friends.","duration_sec":30,"diagnostic":true})).await);
     assert!(speech["heuristic"]["criteria"]["pronunciation"].is_null());

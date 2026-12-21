@@ -12,3 +12,12 @@ main{min-width:0}.card,.row>span{min-width:0;overflow-wrap:anywhere}
 .deadline-warning{color:#9a3429}.diff{line-height:2.2;margin:1rem 0}.diff-correct{color:#326653}.diff-error{background:#fce2d9;color:#8b3226;padding:.1rem .3rem;border-radius:4px}
 audio{max-width:100%;width:100%}.test-item .card{margin-top:1rem}input[type=checkbox]{width:auto;flex-shrink:0}.sidebar{align-self:stretch}
 @media(max-width:640px){.row{flex-direction:column}.row .actions{justify-content:flex-start;flex-shrink:1}.test-bar{gap:.5rem}.test-bar span{font-size:.75rem}.flashcard{padding:1.2rem}.card>.btn+.btn{margin:.4rem 0 0}}
+/* Charts keep their values readable without color or SVG support. */
+.chart-row { display:grid; grid-template-columns:minmax(6rem,1fr) minmax(3rem,3fr) auto; gap:.6rem; align-items:center; margin:.65rem 0; font-size:.85rem; }
+.chart-row > span:first-child { overflow-wrap:anywhere; }
+.chart-track { background:#edf1f7; border-radius:8px; overflow:hidden; }
+.chart-bar { display:block; background:#3e6e59; height:.7rem; border-radius:8px; }
+.model-part { padding:1rem; border-left:4px solid #809cce; background:#f4f7fc; margin:.7rem 0; white-space:pre-wrap; }
+.model-part:nth-child(even) { border-color:#59a28b; background:#f0f8f4; }
+.study-word { cursor:pointer; text-decoration:underline dotted; text-underline-offset:3px; }
+.task-image { display:block; width:100%; max-width:800px; max-height:600px; object-fit:contain; margin:1rem auto; border-radius:12px; }

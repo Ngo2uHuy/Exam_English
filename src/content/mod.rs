@@ -40,9 +40,6 @@ impl Library {
             .get(&word.to_lowercase())
             .map(|&i| &self.words[i])
     }
-    pub fn lesson(&self, id: &str) -> Option<&Lesson> {
-        self.lesson_idx.get(id).map(|&i| &self.lessons[i])
-    }
 
     pub fn items_in(
         &self,
@@ -141,6 +138,30 @@ impl Library {
             }
         }
         lib.validate_and_index(&mut rep);
+        for (id, image) in lib
+            .items
+            .iter()
+            .map(|i| (&i.id, &i.image))
+            .chain(lib.tasks.iter().map(|t| (&t.id, &t.image)))
+        {
+            if let Some(name) = image {
+                let valid_name = name.len() <= 120
+                    && !name.starts_with('.')
+                    && name
+                        .bytes()
+                        .all(|b| b.is_ascii_alphanumeric() || b"-_.".contains(&b))
+                    && [".png", ".jpg", ".jpeg", ".webp"]
+                        .iter()
+                        .any(|ext| name.ends_with(ext));
+                let root = std::fs::canonicalize(dir.join("assets"));
+                let path = std::fs::canonicalize(dir.join("assets").join(name));
+                if !valid_name
+                    || !matches!((root,path),(Ok(root),Ok(path)) if path.starts_with(&root) && path.is_file())
+                {
+                    rep.errors.push(format!("{id}: image phải là basename ảnh PNG/JPEG/WebP có thật trong content/assets"));
+                }
+            }
+        }
         (lib, rep)
     }
 
@@ -221,11 +242,11 @@ impl Library {
             }
         }
         for t in &self.tasks {
-            if let Some(r) = &t.related {
-                if !self.task_idx.contains_key(r) {
-                    rep.warnings
-                        .push(format!("{}: related '{r}' không tồn tại", t.id));
-                }
+            if let Some(r) = &t.related
+                && !self.task_idx.contains_key(r)
+            {
+                rep.warnings
+                    .push(format!("{}: related '{r}' không tồn tại", t.id));
             }
         }
 
@@ -386,7 +407,7 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
     );
     let mut qids = HashSet::new();
     for q in &it.questions {
-        let tag = format!("{}", q.id);
+        let tag = q.id.to_string();
         if q.id.trim().is_empty() {
             e.push("id câu hỏi rỗng".into());
         }
@@ -408,10 +429,10 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
                 if q.options.len() < 2 {
                     e.push(format!("{tag}: cần >= 2 options"));
                 }
-                if let Some(l) = &q.option_labels {
-                    if l.len() != q.options.len() {
-                        e.push(format!("{tag}: option_labels khác số options"));
-                    }
+                if let Some(l) = &q.option_labels
+                    && l.len() != q.options.len()
+                {
+                    e.push(format!("{tag}: option_labels khác số options"));
                 }
                 if q.kind == QType::Mcq && !(3..=4).contains(&q.options.len()) {
                     rep.warnings.push(format!(
@@ -465,8 +486,36 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
 }
 
 pub fn render_markdown(md: &str) -> String {
-    use pulldown_cmark::{Options, Parser, html};
-    let parser = Parser::new_ext(md, Options::ENABLE_TABLES | Options::ENABLE_STRIKETHROUGH);
+    use pulldown_cmark::{Event, Options, Parser, Tag, html};
+    let parser =
+        Parser::new_ext(md, Options::ENABLE_TABLES | Options::ENABLE_STRIKETHROUGH).map(|event| {
+            match event {
+                Event::Html(text) | Event::InlineHtml(text) => Event::Text(text),
+                Event::Start(Tag::Link {
+                    link_type,
+                    dest_url,
+                    title,
+                    id,
+                }) => {
+                    let safe = dest_url.starts_with("https://")
+                        || dest_url.starts_with("http://")
+                        || dest_url.starts_with('#');
+                    Event::Start(Tag::Link {
+                        link_type,
+                        dest_url: if safe { dest_url } else { "#".into() },
+                        title,
+                        id,
+                    })
+                }
+                // Lessons use local text and diagrams; render image labels without loading
+                // untrusted remote URLs or active data URIs from imported Markdown.
+                Event::Start(Tag::Image { .. }) => Event::Start(Tag::Emphasis),
+                Event::End(pulldown_cmark::TagEnd::Image) => {
+                    Event::End(pulldown_cmark::TagEnd::Emphasis)
+                }
+                other => other,
+            }
+        });
     let mut out = String::new();
     html::push_html(&mut out, parser);
     out
@@ -475,6 +524,9 @@ pub fn render_markdown(md: &str) -> String {
 /// Item as sent to the learner before answering: no keys, explanations or evidence.
 pub fn item_public(it: &Item) -> Value {
     let mut v = serde_json::to_value(it).unwrap_or_default();
+    if it.image.is_some() {
+        v["image_description"] = Value::Null;
+    }
     if let Some(qs) = v.get_mut("questions").and_then(Value::as_array_mut) {
         for (q, src) in qs.iter_mut().zip(&it.questions) {
             if let Some(o) = q.as_object_mut() {
@@ -492,6 +544,9 @@ pub fn item_public(it: &Item) -> Value {
 pub fn task_public(t: &Task) -> Value {
     let mut v = serde_json::to_value(t).unwrap_or_default();
     if let Some(o) = v.as_object_mut() {
+        if t.image.is_some() && matches!(t.section.as_str(), "w_picture" | "s_describe_picture") {
+            o.remove("data");
+        }
         o.insert("has_samples".into(), Value::Bool(!t.samples.is_empty()));
         o.remove("samples");
     }

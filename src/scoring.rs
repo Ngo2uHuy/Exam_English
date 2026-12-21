@@ -10,6 +10,7 @@ pub struct Score {
 }
 
 /// Approximate TOEIC LR conversion; ETS equates each test separately.
+#[cfg(test)]
 pub fn toeic(correct: usize, total: usize) -> f64 {
     toeic_section(correct, total, Skill::Listening)
 }
