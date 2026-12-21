@@ -1,0 +1,980 @@
+{
+ "items": [
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Hello, this is Karen Lopez from Brightside Dental. I'm calling about the chair delivery scheduled for tomorrow morning."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Yes, Ms. Lopez. Our driver is set to arrive between nine and noon."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "That's the problem. Our contractor is still installing the new flooring in the waiting room, so we can't take the chairs until Thursday."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "I understand. Let me check the schedule. Thursday is fully booked in your area, but we have an opening on Friday afternoon."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Friday works for us, as long as it is before three. We close early that day."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Then I'll put you down for one o'clock. Do you want me to e-mail a new confirmation?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Yes, please. Also, will the driver bring the chairs inside, or leave them at the curb?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Our policy is curbside, but I can add an assembly service for fifteen dollars per chair."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Hmm, I'll talk to the office manager and call you back this afternoon."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-001",
+   "section": "part3",
+   "level": 2,
+   "title": "Rescheduling a delivery",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why is the woman calling?",
+     "options": [
+      "To order additional chairs",
+      "To change a delivery date",
+      "To complain about a damaged item",
+      "To ask about assembly fees"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Người phụ nữ gọi về lịch giao ghế (\"I'm calling about the chair delivery scheduled for tomorrow morning\") rồi đề nghị dời sang ngày khác. Phương án \"To order additional chairs\" sai vì bà chưa đặt thêm ghế, chỉ nói về lịch giao. Phương án \"To complain about a damaged item\" sai vì không có món hàng nào bị hỏng. Phương án \"To ask about assembly fees\" sai vì phí lắp ráp chỉ là chi tiết người đàn ông đưa ra ở cuối hội thoại.",
+     "evidence": "I'm calling about the chair delivery scheduled for tomorrow morning",
+     "skill_tag": "purpose",
+     "trap_vi": "Phí lắp ráp xuất hiện sau nên dễ bị chọn nhầm làm mục đích gọi."
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What problem does the woman mention?",
+     "options": [
+      "A driver is unavailable",
+      "A payment was declined",
+      "Some furniture was damaged",
+      "Some construction work is not finished"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bà nói \"Our contractor is still installing the new flooring\", tức công trình sàn chưa xong. Phương án \"A driver is unavailable\" sai vì tài xế do bên người đàn ông sắp xếp, bà không phàn nàn về tài xế. Phương án \"A payment was declined\" sai vì không đề cập thanh toán. Phương án \"Some furniture was damaged\" sai vì không có đồ nội thất nào bị hư.",
+     "evidence": "Our contractor is still installing the new flooring in the waiting room",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the woman do this afternoon?",
+     "options": [
+      "Contact the man again",
+      "Pay a fee",
+      "E-mail a confirmation",
+      "Meet with a contractor"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bà nói \"I'll talk to the office manager and call you back this afternoon\". Phương án \"Pay a fee\" sai vì bà chưa quyết định mua dịch vụ lắp ráp. Phương án \"E-mail a confirmation\" sai vì việc gửi e-mail xác nhận là của người đàn ông. Phương án \"Meet with a contractor\" sai vì nhà thầu chỉ là lý do hoãn giao hàng.",
+     "evidence": "I'll talk to the office manager and call you back this afternoon.",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "delivery",
+     "meaning_vi": "việc giao hàng"
+    },
+    {
+     "word": "contractor",
+     "meaning_vi": "nhà thầu"
+    },
+    {
+     "word": "curbside",
+     "meaning_vi": "giao tại lề đường"
+    },
+    {
+     "word": "assembly",
+     "meaning_vi": "lắp ráp"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": "Harbor View Hotel - Conference Rooms (daily rates)\n| Room | Capacity | Daily rate |\n| Maple Room | 20 | $300 |\n| Cedar Room | 40 | $550 |\n| Terrace Suite | 60 | $800 |\n| Grand Hall | 120 | $1,200 |",
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Hello, I'm organizing a sales seminar for about fifty people in early March, and I'd like to reserve one of your conference rooms."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "Certainly. Do you need it for the entire day?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Yes, from eight until five. We'll also need a projector and a microphone."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "Those come with every room. I see two rooms that are large enough for your group. One of them has a lovely view of the harbor."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "That sounds nice, but our budget for the room is nine hundred dollars at most."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "In that case, only one of the two will work for you. It is available on the fifth and the sixth."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "The sixth is better. Could I also arrange lunch for the participants?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "Our catering team can send you a menu. May I have your e-mail address?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "It's lena dot ortiz at redwoodsales dot com."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-002",
+   "section": "part3",
+   "level": 3,
+   "title": "Booking a conference room",
+   "topic": "hotel",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What event is the woman planning?",
+     "options": [
+      "A product launch",
+      "A wedding reception",
+      "A sales seminar",
+      "A job fair"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bà nói \"organizing a sales seminar for about fifty people\". Phương án \"A product launch\" sai vì không có lời nào về việc ra mắt sản phẩm. Phương án \"A wedding reception\" sai vì không phải tiệc cưới dù có đặt phòng khách sạn. Phương án \"A job fair\" sai vì không nhắc đến hội chợ việc làm.",
+     "evidence": "organizing a sales seminar",
+     "skill_tag": "main_idea"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Look at the graphic. Which room will the woman most likely reserve?",
+     "options": [
+      "Maple Room",
+      "Cedar Room",
+      "Terrace Suite",
+      "Grand Hall"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Nhóm khoảng 50 người cần sức chứa từ 50 trở lên (Terrace Suite hoặc Grand Hall) và ngân sách tối đa 900 USD, nên chỉ Terrace Suite (800 USD) phù hợp. Phương án \"Maple Room\" sai vì Maple Room chỉ chứa 20 người. Phương án \"Cedar Room\" sai vì Cedar Room chỉ chứa 40 người. Phương án \"Grand Hall\" sai vì Grand Hall giá 1.200 USD vượt ngân sách 900 USD.",
+     "evidence": "our budget for the room is nine hundred dollars at most",
+     "skill_tag": "graphic",
+     "trap_vi": "Phải kết hợp hai điều kiện (sức chứa và ngân sách) rồi đối chiếu bảng."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the man send to the woman?",
+     "options": [
+      "A menu",
+      "A floor plan",
+      "A payment receipt",
+      "A list of local hotels"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Người đàn ông nói \"Our catering team can send you a menu\" và xin e-mail của bà. Phương án \"A floor plan\" sai vì không đề cập sơ đồ mặt bằng. Phương án \"A payment receipt\" sai vì chưa có thanh toán nào. Phương án \"A list of local hotels\" sai vì không nhắc danh sách khách sạn.",
+     "evidence": "Our catering team can send you a menu.",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "reserve",
+     "meaning_vi": "đặt trước"
+    },
+    {
+     "word": "participant",
+     "meaning_vi": "người tham dự"
+    },
+    {
+     "word": "budget",
+     "meaning_vi": "ngân sách"
+    },
+    {
+     "word": "catering",
+     "meaning_vi": "dịch vụ ăn uống"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Thanks for joining me, both of you. I'd like to finalize the plan for next month's launch of the Aria blender."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "I've reviewed the video script, and it's nearly done. The only thing missing is the voice-over."
+    },
+    {
+     "speaker": "X",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Our usual voice actor is on vacation until the twentieth, so we'd have to wait."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "That is too late. The ads have to go out on the eighteenth."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "What if I record it myself? I did the voice-over for our last tutorial."
+    },
+    {
+     "speaker": "X",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Honestly, that would sound good. I'm more worried about the packaging. The printer says the boxes will arrive a week late."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Then we should contact another supplier today. Rachel, could you get quotes from two other companies?"
+    },
+    {
+     "speaker": "X",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Sure. I'll send you the prices by tomorrow noon."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "And I'll record the voice-over on Friday and send it to the editor."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-003",
+   "section": "part3",
+   "level": 3,
+   "title": "Product launch plans",
+   "topic": "marketing",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What are the speakers mainly discussing?",
+     "options": [
+      "A change in company policy",
+      "A customer complaint",
+      "A hiring decision",
+      "Preparations for a product launch"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Họ bàn về \"the launch of the Aria blender\", gồm video, quảng cáo và bao bì. Phương án \"A change in company policy\" sai vì không có chính sách công ty nào được nhắc. Phương án \"A customer complaint\" sai vì không có khiếu nại nào. Phương án \"A hiring decision\" sai vì không nói về tuyển dụng.",
+     "evidence": "finalize the plan for next month's launch of the Aria blender",
+     "skill_tag": "main_idea"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does the man offer to do?",
+     "options": [
+      "Edit a video",
+      "Record a voice-over",
+      "Call a printer",
+      "Postpone the ads"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Ông nói \"What if I record it myself?\" rồi \"I'll record the voice-over on Friday\". Phương án \"Edit a video\" sai vì biên tập viên mới là người dựng video. Phương án \"Call a printer\" sai vì việc liên hệ nhà cung cấp giao cho Rachel. Phương án \"Postpone the ads\" sai vì người phụ nữ nói quảng cáo phải ra mắt ngày 18, không hoãn.",
+     "evidence": "What if I record it myself?",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will Rachel do by tomorrow?",
+     "options": [
+      "Send some price information",
+      "Record a tutorial",
+      "Meet with a voice actor",
+      "Check a script"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Rachel (người phụ nữ thứ hai) hứa \"I'll send you the prices by tomorrow noon\". Phương án \"Record a tutorial\" sai vì hướng dẫn trước đây do người đàn ông thu. Phương án \"Meet with a voice actor\" sai vì diễn viên lồng tiếng đang đi nghỉ. Phương án \"Check a script\" sai vì người đàn ông đã xem kịch bản.",
+     "evidence": "I'll send you the prices by tomorrow noon.",
+     "skill_tag": "detail",
+     "trap_vi": "Với hội thoại 3 người, phải xác định đúng ai là Rachel (người được gọi tên rồi trả lời)."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "finalize",
+     "meaning_vi": "hoàn tất"
+    },
+    {
+     "word": "voice-over",
+     "meaning_vi": "lồng tiếng"
+    },
+    {
+     "word": "packaging",
+     "meaning_vi": "bao bì"
+    },
+    {
+     "word": "quote",
+     "meaning_vi": "bảng báo giá"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Mr. Evans, the printing company called. They need our brochure files by noon today, or the order will miss Friday's trade fair."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Noon? I thought the deadline was tomorrow."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "It was, but they moved it because of a machine breakdown."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Have the designers finished the final version?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Almost. The only thing left is the legal department's approval of the new slogan."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Legal usually takes a week to get back to us."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "I know. I've e-mailed Ms. Chung there twice already this morning."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Then I'll walk down to her office myself. It's harder to ignore someone standing at the door."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Good idea. Should I tell the designers to be ready to send the files?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Yes, please."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-004",
+   "section": "part3",
+   "level": 4,
+   "title": "A printing deadline",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the woman concerned about?",
+     "options": [
+      "A machine is broken in the office",
+      "A trade fair has been canceled",
+      "A design is too expensive",
+      "A deadline has been moved up"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bà báo công ty in cần file trước trưa nay thay vì ngày mai (\"they moved it\"). Phương án \"A machine is broken in the office\" sai vì máy hỏng là ở công ty in, không phải văn phòng. Phương án \"A trade fair has been canceled\" sai vì hội chợ vẫn diễn ra vào thứ Sáu. Phương án \"A design is too expensive\" sai vì không đề cập chi phí thiết kế.",
+     "evidence": "They need our brochure files by noon today",
+     "skill_tag": "main_idea"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does the man mean when he says, \"Legal usually takes a week to get back to us\"?",
+     "options": [
+      "A department is understaffed",
+      "An approval might not arrive in time",
+      "A slogan should be changed",
+      "A contract is too long"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Hạn chót là hôm nay mà bộ phận pháp lý thường mất một tuần, nên ông ngụ ý phê duyệt có thể không kịp. Phương án \"A department is understaffed\" sai vì không có ý nói về thiếu nhân viên. Phương án \"A slogan should be changed\" sai vì ông không đề nghị đổi khẩu hiệu. Phương án \"A contract is too long\" sai vì không liên quan đến hợp đồng.",
+     "evidence": "Legal usually takes a week to get back to us.",
+     "skill_tag": "speaker_implication",
+     "trap_vi": "Phải liên hệ câu nói với hạn chót \"noon today\" để hiểu ý ngầm."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the man do next?",
+     "options": [
+      "Call the printing company",
+      "Meet with the designers",
+      "Visit the legal department",
+      "Send an e-mail to Ms. Chung"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Ông nói \"I'll walk down to her office myself\". Phương án \"Call the printing company\" sai vì công ty in đã gọi sẵn, ông không gọi lại. Phương án \"Meet with the designers\" sai vì người phụ nữ sẽ báo nhóm thiết kế. Phương án \"Send an e-mail to Ms. Chung\" sai vì bà đã gửi e-mail hai lần, ông chọn đến trực tiếp.",
+     "evidence": "I'll walk down to her office myself.",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "brochure",
+     "meaning_vi": "tờ rơi"
+    },
+    {
+     "word": "trade fair",
+     "meaning_vi": "hội chợ thương mại"
+    },
+    {
+     "word": "approval",
+     "meaning_vi": "sự phê duyệt"
+    },
+    {
+     "word": "slogan",
+     "meaning_vi": "khẩu hiệu"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": "Saturday Conference Schedule\n| Time | Session | Room |\n| 9:00 | Opening remarks | Hall A |\n| 10:00 | Workshop 1 | Room 2 |\n| 12:00 | Lunch | Atrium |\n| 1:30 | Workshop 2 | Room 2 |\n| 3:00 | Closing panel | Hall A |",
+   "audio_script": [
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Hello, this is Tom from Greenleaf Catering. I'm calling to confirm the arrangements for Saturday's conference."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Thanks for calling, Tom. We expect about ninety attendees, so I'd like to increase the lunch order from eighty to ninety-five, just to be safe."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "No problem. Do you still want vegetarian options for ten people?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Actually, make it fifteen. Several people asked for them on the registration form."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Got it. And what about coffee and snacks in the afternoon?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "We'd like them served in the room where the last session of the day will take place, starting at three."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Understood. We'll need access to the venue by ten to set up lunch. Will someone be there to let us in?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Yes, our building manager will meet your staff at the loading entrance."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Perfect. I'll send you the revised invoice this afternoon."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Thanks. Please include the new numbers so I can forward it to accounting."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-005",
+   "section": "part3",
+   "level": 3,
+   "title": "Catering for a conference",
+   "topic": "events",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why is the man calling?",
+     "options": [
+      "To cancel an order",
+      "To confirm catering arrangements",
+      "To ask for directions",
+      "To apply for a job"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Ông nói \"I'm calling to confirm the arrangements for Saturday's conference\". Phương án \"To cancel an order\" sai vì không ai hủy đơn, chỉ tăng số lượng. Phương án \"To ask for directions\" sai vì không hỏi đường, chỉ hỏi ai mở cửa. Phương án \"To apply for a job\" sai vì không đề cập việc xin việc.",
+     "evidence": "I'm calling to confirm the arrangements for Saturday's conference.",
+     "skill_tag": "purpose"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What change does the woman request?",
+     "options": [
+      "A later delivery time",
+      "A different menu",
+      "A larger discount",
+      "An increase in the number of lunches"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bà nói \"increase the lunch order from eighty to ninety-five\". Phương án \"A later delivery time\" sai vì giờ chuẩn bị do người đàn ông đề xuất, bà không đổi giờ giao. Phương án \"A different menu\" sai vì chỉ tăng số suất chay, thực đơn không đổi. Phương án \"A larger discount\" sai vì không nhắc giảm giá.",
+     "evidence": "increase the lunch order from eighty to ninety-five",
+     "skill_tag": "detail",
+     "trap_vi": "Có hai thay đổi số lượng (suất ăn và suất chay); câu hỏi nói về yêu cầu chính."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Look at the graphic. Where will afternoon refreshments be served?",
+     "options": [
+      "In Hall A",
+      "In Room 2",
+      "In the Atrium",
+      "In the lobby"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bà muốn phục vụ ở phòng diễn ra phiên cuối ngày, bắt đầu 3:00, theo lịch là Closing panel ở Hall A. Phương án \"In Room 2\" sai vì Room 2 là nơi tổ chức hai workshop. Phương án \"In the Atrium\" sai vì Atrium chỉ dùng cho bữa trưa. Phương án \"In the lobby\" sai vì lobby không có trong lịch.",
+     "evidence": "in the room where the last session of the day will take place, starting at three",
+     "skill_tag": "graphic",
+     "trap_vi": "Phải đối chiếu \"last session\" với bảng chứ không chọn nơi ăn trưa."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "attendee",
+     "meaning_vi": "người tham dự"
+    },
+    {
+     "word": "vegetarian",
+     "meaning_vi": "ăn chay"
+    },
+    {
+     "word": "venue",
+     "meaning_vi": "địa điểm"
+    },
+    {
+     "word": "invoice",
+     "meaning_vi": "hóa đơn"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "M",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Good morning. I need to book a flight to Seattle for a business trip next Tuesday."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Certainly. Would you like a morning or an afternoon departure?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Morning, if possible. I have a meeting at two o'clock that afternoon."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "There's a nonstop flight at 8:15 that arrives at 10:00, and it costs two hundred and ten dollars."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "That sounds good. Is there a cheaper option?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "A flight with one stop leaves at 6:30 and costs one hundred and sixty dollars, but you'd arrive after noon."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Then I'll take the nonstop. I don't want to risk being late."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Great. Do you need a hotel as well?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "No, my company has already arranged that. But could you send my itinerary to my assistant?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Of course. What's her e-mail address?"
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-006",
+   "section": "part3",
+   "level": 2,
+   "title": "Booking a flight",
+   "topic": "travel",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the man planning?",
+     "options": [
+      "A family vacation",
+      "A company picnic",
+      "A business trip",
+      "A job interview"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Ông nói \"a flight to Seattle for a business trip next Tuesday\". Phương án \"A family vacation\" sai vì không phải đi nghỉ cùng gia đình. Phương án \"A company picnic\" sai vì không nhắc hoạt động của công ty. Phương án \"A job interview\" sai vì ông đi họp, không phải phỏng vấn.",
+     "evidence": "for a business trip next Tuesday",
+     "skill_tag": "main_idea"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Why does the man choose the nonstop flight?",
+     "options": [
+      "It is the cheapest option",
+      "It includes a hotel stay",
+      "He does not want to be late for a meeting",
+      "It leaves later in the day"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Ông nói \"I don't want to risk being late\" vì có cuộc họp lúc hai giờ. Phương án \"It is the cheapest option\" sai vì chuyến nonstop đắt hơn (210 so với 160 USD). Phương án \"It includes a hotel stay\" sai vì khách sạn do công ty đã đặt. Phương án \"It leaves later in the day\" sai vì chuyến nonstop bay lúc 8:15, sáng sớm.",
+     "evidence": "I don't want to risk being late.",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What does the man ask the woman to do?",
+     "options": [
+      "Send an itinerary to his assistant",
+      "Book a hotel room",
+      "Change a departure time",
+      "Provide a refund"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Ông nhờ \"could you send my itinerary to my assistant?\". Phương án \"Book a hotel room\" sai vì khách sạn đã được công ty sắp xếp. Phương án \"Change a departure time\" sai vì ông đã chọn xong giờ bay. Phương án \"Provide a refund\" sai vì không có yêu cầu hoàn tiền.",
+     "evidence": "could you send my itinerary to my assistant?",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "nonstop",
+     "meaning_vi": "bay thẳng"
+    },
+    {
+     "word": "departure",
+     "meaning_vi": "giờ khởi hành"
+    },
+    {
+     "word": "itinerary",
+     "meaning_vi": "lịch trình"
+    },
+    {
+     "word": "arrange",
+     "meaning_vi": "sắp xếp"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Welcome to Dalton Logistics, Mr. Ramos. I'm Hannah from Human Resources, and this is Seo-yeon from the IT department."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Nice to meet you both. I'm glad to be here."
+    },
+    {
+     "speaker": "X",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Hi. I've set up your laptop and e-mail account, but you'll need to change your password the first time you log in."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Okay. Will I also have access to the shared drive?"
+    },
+    {
+     "speaker": "X",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Not yet. Your supervisor has to submit an approval form, and it usually takes two days."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Meanwhile, you can start with the online safety course. It has to be completed before you visit the warehouse."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "How long does it take?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "About ninety minutes. After that, I'll take you to meet your team and show you your desk."
+    },
+    {
+     "speaker": "X",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "And if you have any trouble with the laptop, just call extension 24."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Thank you. I'll start the course right now."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-007",
+   "section": "part3",
+   "level": 4,
+   "title": "New employee orientation",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Who most likely is Mr. Ramos?",
+     "options": [
+      "A client",
+      "A job applicant",
+      "A safety inspector",
+      "A new employee"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Họ chào \"Welcome to Dalton Logistics\" và chuẩn bị laptop, tài khoản cho ông, nên ông là nhân viên mới. Phương án \"A client\" sai vì khách hàng sẽ không được cấp laptop. Phương án \"A job applicant\" sai vì ứng viên chưa được cấp tài khoản. Phương án \"A safety inspector\" sai vì khóa an toàn là việc ông phải học, không phải ông kiểm tra.",
+     "evidence": "Welcome to Dalton Logistics, Mr. Ramos.",
+     "skill_tag": "inference"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What must happen before the man can use the shared drive?",
+     "options": [
+      "His password must be changed",
+      "His supervisor must submit a form",
+      "A safety course must be completed",
+      "His laptop must be repaired"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Cô Seo-yeon nói \"Your supervisor has to submit an approval form\". Phương án \"His password must be changed\" sai vì đổi mật khẩu là yêu cầu khi đăng nhập lần đầu, không liên quan ổ chung. Phương án \"A safety course must be completed\" sai vì khóa an toàn cần cho việc vào kho. Phương án \"His laptop must be repaired\" sai vì laptop không hỏng.",
+     "evidence": "Your supervisor has to submit an approval form",
+     "skill_tag": "detail",
+     "trap_vi": "Có nhiều thủ tục (mật khẩu, form, khóa học); phải khớp đúng với \"shared drive\"."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the man do next?",
+     "options": [
+      "Take an online course",
+      "Visit the warehouse",
+      "Meet his team",
+      "Call an extension"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Ông nói \"I'll start the course right now\". Phương án \"Visit the warehouse\" sai vì cần hoàn thành khóa học trước khi vào kho. Phương án \"Meet his team\" sai vì gặp nhóm là sau khi học xong. Phương án \"Call an extension\" sai vì gọi số 24 chỉ khi gặp sự cố laptop.",
+     "evidence": "I'll start the course right now.",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "human resources",
+     "meaning_vi": "phòng nhân sự"
+    },
+    {
+     "word": "log in",
+     "meaning_vi": "đăng nhập"
+    },
+    {
+     "word": "approval form",
+     "meaning_vi": "mẫu phê duyệt"
+    },
+    {
+     "word": "extension",
+     "meaning_vi": "số máy lẻ"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  }
+ ]
+}

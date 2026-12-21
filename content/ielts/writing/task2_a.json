@@ -1,0 +1,234 @@
+{
+  "tasks": [
+    {
+      "id": "ielts-w2-001",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 3,
+      "title": "Free university education",
+      "topic": "education",
+      "prompt": "Some people believe that university education should be free for all students, regardless of their family income.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Dạng 'To what extent': phải nêu rõ quan điểm ngay mở bài và giữ nhất quán. Bạn có thể đồng ý hoàn toàn, đồng ý một phần hoặc phản đối, miễn là lập luận rõ. Lỗi thường gặp của người Việt: (1) khái quát hóa quá mức ('All poor students cannot go to university'); (2) thiếu mạo từ ('university education' đúng, nhưng 'the government' cần 'the'); (3) câu quá dài nối bằng dấu phẩy; (4) học thuộc mở bài 'In today's modern society...'; (5) ví dụ mơ hồ kiểu 'many people' mà không cụ thể. Mỗi đoạn thân bài: ý chính - giải thích - ví dụ cụ thể (một quốc gia, một nhóm người). Dành 5 phút lập dàn ý và 3 phút soát lỗi.",
+      "outline_vi": "Mở bài: paraphrase đề + quan điểm (ví dụ: đồng ý một phần, miễn phí nên áp dụng cho sinh viên thu nhập thấp hoặc ngành thiết yếu). Thân bài 1: lý do ủng hộ (tăng công bằng cơ hội, thúc đẩy kinh tế nhờ lao động trình độ cao; ví dụ Đức hoặc các nước Bắc Âu). Thân bài 2: hạn chế của việc miễn phí cho tất cả (gánh nặng ngân sách, người giàu không cần, giảm chất lượng) và đề xuất giải pháp (học bổng, trả sau). Kết bài: nhắc lại quan điểm.",
+      "useful_language": [
+        "I partly agree with this view, as ...",
+        "On the one hand, ... On the other hand, ...",
+        "level the playing field",
+        "place a heavy burden on public finances",
+        "means-tested financial support",
+        "It is widely argued that ...",
+        "A case in point is ...",
+        "This would inevitably lead to ...",
+        "equal access to higher education",
+        "In my opinion, a more balanced approach would be to ...",
+        "graduate debt",
+        "this is not to say that ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Nowadays, many people think that university should be free for everyone. I partly agree with this idea, but I think there are some problems.\n\nOn the one hand, free university education has many benefits. First, it gives all students the same chance. Many students from poor families are clever, but they cannot go to university because the fees are very high. If education is free, they can study and get good jobs in the future. For example, in Germany, most public universities do not charge tuition fees, so students from different backgrounds can study there. Second, the economy will develop because there are more educated workers in the country.\n\nOn the other hand, making university free for all students also has some disadvantages. The government must pay a lot of money, and this money can be used for other things such as hospitals and roads. Moreover, rich families can pay the fees by themselves, so it is not necessary to give them free education. If too many people go to university, the quality of education may be lower because there are not enough teachers and classrooms.\n\nIn my opinion, the government should not make university free for everyone. Instead, it should give free education or scholarships to students with low income and to students who study important subjects such as medicine and teaching. In this way, the money is used better.\n\nIn conclusion, I agree that students should have equal chances, but free education for all is not the best solution.",
+          "comment_vi": "Task Response: nêu rõ quan điểm 'partly agree' và triển khai cả hai phía, nhưng mở bài hơi sáo ('Nowadays') và ý chưa sâu, ví dụ Germany chỉ nêu qua. Coherence & Cohesion: bố cục rõ, từ nối On the one hand/On the other hand, nhưng dùng 'Moreover', 'First/Second' hơi máy móc. Lexical Resource: từ vựng đủ dùng nhưng đơn giản và lặp ('free', 'education', 'a lot of money'), 'clever' nên là 'talented'. Grammar: ít lỗi nhưng câu chủ yếu đơn/ghép; vài chỗ thiếu mạo từ ('in the future' đúng, nhưng 'important subjects such as medicine' ổn). Không lên 7 vì ý còn chung, từ vựng hạn chế và câu phức ít."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "It is often argued that higher education should be provided free of charge to every student, irrespective of household income. While I agree that financial barriers should not prevent talented people from studying, I believe that universal free tuition is neither the fairest nor the most efficient way to achieve this.\n\nThe case for free tuition rests primarily on equality of opportunity. When fees are high, bright students from low-income families may abandon their ambitions or graduate with crippling debt, whereas wealthier peers face no such constraint. Countries such as Germany, which charge little or nothing at public universities, show that removing fees widens participation and supplies the economy with skilled professionals.\n\nNevertheless, a blanket policy has significant drawbacks. Higher education is expensive, and funding it entirely from taxation would divert resources from areas such as healthcare and primary schooling, where public spending arguably yields greater social returns. Moreover, free places for all may be an unnecessary subsidy for affluent families who could comfortably contribute, effectively making the system regressive.\n\nA more balanced approach would be means-tested support: tuition could be waived for low-income students and for those entering shortage professions such as nursing and teaching, while others pay fees repayable once their earnings reach a reasonable threshold. This targets public money where it matters most and still preserves access.\n\nIn conclusion, although equal access to university is a worthy goal, I only partly agree with the proposition, since targeted funding would achieve it at lower cost and with greater fairness.",
+          "comment_vi": "Task Response: quan điểm nhất quán xuyên suốt (partly agree), có lập luận chống lại và đề xuất thay thế cụ thể (means-tested). Coherence & Cohesion: mỗi đoạn một ý, dùng 'Nevertheless', 'Moreover', 'whereas', tham chiếu 'this' hiệu quả; không máy móc. Lexical Resource: irrespective of, crippling debt, blanket policy, regressive, shortage professions, collocation tự nhiên. Grammar: đa dạng (mệnh đề quan hệ, rút gọn, câu điều kiện ngầm), gần như không lỗi. Bản 6.5 chưa đạt vì ý còn chung chung, ít từ học thuật, câu đơn giản."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w2-002",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 3,
+      "title": "Technology and daily life",
+      "topic": "technology",
+      "prompt": "Some people think that modern technology has made our lives easier and more convenient. Others believe that it has made life more complicated and stressful.\n\nDiscuss both views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Dạng 'Discuss both views and give your opinion': phải bàn cả hai quan điểm công bằng và có ý kiến riêng rõ ràng (nên đặt ở mở bài và kết bài). Lỗi thường gặp: (1) chỉ bàn một phía; (2) quên nêu ý kiến riêng hoặc nêu mơ hồ ('It depends'); (3) dùng ví dụ chung chung ('smartphones are good'); (4) viết 'Technology make life easy' (thiếu chia động từ, thiếu mạo từ cho 'life' thì đúng nhưng 'technology' không đếm được); (5) lặp 'convenient' và 'stress' nhiều lần. Học cách paraphrase: easier -> time-saving, stressful -> overwhelming.",
+      "outline_vi": "Mở bài: paraphrase hai quan điểm + ý kiến (ví dụ: công nghệ nhìn chung làm cuộc sống dễ hơn nhưng cần sử dụng có kiểm soát). Thân bài 1: quan điểm 'dễ dàng hơn' (ngân hàng trực tuyến, bản đồ số, làm việc từ xa, tiết kiệm thời gian). Thân bài 2: quan điểm 'phức tạp/căng thẳng' (thông báo liên tục, áp lực luôn online, bảo mật, phụ thuộc). Kết bài: tái khẳng định ý kiến, nhấn mạnh cách dùng.",
+      "useful_language": [
+        "Proponents of this view argue that ...",
+        "time-saving and convenient",
+        "the constant stream of notifications",
+        "feel pressured to be permanently available",
+        "On balance, I believe that ...",
+        "the benefits outweigh the drawbacks",
+        "a double-edged sword",
+        "become overly dependent on ...",
+        "For instance, ...",
+        "It is undeniable that ...",
+        "cybersecurity risks",
+        "if used sensibly"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Technology is developing very fast and it has changed our lives a lot. Some people say that it makes life easier, but others think that it makes life more complicated and stressful. In this essay, I will discuss both views and give my opinion.\n\nOn the one hand, technology makes many daily tasks easier. For example, we can pay bills, buy things and book tickets by using our phones, so we do not need to go out and wait in long lines. We can also use maps to find the way and video calls to talk with family who live far away. In addition, many people can work from home thanks to the internet, which saves them time and money for travelling.\n\nOn the other hand, technology can also make life more stressful. Many people receive messages and emails all the time, even at night, so they feel that they must answer immediately. This makes them tired and they cannot relax. Another problem is that people are afraid of losing their personal information when they use online services. Besides, some older people find it difficult to use new devices, so they feel left behind.\n\nIn my opinion, technology mostly makes life easier, but we need to use it carefully. For instance, we can turn off notifications in the evening and learn how to protect our passwords. If we do that, we can enjoy the benefits and avoid the stress.\n\nIn conclusion, technology has both advantages and disadvantages, but I believe the advantages are greater.",
+          "comment_vi": "Task Response: bàn cả hai quan điểm và có ý kiến rõ, nhưng một số ý còn chung ('many people', 'a lot'). Coherence & Cohesion: bố cục rõ, nhưng liên từ đơn giản và mở bài copy lại đề. Lexical Resource: đủ nghĩa nhưng lặp 'stress', 'easy', 'people'; ít collocation học thuật. Grammar: chính xác phần lớn, thiếu cấu trúc phức đa dạng, một vài lỗi như 'waiting in long lines' ổn nhưng 'afraid of losing' dùng hơi đơn giản. Chưa tới 7 vì ý chưa sâu, từ vựng hạn chế."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "Few would deny that technology has transformed everyday life, yet opinions differ over whether the change has been liberating or burdensome. I will examine both perspectives before explaining why I consider technology, on balance, a benefit that must be managed deliberately.\n\nThose who regard technology as a source of convenience can point to countless tasks that have been streamlined. Banking, shopping and booking travel, which once required queues and paperwork, can now be completed in minutes from a smartphone. Navigation apps spare drivers from consulting paper maps, and remote-working tools allow employees to avoid long commutes, freeing hours that can be devoted to family or rest.\n\nHowever, critics have a valid point when they claim that technology has introduced new pressures. The constant stream of notifications blurs the boundary between work and leisure, leaving many employees feeling obliged to respond to messages at all hours. Furthermore, the growing risk of fraud and data breaches forces ordinary users to master passwords, security settings and privacy policies, a burden that older people in particular find overwhelming.\n\nIn my view, these problems stem not from technology itself but from how it is used. Individuals can switch off alerts after hours, and employers can establish clear rules on out-of-hours contact. When such safeguards exist, the time saved and the opportunities created far outweigh the stress.\n\nIn conclusion, technology has simplified life in many practical respects, and its drawbacks can largely be mitigated through sensible habits and policies.",
+          "comment_vi": "Task Response: bàn cả hai phía có ví dụ cụ thể (banking, navigation, remote-working) và ý kiến rõ, có giải pháp. Coherence & Cohesion: mạch lạc, dùng 'However', 'Furthermore', 'stem not from... but from'; mỗi đoạn có câu chủ đề rõ. Lexical Resource: streamlined, blurs the boundary, data breaches, mitigated; tự nhiên và chính xác. Grammar: đa dạng cấu trúc (mệnh đề quan hệ, phân từ, câu chẻ), không lỗi đáng kể. Bản 6.5 thấp hơn vì ý chưa phát triển sâu, từ vựng lặp và ít cấu trúc phức."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w2-003",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 4,
+      "title": "Plastic waste",
+      "topic": "environment",
+      "prompt": "Plastic waste is damaging oceans, rivers and wildlife all over the world.\n\nWhat are the main causes of this problem? What measures could be taken to reduce it?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Dạng 'causes and solutions': trả lời đủ hai phần và cân đối. Mỗi nguyên nhân cần một giải pháp tương ứng để bài mạch lạc. Lỗi thường gặp: (1) liệt kê nguyên nhân hay giải pháp quá chung ('people should protect the environment'); (2) lẫn 'reduce' và 'decrease' không đúng cấu trúc ('reduce' là ngoại động từ); (3) thiếu 's' ở danh từ số nhiều ('plastic bag' vs 'plastic bags'); (4) chỉ nêu giải pháp của chính phủ mà quên cá nhân/doanh nghiệp; (5) lặp 'plastic' quá nhiều: dùng 'single-use items', 'packaging', 'disposable products'. Ví dụ cụ thể: thuế túi nilon, cấm ống hút, cơ chế đặt cọc chai.",
+      "outline_vi": "Mở bài: paraphrase + nêu sẽ bàn nguyên nhân và giải pháp. Thân bài 1 (nguyên nhân): nhựa dùng một lần rẻ và tiện lợi, bao bì quá mức, quản lý rác kém ở nhiều nước, thiếu ý thức. Thân bài 2 (giải pháp): luật cấm hoặc đánh thuế nhựa dùng một lần, trách nhiệm nhà sản xuất, hệ thống thu gom và tái chế tốt hơn, giáo dục cộng đồng. Kết bài: tóm tắt.",
+      "useful_language": [
+        "A major contributing factor is ...",
+        "single-use plastics",
+        "excessive packaging",
+        "inadequate waste management systems",
+        "end up in rivers and oceans",
+        "Governments could impose a levy on ...",
+        "introduce deposit-refund schemes",
+        "hold manufacturers accountable for ...",
+        "raise public awareness",
+        "a throwaway culture",
+        "biodegradable alternatives",
+        "This would discourage ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Plastic pollution is a serious global problem today. There are several reasons for this problem, and I think there are some ways to solve it.\n\nThe first cause is that plastic is cheap and very convenient, so companies use it to make bags, bottles and food boxes. People use these things once and then throw them away. Another cause is that many countries do not have good systems to collect and recycle rubbish. As a result, a lot of plastic goes into rivers and then flows into the sea. In addition, many people do not know how harmful plastic is to animals, so they drop litter carelessly.\n\nThere are several measures that can be taken. Firstly, the government can make laws to ban plastic bags and straws, or make shops charge money for them. For example, in some countries, customers have to pay for each plastic bag, and this has reduced the number of bags used. Secondly, companies should make their packages smaller and use materials which can be recycled. Thirdly, the government should invest more money in recycling centres and collect waste regularly, especially in poor areas.\n\nFinally, schools and the media should teach people about the danger of plastic so that they can change their habits, for example by bringing their own bags and bottles.\n\nIn conclusion, plastic waste is caused by cheap products and poor waste systems, and it can be reduced by laws, better packaging and education.",
+          "comment_vi": "Task Response: trả lời đủ hai phần, ví dụ ở mức chung (some countries). Coherence & Cohesion: bố cục rõ, dùng Firstly/Secondly/Thirdly hơi liệt kê. Lexical Resource: đủ dùng nhưng đơn giản (a lot of plastic, rubbish, harmful); thiếu cụm học thuật. Grammar: ít lỗi, nhưng câu chủ yếu đơn giản và 'throw them away' lặp. Chưa 7 vì ví dụ chung chung và từ vựng, cấu trúc chưa phong phú."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The accumulation of plastic in oceans, rivers and ecosystems has become one of the most visible environmental crises of our time. This essay will identify the principal causes and propose measures that could curb the problem.\n\nTwo factors stand out. Firstly, plastic is so cheap and versatile that it has become the default material for packaging, and a throwaway culture has developed in which products designed for minutes of use persist in the environment for centuries. Secondly, in many rapidly urbanising countries waste-collection infrastructure has failed to keep pace with consumption, so uncollected rubbish is washed into waterways and eventually carried out to sea. Limited public awareness compounds both problems.\n\nSeveral remedies are available. Governments could impose levies or outright bans on the most wasteful single-use items; charging for carrier bags in countries such as the United Kingdom, for example, cut their use dramatically within a few years. Producers should also be held accountable for the lifecycle of their packaging, through deposit-refund schemes for bottles or requirements to use recycled content, which would give companies a financial incentive to redesign products. At the same time, investment in reliable collection and recycling systems is essential, particularly in low-income regions, since even the best regulation is ineffective without the means to process waste.\n\nIn conclusion, plastic pollution arises from cheap disposable packaging and inadequate waste management, and it can be tackled through a combination of regulation, producer responsibility and infrastructure investment.",
+          "comment_vi": "Task Response: trả lời đủ, giải pháp tương ứng với nguyên nhân, có ví dụ cụ thể (UK carrier bag charge). Coherence & Cohesion: mạch lạc, dùng cụm 'Two factors stand out', 'At the same time', tham chiếu tốt. Lexical Resource: throwaway culture, default material, compounds, producer responsibility, deposit-refund schemes; chính xác. Grammar: đa dạng, mệnh đề quan hệ, câu bị động, 'since even the best regulation...'. Bản 6.5 chưa đạt vì từ vựng cơ bản, ví dụ mơ hồ."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w2-004",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 3,
+      "title": "Working from home",
+      "topic": "work",
+      "prompt": "In recent years, more and more employees have been working from home instead of travelling to an office.\n\nDo the advantages of this trend outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Dạng advantages/disadvantages 'outweigh': phải nêu rõ bên nào nặng hơn, không chỉ liệt kê. Lỗi thường gặp: (1) viết 'work at home' thay vì 'work from home'; (2) dùng 'more flexible' mà không giải thích lợi ích cụ thể; (3) liệt kê quá nhiều ý nhưng mỗi ý chỉ một câu; (4) nhầm giữa 'employee' và 'employer'; (5) kết luận mâu thuẫn với mở bài. Nên chọn 2 lợi ích và 2 bất lợi, mỗi ý phát triển 2-3 câu. Tránh dùng 'covid' làm ví dụ duy nhất vì dễ chung chung; có thể dùng ví dụ về thời gian đi lại ở thành phố lớn như TP.HCM hoặc Hà Nội.",
+      "outline_vi": "Mở bài: paraphrase + ý kiến (lợi ích lớn hơn). Thân bài 1: lợi ích (tiết kiệm thời gian và chi phí đi lại, cân bằng công việc - cuộc sống, giảm chi phí cho công ty, giảm ùn tắc/khí thải). Thân bài 2: bất lợi (cô lập, khó phối hợp nhóm, ranh giới công việc và đời sống mờ, nhiều nhà không có không gian làm việc) và vì sao vẫn nhẹ hơn. Kết bài: khẳng định.",
+      "useful_language": [
+        "The rise of remote working",
+        "eliminate the daily commute",
+        "achieve a better work-life balance",
+        "feel isolated from colleagues",
+        "collaboration may suffer",
+        "blur the line between work and personal life",
+        "reduce overhead costs",
+        "On balance, the advantages outweigh ...",
+        "boost productivity",
+        "face-to-face interaction",
+        "a hybrid model",
+        "workers who lack a quiet space at home"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Nowadays, many employees work from home because of the development of the internet. I believe that the advantages of this trend are greater than the disadvantages.\n\nThe main advantage is that employees do not have to travel to work every day. In big cities like Ho Chi Minh City, people can spend two hours a day in traffic, which is tiring and wastes time. When they work from home, they can use this time to rest, exercise or spend time with their families. This improves their health and their happiness. Moreover, they save money on petrol and food. Companies also benefit because they can rent smaller offices and pay lower costs.\n\nHowever, there are some disadvantages. First, workers may feel lonely because they do not meet their colleagues. Second, it is more difficult for a team to discuss and solve problems when everyone is in a different place. Some people also find it hard to focus at home because of noise or family members, and they may work too many hours because there is no clear end to the working day.\n\nDespite these problems, I think they can be solved. Companies can hold online meetings every day and ask employees to come to the office once or twice a week. This hybrid way of working gives people the benefits of both.\n\nIn conclusion, working from home has some problems, but it brings more benefits to both employees and companies.",
+          "comment_vi": "Task Response: có quan điểm rõ ràng, nêu cả hai phía và đề xuất giải pháp, ví dụ TP.HCM phù hợp. Coherence & Cohesion: bố cục tốt, nhưng liên từ đơn giản (Moreover, However, First, Second). Lexical Resource: đủ nhưng lặp 'work', 'home', 'time', thiếu cụm chính xác. Grammar: chủ yếu đúng; có câu đơn và ghép nhiều. Chưa đạt 7 vì ý phát triển chưa sâu và từ vựng chưa phong phú."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The shift towards remote working has gathered pace in recent years, enabling many employees to avoid the office altogether. Although this arrangement carries genuine drawbacks, I believe its advantages are more substantial.\n\nThe most obvious benefit is the elimination of the daily commute. In congested cities such as Hanoi or Ho Chi Minh City, workers may spend two hours a day in traffic; removing this burden frees time for rest, exercise or family, and thereby improves wellbeing and, in many cases, productivity. Employers also gain, since they can reduce expenditure on office space and tap a wider pool of talent unconstrained by geography. A further, broader benefit is that fewer journeys mean less congestion and lower emissions.\n\nAdmittedly, remote work is not without costs. Employees who rarely meet colleagues may feel isolated, and spontaneous exchanges that spark ideas or help newcomers learn are harder to replicate on a screen. The boundary between professional and private life can also blur, leaving some workers unable to switch off, particularly if they lack a quiet space at home.\n\nNevertheless, these drawbacks are largely manageable. A hybrid model, in which staff attend the office for key meetings and work remotely on other days, preserves personal contact while retaining most of the savings in time and money. Clear expectations about working hours can further protect against overwork.\n\nIn conclusion, the benefits of working from home, particularly for individuals and urban infrastructure, outweigh its disadvantages, provided that employers adopt flexible and well-structured policies.",
+          "comment_vi": "Task Response: có quan điểm rõ ràng, phát triển cả lợi ích cho người lao động, công ty và xã hội; nhận định nhược điểm và giải pháp hybrid. Coherence & Cohesion: câu chủ đề rõ ở mỗi đoạn, dùng 'Admittedly', 'Nevertheless', 'thereby', 'A further, broader benefit'. Lexical Resource: gathered pace, tap a wider pool of talent, unconstrained by geography, switch off; tự nhiên. Grammar: đa dạng (mệnh đề quan hệ, phân từ, 'provided that'), gần như không lỗi. Bản 6.5 chưa tới vì ý chưa mở rộng, từ vựng đơn giản."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w2-005",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 4,
+      "title": "Obesity and unhealthy diets",
+      "topic": "health",
+      "prompt": "In many countries, the proportion of people who are overweight is increasing.\n\nWhy do you think this is happening? What can governments do to tackle this problem?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Dạng two-part question: câu hỏi 1 hỏi lý do, câu hỏi 2 hỏi biện pháp của chính phủ, nên tập trung vào chính phủ ở phần 2 (không chỉ nói cá nhân). Lỗi thường gặp: (1) dùng 'fat' thay vì 'overweight/obese' (sắc thái); (2) 'junk food' lặp quá nhiều; (3) nhầm 'diet' (chế độ ăn) và 'dieting' (ăn kiêng); (4) 'sedentary lifestyle' bị viết thành 'seldom lifestyle'; (5) giải pháp quá mơ hồ. Dùng collocation: processed food, sugary drinks, sedentary lifestyle, public health campaigns, sugar tax, nutritional labelling.",
+      "outline_vi": "Mở bài: paraphrase + nêu hai nhóm lý do và giải pháp. Thân bài 1: lý do (thực phẩm chế biến sẵn rẻ và dễ mua, lối sống ít vận động do công việc văn phòng và màn hình, quảng cáo đồ ăn nhanh nhắm vào trẻ em). Thân bài 2: giải pháp (thuế đồ uống có đường, dán nhãn dinh dưỡng, cải thiện bữa ăn và giờ thể dục ở trường, xây công viên/đường đi bộ, chiến dịch truyền thông). Kết bài.",
+      "useful_language": [
+        "a sedentary lifestyle",
+        "heavily processed and high in sugar",
+        "aggressive advertising targeted at children",
+        "Governments could introduce a tax on ...",
+        "clear nutritional labelling",
+        "promote physical activity",
+        "public health campaigns",
+        "contribute to a rise in obesity",
+        "This would make healthy options more affordable.",
+        "calorie-dense foods",
+        "tackle the root causes",
+        "place restrictions on ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "In many countries, more and more people are overweight. This is a serious problem for public health. In this essay, I will explain the reasons and suggest some solutions.\n\nThere are two main reasons for this increase. Firstly, people now eat more fast food and processed food, which contain a lot of sugar, salt and fat. These foods are cheap and easy to buy, so many families choose them instead of cooking at home. Secondly, people have a more sedentary lifestyle. Many jobs involve sitting at a desk all day, and in their free time people watch television or play games instead of doing sport. Children are also affected by advertisements for sweets and fast food.\n\nThe government can do several things to solve this problem. First, it can put a tax on sugary drinks and snacks to make people buy less of them. This has been done in some countries and consumption has decreased. Second, it can require food companies to write clear information about calories on their products, so customers can make better choices. Third, schools should offer healthy meals and give students more sport lessons so that children form good habits from an early age. In addition, the government can build more parks and sports centres in cities so that people have places to exercise.\n\nIn conclusion, overweight is caused by unhealthy diets and lack of exercise, and governments can help by taxes, labels and better facilities.",
+          "comment_vi": "Task Response: trả lời đủ hai câu hỏi, ví dụ còn chung ('some countries'). Coherence & Cohesion: bố cục rõ, từ nối đơn giản. Lexical Resource: processed food, sedentary lifestyle đúng nhưng nhiều chỗ lặp 'food', 'people'; 'overweight is caused' nên dùng 'obesity'. Grammar: ít lỗi, câu phức hạn chế. Chưa đạt 7 vì chiều sâu giải thích hạn chế và độ chính xác từ vựng chưa cao."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "Rising rates of obesity have become a pressing concern in countries as different as the United States, Mexico and, increasingly, Vietnam. This essay will explore the likely reasons and consider how governments might respond.\n\nTwo trends largely explain the problem. The first is a shift in diet: heavily processed foods that are high in sugar, salt and fat are now cheaper and more widely available than fresh produce, and aggressive marketing, particularly towards children, normalises their consumption. The second is the decline in physical activity. Desk-based jobs, car-dependent cities and hours of screen time mean that many people burn far fewer calories than previous generations did, while consuming more.\n\nGovernments have several tools at their disposal. Fiscal measures are among the most effective: a levy on sugary drinks, as introduced in the United Kingdom and Mexico, has been shown to reduce consumption and prompts manufacturers to reformulate their products. Regulation can also limit the advertising of unhealthy foods during children's programmes and require clear nutritional labelling so that consumers can make informed decisions. In the longer term, investment in schools matters most, since healthy meals and compulsory physical education establish habits that last into adulthood. Finally, cities can encourage activity by building cycle lanes, parks and safe pedestrian routes.\n\nIn conclusion, obesity is driven by cheap, calorie-dense food and sedentary lifestyles, and it can best be tackled through a combination of taxation, regulation and investment in education and public spaces.",
+          "comment_vi": "Task Response: trả lời đầy đủ cả hai phần, ví dụ chính xác (UK, Mexico), giải pháp đa dạng và logic. Coherence & Cohesion: câu chủ đề rõ, 'The first... The second...', 'In the longer term', 'Finally'. Lexical Resource: normalises, calorie-dense, fiscal measures, reformulate; tự nhiên và chính xác. Grammar: đa dạng, 'as introduced in...', mệnh đề quan hệ, 'since', so sánh; ít lỗi. Bản 6.5 chưa đạt do ví dụ chung chung, từ vựng lặp và câu đơn giản."
+        }
+      ],
+      "related": null
+    }
+  ]
+}

@@ -1,0 +1,531 @@
+use crate::{
+    api::{ApiError, AppState},
+    auth::CurrentUser,
+    content::{self, Exam, Skill},
+    db,
+};
+use axum::{
+    Json, Router,
+    extract::{Path, Query, State},
+    routing::{get, post},
+};
+use rusqlite::{OptionalExtension, params};
+use serde::Deserialize;
+use serde_json::{Value, json};
+
+pub fn routes() -> Router<AppState> {
+    Router::new()
+        .route("/api/dashboard", get(dashboard))
+        .route("/api/plan", get(plan))
+        .route("/api/plan/{id}/done", post(plan_done))
+        .route("/api/srs", get(cards).post(add_card))
+        .route("/api/srs/review", post(review_card))
+        .route("/api/errors", get(errors))
+        .route("/api/errors/review", post(review_error))
+        .route("/api/dictation", post(dictation))
+        .route("/api/reflections", post(reflect))
+        .route("/api/resources", get(resources))
+}
+
+pub fn sm2(ef: f64, interval: i64, reps: i64, quality: u8) -> (f64, i64, i64) {
+    let next_ef = (ef + 0.1 - (5 - quality) as f64 * (0.08 + (5 - quality) as f64 * 0.02)).max(1.3);
+    if quality < 3 {
+        (next_ef, 1, 0)
+    } else {
+        (
+            next_ef,
+            match reps {
+                0 => 1,
+                1 => 6,
+                _ => (interval as f64 * ef).round() as i64,
+            },
+            reps + 1,
+        )
+    }
+}
+#[derive(Deserialize)]
+struct ExamQuery {
+    exam: Exam,
+}
+async fn cards(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+    Query(q): Query<ExamQuery>,
+) -> Result<Json<Value>, ApiError> {
+    let c = s.db.conn();
+    let mut st=c.prepare("SELECT word,direction,context,due_at,version,ef,interval_days,reps FROM review_cards WHERE user_id=?1 AND due_at<=?2 ORDER BY due_at,word,direction LIMIT 100")?;
+    let rows=st.query_map(params![u,db::today()],|r|Ok(json!({"word":r.get::<_,String>(0)?,"direction":r.get::<_,String>(1)?,"context":r.get::<_,String>(2)?,"due_at":r.get::<_,String>(3)?,"version":r.get::<_,i64>(4)?,"ef":r.get::<_,f64>(5)?,"interval_days":r.get::<_,i64>(6)?,"reps":r.get::<_,i64>(7)?})))?.collect::<Result<Vec<_>,_>>()?;
+    let cards: Vec<_> = rows
+        .into_iter()
+        .filter_map(|mut v| {
+            let w = s.library.word(v["word"].as_str()?)?;
+            if !w.exam.matches(q.exam) {
+                return None;
+            }
+            v["entry"] = json!(w);
+            Some(v)
+        })
+        .collect();
+    Ok(Json(json!({"cards":cards})))
+}
+#[derive(Deserialize)]
+struct AddCard {
+    word: String,
+    #[serde(default)]
+    context: String,
+    source_item: Option<String>,
+}
+async fn add_card(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+    Json(i): Json<AddCard>,
+) -> Result<Json<Value>, ApiError> {
+    let w = s
+        .library
+        .word(&i.word)
+        .ok_or_else(|| ApiError::bad_request("Từ chưa có trong thư viện"))?;
+    if i.context.len() > 2000 {
+        return Err(ApiError::bad_request("Ngữ cảnh quá dài"));
+    }
+    if let Some(id) = &i.source_item {
+        if s.library.item(id).is_none() {
+            return Err(ApiError::not_found());
+        }
+    }
+    let context = if i.context.trim().is_empty() {
+        format!("{} — {}", w.collocations.join("; "), w.example)
+    } else {
+        i.context
+    };
+    let mut c = s.db.conn();
+    let tx = c.transaction()?;
+    for direction in ["en_vi", "vi_en"] {
+        tx.execute("INSERT INTO review_cards(user_id,word,direction,context,source_item,due_at) VALUES(?1,?2,?3,?4,?5,?6) ON CONFLICT(user_id,word,direction) DO UPDATE SET context=excluded.context,source_item=excluded.source_item",params![u,w.word,direction,context,i.source_item,db::today()])?;
+    }
+    tx.commit()?;
+    Ok(Json(json!({"ok":true})))
+}
+#[derive(Deserialize)]
+struct CardReview {
+    word: String,
+    direction: String,
+    quality: u8,
+    version: i64,
+}
+async fn review_card(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+    Json(i): Json<CardReview>,
+) -> Result<Json<Value>, ApiError> {
+    if i.quality > 5 {
+        return Err(ApiError::bad_request("Quality phải từ 0 đến 5"));
+    }
+    let mut c = s.db.conn();
+    let tx = c.transaction()?;
+    let row:Option<(f64,i64,i64,i64,String)>=tx.query_row("SELECT ef,interval_days,reps,version,due_at FROM review_cards WHERE user_id=?1 AND word=?2 AND direction=?3",params![u,i.word,i.direction],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
+    let (ef, interval, reps, version, due) = row.ok_or_else(ApiError::not_found)?;
+    if version != i.version || due > db::today() {
+        return Err(ApiError(
+            axum::http::StatusCode::CONFLICT,
+            "Thẻ đã được ôn hoặc chưa đến hạn; tải lại danh sách".into(),
+        ));
+    }
+    let (ef, interval, reps) = sm2(ef, interval, reps, i.quality);
+    let due = (chrono::Local::now().date_naive() + chrono::Duration::days(interval)).to_string();
+    tx.execute("UPDATE review_cards SET ef=?1,interval_days=?2,reps=?3,lapses=lapses+?4,due_at=?5,version=version+1 WHERE user_id=?6 AND word=?7 AND direction=?8",params![ef,interval,reps,i.quality<3,due,u,i.word,i.direction])?;
+    tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,30) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+30",params![u,db::today()])?;
+    tx.commit()?;
+    Ok(Json(
+        json!({"ef":ef,"interval_days":interval,"reps":reps,"due_at":due,"version":version+1}),
+    ))
+}
+async fn errors(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+) -> Result<Json<Value>, ApiError> {
+    let c = s.db.conn();
+    let mut st=c.prepare("SELECT item_id,question_id,stage,due_at,wrong_count FROM error_log WHERE user_id=?1 AND resolved=0 ORDER BY due_at LIMIT 100")?;
+    let rows=st.query_map([u],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"question_id":r.get::<_,String>(1)?,"stage":r.get::<_,i64>(2)?,"due_at":r.get::<_,String>(3)?,"wrong_count":r.get::<_,i64>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
+    Ok(Json(
+        json!({"errors":rows.into_iter().map(|mut v|{v["item"]=s.library.item(v["item_id"].as_str().unwrap_or("")).map(content::item_public).unwrap_or(Value::Null);v["due"]=json!(v["due_at"].as_str().unwrap_or("")<=db::today().as_str());v}).collect::<Vec<_>>()}),
+    ))
+}
+#[derive(Deserialize)]
+struct ErrorReview {
+    item_id: String,
+    question_id: String,
+    response: String,
+    stage: i64,
+}
+async fn review_error(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+    Json(i): Json<ErrorReview>,
+) -> Result<Json<Value>, ApiError> {
+    if i.response.len() > 1000 {
+        return Err(ApiError::bad_request("Câu trả lời quá dài"));
+    }
+    let item = s.library.item(&i.item_id).ok_or_else(ApiError::not_found)?;
+    let q = item
+        .questions
+        .iter()
+        .find(|q| q.id == i.question_id)
+        .ok_or_else(ApiError::not_found)?;
+    let mut c = s.db.conn();
+    let tx = c.transaction()?;
+    let stage:Option<i64>=tx.query_row("SELECT stage FROM error_log WHERE user_id=?1 AND item_id=?2 AND question_id=?3 AND resolved=0 AND due_at<=?4",params![u,i.item_id,i.question_id,db::today()],|r|r.get(0)).optional()?;
+    let stage =
+        stage.ok_or_else(|| ApiError::bad_request("Câu sai chưa đến hạn hoặc đã hoàn thành"))?;
+    if stage != i.stage {
+        return Err(ApiError::bad_request("Phiên ôn đã thay đổi; tải lại"));
+    }
+    let correct = q.is_correct(&i.response);
+    let next = if correct { stage + 1 } else { 0 };
+    let days = if correct {
+        if next == 1 { 3 } else { 7 }
+    } else {
+        1
+    };
+    let due = (chrono::Local::now().date_naive() + chrono::Duration::days(days)).to_string();
+    tx.execute("UPDATE error_log SET stage=?1,due_at=?2,resolved=?3,last_response=?4,wrong_count=wrong_count+?5,updated_at=datetime('now') WHERE user_id=?6 AND item_id=?7 AND question_id=?8",params![next,due,next>=3,i.response,!correct,u,i.item_id,i.question_id])?;
+    tx.commit()?;
+    Ok(Json(
+        json!({"correct":correct,"answer":q.answer_display(),"explanation_vi":q.explanation_vi,"evidence":q.evidence,"stage":next,"due_at":due,"resolved":next>=3}),
+    ))
+}
+
+pub fn tokens(text: &str) -> Vec<String> {
+    text.split_whitespace()
+        .map(|w| {
+            w.trim_matches(|c: char| !c.is_alphanumeric() && c != '\'')
+                .to_lowercase()
+        })
+        .filter(|w| !w.is_empty())
+        .collect()
+}
+pub fn word_diff(expected: &str, actual: &str) -> Value {
+    let a = tokens(expected);
+    let b = tokens(actual);
+    let mut dp = vec![vec![0; b.len() + 1]; a.len() + 1];
+    for (i, row) in dp.iter_mut().enumerate() {
+        row[0] = i
+    }
+    for j in 0..=b.len() {
+        dp[0][j] = j
+    }
+    for i in 1..=a.len() {
+        for j in 1..=b.len() {
+            dp[i][j] = (dp[i - 1][j] + 1)
+                .min(dp[i][j - 1] + 1)
+                .min(dp[i - 1][j - 1] + usize::from(a[i - 1] != b[j - 1]));
+        }
+    }
+    let (mut i, mut j) = (a.len(), b.len());
+    let mut diff = vec![];
+    while i > 0 || j > 0 {
+        if i > 0 && j > 0 && dp[i][j] == dp[i - 1][j - 1] + usize::from(a[i - 1] != b[j - 1]) {
+            let category = if a[i - 1] == b[j - 1] {
+                "correct"
+            } else if a[i - 1].trim_end_matches('s') == b[j - 1].trim_end_matches('s')
+                || a[i - 1].trim_end_matches("ed") == b[j - 1].trim_end_matches("ed")
+            {
+                "ending_spelling"
+            } else if [
+                "to", "too", "two", "there", "their", "they're", "hear", "here",
+            ]
+            .contains(&a[i - 1].as_str())
+            {
+                "possible_homophone"
+            } else {
+                "substitution"
+            };
+            diff.push(json!({"expected":a[i-1],"actual":b[j-1],"category":category}));
+            i -= 1;
+            j -= 1
+        } else if i > 0 && dp[i][j] == dp[i - 1][j] + 1 {
+            let cat = if ["a", "an", "the", "to", "of", "and"].contains(&a[i - 1].as_str()) {
+                "missing_function_word"
+            } else {
+                "missing"
+            };
+            diff.push(json!({"expected":a[i-1],"actual":"","category":cat}));
+            i -= 1
+        } else {
+            diff.push(json!({"expected":"","actual":b[j-1],"category":"extra"}));
+            j -= 1
+        }
+    }
+    diff.reverse();
+    json!({"accuracy":if a.is_empty(){0.0}else{(1.0-dp[a.len()][b.len()] as f64/a.len() as f64).max(0.0)},"diff":diff,"note_vi":"So khớp văn bản; nhãn chỉ gợi ý lỗi chữ, không đo âm vị hay phát âm từ transcript."})
+}
+#[derive(Deserialize)]
+struct DictationInput {
+    item_id: String,
+    line_index: usize,
+    text: String,
+}
+async fn dictation(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+    Json(i): Json<DictationInput>,
+) -> Result<Json<Value>, ApiError> {
+    if i.text.len() > 4000 {
+        return Err(ApiError::bad_request("Tối đa 4000 byte"));
+    }
+    let item = s.library.item(&i.item_id).ok_or_else(ApiError::not_found)?;
+    let line = item
+        .audio_script
+        .get(i.line_index)
+        .ok_or_else(ApiError::not_found)?;
+    if tokens(&line.text).len() > 500 {
+        return Err(ApiError::bad_request("Chọn đoạn ngắn hơn"));
+    }
+    let result = word_diff(&line.text, &i.text);
+    s.db.conn().execute("INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json) VALUES(?1,?2,?3,?4,?5)",params![u,i.item_id,i.line_index as i64,i.text,result.to_string()])?;
+    Ok(Json(result))
+}
+#[derive(Deserialize)]
+struct Reflection {
+    attempt_id: Option<i64>,
+    submission_id: Option<i64>,
+    reason: String,
+    #[serde(default)]
+    note: String,
+}
+async fn reflect(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+    Json(i): Json<Reflection>,
+) -> Result<Json<Value>, ApiError> {
+    if ![
+        "listening",
+        "vocabulary",
+        "time",
+        "trap",
+        "grammar",
+        "other",
+    ]
+    .contains(&i.reason.as_str())
+        || i.note.len() > 2000
+        || i.attempt_id.is_some() == i.submission_id.is_some()
+    {
+        return Err(ApiError::bad_request(
+            "Chọn một bài đã nộp và nguyên nhân hợp lệ",
+        ));
+    }
+    let c = s.db.conn();
+    let owned: bool = if let Some(id) = i.attempt_id {
+        c.query_row("SELECT EXISTS(SELECT 1 FROM attempts WHERE id=?1 AND user_id=?2 AND finished_at IS NOT NULL)",params![id,u],|r|r.get(0))?
+    } else {
+        c.query_row(
+            "SELECT EXISTS(SELECT 1 FROM submissions WHERE id=?1 AND user_id=?2)",
+            params![i.submission_id, u],
+            |r| r.get(0),
+        )?
+    };
+    if !owned {
+        return Err(ApiError::not_found());
+    }
+    c.execute("INSERT INTO reflections(user_id,attempt_id,submission_id,reason,note) VALUES(?1,?2,?3,?4,?5)",params![u,i.attempt_id,i.submission_id,i.reason,i.note])?;
+    Ok(Json(json!({"ok":true})))
+}
+
+fn make_plan(s: &AppState, u: i64) -> Result<Value, ApiError> {
+    let mut c = s.db.conn();
+    let tx = c.transaction()?;
+    let profile:Option<(String,f64,Option<String>,i64,Option<f64>,Option<f64>,Option<f64>,Option<f64>)>=tx.query_row("SELECT exam,target,exam_date,daily_minutes,est_listening,est_reading,est_writing,est_speaking FROM profiles WHERE user_id=?1",[u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?))).optional()?;
+    let Some((exam, target, date, minutes, l, r, w, sp)) = profile else {
+        return Ok(json!({"tasks":[],"phase":"onboarding"}));
+    };
+    let days = date
+        .and_then(|d| chrono::NaiveDate::parse_from_str(&d, "%Y-%m-%d").ok())
+        .map(|d| (d - chrono::Local::now().date_naive()).num_days())
+        .unwrap_or(90)
+        .max(0);
+    let current = if exam == "toeic" {
+        l.zip(r).map(|(l, r)| l + r)
+    } else {
+        l.zip(r)
+            .zip(w.zip(sp))
+            .map(|((l, r), (w, sp))| crate::scoring::overall([l, r, w, sp]))
+    };
+    let gap = current.map(|v| (target - v).max(0.0));
+    let phase = if days <= 14 {
+        "Luyện đề"
+    } else if days <= 42 || gap.is_some_and(|g| g < if exam == "toeic" { 120.0 } else { 1.0 }) {
+        "Kỹ năng"
+    } else {
+        "Nền tảng"
+    };
+    let day = chrono::Local::now().date_naive();
+    use chrono::Datelike;
+    let skill = ["listening", "reading", "writing", "speaking"][(day.ordinal0() % 4) as usize];
+    let (title, follow) = match skill {
+        "listening" => (
+            "Nghe: dự đoán → trả lời → đối chiếu transcript",
+            "Chép câu sai và shadowing 0.8× → 1.0× → 1.1×",
+        ),
+        "reading" => (
+            "Đọc: skim → scan → chọn bằng chứng",
+            "Paraphrase bằng chứng và ôn từ theo ngữ cảnh",
+        ),
+        "writing" => (
+            "Viết: dàn ý → bản nháp → tự kiểm tra",
+            "Sửa 2–3 nhóm lỗi và nộp bản sửa",
+        ),
+        _ => (
+            "Nói: chuẩn bị → ghi âm → tự nghe lại",
+            "Lặp cùng chủ đề 2 phút → 90 giây → 1 phút",
+        ),
+    };
+    let allocations = [
+        ("srs", "Ôn từ và sổ lỗi đến hạn", minutes / 5),
+        (skill, title, minutes * 3 / 5),
+        ("followup", follow, minutes - minutes / 5 - minutes * 3 / 5),
+    ];
+    for (kind, title, m) in allocations {
+        let title = format!("{} · {}", exam.to_uppercase(), title);
+        tx.execute("INSERT INTO plan_tasks(user_id,day,kind,title,payload_json,minutes) VALUES(?1,?2,?3,?4,?5,?6) ON CONFLICT(user_id,day,kind,title) DO UPDATE SET minutes=CASE WHEN plan_tasks.done=0 THEN excluded.minutes ELSE plan_tasks.minutes END,payload_json=excluded.payload_json",params![u,day.to_string(),kind,title,json!({"exam":exam,"skill":skill}).to_string(),m])?;
+    }
+    let tasks = {
+        let mut st=tx.prepare("SELECT id,kind,title,minutes,done,payload_json FROM plan_tasks WHERE user_id=?1 AND day=?2 AND json_extract(payload_json,'$.exam')=?3 ORDER BY id")?;
+        st.query_map(params![u,day.to_string(),exam],|r|Ok(json!({"id":r.get::<_,i64>(0)?,"kind":r.get::<_,String>(1)?,"title":r.get::<_,String>(2)?,"minutes":r.get::<_,i64>(3)?,"done":r.get::<_,bool>(4)?,"payload":serde_json::from_str::<Value>(&r.get::<_,String>(5)?).unwrap_or(Value::Null)})))?.collect::<Result<Vec<_>,_>>()?
+    };
+    tx.commit()?;
+    Ok(
+        json!({"day":day.to_string(),"phase":phase,"days_remaining":days,"gap_estimate":gap,"tasks":tasks}),
+    )
+}
+async fn plan(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+) -> Result<Json<Value>, ApiError> {
+    Ok(Json(make_plan(&s, u)?))
+}
+async fn plan_done(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+    Path(id): Path<i64>,
+) -> Result<Json<Value>, ApiError> {
+    if s.db.conn().execute(
+        "UPDATE plan_tasks SET done=1 WHERE id=?1 AND user_id=?2",
+        params![id, u],
+    )? == 0
+    {
+        return Err(ApiError::not_found());
+    }
+    Ok(Json(json!({"ok":true})))
+}
+async fn dashboard(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+) -> Result<Json<Value>, ApiError> {
+    let plan = make_plan(&s, u)?;
+    let c = s.db.conn();
+    let profile=c.query_row("SELECT exam,target,est_listening,est_reading,est_writing,est_speaking,diagnostic_done,daily_minutes FROM profiles WHERE user_id=?1",[u],|r|Ok(json!({"exam":r.get::<_,String>(0)?,"target":r.get::<_,f64>(1)?,"listening":r.get::<_,Option<f64>>(2)?,"reading":r.get::<_,Option<f64>>(3)?,"writing":r.get::<_,Option<f64>>(4)?,"speaking":r.get::<_,Option<f64>>(5)?,"diagnostic_done":r.get::<_,bool>(6)?,"daily_minutes":r.get::<_,i64>(7)?}))).optional()?;
+    let mut st =
+        c.prepare("SELECT day,seconds FROM activity WHERE user_id=?1 ORDER BY day DESC LIMIT 120")?;
+    let activity = st
+        .query_map([u], |r| {
+            Ok(json!({"day":r.get::<_,String>(0)?,"seconds":r.get::<_,i64>(1)?}))
+        })?
+        .collect::<Result<Vec<_>, _>>()?;
+    let mut streak = 0;
+    let mut expected = chrono::Local::now().date_naive();
+    if activity
+        .first()
+        .is_some_and(|a| a["day"] != json!(expected.to_string()))
+    {
+        expected -= chrono::Duration::days(1)
+    }
+    for a in &activity {
+        if a["day"] == json!(expected.to_string()) {
+            streak += 1;
+            expected -= chrono::Duration::days(1)
+        } else {
+            break;
+        }
+    }
+    let mut st=c.prepare("SELECT skill_tag,section,rating,n,correct FROM mastery WHERE user_id=?1 AND exam=(SELECT exam FROM profiles WHERE user_id=?1) ORDER BY rating LIMIT 8")?;
+    let weak=st.query_map([u],|r|Ok(json!({"skill_tag":r.get::<_,String>(0)?,"section":r.get::<_,String>(1)?,"rating":r.get::<_,f64>(2)?,"n":r.get::<_,i64>(3)?,"correct":r.get::<_,i64>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
+    let srs: i64 = c.query_row(
+        "SELECT COUNT(*) FROM review_cards WHERE user_id=?1 AND due_at<=?2",
+        params![u, db::today()],
+        |r| r.get(0),
+    )?;
+    let errors: i64 = c.query_row(
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2",
+        params![u, db::today()],
+        |r| r.get(0),
+    )?;
+    let mut st=c.prepare("SELECT reason,COUNT(*) FROM reflections WHERE user_id=?1 GROUP BY reason ORDER BY COUNT(*) DESC")?;
+    let reflections = st
+        .query_map([u], |r| {
+            Ok(json!({"reason":r.get::<_,String>(0)?,"count":r.get::<_,i64>(1)?}))
+        })?
+        .collect::<Result<Vec<_>, _>>()?;
+    let overall = profile.as_ref().and_then(|p| {
+        if p["exam"] != "ielts" {
+            return None;
+        }
+        Some(crate::scoring::overall([
+            p["listening"].as_f64()?,
+            p["reading"].as_f64()?,
+            p["writing"].as_f64()?,
+            p["speaking"].as_f64()?,
+        ]))
+    });
+    Ok(Json(
+        json!({"profile":profile,"overall_estimate":overall,"estimate_scales":{"listening":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","reading":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","writing":"0–9 text proxy; không phải TOEIC0–200 hoặc band giám khảo","speaking":"0–9 text proxy; thiếu đo phát âm, không phải band Speaking đầy đủ"},"overall_note_vi":"IELTS overall tham khảo kết hợp L/R và hai text proxy W/S; chưa đo phát âm, không thay thế chấm thi.","estimated":true,"streak":streak,"activity":activity,"weak_tags":weak,"srs_due":srs,"errors_due":errors,"plan":plan,"reflections":reflections}),
+    ))
+}
+#[derive(Deserialize)]
+struct ResourceQuery {
+    exam: Exam,
+    skill: Option<Skill>,
+    kind: Option<String>,
+    q: Option<String>,
+}
+async fn resources(
+    State(s): State<AppState>,
+    _: CurrentUser,
+    Query(q): Query<ResourceQuery>,
+) -> Json<Value> {
+    let resources: Vec<_> = s
+        .library
+        .resources
+        .iter()
+        .filter(|r| {
+            r.exam.matches(q.exam)
+                && q.skill
+                    .is_none_or(|sk| r.skill == sk || r.skill == Skill::General)
+                && q.kind.as_ref().is_none_or(|k| &r.kind == k)
+                && q.q.as_ref().is_none_or(|q| {
+                    format!("{} {} {}", r.title, r.provider, r.description_vi)
+                        .to_lowercase()
+                        .contains(&q.to_lowercase())
+                })
+        })
+        .collect();
+    Json(json!({"total":resources.len(),"resources":resources}))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn sm2_schedule_and_reset() {
+        let (e, i, r) = sm2(2.5, 0, 0, 5);
+        assert_eq!((i, r), (1, 1));
+        let (e, i, r) = sm2(e, i, r, 5);
+        assert_eq!((i, r), (6, 2));
+        assert!(sm2(e, i, r, 5).1 >= 16);
+        assert_eq!(sm2(1.3, 30, 5, 0), (1.3, 1, 0));
+    }
+    #[test]
+    fn diff_aligns_insertions_and_endings() {
+        let r = word_diff("She walks to the office", "she walk to office");
+        assert_eq!(r["diff"][1]["category"], "ending_spelling");
+        assert_eq!(r["diff"][3]["category"], "missing_function_word");
+    }
+}

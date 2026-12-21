@@ -1,0 +1,213 @@
+{
+  "items": [
+    {
+      "id": "ielts-r-t2-p2",
+      "exam": "ielts",
+      "skill": "reading",
+      "section": "passage2",
+      "test_id": "ielts-test2",
+      "level": 4,
+      "title": "Living Breakwaters",
+      "topic": "science",
+      "context": "You should spend about 20 minutes on Questions 14-26, which are based on Reading Passage 2. The passage has eight paragraphs, A-H.",
+      "image_description": null,
+      "graphic": null,
+      "audio_script": [],
+      "options_audio_only": false,
+      "passages": [
+        {
+          "label": "Living Breakwaters",
+          "text": "A  For most of the twentieth century, coastal defence meant concrete. Seawalls, groynes and rock revetments were built along vulnerable shorelines on the assumption that hard barriers would simply stop the sea. By the 1990s, however, engineers began to notice an uncomfortable pattern: walls often reflected wave energy rather than absorbing it, scouring the seabed in front of them and, over a few decades, undermining their own foundations. This realisation prompted a search for alternatives, among them structures that use living organisms as their principal building material.\n\nB  Oysters are among the most promising candidates. Individual animals cement themselves to the shells of earlier generations, so that a reef grows upward and outward over time, and a healthy reef can keep pace with moderate rises in sea level. Professor Tomas Ekwueme of the Halvorsen Institute measured wave heights on both sides of an experimental reef in a sheltered estuary and recorded reductions of up to 60 per cent in its lee. Because the reef is porous, he explains, water passes through it slowly instead of rebounding, which dissipates energy without the scouring that plagues solid walls.\n\nC  The potential of such reefs is greater than it first appears, because many of them once existed on a vast scale. Historical records compiled by the marine historian Dr Ingrid Solheim indicate that oyster beds in northern European waters were so extensive in the eighteenth century that ships' captains charted them as navigational hazards. Overharvesting, dredging and disease eliminated more than 85 per cent of them within about 150 years, and with them went a natural buffer which coastal communities had never thought to count as infrastructure. Solheim argues that this loss went largely unrecorded because the beds lay below the waterline, out of sight of the communities that depended on them, and because early naturalists catalogued individual species rather than the habitats that sheltered them.\n\nD  Restoring a reef is not simply a matter of scattering oysters on the seabed. Larvae need a hard, clean surface on which to settle, and in many degraded estuaries the bottom is covered with fine silt. Engineers have therefore developed hybrid structures, in which a framework of concrete blocks or recycled shell is laid first to provide a foundation. The larvae, which drift in the water for around two weeks before settling, colonise this frame and gradually bury it beneath living growth. The artificial component is intended to be temporary in function, though it may remain on the seabed for decades.\n\nE  Wave attenuation is only one of the services that reefs provide. A single adult oyster can filter in the region of 200 litres of water a day, removing suspended particles and excess nitrogen from agricultural run-off. The three-dimensional structure also offers shelter to juvenile fish and crabs; surveys at one restored site recorded a threefold increase in the abundance of small fish within four years. Ekwueme is nonetheless wary of treating the reef as a universal solution, insisting that the benefits should be demonstrated rather than assumed at each location.\n\nF  There are limits to what reefs can do. Oysters tolerate only a narrow range of salinity and temperature, and a prolonged freshwater flood or marine heatwave can kill a reef within days. In addition, reefs offer little protection against the largest storm surges, which are higher and more powerful than the structures can attenuate. Ekwueme's modelling suggests that a reef of the dimensions typically built would reduce the height of a once-in-a-century surge by only about ten per cent, which is why he advocates combining reefs with conventional defences rather than replacing them. He also cautions that results from sheltered estuaries cannot be transferred automatically to exposed open coasts, where waves arrive with far greater force.\n\nG  Costs are a further consideration. Constructing a hybrid reef averaged around 350 euros per metre of shoreline in the projects Solheim has reviewed, compared with over 4,000 euros for a comparable concrete seawall. Maintenance costs also differ in an interesting way: a seawall depreciates and requires repair, whereas a reef that survives its first five years tends to be self-repairing. Yet funding bodies remain reluctant to commit money to a defence whose performance cannot be guaranteed in the way that a manufactured product can. Insurance companies, which bear much of the financial burden when defences fail, have shown more interest than governments, and a few have begun offering reduced premiums to properties protected by restored reefs.\n\nH  Looking ahead, researchers are experimenting with ways to improve the reliability of the technology. One team is breeding oysters from parent stock that survived previous disease outbreaks, hoping to produce strains with greater resilience. Others are using drones to map reef growth, replacing expensive diving surveys. Ekwueme predicts that within a generation, living structures will be treated as a standard option in the engineer's toolkit, provided that planners accept that such defences must be judged over decades rather than seasons. Solheim adds that community involvement matters: volunteers who help to seed reefs tend to become long-term guardians of them, which lowers the cost of protection."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Which paragraph contains a reference to the failure of an earlier approach to protecting coastlines?",
+          "options": ["Paragraph A", "Paragraph B", "Paragraph C", "Paragraph D", "Paragraph E", "Paragraph F", "Paragraph G", "Paragraph H"],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Đoạn A nói tường chắn sóng bê tông 'often reflected wave energy rather than absorbing it' và dần 'undermining their own foundations' - đó là sự thất bại của cách tiếp cận cũ. Các đoạn khác nói về sinh thái, chi phí, hay tương lai của rạn hàu, không nhắc đến thất bại của phương pháp cũ.",
+          "evidence": "walls often reflected wave energy rather than absorbing it",
+          "skill_tag": "matching_information",
+          "trap_vi": "Đoạn F cũng nói về giới hạn nhưng là giới hạn của rạn hàu (phương pháp mới), không phải phương pháp trước đó."
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Which paragraph contains a comparison of financial costs?",
+          "options": ["Paragraph A", "Paragraph B", "Paragraph C", "Paragraph D", "Paragraph E", "Paragraph F", "Paragraph G", "Paragraph H"],
+          "answer": "G",
+          "explanation_vi": "Đáp án G. Đoạn G so sánh chi phí xây rạn lai (khoảng 350 euro/mét) với tường bê tông (hơn 4.000 euro/mét): 'compared with over 4,000 euros for a comparable concrete seawall'. Đoạn H chỉ nhắc 'expensive diving surveys' mà không so sánh hai phương án.",
+          "evidence": "compared with over 4,000 euros for a comparable concrete seawall",
+          "skill_tag": "matching_information",
+          "trap_vi": "Từ 'expensive' ở đoạn H dễ gây nhầm, nhưng ở đó không có phép so sánh chi phí."
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Which paragraph explains why reefs cannot be relied on to protect against extreme weather?",
+          "options": ["Paragraph A", "Paragraph B", "Paragraph C", "Paragraph D", "Paragraph E", "Paragraph F", "Paragraph G", "Paragraph H"],
+          "answer": "F",
+          "explanation_vi": "Đáp án F. Đoạn F: 'reefs offer little protection against the largest storm surges' - 'extreme weather' là cách nói khác của 'largest storm surges'. Kèm số liệu mô hình hoá chỉ giảm khoảng 10% chiều cao sóng dâng.",
+          "evidence": "reefs offer little protection against the largest storm surges",
+          "skill_tag": "matching_information",
+          "trap_vi": "Đoạn B cũng nói về giảm chiều cao sóng nhưng là kết quả tích cực trong vùng cửa sông kín, không phải thời tiết cực đoan."
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Which paragraph provides evidence that a natural feature used to be widespread?",
+          "options": ["Paragraph A", "Paragraph B", "Paragraph C", "Paragraph D", "Paragraph E", "Paragraph F", "Paragraph G", "Paragraph H"],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Đoạn C dẫn tư liệu lịch sử cho thấy bãi hàu ở vùng biển bắc Âu 'were so extensive in the eighteenth century' đến mức thuyền trưởng ghi vào hải đồ như chướng ngại. 'Used to be widespread' = 'once existed on a vast scale / so extensive'.",
+          "evidence": "oyster beds in northern European waters were so extensive in the eighteenth century",
+          "skill_tag": "matching_information",
+          "trap_vi": "Đoạn A cũng nói về quá khứ (thế kỷ 20) nhưng đó là công trình bê tông, không phải đặc điểm tự nhiên."
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Which paragraph mentions a way of cutting the cost of monitoring?",
+          "options": ["Paragraph A", "Paragraph B", "Paragraph C", "Paragraph D", "Paragraph E", "Paragraph F", "Paragraph G", "Paragraph H"],
+          "answer": "H",
+          "explanation_vi": "Đáp án H. Đoạn H: 'using drones to map reef growth, replacing expensive diving surveys' - dùng drone thay khảo sát bằng thợ lặn tốn kém = giảm chi phí giám sát. Đoạn G nói về chi phí xây dựng và bảo trì, không phải theo dõi/giám sát.",
+          "evidence": "using drones to map reef growth, replacing expensive diving surveys",
+          "skill_tag": "matching_information",
+          "trap_vi": "Đoạn G có nhiều con số chi phí nên rất dễ bị hút vào, trong khi 'monitoring' = 'map reef growth / surveys'."
+        },
+        {
+          "id": "q6",
+          "type": "matching",
+          "prompt": "Choose the correct heading for Paragraph B.",
+          "options": [
+            "The limits of environmental tolerance",
+            "How a porous structure calms the waves",
+            "A framework to encourage settlement",
+            "Wider environmental gains from a single species",
+            "Technological hopes and a change of attitude",
+            "The financial case for hard defences"
+          ],
+          "option_labels": ["i", "ii", "iii", "iv", "v", "vi"],
+          "answer": "ii",
+          "explanation_vi": "Đáp án ii. Đoạn B tập trung vào cơ chế giảm sóng: 'Because the reef is porous ... water passes through it slowly instead of rebounding'. Heading i thuộc đoạn F (giới hạn nhiệt độ, độ mặn) và là đáp án gây nhiễu; vi sai vì bài ủng hộ rạn hàu chứ không ủng hộ phòng thủ cứng.",
+          "evidence": "Because the reef is porous, he explains, water passes through it slowly instead of rebounding",
+          "skill_tag": "matching_headings",
+          "trap_vi": "Chú ý heading phải phản ánh ý chính cả đoạn, không chỉ một chi tiết."
+        },
+        {
+          "id": "q7",
+          "type": "matching",
+          "prompt": "Choose the correct heading for Paragraph D.",
+          "options": [
+            "The limits of environmental tolerance",
+            "How a porous structure calms the waves",
+            "A framework to encourage settlement",
+            "Wider environmental gains from a single species",
+            "Technological hopes and a change of attitude",
+            "The financial case for hard defences"
+          ],
+          "option_labels": ["i", "ii", "iii", "iv", "v", "vi"],
+          "answer": "iii",
+          "explanation_vi": "Đáp án iii. Đoạn D nói ấu trùng cần bề mặt cứng để bám, nên kỹ sư đặt 'a framework of concrete blocks or recycled shell ... to provide a foundation'. 'Encourage settlement' = tạo điều kiện cho ấu trùng bám. Các heading còn lại lệch trọng tâm.",
+          "evidence": "a framework of concrete blocks or recycled shell is laid first to provide a foundation",
+          "skill_tag": "matching_headings",
+          "trap_vi": "Từ 'concrete' dễ khiến chọn heading vi (phòng thủ cứng), nhưng đoạn D nói về hạ tầng tạm cho sinh vật bám."
+        },
+        {
+          "id": "q8",
+          "type": "matching",
+          "prompt": "Choose the correct heading for Paragraph E.",
+          "options": [
+            "The limits of environmental tolerance",
+            "How a porous structure calms the waves",
+            "A framework to encourage settlement",
+            "Wider environmental gains from a single species",
+            "Technological hopes and a change of attitude",
+            "The financial case for hard defences"
+          ],
+          "option_labels": ["i", "ii", "iii", "iv", "v", "vi"],
+          "answer": "iv",
+          "explanation_vi": "Đáp án iv. Câu đầu đoạn E: 'Wave attenuation is only one of the services that reefs provide' rồi liệt kê lọc nước, giảm nitơ, nơi trú ẩn cho cá. Đó là lợi ích sinh thái rộng hơn từ một loài (hàu). Heading ii không đúng vì giảm sóng chỉ là 'một trong nhiều' lợi ích.",
+          "evidence": "Wave attenuation is only one of the services that reefs provide",
+          "skill_tag": "matching_headings",
+          "trap_vi": "Cụm 'wave attenuation' ở câu đầu có thể kéo bạn về heading ii; hãy đọc cả đoạn để thấy ý chính."
+        },
+        {
+          "id": "q9",
+          "type": "matching",
+          "prompt": "Choose the correct heading for Paragraph H.",
+          "options": [
+            "The limits of environmental tolerance",
+            "How a porous structure calms the waves",
+            "A framework to encourage settlement",
+            "Wider environmental gains from a single species",
+            "Technological hopes and a change of attitude",
+            "The financial case for hard defences"
+          ],
+          "option_labels": ["i", "ii", "iii", "iv", "v", "vi"],
+          "answer": "v",
+          "explanation_vi": "Đáp án v. Đoạn H nói về nghiên cứu mới (nuôi giống hàu kháng bệnh, dùng drone) và dự đoán rằng công trình sống sẽ thành lựa chọn tiêu chuẩn nếu giới quy hoạch chấp nhận đánh giá theo thập kỷ - 'technological hopes' và 'change of attitude'.",
+          "evidence": "within a generation, living structures will be treated as a standard option in the engineer's toolkit",
+          "skill_tag": "matching_headings",
+          "trap_vi": "Heading vi và i là hai heading thừa; chúng liên quan đến đoạn G và F chứ không phải H."
+        },
+        {
+          "id": "q10",
+          "type": "gap",
+          "prompt": "How did ship captains in the eighteenth century mark oyster beds on their charts?",
+          "answer": ["navigational hazards", "hazards"],
+          "word_limit": "NO MORE THAN THREE WORDS",
+          "explanation_vi": "Đáp án 'navigational hazards'. Đoạn C: 'ships' captains charted them as navigational hazards' (ghi vào hải đồ như chướng ngại hàng hải). 'mark ... on their charts' = 'charted'.",
+          "evidence": "ships' captains charted them as navigational hazards",
+          "skill_tag": "detail",
+          "trap_vi": "Không điền cả mệnh đề dài hơn ba từ; chỉ lấy cụm danh từ ngắn nhất phù hợp."
+        },
+        {
+          "id": "q11",
+          "type": "gap",
+          "prompt": "Apart from concrete blocks, what material can form the foundation of a hybrid reef?",
+          "answer": ["recycled shell"],
+          "word_limit": "NO MORE THAN THREE WORDS",
+          "explanation_vi": "Đáp án 'recycled shell'. Đoạn D: 'a framework of concrete blocks or recycled shell is laid first to provide a foundation'. 'Apart from concrete blocks' = chỉ ra lựa chọn còn lại sau 'or'.",
+          "evidence": "a framework of concrete blocks or recycled shell is laid first",
+          "skill_tag": "detail",
+          "trap_vi": "Nhiều bạn điền 'concrete blocks' vì không đọc kỹ 'Apart from'."
+        },
+        {
+          "id": "q12",
+          "type": "gap",
+          "prompt": "What can oysters remove from agricultural run-off, as well as suspended particles?",
+          "answer": ["excess nitrogen", "nitrogen"],
+          "word_limit": "NO MORE THAN THREE WORDS",
+          "explanation_vi": "Đáp án 'excess nitrogen' (hoặc 'nitrogen'). Đoạn E: 'removing suspended particles and excess nitrogen from agricultural run-off'. 'as well as suspended particles' khớp với 'suspended particles and excess nitrogen'.",
+          "evidence": "removing suspended particles and excess nitrogen from agricultural run-off",
+          "skill_tag": "detail",
+          "trap_vi": "Không điền 'suspended particles' vì câu hỏi đã nêu sẵn cụm này."
+        },
+        {
+          "id": "q13",
+          "type": "gap",
+          "prompt": "For how long must a reef survive before it tends to repair itself?",
+          "answer": ["five years", "5 years", "its first five years"],
+          "word_limit": "NO MORE THAN THREE WORDS",
+          "explanation_vi": "Đáp án 'five years'. Đoạn G: 'a reef that survives its first five years tends to be self-repairing'. 'repair itself' = 'self-repairing'. Có thể ghi '5 years'.",
+          "evidence": "a reef that survives its first five years tends to be self-repairing",
+          "skill_tag": "numbers_spelling",
+          "trap_vi": "Không nhầm với 'two weeks' (thời gian ấu trùng trôi nổi ở đoạn D) hay 'four years' (đoạn E)."
+        }
+      ],
+      "vocab": [
+        { "word": "revetment", "meaning_vi": "kè chắn sóng" },
+        { "word": "scour", "meaning_vi": "xói mòn (đáy biển)" },
+        { "word": "porous", "meaning_vi": "xốp, thấm nước" },
+        { "word": "dissipate", "meaning_vi": "làm tiêu tán" },
+        { "word": "attenuate", "meaning_vi": "làm suy giảm" },
+        { "word": "salinity", "meaning_vi": "độ mặn" },
+        { "word": "resilience", "meaning_vi": "khả năng phục hồi" },
+        { "word": "buffer", "meaning_vi": "vùng đệm" },
+        { "word": "depreciate", "meaning_vi": "mất giá, xuống cấp" }
+      ]
+    }
+  ]
+}

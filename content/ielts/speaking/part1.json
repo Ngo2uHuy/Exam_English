@@ -1,0 +1,324 @@
+{
+  "tasks": [
+    {
+      "id": "ielts-s-p1-01",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part1",
+      "level": 2,
+      "title": "Neighborhood",
+      "topic": "neighborhood",
+      "prompt": "Let's talk about neighborhood. Answer each question naturally in two or three sentences.",
+      "questions": [
+        "What do you like about the area where you live?",
+        "Has your neighborhood changed recently?",
+        "Is there a place there you visit often?",
+        "Would you like to live there in the future?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời thẳng, thêm lý do hoặc ví dụ ngắn; tránh học thuộc một đoạn chung cho mọi câu.",
+      "outline_vi": "Answer → why → personal example when useful.",
+      "useful_language": [
+        "I usually ... because ...",
+        "For example, ...",
+        "It depends on ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.5–7.0",
+          "text": "I like the small park near my apartment because I can walk there after work. A new bus stop has made the area easier to reach. I visit the bakery beside the park most weekends. I might stay, although I would prefer quieter streets.",
+          "comment_vi": "Bốn ý mẫu theo thứ tự câu hỏi, có chi tiết cá nhân và diễn đạt tự nhiên."
+        }
+      ]
+    },
+    {
+      "id": "ielts-s-p1-02",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part1",
+      "level": 2,
+      "title": "Morning routine",
+      "topic": "morning routine",
+      "prompt": "Let's talk about morning routine. Answer each question naturally in two or three sentences.",
+      "questions": [
+        "What time do you usually get up?",
+        "What is the first thing you do in the morning?",
+        "Do you prefer a busy or a relaxed morning?",
+        "Has your routine changed since you were younger?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời thẳng, thêm lý do hoặc ví dụ ngắn; tránh học thuộc một đoạn chung cho mọi câu.",
+      "outline_vi": "Answer → why → personal example when useful.",
+      "useful_language": [
+        "I usually ... because ...",
+        "For example, ...",
+        "It depends on ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.5–7.0",
+          "text": "I usually get up at about seven. I open the window and make tea before checking my messages. A relaxed start helps me concentrate. At school I used to rush out early, but now I prepare my bag the night before.",
+          "comment_vi": "Bốn ý mẫu theo thứ tự câu hỏi, có chi tiết cá nhân và diễn đạt tự nhiên."
+        }
+      ]
+    },
+    {
+      "id": "ielts-s-p1-03",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part1",
+      "level": 2,
+      "title": "Public transport",
+      "topic": "public transport",
+      "prompt": "Let's talk about public transport. Answer each question naturally in two or three sentences.",
+      "questions": [
+        "How often do you use public transport?",
+        "Which type do you prefer?",
+        "Is it easy to travel around your city?",
+        "What would you improve about the system?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời thẳng, thêm lý do hoặc ví dụ ngắn; tránh học thuộc một đoạn chung cho mọi câu.",
+      "outline_vi": "Answer → why → personal example when useful.",
+      "useful_language": [
+        "I usually ... because ...",
+        "For example, ...",
+        "It depends on ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.5–7.0",
+          "text": "I take a bus several times a week, mainly for work. I prefer it to driving because I do not have to park. Most routes are convenient, but evening buses are infrequent. More departures after eight would help me.",
+          "comment_vi": "Bốn ý mẫu theo thứ tự câu hỏi, có chi tiết cá nhân và diễn đạt tự nhiên."
+        }
+      ]
+    },
+    {
+      "id": "ielts-s-p1-04",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part1",
+      "level": 2,
+      "title": "Cooking",
+      "topic": "cooking",
+      "prompt": "Let's talk about cooking. Answer each question naturally in two or three sentences.",
+      "questions": [
+        "Do you enjoy cooking?",
+        "Who taught you to cook?",
+        "What do you usually prepare on a busy day?",
+        "Would you like to learn a new dish?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời thẳng, thêm lý do hoặc ví dụ ngắn; tránh học thuộc một đoạn chung cho mọi câu.",
+      "outline_vi": "Answer → why → personal example when useful.",
+      "useful_language": [
+        "I usually ... because ...",
+        "For example, ...",
+        "It depends on ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.5–7.0",
+          "text": "I enjoy cooking when I have enough time. My aunt taught me a few simple dishes. On busy evenings, I make rice with vegetables and eggs. I would like to learn to bake bread because I enjoy the smell of fresh bread.",
+          "comment_vi": "Bốn ý mẫu theo thứ tự câu hỏi, có chi tiết cá nhân và diễn đạt tự nhiên."
+        }
+      ]
+    },
+    {
+      "id": "ielts-s-p1-05",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part1",
+      "level": 2,
+      "title": "Photographs",
+      "topic": "photographs",
+      "prompt": "Let's talk about photographs. Answer each question naturally in two or three sentences.",
+      "questions": [
+        "Do you often take photos?",
+        "What do you like photographing?",
+        "Do you print your photos?",
+        "Has the way you take photos changed?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời thẳng, thêm lý do hoặc ví dụ ngắn; tránh học thuộc một đoạn chung cho mọi câu.",
+      "outline_vi": "Answer → why → personal example when useful.",
+      "useful_language": [
+        "I usually ... because ...",
+        "For example, ...",
+        "It depends on ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.5–7.0",
+          "text": "I take photos when I travel or meet friends. I particularly like photographing street markets because they are colorful. I rarely print pictures now; I keep a small digital album. I used to carry a camera, but my phone is more convenient.",
+          "comment_vi": "Bốn ý mẫu theo thứ tự câu hỏi, có chi tiết cá nhân và diễn đạt tự nhiên."
+        }
+      ]
+    },
+    {
+      "id": "ielts-s-p1-06",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part1",
+      "level": 2,
+      "title": "Reading habits",
+      "topic": "reading habits",
+      "prompt": "Let's talk about reading habits. Answer each question naturally in two or three sentences.",
+      "questions": [
+        "What kind of things do you read?",
+        "Do you read more on paper or on a screen?",
+        "Where do you usually read?",
+        "Did you enjoy reading as a child?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời thẳng, thêm lý do hoặc ví dụ ngắn; tránh học thuộc một đoạn chung cho mọi câu.",
+      "outline_vi": "Answer → why → personal example when useful.",
+      "useful_language": [
+        "I usually ... because ...",
+        "For example, ...",
+        "It depends on ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.5–7.0",
+          "text": "I mostly read short articles and novels. I prefer paper for longer books because screens tire my eyes. I usually read on the bus. As a child, I liked illustrated adventure stories and often borrowed them from the library.",
+          "comment_vi": "Bốn ý mẫu theo thứ tự câu hỏi, có chi tiết cá nhân và diễn đạt tự nhiên."
+        }
+      ]
+    },
+    {
+      "id": "ielts-s-p1-07",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part1",
+      "level": 2,
+      "title": "Weather",
+      "topic": "weather",
+      "prompt": "Let's talk about weather. Answer each question naturally in two or three sentences.",
+      "questions": [
+        "What weather do you enjoy most?",
+        "Does weather affect your plans?",
+        "What is the weather like in your hometown?",
+        "Have you experienced unusual weather recently?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời thẳng, thêm lý do hoặc ví dụ ngắn; tránh học thuộc một đoạn chung cho mọi câu.",
+      "outline_vi": "Answer → why → personal example when useful.",
+      "useful_language": [
+        "I usually ... because ...",
+        "For example, ...",
+        "It depends on ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.5–7.0",
+          "text": "I like cool, sunny weather because walking is pleasant. Heavy rain sometimes changes my weekend plans. My hometown has hot summers and a short rainy season. Last month a sudden storm flooded a road near my office.",
+          "comment_vi": "Bốn ý mẫu theo thứ tự câu hỏi, có chi tiết cá nhân và diễn đạt tự nhiên."
+        }
+      ]
+    },
+    {
+      "id": "ielts-s-p1-08",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part1",
+      "level": 2,
+      "title": "Learning languages",
+      "topic": "learning languages",
+      "prompt": "Let's talk about learning languages. Answer each question naturally in two or three sentences.",
+      "questions": [
+        "Why are you studying English?",
+        "Which part of learning is most enjoyable?",
+        "Do you prefer studying alone or with others?",
+        "How do you remember new words?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời thẳng, thêm lý do hoặc ví dụ ngắn; tránh học thuộc một đoạn chung cho mọi câu.",
+      "outline_vi": "Answer → why → personal example when useful.",
+      "useful_language": [
+        "I usually ... because ...",
+        "For example, ...",
+        "It depends on ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.5–7.0",
+          "text": "I study English to communicate more confidently at work. I enjoy listening to interviews because I hear different accents. I practice alone first and then speak with a friend. I remember new expressions by using them in sentences about my own life.",
+          "comment_vi": "Bốn ý mẫu theo thứ tự câu hỏi, có chi tiết cá nhân và diễn đạt tự nhiên."
+        }
+      ]
+    },
+    {
+      "id": "ielts-s-p1-09",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part1",
+      "level": 2,
+      "title": "Shopping",
+      "topic": "shopping",
+      "prompt": "Let's talk about shopping. Answer each question naturally in two or three sentences.",
+      "questions": [
+        "Where do you usually shop for everyday things?",
+        "Do you make a list before shopping?",
+        "Do you prefer small shops or supermarkets?",
+        "Has your shopping changed in recent years?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời thẳng, thêm lý do hoặc ví dụ ngắn; tránh học thuộc một đoạn chung cho mọi câu.",
+      "outline_vi": "Answer → why → personal example when useful.",
+      "useful_language": [
+        "I usually ... because ...",
+        "For example, ...",
+        "It depends on ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.5–7.0",
+          "text": "I buy most groceries at a supermarket near home. I make a short list so I do not forget basics. I still prefer small shops for fresh fruit because the sellers know what is in season. I order bulky items online now.",
+          "comment_vi": "Bốn ý mẫu theo thứ tự câu hỏi, có chi tiết cá nhân và diễn đạt tự nhiên."
+        }
+      ]
+    },
+    {
+      "id": "ielts-s-p1-10",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part1",
+      "level": 2,
+      "title": "Weekends",
+      "topic": "weekends",
+      "prompt": "Let's talk about weekends. Answer each question naturally in two or three sentences.",
+      "questions": [
+        "What do you usually do on weekends?",
+        "Do you prefer planning or deciding spontaneously?",
+        "How are your weekends different from weekdays?",
+        "What would your ideal weekend be like?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời thẳng, thêm lý do hoặc ví dụ ngắn; tránh học thuộc một đoạn chung cho mọi câu.",
+      "outline_vi": "Answer → why → personal example when useful.",
+      "useful_language": [
+        "I usually ... because ...",
+        "For example, ...",
+        "It depends on ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.5–7.0",
+          "text": "I usually meet a friend and do some housework. I plan one activity but leave the rest open. On weekdays I follow a strict timetable, so weekends feel more flexible. My ideal weekend would include a long walk and an unhurried meal.",
+          "comment_vi": "Bốn ý mẫu theo thứ tự câu hỏi, có chi tiết cá nhân và diễn đạt tự nhiên."
+        }
+      ]
+    }
+  ]
+}

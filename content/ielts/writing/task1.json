@@ -1,0 +1,326 @@
+{
+  "tasks": [
+    {
+      "id": "ielts-w1-001",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task1_academic",
+      "level": 3,
+      "title": "Household internet access in four countries (line graph)",
+      "topic": "technology",
+      "prompt": "The line graph below shows the percentage of households with internet access in four countries between 2000 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+      "data": "Percentage of households with internet access\n\n| Year | Norland | Belmar | Costa | Dravia |\n|---|---|---|---|---|\n| 2000 | 20 | 5 | 40 | 2 |\n| 2005 | 45 | 15 | 52 | 5 |\n| 2010 | 70 | 35 | 60 | 12 |\n| 2015 | 85 | 60 | 63 | 30 |\n| 2020 | 94 | 82 | 65 | 55 |",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 20,
+      "min_words": 150,
+      "tips_vi": "Với line graph, hãy chọn 2-3 xu hướng chính thay vì liệt kê từng số. Ở đây có 3 điểm nổi bật: Norland dẫn đầu và tăng đều, Belmar và Dravia tăng rất nhanh về sau, còn Costa tăng chậm lại và gần như đi ngang. Lỗi thường gặp của người Việt: (1) viết cả đoạn bằng một câu rất dài, nối bằng dấu phẩy (run-on sentence); (2) thiếu mạo từ, ví dụ 'in the period' hay 'the percentage of'; (3) đưa ý kiến cá nhân hoặc giải thích nguyên nhân không có trong biểu đồ; (4) dùng sai thì: biểu đồ có mốc quá khứ nên dùng quá khứ đơn; (5) học thuộc mẫu 'The line graph illustrates...' mà không paraphrase đề. Đừng quên câu Overview, vì thiếu overview sẽ bị giới hạn điểm Task Achievement.",
+      "outline_vi": "Mở bài: paraphrase đề (1 câu). Overview: (a) cả bốn nước đều tăng, (b) Norland luôn cao nhất hoặc gần cao nhất trừ giai đoạn đầu so với Costa, (c) Costa tăng chậm nhất. Thân bài 1: Norland và Costa (xuất phát cao, 20% và 40% năm 2000; Norland vượt Costa năm 2005 và đạt 94%; Costa chỉ lên 65%). Thân bài 2: Belmar và Dravia (xuất phát rất thấp 5% và 2%; Belmar tăng vọt sau 2010 lên 82%; Dravia 55% năm 2020).",
+      "useful_language": [
+        "The line graph compares the proportion of households that had internet access in...",
+        "Overall, all four countries saw an upward trend, although the rate of growth differed considerably.",
+        "X rose steadily from ... to ...",
+        "X overtook Y in 2005.",
+        "X experienced a sharp increase between 2010 and 2015.",
+        "X levelled off at around 65%.",
+        "By contrast, ...",
+        "Starting from a low base of ...",
+        "reached a peak of ...",
+        "a more gradual rise",
+        "the figure for X stood at ...",
+        "the gap between X and Y narrowed"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "The line graph shows the percentage of homes which had internet in four countries from 2000 to 2020.\n\nOverall, internet access increased in all countries. Norland had the highest figure at the end of the period while Dravia had the lowest.\n\nIn 2000, Costa had the highest percentage of internet access at 40%, and Norland was 20%. Belmar was 5% and Dravia was only 2%. After that, Norland increased quickly to 45% in 2005 and 70% in 2010 and it passed Costa. Norland continued to rise to 94% in 2020. Costa also increased but more slowly, from 52% in 2005 to 65% in 2020.\n\nBelmar and Dravia started very low but they grew a lot later. Belmar went up from 15% in 2005 to 35% in 2010, then to 60% in 2015 and 82% in 2020. Dravia was just 12% in 2010 but it reached 30% in 2015 and 55% in 2020, which was a big rise.",
+          "comment_vi": "Task Achievement: có overview và đủ số liệu chính, nhưng overview còn chung chung, chưa nêu rõ Costa tăng chậm nhất và chưa so sánh sâu. Coherence & Cohesion: bố cục hợp lý, nhưng liên kết dựa nhiều vào 'and', 'then', 'also'; chưa có đại từ/cụm danh từ tham chiếu đa dạng. Lexical Resource: từ vựng an toàn, lặp 'increase', 'went up', 'percentage', thiếu động từ/danh từ xu hướng phong phú (surge, levelling off). Grammar: câu đúng nhưng chủ yếu câu đơn/ghép; một vài lỗi nhỏ như 'Norland was 20%' (thiếu 'at') và 'passed Costa' thiếu mốc thời gian. Chưa đạt 7+ vì thiếu so sánh có phân tích, từ vựng hạn chế và cấu trúc câu chưa đa dạng."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The line graph compares the proportion of households with internet access in four nations over a twenty-year period.\n\nOverall, access rose in every country, but the pace of growth varied markedly. Norland ended the period with near-universal coverage, whereas Costa, which started in the strongest position, recorded the smallest gain.\n\nIn 2000, Costa led with 40%, double the figure for Norland (20%), while Belmar and Dravia lagged far behind at 5% and 2% respectively. Norland, however, expanded rapidly, overtaking Costa in 2005 and reaching 94% by 2020. Costa's growth, by contrast, slowed after 2010, and its figure levelled off at 65%.\n\nBelmar and Dravia followed a different pattern. Both began from a very low base and made only modest progress until 2010, when Belmar stood at 35% and Dravia at just 12%. Thereafter, Belmar surged to 82%, narrowing the gap with Norland to 12 percentage points, and Dravia, after reaching 30% in 2015, almost doubled to 55% in the final five years.",
+          "comment_vi": "Task Achievement: overview nêu rõ cả xu hướng chung lẫn đối lập (Norland gần phổ cập, Costa tăng ít nhất); số liệu được chọn lọc và so sánh (double the figure, narrowing the gap to 12 points). Coherence & Cohesion: mỗi đoạn một nhóm logic, dùng 'however', 'by contrast', 'thereafter', 'respectively' đúng chỗ. Lexical Resource: đa dạng và chính xác (near-universal coverage, lagged far behind, surged, levelled off, a very low base). Grammar: phối hợp mệnh đề quan hệ, phân từ (overtaking, narrowing), so sánh; gần như không lỗi. Bản Band 6.5 chưa lên được mức này vì thiếu so sánh có chiều sâu, lặp từ và ít cấu trúc phức."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w1-002",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task1_academic",
+      "level": 3,
+      "title": "Weekly leisure time by age group (bar chart)",
+      "topic": "lifestyle",
+      "prompt": "The bar chart below shows the average number of hours per week that people in three age groups spent on four leisure activities in 2022.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+      "data": "Average hours per week spent on leisure activities, 2022\n\n| Activity | Under 25 | 25-54 | 55 and over |\n|---|---|---|---|\n| Watching television | 8 | 12 | 25 |\n| Using the internet and social media | 20 | 9 | 4 |\n| Exercise and sport | 7 | 4 | 3 |\n| Reading | 2 | 4 | 9 |",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 20,
+      "min_words": 150,
+      "tips_vi": "Bar chart có nhiều nhóm nên phải gom thông tin: nhóm hoạt động nổi bật nhất của từng độ tuổi. Chiến lược: thân bài 1 nói về hoạt động ở mức cao (TV, internet), thân bài 2 nói về hoạt động ở mức thấp (thể thao, đọc sách), hoặc chia theo nhóm tuổi. Lỗi thường gặp: (1) liệt kê 12 con số theo thứ tự trong bảng; (2) dùng 'people of under 25' sai; nên dùng 'those aged under 25' hoặc 'the under-25s'; (3) quên đơn vị 'hours per week'; (4) viết 'the most' thay vì 'the highest figure'; (5) lạm dụng 'more than' và 'less than' lặp đi lặp lại. Dùng thì quá khứ vì có năm 2022.",
+      "outline_vi": "Mở bài: paraphrase đề. Overview: người dưới 25 tuổi dành nhiều thời gian nhất cho internet, nhóm từ 55 tuổi xem TV nhiều nhất; thể thao giảm theo tuổi còn đọc sách tăng theo tuổi. Thân bài 1: TV và internet (xem TV 8, 12, 25 giờ; internet 20, 9, 4 giờ). Thân bài 2: thể thao (7, 4, 3) và đọc sách (2, 4, 9), nhấn mạnh xu hướng ngược nhau.",
+      "useful_language": [
+        "The bar chart compares ... in terms of the number of hours spent on ...",
+        "Those aged 55 and over devoted the most time to ...",
+        "The under-25s spent roughly twice as long as ...",
+        "By comparison, ...",
+        "The figure for ... was considerably lower, at ...",
+        "a clear inverse relationship between age and ...",
+        "In contrast to ...",
+        "was the least popular activity among ...",
+        "a similar pattern can be seen in ...",
+        "approximately three times as many hours as ...",
+        "the middle age group",
+        "accounted for the largest share of leisure time"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "The bar chart gives information about how many hours per week three age groups spent on four leisure activities in 2022.\n\nIn general, young people spent the most time on the internet, but older people spent the most time on television. Exercise was more popular with the youngest group and reading was more popular with the oldest.\n\nLooking at television, people aged 55 and over watched it for 25 hours a week, which was the highest number in the chart. People aged 25 to 54 watched 12 hours, and people under 25 watched only 8 hours. On the other hand, the internet was used for 20 hours by people under 25, but only 9 hours by people aged 25 to 54 and 4 hours by the oldest group.\n\nAs for exercise, the under 25 group did 7 hours, the 25 to 54 group did 4 hours and the oldest group did 3 hours. Reading was the opposite. The oldest group read for 9 hours, while the 25 to 54 group read for 4 hours and the youngest only read for 2 hours.",
+          "comment_vi": "Task Achievement: có overview, số liệu chính xác, nhưng chưa nhấn mạnh quy luật (tương quan nghịch/thuận với tuổi) và so sánh định lượng còn ít. Coherence & Cohesion: chia đoạn tốt, nhưng liên kết cơ bản ('On the other hand', 'As for'); lặp cấu trúc 'X watched ... hours'. Lexical Resource: lặp 'hours', 'watched', 'did'; dùng 'did 7 hours' không tự nhiên (nên 'spent'). Grammar: đúng nhưng ít cấu trúc phức. Chưa tới band 7 vì thiếu phân tích so sánh (gấp đôi, thấp hơn nhiều) và vốn từ hạn chế."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The bar chart compares how many hours per week people in three age brackets devoted to four leisure pursuits in 2022.\n\nOverall, leisure habits differ sharply by age. Younger people were dominated by internet use, whereas the oldest group spent far more time in front of the television, and a clear inverse relationship between age and sport is also visible.\n\nTelevision viewing rose steadily with age, from 8 hours among the under-25s to 12 hours for those aged 25 to 54 and a striking 25 hours for the over-55s, who watched roughly three times as much as the youngest group. Internet use showed the opposite pattern: the under-25s spent 20 hours online, more than double the figure for the middle group (9 hours) and five times that of the oldest respondents (4 hours).\n\nThe remaining two activities took up much less time. Exercise declined gradually with age, from 7 hours to 3, while reading became more popular, climbing from a mere 2 hours for the youngest to 9 hours for the over-55s, the only activity in which the oldest group clearly led the youngest by a wide margin apart from television.",
+          "comment_vi": "Task Achievement: overview nêu hai xu hướng trái ngược; số liệu được dùng để so sánh (roughly three times, five times, more than double). Coherence & Cohesion: các đoạn theo nhóm xu hướng; 'whereas', 'the opposite pattern', 'the remaining two activities' giúp mạch lạc. Lexical Resource: bracket, pursuits, devoted, striking, a mere, inverse relationship; collocation chính xác. Grammar: đa dạng (mệnh đề quan hệ, phân từ, cấu trúc so sánh bội số). Bản 6.5 chưa tới mức này vì thiếu so sánh định lượng, từ ngữ lặp và câu đơn điệu."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w1-003",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task1_academic",
+      "level": 4,
+      "title": "Electricity generation by source, 2000 and 2020 (pie charts)",
+      "topic": "environment",
+      "prompt": "The two pie charts below show the sources of electricity generation in one country in 2000 and in 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+      "data": "Sources of electricity generation (% of total)\n\n| Source | 2000 | 2020 |\n|---|---|---|\n| Coal | 52 | 18 |\n| Natural gas | 25 | 34 |\n| Nuclear | 12 | 14 |\n| Hydroelectric | 8 | 9 |\n| Wind and solar | 3 | 25 |\n| Total | 100 | 100 |",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 20,
+      "min_words": 150,
+      "tips_vi": "Pie chart hai thời điểm: tập trung vào sự thay đổi, nên dùng ngôn ngữ so sánh theo thời gian. Overview phải nói được: than đá từ nguồn chính trở thành nguồn nhỏ, gió và mặt trời tăng vọt, khí đốt vượt than đá. Lỗi thường gặp: (1) nói 'percentage of coal' thay vì 'the proportion of electricity generated by coal'; (2) quên 'respectively'; (3) dùng 'number' cho phần trăm (sai: 'the number of coal'); (4) không nhận ra thứ hạng thay đổi (coal từ 1 xuống 2 hoặc 3); (5) mô tả từng lát cắt tách rời thay vì so sánh 2000 với 2020. Tính nhanh: than đá giảm 34 điểm phần trăm; gió và mặt trời tăng gấp hơn tám lần.",
+      "outline_vi": "Mở bài: paraphrase. Overview: than đá giảm mạnh và mất vị trí dẫn đầu; năng lượng tái tạo (gió, mặt trời) tăng nhiều nhất; hạt nhân và thủy điện gần như không đổi. Thân bài 1: năm 2000, than đá chiếm hơn một nửa (52%), khí đốt 25%, ba nguồn còn lại nhỏ; nhấn mạnh sự thống trị. Thân bài 2: năm 2020, khí đốt dẫn đầu 34%, than còn 18%, gió và mặt trời 25%, hạt nhân 14%, thủy điện 9%.",
+      "useful_language": [
+        "The pie charts illustrate the proportion of electricity generated from ...",
+        "accounted for just over half of ...",
+        "fell dramatically from ... to ...",
+        "overtook coal as the leading source",
+        "an eightfold increase",
+        "remained relatively stable at ...",
+        "the share of ... shrank by 34 percentage points",
+        "whereas",
+        "respectively",
+        "a negligible contribution",
+        "the second largest source",
+        "contributed a quarter of total output"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "The two pie charts show where electricity came from in a country in 2000 and 2020.\n\nOverall, coal was reduced a lot between the two years, and wind and solar power grew. Gas became the biggest source in 2020.\n\nIn 2000, coal was the main source of electricity, with 52%. Natural gas produced 25%. Nuclear power produced 12%, hydroelectric power 8% and wind and solar only 3%.\n\nIn 2020, the situation was very different. Coal went down to 18%, but gas went up to 34%, so gas became the largest source. Wind and solar power rose from 3% to 25%, which was a very big increase. Nuclear power increased slightly to 14% and hydroelectric power was 9%, so these two changed only a little.",
+          "comment_vi": "Task Achievement: đủ overview và số liệu, nhưng chưa nêu rõ mức độ giảm của than (34 điểm phần trăm) hay tương quan tổng thể; chưa so sánh sâu. Coherence & Cohesion: rõ ràng nhưng liên kết đơn giản ('but', 'so'). Lexical Resource: lặp 'went down/went up', 'produced'; thiếu từ vựng chính xác (dominate, account for, share). Grammar: đúng nhưng chủ yếu câu đơn, 'coal was reduced' nghe thụ động không cần thiết. Chưa tới 7 vì từ vựng và cấu trúc chưa đủ đa dạng, ít so sánh định lượng."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The pie charts compare the proportion of electricity produced from five sources in a single country in 2000 and 2020.\n\nOverall, the most striking change was the collapse in the share of coal, which was largely offset by the rise of wind and solar power, while nuclear and hydroelectric power barely changed.\n\nIn 2000, coal dominated generation, accounting for just over half of the total (52%), followed by natural gas at a quarter. Nuclear energy supplied 12% and hydroelectric power 8%, whereas wind and solar made a negligible contribution of only 3%.\n\nBy 2020, coal had fallen by 34 percentage points to 18%, and natural gas had taken over as the leading source with 34%. The most dramatic growth occurred in wind and solar energy, whose share rose more than eightfold to a quarter of output. By contrast, nuclear and hydroelectric power remained fairly stable, edging up to 14% and 9% respectively.",
+          "comment_vi": "Task Achievement: overview tổng hợp được câu chuyện chính (coal collapse offset by renewables); số liệu chọn lọc, so sánh bằng điểm phần trăm và 'eightfold'. Coherence & Cohesion: logic theo mốc thời gian, dùng 'whereas', 'by contrast', 'respectively', đại từ 'whose'. Lexical Resource: dominated, accounted for, negligible, offset, edging up; chính xác. Grammar: dùng thì hoàn thành quá khứ 'had fallen', 'had taken over' đúng; mệnh đề quan hệ; ít lỗi. Band 6.5 thấp hơn do từ vựng lặp, cấu trúc đơn giản và thiếu phép so sánh định lượng."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w1-004",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task1_academic",
+      "level": 4,
+      "title": "Tourism in five cities (table)",
+      "topic": "tourism",
+      "prompt": "The table below gives information about tourism in five cities in 2023.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+      "data": "Tourism in five cities, 2023\n\n| City | Visitors (millions) | Average stay (nights) | Average daily spending per visitor (US$) |\n|---|---|---|---|\n| Aldmouth | 4.2 | 3.1 | 140 |\n| Brenton | 9.8 | 2.4 | 95 |\n| Calvera | 6.5 | 5.2 | 80 |\n| Dunmere | 2.1 | 6.8 | 120 |\n| Essington | 12.4 | 1.9 | 60 |",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 20,
+      "min_words": 150,
+      "tips_vi": "Với bảng số liệu, đừng đọc từng ô. Hãy tìm cực trị (cao nhất, thấp nhất) và mối quan hệ nghịch giữa các cột: thành phố đông khách nhất (Essington) có thời gian lưu trú ngắn nhất và chi tiêu thấp nhất, còn Dunmere ít khách nhất nhưng lưu trú lâu nhất. Bạn có thể tự tính 'tổng chi tiêu' không cần, nhưng được phép nêu nếu chính xác; tốt nhất không thêm số liệu không có trong đề trừ khi tính toán đơn giản. Lỗi thường gặp: (1) 'visitors' dùng với 'amount' thay vì 'number'; (2) nhầm 'spending' với 'spend' (động từ); (3) thiếu đơn vị (millions, US$); (4) viết quá nhiều câu bắt đầu bằng tên thành phố giống nhau; (5) dùng thì hiện tại đơn dù bảng ghi năm 2023, nên dùng quá khứ.",
+      "outline_vi": "Mở bài: paraphrase. Overview: số khách và thời gian lưu trú gần như có quan hệ nghịch; Essington đông nhất nhưng chi tiêu thấp nhất, Dunmere ít nhất nhưng lưu trú dài nhất. Thân bài 1: số lượng khách (Essington 12.4, Brenton 9.8, Calvera 6.5, Aldmouth 4.2, Dunmere 2.1). Thân bài 2: thời gian lưu trú và chi tiêu (Dunmere 6.8 đêm/120 USD; Calvera 5.2; Aldmouth chi nhiều nhất 140 USD với 3.1 đêm; Essington 1.9 đêm, 60 USD).",
+      "useful_language": [
+        "The table provides data on ... in five cities in 2023.",
+        "attracted the largest number of visitors, at 12.4 million",
+        "In contrast, ... received the fewest tourists, at just 2.1 million",
+        "stayed the longest, averaging 6.8 nights",
+        "spent the most per day, at US$140",
+        "There appears to be an inverse relationship between ...",
+        "By far the highest",
+        "was roughly six times as high as ...",
+        "Despite ..., ...",
+        "In terms of ...",
+        "visitors to ... spent considerably less than ...",
+        "ranked second"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "The table shows information about tourism in five cities in 2023, including the number of visitors, the length of stay and the money they spent per day.\n\nOverall, Essington had the most visitors but they stayed for the shortest time and spent the least money. Dunmere had the fewest visitors but they stayed the longest.\n\nEssington received 12.4 million visitors, which was the highest figure. Brenton was second with 9.8 million, then Calvera with 6.5 million and Aldmouth with 4.2 million. Dunmere had only 2.1 million visitors.\n\nAbout the length of stay, tourists in Dunmere stayed 6.8 nights on average, and in Calvera they stayed 5.2 nights. In Essington they stayed only 1.9 nights. The spending per day was highest in Aldmouth at $140, and it was lowest in Essington at $60. Dunmere was $120, Brenton was $95 and Calvera was $80.",
+          "comment_vi": "Task Achievement: có overview, số liệu đầy đủ, nhưng thiên về liệt kê, ít chỉ ra mối quan hệ giữa các cột. Coherence & Cohesion: bố cục ổn, nối câu đơn giản. Lexical Resource: lặp 'visitors', 'stayed', 'was'; 'About the length of stay' không tự nhiên (nên 'In terms of'). Grammar: đúng cơ bản, có lỗi nhỏ ('stayed 6.8 nights' thiếu 'for'); câu cuối là chuỗi 'was' liệt kê. Chưa lên 7 vì thiếu phân tích quan hệ nghịch và đa dạng cấu trúc."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The table compares five cities in terms of visitor numbers, the average length of stay and daily spending per tourist in 2023.\n\nOverall, there appears to be an inverse relationship between the number of visitors and how long they stayed: the busiest city, Essington, saw the shortest stays and the lowest spending, whereas the least visited, Dunmere, attracted tourists who stayed longest.\n\nEssington received by far the most visitors, at 12.4 million, roughly six times the figure for Dunmere (2.1 million). Brenton ranked second with 9.8 million, followed by Calvera (6.5 million) and Aldmouth (4.2 million). However, visitors to Essington stayed for an average of only 1.9 nights and spent just US$60 a day.\n\nBy contrast, tourists in Dunmere remained for 6.8 nights, the longest stay recorded, and spent US$120 daily. Calvera also had a relatively long average stay of 5.2 nights, though its daily spending was modest at US$80. Aldmouth, meanwhile, generated the highest daily expenditure (US$140) despite a short stay of 3.1 nights.",
+          "comment_vi": "Task Achievement: overview nêu quan hệ nghịch giữa lượng khách và thời gian lưu trú; chọn lọc số liệu, có so sánh 'roughly six times'. Coherence & Cohesion: bố cục theo nhóm thông tin, dùng 'however', 'by contrast', 'meanwhile', 'though'. Lexical Resource: inverse relationship, by far, ranked second, daily expenditure, modest. Grammar: nhiều cấu trúc (mệnh đề quan hệ, 'despite', phân từ). Bản 6.5 chưa đạt vì không gắn kết các cột dữ liệu và dùng từ lặp."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w1-005",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task1_academic",
+      "level": 4,
+      "title": "Coffee exports and price (bar chart and line graph)",
+      "topic": "economy",
+      "prompt": "The bar chart and line graph below show the volume of coffee exported by one country and the average export price of coffee between 2012 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+      "data": "Coffee exports (bar chart, million bags) and average export price (line graph, US$ per kilogram)\n\n| Year | Exports (million bags) | Price (US$ per kg) |\n|---|---|---|\n| 2012 | 8 | 3.2 |\n| 2014 | 9 | 2.8 |\n| 2016 | 11 | 2.1 |\n| 2018 | 10 | 2.5 |\n| 2020 | 13 | 3.0 |",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 20,
+      "min_words": 150,
+      "tips_vi": "Biểu đồ kết hợp (mixed chart): phải mô tả cả hai tập dữ liệu và nêu mối liên hệ, không giải thích nguyên nhân khi đề không cung cấp. Ở đây, xuất khẩu nhìn chung tăng, còn giá giảm rồi phục hồi; hai đường thường đi ngược nhau trong 2012-2016, nhưng năm 2020 cả hai cùng tăng. Lỗi thường gặp: (1) chỉ mô tả cột rồi bỏ đường (hoặc ngược lại); (2) trộn đơn vị (bags với kg, million với US$); (3) quên 'per kilogram'; (4) khẳng định quan hệ nhân quả như 'because the price fell, exports rose' (không có bằng chứng; dùng 'while' hoặc 'coincided with'); (5) dùng 'raised' (ngoại động từ) thay vì 'rose'.",
+      "outline_vi": "Mở bài: paraphrase, nêu hai chỉ số. Overview: xuất khẩu tăng từ 8 lên 13 triệu bao dù có dao động, còn giá giảm rồi phục hồi gần mức ban đầu. Thân bài 1: 2012-2016, xuất khẩu tăng từ 8 lên 11, giá giảm từ 3.2 xuống 2.1. Thân bài 2: 2016-2020, xuất khẩu giảm nhẹ xuống 10 rồi lên đỉnh 13; giá tăng lên 2.5 rồi 3.0, cuối kỳ gần bằng 2012.",
+      "useful_language": [
+        "The combined chart illustrates ... while the line graph shows ...",
+        "Exports climbed steadily from ... to ...",
+        "the price moved in the opposite direction",
+        "bottomed out at US$2.1 per kilogram",
+        "recovered to ...",
+        "peaked at ... in 2020",
+        "slipped slightly",
+        "coincided with ...",
+        "the lowest point",
+        "In the final two years",
+        "fluctuated",
+        "almost returned to its 2012 level"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "The charts show how much coffee a country exported and the price of the coffee from 2012 to 2020.\n\nIn general, exports went up over the period, but the price went down and then went up again.\n\nIn 2012, the country exported 8 million bags of coffee and the price was $3.2 per kilogram. After that, exports increased to 9 million bags in 2014 and 11 million bags in 2016. At the same time, the price decreased to $2.8 and then $2.1, which was the lowest point.\n\nIn 2018, exports dropped to 10 million bags, but the price rose to $2.5. Then in 2020 exports reached 13 million bags, the highest figure, and the price rose again to $3.0, nearly the same as in 2012.",
+          "comment_vi": "Task Achievement: mô tả đủ hai tập dữ liệu và có overview; nhưng chưa nêu rõ giai đoạn đối lập (2012-2016) so với cùng tăng (2018-2020). Coherence & Cohesion: logic theo thời gian, liên kết cơ bản. Lexical Resource: lặp 'went up', 'rose', 'price'; ít từ xu hướng nâng cao. Grammar: đúng, đơn giản. Chưa đạt 7 vì ít so sánh/mối quan hệ giữa hai biểu đồ và vốn từ hạn chế."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The combined chart presents the quantity of coffee exported by one country, in millions of bags, alongside the average export price per kilogram between 2012 and 2020.\n\nOverall, export volumes trended upwards despite a minor dip, while prices fell sharply before recovering to close to their starting level.\n\nFrom 2012 to 2016, the two indicators moved in opposite directions. Exports grew steadily from 8 million bags to 11 million, yet the price slid from US$3.2 to a low of US$2.1 per kilogram.\n\nThe following four years were more mixed. Exports slipped to 10 million bags in 2018 as the price began to recover, rising to US$2.5. By 2020, however, both measures were climbing together: shipments reached a peak of 13 million bags, and the price rebounded to US$3.0, only slightly below the 2012 figure.",
+          "comment_vi": "Task Achievement: overview gói gọn hai xu hướng; chia hai giai đoạn theo quan hệ giữa hai chỉ số, không suy diễn nhân quả. Coherence & Cohesion: 'opposite directions', 'yet', 'The following four years', 'however'. Lexical Resource: trended upwards, slid, slipped, rebounded, indicators; chính xác. Grammar: đa dạng, dùng phân từ và mệnh đề 'as'. Bản 6.5 chưa có phân tích quan hệ giữa hai tập dữ liệu và dùng từ lặp."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w1-006",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task1_academic",
+      "level": 4,
+      "title": "How recycled paper is produced (process diagram)",
+      "topic": "environment",
+      "prompt": "The diagram below shows the process by which waste paper is recycled to produce new paper.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+      "data": "Process: recycling waste paper (8 stages)\n\n1. Waste paper is collected from homes, offices and recycling bins by lorry.\n2. At the recycling plant, the paper is sorted by hand and by machine to remove plastic, metal and other materials.\n3. The sorted paper is shredded into small pieces and mixed with water and chemicals in a large tank (a pulper) to form a thick mixture called pulp.\n4. The pulp is passed through screens and filters to remove glue, staples and small particles.\n5. The pulp is heated and cleaned further in a de-inking stage, where ink is separated from the fibres.\n6. Bleach is added to make the pulp whiter (this stage is optional depending on the product).\n7. The pulp is spread on a moving belt and pressed between rollers, which squeeze out most of the water.\n8. The wet sheet is dried on heated cylinders and wound into large rolls of new paper, which are cut and delivered to customers.",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 20,
+      "min_words": 150,
+      "tips_vi": "Process: dùng thì hiện tại đơn, ưu tiên câu bị động (is collected, is sorted) và từ nối trình tự (First, Next, After that, Once..., Finally). Overview nêu số giai đoạn và điểm đầu - điểm cuối của quy trình. Lỗi thường gặp: (1) bỏ qua overview; (2) lặp 'then' ở mọi câu; (3) dùng chủ động sai ('the paper collects'); (4) liệt kê 8 câu rời rạc thay vì gộp các bước liên quan; (5) bịa chi tiết ngoài sơ đồ. Đừng chép lại nguyên văn mô tả mà phải paraphrase (shredded into small pieces -> broken up).",
+      "outline_vi": "Mở bài: paraphrase đề. Overview: quy trình gồm 8 giai đoạn từ thu gom giấy thải đến cuộn giấy mới, chủ yếu là làm sạch và tạo bột giấy, rồi ép và sấy khô. Thân bài 1: thu gom, phân loại, nghiền với nước và hóa chất thành bột giấy (pulp), lọc tạp chất. Thân bài 2: tẩy mực, tẩy trắng (tùy chọn), ép trên băng chuyền, sấy khô và cuộn.",
+      "useful_language": [
+        "The diagram illustrates how ... is transformed into ...",
+        "The process consists of eight stages.",
+        "To begin with, ... is collected from ...",
+        "Once this has been done, ...",
+        "is then passed through ...",
+        "in order to remove ...",
+        "Following this, ...",
+        "At the final stage, ...",
+        "which are subsequently cut and delivered to ...",
+        "is optional",
+        "a thick mixture known as pulp",
+        "From start to finish"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "The diagram shows how waste paper is recycled to make new paper. There are eight steps in the process.\n\nFirst, waste paper is collected from homes, offices and bins by lorry. Then it is taken to a recycling plant, where it is sorted by hand and by machine. This removes plastic and metal. After that, the paper is cut into small pieces and mixed with water and chemicals in a tank, so it becomes pulp.\n\nNext, the pulp goes through screens and filters to take away glue and staples. Then it is heated and cleaned again to remove the ink. If a whiter paper is needed, bleach is added, but this step is not always used.\n\nAfter that, the pulp is put on a moving belt and pressed by rollers, so most of the water goes out. Finally, the wet paper is dried on hot cylinders, made into large rolls, cut and sent to customers.",
+          "comment_vi": "Task Achievement: có overview (8 bước) và đủ các giai đoạn, nhưng overview chưa tóm được đặc điểm chính (làm sạch rồi tạo hình). Coherence & Cohesion: trình tự rõ, nhưng lặp 'Then', 'After that'. Lexical Resource: dùng từ đơn giản ('take away', 'goes out', 'put'); chưa dùng nominalisation. Grammar: bị động đúng, nhưng thiếu cấu trúc phức. Chưa đạt 7+ vì ít đa dạng từ nối, từ vựng thiếu kỹ thuật và không gom nhóm bước hiệu quả."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The diagram illustrates the eight-stage process through which waste paper is converted into new paper rolls.\n\nOverall, the process begins with the collection and sorting of used paper, continues with a series of cleaning stages that turn it into pulp, and ends with pressing and drying.\n\nTo begin with, waste paper is collected from homes, offices and recycling bins and transported by lorry to a plant, where plastic, metal and other contaminants are removed by hand and by machine. The sorted paper is then broken into small pieces and combined with water and chemicals in a large tank, producing a thick pulp. This is passed through screens and filters so that glue, staples and tiny particles are eliminated.\n\nThe pulp subsequently undergoes de-inking, during which heat is applied and ink is separated from the fibres. Where a brighter product is required, bleach is added, although this stage is optional. Once purified, the pulp is spread on a moving belt and squeezed between rollers to extract most of the moisture. Finally, the damp sheet is dried on heated cylinders and wound into large rolls, which are cut and delivered to customers.",
+          "comment_vi": "Task Achievement: overview nêu ba pha chính; mọi giai đoạn đều được đề cập, kể cả bước tùy chọn. Coherence & Cohesion: đa dạng từ nối (To begin with, subsequently, Once purified, Finally), đại từ 'this', 'which'. Lexical Resource: contaminants, de-inking, undergoes, extract moisture; paraphrase tốt. Grammar: bị động chính xác, mệnh đề quan hệ, mệnh đề 'where/during which'. Bản 6.5 chưa tới mức này do lặp từ nối và dùng từ chung chung."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w1-007",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task1_academic",
+      "level": 5,
+      "title": "Changes to the town of Harbourton (maps)",
+      "topic": "urbanisation",
+      "prompt": "The two maps below show the town of Harbourton in 1995 and at present.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+      "data": "Map description (north at the top)\n\nHARBOURTON IN 1995\n- The town centre is in the middle of the map, with a market square and a row of small shops along Main Street, which runs from west to east.\n- A railway line runs from north to south on the western side; the railway station is in the north-west.\n- Farmland covers the whole eastern side of the town.\n- A factory stands in the south, next to the river, which flows along the southern edge.\n- A single road bridge crosses the river in the south-east.\n- A small park is located in the north-east, beside a primary school.\n- Houses are concentrated in the north and the north-west, between the railway and the town centre.\n\nHARBOURTON AT PRESENT\n- The market square has become a pedestrian zone; the small shops along Main Street have been replaced by a large shopping centre with a car park behind it.\n- The railway line and station are unchanged, but a new bus station has been built next to the station.\n- Most of the farmland in the east has been replaced by a new housing estate; a new road links the estate to Main Street.\n- The factory in the south has been demolished and replaced by a riverside apartment block and a walking path along the river.\n- A second bridge, for pedestrians and cyclists only, has been added in the south-west.\n- The park in the north-east has been enlarged, and the primary school remains next to it.\n- A new secondary school has been built in the east, close to the new housing estate.",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 20,
+      "min_words": 150,
+      "tips_vi": "Map: so sánh hai thời điểm, nhấn mạnh thay đổi lớn (xây mới, phá bỏ, thay thế, mở rộng) và những thứ không đổi. Dùng quá khứ cho mốc 1995, hoàn thành hiện tại hoặc hiện tại đơn cho 'at present' (has been replaced). Dùng phương hướng chính xác (in the north-east, to the west of). Lỗi thường gặp: (1) lẫn thì giữa hai bản đồ; (2) 'was built' sai khi mô tả thay đổi giữa hai mốc (nên 'has been built'); (3) dịch word-by-word 'the factory was destroyed' thay vì 'demolished'; (4) quên nhắc các khu vực không đổi; (5) thiếu overview nêu tính chất chung: đô thị hóa, nông nghiệp/công nghiệp nhường chỗ cho nhà ở và giao thông.",
+      "outline_vi": "Mở bài: paraphrase. Overview: thị trấn được đô thị hóa mạnh, đất nông nghiệp và nhà máy biến thành nhà ở, giao thông cải thiện, trung tâm phục vụ người đi bộ; đường sắt và công viên cơ bản giữ nguyên hoặc mở rộng. Thân bài 1: trung tâm và phía nam (quảng trường thành khu đi bộ, cửa hàng thành trung tâm thương mại, nhà máy thành căn hộ, thêm cầu cho người đi bộ). Thân bài 2: phía đông và giao thông (đất nông nghiệp thành khu nhà ở, đường mới, trường cấp hai, bến xe buýt, công viên mở rộng).",
+      "useful_language": [
+        "The maps illustrate the changes that have taken place in ... between 1995 and the present day.",
+        "was converted into ...",
+        "has been replaced by ...",
+        "was demolished to make way for ...",
+        "has been transformed into a pedestrian zone",
+        "to the east of ... / in the south-west corner",
+        "is now situated ...",
+        "remained unchanged",
+        "was extended / enlarged",
+        "Overall, the town has become considerably more urbanised.",
+        "a new road links ... to ...",
+        "adjacent to"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "The two maps show Harbourton in 1995 and now. Overall, the town has changed a lot and it is more modern now, with more houses and shops.\n\nIn 1995, the town centre had a market square and small shops on Main Street. There was a railway and a station in the north-west. In the east there was farmland and in the south there was a factory beside the river. There was one bridge in the south-east, and a park and a school in the north-east.\n\nAt present, the market square is a pedestrian area and the small shops were replaced by a big shopping centre with a car park. The station is the same but there is a new bus station. The farmland in the east is now a housing estate and a new road connects it with Main Street. A secondary school was built in the east too. The factory was knocked down and there are apartments and a path along the river. Also there is a new bridge for people who walk and ride bikes. The park is bigger than before.",
+          "comment_vi": "Task Achievement: có overview và nêu hầu hết thay đổi, nhưng overview còn chung chung ('more modern') và không nêu hướng thay đổi chính (nông nghiệp/công nghiệp -> nhà ở). Coherence & Cohesion: có thứ tự nhưng dùng 'and' nhiều, chuyển ý chưa mượt. Lexical Resource: 'knocked down', 'big', 'a lot' mang tính khẩu ngữ. Grammar: lẫn thì ('were replaced' thay vì 'have been replaced'), 'There was' lặp. Chưa đạt 7 vì từ vựng chưa học thuật, thì chưa chính xác và liên kết còn đơn giản."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The maps compare the layout of Harbourton in 1995 with its current appearance.\n\nOverall, the town has undergone considerable urbanisation: farmland and industry have given way to housing, while the centre has been reorganised for pedestrians and shoppers. The railway line and the primary school, by contrast, have stayed where they were.\n\nIn the centre, the market square has been converted into a pedestrian zone, and the small shops along Main Street have been replaced by a large shopping centre with a car park behind it. In the south, the factory beside the river has been demolished to make way for a block of riverside apartments, and a footpath now runs along the water. A second bridge, reserved for pedestrians and cyclists, has been added in the south-west.\n\nThe most striking change occurred in the east, where most of the farmland has been replaced by a new housing estate, linked to Main Street by a new road. A secondary school has been built nearby, and the park in the north-east has been enlarged. Finally, a bus station has been constructed beside the existing railway station, improving public transport links.",
+          "comment_vi": "Task Achievement: overview chỉ ra xu hướng chính (urbanisation) và những yếu tố không đổi; mọi thay đổi đều được nêu, gom theo khu vực. Coherence & Cohesion: bố cục theo khu vực địa lý, dùng 'In the centre', 'In the south', 'nearby', 'Finally'. Lexical Resource: undergone urbanisation, given way to, demolished to make way for, reserved for; chuẩn học thuật. Grammar: hoàn thành bị động chính xác, mệnh đề quan hệ, phân từ ('linked to', 'improving'). Bản 6.5 chưa tới mức này vì lẫn thì, từ ngữ khẩu ngữ và thiếu tổng hợp xu hướng."
+        }
+      ],
+      "related": null
+    }
+  ]
+}

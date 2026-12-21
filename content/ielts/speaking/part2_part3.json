@@ -1,0 +1,712 @@
+{
+  "tasks": [
+    {
+      "id": "ielts-s-p2-01",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "A useful public place",
+      "topic": "community",
+      "prompt": "Describe a public place in your town that you find useful. Say where it is, what people can do there, when you last visited, and explain why it matters to you.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "I would like to talk about the small library beside the central bus station. It is not a grand building, but its location makes it easy for people from different neighborhoods to reach. Inside, there are books, computers, and a quiet room where students can work. I went there last Saturday to prepare for a presentation. My apartment was noisy because builders were working next door, so the library gave me a calm place to concentrate. I also asked a librarian for a book about local history, and she showed me a shelf I had never noticed. What makes the place valuable is that anyone can use it without buying anything. Children come after school, and older residents read newspapers there. I think a town needs spaces where people can learn and spend time together regardless of their income.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-01"
+    },
+    {
+      "id": "ielts-s-p3-01",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: A useful public place",
+      "topic": "community",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "Why should cities invest in public libraries?",
+        "Are public spaces more important in large cities than small towns?",
+        "How can local authorities find out which facilities residents need?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Libraries provide access to information and quiet study space, especially for people who cannot afford these at home. Large cities have more residents, but small towns also need places to meet. Authorities should combine surveys with observations of how existing spaces are actually used.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-01"
+    },
+    {
+      "id": "ielts-s-p2-02",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "Someone who taught you a skill",
+      "topic": "education",
+      "prompt": "Describe a person who taught you a practical skill. Say who the person is, what skill you learned, how they taught you, and explain how you have used the skill.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "My older cousin taught me to repair a bicycle tire. I used to rely on a shop whenever I had a flat, which was inconvenient during long rides. One afternoon she brought a repair kit and showed me how to remove the wheel, find the puncture, and fit a new tube. She did not do everything for me. Instead, she demonstrated each step and then let me try, even when I was slow. A few weeks later, a friend had a flat tire on our way home. I remembered the sequence and was able to help. The skill itself is simple, but it gave me more confidence to solve small problems. I also learned that a patient teacher can be more useful than a long set of written instructions.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-02"
+    },
+    {
+      "id": "ielts-s-p3-02",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: Someone who taught you a skill",
+      "topic": "education",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "Which practical skills should schools teach?",
+        "Do people learn better from a person or a video?",
+        "Why do some adults hesitate to learn new skills?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Schools could teach basic financial decisions and simple repairs because students use them outside examinations. Videos are convenient for review, while a person can notice and correct a mistake immediately. Adults may fear looking inexperienced, so a supportive learning environment matters.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-02"
+    },
+    {
+      "id": "ielts-s-p2-03",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "A memorable journey by train",
+      "topic": "travel",
+      "prompt": "Describe a train journey you remember well. Say where you traveled, who you were with, what happened during the journey, and explain why you remember it.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Last autumn I took a train to the coast with my younger brother. We had planned a short weekend and chose the train because neither of us wanted to drive through busy traffic. About halfway there, the service stopped for twenty minutes because of a signaling problem. At first I felt impatient, but we used the time to look at the map and decide which beach to visit. A woman sitting opposite us suggested a quiet path near the old harbor. We tried it the next morning and had a wonderful view of the sea. I remember the journey because an inconvenient delay led to a useful conversation. It reminded me that travel is not only about arriving on time; sometimes an unexpected part becomes the story you tell later.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-03"
+    },
+    {
+      "id": "ielts-s-p3-03",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: A memorable journey by train",
+      "topic": "travel",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "What makes rail travel attractive to passengers?",
+        "Should governments spend more on trains than roads?",
+        "How might travel habits change in the future?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Rail can be comfortable because passengers can read or work instead of driving. Investment priorities depend on geography, but busy routes often benefit from frequent trains. Remote work may reduce some commuting while leisure trips continue to grow.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-03"
+    },
+    {
+      "id": "ielts-s-p2-04",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "A book that changed your view",
+      "topic": "reading",
+      "prompt": "Describe a book that made you think differently about a subject. Say what it was about, how you found it, when you read it, and explain what you learned.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "A few years ago I borrowed a book about how cities manage rainwater. I found it while looking for something about urban parks, and the cover showed a street with trees after a storm. Before reading it, I assumed drainage was mainly a matter of pipes under the road. The book explained that gardens, permeable paths, and small ponds can slow water before it reaches those pipes. It used examples from several cities, which helped me picture the ideas. I read it slowly over two weeks and started noticing where rain collects in my own neighborhood. I would not claim that one book made me an expert, but it changed the questions I ask when I see a new building project. It also showed me that an ordinary street can be part of an environmental solution.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-04"
+    },
+    {
+      "id": "ielts-s-p3-04",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: A book that changed your view",
+      "topic": "reading",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "Why do people choose nonfiction books?",
+        "Can a book change public behavior?",
+        "How should schools encourage independent reading?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Nonfiction helps readers understand questions that affect their lives. One book rarely changes everyone, but it may give people language to discuss an issue. Schools can offer a genuine choice of books and time to talk about them rather than relying only on quizzes.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-04"
+    },
+    {
+      "id": "ielts-s-p2-05",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "An event you helped organize",
+      "topic": "events",
+      "prompt": "Describe an event you helped organize. Say what the event was, who worked with you, what you did, and explain what you learned from the experience.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "I helped organize a neighborhood clothing exchange last spring. A few friends wanted to give usable clothes a new home instead of throwing them away. We booked a room at the community center, made simple posters, and asked people to bring clean items in good condition. My job was to arrange the tables by size and greet visitors at the entrance. The first hour was hectic because more people arrived than we expected. We quickly made a second check-in line and asked two volunteers to sort the donations. By the end, most items had found new owners, and the remainder went to a local charity. I learned that a good plan needs room to change. Clear signs and a brief volunteer meeting would have saved us time at the start.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-05"
+    },
+    {
+      "id": "ielts-s-p3-05",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: An event you helped organize",
+      "topic": "events",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "Why do people volunteer to organize local events?",
+        "What problems can arise when an event grows quickly?",
+        "Should cities fund community events?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "People volunteer to meet neighbors and support a cause they value. Rapid growth can strain space and staff, so organizers need clear roles and a backup plan. Small public grants can be worthwhile when events are open and their benefits are shared widely.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-05"
+    },
+    {
+      "id": "ielts-s-p2-06",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "A time you changed your mind",
+      "topic": "decisions",
+      "prompt": "Describe a decision you changed after learning new information. Say what you first planned, what information you received, what you decided instead, and explain how you felt.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "I once planned to buy a second-hand car because my commute seemed difficult by bus. I compared prices and even arranged to see one vehicle. Then a colleague told me about a new express bus route that would start near my apartment the following month. I checked the timetable and tried the route during its first week. It took only a few minutes longer than driving, and I could use the journey to read. I decided to postpone the car purchase and buy a monthly bus pass instead. At first I felt embarrassed because I had spoken so confidently about needing a car. Later I was relieved that I had waited. The experience taught me to test an assumption before making a large financial commitment.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-06"
+    },
+    {
+      "id": "ielts-s-p3-06",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: A time you changed your mind",
+      "topic": "decisions",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "Why do some people find it hard to change their minds?",
+        "When is advice from others useful in a decision?",
+        "Should schools teach decision-making skills?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Changing a view can feel like admitting a mistake, especially in public. Advice is useful when the other person has relevant experience, but it should still be checked. Schools can teach students to compare evidence and consider the cost of reversing a decision.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-06"
+    },
+    {
+      "id": "ielts-s-p2-07",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "A meal you enjoyed with others",
+      "topic": "food",
+      "prompt": "Describe a meal you particularly enjoyed with other people. Say where you ate, who was there, what you ate, and explain why the meal was memorable.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "The meal I remember most clearly was a simple dinner at my aunt’s home after my cousin graduated. About ten relatives came, and everyone brought one dish. I made a vegetable salad, while my aunt prepared noodles and a large pot of soup. We ate around a table that was almost too small, so people kept passing bowls across it and laughing. What made the evening special was not expensive food. My cousin had worked hard while also holding a part-time job, and we finally had time to hear the story of her final project. I left feeling proud of her and grateful that our family had made space to celebrate. Whenever I cook that same salad, I remember the conversation more than the recipe.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-07"
+    },
+    {
+      "id": "ielts-s-p3-07",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: A meal you enjoyed with others",
+      "topic": "food",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "Why are shared meals important in many cultures?",
+        "How have family meals changed in recent years?",
+        "Can restaurants create the same sense of connection as home meals?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Shared meals give people unhurried time to exchange stories. Work schedules may make them less frequent, although video calls cannot replace every in-person gathering. Restaurants can provide a special setting, but the connection depends more on the people and conversation than the location.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-07"
+    },
+    {
+      "id": "ielts-s-p2-08",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "A photograph that tells a story",
+      "topic": "photography",
+      "prompt": "Describe a photograph you have kept for a long time. Say what it shows, who took it, when it was taken, and explain why it matters to you.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "I have a photograph of my grandfather teaching me to plant tomatoes. My mother took it in our small garden when I was about ten. In the picture, both of us are looking at a crooked row of seedlings, and my hands are covered in soil. I had forgotten how patient he was until I found the photo again. He let me place every plant, even though he later had to straighten several of them. The picture is not technically perfect; part of a watering can blocks the corner. That imperfection is one reason it feels real to me. I keep a digital copy on my phone and a print at home. It reminds me of a quiet afternoon and of how people can teach care through ordinary activities.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-08"
+    },
+    {
+      "id": "ielts-s-p3-08",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: A photograph that tells a story",
+      "topic": "photography",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "Why do people keep family photographs?",
+        "Has taking many digital photos reduced their value?",
+        "What responsibilities do photographers have when photographing strangers?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Family photos can preserve details that memories lose. Digital abundance may make selection harder, but a carefully chosen image still has value. Photographers should respect privacy and consider whether a person has agreed to be shown publicly.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-08"
+    },
+    {
+      "id": "ielts-s-p2-09",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "A new skill you want to develop",
+      "topic": "learning",
+      "prompt": "Describe a skill you would like to learn. Say what the skill is, why it interests you, how you would learn it, and explain how you might use it.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "I would like to learn to speak confidently in public. I can explain ideas to one colleague, but I become nervous in front of a room. This matters because my work sometimes requires me to present a project to clients. I would begin with a short speaking course where I could practice in a friendly group. Then I would record two-minute talks at home and watch them to notice unclear sentences or distracting habits. I would also ask a colleague for honest feedback after each presentation. I do not expect to become a brilliant speaker overnight. My goal is to make my message easy to follow and to answer questions without losing my train of thought. That would help me at work and in community meetings.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-09"
+    },
+    {
+      "id": "ielts-s-p3-09",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: A new skill you want to develop",
+      "topic": "learning",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "Which skills are most useful in the modern workplace?",
+        "Can confidence be taught?",
+        "How should employers support staff learning?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Digital and communication skills are useful across many jobs, though specialist skills still matter. Confidence grows through practice and constructive feedback rather than a single lecture. Employers should provide time to learn and chances to apply new skills on real tasks.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-09"
+    },
+    {
+      "id": "ielts-s-p2-10",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "A change in your local area",
+      "topic": "community",
+      "prompt": "Describe a recent change in your local area. Say what changed, when it happened, who was affected, and explain whether you think it was beneficial.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "The city recently turned an unused parking area near my home into a small public garden. The work finished last summer, and residents helped choose the plants. At first some drivers were unhappy because they lost a few spaces. However, there is another car park a short walk away, and the new garden gives children and older people a safe place to sit. I visit it on my way home and often see neighbors watering the flowers together. The change is beneficial because it created a shared space rather than simply decorating a street. It is not perfect: the paths need better lighting in winter. Still, I think the city made good use of land that was previously empty for most of the day.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-10"
+    },
+    {
+      "id": "ielts-s-p3-10",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: A change in your local area",
+      "topic": "community",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "Who should decide how public land is used?",
+        "Why do local changes sometimes cause disagreement?",
+        "How can a city judge whether a project succeeded?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Elected officials should decide after hearing residents and people who use the area. Disagreement is normal because a project benefits groups differently. A city should measure use, accessibility, maintenance costs and residents’ experiences after opening.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-10"
+    },
+    {
+      "id": "ielts-s-p2-11",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "A place in nature you visited",
+      "topic": "environment",
+      "prompt": "Describe a natural place you visited and would like to return to. Say where it is, how you got there, what you did, and explain why you would go back.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "I would like to return to a wetland reserve about an hour from my city. A friend and I took a local train and then walked along a marked path from the station. We arrived early, when the air was cool and there were few visitors. We watched birds from a wooden hide and listened to a ranger explain why some shallow pools are left undisturbed. I enjoyed the quiet, but I also learned something about how the reserve is managed. I would go back in a different season to see whether the birds and plants have changed. Next time I would bring binoculars and spend longer on the shorter path. It is the kind of place that rewards patience rather than a quick photograph.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-11"
+    },
+    {
+      "id": "ielts-s-p3-11",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: A place in nature you visited",
+      "topic": "environment",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "Why do people seek natural places?",
+        "Can tourism help protect natural areas?",
+        "How should authorities balance access and conservation?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Natural places offer rest and a chance to learn about ecosystems. Visitor fees can support protection, but heavy foot traffic may damage habitats. Authorities can use marked paths and seasonal limits while explaining clearly why some zones are closed.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-11"
+    },
+    {
+      "id": "ielts-s-p2-12",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "level": 3,
+      "title": "A useful object you repaired",
+      "topic": "objects",
+      "prompt": "Describe an object you repaired or had repaired. Say what the object was, what went wrong, how it was fixed, and explain why you chose to repair it.",
+      "prep_seconds": 60,
+      "response_seconds": 120,
+      "tips_vi": "Dùng 1 phút ghi bốn ý theo cue card; kể một chi tiết cụ thể rồi giải thích cảm nhận. Tránh đọc thuộc lòng.",
+      "outline_vi": "Bối cảnh → chi tiết sự việc/đối tượng → lý do cá nhân → kết.",
+      "useful_language": [
+        "What stands out is ...",
+        "At the time, ...",
+        "Looking back, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "I repaired an old desk lamp that I use when I study. One evening it stopped turning on, although the bulb was new. I checked the plug and found that the switch felt loose. I did not want to work on an electrical part without knowing what I was doing, so I took the lamp to a small repair shop. The technician replaced the switch and tested the cable for safety. The repair cost much less than a new lamp, and I could collect it the next day. I chose to repair it partly because I like its adjustable arm, which is hard to find on inexpensive new models. Keeping it also meant one less item in the waste stream. Since then, I have become more willing to ask whether something can be fixed before replacing it.",
+          "comment_vi": "Câu trả lời phát triển theo cue card, có trải nghiệm cụ thể và lý do cá nhân."
+        }
+      ],
+      "related": "ielts-s-p3-12"
+    },
+    {
+      "id": "ielts-s-p3-12",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "level": 4,
+      "title": "Discussion: A useful object you repaired",
+      "topic": "objects",
+      "prompt": "Discuss the broader questions related to the Part 2 topic. Support each view with a reason or example.",
+      "questions": [
+        "Why do some people replace objects instead of repairing them?",
+        "Should manufacturers make products easier to repair?",
+        "What role can local repair shops play in a community?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 60,
+      "tips_vi": "Part 3 cần khái quát hơn Part 2: nêu nhận định, giải thích cơ chế, ví dụ hoặc giới hạn của nhận định.",
+      "outline_vi": "Point → explanation → example → limitation where relevant.",
+      "useful_language": [
+        "One reason is that ...",
+        "This may vary depending on ...",
+        "For instance, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 7.0–8.0",
+          "text": "Replacement may be cheaper or faster when spare parts are unavailable. Manufacturers could publish repair information and supply components, though safety standards still matter. Local shops keep practical skills in the community and help reduce avoidable waste.",
+          "comment_vi": "Ba câu trả lời theo thứ tự câu hỏi, có giải thích thay vì chỉ nêu quan điểm."
+        }
+      ],
+      "related": "ielts-s-p2-12"
+    }
+  ]
+}

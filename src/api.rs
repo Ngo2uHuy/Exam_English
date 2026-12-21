@@ -1,0 +1,926 @@
+use std::{
+    collections::HashMap,
+    net::IpAddr,
+    sync::{Arc, Mutex},
+    time::Instant,
+};
+
+use axum::{
+    Json, Router,
+    extract::{DefaultBodyLimit, Path, Query, Request, State},
+    http::{HeaderValue, Method, StatusCode, header},
+    middleware::{self, Next},
+    response::{Html, IntoResponse, Response},
+    routing::{get, post},
+};
+use rand::seq::SliceRandom;
+use rusqlite::{OptionalExtension, params};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+
+use crate::{
+    auth::{self, CurrentUser},
+    config::Config,
+    content::{self, Exam, Library, Skill},
+    db::{self, Db},
+    scoring,
+};
+
+#[derive(Clone)]
+pub struct AppState {
+    pub db: Db,
+    pub library: Arc<Library>,
+    pub config: Config,
+    pub dummy_hash: Arc<String>,
+    pub auth_slots: Arc<tokio::sync::Semaphore>,
+    pub auth_attempts: Arc<Mutex<HashMap<IpAddr, (Instant, u32)>>>,
+}
+
+impl AppState {
+    pub fn new(db: Db, library: Arc<Library>, config: Config) -> anyhow::Result<Self> {
+        let dummy_hash = auth::hash_password("unused-login-timing-placeholder")
+            .map_err(|e| anyhow::anyhow!(e.1))?;
+        Ok(Self {
+            db,
+            library,
+            config,
+            dummy_hash: Arc::new(dummy_hash),
+            auth_slots: Arc::new(tokio::sync::Semaphore::new(4)),
+            auth_attempts: Arc::new(Mutex::new(HashMap::new())),
+        })
+    }
+}
+
+#[derive(Debug)]
+pub struct ApiError(pub StatusCode, pub String);
+
+impl ApiError {
+    pub fn bad_request(message: impl Into<String>) -> Self {
+        Self(StatusCode::BAD_REQUEST, message.into())
+    }
+    pub fn unauthorized() -> Self {
+        Self(StatusCode::UNAUTHORIZED, "Vui lòng đăng nhập".into())
+    }
+    pub fn not_found() -> Self {
+        Self(StatusCode::NOT_FOUND, "Không tìm thấy dữ liệu".into())
+    }
+    pub fn internal(error: impl std::fmt::Display) -> Self {
+        tracing::error!("{error}");
+        Self(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "Không thể xử lý yêu cầu lúc này".into(),
+        )
+    }
+}
+
+impl From<rusqlite::Error> for ApiError {
+    fn from(e: rusqlite::Error) -> Self {
+        Self::internal(e)
+    }
+}
+impl From<serde_json::Error> for ApiError {
+    fn from(e: serde_json::Error) -> Self {
+        Self::internal(e)
+    }
+}
+impl IntoResponse for ApiError {
+    fn into_response(self) -> Response {
+        (self.0, Json(json!({"error":self.1}))).into_response()
+    }
+}
+
+pub fn router(state: AppState) -> Router {
+    Router::new()
+        .route(
+            "/",
+            get(|| async { Html(include_str!("../static/index.html")) }),
+        )
+        .route(
+            "/app.js",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+                    include_str!("../static/app.js"),
+                )
+            }),
+        )
+        .route(
+            "/style.css",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
+                    include_str!("../static/style.css"),
+                )
+            }),
+        )
+        .route("/api/auth/register", post(auth::register))
+        .route("/api/auth/login", post(auth::login))
+        .route("/api/auth/logout", post(auth::logout))
+        .route("/api/me", get(me))
+        .route("/api/profile", get(profile_get).put(profile_put))
+        .route("/api/catalog", get(catalog))
+        .route("/api/practice", post(practice_start))
+        .route("/api/practice/{id}", get(practice_get))
+        .route("/api/practice/{id}/submit", post(practice_submit))
+        .route("/api/progress", get(progress))
+        .route("/api/lessons", get(lessons))
+        .route("/api/vocab", get(vocab))
+        .merge(crate::learning::routes())
+        .merge(crate::production::routes())
+        .merge(crate::tests_api::routes())
+        .merge(crate::ai::routes())
+        .fallback(|| async { ApiError::not_found() })
+        .layer(DefaultBodyLimit::max(64 * 1024))
+        .layer(middleware::from_fn(security))
+        .with_state(state)
+}
+
+async fn security(request: Request, next: Next) -> Response {
+    let api = request.uri().path().starts_with("/api/");
+    // Custom header requires a same-origin fetch; no CORS permissions are granted.
+    if api
+        && !matches!(
+            *request.method(),
+            Method::GET | Method::HEAD | Method::OPTIONS
+        )
+        && request
+            .headers()
+            .get("x-exam-request")
+            .and_then(|v| v.to_str().ok())
+            != Some("1")
+    {
+        return ApiError(StatusCode::FORBIDDEN, "Thiếu header X-Exam-Request".into())
+            .into_response();
+    }
+    let mut response = next.run(request).await;
+    let headers = response.headers_mut();
+    headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    headers.insert(
+        header::X_CONTENT_TYPE_OPTIONS,
+        HeaderValue::from_static("nosniff"),
+    );
+    headers.insert(
+        header::REFERRER_POLICY,
+        HeaderValue::from_static("same-origin"),
+    );
+    headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
+    response
+}
+
+async fn me(
+    State(state): State<AppState>,
+    CurrentUser(id): CurrentUser,
+) -> Result<Json<Value>, ApiError> {
+    let user = state.db.conn().query_row("SELECT username,display_name FROM users WHERE id=?1", [id], |r| Ok(json!({"id":id,"username":r.get::<_,String>(0)?,"display_name":r.get::<_,String>(1)?})))?;
+    Ok(Json(user))
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+pub struct Profile {
+    exam: Exam,
+    target: f64,
+    exam_date: Option<String>,
+    daily_minutes: u32,
+}
+
+fn read_profile(db: &Db, id: i64) -> Result<Option<Profile>, ApiError> {
+    let row: Option<(String, f64, Option<String>, u32)> = db
+        .conn()
+        .query_row(
+            "SELECT exam,target,exam_date,daily_minutes FROM profiles WHERE user_id=?1",
+            [id],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+        )
+        .optional()?;
+    row.map(|(exam, target, exam_date, daily_minutes)| {
+        Ok(Profile {
+            exam: Exam::parse(&exam).ok_or_else(|| ApiError::internal("invalid stored exam"))?,
+            target,
+            exam_date,
+            daily_minutes,
+        })
+    })
+    .transpose()
+}
+
+async fn profile_get(
+    State(state): State<AppState>,
+    CurrentUser(id): CurrentUser,
+) -> Result<Json<Value>, ApiError> {
+    Ok(Json(json!(read_profile(&state.db, id)?)))
+}
+
+async fn profile_put(
+    State(state): State<AppState>,
+    CurrentUser(id): CurrentUser,
+    Json(input): Json<Profile>,
+) -> Result<Json<Profile>, ApiError> {
+    let valid_target = input.target.is_finite()
+        && match input.exam {
+            Exam::Toeic => (450.0..=990.0).contains(&input.target) && input.target % 5.0 == 0.0,
+            Exam::Ielts => {
+                (5.0..=8.5).contains(&input.target)
+                    && input.target * 2.0 == (input.target * 2.0).round()
+            }
+        };
+    if !valid_target || !(15..=240).contains(&input.daily_minutes) {
+        return Err(ApiError::bad_request(
+            "Mục tiêu: TOEIC 450–990 (bước 5), IELTS 5.0–8.5 (bước 0.5); thời gian 15–240 phút/ngày",
+        ));
+    }
+    if let Some(date) = &input.exam_date {
+        let date = chrono::NaiveDate::parse_from_str(date, "%Y-%m-%d")
+            .map_err(|_| ApiError::bad_request("Ngày thi cần có dạng YYYY-MM-DD"))?;
+        if date < chrono::Local::now().date_naive() {
+            return Err(ApiError::bad_request("Ngày thi không được ở quá khứ"));
+        }
+    }
+    state.db.conn().execute(
+        "INSERT INTO profiles(user_id,exam,target,exam_date,daily_minutes) VALUES(?1,?2,?3,?4,?5)
+         ON CONFLICT(user_id) DO UPDATE SET exam=excluded.exam,target=excluded.target,exam_date=excluded.exam_date,daily_minutes=excluded.daily_minutes,
+         est_listening=CASE WHEN profiles.exam=excluded.exam THEN profiles.est_listening END,
+         est_reading=CASE WHEN profiles.exam=excluded.exam THEN profiles.est_reading END,
+         est_writing=CASE WHEN profiles.exam=excluded.exam THEN profiles.est_writing END,
+         est_speaking=CASE WHEN profiles.exam=excluded.exam THEN profiles.est_speaking END,
+         diagnostic_done=CASE WHEN profiles.exam=excluded.exam THEN profiles.diagnostic_done ELSE 0 END,updated_at=datetime('now')",
+        params![id,input.exam.as_str(),input.target,input.exam_date,input.daily_minutes],
+    )?;
+    Ok(Json(input))
+}
+
+#[derive(Deserialize)]
+struct ExamQuery {
+    exam: Exam,
+}
+
+async fn catalog(
+    State(state): State<AppState>,
+    _user: CurrentUser,
+    Query(query): Query<ExamQuery>,
+) -> Json<Value> {
+    Json(
+        json!({"sections":content::SECTIONS.iter().filter(|s| s.exam == query.exam).map(|s| {
+        let items: Vec<_> = state.library.items_in(s.exam,Some(s.skill),Some(s.code)).collect();
+        let tasks = state.library.tasks.iter().filter(|t| t.exam==s.exam && t.skill==s.skill && t.section==s.code).count();
+        json!({"skill":s.skill,"section":s.code,"name_vi":s.name_vi,"items":items.len(),"questions":items.iter().map(|it| it.questions.len()).sum::<usize>(),"tasks":tasks})
+    }).collect::<Vec<_>>() }),
+    )
+}
+
+#[derive(Deserialize)]
+struct PracticeInput {
+    exam: Exam,
+    skill: Skill,
+    section: String,
+    #[serde(default)]
+    mode: Option<String>,
+}
+
+async fn practice_start(
+    State(state): State<AppState>,
+    CurrentUser(user_id): CurrentUser,
+    Json(input): Json<PracticeInput>,
+) -> Result<Json<Value>, ApiError> {
+    if !matches!(input.skill, Skill::Listening | Skill::Reading)
+        || (input.mode.as_deref() != Some("mixed")
+            && content::section_info(input.exam, input.skill, &input.section).is_none())
+    {
+        return Err(ApiError::bad_request("Chọn section Nghe/Đọc hợp lệ"));
+    }
+    if input
+        .mode
+        .as_deref()
+        .is_some_and(|m| !["adaptive", "mixed", "drill"].contains(&m))
+    {
+        return Err(ApiError::bad_request("Mode adaptive/mixed/drill"));
+    }
+    let profile = read_profile(&state.db, user_id)?
+        .ok_or_else(|| ApiError::bad_request("Lưu hồ sơ mục tiêu trước khi luyện bài"))?;
+    if profile.exam != input.exam {
+        return Err(ApiError::bad_request("Kỳ thi khác hồ sơ hiện tại"));
+    }
+    // Prefer unseen items, then items practised least recently. Randomise ties.
+    let mut candidates: Vec<_> = state
+        .library
+        .items_in(
+            input.exam,
+            Some(input.skill),
+            if input.mode.as_deref() == Some("mixed") {
+                None
+            } else {
+                Some(&input.section)
+            },
+        )
+        .collect();
+    candidates.shuffle(&mut rand::rng());
+    let conn = state.db.conn();
+    let mut statement =
+        conn.prepare("SELECT item_id,MAX(id) FROM answers WHERE user_id=?1 GROUP BY item_id")?;
+    let seen: HashMap<String, i64> = statement
+        .query_map([user_id], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<Result<_, _>>()?;
+    let mut mastery_stmt =
+        conn.prepare("SELECT section,skill_tag,rating FROM mastery WHERE user_id=?1 AND exam=?2")?;
+    let mastery: HashMap<(String, String), f64> = mastery_stmt
+        .query_map(params![user_id, input.exam.as_str()], |r| {
+            Ok(((r.get(0)?, r.get(1)?), r.get(2)?))
+        })?
+        .collect::<Result<_, _>>()?;
+    let target_level = match input.exam {
+        Exam::Toeic => (profile.target / 200.).clamp(1., 5.),
+        Exam::Ielts => (profile.target - 3.).clamp(1., 5.),
+    };
+    let rank = |item: &&content::Item| {
+        let ability = item
+            .questions
+            .iter()
+            .map(|q| {
+                mastery
+                    .get(&(item.section.clone(), q.skill_tag.clone()))
+                    .copied()
+                    .unwrap_or(2.5)
+            })
+            .fold(5., f64::min);
+        let p = 1. / (1. + (f64::from(item.level) - ability).exp());
+        let outside = if p < 0.70 {
+            0.70 - p
+        } else if p > 0.85 {
+            p - 0.85
+        } else {
+            0.
+        };
+        ((outside * 10.
+            + (p - 0.78).abs()
+            + ability * 0.03
+            + (f64::from(item.level) - target_level).max(0.) * 0.1)
+            * 10000.) as i64
+    };
+    if input.mode.as_deref() == Some("drill") {
+        candidates.sort_by_key(|item| seen.get(&item.id).copied().unwrap_or(0));
+    } else {
+        candidates.sort_by_key(|item| (rank(item), seen.get(&item.id).copied().unwrap_or(0)));
+    }
+    let item = candidates
+        .first()
+        .ok_or_else(|| ApiError(StatusCode::CONFLICT, "Section này chưa có nội dung".into()))?;
+    conn.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,items_json) VALUES(?1,'practice',?2,?3,?4,?5)",
+        params![user_id,input.exam.as_str(),input.skill.as_str(),item.section,serde_json::to_string(&[&item.id])?])?;
+    Ok(Json(
+        json!({"attempt_id":conn.last_insert_rowid(),"item":content::item_public(item)}),
+    ))
+}
+
+async fn practice_get(
+    State(state): State<AppState>,
+    CurrentUser(user_id): CurrentUser,
+    Path(id): Path<i64>,
+) -> Result<Json<Value>, ApiError> {
+    let record: Option<(String, Option<String>)> = state.db.conn().query_row(
+        "SELECT items_json,score_json FROM attempts WHERE id=?1 AND user_id=?2 AND kind='practice'",params![id,user_id],|r| Ok((r.get(0)?,r.get(1)?)),
+    ).optional()?;
+    let (items, score) = record.ok_or_else(ApiError::not_found)?;
+    let ids: Vec<String> = serde_json::from_str(&items)?;
+    let item = ids
+        .first()
+        .and_then(|id| state.library.item(id))
+        .ok_or_else(ApiError::not_found)?;
+    Ok(Json(
+        json!({"attempt_id":id,"item":content::item_public(item),"result":score.map(|s| serde_json::from_str::<Value>(&s)).transpose()?}),
+    ))
+}
+
+#[derive(Deserialize)]
+struct PracticeAnswers {
+    answers: HashMap<String, String>,
+    evidence: Option<HashMap<String, String>>,
+}
+
+async fn practice_submit(
+    State(state): State<AppState>,
+    CurrentUser(user_id): CurrentUser,
+    Path(id): Path<i64>,
+    Json(input): Json<PracticeAnswers>,
+) -> Result<Json<Value>, ApiError> {
+    let mut conn = state.db.conn();
+    let tx = conn.transaction()?;
+    let record: Option<(String,Option<String>,i64)> = tx.query_row(
+        "SELECT items_json,score_json,MAX(0,unixepoch('now')-unixepoch(started_at)) FROM attempts WHERE id=?1 AND user_id=?2 AND kind='practice'",
+        params![id,user_id],|r| Ok((r.get(0)?,r.get(1)?,r.get(2)?)),
+    ).optional()?;
+    let (items, existing, seconds) = record.ok_or_else(ApiError::not_found)?;
+    // Retries return the saved result without duplicating answers or activity.
+    if let Some(existing) = existing {
+        return Ok(Json(serde_json::from_str(&existing)?));
+    }
+    let ids: Vec<String> = serde_json::from_str(&items)?;
+    let item = ids
+        .first()
+        .and_then(|id| state.library.item(id))
+        .ok_or_else(ApiError::not_found)?;
+    if input
+        .answers
+        .keys()
+        .any(|id| !item.questions.iter().any(|q| &q.id == id))
+        || input.answers.values().any(|a| a.len() > 1000)
+    {
+        return Err(ApiError::bad_request(
+            "Câu trả lời không thuộc bài luyện hoặc vượt 1000 byte",
+        ));
+    }
+    let mut correct = 0;
+    let mut feedback = Vec::new();
+    if let Some(evidence) = &input.evidence {
+        if evidence.values().any(|v| v.len() > 4000)
+            || evidence
+                .keys()
+                .any(|id| !item.questions.iter().any(|q| &q.id == id))
+        {
+            return Err(ApiError::bad_request("Bằng chứng không hợp lệ"));
+        }
+        if item.skill == Skill::Reading
+            && item.section != "part5"
+            && item.questions.iter().any(|q| {
+                !q.evidence.trim().is_empty()
+                    && evidence.get(&q.id).is_none_or(|s| s.trim().is_empty())
+            })
+        {
+            return Err(ApiError::bad_request(
+                "Chọn câu làm bằng chứng cho mỗi câu hỏi trước khi xem đáp án",
+            ));
+        }
+    }
+    for question in &item.questions {
+        let response = input
+            .answers
+            .get(&question.id)
+            .map(String::as_str)
+            .unwrap_or("");
+        let ok = question.is_correct(response);
+        correct += usize::from(ok);
+        tx.execute("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
+            params![id,user_id,item.id,question.id,item.exam.as_str(),item.section,question.skill_tag,item.level,response,ok])?;
+        if !ok {
+            tx.execute("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,date('now','+1 day'))
+                ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,stage=0,resolved=0,wrong_count=wrong_count+1,due_at=excluded.due_at,updated_at=datetime('now')",
+                params![user_id,item.id,question.id,response])?;
+        }
+        let rating: f64 = tx.query_row("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4",
+            params![user_id,item.exam.as_str(),item.section,question.skill_tag],|r| r.get(0)).optional()?.unwrap_or(2.5);
+        let expected = 1.0 / (1.0 + (f64::from(item.level) - rating).exp());
+        let next_rating = (rating + 0.4 * (f64::from(ok) - expected)).clamp(0.0, 5.0);
+        tx.execute("INSERT INTO mastery(user_id,exam,section,skill_tag,rating,n,correct) VALUES(?1,?2,?3,?4,?5,1,?6)
+            ON CONFLICT(user_id,exam,section,skill_tag) DO UPDATE SET n=n+1,correct=mastery.correct+excluded.correct,rating=excluded.rating",
+            params![user_id,item.exam.as_str(),item.section,question.skill_tag,next_rating,ok])?;
+        let selected = input.evidence.as_ref().and_then(|e| e.get(&question.id));
+        let evidence_match = selected.map(|e| {
+            let e = content::normalize_answer(e);
+            let canonical = content::normalize_answer(&question.evidence);
+            !e.is_empty() && (canonical.contains(&e) || e.contains(&canonical))
+        });
+        feedback.push(json!({"id":question.id,"response":response,"correct":ok,"answer":question.answer_display(),"explanation_vi":question.explanation_vi,"evidence":question.evidence,"selected_evidence":selected,"evidence_match":evidence_match,"trap_vi":question.trap_vi,"skill_tag":question.skill_tag}));
+    }
+    let result = json!({"attempt_id":id,"correct":correct,"total":item.questions.len(),"score":scoring::estimate(item.exam,item.skill,correct,item.questions.len()),"feedback":feedback});
+    tx.execute("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3 WHERE id=?4 AND user_id=?5", params![item.questions.len() as i64,correct as i64,serde_json::to_string(&result)?,id,user_id])?;
+    tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![user_id,db::today(),seconds.min(3600)])?;
+    tx.commit()?;
+    Ok(Json(result))
+}
+
+async fn progress(
+    State(state): State<AppState>,
+    CurrentUser(user_id): CurrentUser,
+) -> Result<Json<Value>, ApiError> {
+    let conn = state.db.conn();
+    let (attempts,total,correct): (i64,i64,i64) = conn.query_row("SELECT COUNT(*),COALESCE(SUM(total),0),COALESCE(SUM(correct),0) FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL",[user_id],|r| Ok((r.get(0)?,r.get(1)?,r.get(2)?)))?;
+    let mut stmt = conn.prepare("SELECT id,exam,skill,section,total,correct,finished_at FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 20")?;
+    let history = stmt.query_map([user_id],|r| Ok(json!({"id":r.get::<_,i64>(0)?,"exam":r.get::<_,String>(1)?,"skill":r.get::<_,String>(2)?,"section":r.get::<_,String>(3)?,"total":r.get::<_,i64>(4)?,"correct":r.get::<_,i64>(5)?,"finished_at":r.get::<_,String>(6)?})))?.collect::<Result<Vec<_>,_>>()?;
+    let due: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=date('now')",
+        [user_id],
+        |r| r.get(0),
+    )?;
+    Ok(Json(
+        json!({"attempts":attempts,"total":total,"correct":correct,"errors_due":due,"history":history}),
+    ))
+}
+
+async fn lessons(
+    State(state): State<AppState>,
+    _user: CurrentUser,
+    Query(query): Query<ExamQuery>,
+) -> Json<Value> {
+    let mut lessons: Vec<_> = state.library.lessons.iter().filter(|l| l.exam.matches(query.exam)).map(|l| json!({"id":l.id,"title":l.title,"skill":l.skill,"body_md":l.body_md,"order":l.order})).collect();
+    lessons.sort_by_key(|l| l["order"].as_i64().unwrap_or(0));
+    Json(json!(lessons))
+}
+
+#[derive(Deserialize)]
+struct VocabQuery {
+    exam: Exam,
+    #[serde(default)]
+    offset: usize,
+}
+
+async fn vocab(
+    State(state): State<AppState>,
+    _user: CurrentUser,
+    Query(query): Query<VocabQuery>,
+) -> Json<Value> {
+    let words: Vec<_> = state
+        .library
+        .words
+        .iter()
+        .filter(|w| w.exam.matches(query.exam))
+        .collect();
+    Json(
+        json!({"total":words.len(),"words":words.into_iter().skip(query.offset).take(30).collect::<Vec<_>>()}),
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use axum::{
+        body::{Body, to_bytes},
+        extract::ConnectInfo,
+        http::Request,
+    };
+    use tower::ServiceExt;
+
+    async fn request(
+        app: &Router,
+        method: Method,
+        path: &str,
+        cookie: Option<&str>,
+        body: Option<Value>,
+        csrf: bool,
+    ) -> (StatusCode, axum::http::HeaderMap, Value) {
+        let mut builder = Request::builder()
+            .method(method)
+            .uri(path)
+            .header(header::CONTENT_TYPE, "application/json")
+            .extension(ConnectInfo(
+                "127.0.0.1:12345".parse::<std::net::SocketAddr>().unwrap(),
+            ));
+        if csrf {
+            builder = builder.header("x-exam-request", "1");
+        }
+        if let Some(cookie) = cookie {
+            builder = builder.header(header::COOKIE, cookie);
+        }
+        let response = app
+            .clone()
+            .oneshot(
+                builder
+                    .body(Body::from(body.map(|v| v.to_string()).unwrap_or_default()))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        let status = response.status();
+        let headers = response.headers().clone();
+        let bytes = to_bytes(response.into_body(), 1024 * 1024).await.unwrap();
+        (
+            status,
+            headers,
+            serde_json::from_slice(&bytes).unwrap_or(Value::Null),
+        )
+    }
+
+    #[tokio::test]
+    async fn account_profile_practice_is_private_and_submission_is_atomic() {
+        let db = Db::open_in_memory().unwrap();
+        let (library, report) = Library::load(
+            &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/library"),
+        );
+        assert!(report.errors.is_empty(), "{:?}", report.errors);
+        let state = AppState::new(db.clone(), Arc::new(library), Config::from_env()).unwrap();
+        let app = router(state);
+        let credentials =
+            json!({"username":"learner","password":"correct-password","display_name":"Học viên"});
+        assert_eq!(
+            request(&app, Method::GET, "/api/me", None, None, true)
+                .await
+                .0,
+            StatusCode::UNAUTHORIZED
+        );
+        assert_eq!(
+            request(
+                &app,
+                Method::POST,
+                "/api/auth/register",
+                None,
+                Some(credentials.clone()),
+                false
+            )
+            .await
+            .0,
+            StatusCode::FORBIDDEN
+        );
+        let (status, headers, _) = request(
+            &app,
+            Method::POST,
+            "/api/auth/register",
+            None,
+            Some(credentials.clone()),
+            true,
+        )
+        .await;
+        assert_eq!(status, StatusCode::CREATED);
+        let set_cookie = headers[header::SET_COOKIE].to_str().unwrap();
+        assert!(set_cookie.contains("HttpOnly") && set_cookie.contains("SameSite=Strict"));
+        let cookie = set_cookie.split(';').next().unwrap();
+        let stored_hash: String = db
+            .conn()
+            .query_row("SELECT token_hash FROM sessions", [], |r| r.get(0))
+            .unwrap();
+        assert_ne!(stored_hash, cookie.split_once('=').unwrap().1);
+        assert_eq!(stored_hash.len(), 64);
+        assert_eq!(
+            request(
+                &app,
+                Method::POST,
+                "/api/auth/register",
+                None,
+                Some(credentials.clone()),
+                true
+            )
+            .await
+            .0,
+            StatusCode::CONFLICT
+        );
+        assert_eq!(
+            request(
+                &app,
+                Method::POST,
+                "/api/auth/login",
+                None,
+                Some(json!({"username":"learner","password":"wrong-password"})),
+                true
+            )
+            .await
+            .0,
+            StatusCode::UNAUTHORIZED
+        );
+        assert_eq!(
+            request(
+                &app,
+                Method::POST,
+                "/api/auth/login",
+                None,
+                Some(credentials),
+                true
+            )
+            .await
+            .0,
+            StatusCode::OK
+        );
+
+        assert_eq!(
+            request(
+                &app,
+                Method::PUT,
+                "/api/profile",
+                Some(cookie),
+                Some(json!({"exam":"ielts","target":6.3,"daily_minutes":45})),
+                true
+            )
+            .await
+            .0,
+            StatusCode::BAD_REQUEST
+        );
+        assert_eq!(
+            request(
+                &app,
+                Method::PUT,
+                "/api/profile",
+                Some(cookie),
+                Some(json!({"exam":"toeic","target":750,"daily_minutes":45})),
+                true
+            )
+            .await
+            .0,
+            StatusCode::OK
+        );
+        let (status, _, attempt) = request(
+            &app,
+            Method::POST,
+            "/api/practice",
+            Some(cookie),
+            Some(json!({"exam":"toeic","skill":"reading","section":"part5"})),
+            true,
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK);
+        let question = &attempt["item"]["questions"][0];
+        for key in ["answer", "explanation_vi", "evidence", "trap_vi"] {
+            assert!(question.get(key).is_none(), "leaked {key}");
+        }
+        let id = attempt["attempt_id"].as_i64().unwrap();
+        let path = format!("/api/practice/{id}/submit");
+        assert_eq!(
+            request(
+                &app,
+                Method::POST,
+                &path,
+                Some(cookie),
+                Some(json!({"answers":{"unknown":"A"}})),
+                true
+            )
+            .await
+            .0,
+            StatusCode::BAD_REQUEST
+        );
+        let count: i64 = db
+            .conn()
+            .query_row("SELECT COUNT(*) FROM answers", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(count, 0);
+
+        let (_, headers, _) = request(
+            &app,
+            Method::POST,
+            "/api/auth/register",
+            None,
+            Some(json!({"username":"other","password":"another-password"})),
+            true,
+        )
+        .await;
+        let other_cookie = headers[header::SET_COOKIE]
+            .to_str()
+            .unwrap()
+            .split(';')
+            .next()
+            .unwrap();
+        assert_eq!(
+            request(
+                &app,
+                Method::GET,
+                &format!("/api/practice/{id}"),
+                Some(other_cookie),
+                None,
+                true
+            )
+            .await
+            .0,
+            StatusCode::NOT_FOUND
+        );
+        assert_eq!(
+            request(
+                &app,
+                Method::POST,
+                &path,
+                Some(other_cookie),
+                Some(json!({"answers":{"q1":"A"}})),
+                true
+            )
+            .await
+            .0,
+            StatusCode::NOT_FOUND
+        );
+        let (status, _, result) = request(
+            &app,
+            Method::POST,
+            &path,
+            Some(cookie),
+            Some(json!({"answers":{"q1":"A"}})),
+            true,
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK);
+        assert_eq!(result["correct"], 1);
+        assert_eq!(result["feedback"][0]["answer"], "A");
+        let (_, _, retried) = request(
+            &app,
+            Method::POST,
+            &path,
+            Some(cookie),
+            Some(json!({"answers":{"q1":"B"}})),
+            true,
+        )
+        .await;
+        assert_eq!(result, retried);
+        let count: i64 = db
+            .conn()
+            .query_row("SELECT COUNT(*) FROM answers", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(count, 1);
+        let (_, _, other_progress) = request(
+            &app,
+            Method::GET,
+            "/api/progress",
+            Some(other_cookie),
+            None,
+            true,
+        )
+        .await;
+        assert_eq!(other_progress["attempts"], 0);
+
+        // Wrong answers enter the error notebook, and unanswered questions count as wrong.
+        let (_, _, second) = request(
+            &app,
+            Method::POST,
+            "/api/practice",
+            Some(cookie),
+            Some(json!({"exam":"toeic","skill":"reading","section":"part5"})),
+            true,
+        )
+        .await;
+        let second_id = second["attempt_id"].as_i64().unwrap();
+        let (_, _, wrong) = request(
+            &app,
+            Method::POST,
+            &format!("/api/practice/{second_id}/submit"),
+            Some(cookie),
+            Some(json!({"answers":{}})),
+            true,
+        )
+        .await;
+        assert_eq!(wrong["correct"], 0);
+        let errors: i64 = db
+            .conn()
+            .query_row(
+                "SELECT COUNT(*) FROM error_log WHERE user_id=1 AND resolved=0",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(errors, 1);
+        let (_, _, resumed) = request(
+            &app,
+            Method::GET,
+            &format!("/api/practice/{second_id}"),
+            Some(cookie),
+            None,
+            true,
+        )
+        .await;
+        assert_eq!(resumed["result"], wrong);
+        assert_eq!(
+            request(
+                &app,
+                Method::POST,
+                "/api/auth/logout",
+                Some(cookie),
+                Some(json!({})),
+                true
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+        assert_eq!(
+            request(&app, Method::GET, "/api/me", Some(cookie), None, true)
+                .await
+                .0,
+            StatusCode::UNAUTHORIZED
+        );
+    }
+
+    #[tokio::test]
+    async fn expired_sessions_and_excessive_auth_requests_are_rejected() {
+        let db = Db::open_in_memory().unwrap();
+        let state =
+            AppState::new(db.clone(), Arc::new(Library::default()), Config::from_env()).unwrap();
+        state
+            .auth_attempts
+            .lock()
+            .unwrap()
+            .insert("127.0.0.1".parse().unwrap(), (Instant::now(), 20));
+        let app = router(state);
+        assert_eq!(
+            request(
+                &app,
+                Method::POST,
+                "/api/auth/login",
+                None,
+                Some(json!({"username":"learner","password":"correct-password"})),
+                true
+            )
+            .await
+            .0,
+            StatusCode::TOO_MANY_REQUESTS
+        );
+        db.conn().execute("INSERT INTO users(username,display_name,password_hash) VALUES('expired','Expired','unused')",[]).unwrap();
+        let token = "a".repeat(64);
+        use sha2::{Digest, Sha256};
+        let hash: String = Sha256::digest(token.as_bytes())
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        db.conn().execute("INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?1,1,'2000-01-01 00:00:00')",[hash]).unwrap();
+        assert_eq!(
+            request(
+                &app,
+                Method::GET,
+                "/api/me",
+                Some(&format!("ee_session={token}")),
+                None,
+                true
+            )
+            .await
+            .0,
+            StatusCode::UNAUTHORIZED
+        );
+    }
+}

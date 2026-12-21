@@ -1,0 +1,512 @@
+{
+  "tasks": [
+    {
+      "id": "toeic-s-rq-001",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_respond_questions",
+      "level": 2,
+      "title": "Commuting preferences",
+      "topic": "transport",
+      "prompt": "Answer the following questions as if an interviewer were speaking to you.",
+      "questions": [
+        "How do you usually travel to work or school?",
+        "What is one advantage of that method?",
+        "What change would make your journey easier?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời trực tiếp; nêu phương tiện cụ thể; đưa lợi ích gắn với trải nghiệm; đề xuất cải thiện khả thi.",
+      "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
+      "useful_language": [
+        "I usually ...",
+        "One advantage is ...",
+        "It would be easier if ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "I usually take the bus because the stop is near my apartment. I can read during the trip instead of looking for parking. A more frequent evening service would make the journey easier when I work late.",
+          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-rq-002",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_respond_questions",
+      "level": 2,
+      "title": "Ordering meals at work",
+      "topic": "food",
+      "prompt": "Answer the following questions as if an interviewer were speaking to you.",
+      "questions": [
+        "How often do you buy lunch near your workplace?",
+        "What do you consider when choosing a lunch place?",
+        "Would you prefer a company cafeteria? Why or why not?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời trực tiếp; trả lời tần suất có số; nêu hai tiêu chí; nêu quan điểm và lý do.",
+      "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
+      "useful_language": [
+        "I usually ...",
+        "One advantage is ...",
+        "It would be easier if ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "I buy lunch nearby twice a week. I look for quick service and fresh vegetables because my break is short. A company cafeteria would be convenient, but I would still like a few choices at different prices.",
+          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-rq-003",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_respond_questions",
+      "level": 2,
+      "title": "Learning a new skill",
+      "topic": "education",
+      "prompt": "Answer the following questions as if an interviewer were speaking to you.",
+      "questions": [
+        "What skill have you learned recently?",
+        "Where did you learn it?",
+        "Would you recommend online lessons for this skill? Why?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời trực tiếp; đặt tên kỹ năng; nêu nguồn học; lý do cụ thể cho khuyến nghị.",
+      "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
+      "useful_language": [
+        "I usually ...",
+        "One advantage is ...",
+        "It would be easier if ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "I recently learned basic spreadsheet formulas. A colleague showed me the first steps, and I practiced with short online lessons. I would recommend online lessons because I can pause and repeat each example until I understand it.",
+          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-rq-004",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_respond_questions",
+      "level": 2,
+      "title": "Shopping for gifts",
+      "topic": "shopping",
+      "prompt": "Answer the following questions as if an interviewer were speaking to you.",
+      "questions": [
+        "Where do you usually buy gifts?",
+        "How do you decide what to choose?",
+        "Is it better to give a practical gift or an experience? Why?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời trực tiếp; xác định địa điểm; mô tả quá trình chọn; so sánh và giới hạn quan điểm.",
+      "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
+      "useful_language": [
+        "I usually ...",
+        "One advantage is ...",
+        "It would be easier if ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "I usually buy gifts at local shops. I think about what the person uses every day, and I keep the receipt in case they need an exchange. I prefer an experience when I know their interests well because it gives us a memory to share.",
+          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-rq-005",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_respond_questions",
+      "level": 2,
+      "title": "Exercise habits",
+      "topic": "wellness",
+      "prompt": "Answer the following questions as if an interviewer were speaking to you.",
+      "questions": [
+        "What physical activity do you enjoy?",
+        "When do you usually do it?",
+        "What could encourage more people in your community to exercise?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời trực tiếp; chọn hoạt động cụ thể; nêu thời điểm; giải pháp có liên hệ địa phương.",
+      "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
+      "useful_language": [
+        "I usually ...",
+        "One advantage is ...",
+        "It would be easier if ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "I enjoy walking in the park near my home. I normally go after dinner, when the paths are quieter. Better lighting and safe crossings would encourage more neighbors to use the park in the evening.",
+          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-rq-006",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_respond_questions",
+      "level": 2,
+      "title": "Using local libraries",
+      "topic": "community",
+      "prompt": "Answer the following questions as if an interviewer were speaking to you.",
+      "questions": [
+        "How often do you visit a library?",
+        "What do you use the library for?",
+        "Which new service should your library offer? Why?"
+      ],
+      "prep_seconds": 0,
+      "response_seconds": 45,
+      "tips_vi": "Trả lời trực tiếp; nói tần suất tự nhiên; nêu hai công dụng; đề xuất dịch vụ và đối tượng hưởng lợi.",
+      "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
+      "useful_language": [
+        "I usually ...",
+        "One advantage is ...",
+        "It would be easier if ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "I visit the library about once a month to borrow books and use a quiet desk. It would be useful to offer short digital-skills workshops because many residents need help with online forms.",
+          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-ri-001",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_respond_info",
+      "level": 2,
+      "title": "Workshop timetable",
+      "topic": "training",
+      "prompt": "Use the information sheet to answer three questions from a caller. Check the dates, times, and conditions carefully.",
+      "data": "STAFF TRAINING DAY — 9 JULY\n9:00 Registration, Lobby\n9:30 Customer communication, Room A, Ms. Lee\n11:00 Data privacy, Room B, Mr. Romero\n12:00 Lunch, Garden Hall\n1:30 Conflict resolution, Room A, Ms. Patel\n3:00 Certificates, Lobby",
+      "questions": [
+        "When does registration begin?",
+        "Who leads the data privacy session?",
+        "Where is the afternoon conflict-resolution session?"
+      ],
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "tips_vi": "Đọc bảng theo hàng và cột; 9:00 is registration, not the first lesson; Mr. Romero is linked to Room B; afternoon session differs from Room B.",
+      "outline_vi": "Nêu đáp án trước, rồi thêm thời gian/địa điểm hoặc điều kiện liên quan.",
+      "useful_language": [
+        "According to the schedule, ...",
+        "The listed price is ...",
+        "You would need to ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Registration begins at nine in the lobby. Mr. Romero leads the data privacy session at eleven in Room B. The conflict-resolution session starts at one thirty in Room A and is led by Ms. Patel.",
+          "comment_vi": "Trả lời đủ ba câu, giữ đúng con số và điều kiện trong bảng."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-ri-002",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_respond_info",
+      "level": 2,
+      "title": "Rail connection information",
+      "topic": "travel",
+      "prompt": "Use the information sheet to answer three questions from a caller. Check the dates, times, and conditions carefully.",
+      "data": "CITY RAIL — FRIDAY\nOakfield 8:10 → Central 8:42, Platform 3\nOakfield 8:40 → Central 9:12, Platform 3\nCentral 9:25 → Airport 9:55, Platform 6\nCentral 10:05 → Airport 10:35, Platform 6\nAirport express fare: $18; local fare: $11",
+      "questions": [
+        "What time does the first Oakfield train leave?",
+        "Which platform is used for airport trains?",
+        "If I reach Central at 9:12, which airport departure can I catch?"
+      ],
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "tips_vi": "Đọc bảng theo hàng và cột; distinguish 8:10 from 8:40; Platform 3 is Oakfield service; allow thirteen minutes for transfer.",
+      "outline_vi": "Nêu đáp án trước, rồi thêm thời gian/địa điểm hoặc điều kiện liên quan.",
+      "useful_language": [
+        "According to the schedule, ...",
+        "The listed price is ...",
+        "You would need to ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "The first listed train leaves Oakfield at eight ten. Airport trains depart from platform six. If you arrive at Central at nine twelve, you can catch the nine twenty-five train to the airport.",
+          "comment_vi": "Trả lời đủ ba câu, giữ đúng con số và điều kiện trong bảng."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-ri-003",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_respond_info",
+      "level": 2,
+      "title": "Conference room booking",
+      "topic": "office",
+      "prompt": "Use the information sheet to answer three questions from a caller. Check the dates, times, and conditions carefully.",
+      "data": "MEETING ROOMS — THURSDAY 18 MAY\nMaple: 9:00–11:00 Finance review; capacity 12\nCedar: 9:00–12:00 Hiring interviews; capacity 6\nMaple: 11:30–2:00 Available\nCedar: 1:00–3:00 Available\nProjector: Maple only\nVideo conference equipment: Cedar only",
+      "questions": [
+        "Which room is free at 11:30?",
+        "Which room has video conference equipment?",
+        "Where could eight people meet at noon with a projector?"
+      ],
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "tips_vi": "Đọc bảng theo hàng và cột; Cedar is booked until noon; video equipment is not the projector; check both capacity and free period.",
+      "outline_vi": "Nêu đáp án trước, rồi thêm thời gian/địa điểm hoặc điều kiện liên quan.",
+      "useful_language": [
+        "According to the schedule, ...",
+        "The listed price is ...",
+        "You would need to ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Maple is available from eleven thirty. Cedar has the video conference equipment. Eight people who need a projector can use Maple at noon, because it seats twelve and is free then.",
+          "comment_vi": "Trả lời đủ ba câu, giữ đúng con số và điều kiện trong bảng."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-ri-004",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_respond_info",
+      "level": 2,
+      "title": "Fitness center classes",
+      "topic": "wellness",
+      "prompt": "Use the information sheet to answer three questions from a caller. Check the dates, times, and conditions carefully.",
+      "data": "HARBOR FITNESS — SUMMER\nMonday 7:00 a.m. Stretching, Studio 1, $8\nTuesday 6:00 p.m. Indoor cycling, Studio 2, $12\nWednesday 5:30 p.m. Beginner yoga, Studio 1, $10\nSaturday 10:00 a.m. Family swim, Pool, $14 per pair\nRegistration closes one day before each class.",
+      "questions": [
+        "Which class is offered on Wednesday?",
+        "How much does indoor cycling cost?",
+        "When must I register for Saturday family swim?"
+      ],
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "tips_vi": "Đọc bảng theo hàng và cột; Wednesday is yoga, not cycling; $14 is the family-swim pair price; Friday is the day before Saturday.",
+      "outline_vi": "Nêu đáp án trước, rồi thêm thời gian/địa điểm hoặc điều kiện liên quan.",
+      "useful_language": [
+        "According to the schedule, ...",
+        "The listed price is ...",
+        "You would need to ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Beginner yoga is on Wednesday at five thirty in Studio One. Indoor cycling costs twelve dollars. For the Saturday family swim, you must register by Friday, one day before the class.",
+          "comment_vi": "Trả lời đủ ba câu, giữ đúng con số và điều kiện trong bảng."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-ri-005",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_respond_info",
+      "level": 2,
+      "title": "Delivery service options",
+      "topic": "logistics",
+      "prompt": "Use the information sheet to answer three questions from a caller. Check the dates, times, and conditions carefully.",
+      "data": "CITY COURIER — BUSINESS RATES\nSame-day city delivery: order by 11:00 a.m., $24, arrives by 6:00 p.m.\nNext-day city delivery: order by 4:00 p.m., $12, arrives by 5:00 p.m. next business day.\nWeekend delivery: Saturday only, $32, order by Thursday 3:00 p.m.\nParcels over 10 kg: add $6.",
+      "questions": [
+        "How much is next-day city delivery for a parcel under ten kilograms?",
+        "What is the same-day order deadline?",
+        "When must a Saturday delivery be booked?"
+      ],
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "tips_vi": "Đọc bảng theo hàng và cột; $6 surcharge applies only over 10 kg; 11:00 is order cut-off, 6:00 is arrival; Thursday deadline differs from Saturday service day.",
+      "outline_vi": "Nêu đáp án trước, rồi thêm thời gian/địa điểm hoặc điều kiện liên quan.",
+      "useful_language": [
+        "According to the schedule, ...",
+        "The listed price is ...",
+        "You would need to ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Next-day city delivery is twelve dollars for a parcel under ten kilograms. Same-day orders must be placed by eleven in the morning. Saturday delivery must be booked by three on Thursday afternoon.",
+          "comment_vi": "Trả lời đủ ba câu, giữ đúng con số và điều kiện trong bảng."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-op-001",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_opinion",
+      "level": 3,
+      "title": "Four-day workweek",
+      "topic": "work",
+      "prompt": "Some companies are considering a four-day workweek with the same total weekly hours. Do you think this is a good idea? Give reasons and examples.",
+      "prep_seconds": 45,
+      "response_seconds": 60,
+      "tips_vi": "Chọn lập trường; nêu hai lý do khác nhau và một ví dụ; kết lại quan điểm. Tránh liệt kê mà không giải thích.",
+      "outline_vi": "Opinion → reason 1 + example → reason 2 / limitation → conclusion.",
+      "useful_language": [
+        "I would choose ... because ...",
+        "For example, ...",
+        "However, ...",
+        "For these reasons, ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 4",
+          "text": "A four-day week could help employees manage appointments and family responsibilities, but I would not support simply fitting forty hours into four very long days. Fatigue may reduce the quality of work, especially in customer support. A better trial would shorten the week while measuring output and customer wait times. For example, teams could alternate their days off so service remains available.",
+          "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-op-002",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_opinion",
+      "level": 3,
+      "title": "Community green space",
+      "topic": "community",
+      "prompt": "Should a city use an empty downtown lot for a public park or for additional parking? Explain your choice.",
+      "prep_seconds": 45,
+      "response_seconds": 60,
+      "tips_vi": "Chọn lập trường; nêu hai lý do khác nhau và một ví dụ; kết lại quan điểm. Tránh liệt kê mà không giải thích.",
+      "outline_vi": "Opinion → reason 1 + example → reason 2 / limitation → conclusion.",
+      "useful_language": [
+        "I would choose ... because ...",
+        "For example, ...",
+        "However, ...",
+        "For these reasons, ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 4",
+          "text": "I would choose a public park. Downtown residents often have limited outdoor space, and a small park gives them a place to rest or exercise. More parking might attract additional cars to already crowded streets. The city could include trees for shade and benches that older residents can use. I understand that drivers need access, so I would also improve nearby bus connections.",
+          "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-op-003",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_opinion",
+      "level": 3,
+      "title": "Employee training",
+      "topic": "work",
+      "prompt": "Is it better for a company to train its current employees or hire people who already have the required skills? Give reasons.",
+      "prep_seconds": 45,
+      "response_seconds": 60,
+      "tips_vi": "Chọn lập trường; nêu hai lý do khác nhau và một ví dụ; kết lại quan điểm. Tránh liệt kê mà không giải thích.",
+      "outline_vi": "Opinion → reason 1 + example → reason 2 / limitation → conclusion.",
+      "useful_language": [
+        "I would choose ... because ...",
+        "For example, ...",
+        "However, ...",
+        "For these reasons, ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 4",
+          "text": "I would first train current employees when the skills can be learned within a reasonable time. They already understand the company and its customers, so training can improve performance without a long adjustment period. For instance, a sales assistant may learn a new inventory system in a few weeks. For a highly specialized role, however, hiring an expert may be necessary while the team learns from that person.",
+          "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-op-004",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_opinion",
+      "level": 3,
+      "title": "Digital receipts",
+      "topic": "shopping",
+      "prompt": "Should stores provide digital receipts by default instead of printed ones? Explain your opinion.",
+      "prep_seconds": 45,
+      "response_seconds": 60,
+      "tips_vi": "Chọn lập trường; nêu hai lý do khác nhau và một ví dụ; kết lại quan điểm. Tránh liệt kê mà không giải thích.",
+      "outline_vi": "Opinion → reason 1 + example → reason 2 / limitation → conclusion.",
+      "useful_language": [
+        "I would choose ... because ...",
+        "For example, ...",
+        "However, ...",
+        "For these reasons, ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 4",
+          "text": "Digital receipts are useful because customers can find them later and stores use less paper. I would support offering them by default, provided shoppers can still request a printed copy. Some people do not have reliable internet access or do not want to give an email address for a small purchase. A simple choice at the register would protect privacy and make the new system practical for everyone.",
+          "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-op-005",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_opinion",
+      "level": 3,
+      "title": "Tourist information",
+      "topic": "travel",
+      "prompt": "Which is more helpful for visitors to a new city: a mobile travel app or a staffed information center? Explain your choice.",
+      "prep_seconds": 45,
+      "response_seconds": 60,
+      "tips_vi": "Chọn lập trường; nêu hai lý do khác nhau và một ví dụ; kết lại quan điểm. Tránh liệt kê mà không giải thích.",
+      "outline_vi": "Opinion → reason 1 + example → reason 2 / limitation → conclusion.",
+      "useful_language": [
+        "I would choose ... because ...",
+        "For example, ...",
+        "However, ...",
+        "For these reasons, ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 4",
+          "text": "A staffed information center is more helpful for visitors who have just arrived. Staff can answer unusual questions, such as whether a route is accessible with a wheelchair, and can correct outdated online information. An app is convenient after the first conversation because it works at any hour. If the city must choose one main investment, I would fund trained staff and provide a small digital map as a supplement.",
+          "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
+        }
+      ]
+    },
+    {
+      "id": "toeic-s-op-006",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_opinion",
+      "level": 3,
+      "title": "Office communication",
+      "topic": "office",
+      "prompt": "Should most project updates be shared in meetings or in written messages? Give reasons for your preference.",
+      "prep_seconds": 45,
+      "response_seconds": 60,
+      "tips_vi": "Chọn lập trường; nêu hai lý do khác nhau và một ví dụ; kết lại quan điểm. Tránh liệt kê mà không giải thích.",
+      "outline_vi": "Opinion → reason 1 + example → reason 2 / limitation → conclusion.",
+      "useful_language": [
+        "I would choose ... because ...",
+        "For example, ...",
+        "However, ...",
+        "For these reasons, ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 4",
+          "text": "I prefer written updates for routine progress. Colleagues in different time zones can read them when convenient, and the details remain available later. For example, a weekly note can list completed tasks, delays, and decisions. Meetings are still valuable when people need to solve a disagreement or make a complex choice together. Using each format for its strongest purpose would save time.",
+          "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
+        }
+      ]
+    }
+  ]
+}

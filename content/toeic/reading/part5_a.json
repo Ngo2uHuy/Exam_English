@@ -1,0 +1,1204 @@
+{
+ "items": [
+  {
+   "id": "toeic-r-p5-001",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 1,
+   "title": "Word form – adverb",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The new employees were ------ welcomed by the department manager on their first day.",
+     "options": [
+      "warm",
+      "warmth",
+      "warmly",
+      "warmer"
+     ],
+     "option_labels": null,
+     "answer": "C",
+     "word_limit": null,
+     "explanation_vi": "Đáp án C (warmly). Chỗ trống nằm giữa trợ động từ 'were' và phân từ 'welcomed' nên cần trạng từ bổ nghĩa cho động từ: warmly. 'warm' là tính từ/động từ, 'warmth' là danh từ, 'warmer' là dạng so sánh hơn nên đều sai vị trí.",
+     "evidence": "",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "Học viên hay chọn tính từ 'warm' vì nghĩ 'chào đón ấm áp' đi với tính từ; nhưng từ bổ nghĩa cho động từ phải là trạng từ (-ly)."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "warmly",
+     "meaning_vi": "một cách nồng nhiệt"
+    },
+    {
+     "word": "welcome",
+     "meaning_vi": "chào đón"
+    },
+    {
+     "word": "department",
+     "meaning_vi": "phòng ban"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-002",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Word form – noun",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Ms. Tanaka submitted her ------ from the finance team yesterday afternoon.",
+     "options": [
+      "resignation",
+      "resign",
+      "resigned",
+      "resigning"
+     ],
+     "option_labels": null,
+     "answer": "A",
+     "word_limit": null,
+     "explanation_vi": "Đáp án A (resignation). Sau tính từ sở hữu 'her' cần một danh từ làm tân ngữ của 'submitted': resignation (đơn từ chức). 'resign' là động từ, 'resigned' và 'resigning' là dạng động từ/tính từ nên không đứng được sau 'her' để làm tân ngữ.",
+     "evidence": "",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "Thấy 'from the finance team' nên nhiều bạn chọn động từ 'resign'; cần nhớ sau sở hữu cách (her, his, the) phải là danh từ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "resignation",
+     "meaning_vi": "đơn/việc từ chức"
+    },
+    {
+     "word": "submit",
+     "meaning_vi": "nộp"
+    },
+    {
+     "word": "finance",
+     "meaning_vi": "tài chính"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-003",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Vocabulary – verb collocation",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Please ------ your timesheet to the payroll office by noon on Friday.",
+     "options": [
+      "admit",
+      "permit",
+      "commit",
+      "submit"
+     ],
+     "option_labels": null,
+     "answer": "D",
+     "word_limit": null,
+     "explanation_vi": "Đáp án D (submit). 'submit something to somebody' = nộp cái gì cho ai, hợp với 'timesheet' và 'to the payroll office'. 'admit' (thừa nhận/cho vào), 'permit' (cho phép), 'commit' (cam kết) không đi với tân ngữ 'timesheet' theo nghĩa này.",
+     "evidence": "",
+     "skill_tag": "collocation",
+     "trap_vi": "'admit', 'permit', 'commit' có đuôi -mit giống 'submit' nên dễ nhầm do hình thức."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "submit",
+     "meaning_vi": "nộp"
+    },
+    {
+     "word": "timesheet",
+     "meaning_vi": "bảng chấm công"
+    },
+    {
+     "word": "payroll",
+     "meaning_vi": "bảng lương"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-004",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Preposition – between … and",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The maintenance crew will be on site ------ 8 a.m. and noon on Saturday.",
+     "options": [
+      "among",
+      "between",
+      "during",
+      "within"
+     ],
+     "option_labels": null,
+     "answer": "B",
+     "word_limit": null,
+     "explanation_vi": "Đáp án B (between). Cấu trúc 'between X and Y' chỉ khoảng thời gian từ X đến Y. 'among' dùng với từ ba đối tượng trở lên, 'during' đi với một danh từ chỉ khoảng thời gian, 'within' đi với một khoảng thời gian (within two days), không đi với 'and'.",
+     "evidence": "",
+     "skill_tag": "grammar_preposition",
+     "trap_vi": "Thấy 'and' mà không nhớ cặp 'between … and' nên chọn 'during' vì nghĩa 'trong lúc'."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "maintenance",
+     "meaning_vi": "bảo trì"
+    },
+    {
+     "word": "crew",
+     "meaning_vi": "đội"
+    },
+    {
+     "word": "on site",
+     "meaning_vi": "tại chỗ"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-005",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Conjunction – although vs despite",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "------ the supplier raised its prices, Hartley Foods decided to renew the contract.",
+     "options": [
+      "Despite",
+      "Although",
+      "Nevertheless",
+      "Instead"
+     ],
+     "option_labels": null,
+     "answer": "B",
+     "word_limit": null,
+     "explanation_vi": "Đáp án B (Although). Sau chỗ trống là một mệnh đề đầy đủ (the supplier raised its prices) nên cần liên từ phụ thuộc chỉ nhượng bộ: Although. 'Despite' đi với danh từ/V-ing, 'Nevertheless' là trạng từ liên kết đứng giữa hai câu, 'Instead' là trạng từ nghĩa 'thay vào đó'.",
+     "evidence": "",
+     "skill_tag": "grammar_conjunction",
+     "trap_vi": "Despite và Although cùng nghĩa 'mặc dù' nhưng Despite chỉ đi với cụm danh từ, rất hay bị chọn nhầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "raise prices",
+     "meaning_vi": "tăng giá"
+    },
+    {
+     "word": "renew",
+     "meaning_vi": "gia hạn"
+    },
+    {
+     "word": "supplier",
+     "meaning_vi": "nhà cung cấp"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-006",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Tense – future perfect",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "By the time the auditors arrive next week, the accounting team ------ all the quarterly records.",
+     "options": [
+      "completed",
+      "has completed",
+      "was completing",
+      "will have completed"
+     ],
+     "option_labels": null,
+     "answer": "D",
+     "word_limit": null,
+     "explanation_vi": "Đáp án D (will have completed). Cụm 'By the time + hiện tại đơn (arrive) next week' báo hiệu một hành động sẽ hoàn tất trước một mốc tương lai, nên dùng tương lai hoàn thành: will have completed. Quá khứ đơn, hiện tại hoàn thành và quá khứ tiếp diễn không hợp với 'next week'.",
+     "evidence": "",
+     "skill_tag": "grammar_tense",
+     "trap_vi": "Thấy động từ 'arrive' ở hiện tại nên chọn 'has completed'; cần nhớ 'by the time' + mốc tương lai thì mệnh đề chính dùng future perfect."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "auditor",
+     "meaning_vi": "kiểm toán viên"
+    },
+    {
+     "word": "quarterly",
+     "meaning_vi": "hằng quý"
+    },
+    {
+     "word": "records",
+     "meaning_vi": "hồ sơ"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-007",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Pronoun – reflexive",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Mr. Okafor asked the interns to introduce ------ to the staff in the sales department.",
+     "options": [
+      "themselves",
+      "them",
+      "their",
+      "theirs"
+     ],
+     "option_labels": null,
+     "answer": "A",
+     "word_limit": null,
+     "explanation_vi": "Đáp án A (themselves). Chủ ngữ của hành động 'introduce' là 'the interns' và chính họ cũng là tân ngữ, nên dùng đại từ phản thân: themselves. 'them' chỉ những người khác, 'their' là tính từ sở hữu, 'theirs' là đại từ sở hữu, đều không làm tân ngữ phản thân được.",
+     "evidence": "",
+     "skill_tag": "grammar_pronoun",
+     "trap_vi": "Học viên hay chọn 'them' vì dịch 'giới thiệu họ'; khi chủ thể và đối tượng là một thì phải dùng -self/-selves."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "introduce",
+     "meaning_vi": "giới thiệu"
+    },
+    {
+     "word": "intern",
+     "meaning_vi": "thực tập sinh"
+    },
+    {
+     "word": "staff",
+     "meaning_vi": "nhân viên"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-008",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Comparison – comparative",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The Delano 5 printer is ------ than any other model in its price range.",
+     "options": [
+      "most durable",
+      "durably",
+      "more durable",
+      "as durable"
+     ],
+     "option_labels": null,
+     "answer": "C",
+     "word_limit": null,
+     "explanation_vi": "Đáp án C (more durable). Từ 'than' báo hiệu so sánh hơn nên cần tính từ dạng so sánh: more durable. 'most durable' là so sánh nhất (cần 'the'), 'durably' là trạng từ, 'as durable' phải đi với 'as' chứ không phải 'than'.",
+     "evidence": "",
+     "skill_tag": "grammar_comparison",
+     "trap_vi": "Nhầm giữa so sánh hơn và so sánh nhất vì 'any other' mang nghĩa 'nhất'."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "durable",
+     "meaning_vi": "bền"
+    },
+    {
+     "word": "model",
+     "meaning_vi": "mẫu"
+    },
+    {
+     "word": "price range",
+     "meaning_vi": "tầm giá"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-009",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Word form – adjective",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Employees who attend the workshop will gain ------ knowledge of the new inventory software.",
+     "options": [
+      "practically",
+      "practice",
+      "practical",
+      "practiced"
+     ],
+     "option_labels": null,
+     "answer": "C",
+     "word_limit": null,
+     "explanation_vi": "Đáp án C (practical). Trước danh từ 'knowledge' cần một tính từ: practical (thực tế, thiết thực). 'practically' là trạng từ, 'practice' là danh từ/động từ, 'practiced' nghĩa 'lão luyện' và không hợp với 'knowledge'.",
+     "evidence": "",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "Do 'practice' xuất hiện thường xuyên nên dễ chọn nhầm danh từ ghép 'practice knowledge'."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "practical",
+     "meaning_vi": "thực tế"
+    },
+    {
+     "word": "inventory",
+     "meaning_vi": "hàng tồn kho"
+    },
+    {
+     "word": "workshop",
+     "meaning_vi": "buổi tập huấn"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-010",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Word form – noun",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The company's ------ to environmental standards has attracted several new investors.",
+     "options": [
+      "commitment",
+      "committed",
+      "commit",
+      "committing"
+     ],
+     "option_labels": null,
+     "answer": "A",
+     "word_limit": null,
+     "explanation_vi": "Đáp án A (commitment). Sau sở hữu cách 'company's' cần danh từ làm chủ ngữ, và 'commitment to' là cụm cố định. 'committed' (tính từ/quá khứ), 'commit' (động từ), 'committing' (V-ing) không làm chủ ngữ ở vị trí này.",
+     "evidence": "",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "Cụm 'be committed to' quen thuộc khiến người học chọn 'committed', bỏ qua việc cần danh từ sau sở hữu cách."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "commitment",
+     "meaning_vi": "sự cam kết"
+    },
+    {
+     "word": "investor",
+     "meaning_vi": "nhà đầu tư"
+    },
+    {
+     "word": "standard",
+     "meaning_vi": "tiêu chuẩn"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-011",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Vocabulary – delay",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Because of the heavy snow, the shipment of replacement parts was ------ by two days.",
+     "options": [
+      "resumed",
+      "retained",
+      "prevented",
+      "delayed"
+     ],
+     "option_labels": null,
+     "answer": "D",
+     "word_limit": null,
+     "explanation_vi": "Đáp án D (delayed). 'was delayed by two days' = bị chậm hai ngày, hợp nghĩa với lý do tuyết dày. 'resumed' (tiếp tục lại), 'retained' (giữ lại), 'prevented' (ngăn cản) không đi với 'by two days' theo nghĩa bị trễ.",
+     "evidence": "",
+     "skill_tag": "vocabulary_in_context",
+     "trap_vi": "'prevented' gợi nghĩa tiêu cực do tuyết nhưng 'prevent' cần tân ngữ và giới từ 'from'."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "shipment",
+     "meaning_vi": "lô hàng"
+    },
+    {
+     "word": "replacement",
+     "meaning_vi": "thay thế"
+    },
+    {
+     "word": "delay",
+     "meaning_vi": "làm chậm"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-012",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Preposition – experience in",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Applicants must have at least three years of experience ------ project management.",
+     "options": [
+      "on",
+      "in",
+      "for",
+      "at"
+     ],
+     "option_labels": null,
+     "answer": "B",
+     "word_limit": null,
+     "explanation_vi": "Đáp án B (in). Cụm cố định 'experience in + lĩnh vực' (experience in project management). 'on', 'for', 'at' không tạo thành cụm này.",
+     "evidence": "",
+     "skill_tag": "grammar_preposition",
+     "trap_vi": "Tiếng Việt nói 'kinh nghiệm về/trong' nên nhiều bạn chọn 'on' do dịch 'về'."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "applicant",
+     "meaning_vi": "ứng viên"
+    },
+    {
+     "word": "experience",
+     "meaning_vi": "kinh nghiệm"
+    },
+    {
+     "word": "project management",
+     "meaning_vi": "quản lý dự án"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-013",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Word form – verb after 'to'",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The board is pleased to ------ that Ms. Ruiz will become the new chief financial officer.",
+     "options": [
+      "announcement",
+      "announce",
+      "announcing",
+      "announced"
+     ],
+     "option_labels": null,
+     "answer": "B",
+     "word_limit": null,
+     "explanation_vi": "Đáp án B (announce). Sau 'to' trong 'be pleased to' cần động từ nguyên mẫu: announce. 'announcement' là danh từ, 'announcing' là V-ing, 'announced' là quá khứ nên không đứng sau 'to' ở cấu trúc này.",
+     "evidence": "",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "Thấy 'that' sau chỗ trống mà nghĩ cần danh từ 'announcement'; nhưng 'to' đứng trước thì phải là động từ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "announce",
+     "meaning_vi": "thông báo"
+    },
+    {
+     "word": "board",
+     "meaning_vi": "hội đồng quản trị"
+    },
+    {
+     "word": "chief financial officer",
+     "meaning_vi": "giám đốc tài chính"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-014",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Conjunction – if",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Please call the help desk ------ you have trouble logging in to the network.",
+     "options": [
+      "during",
+      "whereas",
+      "otherwise",
+      "if"
+     ],
+     "option_labels": null,
+     "answer": "D",
+     "word_limit": null,
+     "explanation_vi": "Đáp án D (if). Chỗ trống nối mệnh đề điều kiện 'you have trouble…' với mệnh lệnh phía trước: if (nếu). 'during' là giới từ (cần danh từ), 'whereas' chỉ sự đối lập, 'otherwise' là trạng từ nghĩa 'nếu không thì'.",
+     "evidence": "",
+     "skill_tag": "grammar_conjunction",
+     "trap_vi": "'otherwise' hay bị chọn vì gắn với ý điều kiện, nhưng nó không nối được hai mệnh đề trong một câu như liên từ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "help desk",
+     "meaning_vi": "bộ phận hỗ trợ"
+    },
+    {
+     "word": "trouble",
+     "meaning_vi": "rắc rối"
+    },
+    {
+     "word": "network",
+     "meaning_vi": "mạng"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-015",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 4,
+   "title": "Vocabulary – collocation",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The consultant recommended that the firm ------ its supply chain to cut shipping costs.",
+     "options": [
+      "streamline",
+      "attend",
+      "pursue",
+      "reside"
+     ],
+     "option_labels": null,
+     "answer": "A",
+     "word_limit": null,
+     "explanation_vi": "Đáp án A (streamline). Cụm 'streamline the supply chain' = tinh gọn chuỗi cung ứng, hợp với mục đích cắt giảm chi phí. 'attend' (tham dự), 'pursue' (theo đuổi), 'reside' (cư trú, nội động từ) không đi với tân ngữ 'supply chain'. Động từ nguyên mẫu đúng vì 'recommend that + S + V (bare)'.",
+     "evidence": "",
+     "skill_tag": "collocation",
+     "trap_vi": "'pursue' nghe có vẻ 'theo đuổi mục tiêu' nhưng không phải collocation với 'supply chain'."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "streamline",
+     "meaning_vi": "tinh giản"
+    },
+    {
+     "word": "supply chain",
+     "meaning_vi": "chuỗi cung ứng"
+    },
+    {
+     "word": "consultant",
+     "meaning_vi": "chuyên gia tư vấn"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-016",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Word form – adverb",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Sales of the company's organic line have grown ------ over the past three quarters.",
+     "options": [
+      "steady",
+      "steadiness",
+      "steadily",
+      "steadied"
+     ],
+     "option_labels": null,
+     "answer": "C",
+     "word_limit": null,
+     "explanation_vi": "Đáp án C (steadily). Sau động từ 'have grown' (đã đủ nghĩa) cần trạng từ chỉ cách thức: steadily (đều đặn). 'steady' là tính từ, 'steadiness' là danh từ, 'steadied' là quá khứ của động từ 'steady'.",
+     "evidence": "",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "'grow' có thể đi với tính từ khi nghĩa 'trở nên' (grow old), nên dễ chọn 'steady'; ở đây nghĩa là 'tăng trưởng' nên cần trạng từ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "steadily",
+     "meaning_vi": "đều đặn"
+    },
+    {
+     "word": "organic",
+     "meaning_vi": "hữu cơ"
+    },
+    {
+     "word": "quarter",
+     "meaning_vi": "quý"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-017",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 4,
+   "title": "Relative clause – whose",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Applicants ------ résumés are received after the deadline will not be considered.",
+     "options": [
+      "who",
+      "which",
+      "whose",
+      "their"
+     ],
+     "option_labels": null,
+     "answer": "C",
+     "word_limit": null,
+     "explanation_vi": "Đáp án C (whose). Chỗ trống nối danh từ 'Applicants' với danh từ 'résumés' (sở hữu), nên cần đại từ quan hệ sở hữu: whose. 'who' thiếu nghĩa sở hữu, 'which' dùng cho vật, 'their' không làm đại từ quan hệ.",
+     "evidence": "",
+     "skill_tag": "grammar_relative_clause",
+     "trap_vi": "Học viên chọn 'who' vì 'Applicants' là người, quên rằng quan hệ sở hữu cần 'whose'."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "résumé",
+     "meaning_vi": "sơ yếu lý lịch"
+    },
+    {
+     "word": "deadline",
+     "meaning_vi": "hạn chót"
+    },
+    {
+     "word": "consider",
+     "meaning_vi": "xem xét"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-018",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 4,
+   "title": "Voice – passive",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The revised safety guidelines ------ to all staff members by e-mail last Monday.",
+     "options": [
+      "were distributed",
+      "distributed",
+      "distributing",
+      "are distributing"
+     ],
+     "option_labels": null,
+     "answer": "A",
+     "word_limit": null,
+     "explanation_vi": "Đáp án A (were distributed). Chủ ngữ 'guidelines' là vật bị phân phát, có 'by e-mail' và 'last Monday' (quá khứ) nên dùng bị động quá khứ: were distributed. 'distributed' đơn thuần là chủ động, 'distributing' thiếu trợ động từ, 'are distributing' sai thì và thể.",
+     "evidence": "",
+     "skill_tag": "grammar_tense",
+     "trap_vi": "Đề hay gài 'distributed' vì có dạng giống quá khứ phân từ nhưng thiếu 'were'."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "guidelines",
+     "meaning_vi": "hướng dẫn"
+    },
+    {
+     "word": "revised",
+     "meaning_vi": "được sửa đổi"
+    },
+    {
+     "word": "distribute",
+     "meaning_vi": "phân phát"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-019",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 4,
+   "title": "Word form – adjective",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Mr. Chen's ------ approach to budgeting helped the department save nearly 15 percent.",
+     "options": [
+      "discipline",
+      "disciplinarily",
+      "disciplining",
+      "disciplined"
+     ],
+     "option_labels": null,
+     "answer": "D",
+     "word_limit": null,
+     "explanation_vi": "Đáp án D (disciplined). Trước danh từ 'approach' cần tính từ: disciplined (có kỷ luật, nghiêm túc). 'discipline' là danh từ, 'disciplinarily' là trạng từ, 'disciplining' là V-ing không hợp nghĩa.",
+     "evidence": "",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "Danh từ 'discipline' có thể bổ nghĩa như danh từ ghép nhưng không tự nhiên ở đây, dễ gây phân vân."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "disciplined",
+     "meaning_vi": "có kỷ luật"
+    },
+    {
+     "word": "approach",
+     "meaning_vi": "cách tiếp cận"
+    },
+    {
+     "word": "budgeting",
+     "meaning_vi": "lập ngân sách"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-020",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Vocabulary – adjective",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The hotel offers ------ rates to guests who book more than a month in advance.",
+     "options": [
+      "conducted",
+      "reduced",
+      "assembled",
+      "reserved"
+     ],
+     "option_labels": null,
+     "answer": "B",
+     "word_limit": null,
+     "explanation_vi": "Đáp án B (reduced). 'reduced rates' = giá ưu đãi/giảm, hợp ngữ cảnh đặt trước. 'conducted' (được tiến hành), 'assembled' (được lắp ráp/tập hợp), 'reserved' (được đặt trước) không kết hợp với 'rates' để chỉ giá.",
+     "evidence": "",
+     "skill_tag": "collocation",
+     "trap_vi": "'reserved' liên quan tới 'book' nên dễ chọn nhầm, nhưng 'reserved rates' không phải cụm tự nhiên."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "rate",
+     "meaning_vi": "giá"
+    },
+    {
+     "word": "in advance",
+     "meaning_vi": "trước"
+    },
+    {
+     "word": "offer",
+     "meaning_vi": "đưa ra"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-021",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Pronoun – possessive adjective",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Employees who forget ------ badges must ask the security officer for a temporary pass.",
+     "options": [
+      "them",
+      "their",
+      "they",
+      "theirs"
+     ],
+     "option_labels": null,
+     "answer": "B",
+     "word_limit": null,
+     "explanation_vi": "Đáp án B (their). Trước danh từ 'badges' cần tính từ sở hữu: their. 'them' là tân ngữ, 'they' là chủ ngữ, 'theirs' là đại từ sở hữu (không đi kèm danh từ).",
+     "evidence": "",
+     "skill_tag": "grammar_pronoun",
+     "trap_vi": "Dễ chọn 'them' vì sau 'forget' thường là tân ngữ, nhưng ở đây còn có danh từ 'badges' cần tính từ sở hữu."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "badge",
+     "meaning_vi": "thẻ nhân viên"
+    },
+    {
+     "word": "temporary",
+     "meaning_vi": "tạm thời"
+    },
+    {
+     "word": "security officer",
+     "meaning_vi": "nhân viên an ninh"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-022",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 4,
+   "title": "Agreement – 'the number of'",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The number of applicants for the sales positions ------ increased since the ad was posted.",
+     "options": [
+      "have",
+      "are",
+      "were",
+      "has"
+     ],
+     "option_labels": null,
+     "answer": "D",
+     "word_limit": null,
+     "explanation_vi": "Đáp án D (has). 'The number of + danh từ số nhiều' là chủ ngữ số ít (số lượng), nên động từ số ít: has increased (hiện tại hoàn thành vì có 'since'). 'have' sai chia số; 'are/were' không tạo được thì hoàn thành.",
+     "evidence": "",
+     "skill_tag": "grammar_agreement",
+     "trap_vi": "Thấy 'applicants' (số nhiều) ngay trước động từ nên chọn 'have'; nhưng chủ ngữ chính là 'the number'."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "applicant",
+     "meaning_vi": "ứng viên"
+    },
+    {
+     "word": "post an ad",
+     "meaning_vi": "đăng tin"
+    },
+    {
+     "word": "increase",
+     "meaning_vi": "tăng"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-023",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Word form – noun (person)",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Ms. Garcia will serve as the ------ for the Marketing Department's trade show booth.",
+     "options": [
+      "coordinator",
+      "coordinate",
+      "coordination",
+      "coordinated"
+     ],
+     "option_labels": null,
+     "answer": "A",
+     "word_limit": null,
+     "explanation_vi": "Đáp án A (coordinator). Sau 'the' cần danh từ, và 'serve as' đi với danh từ chỉ chức danh/người: coordinator. 'coordination' là danh từ chỉ sự điều phối (không chỉ người), 'coordinate' là động từ, 'coordinated' là quá khứ/tính từ.",
+     "evidence": "",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "'coordination' cũng là danh từ nên dễ chọn, nhưng 'serve as' đòi hỏi danh từ chỉ người giữ vai trò."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "coordinator",
+     "meaning_vi": "điều phối viên"
+    },
+    {
+     "word": "serve as",
+     "meaning_vi": "đảm nhiệm vai trò"
+    },
+    {
+     "word": "booth",
+     "meaning_vi": "gian hàng"
+    }
+   ]
+  },
+  {
+   "id": "toeic-r-p5-024",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 4,
+   "title": "Conjunction – until",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "------ the merger is approved by regulators, the two firms will continue to operate separately.",
+     "options": [
+      "Besides",
+      "Despite",
+      "Until",
+      "Regarding"
+     ],
+     "option_labels": null,
+     "answer": "C",
+     "word_limit": null,
+     "explanation_vi": "Đáp án C (Until). Chỗ trống nối mệnh đề 'the merger is approved…' nên cần liên từ: Until (cho đến khi). 'Besides', 'Despite' và 'Regarding' đều là giới từ, không đi với một mệnh đề đầy đủ.",
+     "evidence": "",
+     "skill_tag": "grammar_conjunction",
+     "trap_vi": "Ba phương án sai đều là giới từ; người học thường bỏ qua việc kiểm tra sau chỗ trống là mệnh đề hay cụm danh từ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "merger",
+     "meaning_vi": "sáp nhập"
+    },
+    {
+     "word": "regulator",
+     "meaning_vi": "cơ quan quản lý"
+    },
+    {
+     "word": "operate",
+     "meaning_vi": "hoạt động"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,596 @@
+{
+  "items": [
+    {
+      "id": "toeic-r-p7-m01",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_multi",
+      "level": 3,
+      "title": "Conference registration and reply",
+      "topic": "events",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "Event page: The Regional Design Forum takes place on 14 June at the Civic Center. Morning talks begin at 9:00. The optional materials workshop starts at 2:00 and requires a separate reservation because only 24 places are available. Standard admission costs $60; students pay $25 with a current ID. A vegetarian lunch may be ordered by 7 June. Registration closes on 10 June. The bus stop outside the north entrance is served by routes 5 and 8."
+        },
+        {
+          "label": "Text 2",
+          "text": "Email from Sofia to Amir, 5 June: I registered for the forum using my student ID and booked the afternoon workshop. The confirmation lists a regular ticket, though, and charges me $60 instead of $25. Could you ask the organizer to correct it? I also selected a vegetarian lunch, but I do not see that on the receipt. I will arrive by route 8 around 8:30."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What has Sofia already reserved?",
+          "options": [
+            "A parking space",
+            "The materials workshop",
+            "A hotel room",
+            "A morning tour"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “booked the afternoon workshop”. A sai: không nhắc đặt chỗ xe C sai: không nhắc khách sạn D sai: chương trình sáng là talks, không có tour",
+          "evidence": "booked the afternoon workshop",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "How much should Sofia pay for admission?",
+          "options": [
+            "$25",
+            "$35",
+            "$60",
+            "$85"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “students pay $25 with a current ID”. B sai: $35 không có trong bảng giá C sai: $60 là giá thường bị tính nhầm D sai: $85 không được nêu",
+          "evidence": "students pay $25 with a current ID",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "Which issue should Amir raise in addition to the ticket price?",
+          "options": [
+            "The lunch selection is missing",
+            "The bus route is canceled",
+            "The workshop has no seats",
+            "The north entrance is closed"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “I also selected a vegetarian lunch, but I do not see that on the receipt.”. B sai: route 8 vẫn được liệt kê C sai: Sofia đã đặt workshop D sai: không nói đóng cửa bắc",
+          "evidence": "I also selected a vegetarian lunch, but I do not see that on the receipt.",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "On what date does forum registration close?",
+          "options": [
+            "5 June",
+            "7 June",
+            "10 June",
+            "14 June"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “Registration closes on 10 June.”. A sai: 5 June là ngày gửi email B sai: 7 June là hạn đặt bữa chay D sai: 14 June là ngày tổ chức",
+          "evidence": "Registration closes on 10 June.",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "Which bus does Sofia plan to take?",
+          "options": [
+            "Route 5",
+            "Route 8",
+            "Route 14",
+            "A private shuttle"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “I will arrive by route 8 around 8:30.”. A sai: route 5 cũng phục vụ địa điểm nhưng Sofia chọn 8 C sai: route 14 không nêu D sai: không nói xe riêng",
+          "evidence": "I will arrive by route 8 around 8:30.",
+          "skill_tag": "cross_reference"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-m02",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_multi",
+      "level": 3,
+      "title": "Equipment rental and invoice",
+      "topic": "business",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "Greenfield Events rental terms: Portable microphones cost $18 each per day. Stands cost $7 each per day. Delivery within the city costs $30 per order; customers collecting items at the warehouse pay no delivery charge. Orders changed less than 48 hours before pickup may incur a $15 administration fee. Equipment must be returned by 5 p.m. on the agreed date."
+        },
+        {
+          "label": "Text 2",
+          "text": "Invoice GE-204: Client: Rosehill School. Event date: 22 April. Pickup: warehouse, 21 April at 3 p.m. Return: 23 April by 5 p.m. Four portable microphones, two stands. Rental period: two days. Total rental: $172. Delivery: $0. Total due: $172."
+        },
+        {
+          "label": "Text 3",
+          "text": "Message from Rosehill School, 20 April at 9 a.m.: Could we add one more microphone? We can still collect everything at the agreed time. Please send an updated invoice before noon today."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why is the invoice delivery charge zero?",
+          "options": [
+            "The school has a discount",
+            "The school will collect equipment",
+            "The order was placed early",
+            "The event is outside the city"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Pickup: warehouse, 21 April at 3 p.m.”. A sai: không nói giảm giá riêng C sai: đặt sớm không miễn giao D sai: không có giao ngoài thành phố",
+          "evidence": "Pickup: warehouse, 21 April at 3 p.m.",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "What is the daily cost of one microphone?",
+          "options": [
+            "$7",
+            "$15",
+            "$18",
+            "$30"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “Portable microphones cost $18 each per day.”. A sai: $7 là giá chân đế B sai: 15 là phí đổi muộn có thể áp dụng D sai: $30 là phí giao nội thành",
+          "evidence": "Portable microphones cost $18 each per day.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "Why might the school pay an administration fee?",
+          "options": [
+            "It requested a change less than 48 hours before pickup",
+            "It chose warehouse pickup",
+            "It rented two stands",
+            "It will return items at 5 p.m."
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “Orders changed less than 48 hours before pickup may incur a $15 administration fee.”. B sai: tự nhận hàng miễn phí giao C sai: chân đế là hạng mục bình thường D sai: trả trước 5 p.m. đúng hạn",
+          "evidence": "Orders changed less than 48 hours before pickup may incur a $15 administration fee.",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "What is the agreed return deadline?",
+          "options": [
+            "21 April at 3 p.m.",
+            "22 April at noon",
+            "23 April by 5 p.m.",
+            "24 April by 9 a.m."
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “Return: 23 April by 5 p.m.”. A sai: 21 April là lúc nhận B sai: 22 April là ngày sự kiện D sai: 24 April không nêu",
+          "evidence": "Return: 23 April by 5 p.m.",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "How many stands were on the original invoice?",
+          "options": [
+            "One",
+            "Two",
+            "Four",
+            "Five"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Four portable microphones, two stands.”. A sai: không phải một C sai: bốn là số microphone D sai: năm là số microphone sau yêu cầu đổi, không phải số chân đế",
+          "evidence": "Four portable microphones, two stands.",
+          "skill_tag": "cross_reference"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-m03",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_multi",
+      "level": 3,
+      "title": "Book fair schedule and visitor email",
+      "topic": "education",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "West Town Book Fair, Saturday 12 November: 10:00 doors open; 10:30 children’s storytelling, Tent A; 11:45 local-history talk, Hall 2; 1:00 cookbook demonstration, Kitchen Stage; 2:30 poetry reading, Hall 2. Tickets are $8 for adults and free for children under 12. The kitchen demonstration has limited seating; collect a free seat token from the ticket desk after entering. The fair closes at 4:00."
+        },
+        {
+          "label": "Text 2",
+          "text": "Email: Hi Mina, I’m bringing my nine-year-old daughter on Saturday. She wants the storytelling session, and I’m hoping to attend the cookbook demonstration. I have already paid for my adult ticket online. Can you meet us at the ticket desk at ten? We should collect a token as soon as we arrive. — Daniel"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "How much admission should Daniel’s daughter pay?",
+          "options": [
+            "Nothing",
+            "$8",
+            "$12",
+            "$16"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “free for children under 12”. B sai: $8 là giá người lớn C sai: không có vé $12 D sai: không có vé $16",
+          "evidence": "free for children under 12",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "What starts at 10:30?",
+          "options": [
+            "The cookbook demonstration",
+            "The poetry reading",
+            "Children’s storytelling",
+            "The local-history talk"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “10:30 children’s storytelling, Tent A”. A sai: cookbook lúc 1:00 B sai: poetry lúc 2:30 D sai: history lúc 11:45",
+          "evidence": "10:30 children’s storytelling, Tent A",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "Why does Daniel want to go to the ticket desk promptly?",
+          "options": [
+            "To buy a child ticket",
+            "To collect a seat token",
+            "To return a book",
+            "To change an online ticket"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “collect a free seat token from the ticket desk”. A sai: trẻ dưới 12 miễn phí C sai: không nhắc trả sách D sai: vé người lớn đã mua trực tuyến",
+          "evidence": "collect a free seat token from the ticket desk",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "Where is the children’s session held?",
+          "options": [
+            "Tent A",
+            "Hall 2",
+            "Kitchen Stage",
+            "Ticket desk"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “10:30 children’s storytelling, Tent A”. B sai: Hall 2 dành history và poetry C sai: Kitchen Stage dành cookbook D sai: ticket desk phát token",
+          "evidence": "10:30 children’s storytelling, Tent A",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "What has Daniel already bought?",
+          "options": [
+            "A child ticket",
+            "An adult ticket",
+            "A cookbook",
+            "A seat token"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “I have already paid for my adult ticket online.”. A sai: con dưới 12 miễn phí C sai: không nói mua sách D sai: token cần lấy khi đến",
+          "evidence": "I have already paid for my adult ticket online.",
+          "skill_tag": "cross_reference"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-m04",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_multi",
+      "level": 3,
+      "title": "Hotel room and guest request",
+      "topic": "hospitality",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "Harbor Inn booking page: Standard room: queen bed, street view, $105 per night. Garden room: queen bed, garden view, $125 per night. Family room: two beds, garden view, $155 per night. Breakfast is available for $12 per person. Rooms are ready from 3 p.m. Guests may leave luggage at reception earlier. Cancellations made by 6 p.m. two days before arrival receive a full refund."
+        },
+        {
+          "label": "Text 2",
+          "text": "Reservation H-771: Priya Shah, Garden room, 18–20 August, two nights, one guest. Breakfast added for both mornings. Total: $274. Estimated arrival: 11 a.m."
+        },
+        {
+          "label": "Text 3",
+          "text": "Message from Priya: My train arrives at 10:45. Is it possible to enter the room immediately? If not, I can leave my suitcase and visit the art gallery. I chose the Garden room because I need somewhere quiet to work in the evening."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What can Priya do at 11 a.m. if the room is not ready?",
+          "options": [
+            "Use the family room",
+            "Leave luggage at reception",
+            "Receive free breakfast",
+            "Cancel without contacting staff"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Guests may leave luggage at reception earlier.”. A sai: đặt Garden room, không phải Family C sai: breakfast đã trả phí D sai: không nói tự hủy",
+          "evidence": "Guests may leave luggage at reception earlier.",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "Why did Priya choose the Garden room?",
+          "options": [
+            "It has two beds",
+            "It is the cheapest option",
+            "It offers a quieter outlook",
+            "It includes breakfast"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “I chose the Garden room because I need somewhere quiet to work in the evening.”. A sai: Family room mới có hai giường B sai: Standard rẻ hơn D sai: breakfast là phụ phí riêng",
+          "evidence": "I chose the Garden room because I need somewhere quiet to work in the evening.",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "How much is breakfast for one guest on both mornings?",
+          "options": [
+            "$12",
+            "$24",
+            "$40",
+            "$125"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Breakfast is available for $12 per person.”. A sai: $12 mới một bữa C sai: $40 là chênh lệch phòng hai đêm D sai: $125 là giá phòng Garden mỗi đêm",
+          "evidence": "Breakfast is available for $12 per person.",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "What is the nightly price of Priya’s room?",
+          "options": [
+            "$105",
+            "$125",
+            "$155",
+            "$274"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Garden room: queen bed, garden view, $125 per night.”. A sai: $105 là Standard C sai: $155 là Family D sai: $274 là tổng hai đêm kèm ăn sáng",
+          "evidence": "Garden room: queen bed, garden view, $125 per night.",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "Which package was booked?",
+          "options": [
+            "Standard room with one breakfast",
+            "Garden room with two breakfasts",
+            "Family room without breakfast",
+            "Family room with one breakfast"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Garden room, 18–20 August, two nights, one guest. Breakfast added for both mornings.”. A sai: phòng không phải Standard và ăn hai bữa C sai: phòng không phải Family D sai: phòng không phải Family và ăn hai bữa",
+          "evidence": "Garden room, 18–20 August, two nights, one guest. Breakfast added for both mornings.",
+          "skill_tag": "cross_reference"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-m05",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_multi",
+      "level": 3,
+      "title": "Community classes and registration exchange",
+      "topic": "community",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "Civic Center spring program: Introductory gardening meets Monday at 6 p.m. for four weeks ($45). Repair your bicycle meets Saturday at 10 a.m. for two weeks ($30); bring your own bicycle and basic tools will be supplied. Digital photo editing meets Thursday at 7 p.m. for three weeks ($55); bring a laptop. Registration closes five days before the first meeting. Classes with fewer than six registrants may be canceled with a full refund."
+        },
+        {
+          "label": "Text 2",
+          "text": "Email, 2 March: Hello, I signed up for bicycle repair, but I have broken my arm and cannot ride for a few weeks. Could I transfer to the photo editing class? I have a laptop, and Thursday evenings suit me. The first photo class is on 18 March, so please tell me whether I need to pay the price difference. — Elena"
+        },
+        {
+          "label": "Text 3",
+          "text": "Reply, 3 March: Hi Elena, We can transfer your place. Your $30 payment will be applied to the new class, and you can pay the remaining balance through the portal. Please do this by 13 March, when registration closes. We hope your arm heals soon. — Civic Center Team"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Which class does Elena now plan to attend?",
+          "options": [
+            "Gardening",
+            "Bicycle repair",
+            "Photo editing",
+            "First aid"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “Could I transfer to the photo editing class?”. A sai: gardening không được chọn B sai: bicycle repair là đăng ký cũ D sai: không có lớp first aid",
+          "evidence": "Could I transfer to the photo editing class?",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "How much additional payment is required?",
+          "options": [
+            "$15",
+            "$25",
+            "$30",
+            "$55"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Your $30 payment will be applied to the new class”. A sai: $15 là chênh giữa gardening và bicycle C sai: đã trả $30 nên không trả lại toàn bộ $30 D sai: giá $55 là tổng, không phải phần còn thiếu",
+          "evidence": "Your $30 payment will be applied to the new class",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "What must Elena do by 13 March?",
+          "options": [
+            "Bring a bicycle",
+            "Pay the remaining balance",
+            "Attend the first class",
+            "Buy basic tools"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Please do this by 13 March, when registration closes.”. A sai: đã chuyển khỏi lớp bicycle C sai: lớp đầu 18 March D sai: tools do trung tâm cung cấp",
+          "evidence": "Please do this by 13 March, when registration closes.",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "When is the first photo editing class?",
+          "options": [
+            "2 March",
+            "13 March",
+            "18 March",
+            "Saturday at 10 a.m."
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “The first photo class is on 18 March”. A sai: 2 March là ngày Elena gửi thư B sai: 13 March là hạn trả tiền D sai: Saturday 10 a.m. là lớp sửa xe",
+          "evidence": "The first photo class is on 18 March",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "What must photo editing participants bring?",
+          "options": [
+            "A laptop",
+            "A bicycle",
+            "Gardening gloves",
+            "Their own basic tools"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “bring a laptop.”. B sai: bicycle dành lớp sửa xe C sai: không nhắc găng làm vườn D sai: basic tools được cấp ở lớp sửa xe",
+          "evidence": "bring a laptop.",
+          "skill_tag": "cross_reference"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-m06",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_multi",
+      "level": 3,
+      "title": "Museum exhibition and group booking",
+      "topic": "culture",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "River Museum: The exhibition Cities in Miniature runs from 4 September to 30 November. Admission is $14 for adults and $9 for students. Guided tours take place at 11 a.m. and 2 p.m. Tuesday through Saturday and are included in admission. Groups of ten or more must book a tour at least one week in advance. The east gallery is wheelchair accessible. Large backpacks must be left in the free cloakroom."
+        },
+        {
+          "label": "Text 2",
+          "text": "Email from Ms. Park, 10 October: I teach a class of twelve students. We plan to visit on Friday 25 October and would like the 2 p.m. tour. Two students use wheelchairs. Please tell me if the east gallery is accessible and whether I should pay for their admission in advance. The group will arrive by bus around 1:30."
+        },
+        {
+          "label": "Text 3",
+          "text": "Reply from visitor services, 11 October: The east gallery is fully accessible, and we have reserved twelve places on the 2 p.m. tour. Students can pay their $9 admission individually at the desk on arrival. Please leave all large bags in the cloakroom before meeting the guide near the gallery entrance."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What has the museum already reserved?",
+          "options": [
+            "A 11 a.m. tour",
+            "Twelve places on a 2 p.m. tour",
+            "A private bus",
+            "Free adult admission"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “reserved twelve places on the 2 p.m. tour”. A sai: 11 a.m. là lựa chọn khác C sai: xe buýt do nhóm tự đi D sai: người lớn phải trả $14",
+          "evidence": "reserved twelve places on the 2 p.m. tour",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "How much will each student pay?",
+          "options": [
+            "Nothing",
+            "$9",
+            "$14",
+            "$23"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Students can pay their $9 admission individually”. A sai: guided tour included nhưng admission không miễn C sai: 14 là giá người lớn D sai: 23 là tổng giả định sai",
+          "evidence": "Students can pay their $9 admission individually",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "What should students do before meeting the guide?",
+          "options": [
+            "Pay online",
+            "Leave large bags in the cloakroom",
+            "Move to the west gallery",
+            "Call the accessibility office"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “leave all large bags in the cloakroom before meeting the guide”. A sai: trả tại quầy khi đến C sai: east gallery là nơi tham quan D sai: không yêu cầu gọi văn phòng hỗ trợ",
+          "evidence": "leave all large bags in the cloakroom before meeting the guide",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "What does the tour cost in addition to admission?",
+          "options": [
+            "$0",
+            "$9",
+            "$14",
+            "$23"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “Guided tours take place at 11 a.m. and 2 p.m. Tuesday through Saturday and are included in admission.”. B sai: $9 là vé học sinh C sai: $14 là vé người lớn D sai: $23 là tổng hai mức vé, không phải phí tour",
+          "evidence": "Guided tours take place at 11 a.m. and 2 p.m. Tuesday through Saturday and are included in admission.",
+          "skill_tag": "cross_reference"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "Which part of the exhibition accommodates wheelchairs?",
+          "options": [
+            "The east gallery",
+            "The cloakroom only",
+            "The west stairwell",
+            "The museum bus"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “The east gallery is fully accessible”. B sai: cloakroom chỉ để túi C sai: không nhắc west stairwell D sai: xe buýt là phương tiện nhóm tự dùng",
+          "evidence": "The east gallery is fully accessible",
+          "skill_tag": "cross_reference"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1068 @@
+{
+ "items": [
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Where is the training session being held?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-001",
+   "section": "part2",
+   "level": 1,
+   "title": "Question-response 1",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "In the conference room on the third floor.",
+      "Yes, it was very helpful.",
+      "At three o'clock."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"Where is the training session being held?\": \"In the conference room on the third floor.\" trả lời đúng loại câu hỏi Where bằng một địa điểm. Phương án \"Yes, it was very helpful.\" sai vì trả lời Yes/No cho câu hỏi Wh- là sai loại. Phương án \"At three o'clock.\" sai vì trả lời \"khi nào\", đồng thời \"three\" gần âm \"third\".",
+     "evidence": "Where is the training session being held?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "training session",
+     "meaning_vi": "buổi tập huấn"
+    },
+    {
+     "word": "conference room",
+     "meaning_vi": "phòng họp"
+    },
+    {
+     "word": "floor",
+     "meaning_vi": "tầng"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Who's responsible for ordering office supplies?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-002",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 2",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Yes, the supplies are in the cabinet.",
+      "The order was delivered yesterday.",
+      "You should ask Ms. Park in Purchasing."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"Who's responsible for ordering office supplies?\": \"You should ask Ms. Park in Purchasing.\" không nêu tên ngay mà chỉ sang người khác biết (phản hồi gián tiếp). Phương án \"Yes, the supplies are in the cabinet.\" sai vì Yes không hợp với câu hỏi Who, lặp từ \"supplies\". Phương án \"The order was delivered yesterday.\" sai vì lặp \"order\" nhưng không trả lời \"ai\".",
+     "evidence": "Who's responsible for ordering office supplies?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "responsible for",
+     "meaning_vi": "chịu trách nhiệm về"
+    },
+    {
+     "word": "supplies",
+     "meaning_vi": "văn phòng phẩm"
+    },
+    {
+     "word": "purchasing",
+     "meaning_vi": "bộ phận mua hàng"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Would you like coffee or tea with your lunch?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-003",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 3",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I had lunch at noon.",
+      "Just water for me, thanks.",
+      "Yes, the tea is hot."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"Would you like coffee or tea with your lunch?\": \"Just water for me, thanks.\" không chọn cả hai món mà đưa lựa chọn khác, vẫn trả lời hợp lý. Phương án \"I had lunch at noon.\" sai vì lặp \"lunch\" nhưng nói về thời điểm đã qua. Phương án \"Yes, the tea is hot.\" sai vì câu hỏi lựa chọn \"or\" không trả lời bằng Yes.",
+     "evidence": "Would you like coffee or tea with your lunch?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "would like",
+     "meaning_vi": "muốn"
+    },
+    {
+     "word": "lunch",
+     "meaning_vi": "bữa trưa"
+    },
+    {
+     "word": "choice",
+     "meaning_vi": "lựa chọn"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "You've submitted the expense report, haven't you?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-004",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 4",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "An expensive restaurant downtown.",
+      "Yes, I sent it this morning.",
+      "The reporter left already."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"You've submitted the expense report, haven't you?\": \"Yes, I sent it this morning.\" xác nhận đã nộp báo cáo, hợp với câu hỏi đuôi. Phương án \"An expensive restaurant downtown.\" sai vì \"expensive\" gần âm \"expense\", nhưng nói về nhà hàng. Phương án \"The reporter left already.\" sai vì \"reporter\" gần âm \"report\", không liên quan.",
+     "evidence": "You've submitted the expense report, haven't you?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "submit",
+     "meaning_vi": "nộp"
+    },
+    {
+     "word": "expense report",
+     "meaning_vi": "báo cáo chi phí"
+    },
+    {
+     "word": "tag question",
+     "meaning_vi": "câu hỏi đuôi"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Why was the product launch postponed?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-005",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 5",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The marketing team needs more time.",
+      "A product launch party at six.",
+      "Yes, until next Monday."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"Why was the product launch postponed?\": \"The marketing team needs more time.\" đưa ra lý do (Why → because/lý do). Phương án \"A product launch party at six.\" sai vì lặp \"product launch\", nói về một bữa tiệc. Phương án \"Yes, until next Monday.\" sai vì Yes/No không đúng với câu hỏi Why.",
+     "evidence": "Why was the product launch postponed?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "launch",
+     "meaning_vi": "ra mắt"
+    },
+    {
+     "word": "postpone",
+     "meaning_vi": "hoãn"
+    },
+    {
+     "word": "marketing",
+     "meaning_vi": "tiếp thị"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "How much does it cost to ship a package to Canada?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-006",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 6",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "About five days, I think.",
+      "The package is on the shelf.",
+      "Let me check the rate chart."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"How much does it cost to ship a package to Canada?\": \"Let me check the rate chart.\" chưa nói giá ngay mà hứa kiểm tra bảng giá (phản hồi gián tiếp). Phương án \"About five days, I think.\" sai vì đó là câu trả lời cho How long, không phải How much. Phương án \"The package is on the shelf.\" sai vì lặp \"package\" nhưng không nói về giá.",
+     "evidence": "How much does it cost to ship a package to Canada?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "ship",
+     "meaning_vi": "vận chuyển"
+    },
+    {
+     "word": "package",
+     "meaning_vi": "gói hàng"
+    },
+    {
+     "word": "rate chart",
+     "meaning_vi": "bảng giá cước"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Could you help me move this printer?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-007",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 7",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Yes, it prints in color.",
+      "I moved here last year.",
+      "Sure, just let me finish this e-mail."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"Could you help me move this printer?\": \"Sure, just let me finish this e-mail.\" đồng ý giúp, hợp với lời nhờ vả \"Could you…?\". Phương án \"Yes, it prints in color.\" sai vì Yes đúng ngữ pháp nhưng nội dung nói về chức năng máy in. Phương án \"I moved here last year.\" sai vì lặp \"move\" (moved) nhưng khác nghĩa.",
+     "evidence": "Could you help me move this printer?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "move",
+     "meaning_vi": "di chuyển"
+    },
+    {
+     "word": "printer",
+     "meaning_vi": "máy in"
+    },
+    {
+     "word": "finish",
+     "meaning_vi": "hoàn thành"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Shall we take a taxi or walk to the restaurant?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-008",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 8",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "At the Italian restaurant.",
+      "It looks like it's about to rain.",
+      "Yes, I took a taxi yesterday."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"Shall we take a taxi or walk to the restaurant?\": \"It looks like it's about to rain.\" không chọn thẳng mà ám chỉ nên đi taxi vì sắp mưa. Phương án \"At the Italian restaurant.\" sai vì lặp \"restaurant\" và chỉ nơi chốn, không phải lựa chọn. Phương án \"Yes, I took a taxi yesterday.\" sai vì lặp \"taxi\" nhưng chuyện đã qua; \"or\" không đáp bằng Yes.",
+     "evidence": "Shall we take a taxi or walk to the restaurant?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "shall we",
+     "meaning_vi": "chúng ta nên…không"
+    },
+    {
+     "word": "walk",
+     "meaning_vi": "đi bộ"
+    },
+    {
+     "word": "about to",
+     "meaning_vi": "sắp"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "I thought the client meeting was at two."
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-009",
+   "section": "part2",
+   "level": 4,
+   "title": "Question-response 9",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "It was moved up to one thirty.",
+      "Yes, she's a new client.",
+      "Two coffees, please."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"I thought the client meeting was at two.\": \"It was moved up to one thirty.\" cho biết giờ đã thay đổi, hợp với câu trần thuật nêu nhầm lẫn. Phương án \"Yes, she's a new client.\" sai vì lặp \"client\" nhưng không đề cập giờ họp. Phương án \"Two coffees, please.\" sai vì lặp số \"two\" như một cái bẫy.",
+     "evidence": "I thought the client meeting was at two.",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "client",
+     "meaning_vi": "khách hàng"
+    },
+    {
+     "word": "move up",
+     "meaning_vi": "dời sớm lên"
+    },
+    {
+     "word": "meeting",
+     "meaning_vi": "cuộc họp"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "When does the museum close?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-010",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 10",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "It's close to the station.",
+      "At five on weekdays.",
+      "Yes, I close the door."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"When does the museum close?\": \"At five on weekdays.\" trả lời đúng bằng thời gian. Phương án \"It's close to the station.\" sai vì \"close\" cùng âm, khác nghĩa (gần). Phương án \"Yes, I close the door.\" sai vì Yes sai loại cho When, lặp \"close\".",
+     "evidence": "When does the museum close?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "museum",
+     "meaning_vi": "viện bảo tàng"
+    },
+    {
+     "word": "weekdays",
+     "meaning_vi": "các ngày trong tuần"
+    },
+    {
+     "word": "close",
+     "meaning_vi": "đóng cửa"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Don't you want to review the contract before signing it?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-011",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 11",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I signed up for the course.",
+      "The review was published online.",
+      "Our lawyer already went through it."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"Don't you want to review the contract before signing it?\": \"Our lawyer already went through it.\" ngụ ý không cần vì luật sư đã xem rồi. Phương án \"I signed up for the course.\" sai vì lặp \"sign\" (signed) khác nghĩa. Phương án \"The review was published online.\" sai vì lặp \"review\" nhưng nói về bài đánh giá.",
+     "evidence": "Don't you want to review the contract before signing it?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "review",
+     "meaning_vi": "xem lại"
+    },
+    {
+     "word": "contract",
+     "meaning_vi": "hợp đồng"
+    },
+    {
+     "word": "lawyer",
+     "meaning_vi": "luật sư"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Why don't we hold the workshop in the main hall?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-012",
+   "section": "part2",
+   "level": 4,
+   "title": "Question-response 12",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "It's already booked for that day.",
+      "The workshop was informative.",
+      "A workshop on Thursday."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"Why don't we hold the workshop in the main hall?\": \"It's already booked for that day.\" từ chối gián tiếp bằng cách nêu lý do (đã có người đặt). Phương án \"The workshop was informative.\" sai vì lặp \"workshop\" nhưng đánh giá một sự kiện đã qua. Phương án \"A workshop on Thursday.\" sai vì lặp \"workshop\", không trả lời lời gợi ý.",
+     "evidence": "Why don't we hold the workshop in the main hall?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "hold",
+     "meaning_vi": "tổ chức"
+    },
+    {
+     "word": "workshop",
+     "meaning_vi": "hội thảo chuyên đề"
+    },
+    {
+     "word": "book",
+     "meaning_vi": "đặt trước"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Which seat is yours?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-013",
+   "section": "part2",
+   "level": 1,
+   "title": "Question-response 13",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "About two hours.",
+      "The one by the window.",
+      "Her seat is broken."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"Which seat is yours?\": \"The one by the window.\" chỉ rõ ghế nào (Which → \"the one…\"). Phương án \"About two hours.\" sai vì trả lời How long, sai loại. Phương án \"Her seat is broken.\" sai vì lặp \"seat\", đề cập \"her\" thay vì \"yours\".",
+     "evidence": "Which seat is yours?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "seat",
+     "meaning_vi": "chỗ ngồi"
+    },
+    {
+     "word": "by the window",
+     "meaning_vi": "cạnh cửa sổ"
+    },
+    {
+     "word": "broken",
+     "meaning_vi": "hỏng"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Has the shipment from the supplier arrived yet?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-014",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 14",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I'm on my way to the loading dock now.",
+      "Yes, he's a good supplier.",
+      "Mostly office furniture."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"Has the shipment from the supplier arrived yet?\": \"I'm on my way to the loading dock now.\" cho biết đang đi kiểm tra bãi nhận hàng (chưa đến/đang xác nhận). Phương án \"Yes, he's a good supplier.\" sai vì dùng Yes nhưng nói về người cung cấp, không về chuyến hàng. Phương án \"Mostly office furniture.\" sai vì trả lời \"What\", không trả lời đã đến chưa.",
+     "evidence": "Has the shipment from the supplier arrived yet?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "shipment",
+     "meaning_vi": "lô hàng"
+    },
+    {
+     "word": "supplier",
+     "meaning_vi": "nhà cung cấp"
+    },
+    {
+     "word": "loading dock",
+     "meaning_vi": "bãi bốc dỡ"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "I'd like to upgrade my seat if possible."
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-015",
+   "section": "part2",
+   "level": 4,
+   "title": "Question-response 15",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Yes, I like it up there too.",
+      "At the gate over there.",
+      "Let me see what's available."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"I'd like to upgrade my seat if possible.\": \"Let me see what's available.\" hứa kiểm tra chỗ trống, phản hồi gián tiếp cho yêu cầu. Phương án \"Yes, I like it up there too.\" sai vì Yes không phù hợp với một yêu cầu. Phương án \"At the gate over there.\" sai vì trả lời \"ở đâu\", sai loại.",
+     "evidence": "I'd like to upgrade my seat if possible.",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "upgrade",
+     "meaning_vi": "nâng hạng"
+    },
+    {
+     "word": "available",
+     "meaning_vi": "còn trống"
+    },
+    {
+     "word": "if possible",
+     "meaning_vi": "nếu được"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Where can I find the staff handbook?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-016",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 16",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Yes, the staff is friendly.",
+      "Around nine people.",
+      "It's posted on the intranet."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"Where can I find the staff handbook?\": \"It's posted on the intranet.\" nêu nơi tìm (mạng nội bộ). Phương án \"Yes, the staff is friendly.\" sai vì Yes không hợp với Where; lặp \"staff\". Phương án \"Around nine people.\" sai vì trả lời How many.",
+     "evidence": "Where can I find the staff handbook?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "staff handbook",
+     "meaning_vi": "sổ tay nhân viên"
+    },
+    {
+     "word": "post",
+     "meaning_vi": "đăng tải"
+    },
+    {
+     "word": "intranet",
+     "meaning_vi": "mạng nội bộ"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "What time should we leave for the airport?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-017",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 17",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Two airline tickets.",
+      "The driver will let us know.",
+      "It leaves from Gate 12."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"What time should we leave for the airport?\": \"The driver will let us know.\" đẩy cho tài xế báo giờ, phản hồi gián tiếp. Phương án \"Two airline tickets.\" sai vì \"airline\" gợi liên tưởng chủ đề, không nói giờ. Phương án \"It leaves from Gate 12.\" sai vì trả lời cổng khởi hành, lặp \"leave\".",
+     "evidence": "What time should we leave for the airport?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "leave for",
+     "meaning_vi": "lên đường đến"
+    },
+    {
+     "word": "airport",
+     "meaning_vi": "sân bay"
+    },
+    {
+     "word": "let know",
+     "meaning_vi": "báo cho biết"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Wouldn't it be cheaper to renew the lease than to relocate?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-018",
+   "section": "part2",
+   "level": 5,
+   "title": "Question-response 18",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Not once you factor in the repair costs.",
+      "The leasing office is on Elm Street.",
+      "Yes, we relocated last year."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"Wouldn't it be cheaper to renew the lease than to relocate?\": \"Not once you factor in the repair costs.\" phản bác khéo: gia hạn thuê không rẻ hơn khi tính chi phí sửa chữa. Phương án \"The leasing office is on Elm Street.\" sai vì \"leasing\" gần âm \"lease\", nói về địa điểm. Phương án \"Yes, we relocated last year.\" sai vì \"relocated\" lặp từ nhưng không đáp việc nào rẻ hơn.",
+     "evidence": "Wouldn't it be cheaper to renew the lease than to relocate?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "renew",
+     "meaning_vi": "gia hạn"
+    },
+    {
+     "word": "lease",
+     "meaning_vi": "hợp đồng thuê"
+    },
+    {
+     "word": "relocate",
+     "meaning_vi": "chuyển địa điểm"
+    },
+    {
+     "word": "factor in",
+     "meaning_vi": "tính đến"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "How often do you service the elevators?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-019",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 19",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Every three months.",
+      "On the second floor.",
+      "Yes, it was quite a service."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"How often do you service the elevators?\": \"Every three months.\" nêu tần suất (How often). Phương án \"On the second floor.\" sai vì trả lời nơi chốn, sai loại. Phương án \"Yes, it was quite a service.\" sai vì lặp \"service\" với nghĩa khác.",
+     "evidence": "How often do you service the elevators?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "service",
+     "meaning_vi": "bảo trì"
+    },
+    {
+     "word": "elevator",
+     "meaning_vi": "thang máy"
+    },
+    {
+     "word": "often",
+     "meaning_vi": "thường xuyên"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Do you know who's giving the keynote speech?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-020",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 20",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "It was a very long speech.",
+      "In the main auditorium.",
+      "Check the conference program."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"Do you know who's giving the keynote speech?\": \"Check the conference program.\" chỉ nơi có thông tin (phản hồi gián tiếp). Phương án \"It was a very long speech.\" sai vì lặp \"speech\" nhưng nói về sự việc đã qua. Phương án \"In the main auditorium.\" sai vì trả lời Where, không trả lời Who.",
+     "evidence": "Do you know who's giving the keynote speech?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "keynote speech",
+     "meaning_vi": "bài phát biểu chính"
+    },
+    {
+     "word": "program",
+     "meaning_vi": "chương trình"
+    },
+    {
+     "word": "conference",
+     "meaning_vi": "hội nghị"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  }
+ ]
+}

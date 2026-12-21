@@ -1,0 +1,89 @@
+mod ai;
+mod api;
+mod auth;
+mod config;
+mod content;
+mod db;
+mod learning;
+mod production;
+#[cfg(test)]
+mod regression;
+mod scoring;
+mod tests_api;
+
+use std::{process::ExitCode, sync::Arc};
+
+#[tokio::main]
+async fn main() -> ExitCode {
+    tracing_subscriber::fmt::init();
+    match run().await {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("Lỗi: {error:#}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+async fn run() -> anyhow::Result<()> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let command = args.first().map(String::as_str).unwrap_or("serve");
+    if args.len() > 1 || !matches!(command, "serve" | "validate" | "stats" | "--help" | "-h") {
+        anyhow::bail!("Cách dùng: exam_english [serve|validate|stats]");
+    }
+    if matches!(command, "--help" | "-h") {
+        println!(
+            "exam_english [serve|validate|stats]\nEnv: PORT, DB_PATH, CONTENT_DIR, COOKIE_SECURE"
+        );
+        return Ok(());
+    }
+    let config = config::Config::from_env();
+    let (library, report) = content::Library::load(&config.content_dir);
+    for warning in &report.warnings {
+        eprintln!("Cảnh báo: {warning}");
+    }
+    for error in &report.errors {
+        eprintln!("Lỗi nội dung: {error}");
+    }
+    println!(
+        "{} file; {} item; {} câu hỏi; {} task; {} từ; {} bài học; {} liên kết ngoài; {} lỗi; {} cảnh báo",
+        report.files,
+        library.items.len(),
+        library
+            .items
+            .iter()
+            .map(|i| i.questions.len())
+            .sum::<usize>(),
+        library.tasks.len(),
+        library.words.len(),
+        library.lessons.len(),
+        library.resources.len(),
+        report.errors.len(),
+        report.warnings.len()
+    );
+    if command != "serve" {
+        for (section, count, questions) in library.stats() {
+            println!("{section:<28} {count:>4} bài/từ   {questions:>4} câu");
+        }
+    }
+    anyhow::ensure!(
+        report.errors.is_empty(),
+        "nội dung chưa hợp lệ; sửa lỗi trước khi chạy"
+    );
+    if command == "serve" {
+        let db = db::Db::open(&config.db_path)?;
+        let port = config.port;
+        let state = api::AppState::new(db, Arc::new(library), config)?;
+        let listener = tokio::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, port)).await?;
+        println!("Mở http://127.0.0.1:{port}");
+        axum::serve(
+            listener,
+            api::router(state).into_make_service_with_connect_info::<std::net::SocketAddr>(),
+        )
+        .with_graceful_shutdown(async {
+            let _ = tokio::signal::ctrl_c().await;
+        })
+        .await?;
+    }
+    Ok(())
+}

@@ -1,0 +1,261 @@
+{
+  "items": [
+    {
+      "id": "ielts-r-t1-p2",
+      "exam": "ielts",
+      "skill": "reading",
+      "section": "passage2",
+      "test_id": "ielts-test1",
+      "level": 4,
+      "title": "Banking the World's Seeds",
+      "topic": "environment",
+      "context": "You should spend about 20 minutes on Questions 14-26, which are based on Reading Passage 2 below. The passage has seven paragraphs, A-G.",
+      "image_description": null,
+      "graphic": null,
+      "audio_script": [],
+      "options_audio_only": false,
+      "passages": [
+        {
+          "label": "Banking the World's Seeds",
+          "text": "A  The idea of storing seeds as insurance against disaster is far older than the modern science of genetics. Farming communities have always set aside part of each harvest for planting the following year, and in times of famine the decision to eat that reserve rather than sow it could mean the difference between a hard winter and the collapse of a village. What changed in the twentieth century was the scale of the threat. As farmers adopted a small number of high-yielding crop varieties, the diverse local types, or landraces, that had been cultivated for centuries began to disappear from fields, often within a single generation. Agricultural scientists warned that such uniformity was dangerous: a population of plants that are genetically almost identical can be wiped out by a single new pest or disease, whereas a varied population usually contains at least some individuals able to survive it.\n\nB  In the 1920s and 1930s, collectors travelled to remote regions to gather samples of cultivated plants and their wild relatives, reasoning that the places where a crop had first been domesticated would hold the greatest variety of its genes. The collections they assembled were housed in institutes and universities, but few were protected adequately. War, neglect and underfunding destroyed a good deal of this early material, and it became clear that a single collection, however large, was a fragile safeguard. Some collectors, moreover, worked without systematic plans, taking whatever seemed interesting at the time, so that the material they brought home often reflected personal enthusiasm rather than the true range of variation in the field.\n\nC  By the 1970s, specialists were arguing that conservation should be organised internationally. A network of gene banks, each responsible for particular crops or regions, was gradually established under the sponsorship of several United Nations agencies. The aim was not simply to hoard seeds but to make them available: plant breeders could request samples to search for traits such as drought tolerance or resistance to a fungal disease. In practice, however, many banks lacked the means to describe what they held, and a sample with no record of its origin or characteristics was of limited use to a breeder. Over time, shared catalogues and common standards for describing samples improved matters, and several banks now publish their holdings online so that breeders anywhere can search them before placing a request.\n\nD  Storage technology is deceptively demanding. Most seeds remain viable for longer if they are dried to a low moisture content and kept at temperatures well below freezing, typically around minus eighteen degrees Celsius. Under those conditions, the seeds of cereals such as wheat and barley may stay alive for a century or more, although estimates vary considerably between species. Some plants, including many tropical trees, produce seeds described as recalcitrant that die when dried or frozen, and these cannot be banked in the conventional way. For such species, researchers have turned to alternatives, such as preserving tiny pieces of tissue in liquid nitrogen.\n\nE  Banking seeds is only the first step; the stored material must be tested periodically to confirm that it still germinates. When it does not, new seeds have to be grown to replace ageing stocks. This process, known as regeneration, is expensive and labour-intensive. Wind-pollinated crops such as maize must be isolated from other varieties to prevent accidental crossing, and a sample can lose its distinctive character if the grower is careless. A survey by the agronomist Elena Marković suggested that, in several countries, a significant proportion of the samples had not been tested for decades, so that nobody could say with certainty how many were still alive.\n\nF  The most visible symbol of the movement is a vault built into a mountain on a remote Arctic archipelago. It serves as a backup: countries deposit duplicates of their samples and retain ownership of them. The site was chosen because the permafrost provides natural cooling should the power fail, and because the rock is geologically stable. Yet critics point out that a duplicate is only as good as the original, and that the vault does nothing to address the underlying shortage of funds for ordinary gene banks. Several of these, particularly in poorer regions, have suffered power cuts, floods and, in at least one case, damage during armed conflict, and their staff often work with ageing equipment and little prospect of replacing it.\n\nG  Some conservationists argue that seed banks alone are insufficient, since stored seeds cannot evolve in response to changing conditions as plants growing in the field do. They advocate on-farm conservation, in which farmers continue to grow traditional varieties and exchange seed with neighbours. Supporters of banks reply that the two approaches complement each other. As climate change accelerates, the debate is likely to focus less on which method is superior and more on how to finance and coordinate both. Some experts already suggest that farmers who maintain traditional varieties should receive payment for the service they provide to society, since their fields function as living collections that no freezer can replicate."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Paragraph A",
+          "options": [
+            "A shared responsibility across borders",
+            "The hidden cost of keeping collections viable",
+            "A growing threat to farming diversity",
+            "Why some seeds resist conventional storage",
+            "An early rush to collect and its limits",
+            "The remote vault and its limitations",
+            "Rival visions for the future of conservation",
+            "A breakthrough in genetic engineering",
+            "Government regulation of seed sales"
+          ],
+          "option_labels": ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"],
+          "answer": "iii",
+          "explanation_vi": "Đáp án iii. Đoạn A nói việc lưu giữ hạt giống có từ lâu, nhưng thế kỷ 20 quy mô mối đe doạ thay đổi: giống địa phương \"began to disappear from fields\". Đó chính là 'a growing threat to farming diversity'. Tiêu đề v sai vì thu thập mẫu là nội dung đoạn B; viii và ix là tiêu đề gây nhiễu, bài không nhắc đến.",
+          "evidence": "the diverse local types, or landraces, that had been cultivated for centuries began to disappear from fields",
+          "skill_tag": "matching_headings",
+          "trap_vi": "Đoạn A mở đầu bằng lịch sử lưu giữ hạt giống nhưng ý chính nằm ở cuối đoạn (sự biến mất của đa dạng giống). Đừng chọn heading theo câu đầu."
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Paragraph B",
+          "options": [
+            "A shared responsibility across borders",
+            "The hidden cost of keeping collections viable",
+            "A growing threat to farming diversity",
+            "Why some seeds resist conventional storage",
+            "An early rush to collect and its limits",
+            "The remote vault and its limitations",
+            "Rival visions for the future of conservation",
+            "A breakthrough in genetic engineering",
+            "Government regulation of seed sales"
+          ],
+          "option_labels": ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"],
+          "answer": "v",
+          "explanation_vi": "Đáp án v. Đoạn B kể việc các nhà sưu tầm đi gom mẫu cây trồng (early rush to collect) nhưng bộ sưu tập bị phá huỷ do chiến tranh, bỏ bê, thiếu kinh phí, nên \"a single collection ... was a fragile safeguard\" (limits). i sai vì hợp tác quốc tế thuộc đoạn C; ii sai vì chi phí duy trì là đoạn E.",
+          "evidence": "it became clear that a single collection, however large, was a fragile safeguard",
+          "skill_tag": "matching_headings",
+          "trap_vi": "Heading ii (chi phí) chứa từ 'underfunding' xuất hiện trong B – bẫy từ khoá; ý chính B là thu thập sớm và hạn chế."
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Paragraph C",
+          "options": [
+            "A shared responsibility across borders",
+            "The hidden cost of keeping collections viable",
+            "A growing threat to farming diversity",
+            "Why some seeds resist conventional storage",
+            "An early rush to collect and its limits",
+            "The remote vault and its limitations",
+            "Rival visions for the future of conservation",
+            "A breakthrough in genetic engineering",
+            "Government regulation of seed sales"
+          ],
+          "option_labels": ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"],
+          "answer": "i",
+          "explanation_vi": "Đáp án i. Đoạn C nói bảo tồn cần được tổ chức quốc tế: mạng lưới ngân hàng gen, mỗi nơi phụ trách cây hoặc vùng riêng, dưới sự bảo trợ của Liên Hợp Quốc = 'shared responsibility across borders'. ix sai vì không có nội dung quản lý việc bán hạt giống.",
+          "evidence": "conservation should be organised internationally",
+          "skill_tag": "matching_headings",
+          "trap_vi": "'Shared responsibility' là paraphrase trừu tượng của 'network ... each responsible for'; cần hiểu ý chứ không dò từ."
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Paragraph D",
+          "options": [
+            "A shared responsibility across borders",
+            "The hidden cost of keeping collections viable",
+            "A growing threat to farming diversity",
+            "Why some seeds resist conventional storage",
+            "An early rush to collect and its limits",
+            "The remote vault and its limitations",
+            "Rival visions for the future of conservation",
+            "A breakthrough in genetic engineering",
+            "Government regulation of seed sales"
+          ],
+          "option_labels": ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"],
+          "answer": "iv",
+          "explanation_vi": "Đáp án iv. Đoạn D bàn về kỹ thuật bảo quản và việc một số loài (cây nhiệt đới) có hạt chết khi sấy khô hoặc đông lạnh nên không thể lưu theo cách thông thường = 'why some seeds resist conventional storage'. viii sai: nitơ lỏng chỉ là biện pháp bảo quản mô, không phải kỹ thuật di truyền.",
+          "evidence": "Most seeds remain viable for longer if they are dried to a low moisture content",
+          "skill_tag": "matching_headings",
+          "trap_vi": "'Liquid nitrogen' dễ gợi liên tưởng 'breakthrough' (viii) nhưng đây là bảo quản, không phải kỹ thuật di truyền."
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Paragraph E",
+          "options": [
+            "A shared responsibility across borders",
+            "The hidden cost of keeping collections viable",
+            "A growing threat to farming diversity",
+            "Why some seeds resist conventional storage",
+            "An early rush to collect and its limits",
+            "The remote vault and its limitations",
+            "Rival visions for the future of conservation",
+            "A breakthrough in genetic engineering",
+            "Government regulation of seed sales"
+          ],
+          "option_labels": ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"],
+          "answer": "ii",
+          "explanation_vi": "Đáp án ii. Đoạn E nói việc kiểm tra và tái sinh mẫu \"is expensive and labour-intensive\", nhiều mẫu hàng chục năm không được kiểm tra. Đó là chi phí ẩn của việc giữ bộ sưu tập còn sống (hidden cost of keeping collections viable). iv sai vì E không bàn về loại hạt đặc biệt.",
+          "evidence": "This process, known as regeneration, is expensive and labour-intensive.",
+          "skill_tag": "matching_headings",
+          "trap_vi": "'viable' xuất hiện ở đoạn D, nhưng nội dung chi phí duy trì thuộc đoạn E."
+        },
+        {
+          "id": "q6",
+          "type": "matching",
+          "prompt": "Paragraph F",
+          "options": [
+            "A shared responsibility across borders",
+            "The hidden cost of keeping collections viable",
+            "A growing threat to farming diversity",
+            "Why some seeds resist conventional storage",
+            "An early rush to collect and its limits",
+            "The remote vault and its limitations",
+            "Rival visions for the future of conservation",
+            "A breakthrough in genetic engineering",
+            "Government regulation of seed sales"
+          ],
+          "option_labels": ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"],
+          "answer": "vi",
+          "explanation_vi": "Đáp án vi. Đoạn F mô tả hầm lưu trữ trên quần đảo Bắc Cực (remote vault) và lời phê bình rằng nó \"does nothing to address the underlying shortage of funds\" (limitations).",
+          "evidence": "the vault does nothing to address the underlying shortage of funds for ordinary gene banks",
+          "skill_tag": "matching_headings",
+          "trap_vi": "Heading vi gồm cả mặt tích cực lẫn hạn chế; đoạn F có cả hai nên không chọn heading chỉ nói lợi ích."
+        },
+        {
+          "id": "q7",
+          "type": "matching",
+          "prompt": "Paragraph G",
+          "options": [
+            "A shared responsibility across borders",
+            "The hidden cost of keeping collections viable",
+            "A growing threat to farming diversity",
+            "Why some seeds resist conventional storage",
+            "An early rush to collect and its limits",
+            "The remote vault and its limitations",
+            "Rival visions for the future of conservation",
+            "A breakthrough in genetic engineering",
+            "Government regulation of seed sales"
+          ],
+          "option_labels": ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"],
+          "answer": "vii",
+          "explanation_vi": "Đáp án vii. Đoạn G đối chiếu hai quan điểm: một số nhà bảo tồn cho rằng ngân hàng hạt giống chưa đủ vì hạt lưu trữ \"cannot evolve\", ủng hộ bảo tồn tại nông trại; phía kia cho rằng hai cách bổ sung cho nhau = 'rival visions for the future'.",
+          "evidence": "stored seeds cannot evolve in response to changing conditions",
+          "skill_tag": "matching_headings",
+          "trap_vi": "Từ 'rival' ngụ ý đối lập; đoạn G kết luận hai cách bổ trợ nhưng vẫn thể hiện tranh luận."
+        },
+        {
+          "id": "q8",
+          "type": "matching",
+          "prompt": "Which paragraph contains a reference to the difficulty of keeping different varieties of a crop from mixing?",
+          "options": ["A", "B", "C", "D", "E", "F", "G"],
+          "option_labels": null,
+          "answer": "E",
+          "explanation_vi": "Đáp án E. Đoạn E: ngô thụ phấn nhờ gió \"must be isolated from other varieties to prevent accidental crossing\" = tránh các giống bị lẫn/lai nhầm. Các đoạn còn lại không đề cập đến việc lai lẫn giống.",
+          "evidence": "must be isolated from other varieties to prevent accidental crossing",
+          "skill_tag": "matching_information",
+          "trap_vi": "Paraphrase: keeping varieties from mixing = isolated ... to prevent accidental crossing."
+        },
+        {
+          "id": "q9",
+          "type": "matching",
+          "prompt": "Which paragraph explains why a particular location was selected because of its natural features?",
+          "options": ["A", "B", "C", "D", "E", "F", "G"],
+          "option_labels": null,
+          "answer": "F",
+          "explanation_vi": "Đáp án F. Đoạn F: địa điểm được chọn vì \"the permafrost provides natural cooling should the power fail\" và đá ổn định về địa chất = lý do chọn vị trí nhờ đặc điểm tự nhiên.",
+          "evidence": "because the permafrost provides natural cooling should the power fail",
+          "skill_tag": "matching_information",
+          "trap_vi": "Đoạn D cũng nói về nhiệt độ thấp nhưng là điều kiện bảo quản chung, không phải lý do chọn địa điểm."
+        },
+        {
+          "id": "q10",
+          "type": "matching",
+          "prompt": "Which paragraph mentions a problem caused by a lack of information about stored samples?",
+          "options": ["A", "B", "C", "D", "E", "F", "G"],
+          "option_labels": null,
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Đoạn C: nhiều ngân hàng thiếu phương tiện mô tả mẫu, và mẫu \"with no record of its origin or characteristics was of limited use to a breeder\" = vấn đề do thiếu thông tin. Đoạn E nói về mẫu không được kiểm tra (chưa biết còn sống không), không phải thiếu hồ sơ nguồn gốc.",
+          "evidence": "a sample with no record of its origin or characteristics was of limited use to a breeder",
+          "skill_tag": "matching_information",
+          "trap_vi": "Đoạn E nhắc 'nobody could say with certainty' – thiếu thông tin về độ sống, dễ nhầm; câu hỏi nói về thông tin mô tả mẫu."
+        },
+        {
+          "id": "q11",
+          "type": "gap",
+          "prompt": "Summary: To extend their lifespan, most seeds are _____ and then stored at around minus eighteen degrees Celsius.",
+          "answer": ["dried"],
+          "word_limit": "NO MORE THAN TWO WORDS",
+          "explanation_vi": "Đáp án: dried. Đoạn D: hạt giống bền hơn \"if they are dried to a low moisture content and kept at temperatures well below freezing, typically around minus eighteen degrees Celsius\". extend their lifespan = remain viable for longer. Chỗ trống cần quá khứ phân từ.",
+          "evidence": "if they are dried to a low moisture content and kept at temperatures well below freezing, typically around minus eighteen degrees Celsius",
+          "skill_tag": "summary_completion",
+          "trap_vi": "Không điền 'frozen': trong bài hạt 'kept at temperatures below freezing', còn 'frozen' dùng cho loại hạt chết khi đông."
+        },
+        {
+          "id": "q12",
+          "type": "gap",
+          "prompt": "Summary: Seeds that cannot survive drying or freezing are described as _____ .",
+          "answer": ["recalcitrant"],
+          "word_limit": "NO MORE THAN TWO WORDS",
+          "explanation_vi": "Đáp án: recalcitrant. Đoạn D: \"produce seeds described as recalcitrant that die when dried or frozen\". cannot survive = die.",
+          "evidence": "that die when dried or frozen",
+          "skill_tag": "summary_completion",
+          "trap_vi": "Từ khó viết; chú ý chính tả (c-a-l-c-i-t-r-a-n-t). Sai chính tả sẽ mất điểm."
+        },
+        {
+          "id": "q13",
+          "type": "gap",
+          "prompt": "Summary: Many tropical tree species are preserved instead as small pieces of tissue kept in _____ .",
+          "answer": ["liquid nitrogen"],
+          "word_limit": "NO MORE THAN TWO WORDS",
+          "explanation_vi": "Đáp án: liquid nitrogen. Đoạn D: \"preserving tiny pieces of tissue in liquid nitrogen\". small = tiny; kept in = preserving in.",
+          "evidence": "preserving tiny pieces of tissue in liquid nitrogen",
+          "skill_tag": "summary_completion",
+          "trap_vi": "Đáp án gồm hai từ, nằm trong giới hạn NO MORE THAN TWO WORDS."
+        }
+      ],
+      "vocab": [
+        { "word": "landrace", "meaning_vi": "giống địa phương truyền thống" },
+        { "word": "domesticate", "meaning_vi": "thuần hoá" },
+        { "word": "viable", "meaning_vi": "có khả năng sống/nảy mầm" },
+        { "word": "recalcitrant", "meaning_vi": "(hạt) không chịu sấy khô/đông lạnh; cứng đầu" },
+        { "word": "germinate", "meaning_vi": "nảy mầm" },
+        { "word": "regeneration", "meaning_vi": "tái sinh, trồng lại để thay mẫu cũ" },
+        { "word": "permafrost", "meaning_vi": "lớp băng vĩnh cửu" },
+        { "word": "complement", "meaning_vi": "bổ sung cho nhau" },
+        { "word": "safeguard", "meaning_vi": "biện pháp bảo vệ" }
+      ]
+    }
+  ]
+}

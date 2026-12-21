@@ -1,0 +1,821 @@
+{
+  "items": [
+    {
+      "id": "ielts-l-t2-s1",
+      "exam": "ielts",
+      "skill": "listening",
+      "section": "section1",
+      "test_id": "ielts-test2",
+      "level": 2,
+      "title": "Booking a room at Millbridge House",
+      "topic": "accommodation",
+      "context": "You will hear a caller booking accommodation for a short course. Complete the booking form.",
+      "graphic": "MILLBRIDGE HOUSE — BOOKING FORM\nSurname: (1) ____\nCourse: environmental (2) ____\nArrival: (3) ____ September\nNumber of nights: (4) ____\nRoom type: (5) ____\nPrice per night: £(6) ____\nBreakfast starts at (7) ____ a.m.\nNearest bus route: (8) ____\nSpecial request: a (9) ____ pillow\nDeposit: £(10) ____",
+      "audio_script": [
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "Good morning, Millbridge House. This is Nora speaking. How may I help?"
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "Hello. I need a room while I attend a short course at the university in September."
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "Certainly. I can check availability. May I take your surname first?"
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "It is Ainsworth. A-I-N-S-W-O-R-T-H. People sometimes leave out the W, but it is there."
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "Thank you, Mr. Ainsworth. Which course are you attending? We host students from several departments."
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "It is environmental design. I nearly applied for environmental management, but the design course fits my work better."
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "Right. And when will you arrive?"
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "On the seventeenth of September. The course begins on the eighteenth, so I would like one day to settle in."
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "And when will you leave?"
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "On the twenty-second, after breakfast. That makes five nights, from the seventeenth through the night of the twenty-first."
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "Exactly. We have a standard room and a quiet room. The standard room faces the road and costs sixty-four pounds per night. The quiet room overlooks the courtyard and costs seventy-two pounds."
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "I will need to prepare presentations in the evenings, so the quiet room is worth it. Please book that."
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "The quiet room at seventy-two pounds per night. Breakfast is included. We serve it from seven fifteen until nine thirty."
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "Great. My first class is at nine. Is the university within walking distance?"
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "About thirty minutes on foot. Most guests take bus forty-two from the stop across the street. Bus fourteen goes to the sports center instead."
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "I will take the forty-two. One more thing: could I have a firm pillow? Soft ones give me neck pain."
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "I will note a firm pillow. We require a refundable deposit of fifty pounds now; the rest is paid when you arrive."
+        },
+        {
+          "speaker": "Caller",
+          "voice": "en-AU",
+          "text": "That is fine. Can I use a debit card?"
+        },
+        {
+          "speaker": "Receptionist",
+          "voice": "en-GB",
+          "text": "Yes. I will email the booking details before taking payment. Please check the dates and price carefully."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "Surname",
+          "answer": [
+            "Ainsworth"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: Ainsworth. Tên được đánh vần có chữ W, tránh viết thiếu như lời người gọi cảnh báo.",
+          "evidence": "It is Ainsworth. A-I-N-S-W-O-R-T-H.",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q2",
+          "type": "gap",
+          "prompt": "Course: environmental ____",
+          "answer": [
+            "design"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: design. Người gọi nêu management là khóa từng cân nhắc, nhưng đã chọn design.",
+          "evidence": "It is environmental design.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "gap",
+          "prompt": "Arrival: ____ September",
+          "answer": [
+            "17"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: 17. Ngày 18 là ngày khai giảng, không phải ngày đến.",
+          "evidence": "On the seventeenth of September.",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q4",
+          "type": "gap",
+          "prompt": "Number of nights: ____",
+          "answer": [
+            "5"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: 5. Đếm từ đêm 17 đến đêm 21; ngày 22 là ngày rời đi.",
+          "evidence": "That makes five nights",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q5",
+          "type": "gap",
+          "prompt": "Room type: ____",
+          "answer": [
+            "quiet"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: quiet. That chỉ quiet room trong câu trước, vì người gọi cần học buổi tối.",
+          "evidence": "Please book that.",
+          "skill_tag": "inference"
+        },
+        {
+          "id": "q6",
+          "type": "gap",
+          "prompt": "Price per night: £____",
+          "answer": [
+            "72"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: 72. £64 là phòng standard nhìn ra đường.",
+          "evidence": "The quiet room at seventy-two pounds per night.",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q7",
+          "type": "gap",
+          "prompt": "Breakfast starts at ____ a.m.",
+          "answer": [
+            "7:15"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: 7:15. 9:30 là giờ kết thúc, không phải giờ bắt đầu.",
+          "evidence": "We serve it from seven fifteen until nine thirty.",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q8",
+          "type": "gap",
+          "prompt": "Nearest bus route: ____",
+          "answer": [
+            "42"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: 42. Bus 14 đi trung tâm thể thao, không đến trường.",
+          "evidence": "Most guests take bus forty-two from the stop across the street.",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q9",
+          "type": "gap",
+          "prompt": "Special request: a ____ pillow",
+          "answer": [
+            "firm"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: firm. Soft pillow gây đau cổ và bị loại.",
+          "evidence": "I will note a firm pillow.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q10",
+          "type": "gap",
+          "prompt": "Deposit: £____",
+          "answer": [
+            "50"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: 50. Đây là tiền đặt cọc, không phải giá phòng £72.",
+          "evidence": "a refundable deposit of fifty pounds now",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "ielts-l-t2-s2",
+      "exam": "ielts",
+      "skill": "listening",
+      "section": "section2",
+      "test_id": "ielts-test2",
+      "level": 2,
+      "title": "Orientation at Greystone Nature Reserve",
+      "topic": "environment",
+      "context": "You will hear a ranger giving visitor information about a nature reserve.",
+      "graphic": "GREYSTONE RESERVE VISITOR NOTES\nOpening month for the new bird hide: (6) ____\nLength of marked lake path: (7) ____ km\nBorrowing point for binoculars: (8) ____ desk\nMain material in new boardwalk: (9) ____\nLast guided walk starts at (10) ____ p.m.",
+      "audio_script": [
+        {
+          "speaker": "Ranger",
+          "voice": "en-GB",
+          "text": "Welcome to Greystone Nature Reserve. Before we set off, I will explain the facilities and a few rules that keep both visitors and wildlife safe. The reserve began as farmland, and the old stone barn you passed at the entrance is now our education center. The visitor center is the newer wooden building beyond it."
+        },
+        {
+          "speaker": "Ranger",
+          "voice": "en-GB",
+          "text": "The wetland is especially important for migrating birds. A new bird hide will open in October, after the nesting season. We had originally hoped to finish it in August, but construction would have disturbed the birds. In the meantime, the older hide beside the reeds remains open."
+        },
+        {
+          "speaker": "Ranger",
+          "voice": "en-GB",
+          "text": "There are three marked routes. The short woodland loop takes about forty minutes. The lake path is 3.6 kilometers long and takes roughly an hour. The ridge route is steeper, and we recommend it only to experienced walkers wearing sturdy shoes. If you are visiting with young children, the woodland loop is easiest."
+        },
+        {
+          "speaker": "Ranger",
+          "voice": "en-GB",
+          "text": "On the map, the picnic lawn is just beyond the education center. You may eat there, but please take all rubbish home; we do not put bins near the wetland because food waste attracts foxes. Dogs are welcome on the lake path if kept on a short lead. They are not permitted on the ridge route, where ground-nesting birds are vulnerable."
+        },
+        {
+          "speaker": "Ranger",
+          "voice": "en-GB",
+          "text": "If you would like a closer view of the birds, you can borrow binoculars at the information desk. There is no hire charge; just leave a photo ID while you use them. Please return them before the visitor center closes at five. The old boardwalk across the marsh became slippery in winter. Its replacement uses recycled plastic, which is more durable than untreated timber and does not require chemical coating. Work should finish in September."
+        },
+        {
+          "speaker": "Ranger",
+          "voice": "en-GB",
+          "text": "Guided walks begin at ten in the morning, one thirty, and three forty-five in the afternoon. The last one starts at 3:45 p.m., giving us enough daylight to return safely. Although the visitor center stays open until five, the gates close at half past five. The guide will ask about any mobility needs before you leave. Now, please follow me to the education center."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What was the reserve before it became a protected area?",
+          "options": [
+            "A quarry",
+            "Farmland",
+            "A railway yard",
+            "A campsite"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “The reserve began as farmland”. A sai: quarry không được nhắc C sai: railway yard không được nhắc D sai: campsite không được nhắc",
+          "evidence": "The reserve began as farmland",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "Which building is used for education?",
+          "options": [
+            "The old stone barn",
+            "The new wooden building",
+            "The bird hide",
+            "The visitor center"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “the old stone barn you passed at the entrance is now our education center”. B sai: nhà gỗ mới là visitor center C sai: bird hide dành quan sát chim D sai: visitor center là tòa nhà gỗ mới",
+          "evidence": "the old stone barn you passed at the entrance is now our education center",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "Which route is recommended for families with young children?",
+          "options": [
+            "The ridge route",
+            "The lake path",
+            "The woodland loop",
+            "The boardwalk"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “the woodland loop is easiest”. A sai: ridge dốc và dành người có kinh nghiệm B sai: lake dài hơn, không phải gợi ý cho trẻ D sai: boardwalk đang được thay mới",
+          "evidence": "the woodland loop is easiest",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "Why are there no bins near the wetland?",
+          "options": [
+            "They would attract foxes",
+            "They are too expensive",
+            "They block the view",
+            "They flood in winter"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “food waste attracts foxes”. B sai: không nêu chi phí C sai: không nêu tầm nhìn D sai: không nêu ngập nước",
+          "evidence": "food waste attracts foxes",
+          "skill_tag": "purpose"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "Where may visitors walk with dogs on a lead?",
+          "options": [
+            "On the ridge route",
+            "On the lake path",
+            "Inside the bird hide",
+            "On the new boardwalk"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Dogs are welcome on the lake path if kept on a short lead.”. A sai: ridge cấm chó C sai: không nói cho chó vào bird hide D sai: boardwalk đang xây",
+          "evidence": "Dogs are welcome on the lake path if kept on a short lead.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q6",
+          "type": "gap",
+          "prompt": "Opening month for the new bird hide: ____",
+          "answer": [
+            "October"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: October. August là dự định ban đầu bị hoãn.",
+          "evidence": "A new bird hide will open in October",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q7",
+          "type": "gap",
+          "prompt": "Length of marked lake path: ____ km",
+          "answer": [
+            "3.6"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: 3.6. Không nhầm với ba tuyến đường hay bốn mươi phút của woodland loop.",
+          "evidence": "The lake path is 3.6 kilometers long",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q8",
+          "type": "gap",
+          "prompt": "Borrowing point for binoculars: ____ desk",
+          "answer": [
+            "information"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: information. Giấy tờ để lại là photo ID, không phải tên quầy.",
+          "evidence": "borrow binoculars at the information desk",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q9",
+          "type": "gap",
+          "prompt": "Main material in new boardwalk: ____",
+          "answer": [
+            "recycled plastic"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: recycled plastic. Timber là vật liệu được đem ra so sánh, không phải vật liệu mới.",
+          "evidence": "Its replacement uses recycled plastic",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q10",
+          "type": "gap",
+          "prompt": "Last guided walk starts at ____ p.m.",
+          "answer": [
+            "3:45"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: 3:45. 5 p.m. là giờ đóng visitor center; 5:30 là giờ đóng cổng.",
+          "evidence": "The last one starts at 3:45 p.m.",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "ielts-l-t2-s3",
+      "exam": "ielts",
+      "skill": "listening",
+      "section": "section3",
+      "test_id": "ielts-test2",
+      "level": 3,
+      "title": "Student discussion about urban heat research",
+      "topic": "research",
+      "context": "You will hear two students discussing a research project with their tutor.",
+      "graphic": "URBAN HEAT PROJECT\nPrimary comparison: street (7) ____\nMeasurement times: morning and (8) ____\nData recording tool: (9) ____\nFinal presentation length: (10) ____ minutes",
+      "audio_script": [
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
+          "text": "So, Maya and Ben, tell me how your urban heat project has changed since our last meeting."
+        },
+        {
+          "speaker": "Maya",
+          "voice": "en-GB",
+          "text": "Initially we planned to compare two city parks, but both have almost the same tree cover. We would learn more by comparing streets with trees against streets without them."
+        },
+        {
+          "speaker": "Ben",
+          "voice": "en-GB",
+          "text": "We have selected four residential streets, two of each type. We also considered the shopping district, but traffic there would make comparisons difficult."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
+          "text": "That is sensible. What are you measuring?"
+        },
+        {
+          "speaker": "Maya",
+          "voice": "en-GB",
+          "text": "Air temperature and the temperature of the pavement surface. The surface reading changes much more quickly when direct sun reaches it."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
+          "text": "Have you decided when to take readings?"
+        },
+        {
+          "speaker": "Ben",
+          "voice": "en-GB",
+          "text": "We thought of noon, when it is hottest, and a morning reading. But the professor said we should include the late afternoon to see whether shaded streets cool at a different rate. So we will measure in the morning and late afternoon."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
+          "text": "Good. How will you keep the locations consistent?"
+        },
+        {
+          "speaker": "Maya",
+          "voice": "en-GB",
+          "text": "We will photograph each spot and mark it on a digital map. We almost used a paper map, but it would be hard to share updates. We will record the temperatures in a spreadsheet, with one row per location and time."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
+          "text": "I have read your first literature review. You cite the 2015 report on roof color, but that study was about buildings, not streets. Replace it with the recent article about pavement materials."
+        },
+        {
+          "speaker": "Ben",
+          "voice": "en-GB",
+          "text": "I found that article yesterday. It also warns that the color of a pavement can affect a surface reading, so we should record pavement color in our notes."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
+          "text": "Exactly. What about interviewing residents?"
+        },
+        {
+          "speaker": "Maya",
+          "voice": "en-GB",
+          "text": "We wanted to ask them how comfortable they felt, but ethics approval would take too long this term. We have removed interviews and will focus on measured data."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
+          "text": "That is an appropriate decision. For the final presentation, you have twelve minutes, followed by three minutes of questions. Do not spend all twelve minutes describing your method; show one clear graph of the findings."
+        },
+        {
+          "speaker": "Ben",
+          "voice": "en-GB",
+          "text": "Could we include a map too?"
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-GB",
+          "text": "Yes, as long as it identifies the four streets without showing anyone’s home address. Send your draft slides by next Tuesday, and we can discuss the graph before you present."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why did the students reject a comparison of two parks?",
+          "options": [
+            "They were closed to visitors",
+            "They had similar tree cover",
+            "One was too far away",
+            "Their paths were under repair"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “both have almost the same tree cover”. A sai: không nói đóng cửa C sai: không nói khoảng cách D sai: không nhắc sửa đường",
+          "evidence": "both have almost the same tree cover",
+          "skill_tag": "inference"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "Why was the shopping district excluded?",
+          "options": [
+            "Traffic would complicate the comparison",
+            "No trees grow there",
+            "The shops close early",
+            "The tutor prohibited it"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “traffic there would make comparisons difficult”. B sai: không nói khu này không có cây C sai: giờ đóng cửa shop không liên quan D sai: tutor đồng ý quyết định, không ra lệnh",
+          "evidence": "traffic there would make comparisons difficult",
+          "skill_tag": "purpose"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "Which surface changes temperature rapidly in direct sun?",
+          "options": [
+            "The air",
+            "The roofs",
+            "The pavement",
+            "The tree leaves"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “The surface reading changes much more quickly when direct sun reaches it.”. A sai: air temperature là phép đo khác B sai: roofs chỉ trong tài liệu cũ D sai: không đo lá cây",
+          "evidence": "The surface reading changes much more quickly when direct sun reaches it.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "What should replace the 2015 report in the review?",
+          "options": [
+            "An interview transcript",
+            "An article about pavement materials",
+            "A map of traffic routes",
+            "A study of park opening hours"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Replace it with the recent article about pavement materials.”. A sai: interviews bị bỏ C sai: map dùng xác định vị trí D sai: giờ mở công viên không được nhắc",
+          "evidence": "Replace it with the recent article about pavement materials.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "Why will the students not interview residents?",
+          "options": [
+            "They cannot find volunteers",
+            "Ethics approval would take too long",
+            "The residents requested payment",
+            "The tutor dislikes interviews"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “ethics approval would take too long this term”. A sai: không nói thiếu tình nguyện viên C sai: không nói cần trả tiền D sai: tutor nói quyết định phù hợp, không phản đối phương pháp phỏng vấn nói chung",
+          "evidence": "ethics approval would take too long this term",
+          "skill_tag": "purpose"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "What does the tutor want the final presentation to include?",
+          "options": [
+            "Several detailed tables",
+            "One clear graph",
+            "A recording of interviews",
+            "A complete list of addresses"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “show one clear graph of the findings”. A sai: tutor muốn biểu đồ rõ, không yêu cầu nhiều bảng C sai: interviews đã bỏ D sai: không hiển thị địa chỉ nhà",
+          "evidence": "show one clear graph of the findings",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q7",
+          "type": "gap",
+          "prompt": "Primary comparison: street ____",
+          "answer": [
+            "trees"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: trees. So sánh có/không có cây, thay cho so sánh hai công viên.",
+          "evidence": "comparing streets with trees against streets without them",
+          "skill_tag": "summary_completion"
+        },
+        {
+          "id": "q8",
+          "type": "gap",
+          "prompt": "Measurement times: morning and ____",
+          "answer": [
+            "late afternoon"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: late afternoon. Noon là đề xuất ban đầu đã được thay.",
+          "evidence": "measure in the morning and late afternoon",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q9",
+          "type": "gap",
+          "prompt": "Data recording tool: ____",
+          "answer": [
+            "spreadsheet"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: spreadsheet. Digital map dùng đánh dấu vị trí, không dùng ghi số đo.",
+          "evidence": "record the temperatures in a spreadsheet",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q10",
+          "type": "gap",
+          "prompt": "Final presentation length: ____ minutes",
+          "answer": [
+            "12"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: 12. Ba phút hỏi đáp là phần riêng, không cộng vào thời lượng thuyết trình.",
+          "evidence": "you have twelve minutes, followed by three minutes of questions",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "ielts-l-t2-s4",
+      "exam": "ielts",
+      "skill": "listening",
+      "section": "section4",
+      "test_id": "ielts-test2",
+      "level": 3,
+      "title": "Lecture on restoring coastal salt marshes",
+      "topic": "environment",
+      "context": "You will hear a lecture about salt-marsh restoration. Complete the notes.",
+      "graphic": "SALT-MARSH RESTORATION\n1 Marshes reduce the force of coastal (1) ____.\n2 Early drainage was intended to create (2) ____.\n3 Some restored sites require removal of old (3) ____.\n4 A small channel lets (4) ____ flow into the marsh.\n5 Young plants are protected from (5) ____.\n6 Researchers measure soil (6) ____.\n7 Bird counts are carried out in (7) ____.\n8 The first clear plant changes appeared after (8) ____ years.\n9 Local residents helped build a (9) ____.\n10 Ongoing work needs a long-term (10) ____.",
+      "audio_script": [
+        {
+          "speaker": "Lecturer",
+          "voice": "en-GB",
+          "text": "Today I will describe the restoration of coastal salt marshes. These wetlands are shaped by tides: seawater enters, deposits fine sediment, and supports plants that tolerate salt. For coastal communities, one practical benefit is that marsh vegetation reduces the force of waves before they reach a road or a building. This does not replace a sea wall everywhere, but it can complement engineered protection."
+        },
+        {
+          "speaker": "Lecturer",
+          "voice": "en-GB",
+          "text": "In the nineteenth and twentieth centuries, many marshes were drained to create farmland. Farmers built low embankments and channels to keep tidal water out. Some fields remained productive for decades, but others gradually lost their soil quality. Modern restoration projects have to work with that history. In some locations, the first step is removing old embankments so water can reach the land again. Elsewhere, the embankments protect houses and cannot simply be taken away."
+        },
+        {
+          "speaker": "Lecturer",
+          "voice": "en-GB",
+          "text": "At our study site, we opened a narrow channel through one embankment. The channel allows seawater to flow in twice a day. We did not flood the entire field at once; water levels were increased gradually to reduce stress on nearby land. Engineers measured the ground level before opening the channel, because a few centimeters can determine which plants survive."
+        },
+        {
+          "speaker": "Lecturer",
+          "voice": "en-GB",
+          "text": "Planting is not always necessary. Seeds may arrive naturally with the tide. However, where erosion was strong, volunteers planted young salt-tolerant grasses. They placed temporary mesh around each planting patch to protect the shoots from grazing geese. The mesh was removed once the plants had established roots. It would have been easier to install a permanent fence, but that could have blocked other wildlife."
+        },
+        {
+          "speaker": "Lecturer",
+          "voice": "en-GB",
+          "text": "How do we know whether restoration is working? We measure soil salinity every month, since an overly salty surface can prevent seedlings from growing. We also record the number and height of plants along fixed lines. Bird counts are carried out in winter, when many migrating species use the marsh to feed. A single count would tell us very little; repeating the same method each year is essential."
+        },
+        {
+          "speaker": "Lecturer",
+          "voice": "en-GB",
+          "text": "The first clear changes in vegetation appeared after three years, later than some funders expected. By year five, the new grasses had trapped enough sediment to raise parts of the marsh surface. This result matters because rising sea levels may otherwise leave low marshes underwater for too long. We cannot assume every site will respond at the same pace, though."
+        },
+        {
+          "speaker": "Lecturer",
+          "voice": "en-GB",
+          "text": "The project also involves the community. Residents helped build a raised footpath along the edge of the study area, allowing visitors to see the wetland without walking on delicate plants. Local schools now use that path for field lessons. Maintaining it, checking the channel, and continuing annual surveys all require a long-term budget. Restoration is a continuing responsibility, not a one-day construction project."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "Marshes reduce the force of coastal ____",
+          "answer": [
+            "waves"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: waves. Bài giảng nói marsh làm giảm lực sóng, không thay hoàn toàn sea wall.",
+          "evidence": "reduces the force of waves",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "gap",
+          "prompt": "Early drainage was intended to create ____",
+          "answer": [
+            "farmland"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: farmland. Embankments là công trình thoát nước, không phải mục đích cuối.",
+          "evidence": "drained to create farmland",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "gap",
+          "prompt": "Some restored sites require removal of old ____",
+          "answer": [
+            "embankments"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: embankments. Channels có thể được mở sau đó; thứ bị gỡ là embankments.",
+          "evidence": "removing old embankments",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "gap",
+          "prompt": "A small channel lets ____ flow into the marsh",
+          "answer": [
+            "seawater"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: seawater. Dòng chảy là seawater theo thủy triều, không phải nước ngọt.",
+          "evidence": "allows seawater to flow in twice a day",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "gap",
+          "prompt": "Young plants are protected from ____",
+          "answer": [
+            "grazing geese"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: grazing geese. Mesh là vật dùng bảo vệ, geese mới là tác nhân cần tránh.",
+          "evidence": "protect the shoots from grazing geese",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q6",
+          "type": "gap",
+          "prompt": "Researchers measure soil ____",
+          "answer": [
+            "salinity"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: salinity. Họ còn đo chiều cao cây, nhưng chỗ trống theo sau soil.",
+          "evidence": "measure soil salinity every month",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q7",
+          "type": "gap",
+          "prompt": "Bird counts are carried out in ____",
+          "answer": [
+            "winter"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: winter. Đếm hằng năm vào mùa đông, không phải mùa trồng cây.",
+          "evidence": "Bird counts are carried out in winter",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q8",
+          "type": "gap",
+          "prompt": "The first clear plant changes appeared after ____ years",
+          "answer": [
+            "3"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: 3. Năm thứ năm là lúc tích tụ trầm tích rõ, không phải thay đổi thực vật đầu tiên.",
+          "evidence": "The first clear changes in vegetation appeared after three years",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q9",
+          "type": "gap",
+          "prompt": "Local residents helped build a ____",
+          "answer": [
+            "raised footpath"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: raised footpath. Footpath dành cho người tham quan, khác với channel do kỹ sư mở.",
+          "evidence": "Residents helped build a raised footpath",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q10",
+          "type": "gap",
+          "prompt": "Ongoing work needs a long-term ____",
+          "answer": [
+            "budget"
+          ],
+          "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "explanation_vi": "Đáp án: budget. Ý chính là kinh phí bảo trì và khảo sát lâu dài.",
+          "evidence": "all require a long-term budget",
+          "skill_tag": "summary_completion"
+        }
+      ]
+    }
+  ]
+}

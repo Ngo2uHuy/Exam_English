@@ -1,0 +1,253 @@
+{
+  "items": [
+    {
+      "id": "ielts-r-t2-p3",
+      "exam": "ielts",
+      "skill": "reading",
+      "section": "passage3",
+      "test_id": "ielts-test2",
+      "level": 5,
+      "title": "The Limits of the Nudge",
+      "topic": "economics",
+      "context": "You should spend about 20 minutes on Questions 27-40, which are based on Reading Passage 3.",
+      "image_description": null,
+      "graphic": null,
+      "audio_script": [],
+      "options_audio_only": false,
+      "passages": [
+        {
+          "label": "The Limits of the Nudge",
+          "text": "In 2008 a slim book on behavioural economics popularised an idea that has since reshaped public policy in dozens of countries: that governments can improve citizens' decisions, without restricting their freedom, simply by altering the way choices are presented. Enrolling employees in pension schemes by default, for example, raises participation dramatically, because most people stay with whatever option requires no action. The approach, known as nudging, appealed to politicians across the spectrum since it promised large benefits at negligible cost. A decade and a half later, however, the enthusiasm deserves closer scrutiny.\n\nThe theoretical foundation of nudging is the finding, associated with the psychologists who pioneered the study of heuristics, that human judgement is systematically biased. People discount the future steeply, overweight vivid risks and cling to the status quo. Nudge advocates infer from this that individuals are poor decision-makers and that a well-informed designer can compensate for their weaknesses. Yet the inference is less secure than it appears. That a bias exists in a laboratory puzzle does not show that it produces costly errors in ordinary life, where people can draw on experience, advice and habit. Cognitive scientist Dr Lena Brandt argues that many so-called biases are rational responses to uncertainty. A shopper who declines an unfamiliar financial product, she points out, may be acting prudently rather than irrationally. Moreover, the original experiments were conducted largely on university students in wealthy countries, a narrow basis for sweeping conclusions about human nature.\n\nBrandt's second line of criticism concerns the assumption that deliberate calculation is always the benchmark of good judgement. Studies of experienced firefighters and clinicians suggest that their rapid, intuitive assessments are often highly accurate, provided they work in environments that give consistent feedback. Simple rules of thumb can even outperform elaborate statistical models when the future is uncertain and data are scarce. If so, a nudge that steers a person away from an intuitive choice towards a designer's preferred one may sometimes reduce the quality of the decision rather than improve it. The designer, after all, is subject to the same cognitive limitations as anyone else, and usually knows far less about the individual's circumstances. In short, the capacity of ordinary people to judge their own interests may have been underestimated.\n\nEvidence for the durability of nudges is also thinner than headlines suggest. A review by Brandt's group of 120 published trials found that the average effect declined by roughly half within a year, and that studies reporting the largest effects were disproportionately those with the smallest samples, a pattern typical of publication bias. Defaults in pension enrolment do persist, but they are the exception: interventions aimed at diet, energy use or exercise produced benefits that faded as soon as the prompt was removed. Policymakers who rely on early results may therefore be buying less than they believe.\n\nA further concern is ethical. Defenders of nudging describe it as libertarian paternalism, since choice is preserved. Critics counter that influence which operates beneath conscious deliberation is difficult to resist precisely because it is not noticed. The economist Samuel Okoro, who is sympathetic to the programme in principle, accepts that transparency is essential: a nudge that would be rejected if its purpose were disclosed is, he argues, closer to manipulation than to persuasion. Yet few government units publish the reasoning behind the nudges they deploy, and it is rarely clear who decides which outcome counts as better.\n\nThere is, moreover, a risk of displacement. When a modest intervention is seen to work, it can crowd out more demanding measures. Tobacco consumption fell sharply only when taxation and advertising bans were introduced alongside information campaigns; had officials relied on prominent health warnings alone, the decline would almost certainly have been slower. Nudges are cheap, and cheapness is a seductive quality in a political environment where budgets are tight, but it should not be mistaken for effectiveness. Governments may be tempted to use nudges to appear active while avoiding the harder choices of regulation. The danger is that political attention, once satisfied by a visible initiative, moves elsewhere, leaving the underlying problem largely untouched.\n\nNothing in these objections implies that behavioural insights are worthless. Simplifying forms, sending timely reminders and setting sensible defaults cost little and, in many contexts, help. The error lies in treating them as a comprehensive philosophy of governance. A more defensible position, which Brandt calls evidence-first pragmatism, would require every proposed nudge to be tested in a trial, its effects to be tracked over several years, and its rationale to be published in plain language. Such conditions would not eliminate the technique, but they would restrict it to the situations in which it demonstrably works. Such transparency would also allow independent researchers to check whether the promised benefits materialise, something that is currently difficult.\n\nUltimately, the debate reveals an uncomfortable truth about the relationship between science and policy. Findings produced under controlled conditions travel poorly to the complex settings in which policy operates, and the confidence with which they are exported often exceeds their warrant. If behavioural economics is to retain its credibility, its practitioners will need to be as sceptical about their own interventions as they are about the intuitions of the public they seek to guide."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "ynng",
+          "prompt": "The writer accepts that default enrolment can have a lasting effect on pension participation.",
+          "answer": "YES",
+          "explanation_vi": "Đáp án YES. Đoạn 4: 'Defaults in pension enrolment do persist, but they are the exception' - tác giả thừa nhận hiệu ứng mặc định trong lương hưu kéo dài (persist = lasting), dù là ngoại lệ. Câu hỏi hỏi quan điểm tác giả, nên YES.",
+          "evidence": "Defaults in pension enrolment do persist",
+          "skill_tag": "writer_view",
+          "trap_vi": "Cả bài phê phán nudge nên dễ chọn NO; nhưng tác giả vẫn công nhận ngoại lệ này."
+        },
+        {
+          "id": "q2",
+          "type": "ynng",
+          "prompt": "The writer thinks that evidence of bias in laboratory tasks is enough to prove that people make costly mistakes in daily life.",
+          "answer": "NO",
+          "explanation_vi": "Đáp án NO. Đoạn 2: 'That a bias exists in a laboratory puzzle does not show that it produces costly errors in ordinary life' - tác giả phủ nhận việc suy ra từ phòng thí nghiệm là đủ. Mâu thuẫn trực tiếp nên là NO, không phải NOT GIVEN.",
+          "evidence": "That a bias exists in a laboratory puzzle does not show that it produces costly errors in ordinary life",
+          "skill_tag": "writer_view",
+          "trap_vi": "Cấu trúc phủ định 'does not show' là tín hiệu của NO khi câu hỏi khẳng định 'is enough to prove'."
+        },
+        {
+          "id": "q3",
+          "type": "ynng",
+          "prompt": "The writer states that nudges aimed at diet have been more effective than those aimed at energy use.",
+          "answer": "NOT GIVEN",
+          "explanation_vi": "Đáp án NOT GIVEN. Đoạn 4 gộp 'diet, energy use or exercise' và nói chung lợi ích đều phai nhạt khi bỏ lời nhắc. Bài không so sánh mức hiệu quả giữa ăn uống và năng lượng, nên không thể kết luận YES/NO.",
+          "evidence": "interventions aimed at diet, energy use or exercise produced benefits that faded as soon as the prompt was removed",
+          "skill_tag": "writer_view",
+          "trap_vi": "Hai lĩnh vực cùng xuất hiện trong một câu khiến ta tưởng có so sánh; thực ra chỉ là liệt kê."
+        },
+        {
+          "id": "q4",
+          "type": "ynng",
+          "prompt": "The writer suggests that governments are not open enough about the reasons for their nudges.",
+          "answer": "YES",
+          "explanation_vi": "Đáp án YES. Đoạn 5: 'few government units publish the reasoning behind the nudges they deploy' - 'few ... publish' = 'not open enough'. Tác giả nêu đây là điều đáng lo.",
+          "evidence": "few government units publish the reasoning behind the nudges they deploy",
+          "skill_tag": "paraphrase",
+          "trap_vi": "Okoro nói minh bạch là thiết yếu; nhưng ý chê chính phủ không công bố là của tác giả."
+        },
+        {
+          "id": "q5",
+          "type": "ynng",
+          "prompt": "The writer believes that governments should stop using behavioural insights altogether.",
+          "answer": "NO",
+          "explanation_vi": "Đáp án NO. Đoạn 7: 'Nothing in these objections implies that behavioural insights are worthless' và tác giả đề xuất giữ lại kỹ thuật nhưng giới hạn trong các tình huống chứng minh được hiệu quả. 'stop ... altogether' trái với quan điểm này.",
+          "evidence": "Nothing in these objections implies that behavioural insights are worthless",
+          "skill_tag": "writer_view",
+          "trap_vi": "Giọng điệu phê phán chung dễ khiến chọn YES; hãy đọc đoạn kết luận để xác định lập trường thực sự."
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "What is the writer's main purpose in the passage?",
+          "options": [
+            "To argue that nudging should be treated with greater caution",
+            "To explain how governments design nudges",
+            "To compare behavioural economics with traditional economics",
+            "To propose that regulation should replace nudging entirely"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Đoạn 1 nêu mục đích: 'the enthusiasm deserves closer scrutiny', rồi các đoạn sau đưa ra phê bình về lý thuyết, bằng chứng, đạo đức và rủi ro. B sai vì không mô tả quy trình thiết kế. C sai vì không có so sánh với kinh tế học truyền thống. D sai vì tác giả không muốn loại bỏ hoàn toàn nudge.",
+          "evidence": "the enthusiasm deserves closer scrutiny",
+          "skill_tag": "purpose",
+          "trap_vi": "D là bẫy cực đoan hoá; câu hỏi mục đích cần ý bao quát toàn bài, không phải một chi tiết."
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "What does Brandt suggest about many apparent biases?",
+          "options": [
+            "They disappear once people receive training.",
+            "They are found mainly among experts.",
+            "They may be reasonable reactions to uncertain situations.",
+            "They are limited to financial decisions."
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Đoạn 2: 'many so-called biases are rational responses to uncertainty' - 'reasonable reactions to uncertain situations'. A và B không được đề cập. D sai: ví dụ về sản phẩm tài chính chỉ là minh hoạ, không giới hạn phạm vi.",
+          "evidence": "many so-called biases are rational responses to uncertainty",
+          "skill_tag": "paraphrase",
+          "trap_vi": "Ví dụ người mua hàng và sản phẩm tài chính tạo bẫy cho phương án D."
+        },
+        {
+          "id": "q8",
+          "type": "mcq",
+          "prompt": "What point does the writer make through the example of tobacco consumption?",
+          "options": [
+            "Health warnings were more effective than taxation.",
+            "Advertising bans should be introduced before other measures.",
+            "Tight budgets are the main reason nudges fail.",
+            "Low-cost measures may reduce willingness to adopt tougher ones."
+          ],
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Đoạn 6: nudge 'can crowd out more demanding measures'; ví dụ thuốc lá cho thấy giảm mạnh chỉ khi có thuế và cấm quảng cáo. A sai vì cảnh báo một mình sẽ làm giảm chậm hơn. B sai vì không có ý về thứ tự. C sai vì ngân sách eo hẹp là lý do nudge hấp dẫn, không phải lý do thất bại.",
+          "evidence": "it can crowd out more demanding measures",
+          "skill_tag": "inference",
+          "trap_vi": "C đảo ngược quan hệ: ngân sách eo hẹp làm nudge hấp dẫn chứ không làm nó thất bại."
+        },
+        {
+          "id": "q9",
+          "type": "matching",
+          "prompt": "In Brandt's review of published trials, the largest effects",
+          "options": [
+            "came mostly from studies with small samples.",
+            "has a greater impact on older citizens.",
+            "is closer to manipulation than to persuasion.",
+            "should be tracked over several years.",
+            "often changes the choices of experts.",
+            "has been rejected by most governments.",
+            "is justified by laboratory experiments alone."
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Đoạn 4: 'studies reporting the largest effects were disproportionately those with the smallest samples' - 'came mostly from studies with small samples'. Các phần còn lại không được đề cập hoặc sai ngữ pháp với câu dẫn.",
+          "evidence": "studies reporting the largest effects were disproportionately those with the smallest samples",
+          "skill_tag": "sentence_completion",
+          "trap_vi": "Kiểm tra ngữ pháp: câu dẫn có chủ ngữ số nhiều 'the largest effects' nên đáp án C, D (động từ số ít 'is/should') không khớp."
+        },
+        {
+          "id": "q10",
+          "type": "matching",
+          "prompt": "According to Okoro, a nudge whose purpose people would reject if it were disclosed",
+          "options": [
+            "came mostly from studies with small samples.",
+            "has a greater impact on older citizens.",
+            "is closer to manipulation than to persuasion.",
+            "should be tracked over several years.",
+            "often changes the choices of experts.",
+            "has been rejected by most governments.",
+            "is justified by laboratory experiments alone."
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Đoạn 5: Okoro cho rằng 'a nudge that would be rejected if its purpose were disclosed is ... closer to manipulation than to persuasion'. A và D không liên quan, F sai vì không nói chính phủ bác bỏ.",
+          "evidence": "a nudge that would be rejected if its purpose were disclosed is, he argues, closer to manipulation than to persuasion",
+          "skill_tag": "sentence_completion",
+          "trap_vi": "Đáp án F ('has been rejected') nghe giống 'would be rejected' nhưng đây là bẫy từ vựng: câu gốc là giả định, không phải thực tế."
+        },
+        {
+          "id": "q11",
+          "type": "matching",
+          "prompt": "Under Brandt's evidence-first proposal, the impact of each nudge",
+          "options": [
+            "came mostly from studies with small samples.",
+            "has a greater impact on older citizens.",
+            "is closer to manipulation than to persuasion.",
+            "should be tracked over several years.",
+            "often changes the choices of experts.",
+            "has been rejected by most governments.",
+            "is justified by laboratory experiments alone."
+          ],
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Đoạn 7: Brandt yêu cầu 'its effects to be tracked over several years' - 'should be tracked over several years'. G sai vì bà phản đối việc chỉ dựa vào phòng thí nghiệm.",
+          "evidence": "its effects to be tracked over several years",
+          "skill_tag": "sentence_completion",
+          "trap_vi": "G ('justified by laboratory experiments alone') đối lập với lập luận ở đoạn 2 và 7."
+        },
+        {
+          "id": "q12",
+          "type": "matching",
+          "prompt": "Results obtained under ______ conditions often travel poorly to the complex settings in which policy operates.",
+          "options": [
+            "sceptical",
+            "confidence",
+            "domestic",
+            "controlled",
+            "modest",
+            "voluntary",
+            "anxiety",
+            "hostile"
+          ],
+          "answer": "D",
+          "explanation_vi": "Đáp án D (controlled). Đoạn 8: 'Findings produced under controlled conditions travel poorly to the complex settings in which policy operates'. 'results obtained' = 'findings produced'. Chỗ trống cần tính từ bổ nghĩa cho 'conditions', nên loại confidence và anxiety (danh từ).",
+          "evidence": "Findings produced under controlled conditions travel poorly",
+          "skill_tag": "summary_completion",
+          "trap_vi": "Có nhiều tính từ trong hộp (domestic, modest, voluntary, hostile); phải dựa vào bài chứ không chỉ dựa vào từ loại."
+        },
+        {
+          "id": "q13",
+          "type": "matching",
+          "prompt": "The ______ with which such findings are exported usually goes beyond what the evidence justifies.",
+          "options": [
+            "sceptical",
+            "confidence",
+            "domestic",
+            "controlled",
+            "modest",
+            "voluntary",
+            "anxiety",
+            "hostile"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B (confidence). Đoạn 8: 'the confidence with which they are exported often exceeds their warrant'. 'goes beyond what the evidence justifies' = 'exceeds their warrant'. Chỗ trống cần danh từ; 'anxiety' cùng từ loại nhưng nghĩa không phù hợp.",
+          "evidence": "the confidence with which they are exported often exceeds their warrant",
+          "skill_tag": "summary_completion",
+          "trap_vi": "Bẫy: anxiety cùng loại từ (danh từ) nhưng bài không nói về sự lo lắng."
+        },
+        {
+          "id": "q14",
+          "type": "matching",
+          "prompt": "Practitioners of behavioural economics should be as ______ about their own interventions as they are about the intuitions of the public.",
+          "options": [
+            "sceptical",
+            "confidence",
+            "domestic",
+            "controlled",
+            "modest",
+            "voluntary",
+            "anxiety",
+            "hostile"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A (sceptical). Câu cuối: 'its practitioners will need to be as sceptical about their own interventions as they are about the intuitions of the public'. 'modest' có nghĩa gần nhưng không khớp với 'sceptical about'; 'hostile' quá mạnh.",
+          "evidence": "its practitioners will need to be as sceptical about their own interventions",
+          "skill_tag": "summary_completion",
+          "trap_vi": "'modest' và 'hostile' cùng là tính từ nhưng không diễn đạt đúng thái độ hoài nghi của tác giả."
+        }
+      ],
+      "vocab": [
+        { "word": "nudge", "meaning_vi": "cú hích (tác động nhẹ để thay đổi hành vi)" },
+        { "word": "heuristic", "meaning_vi": "quy tắc ngón tay cái, lối suy nghĩ tắt" },
+        { "word": "scrutiny", "meaning_vi": "sự xem xét kỹ lưỡng" },
+        { "word": "paternalism", "meaning_vi": "chủ nghĩa gia trưởng (can thiệp vì lợi ích người khác)" },
+        { "word": "displacement", "meaning_vi": "sự thay thế, sự lấn át" },
+        { "word": "durability", "meaning_vi": "độ bền, tính lâu dài" },
+        { "word": "prudently", "meaning_vi": "một cách thận trọng" },
+        { "word": "warrant", "meaning_vi": "cơ sở biện minh" },
+        { "word": "sceptical", "meaning_vi": "hoài nghi" }
+      ]
+    }
+  ]
+}

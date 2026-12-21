@@ -1,0 +1,140 @@
+{
+  "tasks": [
+    {
+      "id": "ielts-w2-011",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 3,
+      "title": "Public transport fares and congestion",
+      "topic": "transport",
+      "prompt": "Some people argue that cities should make public transport free to reduce traffic congestion. Others believe that improving the quality of buses and trains is more important than removing fares. Discuss both views and give your own opinion.",
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Phân biệt tác động của giá vé với độ tin cậy, tần suất và phạm vi phục vụ. Không khẳng định miễn phí chắc chắn xóa ùn tắc.",
+      "outline_vi": "Mở bài nêu hai cách; thân 1: miễn vé có lợi cho người thu nhập thấp nhưng tốn ngân sách; thân 2: chất lượng quyết định người đi ô tô có chuyển phương tiện; kết: ưu tiên dịch vụ, trợ giá có mục tiêu.",
+      "useful_language": [
+        "fare-free services",
+        "service frequency",
+        "reliable connections",
+        "targeted subsidies",
+        "shift away from private cars",
+        "operating costs"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Traffic is a serious problem in many cities, and some people think that free buses and trains are the best answer. Others say governments should spend money on better services instead. I think the second idea is more useful, although cheaper tickets can help some passengers.\n\nOn the one hand, free public transport could encourage people who currently drive short distances to try a bus. It would also save money for workers who have to travel every day. In my city, for example, a family with two adults may spend a large part of its monthly budget on fares. If journeys cost nothing, they might use buses more often. However, free travel is expensive for the city. It still has to pay drivers, buy vehicles and repair stations. If no extra money is available, buses may become crowded and unreliable.\n\nOn the other hand, people who own cars often choose them because they are faster or more convenient. A free bus that arrives only once an hour will probably not change their habits. More frequent services, clean vehicles and routes that connect residential areas with workplaces could make a bigger difference. Good information about delays is also useful because passengers can plan their trips. These improvements need a budget, but they may attract more regular users.\n\nIn conclusion, removing fares can help low-income travellers and may reduce a few car trips. Nevertheless, I believe cities should improve the quality of public transport first. They could then offer discounted tickets to people who need financial support instead of making every journey free.",
+          "comment_vi": "Bài nêu đủ hai phía và quan điểm rõ, ví dụ cụ thể. Lập luận còn khá tuyến tính và từ vựng lặp lại; nên phân biệt thêm nhóm người đi xe hơi với người vốn đã dùng xe buýt."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "Making buses and trains free is an appealing response to urban gridlock, yet the price of a ticket is only one reason people drive. I would prioritize frequent, dependable services, while using fare subsidies where cost is a genuine barrier.\n\nAdvocates of fare-free travel have a persuasive equity argument. A commuter on a modest income may have little choice but to pay for several journeys each day, and eliminating that expense could widen access to jobs and education. Removing payment also speeds boarding on busy bus routes. However, a city must replace lost fare revenue with taxation or cuts elsewhere. If that funding is unstable, the resulting overcrowding and reduced maintenance could make the network less attractive, particularly to drivers who already value comfort and predictability.\n\nService quality addresses a different obstacle: the practical cost of time. A motorist is unlikely to abandon a direct twenty-minute drive for a free journey involving two infrequent buses and a lengthy wait. Coordinated timetables, dedicated bus lanes and routes that reach employment areas can narrow that gap. Real-time information and accessible stops matter as well, since an unreliable connection imposes costs on passengers even when the fare is zero. Evidence of success should therefore be measured in fewer car journeys, not simply in higher passenger numbers; free travel may chiefly benefit existing riders.\n\nThe strongest policy combines these insights. Cities should first ensure that public transport is a credible alternative to driving, then offer targeted discounts to students and low-income workers. This approach protects access without assuming that a universal free ticket will, by itself, clear congested roads.",
+          "comment_vi": "Bài phân tích cơ chế chuyển đổi hành vi và phân biệt tăng lượt khách với giảm xe cá nhân; đối chiếu chính sách theo chi phí cơ hội. Bố cục mạch lạc, kiểm soát lập luận và từ vựng chính xác."
+        }
+      ]
+    },
+    {
+      "id": "ielts-w2-012",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 3,
+      "title": "Assessing students in digital courses",
+      "topic": "education",
+      "prompt": "Online courses allow students to learn at their own pace. Some people think final examinations should be replaced by continuous assessment in such courses. To what extent do you agree or disagree?",
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Làm rõ continuous assessment có thể gồm dự án, bài kiểm tra ngắn và phản hồi; xét cả gian lận, công bằng, áp lực.",
+      "outline_vi": "Mở bài đồng ý phần lớn; thân 1: phản hồi định kỳ và quá trình; thân 2: rủi ro thiếu chuẩn so sánh và xác thực; kết: kết hợp đánh giá liên tục với bài cuối khóa ngắn.",
+      "useful_language": [
+        "continuous assessment",
+        "formative feedback",
+        "academic integrity",
+        "a common benchmark",
+        "self-paced learning",
+        "demonstrate mastery"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Online courses are becoming common because students can study when they have time. Some people say that final exams are not suitable for this type of learning and should be replaced with regular assessment. I mostly agree, but I think a final test can still be useful in some subjects.\n\nRegular tasks can help students learn more steadily. If students submit a short quiz or project every week, teachers can see what they do not understand before the course finishes. Students also receive feedback while there is still time to improve. For instance, someone learning to write reports can revise several drafts after comments from a tutor. One final exam would show only their performance on one day and might be affected by illness or stress.\n\nHowever, continuous assessment has some problems. Teachers need time to mark many pieces of work, especially if the online class is large. It can also be hard to know whether a student completed every task alone. Some learners may use another person to write a project. A short supervised final test could provide a fair check of their own knowledge. It would also give all students the same questions, which makes comparison easier.\n\nIn my opinion, online courses should use regular assignments as the main way of measuring progress. A final exam should not decide the whole grade, but it can remain as a smaller part of assessment when the course requires independent knowledge. This combination gives students useful feedback and still allows institutions to check that the qualification means something.",
+          "comment_vi": "Lập trường rõ, nêu lợi ích và giới hạn; ví dụ báo cáo hữu ích. Cần làm rõ cách giảm khối lượng chấm và phân biệt loại môn học để tăng độ sâu."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "Self-paced online courses sit awkwardly with a single, high-stakes examination: learners progress at different speeds, while an exam captures performance at just one moment. I largely support continuous assessment, provided that courses retain a modest, secure final check where independent mastery matters.\n\nRegular assessment mirrors the way many skills develop. In a programming course, for example, a sequence of small projects reveals whether a student can debug, revise and apply feedback, whereas a timed paper may reward memorized syntax. Frequent quizzes can also expose misconceptions early enough for the learner to revisit a lesson. Because online students often lack face-to-face contact, this formative feedback is especially valuable. A final examination cannot perform the same diagnostic role after the teaching has ended.\n\nReplacing every final exam, however, creates two difficulties. First, a stream of assignments may encourage learners to complete tasks mechanically for marks rather than integrate what they have learned. Second, verifying authorship is challenging when work is completed remotely. These problems do not justify making one test the dominant measure: supervised examinations can themselves disadvantage students with test anxiety or unstable internet access. A sensible course design would use varied tasks throughout the term, publish clear marking criteria, and reserve a short authenticated assessment for essential concepts.\n\nThus, continuous assessment should carry most of the grade in online education, because it measures progress and supports improvement. A limited final check can still establish a common benchmark. The goal is to assess both the learning process and the ability to use knowledge independently, rather than treating either method as universally sufficient.",
+          "comment_vi": "Bài giữ quan điểm nhất quán nhưng có điều kiện; ví dụ gắn với cơ chế học và phản hồi. Phản biện gian lận, áp lực và xác thực được xử lý cân bằng; diễn đạt đa dạng, chính xác."
+        }
+      ]
+    },
+    {
+      "id": "ielts-w2-013",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 3,
+      "title": "Tourism and historic neighborhoods",
+      "topic": "culture",
+      "prompt": "Tourism can bring income to historic neighborhoods, but large numbers of visitors may damage local life and heritage. What problems can this cause, and what measures could address them?",
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Nêu vấn đề cụ thể (giá thuê, quá tải, hao mòn di tích) rồi ghép mỗi giải pháp với một vấn đề; tránh cấm du lịch toàn bộ.",
+      "outline_vi": "Mở bài; thân 1: quá tải hạ tầng và nhà ở, di sản; thân 2: giới hạn nhóm, quản lý lưu trú ngắn hạn, tái đầu tư nguồn thu; kết.",
+      "useful_language": [
+        "short-term rentals",
+        "resident displacement",
+        "visitor caps",
+        "conservation levy",
+        "local businesses",
+        "heritage maintenance"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Tourism provides jobs and money for old neighborhoods, but too many visitors can make these places difficult for residents. It can also harm the buildings that attract tourists. Cities should manage visitor numbers and use some tourism income to protect local life.\n\nOne problem is pressure on housing. Owners may prefer to rent apartments to visitors for a few nights instead of offering them to local families for a year. As a result, rents can rise and long-term residents may leave. Streets can also become crowded with tour buses and groups. This makes it harder for people to travel to work or use local shops. Another problem is damage to historic sites. Thousands of people walking through a small building every day can wear down floors and create more rubbish.\n\nLocal governments can respond in several ways. They could limit the number of short-term rental properties and check that owners follow the rules. This would protect some housing for residents. At very busy attractions, visitors could book a time slot instead of arriving all at once. The city could also charge a small conservation fee and spend it on repairs, cleaning and public toilets. Finally, tour companies should use smaller groups in narrow streets, where large buses cause the most disruption.\n\nIn conclusion, tourism does not have to disappear from historic neighborhoods. With housing rules, timed entry and careful spending of visitor income, cities can keep the economic benefits while reducing damage to residents and heritage. Such measures need regular review with local residents.",
+          "comment_vi": "Bài trả lời đủ hai phần, giải pháp khớp vấn đề. Từ vựng và câu còn tương đối đơn giản; có thể nêu cách giám sát nguồn thu để tăng sức thuyết phục."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "Historic districts can gain employment and investment from tourism, yet unmanaged demand may erode the residential and cultural qualities visitors came to see. The main risks are displacement, pressure on shared spaces and physical wear; each requires a different policy response.\n\nWhen short-term holiday lets yield more than ordinary leases, landlords have an incentive to remove homes from the local rental market. Rising rents can push out residents and the shops that serve them, leaving a district that functions more like a display than a neighborhood. Concentrated visitor flows also crowd pavements and public transport, while frequent entry into fragile buildings accelerates wear. Revenue alone does not guarantee conservation if it is captured by outside operators or spent far from the sites bearing the costs.\n\nA city can protect housing by licensing and capping short-term rentals, with inspections that make the rules enforceable. Timed tickets at vulnerable monuments and smaller walking groups can distribute demand across the day without excluding visitors entirely. A transparent conservation levy should fund repairs, sanitation and transport improvements in the affected area. Local residents and businesses ought to help decide those priorities, since they experience disruption throughout the year rather than during a brief visit. Tour operators can also promote less crowded routes, provided this does not simply transfer the burden to another residential street.\n\nIn short, the question is not whether tourism brings money but whether its costs are controlled and its benefits retained locally. Housing protection, managed access and accountable reinvestment would allow historic neighborhoods to remain places to live as well as places to visit.",
+          "comment_vi": "Bài phân tích chuỗi tác động kinh tế-xã hội và rủi ro chuyển tải vấn đề sang phố khác. Giải pháp có cơ chế thực thi và giám sát; từ vựng chọn lọc, cấu trúc linh hoạt."
+        }
+      ]
+    },
+    {
+      "id": "ielts-w2-014",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 3,
+      "title": "Remote work and city centers",
+      "topic": "work",
+      "prompt": "More employees now work from home for part of the week. Some people say this change will make city centers less important. Others believe city centers will remain essential. Discuss both views and give your opinion.",
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Xem xét công việc văn phòng, dịch vụ, gặp gỡ trực tiếp, và thay đổi sử dụng không gian. Tránh suy luận mọi ngành đều làm từ xa.",
+      "outline_vi": "Mở bài; thân 1: giảm người đi lại và doanh thu ở khu văn phòng; thân 2: văn hóa, hành chính, hợp tác trực tiếp vẫn thu hút; kết: chức năng chuyển đổi.",
+      "useful_language": [
+        "hybrid work",
+        "commuter spending",
+        "face-to-face collaboration",
+        "repurpose office space",
+        "cultural venues",
+        "mixed-use district"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Working from home has become more common, and many office workers no longer travel into the city every day. Some people think this means city centers will lose their importance. Others disagree. I believe they will change, but they will continue to be useful.\n\nThere are good reasons to expect city centers to become less busy. If employees work at home three days a week, fewer people will buy lunch near offices or use trains at rush hour. Some small cafés may lose customers, and companies might rent smaller offices. This could leave empty buildings in streets that depend heavily on office workers. The change may be especially noticeable on Mondays and Fridays, when many teams choose to work remotely.\n\nHowever, many activities still need a central location. Museums, theaters and public offices serve people from different parts of a city. Employees also sometimes need to meet colleagues in person for training or complicated group work. A central office is convenient for these meetings because transport routes connect there. In addition, city centers can use empty offices for other purposes, such as housing, schools or shared workspaces. More residents could support shops even when commuters visit less often.\n\nIn conclusion, remote work may reduce the number of daily office journeys and hurt some businesses. Nevertheless, I do not think city centers will become unnecessary. If local governments allow buildings to be used in different ways, central areas can remain important for culture, services and occasional work meetings. This would also make streets active in the evening.",
+          "comment_vi": "Bài trả lời rõ cả hai quan điểm và nêu kết luận hợp lý. Luận điểm còn khá tổng quát; cần phân tích sâu hơn cách chuyển đổi văn phòng và giới hạn của nó."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "Hybrid work has weakened the assumption that every office worker must travel downtown five days a week. This will reduce the importance of some central business districts as daily workplaces, but I expect city centers to remain essential if they adapt their mix of uses.\n\nThe case for decline is strongest in districts built almost entirely around commuting. Fewer office days mean less lunchtime trade for cafés, lower demand for peak-hour transport and potentially less revenue for landlords. Firms that need desks only on selected days may consolidate their premises. Empty ground-floor shops can then make surrounding streets less appealing, creating a cycle of reduced footfall. These effects are real even if employees remain productive at home, and a city cannot simply assume that spending will return to its previous pattern.\n\nYet centrality has uses beyond routine desk work. Hospitals, cultural institutions and civic services serve people across a metropolitan area, making transport connections valuable. Teams still need places for training, negotiation and work that benefits from spontaneous discussion. More significantly, underused offices can be converted, where building design and regulation permit, into homes, educational facilities or shared spaces. A larger resident population would support local shops at different times of day, making the center less dependent on the weekday lunch rush. Conversion is costly and unsuitable for some buildings, so it requires targeted planning rather than a blanket promise.\n\nI therefore expect a shift in function rather than the disappearance of city centers. Hybrid work will diminish the role of certain office towers, while well-connected central districts can retain their cultural and civic value and develop a more balanced residential life.",
+          "comment_vi": "Bài phân biệt rõ chức năng văn phòng với vai trò đô thị rộng hơn; trình bày cơ chế suy giảm và điều kiện chuyển đổi, thừa nhận chi phí thực tế. Luận điểm nhất quán, ngôn ngữ tự nhiên."
+        }
+      ]
+    }
+  ]
+}

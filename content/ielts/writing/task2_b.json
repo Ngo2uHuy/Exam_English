@@ -1,0 +1,234 @@
+{
+  "tasks": [
+    {
+      "id": "ielts-w2-006",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 4,
+      "title": "Punishing criminals: prison or education",
+      "topic": "crime",
+      "prompt": "Some people believe that the best way to reduce crime is to send criminals to prison. Others think that there are better alternatives, such as education and community service.\n\nDiscuss both views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Dạng 'discuss both views': thân bài 1 trình bày lý do nhà tù hiệu quả (răn đe, bảo vệ xã hội), thân bài 2 trình bày lựa chọn thay thế (giáo dục, lao động công ích, giảm tái phạm). Ý kiến riêng nên nhất quán, ví dụ: nhà tù cho tội nghiêm trọng, giải pháp thay thế cho tội nhẹ. Lỗi thường gặp: (1) viết 'criminals' cho mọi người phạm tội, cần phân biệt 'serious offenders' và 'petty offenders'; (2) nhầm 'prison' và 'jail' trong văn phong học thuật (dùng 'prison'); (3) khái quát 'All prisoners will become better people'; (4) dùng 'punish' thiếu từ đồng nghĩa như 'deter', 'rehabilitate'; (5) thiếu liên kết giữa ý và ví dụ. Dùng ví dụ: nước Bắc Âu tập trung phục hồi nên tỷ lệ tái phạm thấp.",
+      "outline_vi": "Mở bài: paraphrase + ý kiến (cả hai cách đều có vai trò, nhưng với phạm nhân ít nghiêm trọng thì giáo dục hiệu quả hơn). Thân bài 1: ủng hộ nhà tù (răn đe, bảo vệ cộng đồng khỏi tội phạm nguy hiểm, công lý cho nạn nhân). Thân bài 2: giải pháp thay thế (nhà tù đông đúc, tốn kém, tạo 'trường học tội phạm'; giáo dục nghề và công tác cộng đồng giảm tái phạm; ví dụ Na Uy). Kết bài.",
+      "useful_language": [
+        "act as a deterrent",
+        "protect the public from dangerous offenders",
+        "reoffend / reoffending rates",
+        "rehabilitate offenders",
+        "community service",
+        "overcrowded prisons",
+        "vocational training",
+        "reintegrate into society",
+        "petty crimes versus violent crimes",
+        "serve a custodial sentence",
+        "address the root causes of crime",
+        "while there is some truth in this, ..."
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Crime is a big problem in many countries. Some people think prison is the best solution, while others believe that education and community service are better. I will discuss both views in this essay.\n\nThose who support prison say that it can stop crime. When criminals know they will lose their freedom, they will be afraid and they will not do bad things. Prison also keeps dangerous people away from society, so ordinary citizens can live safely. For example, someone who commits murder or robbery should be kept in prison because he is a danger to others. In addition, victims feel that justice has been done when the criminals are punished.\n\nOn the other hand, other people think there are better ways. Prisons are very expensive and in many countries they are too crowded. When young people who commit small crimes are put in prison, they often meet more serious criminals and learn bad behaviour from them. After they come out of prison, they cannot find jobs, so they return to crime. If criminals get education or job training, they can find work and have a better life. In Norway, for example, prisons focus on teaching skills and the number of people who commit crimes again is low.\n\nIn my opinion, both methods are necessary. Dangerous criminals should go to prison, but people who commit minor crimes should do community service or study. This is better for them and for society.\n\nIn conclusion, prison and education both have a role, and the punishment should depend on the crime.",
+          "comment_vi": "Task Response: bàn cả hai quan điểm, có ý kiến rõ; ví dụ Norway nêu nhưng ngắn. Coherence & Cohesion: logic rõ, nối đơn giản. Lexical Resource: đủ dùng, nhưng lặp 'criminals', 'prison', dùng 'bad things' (không chính xác), thiếu 'deter', 'reoffend'. Grammar: ít lỗi nhưng cấu trúc đơn giản. Chưa 7 vì từ vựng chủ đề chưa đủ, ý chưa sâu."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "Opinion is divided over how societies should deal with offenders: some argue that imprisonment is the most effective deterrent, while others favour education and community-based penalties. Although prison is indispensable for the most serious crimes, I believe that alternatives are more effective for lesser offences.\n\nAdvocates of custodial sentences make two main points. Firstly, the threat of losing one's liberty can deter potential offenders, and secondly, imprisonment physically protects the public from violent individuals who would otherwise continue to cause harm. For victims, too, a prison sentence often represents tangible justice, which strengthens public confidence in the legal system.\n\nHowever, critics rightly point out that prison does little to address the causes of crime. Overcrowded prisons are costly and can function as schools of crime, where first-time offenders convicted of minor offences mix with hardened criminals. On release, former prisoners often lack qualifications and face stigma when applying for jobs, which makes reoffending likely. By contrast, programmes that provide vocational training, literacy classes or supervised community service equip offenders with the means to build lawful lives. Norway, whose prisons emphasise rehabilitation, has one of the lowest reoffending rates in the world.\n\nOn balance, I believe that a differentiated approach is most sensible: violent and persistent offenders should be imprisoned to protect society, whereas those convicted of petty or non-violent crimes should be given opportunities to repair the harm they have caused and to improve their prospects.\n\nIn conclusion, prison has a place in any justice system, but education and community service are often the more effective route to lasting reductions in crime.",
+          "comment_vi": "Task Response: trình bày công bằng cả hai phía, có ý kiến phân biệt theo mức độ tội phạm và ví dụ Norway. Coherence & Cohesion: 'Firstly... secondly', 'However', 'By contrast', 'whereas'; tham chiếu tốt. Lexical Resource: custodial sentences, deter, schools of crime, stigma, reoffending, rehabilitation. Grammar: đa dạng (mệnh đề quan hệ, rút gọn, 'whose', 'which'), không lỗi. Bản 6.5 chưa tới vì từ vựng chủ đề hạn chế và câu đơn giản."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w2-007",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 4,
+      "title": "Global brands and local culture",
+      "topic": "globalisation",
+      "prompt": "International brands, such as fast-food chains and clothing stores, are now found in almost every country.\n\nWhat are the advantages and disadvantages of this development?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Dạng advantages and disadvantages (không cần cho ý kiến cá nhân nếu đề không hỏi, nhưng có thể kết luận cân bằng). Chia hai đoạn thân bài rõ ràng. Lỗi thường gặp: (1) dùng 'globalization' nhưng không giải thích thương hiệu quốc tế làm gì; (2) thiếu ví dụ thực tế (KFC, Zara, Starbucks ở Việt Nam); (3) nhầm 'local business' với 'local brand'; (4) đưa ý quá rộng về 'văn hóa bị mất' mà không giải thích cơ chế; (5) lặp 'international brands' nhiều lần, nên thay bằng 'multinational companies', 'global chains'. Cân bằng: lợi ích (việc làm, lựa chọn, chất lượng, cạnh tranh) và bất lợi (doanh nghiệp nhỏ mất khách, đồng hóa văn hóa, tiêu dùng quá mức).",
+      "outline_vi": "Mở bài: paraphrase + nói rằng có cả lợi và hại. Thân bài 1: lợi ích (tạo việc làm và đầu tư, tiêu chuẩn chất lượng, người tiêu dùng có nhiều lựa chọn, thúc đẩy cạnh tranh và chuyển giao kỹ năng). Thân bài 2: bất lợi (doanh nghiệp nhỏ bị lấn át, văn hóa ẩm thực và thời trang địa phương bị mai một, thói quen ăn uống không lành mạnh, lợi nhuận chảy về nước ngoài). Kết bài.",
+      "useful_language": [
+        "multinational corporations",
+        "create employment opportunities",
+        "attract foreign investment",
+        "consumers have a wider range of choices",
+        "drive local businesses out of the market",
+        "cultural homogenisation",
+        "erode traditional food culture",
+        "a double-edged phenomenon",
+        "On the downside, ...",
+        "benefit from technology transfer",
+        "unable to compete with ...",
+        "the profits are repatriated abroad"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Today, international brands like McDonald's and Zara can be found in almost every country. This development has both advantages and disadvantages, which I will discuss in this essay.\n\nThe first advantage is that international companies create jobs for local people. When a big company opens a new store, it needs many staff, and this reduces unemployment. They also bring money and new technology into the country, so the economy can grow. Another advantage is that consumers have more choices. For example, in Vietnam people can buy clothes from many countries and enjoy different kinds of food, and the quality of products is usually good.\n\nHowever, there are also some disadvantages. Firstly, small local businesses cannot compete with big brands because the big brands have more money for advertising and can sell goods at lower prices. As a result, many small shops have to close. Secondly, local culture may be lost. Young people may prefer burgers and pizza to traditional dishes, and they may wear similar clothes to people in other countries. This makes the world less interesting. In addition, fast food is unhealthy and can cause obesity.\n\nIn conclusion, international brands bring jobs, investment and choices, but they can also harm local businesses and cultures. Governments should protect small businesses and encourage people to keep their traditions.",
+          "comment_vi": "Task Response: đủ lợi và hại, ví dụ Vietnam xuất hiện nhưng ngắn; kết luận có đề xuất thêm nhưng không cần thiết. Coherence & Cohesion: rõ ràng, liên từ cơ bản. Lexical Resource: ổn nhưng 'big brands', 'bring money' đơn giản; thiếu từ như multinational, homogenisation. Grammar: ít lỗi, nhưng câu phức ít. Chưa 7 vì từ vựng và độ sâu lập luận hạn chế."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The spread of international brands, from fast-food chains to fashion retailers, has made high streets look increasingly alike around the world. While this trend brings tangible economic and consumer benefits, it also carries costs for local enterprise and culture.\n\nThe principal advantage is economic. Multinational corporations create employment, attract foreign investment and often introduce modern management techniques and technology, which local suppliers and staff can learn from. Consumers also benefit from a wider range of products and, in many cases, more consistent quality and service. In Vietnam, for instance, the arrival of international coffee and retail chains has raised standards and given customers choices that were unavailable a generation ago.\n\nOn the downside, global brands can overwhelm domestic competitors. With vast advertising budgets and economies of scale, they can undercut small family businesses, which may be forced to close, and a significant share of the profits is repatriated rather than reinvested locally. More subtly, the dominance of a handful of brands encourages cultural homogenisation. Young people may gravitate towards burgers and global fashion at the expense of traditional dishes and clothing, gradually eroding distinctive local identities and, in the case of fast food, encouraging unhealthy eating.\n\nIn conclusion, the presence of international brands offers real economic and consumer advantages, but without safeguards for local businesses and traditions these gains come at a cultural and social price.",
+          "comment_vi": "Task Response: cân bằng, có ví dụ cụ thể (Vietnam, chuỗi cà phê) và phân tích cơ chế (economies of scale, repatriated profits). Coherence & Cohesion: đoạn thân bài có câu chủ đề rõ, 'On the downside', 'More subtly', 'In the case of'. Lexical Resource: multinational, undercut, homogenisation, gravitate towards, at the expense of; chính xác. Grammar: đa dạng, mệnh đề quan hệ, phân từ, 'with + noun'; không lỗi. Bản 6.5 chưa tới do từ vựng đơn giản và thiếu giải thích sâu."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w2-008",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 3,
+      "title": "Migration from rural areas to cities",
+      "topic": "urbanisation",
+      "prompt": "In many countries, large numbers of people are leaving rural areas to live in cities.\n\nWhat problems does this cause? What can be done to solve these problems?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Dạng problems and solutions: phân biệt vấn đề ở thành phố (nhà ở, giao thông, ô nhiễm, thất nghiệp) và ở nông thôn (thiếu lao động trẻ, già hóa). Giải pháp phải gắn với vấn đề. Lỗi thường gặp: (1) nhầm 'rural' và 'countryside' dùng trong cụm không tự nhiên; (2) 'live in city' thiếu mạo từ ('live in a city' hoặc 'in cities'); (3) nêu giải pháp chung chung 'the government should build more houses' mà không nói ở đâu, bằng cách nào; (4) quá nhiều vấn đề nhưng không phát triển; (5) dịch từ tiếng Việt như 'big city' thay vì 'major city', 'metropolis'. Ví dụ thực tế: Hà Nội và TP.HCM quá tải hạ tầng, khu công nghiệp ở tỉnh để tạo việc làm.",
+      "outline_vi": "Mở bài: paraphrase + nêu hai nhóm vấn đề và giải pháp. Thân bài 1 (vấn đề): thành phố quá tải (nhà ở đắt, ùn tắc, ô nhiễm, khu ổ chuột), nông thôn thiếu lao động, kinh tế nông nghiệp suy yếu. Thân bài 2 (giải pháp): đầu tư hạ tầng và việc làm ở nông thôn (khu công nghiệp nhỏ, đường, trường, bệnh viện), quy hoạch thành phố vệ tinh, giao thông công cộng, nhà ở giá rẻ. Kết bài.",
+      "useful_language": [
+        "rural-urban migration",
+        "put immense pressure on housing and public services",
+        "overcrowded and polluted",
+        "informal settlements / slums",
+        "a shortage of young workers in the countryside",
+        "invest in rural infrastructure",
+        "create job opportunities outside major cities",
+        "satellite towns",
+        "affordable housing",
+        "decentralise economic activity",
+        "public transport networks",
+        "the quality of life"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Nowadays, many people leave the countryside to live in big cities. This causes several problems, but I think there are some solutions.\n\nThe first problem is that cities become overcrowded. When too many people come to a city, there are not enough houses, so the price of housing becomes very high and some people have to live in poor areas. Traffic is also a big problem. In Hanoi and Ho Chi Minh City, the streets are full of motorbikes and cars, and traffic jams happen every day. In addition, the air is polluted and this is bad for people's health. In the countryside, the problem is different. Because young people go away, only old people and children stay in the villages, so there are not enough workers to do farming.\n\nThere are some measures that can be taken. First, the government should develop the countryside by building factories, schools and hospitals there. Then young people can find jobs and have a good life without leaving their hometown. Second, the government should build new towns around big cities and improve public transport, such as buses and metro lines, so that people do not need to live in the city centre. Finally, it should build more cheap apartments for low-income workers.\n\nIn conclusion, moving to cities creates many problems for both urban and rural areas, but with investment in the countryside and better city planning they can be reduced.",
+          "comment_vi": "Task Response: trả lời đủ hai phần, ví dụ Hà Nội/TP.HCM tốt nhưng giải pháp còn chung. Coherence & Cohesion: bố cục tốt, liên kết đơn giản. Lexical Resource: lặp 'problem', 'big city'; từ vựng chủ đề cơ bản. Grammar: ít lỗi, câu chủ yếu đơn giản. Chưa 7 vì ý chưa sâu và ngôn ngữ chưa đa dạng."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The steady flow of people from villages to cities is reshaping societies across the developing world. While migration offers individuals better prospects, it also creates serious difficulties, which require coordinated solutions.\n\nIn urban areas, rapid population growth places immense pressure on housing, transport and public services. Rents rise beyond the reach of low-income migrants, many of whom end up in informal settlements, and cities such as Hanoi and Ho Chi Minh City suffer chronic congestion and air pollution as vehicles multiply faster than roads. Meanwhile, the countryside faces the opposite problem: when young, energetic people depart, farms and villages are left with an ageing population, labour shortages and declining services, which in turn encourages further departures.\n\nSolving this requires action at both ends of the migration chain. Governments should decentralise economic activity by investing in rural infrastructure, such as roads, schools and clinics, and by offering incentives for companies to set up factories and processing industries in provincial areas. Jobs closer to home would reduce the incentive to move. At the same time, urban planners could develop satellite towns linked to city centres by efficient metro and bus networks, easing congestion, while subsidised apartments would give workers a legitimate alternative to slum housing.\n\nIn conclusion, rural-urban migration strains both cities and villages, but balanced regional development, together with better urban planning, can mitigate these effects.",
+          "comment_vi": "Task Response: giải quyết cả hai phần, nêu rõ vấn đề ở cả thành phố và nông thôn, giải pháp có cơ chế. Coherence & Cohesion: 'In urban areas... Meanwhile... At the same time', tham chiếu 'this', 'which in turn'. Lexical Resource: informal settlements, chronic congestion, decentralise, satellite towns, subsidised apartments. Grammar: đa dạng, mệnh đề 'when', 'many of whom', 'which in turn'. Bản 6.5 chưa tới do thiếu chiều sâu và từ vựng."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w2-009",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 4,
+      "title": "Social media as a source of news",
+      "topic": "media",
+      "prompt": "Nowadays many people get their news from social media rather than from newspapers or television.\n\nDo you think this is a positive or negative development?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Dạng 'positive or negative': chọn một hướng chính, nhưng vẫn có thể thừa nhận mặt còn lại (concession). Lỗi thường gặp: (1) trả lời 'both' mà không nêu quan điểm; (2) viết 'fake news' dùng như từ khoá lặp lại; thay bằng 'misinformation', 'unverified claims'; (3) quên chia thì hiện tại hoàn thành khi nói về xu hướng gần đây; (4) khái quát 'people believe everything on Facebook'; (5) thiếu ví dụ cụ thể. Có thể dùng ví dụ về tin giả lan truyền trong thiên tai hoặc dịch bệnh, và về tốc độ cập nhật tin tức. Giữ quan điểm nhất quán: ở đây chọn 'chủ yếu tiêu cực'.",
+      "outline_vi": "Mở bài: paraphrase + quan điểm (chủ yếu tiêu cực, dù có ưu điểm). Thân bài 1: lý do tiêu cực (tin giả lan nhanh, thuật toán tạo bong bóng thông tin, thiếu kiểm chứng, tin giật gân để câu view). Thân bài 2: thừa nhận ưu điểm (nhanh, miễn phí, đa dạng nguồn) nhưng chứng minh nó không bù đắp được; đề xuất cách dùng có trách nhiệm (kiểm tra nguồn, nền tảng gắn nhãn). Kết bài.",
+      "useful_language": [
+        "a source of misinformation",
+        "spread rapidly without verification",
+        "echo chambers / filter bubbles",
+        "sensationalist headlines",
+        "traditional media outlets",
+        "editorial standards",
+        "Admittedly, social media offers ...",
+        "up-to-the-minute information",
+        "critically evaluate sources",
+        "algorithms prioritise engagement over accuracy",
+        "undermine trust in ...",
+        "verify claims before sharing"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Today, social media is a common way to get news, and fewer people read newspapers or watch television news. In my opinion, this is mostly a negative development.\n\nThe main problem is that there is a lot of false information on social media. Anyone can post a story without checking it, and false stories can spread very quickly because people share them. For example, during natural disasters or disease outbreaks, false messages about what to do or where to go have caused panic. Newspapers and television channels usually have editors who check facts, so their news is more reliable. Another problem is that social media shows people only the things they like. If someone often reads one kind of opinion, the website will show more of the same, so they will not see other views and their opinion may become extreme. Also, many posts have shocking headlines to get more clicks, which makes people worried.\n\nHowever, I accept that social media also has some advantages. News appears there immediately, it is free, and people can follow many different sources. Young people especially find it more convenient than reading a newspaper. But I think these advantages are less important than the risk of false information.\n\nTo reduce the problem, people should check where a story comes from before they believe or share it, and social media companies should mark false posts.\n\nIn conclusion, getting news from social media is convenient but it is mainly negative because of false and one-sided information.",
+          "comment_vi": "Task Response: quan điểm rõ, có nhìn nhận mặt tích cực rồi bác bỏ, ví dụ còn chung. Coherence & Cohesion: bố cục tốt. Lexical Resource: 'false information', 'shocking headlines'; lặp 'social media', 'news'; thiếu từ như echo chamber, misinformation. Grammar: chủ yếu đúng, câu phức hạn chế. Chưa 7 vì từ vựng và ví dụ chưa tinh tế."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "The shift from newspapers and television towards social media as a primary source of news is, in my view, a largely negative development, despite the undeniable convenience it offers.\n\nThe most serious drawback is the ease with which misinformation spreads. Unlike traditional outlets, which employ editors and are bound by professional and legal standards, social platforms allow anyone to publish unverified claims, and sensational falsehoods often travel faster than corrections. During natural disasters or public health emergencies, for example, rumours about shortages or cures have caused panic and endangered lives. Moreover, recommendation algorithms prioritise engagement over accuracy, feeding users content that matches their existing views. This creates echo chambers in which opinions harden and exposure to alternative perspectives dwindles, deepening social polarisation.\n\nAdmittedly, social media has undeniable strengths. News is available instantly and free of charge, ordinary citizens can document events as they happen, and users can follow a diverse range of voices. Nevertheless, these benefits do not compensate for the erosion of reliable reporting, because speed is of little value if the information is wrong.\n\nThe solution lies partly with users, who should check the origin of a story before believing or sharing it, and partly with platforms, which could label disputed content and give greater prominence to verified sources.\n\nIn conclusion, social media can supplement conventional journalism, but relying on it as the main source of news is risky because it fosters misinformation and narrows people's outlook.",
+          "comment_vi": "Task Response: quan điểm rõ ràng và nhất quán, có nhượng bộ hợp lý và giải pháp. Coherence & Cohesion: 'Unlike...', 'Moreover', 'Admittedly... Nevertheless', mạch lạc. Lexical Resource: misinformation, echo chambers, polarisation, dwindles, erosion; chính xác. Grammar: đa dạng, mệnh đề quan hệ, phân từ, 'with which', không lỗi. Bản 6.5 chưa đạt do ví dụ chung, từ vựng cơ bản."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "ielts-w2-010",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "level": 3,
+      "title": "Who should teach children values",
+      "topic": "family",
+      "prompt": "Some people think that parents should be responsible for teaching their children how to behave and what is right and wrong. Others believe that schools should take this responsibility.\n\nDiscuss both views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 40,
+      "min_words": 250,
+      "tips_vi": "Dạng 'discuss both views': hai thân bài tương ứng hai quan điểm, ý kiến riêng ở mở bài và kết bài (thường là 'cả hai, nhưng cha mẹ quan trọng hơn'). Lỗi thường gặp: (1) nhầm 'educate' (giáo dục kiến thức) và 'bring up/raise' (nuôi dạy); (2) 'moral' và 'morality' dùng sai từ loại; (3) bỏ qua tầng lớp: cha mẹ bận làm việc là lý do cần nhà trường; (4) khái quát 'Parents always know best'; (5) ví dụ chung chung. Dùng ví dụ cụ thể: trẻ học lễ phép khi thấy cha mẹ ứng xử, trường dạy kỹ năng làm việc nhóm và tôn trọng người khác qua hoạt động tập thể.",
+      "outline_vi": "Mở bài: paraphrase + ý kiến (cả hai đều cần, nhưng cha mẹ giữ vai trò nền tảng). Thân bài 1: vì sao cha mẹ nên chịu trách nhiệm (thời gian ở bên con nhất, tạo gương, giá trị gia đình và văn hóa riêng). Thân bài 2: vì sao nhà trường nên tham gia (cha mẹ bận rộn, trường dạy tôn trọng, hợp tác, quy tắc xã hội qua tập thể, giáo viên được đào tạo). Kết bài.",
+      "useful_language": [
+        "bring up children",
+        "instil values such as honesty and respect",
+        "act as role models",
+        "the formative years",
+        "demanding work schedules",
+        "moral education / character education",
+        "reinforce what is taught at home",
+        "interact with peers",
+        "a shared responsibility",
+        "As far as I am concerned, ...",
+        "set boundaries",
+        "learn by example"
+      ],
+      "samples": [
+        {
+          "score": "Band 6.0-6.5",
+          "text": "Some people say that parents should teach children about right and wrong, while others think this is the job of schools. I will discuss both views and give my opinion.\n\nOn the one hand, parents are the first teachers of their children. Children spend most of their time with their family, especially when they are young, so they learn from how their parents behave. For example, if parents are polite and honest, their children will usually copy them. Also, every family has its own values, and parents know best what they want their children to learn. If schools are responsible for this, they may teach values that are different from those of the family.\n\nOn the other hand, schools can also play an important role. Many parents are very busy because of work and they do not have enough time to talk with their children. In school, children meet other students and they learn how to share, cooperate and respect other people. Teachers are trained to guide children, and they can use lessons and activities to teach good behaviour. Besides, some parents do not have a good education, so they may not know how to teach their children well.\n\nIn my opinion, both parents and schools are responsible, but parents have the most important role. Schools should support what children learn at home.\n\nIn conclusion, children need good guidance from both their families and their schools, and parents should be the main teachers of values.",
+          "comment_vi": "Task Response: cân bằng hai quan điểm, ý kiến rõ nhưng ví dụ chung. Coherence & Cohesion: tốt về bố cục, liên từ cơ bản. Lexical Resource: 'good behaviour', 'teach' lặp; thiếu 'role model', 'instil'. Grammar: ít lỗi, câu đơn giản. Chưa 7 vì từ vựng hạn chế và chiều sâu ý chưa đủ."
+        },
+        {
+          "score": "Band 8.0",
+          "text": "Debate persists about whether the task of teaching children right from wrong belongs to parents or to schools. In my view, the family must provide the foundation, but schools have a significant supporting role to play.\n\nThose who argue that parents are primarily responsible can point to the unique influence of the home. Children spend their formative years with their families, absorbing attitudes and habits largely by observation; a child who sees parents treat others honestly and respectfully is far more likely to do likewise than one who is merely lectured. In addition, values are often tied to a family's culture and beliefs, and it seems reasonable that parents, rather than the state, should decide how these are passed on.\n\nNevertheless, schools cannot be excluded. Many parents work long hours and have little time to guide their children's behaviour, and some may themselves lack the confidence or education to do so. In the classroom, children learn to share, cooperate, resolve conflicts and respect rules in a way that cannot be replicated at home, and trained teachers can reinforce these lessons through discussion, group projects and school-wide codes of conduct.\n\nOn balance, I believe that moral education works best as a shared responsibility. Parents should instil core values and set an example, while schools should complement this by teaching social skills and reinforcing positive behaviour, so that children receive consistent messages in both settings.\n\nIn conclusion, parents should take the lead in teaching their children how to behave, with schools providing essential support.",
+          "comment_vi": "Task Response: trình bày cả hai quan điểm có chiều sâu và có ví dụ minh họa; ý kiến nhất quán. Coherence & Cohesion: 'Those who argue...', 'Nevertheless', 'In addition', 'On balance'; mạch lạc. Lexical Resource: formative years, instil, lectured, codes of conduct, reinforce. Grammar: đa dạng, đại từ quan hệ, so sánh 'far more likely... than', mệnh đề phân từ. Bản 6.5 chưa đạt vì ví dụ chung chung, từ vựng cơ bản và ít cấu trúc phức."
+        }
+      ],
+      "related": null
+    }
+  ]
+}

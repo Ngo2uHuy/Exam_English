@@ -1,0 +1,196 @@
+{
+  "items": [
+    {
+      "id": "ielts-r-t2-p1",
+      "exam": "ielts",
+      "skill": "reading",
+      "section": "passage1",
+      "test_id": "ielts-test2",
+      "level": 3,
+      "title": "The Return of the Rooftop Farm",
+      "topic": "environment",
+      "context": "You should spend about 20 minutes on Questions 1-13, which are based on Reading Passage 1.",
+      "image_description": null,
+      "graphic": null,
+      "audio_script": [],
+      "options_audio_only": false,
+      "passages": [
+        {
+          "label": "The Return of the Rooftop Farm",
+          "text": "When the municipal authorities of Rotterdam approved a scheme in 2009 to convert flat roofs into productive gardens, many residents regarded it as a curiosity. Yet in the decade that followed, rooftop agriculture moved from the margins of urban planning to the centre of debates about food security. According to the urban geographer Dr Helena Marchetti, the idea is far older than its modern advocates assume. Hanging gardens, courtyard orchards and terraced roofs were common in the cities of the ancient Mediterranean, where land inside defensive walls was scarce and every square metre had to earn its keep.\n\nContemporary rooftop farms fall into three broad categories. The simplest are soil-based gardens, in which a waterproof membrane is covered with a lightweight growing medium and planted with hardy crops such as kale, herbs and tomatoes. More technically demanding are hydroponic systems, which grow plants in nutrient-rich water rather than soil and can produce a higher yield per square metre. The third category, aquaponics, combines fish tanks with plant beds so that waste from the fish fertilises the crops, which in turn filter the water. Marchetti notes that aquaponic installations are the most productive but also the most fragile, since a single failure in the pumps can endanger both fish and plants within hours.\n\nBefore any farm can be built, engineers must establish whether a roof can bear the additional load. A saturated soil bed may weigh more than 150 kilograms per square metre, a figure that exceeds the design limits of many buildings constructed before the 1970s. In a survey of 214 commercial buildings in four European cities, Marchetti's team found that only one in five could host a soil-based garden without structural reinforcement. Reinforcement is costly, which explains why many projects have been concentrated on newer warehouses and supermarkets, whose flat, broad roofs were designed with heavy equipment in mind.\n\nProponents emphasise benefits beyond food production. A planted roof absorbs rainwater that would otherwise surge into drains during storms, reducing the risk of flooding. It also insulates the building below: in a trial on a Lisbon office block, indoor temperatures beneath a green roof were on average four degrees lower in summer than those beneath a bare membrane. Furthermore, vegetation lowers the temperature of the surrounding air, helping to counter the so-called urban heat island effect, in which dense concrete districts remain several degrees warmer than the countryside.\n\nEconomic viability, however, remains contested. Critics point out that vegetables grown on roofs are expensive to produce, and that most such farms rely on grants or on the premium prices charged by restaurants. Marchetti accepts the criticism in part. Her analysis of 31 rooftop enterprises found that only nine had covered their operating costs without public subsidy after three years. She argues, though, that the most successful ventures were those that treated the roof as one element of a wider business, for example by running workshops, selling seedlings or hosting events, rather than relying on produce alone.\n\nThe quality of produce is another source of debate. Early concerns that crops grown beside busy roads might absorb heavy metals from traffic fumes have largely been addressed by research. Laboratory tests of leafy vegetables from rooftops in three cities showed lead concentrations well below the limits set by health authorities, although the researchers cautioned that roofs close to industrial chimneys should be monitored regularly.\n\nConstruction of a standard soil-based rooftop bed follows a fixed sequence. First, a waterproof membrane is laid across the roof, and a layer of root barrier is placed on top to stop roots piercing it. Next, a drainage mat, usually made from recycled plastic, is spread over the barrier so that excess water can escape. A filter cloth is then added to keep fine particles from blocking the drainage layer. Only after this is the growing medium, a blend of compost and crushed volcanic rock, poured on to a depth of between ten and twenty centimetres. Finally, an irrigation system of perforated pipes is installed and seeds or seedlings are planted.\n\nMarchetti's historical interest has led her to examine ancient waterproofing techniques. Archaeological reports suggest that builders in Mesopotamia sealed raised planters with layers of baked brick and bitumen, a method that kept moisture from seeping into the structures beneath. Although modern membranes are far more reliable, she believes the principle of separating water-retaining layers from load-bearing ones has changed little in four thousand years. Her team is now testing clay-based drainage tiles, modelled on Roman designs, as a low-cost alternative to plastic mats.\n\nMarchetti is cautious about predicting the scale of the movement's future. Rooftop farms, she concludes, are unlikely to feed a city, but they may help to reconnect urban residents with the origins of their food while delivering practical environmental benefits. Whether those benefits justify the investment will depend, she suggests, on how carefully cities choose the buildings that receive them."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "tfng",
+          "prompt": "Marchetti believes that growing food on rooftops is a recent invention.",
+          "answer": "FALSE",
+          "explanation_vi": "Đáp án FALSE. Đoạn 1 viết 'the idea is far older than its modern advocates assume' (ý tưởng này lâu đời hơn nhiều so với những gì người ủng hộ hiện đại tưởng), tức là Marchetti cho rằng nó KHÔNG phải phát minh gần đây; câu hỏi nói ngược lại nên là FALSE, không phải NOT GIVEN vì tác giả đề cập trực tiếp.",
+          "evidence": "the idea is far older than its modern advocates assume",
+          "skill_tag": "paraphrase",
+          "trap_vi": "Dễ chọn TRUE vì đoạn mở đầu nhắc đến chương trình năm 2009 ở Rotterdam; nhưng 'far older' mới là quan điểm của Marchetti."
+        },
+        {
+          "id": "q2",
+          "type": "tfng",
+          "prompt": "Marchetti considers aquaponic systems to be more productive than the other types of rooftop farm.",
+          "answer": "TRUE",
+          "explanation_vi": "Đáp án TRUE. Đoạn 2: 'aquaponic installations are the most productive' - 'the most productive' (năng suất cao nhất) tương đương 'more productive than the other types'. Phần 'but also the most fragile' chỉ là thông tin thêm, không làm câu hỏi sai.",
+          "evidence": "aquaponic installations are the most productive but also the most fragile",
+          "skill_tag": "paraphrase",
+          "trap_vi": "Thí sinh thấy 'fragile' (mong manh) và nghĩ hệ thống này kém hơn, chọn FALSE; thực ra câu hỏi chỉ hỏi về năng suất."
+        },
+        {
+          "id": "q3",
+          "type": "tfng",
+          "prompt": "Most of the commercial buildings in Marchetti's survey could carry a soil-based garden without being strengthened.",
+          "answer": "FALSE",
+          "explanation_vi": "Đáp án FALSE. Đoạn 3: 'only one in five' (chỉ 1/5) số toà nhà có thể đỡ vườn đất mà không cần gia cố, nghĩa là đa số (4/5) KHÔNG làm được. Câu hỏi nói 'most ... could', mâu thuẫn trực tiếp nên là FALSE.",
+          "evidence": "only one in five could host a soil-based garden without structural reinforcement",
+          "skill_tag": "detail",
+          "trap_vi": "Bẫy số liệu: 'one in five' dễ bị hiểu nhầm là phần lớn nếu đọc lướt; cần đổi ra phân số/tỉ lệ."
+        },
+        {
+          "id": "q4",
+          "type": "tfng",
+          "prompt": "Green roofs have been shown to reduce the heating and cooling costs of the buildings beneath them.",
+          "answer": "NOT GIVEN",
+          "explanation_vi": "Đáp án NOT GIVEN. Đoạn 4 chỉ nói nhiệt độ trong nhà dưới mái xanh thấp hơn bốn độ vào mùa hè. Bài không đề cập đến chi phí sưởi/làm mát hay tiền điện, nên không thể kết luận TRUE hay FALSE.",
+          "evidence": "indoor temperatures beneath a green roof were on average four degrees lower in summer than those beneath a bare membrane",
+          "skill_tag": "detail",
+          "trap_vi": "Từ 'insulates' khiến ta suy ra tiết kiệm năng lượng, nhưng suy luận không có trong bài thì phải chọn NOT GIVEN."
+        },
+        {
+          "id": "q5",
+          "type": "tfng",
+          "prompt": "Fewer than a third of the rooftop enterprises Marchetti analysed covered their running costs without public subsidy.",
+          "answer": "TRUE",
+          "explanation_vi": "Đáp án TRUE. Đoạn 5: 31 doanh nghiệp, chỉ 9 doanh nghiệp tự trang trải chi phí vận hành mà không cần trợ cấp. 9/31 xấp xỉ 29%, nhỏ hơn một phần ba (33%). Câu hỏi diễn đạt lại 'operating costs' thành 'running costs'.",
+          "evidence": "only nine had covered their operating costs without public subsidy after three years",
+          "skill_tag": "numbers_spelling",
+          "trap_vi": "Cần tự tính tỉ lệ 9/31; nhiều bạn bỏ qua phép tính và chọn NOT GIVEN."
+        },
+        {
+          "id": "q6",
+          "type": "gap",
+          "prompt": "Flow-chart (soil-based rooftop bed). Step 3: A drainage _____ made of recycled plastic lets surplus water escape.",
+          "answer": ["mat"],
+          "word_limit": "ONE WORD ONLY",
+          "explanation_vi": "Đáp án 'mat'. Đoạn 7: 'a drainage mat, usually made from recycled plastic, is spread over the barrier so that excess water can escape'. 'surplus water' = 'excess water'. Không chọn 'barrier' vì đó là lớp chắn rễ ở bước trước.",
+          "evidence": "a drainage mat, usually made from recycled plastic",
+          "skill_tag": "detail",
+          "trap_vi": "Từ 'barrier' xuất hiện ngay sau 'mat' dễ gây nhầm; hãy bám vào cụm 'drainage ... recycled plastic'."
+        },
+        {
+          "id": "q7",
+          "type": "gap",
+          "prompt": "Step 4: A filter _____ is added to prevent fine particles from blocking the drainage layer.",
+          "answer": ["cloth"],
+          "word_limit": "ONE WORD ONLY",
+          "explanation_vi": "Đáp án 'cloth'. Đoạn 7: 'A filter cloth is then added to keep fine particles from blocking the drainage layer'. 'prevent ... from blocking' = 'keep ... from blocking'.",
+          "evidence": "A filter cloth is then added to keep fine particles from blocking the drainage layer",
+          "skill_tag": "paraphrase",
+          "trap_vi": "Chú ý thứ tự các bước (First, Next, then, Only after this, Finally) để không điền nhầm từ của bước khác."
+        },
+        {
+          "id": "q8",
+          "type": "gap",
+          "prompt": "Step 5: The growing medium combines compost with crushed _____ rock.",
+          "answer": ["volcanic"],
+          "word_limit": "ONE WORD ONLY",
+          "explanation_vi": "Đáp án 'volcanic'. Đoạn 7: 'a blend of compost and crushed volcanic rock'. 'combines' = 'a blend of'. Đây là tính từ đứng trước 'rock', không phải danh từ.",
+          "evidence": "a blend of compost and crushed volcanic rock",
+          "skill_tag": "paraphrase",
+          "trap_vi": "Lỗi chính tả thường gặp: 'volcanic' (không phải 'vulcanic'); sai chính tả sẽ mất điểm."
+        },
+        {
+          "id": "q9",
+          "type": "gap",
+          "prompt": "Step 6: Finally, perforated _____ are installed to provide irrigation.",
+          "answer": ["pipes"],
+          "word_limit": "ONE WORD ONLY",
+          "explanation_vi": "Đáp án 'pipes'. Đoạn 7: 'an irrigation system of perforated pipes is installed'. Câu hỏi dùng danh từ số nhiều 'are installed' nên điền 'pipes' (không phải 'pipe').",
+          "evidence": "an irrigation system of perforated pipes is installed",
+          "skill_tag": "detail",
+          "trap_vi": "Chú ý dạng số nhiều: chỗ trống đi với 'are installed' nên cần 'pipes'."
+        },
+        {
+          "id": "q10",
+          "type": "mcq",
+          "prompt": "What point does Marchetti make about aquaponic systems?",
+          "options": [
+            "They are cheaper to install than hydroponic systems.",
+            "They need more roof space than soil-based gardens.",
+            "They can fail quickly if the pumps stop working.",
+            "They tend to produce fish of lower quality."
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Đoạn 2: 'a single failure in the pumps can endanger both fish and plants within hours' tương đương 'can fail quickly if the pumps stop working'. A sai: bài không so sánh chi phí lắp đặt. B sai: không nói về diện tích. D sai: bài không đề cập chất lượng cá.",
+          "evidence": "a single failure in the pumps can endanger both fish and plants within hours",
+          "skill_tag": "detail",
+          "trap_vi": "Các phương án A, B, D nghe hợp lý nhưng đều là thông tin không có trong bài (bẫy suy diễn)."
+        },
+        {
+          "id": "q11",
+          "type": "mcq",
+          "prompt": "What does the writer say about the urban heat island effect?",
+          "options": [
+            "It is caused mainly by vegetation on roofs.",
+            "It can be reduced by planting vegetation.",
+            "It affects only buildings constructed before the 1970s.",
+            "It is strongest in the countryside around cities."
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Đoạn 4: 'vegetation lowers the temperature of the surrounding air, helping to counter the so-called urban heat island effect'. A sai vì thảm thực vật giúp chống hiệu ứng, không gây ra. C sai vì mốc 1970s thuộc đoạn 3 về tải trọng. D sai vì chính khu bê tông dày đặc mới nóng hơn vùng nông thôn.",
+          "evidence": "vegetation lowers the temperature of the surrounding air, helping to counter the so-called urban heat island effect",
+          "skill_tag": "detail",
+          "trap_vi": "Đảo ngược quan hệ nhân quả (A) và đảo vị trí nóng/lạnh (D) là hai bẫy kinh điển."
+        },
+        {
+          "id": "q12",
+          "type": "mcq",
+          "prompt": "What did Marchetti find about the most successful rooftop enterprises?",
+          "options": [
+            "They earned income from activities other than selling vegetables.",
+            "They charged restaurants higher prices than other farms.",
+            "They received larger public grants than their competitors.",
+            "They were located on the roofs of supermarkets."
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Đoạn 5: những dự án thành công nhất 'treated the roof as one element of a wider business' (coi mái nhà là một phần của hoạt động kinh doanh rộng hơn như tổ chức workshop, bán cây giống). B sai: giá cao của nhà hàng là thông tin của giới phê bình. C sai: thành công mà không cần trợ cấp. D sai: siêu thị chỉ được nhắc ở đoạn 3.",
+          "evidence": "treated the roof as one element of a wider business",
+          "skill_tag": "inference",
+          "trap_vi": "B và C lấy từ đoạn cùng chỗ nhưng nói về điểm yếu của nông trại, không phải đặc điểm của dự án thành công."
+        },
+        {
+          "id": "q13",
+          "type": "mcq",
+          "prompt": "What conclusion does the writer report in the final paragraph?",
+          "options": [
+            "Rooftop farms will soon supply most of a city's food.",
+            "Rooftop farms should be built only with ancient techniques.",
+            "Rooftop farming is unlikely to bring any environmental benefit.",
+            "The value of rooftop farms depends on choosing suitable buildings."
+          ],
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Đoạn cuối: 'Whether those benefits justify the investment will depend ... on how carefully cities choose the buildings that receive them'. A sai: bà cho rằng nông trại mái nhà 'unlikely to feed a city'. B sai: kỹ thuật cổ chỉ là nguồn cảm hứng ở đoạn 8. C sai: bài nói chúng mang lại 'practical environmental benefits'.",
+          "evidence": "Whether those benefits justify the investment will depend, she suggests, on how carefully cities choose the buildings that receive them",
+          "skill_tag": "main_idea",
+          "trap_vi": "Phương án A và C đối lập với ý của bài; D mới diễn đạt lại ý 'cân nhắc chọn toà nhà'."
+        }
+      ],
+      "vocab": [
+        { "word": "membrane", "meaning_vi": "lớp màng" },
+        { "word": "hydroponic", "meaning_vi": "thuỷ canh" },
+        { "word": "reinforcement", "meaning_vi": "sự gia cố" },
+        { "word": "viability", "meaning_vi": "tính khả thi" },
+        { "word": "subsidy", "meaning_vi": "trợ cấp" },
+        { "word": "insulate", "meaning_vi": "cách nhiệt" },
+        { "word": "contested", "meaning_vi": "còn bị tranh cãi" },
+        { "word": "bitumen", "meaning_vi": "nhựa đường" },
+        { "word": "irrigation", "meaning_vi": "hệ thống tưới tiêu" }
+      ]
+    }
+  ]
+}

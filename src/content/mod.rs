@@ -1,0 +1,615 @@
+pub mod model;
+
+use std::collections::{HashMap, HashSet};
+use std::path::{Path, PathBuf};
+
+use serde_json::Value;
+
+pub use model::*;
+
+/// All learning material, loaded once at startup from `CONTENT_DIR`.
+#[derive(Default)]
+pub struct Library {
+    pub items: Vec<Item>,
+    pub tasks: Vec<Task>,
+    pub words: Vec<Word>,
+    pub lessons: Vec<Lesson>,
+    pub resources: Vec<Resource>,
+    item_idx: HashMap<String, usize>,
+    task_idx: HashMap<String, usize>,
+    word_idx: HashMap<String, usize>,
+    lesson_idx: HashMap<String, usize>,
+}
+
+#[derive(Default, Debug)]
+pub struct LoadReport {
+    pub files: usize,
+    pub errors: Vec<String>,
+    pub warnings: Vec<String>,
+}
+
+impl Library {
+    pub fn item(&self, id: &str) -> Option<&Item> {
+        self.item_idx.get(id).map(|&i| &self.items[i])
+    }
+    pub fn task(&self, id: &str) -> Option<&Task> {
+        self.task_idx.get(id).map(|&i| &self.tasks[i])
+    }
+    pub fn word(&self, word: &str) -> Option<&Word> {
+        self.word_idx
+            .get(&word.to_lowercase())
+            .map(|&i| &self.words[i])
+    }
+    pub fn lesson(&self, id: &str) -> Option<&Lesson> {
+        self.lesson_idx.get(id).map(|&i| &self.lessons[i])
+    }
+
+    pub fn items_in(
+        &self,
+        exam: Exam,
+        skill: Option<Skill>,
+        section: Option<&str>,
+    ) -> impl Iterator<Item = &Item> {
+        self.items.iter().filter(move |it| {
+            it.exam == exam
+                && skill.is_none_or(|s| it.skill == s)
+                && section.is_none_or(|s| it.section == s)
+        })
+    }
+
+    /// Distinct full-test ids for an exam (IELTS tests are authored as groups).
+    pub fn test_ids(&self, exam: Exam) -> Vec<String> {
+        let mut ids: Vec<String> = self
+            .items
+            .iter()
+            .filter(|it| it.exam == exam)
+            .filter_map(|it| it.test_id.clone())
+            .collect::<HashSet<_>>()
+            .into_iter()
+            .collect();
+        ids.sort();
+        ids
+    }
+
+    /// Loads every `*.json` under `dir`. Bad entries are skipped and reported, never fatal.
+    pub fn load(dir: &Path) -> (Library, LoadReport) {
+        let mut lib = Library::default();
+        let mut rep = LoadReport::default();
+        let mut files = Vec::new();
+        collect_json(dir, &mut files, &mut rep);
+        if files.is_empty() && rep.errors.is_empty() {
+            rep.errors
+                .push(format!("{}: không có file JSON", dir.display()));
+        }
+        files.sort();
+        for path in files {
+            rep.files += 1;
+            let name = path
+                .strip_prefix(dir)
+                .unwrap_or(&path)
+                .display()
+                .to_string();
+            let text = match std::fs::read_to_string(&path) {
+                Ok(t) => t,
+                Err(e) => {
+                    rep.errors.push(format!("{name}: không đọc được file: {e}"));
+                    continue;
+                }
+            };
+            let root: Value = match serde_json::from_str(text.trim_start_matches('\u{feff}')) {
+                Ok(v) => v,
+                Err(e) => {
+                    rep.errors.push(format!("{name}: JSON lỗi: {e}"));
+                    continue;
+                }
+            };
+            let Some(obj) = root.as_object() else {
+                rep.errors.push(format!("{name}: gốc phải là object"));
+                continue;
+            };
+            let mut matched = false;
+            for key in ["items", "tasks", "words", "lessons", "resources"] {
+                if let Some(value) = obj.get(key) {
+                    matched = true;
+                    if !value.is_array() {
+                        rep.errors.push(format!("{name}: {key} phải là mảng"));
+                    }
+                }
+            }
+            if let Some(arr) = obj.get("items").and_then(Value::as_array) {
+                matched = true;
+                parse_each(&name, arr, &mut lib.items, &mut rep);
+            }
+            if let Some(arr) = obj.get("resources").and_then(Value::as_array) {
+                parse_each(&name, arr, &mut lib.resources, &mut rep);
+            }
+            if let Some(arr) = obj.get("tasks").and_then(Value::as_array) {
+                matched = true;
+                parse_each(&name, arr, &mut lib.tasks, &mut rep);
+            }
+            if let Some(arr) = obj.get("words").and_then(Value::as_array) {
+                matched = true;
+                parse_each(&name, arr, &mut lib.words, &mut rep);
+            }
+            if let Some(arr) = obj.get("lessons").and_then(Value::as_array) {
+                matched = true;
+                parse_each(&name, arr, &mut lib.lessons, &mut rep);
+            }
+            if !matched {
+                rep.errors
+                    .push(format!("{name}: cần khoá items/tasks/words/lessons"));
+            }
+        }
+        lib.validate_and_index(&mut rep);
+        (lib, rep)
+    }
+
+    fn validate_and_index(&mut self, rep: &mut LoadReport) {
+        let mut ids = HashSet::new();
+        let mut urls = HashSet::new();
+        for r in &self.resources {
+            let url_valid = r.url.starts_with("https://")
+                && !r.url.chars().any(char::is_whitespace)
+                && r.url[8..]
+                    .split('/')
+                    .next()
+                    .is_some_and(|host| host.contains('.') && !host.contains('@'));
+            if r.id.is_empty()
+                || r.title.is_empty()
+                || r.provider.is_empty()
+                || r.description_vi.is_empty()
+                || r.license_note_vi.is_empty()
+                || !url_valid
+                || !ids.insert(r.id.clone())
+                || !urls.insert(r.url.trim_end_matches('/').to_string())
+                || !["practice", "mock", "lesson", "reference", "reader"].contains(&r.kind.as_str())
+                || !["free", "free_registration"].contains(&r.access.as_str())
+                || r.verified_at
+                    .as_ref()
+                    .is_some_and(|d| chrono::NaiveDate::parse_from_str(d, "%Y-%m-%d").is_err())
+            {
+                rep.errors.push(format!(
+                    "{}: resource thiếu trường, URL HTTPS không hợp lệ/trùng hoặc metadata sai",
+                    r.id
+                ));
+            }
+        }
+
+        let items = std::mem::take(&mut self.items);
+        for it in items {
+            let errs = validate_item(&it, rep);
+            if !ids.insert(it.id.clone()) {
+                rep.errors.push(format!("{}: trùng id", it.id));
+                continue;
+            }
+            if errs.is_empty() {
+                self.item_idx.insert(it.id.clone(), self.items.len());
+                self.items.push(it);
+            } else {
+                rep.errors
+                    .extend(errs.into_iter().map(|e| format!("{}: {e}", it.id)));
+            }
+        }
+
+        let tasks = std::mem::take(&mut self.tasks);
+        for t in tasks {
+            let mut errs = Vec::new();
+            if t.id.trim().is_empty() || !matches!(t.skill, Skill::Writing | Skill::Speaking) {
+                errs.push("task cần id và skill writing/speaking".into());
+            }
+            if !(1..=5).contains(&t.level) {
+                errs.push("level phải 1..5".to_string());
+            }
+            if section_info(t.exam, t.skill, &t.section).is_none() {
+                errs.push(format!("section '{}' không hợp lệ", t.section));
+            }
+            if t.prompt.trim().is_empty() {
+                errs.push("prompt rỗng".into());
+            }
+            if t.section == "w_picture" && t.keywords.as_ref().is_none_or(|k| k.len() != 2) {
+                errs.push("w_picture cần đúng 2 keywords".into());
+            }
+            if !ids.insert(t.id.clone()) {
+                errs.push("trùng id".into());
+            }
+            if errs.is_empty() {
+                self.task_idx.insert(t.id.clone(), self.tasks.len());
+                self.tasks.push(t);
+            } else {
+                rep.errors
+                    .extend(errs.into_iter().map(|e| format!("{}: {e}", t.id)));
+            }
+        }
+        for t in &self.tasks {
+            if let Some(r) = &t.related {
+                if !self.task_idx.contains_key(r) {
+                    rep.warnings
+                        .push(format!("{}: related '{r}' không tồn tại", t.id));
+                }
+            }
+        }
+
+        let words = std::mem::take(&mut self.words);
+        for w in words {
+            let key = w.word.trim().to_lowercase();
+            if key.is_empty() || w.meaning_vi.trim().is_empty() {
+                rep.errors
+                    .push(format!("từ '{}': thiếu word/meaning_vi", w.word));
+                continue;
+            }
+            if self.word_idx.contains_key(&key) {
+                rep.warnings
+                    .push(format!("từ '{}' bị trùng, bỏ bản sau", w.word));
+                continue;
+            }
+            self.word_idx.insert(key, self.words.len());
+            self.words.push(w);
+        }
+
+        let lessons = std::mem::take(&mut self.lessons);
+        for mut l in lessons {
+            if !ids.insert(l.id.clone()) {
+                rep.errors.push(format!("{}: trùng id", l.id));
+                continue;
+            }
+            l.body_html = render_markdown(&l.body_md);
+            self.lesson_idx.insert(l.id.clone(), self.lessons.len());
+            self.lessons.push(l);
+        }
+    }
+
+    pub fn stats(&self) -> Vec<(String, usize, usize)> {
+        let mut out = Vec::new();
+        for s in SECTIONS {
+            if matches!(s.skill, Skill::Listening | Skill::Reading) {
+                let its: Vec<_> = self.items_in(s.exam, Some(s.skill), Some(s.code)).collect();
+                let q = its.iter().map(|i| i.questions.len()).sum();
+                out.push((format!("{}/{}", s.exam.as_str(), s.code), its.len(), q));
+            } else {
+                let n = self
+                    .tasks
+                    .iter()
+                    .filter(|t| t.exam == s.exam && t.skill == s.skill && t.section == s.code)
+                    .count();
+                out.push((format!("{}/{}", s.exam.as_str(), s.code), n, 0));
+            }
+        }
+        out.push(("vocab".into(), self.words.len(), 0));
+        out.push(("lessons".into(), self.lessons.len(), 0));
+        out.push(("resources (external links)".into(), self.resources.len(), 0));
+        out
+    }
+}
+
+fn collect_json(dir: &Path, out: &mut Vec<PathBuf>, rep: &mut LoadReport) {
+    let rd = match std::fs::read_dir(dir) {
+        Ok(rd) => rd,
+        Err(e) => {
+            rep.errors
+                .push(format!("{}: không đọc được thư mục: {e}", dir.display()));
+            return;
+        }
+    };
+    for entry in rd {
+        let result = entry.and_then(|e| Ok((e.path(), e.file_type()?)));
+        match result {
+            Ok((path, kind)) if kind.is_dir() => collect_json(&path, out, rep),
+            Ok((path, kind)) if kind.is_file() && path.extension().is_some_and(|x| x == "json") => {
+                out.push(path)
+            }
+            Ok(_) => {} // Do not follow symlinks, which may form cycles or leave CONTENT_DIR.
+            Err(e) => rep
+                .errors
+                .push(format!("{}: không đọc được entry: {e}", dir.display())),
+        }
+    }
+}
+
+fn parse_each<T: serde::de::DeserializeOwned>(
+    file: &str,
+    arr: &[Value],
+    out: &mut Vec<T>,
+    rep: &mut LoadReport,
+) {
+    for (i, v) in arr.iter().enumerate() {
+        match serde_json::from_value::<T>(v.clone()) {
+            Ok(x) => out.push(x),
+            Err(e) => {
+                let id = v
+                    .get("id")
+                    .or_else(|| v.get("word"))
+                    .and_then(Value::as_str)
+                    .unwrap_or("?");
+                rep.errors.push(format!("{file} [#{i} {id}]: {e}"));
+            }
+        }
+    }
+}
+
+fn squash(s: &str) -> String {
+    s.replace(['\u{2019}', '\u{2018}'], "'")
+        .replace(['\u{201c}', '\u{201d}'], "\"")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase()
+}
+
+/// Hard errors make the item unusable; soft issues go to warnings.
+fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
+    let mut e = Vec::new();
+    if it.id.trim().is_empty() {
+        e.push("id rỗng".into());
+    }
+    if !(1..=5).contains(&it.level) {
+        e.push("level phải 1..5".into());
+    }
+    if section_info(it.exam, it.skill, &it.section).is_none() {
+        e.push(format!(
+            "section '{}' không hợp lệ cho {}/{}",
+            it.section,
+            it.exam.as_str(),
+            it.skill.as_str()
+        ));
+    }
+    if it.questions.is_empty() {
+        e.push("không có câu hỏi".into());
+    }
+    match it.skill {
+        Skill::Listening => {
+            if it.audio_script.is_empty() && it.section != "part1" {
+                e.push("listening thiếu audio_script".into());
+            }
+        }
+        Skill::Reading => {
+            if it.passages.is_empty() && it.section != "part5" {
+                e.push("reading thiếu passages".into());
+            }
+        }
+        _ => e.push("item chỉ dành cho listening/reading".into()),
+    }
+
+    let haystack = squash(
+        &it.passages
+            .iter()
+            .map(|p| p.text.as_str())
+            .chain(it.audio_script.iter().map(|l| l.text.as_str()))
+            .chain(
+                it.questions
+                    .iter()
+                    .filter(|_| it.options_audio_only)
+                    .flat_map(|q| q.options.iter().map(String::as_str)),
+            )
+            .chain(it.graphic.as_deref())
+            .collect::<Vec<_>>()
+            .join(" "),
+    );
+    let mut qids = HashSet::new();
+    for q in &it.questions {
+        let tag = format!("{}", q.id);
+        if q.id.trim().is_empty() {
+            e.push("id câu hỏi rỗng".into());
+        }
+        if !qids.insert(q.id.clone()) {
+            e.push(format!("{tag}: trùng id câu hỏi"));
+        }
+        let answers = q.answer.all();
+        if answers.is_empty() || answers.iter().any(|a| a.trim().is_empty()) {
+            e.push(format!("{tag}: answer rỗng"));
+            continue;
+        }
+        match q.kind {
+            QType::Mcq | QType::Matching => {
+                if q.options.len() > 26 {
+                    e.push(format!("{tag}: tối đa 26 options"));
+                    continue;
+                }
+                let labels = q.labels();
+                if q.options.len() < 2 {
+                    e.push(format!("{tag}: cần >= 2 options"));
+                }
+                if let Some(l) = &q.option_labels {
+                    if l.len() != q.options.len() {
+                        e.push(format!("{tag}: option_labels khác số options"));
+                    }
+                }
+                if q.kind == QType::Mcq && !(3..=4).contains(&q.options.len()) {
+                    rep.warnings.push(format!(
+                        "{}/{tag}: mcq có {} options",
+                        it.id,
+                        q.options.len()
+                    ));
+                }
+                if !matches!(q.answer, Answer::One(_)) || !labels.iter().any(|l| l == answers[0]) {
+                    e.push(format!(
+                        "{tag}: answer '{}' không thuộc {:?}",
+                        answers.join(","),
+                        labels
+                    ));
+                }
+            }
+            QType::Tfng | QType::Ynng => {
+                let set: &[&str] = if q.kind == QType::Tfng { &TFNG } else { &YNNG };
+                if !set.contains(&answers[0]) {
+                    e.push(format!(
+                        "{tag}: answer '{}' phải thuộc {:?}",
+                        answers[0], set
+                    ));
+                }
+            }
+            QType::Gap => {}
+        }
+        if q.explanation_vi.trim().is_empty() {
+            rep.warnings
+                .push(format!("{}/{tag}: thiếu explanation_vi", it.id));
+        }
+        if !q.skill_tag.is_empty() && !SKILL_TAGS.iter().any(|(t, _)| *t == q.skill_tag) {
+            rep.warnings
+                .push(format!("{}/{tag}: skill_tag lạ '{}'", it.id, q.skill_tag));
+        }
+        if !q.evidence.trim().is_empty() && !haystack.contains(&squash(&q.evidence)) {
+            rep.warnings
+                .push(format!("{}/{tag}: evidence không khớp nguyên văn", it.id));
+        }
+        if it.section == "part6" {
+            let marker = format!("[[{}]]", q.id);
+            if !it.passages.iter().any(|p| p.text.contains(&marker)) {
+                rep.warnings.push(format!(
+                    "{}/{tag}: thiếu marker {marker} trong đoạn văn",
+                    it.id
+                ));
+            }
+        }
+    }
+    e
+}
+
+pub fn render_markdown(md: &str) -> String {
+    use pulldown_cmark::{Options, Parser, html};
+    let parser = Parser::new_ext(md, Options::ENABLE_TABLES | Options::ENABLE_STRIKETHROUGH);
+    let mut out = String::new();
+    html::push_html(&mut out, parser);
+    out
+}
+
+/// Item as sent to the learner before answering: no keys, explanations or evidence.
+pub fn item_public(it: &Item) -> Value {
+    let mut v = serde_json::to_value(it).unwrap_or_default();
+    if let Some(qs) = v.get_mut("questions").and_then(Value::as_array_mut) {
+        for (q, src) in qs.iter_mut().zip(&it.questions) {
+            if let Some(o) = q.as_object_mut() {
+                for k in ["answer", "explanation_vi", "evidence", "trap_vi"] {
+                    o.remove(k);
+                }
+                o.insert("labels".into(), serde_json::json!(src.labels()));
+            }
+        }
+    }
+    v
+}
+
+/// Task without sample answers (revealed only after the learner submits).
+pub fn task_public(t: &Task) -> Value {
+    let mut v = serde_json::to_value(t).unwrap_or_default();
+    if let Some(o) = v.as_object_mut() {
+        o.insert("has_samples".into(), Value::Bool(!t.samples.is_empty()));
+        o.remove("samples");
+    }
+    v
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn q(kind: QType, answer: Answer) -> Question {
+        Question {
+            id: "q1".into(),
+            kind,
+            prompt: String::new(),
+            options: vec!["a".into(), "b".into(), "c".into()],
+            option_labels: None,
+            answer,
+            word_limit: None,
+            explanation_vi: String::new(),
+            evidence: String::new(),
+            skill_tag: String::new(),
+            trap_vi: None,
+        }
+    }
+
+    #[test]
+    fn gap_matching_is_lenient_on_case_space_punct() {
+        let g = q(
+            QType::Gap,
+            Answer::Many(vec!["7.30".into(), "seven thirty".into()]),
+        );
+        assert!(g.is_correct("7.30"));
+        assert!(g.is_correct("  Seven   Thirty. "));
+        assert!(!g.is_correct("7"));
+        assert!(!g.is_correct(""));
+    }
+
+    #[test]
+    fn tfng_accepts_abbreviations() {
+        let t = q(QType::Tfng, Answer::One("NOT GIVEN".into()));
+        assert!(t.is_correct("ng"));
+        assert!(t.is_correct("not given"));
+        assert!(!t.is_correct("false"));
+    }
+
+    #[test]
+    fn mcq_labels_default_to_letters() {
+        let m = q(QType::Mcq, Answer::One("B".into()));
+        assert_eq!(m.labels(), vec!["A", "B", "C"]);
+        assert!(m.is_correct("b"));
+    }
+
+    #[test]
+    fn loader_rejects_missing_directory_and_wrong_collection_type() {
+        let dir = std::env::temp_dir().join(format!(
+            "ee_schema_{}_{}",
+            std::process::id(),
+            rand::random::<u64>()
+        ));
+        let (_, missing) = Library::load(&dir);
+        assert_eq!(missing.errors.len(), 1);
+        std::fs::create_dir_all(&dir).unwrap();
+        let (_, empty) = Library::load(&dir);
+        assert_eq!(empty.errors.len(), 1);
+        std::fs::write(dir.join("invalid.json"), r#"{"items":[],"words":null}"#).unwrap();
+        let (_, report) = Library::load(&dir);
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert_eq!(report.errors.len(), 1);
+        assert!(report.errors[0].contains("words phải là mảng"));
+    }
+
+    #[test]
+    fn excessive_options_are_validation_errors_instead_of_panics() {
+        let mut value = serde_json::from_str::<Value>(include_str!(
+            "../../tests/fixtures/library/reading.json"
+        ))
+        .unwrap();
+        value["items"][0]["questions"][0]["options"] = json_options(300);
+        let item: Item = serde_json::from_value(value["items"][0].clone()).unwrap();
+        let errors = validate_item(&item, &mut LoadReport::default());
+        assert!(errors.iter().any(|e| e.contains("tối đa 26 options")));
+    }
+
+    fn json_options(count: usize) -> Value {
+        Value::Array((0..count).map(|i| Value::String(i.to_string())).collect())
+    }
+
+    #[test]
+    fn audio_only_options_are_valid_evidence() {
+        let mut value = serde_json::from_str::<Value>(include_str!(
+            "../../tests/fixtures/library/reading.json"
+        ))
+        .unwrap();
+        value["items"][0]["skill"] = Value::String("listening".into());
+        value["items"][0]["section"] = Value::String("part1".into());
+        value["items"][0]["options_audio_only"] = Value::Bool(true);
+        value["items"][0]["questions"][0]["evidence"] = Value::String("ready".into());
+        let item: Item = serde_json::from_value(value["items"][0].clone()).unwrap();
+        let mut report = LoadReport::default();
+        assert!(validate_item(&item, &mut report).is_empty());
+        assert!(!report.warnings.iter().any(|w| w.contains("evidence")));
+    }
+
+    #[test]
+    fn loader_reports_bad_json_and_bad_answer() {
+        let dir = std::env::temp_dir().join(format!("ee_test_{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("bad.json"), "{ items: [").unwrap();
+        std::fs::write(
+            dir.join("one.json"),
+            r#"{"items":[{"id":"x1","exam":"toeic","skill":"reading","section":"part5","level":2,"title":"t",
+               "questions":[{"id":"q1","type":"mcq","prompt":"p","options":["a","b","c","d"],"answer":"E"}]}]}"#,
+        )
+        .unwrap();
+        let (lib, rep) = Library::load(&dir);
+        std::fs::remove_dir_all(&dir).ok();
+        assert_eq!(lib.items.len(), 0);
+        assert_eq!(rep.errors.len(), 2, "{:?}", rep.errors);
+    }
+}

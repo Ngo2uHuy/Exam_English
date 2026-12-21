@@ -1,0 +1,830 @@
+{
+ "items": [
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Hi, my laptop shuts down every time I open more than two programs. I bought it only eight months ago."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "It could be a cooling problem. Let me take a look. Do you have your warranty card?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "I think it's at home. Does it matter?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "The warranty covers repairs for one year, so as long as you have the receipt, it is free of charge."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "I have the receipt in my e-mail. Should I forward it?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Yes, please. A repair usually takes about five working days."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Five days? I'm giving a presentation on Monday."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "In that case, we can give you a loaner laptop for the week."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "That would be perfect. Thank you."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-008",
+   "section": "part3",
+   "level": 3,
+   "title": "A laptop repair",
+   "topic": "technology",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What problem does the man have?",
+     "options": [
+      "His e-mail account is locked",
+      "His warranty has expired",
+      "His screen is cracked",
+      "His laptop turns off unexpectedly"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Ông nói laptop \"shuts down every time I open more than two programs\". Phương án \"His e-mail account is locked\" sai vì không nói về tài khoản e-mail. Phương án \"His warranty has expired\" sai vì bảo hành một năm, máy mới mua 8 tháng nên còn hạn. Phương án \"His screen is cracked\" sai vì không đề cập màn hình nứt.",
+     "evidence": "my laptop shuts down every time I open more than two programs",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does the man mean when he says, \"I'm giving a presentation on Monday\"?",
+     "options": [
+      "He wants to buy a new computer",
+      "He needs his laptop back sooner",
+      "He is nervous about a meeting",
+      "He will be away next week"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Sau khi nghe sửa mất 5 ngày làm việc, ông nói câu này để ngụ ý không thể chờ lâu. Phương án \"He wants to buy a new computer\" sai vì ông không có ý mua máy mới. Phương án \"He is nervous about a meeting\" sai vì ông không nói về sự lo lắng. Phương án \"He will be away next week\" sai vì ông không đi vắng mà sẽ thuyết trình.",
+     "evidence": "Five days? I'm giving a presentation on Monday.",
+     "skill_tag": "speaker_implication",
+     "trap_vi": "Câu nói phải được hiểu trong ngữ cảnh ngay sau \"five working days\"."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What does the woman offer?",
+     "options": [
+      "A full refund",
+      "A discount",
+      "A temporary computer",
+      "A longer warranty"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bà nói \"we can give you a loaner laptop for the week\". Phương án \"A full refund\" sai vì không hoàn tiền vì máy sửa miễn phí. Phương án \"A discount\" sai vì không nói giảm giá. Phương án \"A longer warranty\" sai vì bảo hành vẫn là một năm.",
+     "evidence": "we can give you a loaner laptop for the week",
+     "skill_tag": "paraphrase",
+     "trap_vi": "\"loaner laptop\" được diễn đạt lại thành \"temporary computer\"."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "warranty",
+     "meaning_vi": "bảo hành"
+    },
+    {
+     "word": "receipt",
+     "meaning_vi": "biên lai"
+    },
+    {
+     "word": "free of charge",
+     "meaning_vi": "miễn phí"
+    },
+    {
+     "word": "loaner",
+     "meaning_vi": "đồ cho mượn tạm"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": "Third Floor Layout (north entrance at top)\n| Row | West side | East side |\n| 1 | Reception (full width) | Reception (full width) |\n| 2 | Conference A | Marketing |\n| 3 | Conference B | Finance |\n| 4 | Storage Room | Break Room |\n| 5 | Server Room (full width) | Server Room (full width) |",
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Hi Daniel, I'm helping plan the third-floor changes for the new design team. Do you have a minute?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "Sure. How many people are we talking about?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Twelve, and they'll all need their own desks plus a place for client meetings."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "For meetings, they can book Conference Room B, which is empty most mornings."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Good. For the desks, we're thinking of converting the storage room directly across the hall from the break room."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "Isn't it full of old files?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "It is, but the files are being sent to the archive downtown on Friday."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "Then it should be free by the weekend. My only concern is that it has no windows."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Facilities is adding extra lighting. Could you ask the IT team to set up the network cables on Monday?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "I'll send them a message right away."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-009",
+   "section": "part3",
+   "level": 4,
+   "title": "Planning office space",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the woman mainly discussing?",
+     "options": [
+      "A schedule for a client visit",
+      "Space for a new team",
+      "A plan to hire more staff",
+      "A repair of the lighting system"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bà nói đang lên kế hoạch tầng ba cho \"the new design team\" cần bàn làm việc và chỗ họp. Phương án \"A schedule for a client visit\" sai vì không nói lịch khách đến. Phương án \"A plan to hire more staff\" sai vì nhóm đã có 12 người, không bàn tuyển thêm. Phương án \"A repair of the lighting system\" sai vì đèn chỉ là chi tiết bổ sung.",
+     "evidence": "I'm helping plan the third-floor changes for the new design team",
+     "skill_tag": "main_idea"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Look at the graphic. Which room will be converted?",
+     "options": [
+      "Conference B",
+      "The Break Room",
+      "The Server Room",
+      "The Storage Room"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Phòng \"directly across the hall from the break room\" trên sơ đồ là Storage Room (hàng 4, đối diện Break Room). Phương án \"Conference B\" sai vì Conference B chỉ dùng họp. Phương án \"The Break Room\" sai vì Break Room là mốc dùng để định vị. Phương án \"The Server Room\" sai vì Server Room ở cuối phía nam, không đối diện Break Room.",
+     "evidence": "converting the storage room directly across the hall from the break room",
+     "skill_tag": "graphic",
+     "trap_vi": "Bẫy: Conference B được nhắc trước nhưng là phòng họp, không phải phòng chuyển đổi."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the man do next?",
+     "options": [
+      "Contact the IT team",
+      "Move some files",
+      "Reserve a conference room",
+      "Order extra lights"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Ông nói \"I'll send them a message right away\" (nhắn nhóm IT). Phương án \"Move some files\" sai vì hồ sơ sẽ được chuyển bởi công ty khác vào thứ Sáu. Phương án \"Reserve a conference room\" sai vì phòng họp B đã trống buổi sáng, không cần đặt. Phương án \"Order extra lights\" sai vì phòng Facilities lo đèn.",
+     "evidence": "I'll send them a message right away.",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "convert",
+     "meaning_vi": "chuyển đổi"
+    },
+    {
+     "word": "archive",
+     "meaning_vi": "kho lưu trữ"
+    },
+    {
+     "word": "concern",
+     "meaning_vi": "mối lo ngại"
+    },
+    {
+     "word": "network cable",
+     "meaning_vi": "dây mạng"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Good afternoon, how can I help you?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "I'd like to open a savings account for my daughter. She's just turned sixteen."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Of course. Since she's under eighteen, you'll need to be a joint account holder. Do you have identification with you?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Yes, here's my passport. Is there a monthly fee?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "There is no fee for accounts under eighteen, and the minimum opening deposit is fifty dollars."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "That's reasonable. Can she use a debit card?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Yes, we'll mail it to your home within a week."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Great. Is it possible to check the balance on a phone?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Absolutely. Our mobile app is free. I'll show you how to download it once the account is open."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-010",
+   "section": "part3",
+   "level": 2,
+   "title": "Opening a savings account",
+   "topic": "finance",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Where does the conversation most likely take place?",
+     "options": [
+      "At a post office",
+      "At a school",
+      "At a bank",
+      "At an electronics store"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Họ nói về mở \"savings account\", tiền gửi tối thiểu và thẻ ghi nợ. Phương án \"At a post office\" sai vì bưu điện chỉ được nhắc ở mức gửi thẻ qua thư. Phương án \"At a school\" sai vì trường học liên quan tuổi con gái nhưng không phải địa điểm. Phương án \"At an electronics store\" sai vì ứng dụng điện thoại không có nghĩa là cửa hàng điện tử.",
+     "evidence": "I'd like to open a savings account for my daughter.",
+     "skill_tag": "inference"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Why must the man be a joint account holder?",
+     "options": [
+      "He has a large deposit",
+      "He works for the bank",
+      "His daughter is under eighteen",
+      "He wants a debit card"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Nhân viên nói \"Since she's under eighteen, you'll need to be a joint account holder\". Phương án \"He has a large deposit\" sai vì khoản gửi tối thiểu chỉ 50 USD. Phương án \"He works for the bank\" sai vì không có thông tin ông làm cho ngân hàng. Phương án \"He wants a debit card\" sai vì thẻ ghi nợ là câu hỏi riêng, không phải lý do.",
+     "evidence": "Since she's under eighteen, you'll need to be a joint account holder.",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the woman do after the account is opened?",
+     "options": [
+      "Show the man how to download an app",
+      "Mail a debit card immediately",
+      "Waive a monthly fee",
+      "Print a passport copy"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bà nói \"I'll show you how to download it once the account is open\". Phương án \"Mail a debit card immediately\" sai vì thẻ được gửi trong vòng một tuần, không phải ngay lập tức. Phương án \"Waive a monthly fee\" sai vì tài khoản vốn đã miễn phí hàng tháng. Phương án \"Print a passport copy\" sai vì không nhắc việc sao chụp hộ chiếu.",
+     "evidence": "I'll show you how to download it once the account is open.",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "joint account",
+     "meaning_vi": "tài khoản chung"
+    },
+    {
+     "word": "deposit",
+     "meaning_vi": "tiền gửi"
+    },
+    {
+     "word": "debit card",
+     "meaning_vi": "thẻ ghi nợ"
+    },
+    {
+     "word": "balance",
+     "meaning_vi": "số dư"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Welcome to Fit Zone. Can I help you with anything?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Hi. I'm thinking about joining. What are your hours?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "We're open from five in the morning until ten at night on weekdays, and a membership is forty-five dollars a month."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "That's cheaper than I expected. But my old gym's contract doesn't end until June."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "I see. A lot of our members started that way. We have a free seven-day trial, so you could try the classes now and decide later."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "A trial week sounds good. Which classes do you recommend for beginners?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "The yoga and spinning classes in the evening are popular."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "I'll try spinning. Can I start today?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Sure. I just need you to fill out this form, and then I will print your trial pass."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-011",
+   "section": "part3",
+   "level": 3,
+   "title": "Joining a gym",
+   "topic": "health",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the man interested in?",
+     "options": [
+      "Working as a fitness trainer",
+      "Buying exercise equipment",
+      "Renting a studio",
+      "Becoming a member of a gym"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Ông nói \"I'm thinking about joining\" và hỏi giờ mở cửa. Phương án \"Working as a fitness trainer\" sai vì ông không xin làm huấn luyện viên. Phương án \"Buying exercise equipment\" sai vì không nói mua dụng cụ. Phương án \"Renting a studio\" sai vì không nói thuê phòng tập.",
+     "evidence": "I'm thinking about joining.",
+     "skill_tag": "main_idea"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does the man mean when he says, \"my old gym's contract doesn't end until June\"?",
+     "options": [
+      "He is happy with his current gym",
+      "He cannot commit to a new membership yet",
+      "He wants a refund from the old gym",
+      "He will move in June"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Sau khi nghe giá rẻ, ông nói câu này ngụ ý còn ràng buộc hợp đồng cũ nên chưa thể đăng ký ngay. Phương án \"He is happy with his current gym\" sai vì ông không khen phòng tập cũ. Phương án \"He wants a refund from the old gym\" sai vì ông không đòi hoàn tiền. Phương án \"He will move in June\" sai vì không có thông tin chuyển nhà.",
+     "evidence": "my old gym's contract doesn't end until June",
+     "skill_tag": "speaker_implication",
+     "trap_vi": "Đừng hiểu theo nghĩa đen; câu nói bày tỏ rào cản đối với việc đăng ký."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What does the woman ask the man to do?",
+     "options": [
+      "Fill out a form",
+      "Show an ID card",
+      "Pay a monthly fee",
+      "Choose a class time"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bà nói \"I just need you to fill out this form\". Phương án \"Show an ID card\" sai vì không yêu cầu giấy tờ tùy thân. Phương án \"Pay a monthly fee\" sai vì tuần thử miễn phí nên chưa trả phí. Phương án \"Choose a class time\" sai vì ông đã chọn lớp spinning nhưng không bị yêu cầu chọn giờ.",
+     "evidence": "I just need you to fill out this form",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "membership",
+     "meaning_vi": "tư cách hội viên"
+    },
+    {
+     "word": "contract",
+     "meaning_vi": "hợp đồng"
+    },
+    {
+     "word": "trial",
+     "meaning_vi": "dùng thử"
+    },
+    {
+     "word": "beginner",
+     "meaning_vi": "người mới bắt đầu"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Hello. I bought this jacket last week, but it is too small. Can I exchange it?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Certainly. Do you have the receipt?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Yes, here it is."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Thank you. Would you like the same style in a larger size?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Yes, a medium, please."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "I'm sorry, we're out of mediums in blue. We have it in black or gray, though."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Gray would be fine."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Let me check the stockroom. It will just take a few minutes."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "No problem. I'll look at some scarves while I wait."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-012",
+   "section": "part3",
+   "level": 1,
+   "title": "Exchanging a jacket",
+   "topic": "shopping",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What does the woman want to do?",
+     "options": [
+      "Buy a scarf",
+      "Return a receipt",
+      "Get a refund",
+      "Exchange a jacket"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bà nói \"Can I exchange it?\" về chiếc áo khoác. Phương án \"Buy a scarf\" sai vì khăn chỉ là thứ bà xem trong lúc chờ. Phương án \"Return a receipt\" sai vì biên lai chỉ là giấy tờ đưa ra. Phương án \"Get a refund\" sai vì bà muốn đổi cỡ, không hoàn tiền.",
+     "evidence": "Can I exchange it?",
+     "skill_tag": "purpose"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What problem does the man mention?",
+     "options": [
+      "A receipt is missing",
+      "A color is out of stock in her size",
+      "A price is incorrect",
+      "A store is closing"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Ông nói \"we're out of mediums in blue\". Phương án \"A receipt is missing\" sai vì bà đã đưa biên lai. Phương án \"A price is incorrect\" sai vì không nói về giá. Phương án \"A store is closing\" sai vì không nói cửa hàng đóng cửa.",
+     "evidence": "we're out of mediums in blue",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the man do next?",
+     "options": [
+      "Order a jacket online",
+      "Show some scarves",
+      "Look in a storage area",
+      "Call another store"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Ông nói \"Let me check the stockroom\". Phương án \"Order a jacket online\" sai vì không nói đặt hàng trực tuyến. Phương án \"Show some scarves\" sai vì bà tự xem khăn. Phương án \"Call another store\" sai vì không gọi cửa hàng khác.",
+     "evidence": "Let me check the stockroom.",
+     "skill_tag": "paraphrase",
+     "trap_vi": "\"stockroom\" được diễn đạt lại là \"storage area\"."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "exchange",
+     "meaning_vi": "đổi hàng"
+    },
+    {
+     "word": "receipt",
+     "meaning_vi": "biên lai"
+    },
+    {
+     "word": "stockroom",
+     "meaning_vi": "kho hàng"
+    },
+    {
+     "word": "scarf",
+     "meaning_vi": "khăn quàng"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Thanks for coming in, Mr. Dunn. Your application for the docent program was impressive, especially your background in art history."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "Thank you. I retired from teaching last spring, and I've been looking for a way to stay involved with the community."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Well, we're short of docents for the new textile exhibit, which opens on the ninth. The training is rather intensive, though: six sessions over three weeks."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "That should not be a problem. Will the sessions be held in the evenings?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Mostly mornings, I'm afraid, because the curators are only available before the museum opens."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "That works even better for me. Is there any chance I could shadow an experienced guide first?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "In fact, that's required. You'll accompany Ms. Okafor on two tours before leading one yourself."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "Excellent. Do I need to bring anything to the first session?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-CA",
+     "gender": "female",
+     "text": "Just a notebook and a valid ID for the security badge. I'll e-mail you the schedule tonight."
+    }
+   ],
+   "options_audio_only": false,
+   "id": "toeic-l-p3-013",
+   "section": "part3",
+   "level": 5,
+   "title": "Museum docent program",
+   "topic": "education",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the purpose of the conversation?",
+     "options": [
+      "To plan an art exhibit",
+      "To discuss a volunteer position",
+      "To negotiate a salary",
+      "To review a research paper"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bà khen đơn xin chương trình \"docent\" và giải thích việc đào tạo, tức bàn về vị trí hướng dẫn tình nguyện. Phương án \"To plan an art exhibit\" sai vì triển lãm chỉ là lý do cần thêm người. Phương án \"To negotiate a salary\" sai vì không đề cập lương. Phương án \"To review a research paper\" sai vì không có bài nghiên cứu nào.",
+     "evidence": "Your application for the docent program was impressive",
+     "skill_tag": "purpose"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Why will most training sessions be held in the morning?",
+     "options": [
+      "The man prefers earlier hours",
+      "The exhibit opens at noon",
+      "The museum closes early",
+      "The curators are free before the museum opens"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bà nói \"the curators are only available before the museum opens\". Phương án \"The man prefers earlier hours\" sai vì ông nói sáng còn tốt hơn nhưng đó không phải lý do. Phương án \"The exhibit opens at noon\" sai vì triển lãm mở vào ngày mùng chín, không phải giờ trưa. Phương án \"The museum closes early\" sai vì không có thông tin bảo tàng đóng sớm.",
+     "evidence": "the curators are only available before the museum opens",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What must the man do before leading a tour?",
+     "options": [
+      "Accompany an experienced guide",
+      "Pass a written test",
+      "Complete a security course",
+      "Prepare a presentation"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bà nói \"You'll accompany Ms. Okafor on two tours before leading one yourself\". Phương án \"Pass a written test\" sai vì không có bài kiểm tra viết nào. Phương án \"Complete a security course\" sai vì thẻ an ninh chỉ cần ID, không có khóa học. Phương án \"Prepare a presentation\" sai vì không đề cập bài thuyết trình.",
+     "evidence": "You'll accompany Ms. Okafor on two tours before leading one yourself.",
+     "skill_tag": "paraphrase",
+     "trap_vi": "\"shadow an experienced guide\" được diễn đạt lại là \"accompany an experienced guide\"."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "docent",
+     "meaning_vi": "người hướng dẫn bảo tàng"
+    },
+    {
+     "word": "textile",
+     "meaning_vi": "dệt may"
+    },
+    {
+     "word": "intensive",
+     "meaning_vi": "cường độ cao"
+    },
+    {
+     "word": "curator",
+     "meaning_vi": "người phụ trách bảo tàng"
+    },
+    {
+     "word": "shadow",
+     "meaning_vi": "đi theo quan sát học hỏi"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  }
+ ]
+}

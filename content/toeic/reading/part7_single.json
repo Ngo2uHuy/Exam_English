@@ -1,0 +1,677 @@
+{
+  "items": [
+    {
+      "id": "toeic-r-p7-s01",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 2,
+      "title": "Bakery preorder message",
+      "topic": "retail",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "From: Maple Bakery\nTo: Ms. Le\nSubject: Saturday collection\nThank you for ordering two fruit tarts for Saturday. Your order will be ready at 10:30 a.m. at our River Street branch. Because the bridge festival begins at noon, nearby roads may close early. We recommend collecting your order before 11:15. The tarts contain almonds; we cannot substitute another nut-free base for this order. If you need to change the collection time, please telephone us by 4 p.m. on Friday. The bakery opens at 8 a.m. Saturday."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why does the bakery recommend an early collection?",
+          "options": [
+            "The shop closes at noon",
+            "Roads may close for a festival",
+            "The tarts need refrigeration",
+            "Staff leave at 11:15"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “nearby roads may close early”. A sai: cửa hàng không nói đóng lúc trưa C sai: không nói bảo quản lạnh D sai: 11:15 là thời điểm khuyến nghị, không phải giờ nhân viên về",
+          "evidence": "nearby roads may close early",
+          "skill_tag": "purpose"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "What should Ms. Le do to alter the collection time?",
+          "options": [
+            "Email the baker on Saturday",
+            "Visit the River Street branch today",
+            "Call by Friday afternoon",
+            "Pay an additional fee"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “telephone us by 4 p.m. on Friday”. A sai: email không phải kênh yêu cầu B sai: không bắt buộc đến cửa hàng D sai: không nói phí đổi giờ",
+          "evidence": "telephone us by 4 p.m. on Friday",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "Which ingredient is listed as an allergen?",
+          "options": [
+            "Walnuts",
+            "Almonds",
+            "Peanuts",
+            "Sesame"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “The tarts contain almonds”. A sai: walnuts không được nhắc C sai: peanuts không được nhắc D sai: sesame không được nhắc",
+          "evidence": "The tarts contain almonds",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s02",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 2,
+      "title": "Apartment maintenance notice",
+      "topic": "property",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "NOTICE TO RESIDENTS — Cedar Court\nOn Tuesday, technicians will inspect the fire alarms in apartments 201 through 410. Each inspection takes about ten minutes. The technicians will work between 9 a.m. and 2 p.m.; residents do not need to remain at home if building staff hold a spare key. To request a specific time window, contact the office by Monday noon. The alarms may sound briefly during the test. Please do not call the emergency number unless you see smoke or another sign of fire. The stairwells will remain open throughout the inspection."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Who may request a specific inspection window?",
+          "options": [
+            "Residents who contact the office by Monday noon",
+            "Only residents on the ground floor",
+            "Technicians with spare keys",
+            "Emergency responders"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “To request a specific time window, contact the office by Monday noon.”. B sai: thông báo dành cho tầng 201–410, không riêng tầng trệt C sai: technicians thực hiện kiểm tra D sai: người ứng cứu không đặt lịch",
+          "evidence": "To request a specific time window, contact the office by Monday noon.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "What should residents expect during the inspection?",
+          "options": [
+            "The stairwells will close",
+            "An alarm may sound briefly",
+            "All residents must be home",
+            "The emergency number will change"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “The alarms may sound briefly during the test.”. A sai: cầu thang vẫn mở C sai: có chìa dự phòng thì không cần ở nhà D sai: không nói đổi số khẩn cấp",
+          "evidence": "The alarms may sound briefly during the test.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s03",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 2,
+      "title": "Job interview invitation",
+      "topic": "hr",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "Dear Mr. Nguyen, Thank you for applying for the laboratory assistant role at Arden Foods. We would like to invite you to an interview on 12 May at 1:30 p.m. at our research center on Elm Road. Please bring a photo ID; all visitors need one to enter the building. You will meet Dr. Farah Khan and a member of our recruitment team. A short practical exercise will follow the conversation, so allow approximately ninety minutes. Parking is limited, but the center is a five-minute walk from Elm Road station. Please confirm attendance by replying to this email before Friday."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why should Mr. Nguyen allow ninety minutes?",
+          "options": [
+            "There is a long walk from the station",
+            "The interview includes a practical exercise",
+            "Parking registration takes an hour",
+            "Two buildings must be visited"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “A short practical exercise will follow the conversation”. A sai: đi bộ chỉ năm phút C sai: bãi đỗ hạn chế nhưng không nói đăng ký lâu D sai: chỉ nhắc một trung tâm",
+          "evidence": "A short practical exercise will follow the conversation",
+          "skill_tag": "inference"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "What must visitors bring to enter the center?",
+          "options": [
+            "A portfolio",
+            "A parking permit",
+            "A photo ID",
+            "A printed application"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “all visitors need one to enter the building”. A sai: không yêu cầu hồ sơ năng lực B sai: không yêu cầu giấy đỗ xe D sai: không yêu cầu in đơn",
+          "evidence": "all visitors need one to enter the building",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s04",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 2,
+      "title": "Product repair policy",
+      "topic": "retail",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "NEWTOWN ELECTRONICS — REPAIR POLICY\nSmall appliances purchased from our stores can be inspected at any branch within two years of purchase. Bring the original receipt or a digital order number. The inspection is free, but a repair fee may apply if damage resulted from misuse. Customers receive a cost estimate before work begins and may decline the repair. Most repairs take five to seven working days. Items that cannot be repaired will be returned to the customer; staff cannot dispose of them at the service counter. For questions about an ongoing repair, quote the reference number on your claim slip."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "When might a customer have to pay?",
+          "options": [
+            "For the initial inspection",
+            "If misuse caused the damage",
+            "To receive a cost estimate",
+            "To obtain a claim slip"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “a repair fee may apply if damage resulted from misuse”. A sai: kiểm tra miễn phí C sai: báo giá trước khi sửa không nói tính tiền D sai: không nói phí giấy hẹn",
+          "evidence": "a repair fee may apply if damage resulted from misuse",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "What can customers do after receiving an estimate?",
+          "options": [
+            "Decline the repair",
+            "Ask staff to discard the item",
+            "Extend the warranty automatically",
+            "Collect a free replacement"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “may decline the repair”. B sai: quầy không được vứt sản phẩm C sai: không nói gia hạn bảo hành D sai: không hứa thay mới miễn phí",
+          "evidence": "may decline the repair",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s05",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 2,
+      "title": "Art center class schedule",
+      "topic": "education",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "HILLCREST ART CENTER — NOVEMBER CLASSES\nMonday, 6 p.m.: Watercolor Landscapes (all levels), Studio 2, $30.\nWednesday, 5:30 p.m.: Beginner Pottery, Workshop Room, $42; clay included.\nThursday, 7 p.m.: Portrait Drawing (intermediate), Studio 1, $35.\nSaturday, 10 a.m.: Family Printmaking (ages 8+), Studio 3, $28 per pair.\nRegister online at least two days before the class. Please wear clothes that can get dirty. Watercolor students should bring their own brushes; all other basic materials are supplied. The center opens fifteen minutes before each class."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Which class includes clay in the price?",
+          "options": [
+            "Watercolor Landscapes",
+            "Beginner Pottery",
+            "Portrait Drawing",
+            "Family Printmaking"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Beginner Pottery, Workshop Room, $42; clay included.”. A sai: watercolor yêu cầu mang cọ, không nhắc đất sét C sai: portrait drawing không dùng đất sét D sai: printmaking không nói đất sét",
+          "evidence": "Beginner Pottery, Workshop Room, $42; clay included.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "What should watercolor students bring?",
+          "options": [
+            "Clay",
+            "Protective glasses",
+            "Brushes",
+            "A printed ticket"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “Watercolor students should bring their own brushes”. A sai: đất sét dùng cho pottery B sai: không yêu cầu kính bảo hộ D sai: không nói cần vé in",
+          "evidence": "Watercolor students should bring their own brushes",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s06",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 2,
+      "title": "Office relocation memo",
+      "topic": "office",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "To: All East Wing staff\nThe design team will move to the newly renovated West Wing on 3 April. The customer-support team will remain in its current space until the following week. Moving boxes will be delivered on Monday. Please label each box with your name and new desk number; do not pack company laptops, as IT will collect and reconnect those separately. The large meeting room in the West Wing will not be ready until 15 April, so book the first-floor conference room for meetings during the transition. We will share the final seating chart on Friday afternoon."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Who moves on 3 April?",
+          "options": [
+            "Customer-support staff",
+            "The design team",
+            "The IT department",
+            "All East Wing employees"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “The design team will move to the newly renovated West Wing on 3 April.”. A sai: customer support ở lại thêm một tuần C sai: IT chỉ thu và nối laptop D sai: không phải tất cả nhân viên chuyển cùng ngày",
+          "evidence": "The design team will move to the newly renovated West Wing on 3 April.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "Where should meetings take place during the move?",
+          "options": [
+            "In the new large meeting room",
+            "At employees’ desks",
+            "In the first-floor conference room",
+            "In the customer-support area"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “book the first-floor conference room for meetings during the transition”. A sai: phòng họp lớn chưa sẵn sàng đến 15 April B sai: không khuyên họp tại bàn D sai: không nêu khu hỗ trợ khách làm chỗ họp",
+          "evidence": "book the first-floor conference room for meetings during the transition",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s07",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 2,
+      "title": "Farmers market newsletter",
+      "topic": "community",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "RIVERSIDE MARKET NEWS\nOur winter market begins this Sunday at the covered depot instead of the riverside field. The depot is three blocks from the old location and is accessible by bus route 12. Twenty-two vendors will offer vegetables, bread, honey, and handmade soap. The seafood stall will return in March, when its supplier can again deliver fresh fish. Market hours are 9 a.m. to 1 p.m.; entry is free. Shoppers bringing reusable containers will receive a small discount at participating food stalls. A list of those stalls is posted near the depot entrance."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why is there no seafood stall this winter?",
+          "options": [
+            "Its supplier cannot currently deliver fresh fish",
+            "Market entry fees are too high",
+            "The depot bans seafood",
+            "All vendors moved to another city"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “its supplier can again deliver fresh fish”. B sai: entry miễn phí C sai: không nói depot cấm hải sản D sai: 22 gian hàng vẫn có mặt",
+          "evidence": "its supplier can again deliver fresh fish",
+          "skill_tag": "inference"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "Where can shoppers see which stalls give discounts?",
+          "options": [
+            "On bus route 12",
+            "Near the depot entrance",
+            "At the old field",
+            "In a March newsletter"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “A list of those stalls is posted near the depot entrance.”. A sai: xe buýt chỉ là phương tiện đi lại C sai: bãi cũ không dùng trong mùa đông D sai: thông báo danh sách hiện tại, không phải tháng Ba",
+          "evidence": "A list of those stalls is posted near the depot entrance.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s08",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 3,
+      "title": "Package pickup alert",
+      "topic": "delivery",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "From: ParcelPoint\nTo: Olivia Chen\nYour parcel from Northlight Books is ready for collection at the Cedar Pharmacy counter. Collection code: RQ-4827. Please bring this message and a photo ID. The counter is open Monday to Friday, 8 a.m. to 7 p.m., and Saturday, 9 a.m. to 4 p.m. Your parcel will be held until 18 July. If it is not collected by then, it will be sent back to the sender; the pharmacy cannot extend the holding period. The parcel weighs 2.4 kilograms. There is no collection charge."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What happens after 18 July if the parcel is not collected?",
+          "options": [
+            "It is delivered to Olivia’s home",
+            "It is returned to the sender",
+            "It is stored for another month",
+            "It is transferred to a bookstore"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “it will be sent back to the sender”. A sai: không có giao tận nhà C sai: quầy không gia hạn giữ D sai: không nói chuyển sang tiệm sách",
+          "evidence": "it will be sent back to the sender",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "What must Olivia show?",
+          "options": [
+            "A receipt and credit card",
+            "Only the collection code",
+            "This message and photo ID",
+            "A library membership card"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “bring this message and a photo ID”. A sai: không yêu cầu biên nhận hay thẻ tín dụng B sai: mã trong tin nhắn chưa đủ giấy tờ D sai: thẻ thư viện không được nhắc",
+          "evidence": "bring this message and a photo ID",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s09",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 3,
+      "title": "University guest lecture",
+      "topic": "education",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "CITY UNIVERSITY — OPEN LECTURE\nProfessor Amara Okafor will discuss low-cost ways to cool public buildings on Thursday, 24 October, at 6:15 p.m. in Hall D. Her talk will include examples from libraries and health clinics in warm climates. Admission is free, but visitors must register online because the hall seats only 160 people. Doors open at 5:45. A recording will be posted on the university website next week for those who cannot attend. The event is organized by the architecture department; no previous technical knowledge is required. Questions will be taken at the end."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why is online registration required?",
+          "options": [
+            "The event has an admission fee",
+            "The hall has limited seating",
+            "Attendees need technical training",
+            "The lecture will be recorded"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “the hall seats only 160 people”. A sai: vé miễn phí C sai: không cần kiến thức kỹ thuật D sai: việc ghi hình không tạo điều kiện đăng ký",
+          "evidence": "the hall seats only 160 people",
+          "skill_tag": "purpose"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "When can people who miss the lecture watch it?",
+          "options": [
+            "At 5:45 p.m.",
+            "On Thursday morning",
+            "Next week",
+            "At the end of the talk"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “A recording will be posted on the university website next week”. A sai: 5:45 là giờ mở cửa B sai: bài nói diễn ra tối thứ Năm D sai: phần hỏi đáp cuối buổi không phải bản ghi",
+          "evidence": "A recording will be posted on the university website next week",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s10",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 3,
+      "title": "Parking permit update",
+      "topic": "property",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "BUILDING UPDATE\nStarting 1 February, visitor parking at Granite Plaza will require a digital permit. Tenants can create a permit through the building portal up to seven days before a visit. Each permit is valid for one vehicle and one calendar day. The first two hours remain free; a standard hourly rate applies afterward. Delivery vehicles may use the loading zone without a permit for up to thirty minutes. The change does not affect employees with monthly parking passes. The reception desk can help tenants who have difficulty using the portal, but it cannot issue permits by phone."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Who does not need a visitor permit for a brief stop?",
+          "options": [
+            "A guest staying four hours",
+            "A delivery vehicle in the loading zone",
+            "A visitor with two cars",
+            "A tenant creating a new account"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Delivery vehicles may use the loading zone without a permit for up to thirty minutes.”. A sai: khách ở bốn giờ cần permit C sai: mỗi permit chỉ cho một xe D sai: tạo tài khoản không phải ngoại lệ",
+          "evidence": "Delivery vehicles may use the loading zone without a permit for up to thirty minutes.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "How may tenants get help with the portal?",
+          "options": [
+            "Call reception for a phone permit",
+            "Ask the reception desk for assistance",
+            "Use a paper form in the loading zone",
+            "Wait until the day after the visit"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “The reception desk can help tenants who have difficulty using the portal”. A sai: reception không cấp phép qua điện thoại C sai: không có mẫu giấy ở khu giao hàng D sai: permit phải tạo trước hoặc trong ngày ghé, không phải hôm sau",
+          "evidence": "The reception desk can help tenants who have difficulty using the portal",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s11",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 3,
+      "title": "Theater ticket exchange",
+      "topic": "entertainment",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "Dear ticket holder, Due to an injury in the cast, Friday’s performance of The Lantern House has moved from 7 p.m. to 3 p.m. The theater will honor your original ticket for the afternoon show. If the new time does not suit you, you may exchange it for a performance next week, subject to seat availability, or request a refund by noon on Thursday. Please use the link in your original booking email. The Saturday and Sunday performances are unchanged. We apologize for the disruption and wish the performer a quick recovery."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What caused Friday’s schedule change?",
+          "options": [
+            "A cast member was injured",
+            "The theater is renovating",
+            "Tickets sold out",
+            "A public holiday was announced"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “Due to an injury in the cast”. B sai: không nói sửa nhà hát C sai: không nói hết vé D sai: không nhắc nghỉ lễ",
+          "evidence": "Due to an injury in the cast",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "Which performance is unaffected?",
+          "options": [
+            "Friday afternoon",
+            "Friday evening",
+            "Saturday",
+            "Next Thursday"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “The Saturday and Sunday performances are unchanged.”. A sai: Friday đã đổi giờ B sai: Friday tối không còn lịch 7 p.m. D sai: không nhắc buổi diễn thứ Năm sau",
+          "evidence": "The Saturday and Sunday performances are unchanged.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s12",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 3,
+      "title": "Office supply request",
+      "topic": "office",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "To: Department coordinators\nFrom: Mara Ellis, Operations\nPlease submit your stationery requests for the coming quarter by 28 August. We are changing suppliers in September, so requests sent after the deadline may take longer to fulfill. List quantities separately for each item rather than writing “same as last time”; the purchasing team will compare your numbers with current stock. Printer paper and standard pens are already included in the central order and should not appear on your form. If you need a specialty item, attach a short explanation of its use. Mara will confirm all approved requests by 4 September."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Why might late requests take longer?",
+          "options": [
+            "The purchasing team is on leave",
+            "A new supplier is being introduced",
+            "The building will close",
+            "The form has been redesigned"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “We are changing suppliers in September”. A sai: không nói nhân viên nghỉ C sai: không nói tòa nhà đóng D sai: không nói đổi mẫu",
+          "evidence": "We are changing suppliers in September",
+          "skill_tag": "inference"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "Which item should coordinators leave off their forms?",
+          "options": [
+            "A specialty item",
+            "A replacement chair",
+            "Standard pens",
+            "A drawing tablet"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “standard pens are already included in the central order”. A sai: đồ chuyên dụng cần giải thích B sai: ghế không được nêu trong đơn trung tâm D sai: drawing tablet không nêu trong đơn trung tâm",
+          "evidence": "standard pens are already included in the central order",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s13",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 3,
+      "title": "Hotel breakfast information",
+      "topic": "hospitality",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "WELCOME TO THE QUAY HOTEL\nBreakfast is served in the Harbor Room from 6:30 to 10 a.m. on weekdays and 7 to 11 a.m. on weekends. Guests with room packages that include breakfast should give their room number to the host. Other guests may pay at the entrance. A takeaway breakfast bag can be requested before 8 p.m. the previous evening and collected from reception after 5:30 a.m. The bag contains a sandwich, fruit, and water; please tell reception about allergies when ordering. The room-service menu is separate and does not include the breakfast buffet."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What should guests do to get a takeaway breakfast bag?",
+          "options": [
+            "Request it the previous evening",
+            "Order it from room service at dawn",
+            "Collect it at the Harbor Room",
+            "Pay the host on arrival"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “requested before 8 p.m. the previous evening”. B sai: room service là menu riêng C sai: túi nhận ở reception D sai: host phụ trách bữa tại phòng ăn",
+          "evidence": "requested before 8 p.m. the previous evening",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "What information is requested when ordering a bag?",
+          "options": [
+            "A passport number",
+            "Any food allergies",
+            "A breakfast package code",
+            "The guest’s departure gate"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “please tell reception about allergies when ordering”. A sai: không hỏi hộ chiếu C sai: không nói mã gói ăn D sai: không liên quan cửa lên máy bay",
+          "evidence": "please tell reception about allergies when ordering",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "toeic-r-p7-s14",
+      "exam": "toeic",
+      "skill": "reading",
+      "section": "part7_single",
+      "level": 3,
+      "title": "Volunteer training notice",
+      "topic": "community",
+      "passages": [
+        {
+          "label": "Text 1",
+          "text": "RIVER CLEANUP TEAM\nNew volunteers are invited to a safety briefing on Saturday at 8:30 a.m. in the park pavilion. After the thirty-minute briefing, groups will collect litter along marked paths until noon. Gloves and collection bags will be provided; wear closed-toe shoes and bring drinking water. Volunteers under sixteen must be accompanied by an adult. If heavy rain is forecast, the event will move to the following Saturday; we will post a decision on the community website by 6 p.m. Friday. Please do not enter the river, even to retrieve floating items."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "What are volunteers asked to bring?",
+          "options": [
+            "Collection bags",
+            "Gloves",
+            "Drinking water",
+            "Safety vests"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “bring drinking water”. A sai: túi được cung cấp B sai: găng được cung cấp D sai: không nói cần áo phản quang",
+          "evidence": "bring drinking water",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "How will a weather change be announced?",
+          "options": [
+            "At the safety briefing",
+            "By telephone to every volunteer",
+            "On the community website",
+            "On a sign beside the river"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “post a decision on the community website by 6 p.m. Friday”. A sai: quyết định đăng trước thứ Bảy B sai: không nói gọi riêng D sai: không nói đặt biển tại sông",
+          "evidence": "post a decision on the community website by 6 p.m. Friday",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[package]
+name = "exam_english"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anthropic = { version = "0.3.0", features = ["schemars"] }
+anyhow = "1.0.105"
+argon2 = "0.6.0"
+axum = "0.8.9"
+chrono = "0.4.46"
+pulldown-cmark = "0.13.6"
+rand = "0.10.5"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+schemars = "1.2.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+tokio = { version = "1.55.0", features = ["full"] }
+tracing = "0.1.45"
+tracing-subscriber = "0.3.24"
+
+[dev-dependencies]
+anthropic = { version = "0.3.0", features = ["schemars", "test-util"] }
+tower = { version = "0.5.3", features = ["util"] }

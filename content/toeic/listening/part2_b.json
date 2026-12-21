@@ -1,0 +1,1064 @@
+{
+ "items": [
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Is this seat taken?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-021",
+   "section": "part2",
+   "level": 1,
+   "title": "Question-response 21",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I took the train.",
+      "No, please go ahead.",
+      "The seat is red."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"Is this seat taken?\": \"No, please go ahead.\" trả lời No, mời ngồi. Phương án \"I took the train.\" sai vì \"took/taken\" cùng gốc, sai nghĩa. Phương án \"The seat is red.\" sai vì lặp \"seat\", không nói có ai ngồi chưa.",
+     "evidence": "Is this seat taken?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "seat",
+     "meaning_vi": "chỗ ngồi"
+    },
+    {
+     "word": "taken",
+     "meaning_vi": "đã có người"
+    },
+    {
+     "word": "go ahead",
+     "meaning_vi": "cứ tự nhiên"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "I can't seem to log in to the system."
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-022",
+   "section": "part2",
+   "level": 4,
+   "title": "Question-response 22",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Have you tried resetting your password?",
+      "Yes, I logged the hours.",
+      "The system was installed in May."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"I can't seem to log in to the system.\": \"Have you tried resetting your password?\" đưa lời khuyên giải quyết vấn đề. Phương án \"Yes, I logged the hours.\" sai vì lặp \"log\" với nghĩa khác (ghi lại). Phương án \"The system was installed in May.\" sai vì lặp \"system\" nhưng không giúp được vấn đề.",
+     "evidence": "I can't seem to log in to the system.",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "log in",
+     "meaning_vi": "đăng nhập"
+    },
+    {
+     "word": "reset",
+     "meaning_vi": "đặt lại"
+    },
+    {
+     "word": "password",
+     "meaning_vi": "mật khẩu"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Why don't you take Friday off?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-023",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 23",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I took a few pictures.",
+      "Yes, the flight takes off at five.",
+      "That's when the inspectors are visiting."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"Why don't you take Friday off?\": \"That's when the inspectors are visiting.\" từ chối gián tiếp bằng lý do bận (thanh tra đến). Phương án \"I took a few pictures.\" sai vì \"took\" lặp động từ \"take\", sai nghĩa. Phương án \"Yes, the flight takes off at five.\" sai vì \"take off\" nghĩa khác (cất cánh).",
+     "evidence": "Why don't you take Friday off?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "take off",
+     "meaning_vi": "nghỉ phép"
+    },
+    {
+     "word": "inspector",
+     "meaning_vi": "thanh tra"
+    },
+    {
+     "word": "visit",
+     "meaning_vi": "đến thăm"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Who is the new accountant?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-024",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 24",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I counted twenty.",
+      "The woman in the gray jacket.",
+      "About a year ago."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"Who is the new accountant?\": \"The woman in the gray jacket.\" chỉ ra người cụ thể. Phương án \"I counted twenty.\" sai vì \"counted\" gần âm \"accountant\". Phương án \"About a year ago.\" sai vì trả lời When, sai loại.",
+     "evidence": "Who is the new accountant?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "accountant",
+     "meaning_vi": "kế toán viên"
+    },
+    {
+     "word": "jacket",
+     "meaning_vi": "áo khoác"
+    },
+    {
+     "word": "new",
+     "meaning_vi": "mới"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "The projector in Room 5 isn't working again."
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-025",
+   "section": "part2",
+   "level": 4,
+   "title": "Question-response 25",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The project is due Friday.",
+      "I'll call the technician right away.",
+      "He works in room service."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"The projector in Room 5 isn't working again.\": \"I'll call the technician right away.\" hứa xử lý, phản hồi hợp lý cho lời phàn nàn. Phương án \"The project is due Friday.\" sai vì \"project\" gần âm \"projector\". Phương án \"He works in room service.\" sai vì lặp \"room\", \"works\" lặp \"working\".",
+     "evidence": "The projector in Room 5 isn't working again.",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "projector",
+     "meaning_vi": "máy chiếu"
+    },
+    {
+     "word": "technician",
+     "meaning_vi": "kỹ thuật viên"
+    },
+    {
+     "word": "right away",
+     "meaning_vi": "ngay lập tức"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Would you rather pay in cash or by card?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-026",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 26",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Cash is in the drawer.",
+      "A twenty-minute ride.",
+      "Do you accept mobile payments?"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"Would you rather pay in cash or by card?\": \"Do you accept mobile payments?\" hỏi ngược về phương thức khác, trả lời gián tiếp. Phương án \"Cash is in the drawer.\" sai vì lặp \"cash\" nhưng nói về vị trí tiền. Phương án \"A twenty-minute ride.\" sai vì trả lời How long, sai loại.",
+     "evidence": "Would you rather pay in cash or by card?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "would rather",
+     "meaning_vi": "thích hơn"
+    },
+    {
+     "word": "cash",
+     "meaning_vi": "tiền mặt"
+    },
+    {
+     "word": "accept",
+     "meaning_vi": "chấp nhận"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "When will the new catalog be ready?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-027",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 27",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Printing starts next week.",
+      "Yes, I'll catalog the files.",
+      "Ten dollars each."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"When will the new catalog be ready?\": \"Printing starts next week.\" chưa nói ngày chính xác nhưng cho biết tiến độ (phản hồi gián tiếp). Phương án \"Yes, I'll catalog the files.\" sai vì Yes sai loại cho When; lặp \"catalog\". Phương án \"Ten dollars each.\" sai vì trả lời giá tiền.",
+     "evidence": "When will the new catalog be ready?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "catalog",
+     "meaning_vi": "danh mục sản phẩm"
+    },
+    {
+     "word": "ready",
+     "meaning_vi": "sẵn sàng"
+    },
+    {
+     "word": "printing",
+     "meaning_vi": "in ấn"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Isn't the deadline tomorrow?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-028",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 28",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I'll be in line tomorrow.",
+      "Our headline was great.",
+      "No, they extended it to Friday."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"Isn't the deadline tomorrow?\": \"No, they extended it to Friday.\" phủ định và nêu hạn mới. Phương án \"I'll be in line tomorrow.\" sai vì lặp \"tomorrow\", \"line\" gần âm \"deadline\". Phương án \"Our headline was great.\" sai vì \"headline\" gần âm \"deadline\".",
+     "evidence": "Isn't the deadline tomorrow?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "deadline",
+     "meaning_vi": "hạn chót"
+    },
+    {
+     "word": "extend",
+     "meaning_vi": "gia hạn"
+    },
+    {
+     "word": "tomorrow",
+     "meaning_vi": "ngày mai"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Could you tell me whether the vendor has confirmed the order?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-029",
+   "section": "part2",
+   "level": 5,
+   "title": "Question-response 29",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I haven't heard back from them yet.",
+      "Yes, I ordered the same one.",
+      "She conferred with the vendor."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"Could you tell me whether the vendor has confirmed the order?\": \"I haven't heard back from them yet.\" cho biết chưa nhận được xác nhận. Phương án \"Yes, I ordered the same one.\" sai vì Yes sai ngữ cảnh; lặp \"order\" (ordered). Phương án \"She conferred with the vendor.\" sai vì \"conferred\" gần âm \"confirmed\".",
+     "evidence": "Could you tell me whether the vendor has confirmed the order?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "vendor",
+     "meaning_vi": "nhà cung cấp"
+    },
+    {
+     "word": "confirm",
+     "meaning_vi": "xác nhận"
+    },
+    {
+     "word": "hear back",
+     "meaning_vi": "nhận phản hồi"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "What kind of laptop did you buy?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-030",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 30",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "At the electronics store on Fifth.",
+      "A lightweight one with a long battery life.",
+      "Last Tuesday."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"What kind of laptop did you buy?\": \"A lightweight one with a long battery life.\" mô tả loại máy tính. Phương án \"At the electronics store on Fifth.\" sai vì trả lời Where, sai loại. Phương án \"Last Tuesday.\" sai vì trả lời When, sai loại.",
+     "evidence": "What kind of laptop did you buy?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "kind",
+     "meaning_vi": "loại"
+    },
+    {
+     "word": "lightweight",
+     "meaning_vi": "nhẹ"
+    },
+    {
+     "word": "battery life",
+     "meaning_vi": "thời lượng pin"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "We should probably hire another designer."
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-031",
+   "section": "part2",
+   "level": 4,
+   "title": "Question-response 31",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The design looks fantastic.",
+      "Let's see what the budget allows.",
+      "No, she's retired."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"We should probably hire another designer.\": \"Let's see what the budget allows.\" chưa đồng ý hay từ chối, chuyển sang ngân sách. Phương án \"The design looks fantastic.\" sai vì lặp gốc \"design\" nhưng bình luận bản thiết kế. Phương án \"No, she's retired.\" sai vì trả lời No cho một câu trần thuật, nội dung lạc đề.",
+     "evidence": "We should probably hire another designer.",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "hire",
+     "meaning_vi": "thuê"
+    },
+    {
+     "word": "budget",
+     "meaning_vi": "ngân sách"
+    },
+    {
+     "word": "allow",
+     "meaning_vi": "cho phép"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Where did you put the sales figures?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-032",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 32",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Ask Mr. Kim.",
+      "Sixty percent more.",
+      "Yes, I figured it out."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"Where did you put the sales figures?\": \"Ask Mr. Kim.\" chỉ người biết thông tin (phản hồi gián tiếp). Phương án \"Sixty percent more.\" sai vì \"figures\" liên quan đến số liệu, không nói vị trí. Phương án \"Yes, I figured it out.\" sai vì lặp \"figure\" (figured), Yes sai loại cho Where.",
+     "evidence": "Where did you put the sales figures?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "sales figures",
+     "meaning_vi": "số liệu bán hàng"
+    },
+    {
+     "word": "put",
+     "meaning_vi": "đặt"
+    },
+    {
+     "word": "ask",
+     "meaning_vi": "hỏi"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "How do you get to work every day?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-033",
+   "section": "part2",
+   "level": 1,
+   "title": "Question-response 33",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "About eight hours.",
+      "He works at the bank.",
+      "I usually take the subway."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"How do you get to work every day?\": \"I usually take the subway.\" nêu phương tiện đi làm (How → bằng cách nào). Phương án \"About eight hours.\" sai vì trả lời How long. Phương án \"He works at the bank.\" sai vì lặp \"work\", sai chủ ngữ và sai nội dung.",
+     "evidence": "How do you get to work every day?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "subway",
+     "meaning_vi": "tàu điện ngầm"
+    },
+    {
+     "word": "usually",
+     "meaning_vi": "thường xuyên"
+    },
+    {
+     "word": "get to",
+     "meaning_vi": "đến"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "The conference registration closes today, right?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-034",
+   "section": "part2",
+   "level": 4,
+   "title": "Question-response 34",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The registration desk is closed.",
+      "A conference in Berlin.",
+      "I thought it was tomorrow."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"The conference registration closes today, right?\": \"I thought it was tomorrow.\" đưa thông tin trái ngược gián tiếp. Phương án \"The registration desk is closed.\" sai vì lặp \"registration\" và \"closed\" nhưng không đáp thời hạn. Phương án \"A conference in Berlin.\" sai vì lặp \"conference\", nói về địa điểm.",
+     "evidence": "The conference registration closes today, right?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "registration",
+     "meaning_vi": "đăng ký"
+    },
+    {
+     "word": "close",
+     "meaning_vi": "đóng/kết thúc"
+    },
+    {
+     "word": "conference",
+     "meaning_vi": "hội nghị"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Which candidate impressed you the most?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-035",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 35",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Yes, he candidly spoke.",
+      "The one with the sales background.",
+      "Around ten applicants."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"Which candidate impressed you the most?\": \"The one with the sales background.\" chọn ứng viên theo đặc điểm. Phương án \"Yes, he candidly spoke.\" sai vì \"candidly\" gần âm \"candidate\". Phương án \"Around ten applicants.\" sai vì trả lời How many.",
+     "evidence": "Which candidate impressed you the most?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "candidate",
+     "meaning_vi": "ứng viên"
+    },
+    {
+     "word": "impress",
+     "meaning_vi": "gây ấn tượng"
+    },
+    {
+     "word": "background",
+     "meaning_vi": "nền tảng"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Please send me the invoice by e-mail."
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-036",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 36",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I'll do it this afternoon.",
+      "The voice mail is full.",
+      "No, I didn't see the mailman."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"Please send me the invoice by e-mail.\": \"I'll do it this afternoon.\" đồng ý, hợp với lời yêu cầu. Phương án \"The voice mail is full.\" sai vì lặp \"mail\", khác chủ đề. Phương án \"No, I didn't see the mailman.\" sai vì \"mail\" lặp âm, No lạc đề.",
+     "evidence": "Please send me the invoice by e-mail.",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "invoice",
+     "meaning_vi": "hoá đơn"
+    },
+    {
+     "word": "send",
+     "meaning_vi": "gửi"
+    },
+    {
+     "word": "afternoon",
+     "meaning_vi": "buổi chiều"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Haven't the building inspectors cleared the new wing for use?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-037",
+   "section": "part2",
+   "level": 5,
+   "title": "Question-response 37",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Only the ground floor so far.",
+      "We cleared the table.",
+      "They have a new inspector."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu \"Haven't the building inspectors cleared the new wing for use?\": \"Only the ground floor so far.\" nêu phạm vi đã được phê duyệt. Phương án \"We cleared the table.\" sai vì lặp \"cleared\" nhưng nghĩa khác (dọn). Phương án \"They have a new inspector.\" sai vì lặp \"inspector\", không đáp việc đã cho phép sử dụng chưa.",
+     "evidence": "Haven't the building inspectors cleared the new wing for use?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "inspector",
+     "meaning_vi": "thanh tra"
+    },
+    {
+     "word": "clear",
+     "meaning_vi": "cho phép"
+    },
+    {
+     "word": "wing",
+     "meaning_vi": "cánh toà nhà"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "How about a walk during the break?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-038",
+   "section": "part2",
+   "level": 3,
+   "title": "Question-response 38",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The break room is on the left.",
+      "I need to finish this report first.",
+      "A twenty-minute lecture."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"How about a walk during the break?\": \"I need to finish this report first.\" từ chối gián tiếp vì phải hoàn thành báo cáo. Phương án \"The break room is on the left.\" sai vì lặp \"break\", nói về phòng nghỉ. Phương án \"A twenty-minute lecture.\" sai vì không đáp lời rủ đi dạo.",
+     "evidence": "How about a walk during the break?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "walk",
+     "meaning_vi": "đi dạo"
+    },
+    {
+     "word": "break",
+     "meaning_vi": "giờ nghỉ"
+    },
+    {
+     "word": "report",
+     "meaning_vi": "báo cáo"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "The quarterly results are better than expected."
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-039",
+   "section": "part2",
+   "level": 4,
+   "title": "Question-response 39",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I expect her at noon.",
+      "Yes, it's quarter past four.",
+      "That's because sales in Asia doubled."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu \"The quarterly results are better than expected.\": \"That's because sales in Asia doubled.\" giải thích lý do kết quả tốt. Phương án \"I expect her at noon.\" sai vì lặp \"expect\" (expected). Phương án \"Yes, it's quarter past four.\" sai vì \"quarter\" gần âm \"quarterly\".",
+     "evidence": "The quarterly results are better than expected.",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "quarterly",
+     "meaning_vi": "hằng quý"
+    },
+    {
+     "word": "expected",
+     "meaning_vi": "dự kiến"
+    },
+    {
+     "word": "double",
+     "meaning_vi": "tăng gấp đôi"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  },
+  {
+   "test_id": null,
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-CA",
+     "gender": "male",
+     "text": "Do you need a receipt?"
+    }
+   ],
+   "options_audio_only": true,
+   "id": "toeic-l-p2-040",
+   "section": "part2",
+   "level": 2,
+   "title": "Question-response 40",
+   "topic": "office",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I received an e-mail.",
+      "No, thanks.",
+      "It's on the receptionist's desk."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu \"Do you need a receipt?\": \"No, thanks.\" trả lời trực tiếp Yes/No. Phương án \"I received an e-mail.\" sai vì \"received\" gần âm \"receipt\". Phương án \"It's on the receptionist's desk.\" sai vì \"receptionist\" gần âm \"receipt\".",
+     "evidence": "Do you need a receipt?",
+     "skill_tag": "detail",
+     "trap_vi": "Cẩn thận từ lặp hoặc từ gần âm với câu hỏi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "receipt",
+     "meaning_vi": "biên lai"
+    },
+    {
+     "word": "need",
+     "meaning_vi": "cần"
+    },
+    {
+     "word": "receive",
+     "meaning_vi": "nhận"
+    }
+   ],
+   "exam": "toeic",
+   "skill": "listening"
+  }
+ ]
+}
