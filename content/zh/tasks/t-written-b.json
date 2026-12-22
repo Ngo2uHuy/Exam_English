@@ -1,0 +1,141 @@
+{
+  "tasks": [
+    {
+      "id": "zh-t-written-07",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 7",
+      "topic": "daily_life",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Bạn có thể nói chậm một chút được không?",
+      "references": [
+        "你可以说得慢一点儿吗？",
+        "请你说慢一点儿，好吗？"
+      ],
+      "required_terms": [
+        "慢"
+      ],
+      "min_chars": 6,
+      "tips_vi": "\"Một chút\" là 一点儿 đặt sau tính từ: 慢一点儿. Câu thỉnh cầu lịch sự thêm 请."
+    },
+    {
+      "id": "zh-t-written-08",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 8",
+      "topic": "travel",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Thư viện ở bên cạnh trường học, đi bộ năm phút là tới.",
+      "references": [
+        "图书馆在学校旁边，走路五分钟就到了。",
+        "图书馆就在学校旁边，走五分钟就到。"
+      ],
+      "required_terms": [
+        "图书馆",
+        "旁边"
+      ],
+      "min_chars": 6,
+      "tips_vi": "就 nhấn mạnh \"chỉ cần\". Thời lượng (五分钟) đứng trước 就到."
+    },
+    {
+      "id": "zh-t-written-09",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 9",
+      "topic": "daily_life",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Tôi muốn mua một chiếc điện thoại mới, nhưng nó hơi đắt.",
+      "references": [
+        "我想买一个新手机，但是有点儿贵。",
+        "我想买一个新的手机，可是有一点儿贵。"
+      ],
+      "required_terms": [
+        "手机",
+        "贵"
+      ],
+      "min_chars": 6,
+      "tips_vi": "有点儿 + tính từ diễn đạt \"hơi…\" (thường hàm ý không hài lòng). 但是/可是 đều là \"nhưng\"."
+    },
+    {
+      "id": "zh-t-written-10",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 10",
+      "topic": "daily_life",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Cuối tuần này bạn có rảnh không? Chúng ta cùng đi leo núi nhé.",
+      "references": [
+        "这个周末你有时间吗？我们一起去爬山吧。",
+        "这周末你有没有时间？我们一起去爬山，好吗？"
+      ],
+      "required_terms": [
+        "周末",
+        "爬山"
+      ],
+      "min_chars": 6,
+      "tips_vi": "\"Rảnh\" diễn đạt bằng 有时间. 吧 cuối câu rủ rê, 一起 = cùng nhau."
+    },
+    {
+      "id": "zh-t-written-11",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 11",
+      "topic": "health",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Anh ấy bị cảm nên hôm nay không đi làm.",
+      "references": [
+        "他感冒了，所以今天没去上班。",
+        "他今天感冒了，没有上班。"
+      ],
+      "required_terms": [
+        "感冒",
+        "上班"
+      ],
+      "min_chars": 6,
+      "tips_vi": "\"Bị cảm\" là 感冒 (động từ), không cần 被. Không đi làm hôm nay (đã xảy ra) dùng 没."
+    },
+    {
+      "id": "zh-t-written-12",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 12",
+      "topic": "weather",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Nếu ngày mai không mưa, tôi sẽ cùng bạn bè đi chơi.",
+      "references": [
+        "如果明天不下雨，我就和朋友一起去玩儿。",
+        "如果明天不下雨，我会和朋友出去玩儿。"
+      ],
+      "required_terms": [
+        "如果",
+        "朋友"
+      ],
+      "min_chars": 6,
+      "tips_vi": "如果…就… = nếu…thì…. Phủ định tương lai dùng 不 (不下雨). 和朋友一起 = cùng bạn bè."
+    }
+  ]
+}

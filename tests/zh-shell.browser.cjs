@@ -34,7 +34,7 @@ async function open(state,{width = 1280,height = 900} = {}) {
     if (api === '/profile' && method === 'PUT') { state.profiles[body.exam] = {target:body.target,daily_minutes:body.daily_minutes}; state.active = body.exam; return json(state.row(body.exam)); }
     if (api === '/profiles') return json({active:state.active,profiles:Object.keys(state.profiles).map(state.row)});
     if (api === '/profile/active') { if (!state.profiles[body.exam]) return json({error:'Chưa có hồ sơ'},404); state.active = body.exam; return json({ok:true}); }
-    if (api === '/speech/status') return json({engine:'browser',langs:{en:{},zh:{}}});
+    if (api === '/speech/status') return json({engine:'browser',langs:{en:true,zh:false}});
     if (api === '/timer/today') return json({seconds:0});
     if (api === '/timer/heartbeat') return json({seconds:0});
     if (api === '/progress') return json({attempts:0,total:0,correct:0,history:[]});
@@ -52,7 +52,7 @@ test('switcher lists both profiles and switching posts the exam, reloads data wi
   const state = makeState({toeic:{...toeic},hsk:{...hsk}}), {context,page} = await open(state);
   try {
     assert.equal(await page.evaluate(() => document.body.dataset.lang),'en');
-    const items = page.locator('.lang-list button');
+    const items = page.locator('.lang-list button[data-exam]');
     assert.deepEqual(await items.allInnerTexts(),['EN · TOEIC 750','中 · HSK 3']);
     assert.ok(await nav(page).getByRole('button',{name:'YouTube',exact:true}).isVisible());
     await items.nth(1).click();

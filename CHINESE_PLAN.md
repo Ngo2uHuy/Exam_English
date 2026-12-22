@@ -55,8 +55,63 @@ Hợp đồng API của Đợt 0, để phần backend (0A) và frontend (0B) l�
 | `POST /api/profile/active` | Mới, body `{exam}`; trả 404 nếu exam đó chưa có hồ sơ |
 | `GET /api/courses[?lang|?exam]`, notebook, ranking | Mặc định lọc theo lang của hồ sơ đang dùng; `?lang=` ưu tiên, rồi `?exam=`; trả thêm `lang` |
 | GET dashboard, progress, plan, roadmap, roadmap/calendar, reports/summary, reports/weekly, errors, submissions, grammar | Nhận `?exam=` (khóa cache SW); `exam` khác hồ sơ đang dùng → 409, exam lạ → 400. `/api/plan` cũ trả 400 với hsk |
-| `/api/zh/*` | Router mới: `GET words`, `GET hanzi/{ch}`, `GET lookup`, `GET tones`, `POST tones/answer`; Đợt 0 trả 501 |
+| `/api/zh/*` | Router mới: `GET words`, `GET hanzi/{ch}`, `GET lookup`, `GET tones`, `POST tones/answer`; hợp đồng zh vocab/thanh điệu (Đợt 1C) ở dưới |
+| `GET /api/zh/words?level=1..7&q=&offset=&limit=` | `{lang,total,words:[CourseWord+progress]}`; `q` khớp chữ/phồn thể, pinyin có dấu/không dấu/số (`ni3hao3`), Hán Việt, nghĩa Việt (không phân biệt dấu); `limit` 1–200 (mặc định 50); level ngoài 1–7 → 400 |
+| `GET /api/zh/hanzi/{ch}` | `{char:ZhChar,total_words,words:[entry]}`; `ch` phải đúng 1 chữ (400), không có trong bảng → 404; `entry`={id,term,pinyin,hanviet,trad,hsk,pos,meaning_vi} |
+| `GET /api/zh/lookup?q=&at=` | `q` 1–2000 ký tự. Có `at` (chỉ số ký tự): `{at,matches:[{text,entries}]}` dài nhất trước. Không có `at`: `{segments:[{text,start,entries}]}` (max-match, ký tự lạ → entries rỗng) |
+| `GET /api/zh/tones?mode=listen\|type\|speak&combo=43` | `{word_id,term,pinyin,hanviet,meaning_vi,mode,base,audio_text,options,pair,stats}`; `options` (4 cặp thanh, chỉ `listen`); `pair`={word,combo} cặp tối thiểu hoặc null; chọn cặp thanh theo trọng số lỗi/chưa luyện; đủ 20 cặp (thanh đầu 1–4 × thanh sau 1–5, 5=nhẹ) |
+| `POST /api/zh/tones/answer` | body `{word_id,mode,answer}`: listen = chữ số thanh ("43"/"4-3"); type = pinyin; speak = chữ Hán hoặc pinyin ASR. Trả `{correct,feedback:ok\|wrong_tone\|wrong,expected,answered,word,stats}`; ghi `zh_tone_log`. `stats`={total,correct,covered,combos:[{combo,attempts,correct}×20],confusions:[{expected,answered,count}]} |
+| `/api/course-sessions` với từ zh | `question.kind` ∈ zh2vi, vi2zh, listen (chọn), pinyin (gõ), cloze (chọn, `prompt` có ＿＿, `hint` = nghĩa câu); thêm `lang` và `hint` (null nếu không có). `answer` trả thêm `feedback` (chỉ dạng pinyin: ok/wrong_tone/wrong). Pinyin chấm: dấu/số/ü/v đều nhận, thiếu thanh = sai thanh |
 | `POST /api/speech` | Thêm `lang` (mặc định `en`; khác `en` → 503 để dùng giọng trình duyệt); `/api/speech/status` trả thêm `langs.{en,zh}` kiểu boolean |
+
+Hợp đồng API của Đợt 1F (lộ trình/báo cáo; chỉ thêm trường, không đổi trường cũ):
+
+| Endpoint | Thay đổi |
+|---|---|
+| `GET/POST /api/roadmap`, `POST /api/roadmap/rebalance` | Thêm `vocab_quota` (HSK: `{target_level, missing, days_remaining, per_day, warning_vi}`; kỳ thi khác: `null`), `combined` (`null` khi chỉ có một lộ trình; khác: `{other_exams, budget_minutes, days:28, max_minutes, overloaded_days, first_overloaded, warning_vi}`, quỹ = `MAX(daily_minutes)` các hồ sơ của user). HSK: `method_note_vi` riêng; không có tuần chẩn đoán. `include_speaking_writing` nhận cả với HSK cấp ≥ 3 (= luyện Nói HSKK) |
+| Buổi học HSK | `activity` mới: `new_words` (`action {page:'courses', params:{mode:'learn', new_words:n}}`, tiêu đề "… (n từ)") và `tones` (`action {page:'courses', params:{mode:'tones'}}`). HSK không có `youtube`/`extensive`/`grammar`/mock/chẩn đoán. Kỹ năng chính: HSK1 nghe/đọc/từ; HSK2–3 thêm viết (dạng khách quan → `practice`); HSK4+ nghe/đọc/viết (`writing_task`) |
+| Chỉ tiêu tuần | `kind` mới: `new_words` (đếm từ có lượt ôn đầu tiên trong tuần, `lang`), `tones` (số ngày có ≥ 10 câu trong `zh_tone_log`) |
+| `GET /api/roadmap/calendar` | Thêm `budget_minutes` (null khi không có lộ trình kỳ thi khác) và mỗi ngày `other_minutes` |
+| `GET /api/roadmap/ics` | HSK: tên lịch "Lộ trình HSK", mô tả ngày thi "Mục tiêu: HSK n" |
+| `GET /api/reports/summary` | `time.by_lang: [{lang,label_vi,minutes,pct}]` (từ `study_time_lang`; tổng thời gian/streak vẫn gộp); `vocab_coverage` (HSK: `{target_level, levels:[{level,label_vi,total,learned,mastered,learned_pct,mastered_pct,syllabus_words,in_target}], to_target:{…,missing}}`; khác: `null`); HSK `prediction` thêm `parts:[{skill,label_vi,value,max:100,target,source}]`, `passed`, `hskk`; `skills[vocabulary].estimate` = độ phủ từ % (HSK) |
+| `GET /api/reports/weekly` | Thêm `time_by_lang` |
+| `POST /api/reading/cards` | `exam` phải là kỳ thi tiếng Anh (`hsk` → 400); bỏ trống mà hồ sơ đang dùng là HSK thì lấy hồ sơ tiếng Anh gần nhất, không có → 400 |
+| `/api/plan` | Giữ 400 với HSK (dùng lộ trình) |
+
+Hợp đồng Đợt 3A (chấm Viết/Nói/Dịch zh; `src/zh/grade.rs::grade_zh`, gọi từ `production::grade` khi `exam=hsk`):
+
+| Mục | Nội dung |
+|---|---|
+| `POST /api/submissions` task zh | Cùng khuôn với tiếng Anh: `{id, task, text, samples, references, metrics, heuristic, comparison, error_profile, parent_id}`; `client_id` replay như cũ (`duplicate:true`). Speaking vẫn bắt `duration_sec>0`. `references` mới (mọi exam), chỉ hiện sau khi nộp |
+| `heuristic` | `{estimated:true, scale:"hsk_0_100", label_vi (luôn "Ước tính offline…"), criteria:{tên:{low,high}}, band_range:{low,high} (±10, 0–100), point_estimate (0–100, làm tròn), feedback_vi[], errors[{category,original,correction:"",explanation_vi,count}], focused_errors, corrected_text (= bài gốc), upgraded_text:null, next_exercises[]}`. `category` zh: `zh_missing_keyword`, `zh_length`, `zh_punct`, `zh_multi_sentence`, `zh_latin`, `zh_missing_term` |
+| `metrics` | `char_count` (chữ Hán), `sentences`, `avg_sentence_chars`, `known_words`, `beyond_level_words`, `beyond_level_ratio` (theo `hsk_level` của task), `connectors`, `structures`, `fillers`, `chars_per_min`, `duration_sec`, `read_aloud:null`; thêm: `w_sentence` → `keyword_hits`, `keywords`; `t_written`/`t_oral` có `references` → `chrf`, `term_coverage`, `length_ratio`; `s_repeat` → `repeat_accuracy` và `read_aloud:{mode:"chars"\|"pinyin", accuracy, diff:[{op:same\|homophone\|tone\|wrong\|missing\|extra, expected?, got?}], tone_hint}` |
+| Chấm theo section | `w_sentence`: 100 − thiếu từ cho sẵn (≤50) − ngoài 6–40 chữ (20) − không kết thúc 。？！(10) − nhiều câu (15) − có Latin/pinyin (15) − dấu bán độ (5) − từ vượt cấp (≤15). `t_written`/`t_oral`: 60% chrF + 25% phủ `required_terms` + 15% tỷ lệ độ dài, nhãn "độ gần bản tham khảo". `s_repeat`: 100 × % chữ khớp (LCS) với `data` hoặc `prompt`; ASR trả pinyin (không có chữ Hán) thì so với `prompt_pinyin`. Còn lại (`w_short…w_topic`, `s_*` khác): độ dài/`min_chars` 35%, phủ `keywords` 20%, từ nối + cấu trúc 15%, từ theo cấp 15%, độ dài câu 15%; dưới 30% độ dài thì ≤ 30; nói trừ từ đệm. `min_chars` mặc định: viết 100, nói 40, `s_answer` 10 |
+| `POST /api/submissions/{id}/ai` | Hết bị chặn với hsk. Prompt riêng (5 tiêu chí `task/accuracy/vocabulary/cohesion/fluency`, thang 0–100, không chấm phát âm), input thêm `references`; `validate_result` kiểm `high ≤ 100` cho hsk, `≤ 9` cho tiếng Anh. Cùng quota, timeout 120 s, không log bài người học; kết quả `{estimated:true, model, grade:{criteria[{name,low,high,reason_vi}],errors,upgraded_text,exercises[3],limitations_vi}}` |
+
+Hợp đồng API của Đợt 2B (luyện tập Nghe/Đọc/Viết khách quan HSK; chỉ thêm trường):
+
+| Endpoint | Thay đổi |
+|---|---|
+| `GET /api/catalog?exam=hsk[&hsk_level=n]` | Mỗi section thêm `practice` (false = dạng tự luận, không luyện qua đây), `levels` `{cấp:số bài}` (7–9 gộp thành 7), `qtypes` (các dạng câu có trong section); `hsk_level` lọc `items/questions`; `hsk_level` ngoài 1–9 hoặc kèm exam khác HSK → 400 |
+| `POST /api/practice` | Thêm `hsk_level` (HSK: đúng cấp đó, 7 = đề 7–9; bỏ trống = mọi bài ≤ cấp mục tiêu) và `qtype` (judge, mcq, matching, gap, order, arrange…: chỉ bài có câu loại đó). `skill:"writing"` được nhận với HSK cho `w_component/w_pinyin/w_arrange`; `w_sentence`… → 400. `mode` adaptive/mixed/drill như cũ; hết bài → 409. Item trả kèm `prompt_pinyin`, `options_pinyin`, `passages[].pinyin`, `audio_script[].pinyin` để FE bật/tắt |
+| `POST /api/practice/{id}/submit` | Chấm: judge (对/错, √/×, ✓/✗, T/F, đúng/sai), order (`B A C`, `b,a,c`, toàn độ), arrange (nhiều thứ tự chấp nhận, bỏ khoảng trắng/dấu câu), gap chữ Hán qua `normalize_zh` (bỏ dấu câu/khoảng trắng, phồn→giản, toàn độ), gap pinyin qua `grade_pinyin` (dấu/số/ü/v; thiếu thanh = sai). `feedback[]` thêm `zh` (null khi đúng hoặc không phải zh): `{kind:"chars",accuracy,first_mismatch,diff:[{expected,actual,category}]}` với category correct/homophone/tone_only/substitution/missing/extra, hoặc `{kind:"pinyin",grade:ok\|wrong_tone\|wrong,positions?,missing_tone?}`; thêm `answer_text`, `answer_pinyin` (câu chọn A–F); kết quả thêm `reading_unit` (`char`/`word`, `reading_wpm` của HSK là chữ/phút) |
+| Elo/mastery HSK | Bảng `mastery` giữ `exam='hsk'`, `skill_tag` ghi dạng `{tag}@h{cấp}` (cấp 7–9 → `h7`), nên Elo tách riêng từng cấp và không lẫn tiếng Anh; chọn bài adaptive đọc đúng khóa này. `answers.skill_tag` vẫn là tag gốc. Báo cáo/lộ trình nhóm theo `section` nên không đổi, riêng `weak[].skill_tag` hiển thị hậu tố `@hN` |
+| `POST /api/dictation` (bài HSK) | Chấm theo ký tự (LCS sau `normalize_zh`, dấu câu/khoảng trắng/phồn thể không trừ điểm). Trả `{lang:"zh",accuracy,diff:[{expected,actual,category}],expected,pinyin,chars,traditional_typed,note_vi}`; category như trên (homophone, tone_only, substitution, missing, extra, correct). Tiếng Anh giữ định dạng cũ |
+| `GET /api/study?exam=hsk&skill=…[&hsk_level=n]` | `hsk_level` lọc bài ≤ cấp; `POST /api/study/{id}/finish` thêm `unit` (`char`/`word`) và `cpm` (chữ/phút; `words` của HSK là số chữ Hán + từ Latin) |
+| `GET /api/zh/lookup` | Không đổi hợp đồng (đã đủ cho popup tra từ ở đọc hiểu) |
+
+Hợp đồng API của Đợt 4A (thi thử/chẩn đoán HSK; tiếng Anh không đổi):
+
+| Endpoint | Thay đổi |
+|---|---|
+| `POST /api/tests {exam:"hsk", skill, mode}` | Cấp = `hsk_level(target)` của hồ sơ (7–9 → đề 7–9). `skill`: `general` (Nghe+Đọc+Viết theo cấp), `listening`, `reading`, `writing` (HSK1 → 400), `speaking` = thi thử HSKK, chỉ `mode:"full"`, chỉ mục tiêu 3–6 (khác → 400). `full` ghép đúng blueprint, thiếu câu/chưa khóa cấp → 409 `{error}` nêu bộ đề và phần thiếu. `mini`: bài đúng cấp, 1200 s (một kỹ năng) / 2400 s (general, chỉ Nghe+Đọc). `diagnostic` (1800 s): Nghe+Đọc+Viết khách quan đúng cấp, cấp có Viết tự luận thêm 1 task chưa xem mẫu |
+| Phản hồi `start`/`GET /api/tests/{id}` (HSK) | Thêm `hsk_level`, `paper` `{hsk_level, kind:"hsk"\|"hskk", parts:[{skill,no,label_vi,sections,qtypes,count,task,ids,substituted}], max_score, pass_score}` (mini/diagnostic: `parts:[]`), `tasks:[task_public + submission_id]` (không có samples). `items` theo thứ tự phần in trên đề. `section_windows` liên tiếp theo cấp: HSK1 15'+20', HSK2 20'+25'+10', HSK3 28'+30'+20' (Nghe gồm thời gian chép phiếu); HSKK một cửa sổ `speaking` 15'/20'/23'/23' |
+| `POST /api/submissions` thêm `attempt_id` | Bài Viết/Nói của lượt thi: lượt phải của user, chưa nộp, task thuộc lượt, cửa sổ kỹ năng đang mở (409), mỗi task một bài (409; `client_id` replay như cũ). Không kèm `diagnostic`/`parent_id` (400). Phản hồi thêm `attempt_id`; `samples`/`references` rỗng tới khi nộp đề (cả `GET /api/submissions/{id}`); không ghi `activity`/`model_views` riêng |
+| Khóa khi đang thi | `locked_items` gồm cả `tasks_json`: luyện item, `GET /api/tasks/{id}/model`, nộp task ngoài lượt thi → 409 |
+| `POST /api/tests/{id}/submit` (HSK) | `scores.{listening,reading,writing,speaking}` `{correct,total,task_points,score:{value 0–100}}`: mỗi task tính 1 câu = `point_estimate/100`, task không nộp = 0. `score`: general `{value, max (200/300), pass (120/180), passed (null nếu thiếu phần), missing, scale}`; HSKK `{value 0–100, max:100, pass:60, passed}`; một kỹ năng = điểm phần. Thêm `parts:[{skill,no,label_vi,substituted,correct,total,score}]`, `tasks:[{task_id,section,skill,submission_id,point_estimate,submitted}]`, `hsk_level`. Mastery ghi `{tag}@hN`. Sau khi nộp, task của lượt vào `model_views` |
+| Chẩn đoán HSK | `est_listening/reading/writing` = điểm phần 0–100 (lượt thi), bài nộp `diagnostic:true` ghi `point_estimate` (0–100) vào `est_writing`/`est_speaking`. `diagnostic_done` của HSK chỉ cần Nghe+Đọc (+Viết nếu cấp có Viết); HSKK không chặn |
+| `GET /api/reports/summary` | `mock_timeline[]` của HSK thêm `writing`, `speaking`, `passed`, `hsk_level`, `max` |
+| DB (migration 015) | `submissions.attempt_id` (FK, `ON DELETE SET NULL`, UNIQUE cùng `task_id` khi khác NULL), `attempts.tasks_json` (mặc định `'[]'`), `attempts.paper_json` |
 
 ### 1.3 Thống kê: tách hay gộp
 
@@ -89,7 +144,7 @@ Hợp đồng API của Đợt 0, để phần backend (0A) và frontend (0B) l�
   - Thêm `users.active_exam`, gán bằng exam hiện tại của từng người. Sau đó DROP bảng `profiles` và tạo VIEW `profiles` lấy hồ sơ đang dùng.
   - Thêm `lang TEXT NOT NULL DEFAULT 'en'` cho `course_cards`, `course_reviews`, `grammar_sessions`.
   - Tạo bảng `study_time_lang(user_id, day, lang, seconds)` và `zh_tone_log(user_id, created_at, word_id, expected, answered, mode, correct)`.
-- **015_mock_links (Đợt 4):** thêm `submissions.attempt_id`, để bài Viết/Nói gắn được vào một lượt thi thử.
+- **015_mock_links (Đợt 4):** thêm `submissions.attempt_id`, để bài Viết/Nói gắn được vào một lượt thi thử; thêm `attempts.tasks_json`, `attempts.paper_json` (đã làm ở Đợt 4A).
 - Quy tắc:
   - Mỗi đợt chỉ một agent được tạo file migration.
   - Sao lưu DB trước khi chạy, theo cách đã làm trong `local/exam_english-before-0xx-*.db`. Sau khi nâng cấp, `Db::init` sẽ từ chối binary cũ, nên muốn quay lại chỉ có cách khôi phục bản sao lưu.
@@ -154,6 +209,7 @@ Thứ tự nét chưa làm ở v1, xem mục 8.
 
 ### 2.3 Item/Task mở rộng (chỉ khi `exam:"hsk"`)
 
+- **Quy ước pinyin.** Không ghi biến điệu 3-3 (nǐ hǎo, wǒ xiǎng); có ghi biến điệu 一/不 (bú qù, yí gè, yì tiān); thanh nhẹ không dấu (xuésheng); 儿化 viết `r`; 中国/汉语 viết hoa. `tests/zh-data.test.cjs` chặn tái phạm.
 - **Cấp và độ khó.**
   - `hsk_level` 1–9 là bắt buộc.
   - `level` 1–5 vẫn là độ khó cho Elo. Dải nên dùng: HSK1 → 1; 2 → 1–2; 3 → 2–3; 4 → 3; 5 → 3–4; 6 → 4; 7–9 → 5.
@@ -180,6 +236,7 @@ Mỗi dòng ghi: mã · tên hiển thị · loại · cấp dự kiến.
 | Viết tự luận (task) | `w_sentence` Đặt câu theo tranh với từ cho sẵn · 3<br>`w_short` Đoạn ngắn theo yêu cầu · 4<br>`w_pic_story` Đoạn văn theo tranh · 5<br>`w_essay` Bài luận chủ đề · 5–6<br>`w_practical` Văn bản ứng dụng · 6<br>`w_chart` Mô tả biểu đồ ≥200 chữ · 7–9<br>`w_topic` Bài viết chủ đề ≥600 chữ · 7–9<br>`t_written` Dịch viết Việt→Trung · 7–9, dùng luyện ở mọi cấp |
 | Nói (task) | `s_repeat` Nghe nhắc lại · 3<br>`s_picture` Miêu tả tranh · 3–6<br>`s_answer` Trả lời câu hỏi · 3–6<br>`s_retell` Nghe rồi kể lại · 4–6<br>`s_explain` Trình bày tình huống · 7–9<br>`s_respond` Nghe rồi trả lời · 7–9<br>`s_view` Nêu quan điểm · 7–9 (không dùng `s_opinion` vì trùng mã TOEIC)<br>`t_oral` Dịch nói Việt→Trung · 7–9 |
 
+- **Một section, nhiều phần của đề (Đợt 4A):** đề full phân biệt phần bằng section + loại câu hỏi, không cần trường mới: "chọn 1 trong 3" (tranh/câu) là `mcq`; ghép với ngân hàng A–F chung (tranh, câu đáp, ô từ) là `matching`, soạn thành một item 5 câu. Ví dụ HSK1 Nghe 1 = `l_picture` + `mcq`, Nghe 3 = `l_picture` + `matching`; HSK2 Nghe 1/2 tương tự; HSK3 Nghe 1 = `l_picture` + `matching`. Trường tùy chọn `paper_part` (1–4, chỉ item HSK) ghim item vào đúng phần khi hai phần trùng cả section lẫn loại câu: HSK1 Nghe 2 (nghe câu hỏi, chọn câu đáp) và Nghe 4 (nghe câu + câu hỏi) cùng `l_dialog` + `mcq` → nên ghi `paper_part: 2` hoặc `4`; không ghi thì backend coi hai dạng như nhau. Bảng dạng của từng phần ở mục 2.5 và `src/zh/blueprint.rs`.
 - **skill_tag mới:** zh_tone, zh_measure_word, zh_particle, zh_word_order, zh_complement, zh_ba_bei, zh_char_form, zh_synonym, zh_idiom, zh_numbers_time. Các tag chung như main_idea, detail, inference… dùng lại.
 - **Kỹ năng Dịch** không thêm `Skill` mới: báo cáo gom các section `t_*` thành "translation".
 - **Ngôn ngữ nguồn của bài dịch:** đề 7–9 thật dịch từ ngoại ngữ sang tiếng Trung, ngôn ngữ nguồn tùy điểm thi ◐. App dùng Việt→Trung theo yêu cầu của người dùng.
@@ -188,12 +245,12 @@ Mỗi dòng ghi: mã · tên hiển thị · loại · cấp dự kiến.
 
 | Cấp | Nghe: số câu (phần), phút | Đọc | Viết | Tổng | Điểm tối đa / đạt | Nói (HSKK, đăng ký kèm từ cấp 3) |
 |---|---|---|---|---|---|---|
-| 1 | 20 (5+5+5+5), ~12+3 ◐ | 20 (5+5+5+5), 20 ◐ | – | 40 câu, 35' ✅ | 200 / 120 ◐ | – |
-| 2 | 25 (5+10+10), ~17+3 | 25 (5+5+10+5), 25 | 10 (5+5), 10 | 60 câu, 55' ✅ | 300 / 180 ◐ | – |
-| 3 | 30 (10+10+10), ~23+5 | 30 (10+10+10), 30 | 10 (5+5), 20 | 70 câu, 78' ✅ | 300 / 180 ◐ | 15 việc (8 nhắc lại + 5 tả tranh + 2 trả lời), ~15' gồm 6' chuẩn bị, đạt 60/100 ◐ |
-| 4 | 32 (14+18), ~20+5 ✅ | 32 (10+15+7), 30 ✅ | 6 (5+1), 25 ✅ | 70 câu, 80' ✅ | 300 / 180 ✅ | 5 việc (2 nghe kể lại + 1 tả tranh + 2 trả lời), ~20' gồm 10' chuẩn bị ◐ |
-| 5 | 35 (19+16), ~25+5 | 35 (10+10+15), 35 | 2 (1+1), 40 | 72 câu, 105' ✅ | 300 / 180 ❓ | Như cấp 4, ~23' ◐ |
-| 6 | 40 (8+20+12), ~30+5 | 40 (10+10+20), 40 | 2 (1+1), 45 | 82 câu, 120' ✅ | 300 / 180 ❓ | Như cấp 4, ~23' ◐ |
+| 1 | 20 (5+5+5+5), ~12+3 ✅ | 20 (5+5+5+5), 20 ✅ | – | 40 câu, 35' ✅ | 200 / 120 ✅ | – |
+| 2 | 25 (5+10+10), ~17+3 ✅ | 25 (5+5+10+5), 25 ✅ | 10 (5+5), 10 ✅ | 60 câu, 55' ✅ | 300 / 180 ✅ | – |
+| 3 | 30 (10+10+10), ~23+5 ✅ | 30 (10+10+10), 30 ✅ | 10 (5+5), 20 ✅ | 70 câu, 78' ✅ | 300 / 180 ✅ | 15 việc (8 nhắc lại 10" + 5 tả tranh 15" + 2 trả lời: chuẩn bị 3', nói 1,5'), ~15' gồm 6' chuẩn bị, đạt 60/100 ✅ |
+| 4 | 32 (14+18), ~20+5 ✅ | 32 (10+15+7), 30 ✅ | 6 (5+1), 25 ✅ | 70 câu, 80' ✅ | 300 / 180 ✅ | 5 việc (2 nghe kể lại 40" + 1 tả tranh: chuẩn bị 3', nói 2' + 2 trả lời: chuẩn bị 3,5', nói 2'), ~20' gồm 10' chuẩn bị ✅ |
+| 5 | 35 (19+16), ~25+5 | 35 (10+10+15), 35 | 2 (1+1), 40 | 72 câu, 105' ✅ | 300 / 180 ❓ | Như cấp 4 nhưng kể lại 1,5'/câu, trả lời nói 2,5', ~23' ✅ |
+| 6 | 40 (8+20+12), ~30+5 | 40 (10+10+20), 40 | 2 (1+1), 45 | 82 câu, 120' ✅ | 300 / 180 ❓ | Như cấp 5, ~23' ✅ |
 | 7–9 | 40, ~33' | 40, 50' (21 chọn + 5 sắp xếp + 14 trả lời ngắn ≤10 chữ) | 2, 55' (biểu đồ ≥200 chữ/15' + chủ đề ≥600 chữ/40'); Dịch 4, ~42' (2 viết + 2 nói) | 91 câu, ~200' ◐ (một đề, thi trên máy) | Không có đậu/trượt. Mỗi phần 0–100, ra kết quả "dưới 7/7/8/9" theo IRT; không công bố bảng quy đổi | Nói 5 việc, ~20' (1 trình bày tình huống + 3 nghe rồi trả lời + 1 quan điểm) ◐ |
 
 Ghi chú cho bảng:
@@ -201,11 +258,11 @@ Ghi chú cho bảng:
 - Tài liệu cũ hơn ghi HSK 7–9 có 98 câu, ~210' (Đọc 47 câu/60'). Với nguồn 91 câu ở trên, đây là chỗ mâu thuẫn ❓.
 
 Dạng câu từng phần (mặc định ❓ nếu không ghi khác):
-- HSK2 Viết: chọn bộ phận chữ; viết chữ còn thiếu theo pinyin ◐.
+- HSK2 Viết: chọn bộ phận chữ; viết chữ còn thiếu theo pinyin ✅.
 - HSK3:
-  - Nghe: ghép hội thoại với tranh, hỏi đáp về hội thoại/đoạn ngắn ◐.
-  - Đọc: ghép câu, chọn từ điền trống, đọc hiểu ◐.
-  - Viết: phần 1 nhìn pinyin viết chữ, phần 2 viết một câu theo tranh dùng từ cho sẵn ◐.
+  - Nghe: ghép hội thoại với tranh, hỏi đáp về hội thoại/đoạn ngắn ✅.
+  - Đọc: ghép câu, chọn từ điền trống, đọc hiểu ✅.
+  - Viết: phần 1 nhìn pinyin viết chữ, phần 2 viết một câu theo tranh dùng từ cho sẵn ✅.
 - HSK4: Đọc có dạng chọn câu điền vào đoạn. Viết phần 2 là đoạn ngắn theo yêu cầu; mức "≥80 chữ" ❓.
 - HSK5: Viết gồm đoạn văn theo tranh và bài luận chủ đề. Về dạng sắp xếp câu/đoạn, một nguồn nói vẫn còn, một nguồn nói đã bỏ ❓.
 - HSK6: Viết gồm văn bản ứng dụng (thông báo/thư) và bài luận chủ đề.
@@ -221,7 +278,35 @@ Từ vựng:
 - GF0025-2021, cộng dồn: 500 / 1.272 / 2.245 / 3.245 / 4.316 / 5.456 / 11.092 ✅.
 - HSK 3.0 chính thức áp dụng toàn cầu từ 13/12/2026 ◐. Đề thi dùng đại cương 2025.
 
-Việc bắt buộc trước khi khóa blueprint (Đợt 4):
+**Kết quả xác minh Đợt 4A (23/12/2026), đã khóa trong `src/zh/blueprint.rs`:**
+
+Nguồn: đề mẫu chính thức HSK3.0.zip của CTI (bìa "注意" và đầu mỗi "第…部分" của HSK1–3 và HSK口语 3–6; chỉ đọc cấu trúc, không chép nội dung, bản tải nằm ở `local/hsk-sample/`, không commit); chinesetest.cn/HSK/1, /HSK/2, /HSK/3 (số câu từng phần, 200/120 và 300/180); chinesetest.cn/HSKK/1 (HSKK3 15 câu, 100 điểm, đạt 60); thông báo thi thử vòng 2 (thời lượng, HSK3–6 đăng ký kèm HSKK). Bản demo hsk3demo là ứng dụng JS, không đọc được qua fetch (chưa chạy thử trong trình duyệt). Đại cương PDF bị mã hóa, chưa mở.
+
+| Cấp · phần | Dạng câu trên đề mẫu | Section app | Số câu |
+|---|---|---|---|
+| HSK1 Nghe 1 | Nghe, chọn 1 trong 3 tranh | `l_picture` | 5 |
+| HSK1 Nghe 2 | Nghe câu hỏi, chọn câu đáp A/B/C | `l_dialog` | 5 |
+| HSK1 Nghe 3 | Ghép hội thoại với tranh A–F | `l_picture` | 5 |
+| HSK1 Nghe 4 | Nghe câu + câu hỏi, chọn A/B/C | `l_dialog` | 5 |
+| HSK1 Đọc 1–4 | Ghép câu với tranh A–F · ghép hỏi–đáp A–F · chọn từ điền trống A–F · đọc câu, trả lời ★ A/B/C | `r_picture` · `r_match` · `r_gap` · `r_passage` | 5 mỗi phần |
+| HSK2 Nghe 1–3 | Chọn 1 trong 3 tranh · ghép hội thoại với tranh A–F (2 nhóm) · hội thoại ngắn, chọn A/B/C | `l_picture` · `l_picture` · `l_dialog` | 5 · 10 · 10 |
+| HSK2 Đọc 1–4 | Ghép câu với tranh · chọn từ điền trống A–F · ghép câu (2 nhóm) · đọc đoạn ngắn, ★ A/B/C | `r_picture` · `r_gap` · `r_match` · `r_passage` | 5 · 5 · 10 · 5 |
+| HSK2 Viết 1–2 | Chọn bộ phận chữ A–F · nhìn pinyin viết chữ | `w_component` · `w_pinyin` | 5 · 5 |
+| HSK3 Nghe 1–3 | Ghép hội thoại với tranh A–F (2 nhóm) · hội thoại ngắn + câu hỏi · đoạn nói/hội thoại dài hơn + câu hỏi (A/B/C) | `l_picture` · `l_dialog` · `l_long` | 10 · 10 · 10 |
+| HSK3 Đọc 1–3 | Ghép câu A–F (2 nhóm) · chọn từ điền trống (5 câu đơn + 5 hội thoại) · đọc đoạn ngắn, ★ A/B/C | `r_match` · `r_gap` · `r_passage` | 10 · 10 · 10 |
+| HSK3 Viết 1–2 | Nhìn pinyin viết chữ · đặt câu theo tranh với từ cho sẵn | `w_pinyin` (item) · `w_sentence` (task) | 5 · 5 |
+| HSKK3 1–3 | Nghe nhắc lại · nhìn tranh nói · trả lời câu hỏi có chuẩn bị | `s_repeat` · `s_picture` · `s_answer` (có `prep_seconds`) | 8 · 5 · 2 |
+| HSKK4–6 1–3 | Nghe kể lại · nhìn tranh nói · trả lời câu hỏi | `s_retell` · `s_picture` · `s_answer` | 2 · 1 · 2 |
+
+- ✅ Không còn dạng đúng/sai (对错, √/×) ở HSK1–3: Nghe 1 của HSK1–2 là chọn 1 trong 3 tranh. Câu chọn có 3 phương án A/B/C; câu ghép có 6 lựa chọn A–F (một lựa chọn dùng cho ví dụ).
+- ✅ HSK1–2 in pinyin trên chữ; HSK3 không in pinyin (trừ gợi ý pinyin ở Viết 1).
+- ✅ Thời gian chép phiếu: HSK1–2 là 3', HSK3 là 5'; bìa đề ghi tổng "约40/60/83 分钟" là đã cộng 5' điền thông tin.
+- ❓ Mỗi bài nghe phát mấy lần (đề giấy không ghi); trọng số điểm từng câu Viết (CTI không công bố). App tạm tính mỗi câu Viết tự luận như một câu, trị giá điểm ước tính/100.
+- HSK4–9: blueprint mới có thời lượng/điểm; đề full từ chối ("chưa được đối chiếu") cho tới khi khóa từng phần.
+- Loại câu từng phần (khóa trong blueprint): HSK1 Nghe mcq·mcq·matching·mcq, Đọc matching·matching·matching·mcq; HSK2 Nghe mcq·matching·mcq, Đọc matching·matching·matching·mcq, Viết mcq·gap; HSK3 Nghe matching·mcq·mcq, Đọc matching·matching·mcq, Viết 1 gap. Item chỉ vào một phần khi mọi câu đúng loại đó và `paper_part` (nếu có) trùng số phần.
+- Đề full ghép từ **một** `test_id`, từng phần lấy nguyên bài có đúng section và loại câu, cộng đúng số câu; thiếu thì 409 kèm phần thiếu. Task không có `test_id` nên lấy theo `section` + `hsk_level`, ưu tiên đề chưa xem mẫu. HSKK chấp nhận dạng gần nhất khi thiếu đúng dạng (`s_picture` ← `s_answer`, `s_answer` có chuẩn bị ← `s_view` có chuẩn bị), đánh dấu `substituted`.
+
+Việc bắt buộc trước khi khóa blueprint (Đợt 4), đã làm cho HSK1–3 và HSKK3–6 ở trên:
 - Tải đề mẫu chính thức HSK3.0.zip và chạy thử bản demo.
 - Mở đại cương PDF (bị mã hóa, 406 trang) bằng trình xem.
 - Chỉ ghi số câu, dạng câu, thời gian, số lần nghe, có in pinyin hay không vào `src/zh/blueprint.rs`. Không chép nội dung đề.

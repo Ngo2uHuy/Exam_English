@@ -18,6 +18,8 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/012_idempotency.sql"),
     include_str!("../migrations/013_reading_raw.sql"),
     include_str!("../migrations/014_multilang.sql"),
+    include_str!("../migrations/015_mock_links.sql"),
+    include_str!("../migrations/016_ja_drill.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.
@@ -121,7 +123,7 @@ mod tests {
         let version: i64 = c
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(version, 14);
+        assert_eq!(version, MIGRATIONS.len() as i64);
         type Row = (
             i64,
             String,
@@ -187,6 +189,126 @@ mod tests {
                 [],
                 |r| r.get(0),
             )
+            .unwrap();
+        assert_eq!(left, 0);
+    }
+
+    #[test]
+    fn upgrade_from_14_links_submissions_to_attempts_without_touching_old_rows() {
+        let conn = Connection::open_in_memory().unwrap();
+        for sql in &MIGRATIONS[..14] {
+            conn.execute_batch(sql).unwrap();
+        }
+        conn.execute_batch(
+            "PRAGMA user_version=14;
+             INSERT INTO users(id,username,display_name,password_hash) VALUES(1,'a','A','x');
+             INSERT INTO attempts(id,user_id,kind,exam,skill,items_json,score_json) VALUES(7,1,'mock_full','toeic','general','[\"i1\"]','{}');
+             INSERT INTO submissions(id,user_id,task_id,exam,skill,section,text) VALUES(3,1,'t1','ielts','writing','task2','essay'),(4,1,'t1','ielts','writing','task2','again');",
+        )
+        .unwrap();
+        let db = Db::init(conn).unwrap();
+        let c = db.conn();
+        let version: i64 = c
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(version, MIGRATIONS.len() as i64);
+        let (tasks, paper, items): (String, Option<String>, String) = c
+            .query_row(
+                "SELECT tasks_json,paper_json,items_json FROM attempts WHERE id=7",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (tasks.as_str(), paper, items.as_str()),
+            ("[]", None, "[\"i1\"]")
+        );
+        let unlinked: i64 = c
+            .query_row(
+                "SELECT COUNT(*) FROM submissions WHERE attempt_id IS NULL",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(unlinked, 2);
+        // One answer per task in an attempt; deleting the attempt keeps the essay.
+        c.execute("UPDATE submissions SET attempt_id=7 WHERE id=3", [])
+            .unwrap();
+        assert!(
+            c.execute("UPDATE submissions SET attempt_id=7 WHERE id=4", [])
+                .is_err()
+        );
+        c.execute("DELETE FROM attempts WHERE id=7", []).unwrap();
+        let kept: Option<i64> = c
+            .query_row("SELECT attempt_id FROM submissions WHERE id=3", [], |r| {
+                r.get(0)
+            })
+            .unwrap();
+        assert_eq!(kept, None);
+    }
+
+    #[test]
+    fn upgrade_from_15_adds_ja_drill_log_and_keeps_profiles_per_exam() {
+        let conn = Connection::open_in_memory().unwrap();
+        for sql in &MIGRATIONS[..15] {
+            conn.execute_batch(sql).unwrap();
+        }
+        conn.execute_batch(
+            "PRAGMA user_version=15;
+             INSERT INTO users(id,username,display_name,password_hash,active_exam) VALUES(1,'a','A','x','hsk'),(2,'b','B','x','toeic');
+             INSERT INTO exam_profiles(user_id,exam,target,daily_minutes,est_listening) VALUES(1,'toeic',700,60,300),(1,'hsk',3,45,55),(2,'toeic',800,30,NULL);
+             INSERT INTO course_cards(user_id,word_id,stability,difficulty,state,learning_step,reps,lapses,correct_count,wrong_count,last_review,due_at,version,lang) VALUES(1,'zh:我:wo3',1,5,1,0,1,0,1,0,0,0,1,'zh');",
+        )
+        .unwrap();
+        let db = Db::init(conn).unwrap();
+        let c = db.conn();
+        let version: i64 = c
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(version, 16);
+        // A JLPT profile joins the others; switching back and forth keeps every row.
+        set_profile(&c, 1, "jlpt", 3.0, 30);
+        let rows: Vec<(String, f64, Option<f64>)> = c
+            .prepare(
+                "SELECT exam,target,est_listening FROM exam_profiles WHERE user_id=1 ORDER BY exam",
+            )
+            .unwrap()
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap();
+        assert_eq!(
+            rows,
+            vec![
+                ("hsk".into(), 3.0, Some(55.0)),
+                ("jlpt".into(), 3.0, None),
+                ("toeic".into(), 700.0, Some(300.0))
+            ]
+        );
+        let active: (String, f64) = c
+            .query_row(
+                "SELECT exam,target FROM profiles WHERE user_id=1",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!(active, ("jlpt".into(), 3.0));
+        c.execute(
+            "INSERT INTO ja_drill_log(user_id,kind,item,mode,expected,answered,correct) VALUES(1,'kana','シ','read','shi','tsu',0)",
+            [],
+        )
+        .unwrap();
+        let cards: i64 = c
+            .query_row(
+                "SELECT COUNT(*) FROM course_cards WHERE user_id=1",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(cards, 1);
+        c.execute("DELETE FROM users WHERE id=1", []).unwrap();
+        let left: i64 = c
+            .query_row("SELECT COUNT(*) FROM ja_drill_log", [], |r| r.get(0))
             .unwrap();
         assert_eq!(left, 0);
     }

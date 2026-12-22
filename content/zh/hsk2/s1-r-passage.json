@@ -1,0 +1,164 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s1-r-passage-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Cô giáo Vương",
+      "topic": "school",
+      "passages": [
+        {
+          "text": "王老师是我们的汉语老师。她四十岁，很漂亮，也很喜欢笑。她每天都在学校教我们说汉语，我们都很喜欢她。",
+          "pinyin": "Wáng lǎoshī shì wǒmen de Hànyǔ lǎoshī. Tā sìshí suì, hěn piàoliang, yě hěn xǐhuan xiào. Tā měitiān dōu zài xuéxiào jiāo wǒmen shuō Hànyǔ, wǒmen dōu hěn xǐhuan tā."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "王老师教什么？",
+          "prompt_pinyin": "Wáng lǎoshī jiāo shénme?",
+          "options": [
+            "电脑",
+            "足球",
+            "汉语"
+          ],
+          "options_pinyin": [
+            "diànnǎo",
+            "zúqiú",
+            "Hànyǔ"
+          ],
+          "answer": "C",
+          "explanation_vi": "Bài viết nói 汉语老师 và 教我们说汉语: cô dạy tiếng Hán.",
+          "evidence": "王老师是我们的汉语老师",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "王老师多大了？",
+          "prompt_pinyin": "Wáng lǎoshī duō dà le?",
+          "options": [
+            "四十岁",
+            "十四岁",
+            "三十岁"
+          ],
+          "options_pinyin": [
+            "sìshí suì",
+            "shísì suì",
+            "sānshí suì"
+          ],
+          "answer": "A",
+          "explanation_vi": "Câu 她四十岁 cho biết cô 40 tuổi (không nhầm với 十四 = 14).",
+          "evidence": "她四十岁",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-r-passage-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Người bạn bận rộn",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "text": "我的朋友小李很忙。他上午在公司工作，下午去学校学习，晚上六点回家。星期六和星期日他不上班，他喜欢在家看电影。",
+          "pinyin": "Wǒ de péngyou Xiǎo Lǐ hěn máng. Tā shàngwǔ zài gōngsī gōngzuò, xiàwǔ qù xuéxiào xuéxí, wǎnshang liù diǎn huíjiā. Xīngqīliù hé xīngqīrì tā bú shàngbān, tā xǐhuan zài jiā kàn diànyǐng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小李下午做什么？",
+          "prompt_pinyin": "Xiǎo Lǐ xiàwǔ zuò shénme?",
+          "options": [
+            "去学校学习",
+            "在公司工作",
+            "回家看电影"
+          ],
+          "options_pinyin": [
+            "qù xuéxiào xuéxí",
+            "zài gōngsī gōngzuò",
+            "huíjiā kàn diànyǐng"
+          ],
+          "answer": "A",
+          "explanation_vi": "Buổi chiều là 下午去学校学习; làm việc ở công ty là buổi sáng.",
+          "evidence": "下午去学校学习",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "小李什么时候不上班？",
+          "prompt_pinyin": "Xiǎo Lǐ shénme shíhou bú shàngbān?",
+          "options": [
+            "星期六和星期日",
+            "上午",
+            "晚上"
+          ],
+          "options_pinyin": [
+            "xīngqīliù hé xīngqīrì",
+            "shàngwǔ",
+            "wǎnshang"
+          ],
+          "answer": "B",
+          "explanation_vi": "Câu 星期六和星期日他不上班 nói rõ hai ngày nghỉ.",
+          "evidence": "星期六和星期日他不上班",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-r-passage-3",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Lời nhắn của mẹ",
+      "topic": "family",
+      "passages": [
+        {
+          "text": "小明：妈妈今天晚上要在公司工作，八点回家。桌子上有米饭和鸡蛋，你自己吃吧。吃完饭，别玩手机，快写字！",
+          "pinyin": "Xiǎomíng: Māma jīntiān wǎnshang yào zài gōngsī gōngzuò, bā diǎn huíjiā. Zhuōzi shang yǒu mǐfàn hé jīdàn, nǐ zìjǐ chī ba. Chī wán fàn, bié wán shǒujī, kuài xiě zì!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "桌子上有什么？",
+          "prompt_pinyin": "Zhuōzi shang yǒu shénme?",
+          "options": [
+            "面包和牛奶",
+            "饺子和包子",
+            "米饭和鸡蛋"
+          ],
+          "options_pinyin": [
+            "miànbāo hé niúnǎi",
+            "jiǎozi hé bāozi",
+            "mǐfàn hé jīdàn"
+          ],
+          "answer": "C",
+          "explanation_vi": "Lời nhắn ghi 桌子上有米饭和鸡蛋: trên bàn có cơm và trứng.",
+          "evidence": "桌子上有米饭和鸡蛋",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

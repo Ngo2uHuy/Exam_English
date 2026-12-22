@@ -1,0 +1,170 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s2-r-gap-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Chọn từ điền trống A–F",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "今天是我的生日，妈妈（　）我买了一件新衣服。",
+          "pinyin": "Jīntiān shì wǒ de shēngrì, māma (__) wǒ mǎi le yí jiàn xīn yīfu."
+        },
+        {
+          "label": "2",
+          "text": "他（　）星期一到星期五上班，星期六和星期日休息。",
+          "pinyin": "Tā (__) xīngqīyī dào xīngqīwǔ shàngbān, xīngqīliù hé xīngqīrì xiūxi."
+        },
+        {
+          "label": "3",
+          "text": "现在是晚上十点，孩子（　）睡觉了。",
+          "pinyin": "Xiànzài shì wǎnshang shí diǎn, háizi (__) shuìjiào le."
+        },
+        {
+          "label": "4",
+          "text": "这里不能玩手机，请（　）玩手机。",
+          "pinyin": "Zhèlǐ bù néng wán shǒujī, qǐng (__) wán shǒujī."
+        },
+        {
+          "label": "5",
+          "text": "这个星期日我（　）朋友一起去旅游，很高兴。",
+          "pinyin": "Zhège xīngqīrì wǒ (__) péngyou yìqǐ qù lǚyóu, hěn gāoxìng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 1.",
+          "options": [
+            "已经",
+            "跟",
+            "给",
+            "从",
+            "别",
+            "离"
+          ],
+          "options_pinyin": [
+            "yǐjīng",
+            "gēn",
+            "gěi",
+            "cóng",
+            "bié",
+            "lí"
+          ],
+          "answer": "C",
+          "explanation_vi": "给 + người + động từ: mẹ mua cho tôi.",
+          "evidence": "妈妈（　）我买了",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 2.",
+          "options": [
+            "已经",
+            "跟",
+            "给",
+            "从",
+            "别",
+            "离"
+          ],
+          "options_pinyin": [
+            "yǐjīng",
+            "gēn",
+            "gěi",
+            "cóng",
+            "bié",
+            "lí"
+          ],
+          "answer": "D",
+          "explanation_vi": "从…到… diễn tả khoảng thời gian: từ thứ hai đến thứ sáu.",
+          "evidence": "他（　）星期一到星期五",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 3.",
+          "options": [
+            "已经",
+            "跟",
+            "给",
+            "从",
+            "别",
+            "离"
+          ],
+          "options_pinyin": [
+            "yǐjīng",
+            "gēn",
+            "gěi",
+            "cóng",
+            "bié",
+            "lí"
+          ],
+          "answer": "A",
+          "explanation_vi": "已经…了 chỉ việc đã xảy ra: bé đã đi ngủ.",
+          "evidence": "孩子（　）睡觉了",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 4.",
+          "options": [
+            "已经",
+            "跟",
+            "给",
+            "从",
+            "别",
+            "离"
+          ],
+          "options_pinyin": [
+            "yǐjīng",
+            "gēn",
+            "gěi",
+            "cóng",
+            "bié",
+            "lí"
+          ],
+          "answer": "E",
+          "explanation_vi": "别 + động từ = đừng, dùng để nhắc nhở.",
+          "evidence": "请（　）玩手机",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 5.",
+          "options": [
+            "已经",
+            "跟",
+            "给",
+            "从",
+            "别",
+            "离"
+          ],
+          "options_pinyin": [
+            "yǐjīng",
+            "gēn",
+            "gěi",
+            "cóng",
+            "bié",
+            "lí"
+          ],
+          "answer": "B",
+          "explanation_vi": "跟…一起 nghĩa là cùng với ai.",
+          "evidence": "我（　）朋友一起去旅游",
+          "skill_tag": "zh_particle"
+        }
+      ]
+    }
+  ]
+}

@@ -64,6 +64,57 @@ pub struct CourseWord {
     pub image_url: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub zh: Option<ZhWord>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ja: Option<JaWord>,
+}
+/// Japanese-only fields of a course word or kanji card (`kind:"kanji"`, id `jak:<字>`);
+/// validated by ja::validate. Kanji cards carry only `kind` and `jlpt`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct JaWord {
+    /// `word` (default) | `kanji`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub kana: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hanviet: Option<String>,
+    /// JLPT N 1..5 (5 = N5).
+    pub jlpt: u8,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pos: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub alt: Vec<String>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub usually_kana: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub trans: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pair: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub examples: Vec<JaExample>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pitch: Vec<u8>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hv_trap: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note_vi: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub origin: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+impl JaWord {
+    pub fn is_kanji(&self) -> bool {
+        self.kind.as_deref() == Some("kanji")
+    }
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct JaExample {
+    pub ja: String,
+    pub furigana: String,
+    pub vi: String,
 }
 /// Chinese-only fields of a course word; validated by zh::validate.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -297,7 +348,7 @@ fn scope_lang(
             .iter()
             .copied()
             .find(|l| *l == lang)
-            .ok_or_else(|| ApiError::bad_request("lang phải là en hoặc zh"));
+            .ok_or_else(|| ApiError::bad_request("lang phải là en, zh hoặc ja"));
     }
     if let Some(exam) = exam {
         return Ok(exam.lang());
@@ -318,7 +369,13 @@ async fn courses(
     let rows:Vec<_>=s.library.courses.iter().filter(|c| c.lang == lang).map(|c| {
         let lessons:HashSet<_>=s.library.course_lessons.iter().filter(|l|l.course_id==c.id).map(|l|&l.id).collect();
         let words:Vec<_>=s.library.course_words.iter().filter(|w|lessons.contains(&w.lesson_id)).collect();
-        json!({"course":c,"lessons":lessons.len(),"words":words.len(),"learned":words.iter().filter(|w|cards.contains_key(&w.id)).count(),"due":words.iter().filter(|w|cards.get(&w.id).is_some_and(|c|c.due_at<=now)).count()})
+        let mut row = json!({"course":c,"lessons":lessons.len(),"words":words.len(),"learned":words.iter().filter(|w|cards.contains_key(&w.id)).count(),"due":words.iter().filter(|w|cards.get(&w.id).is_some_and(|c|c.due_at<=now)).count()});
+        // Japanese has word and kanji courses; en/zh rows keep their shape.
+        if c.lang == "ja" {
+            let kanji = words.iter().any(|w| w.ja.as_ref().is_some_and(JaWord::is_kanji));
+            row["kind"] = json!(if kanji { "kanji" } else { "word" });
+        }
+        row
     }).collect();
     Ok(Json(
         json!({"lang":lang,"courses":rows,"learned":cards.len(),"due":cards.values().filter(|c|c.due_at<=now).count()}),
@@ -407,6 +464,12 @@ async fn notebook(
                     || w.zh.as_ref().is_some_and(|z| {
                         crate::topics::fold_search(&z.pinyin).contains(&query)
                             || z.hanviet
+                                .as_ref()
+                                .is_some_and(|hv| crate::topics::fold_search(hv).contains(&query))
+                    })
+                    || w.ja.as_ref().is_some_and(|j| {
+                        crate::topics::fold_search(&j.kana).contains(&query)
+                            || j.hanviet
                                 .as_ref()
                                 .is_some_and(|hv| crate::topics::fold_search(hv).contains(&query))
                     }))
@@ -573,13 +636,28 @@ fn make_question(
         .map(|l| &l.id)
         .collect();
     let lv = cards.get(id).map_or(1, level);
-    let types: &[&str] = match lv {
-        1 | 2 => &["en2vi", "listen"],
-        3 => &["en2vi", "listen", "vi2en"],
-        _ => &["listen", "vi2en"],
+    let zh = w.zh.is_some();
+    let ja = w.ja.as_ref();
+    // Japanese gets its own kinds so it never falls into the English typing branch; the
+    // reading/hyoki/cloze kinds come with the ja vocabulary wave.
+    let types: &[&str] = match (zh, ja, lv) {
+        (_, Some(j), _) if j.is_kanji() => &["kanji2vi"],
+        (_, Some(_), 1 | 2) => &["ja2vi", "listen"],
+        (_, Some(_), 3) => &["ja2vi", "listen", "vi2ja"],
+        (_, Some(_), _) => &["listen", "vi2ja"],
+        (false, None, 1 | 2) => &["en2vi", "listen"],
+        (false, None, 3) => &["en2vi", "listen", "vi2en"],
+        (false, None, _) => &["listen", "vi2en"],
+        (true, None, 1 | 2) => &["zh2vi", "listen"],
+        (true, None, 3) => &["zh2vi", "listen", "vi2zh", "pinyin"],
+        (true, None, _) => &["listen", "vi2zh", "pinyin", "cloze"],
     };
     let mut rng = rand::rng();
     let mut kind = types[rng.random_range(0..types.len())];
+    if kind == "cloze" && cloze_example(w).is_none() {
+        kind = "zh2vi";
+    }
+    let by_meaning = matches!(kind, "en2vi" | "zh2vi" | "ja2vi" | "kanji2vi");
     let mut candidates: Vec<_> = lib
         .course_words
         .iter()
@@ -591,17 +669,13 @@ fn make_question(
         })
         .collect();
     candidates.shuffle(&mut rng);
-    let mut options = vec![if kind == "en2vi" {
+    let mut options = vec![if by_meaning {
         w.meaning_vi.clone()
     } else {
         w.term.clone()
     }];
     for p in candidates {
-        let value = if kind == "en2vi" {
-            &p.meaning_vi
-        } else {
-            &p.term
-        };
+        let value = if by_meaning { &p.meaning_vi } else { &p.term };
         if !options
             .iter()
             .any(|v| v.to_lowercase() == value.to_lowercase())
@@ -613,9 +687,15 @@ fn make_question(
         }
     }
     if options.len() < 2 {
-        kind = "vi2en";
+        kind = if zh {
+            "pinyin"
+        } else if ja.is_some() {
+            "vi2ja"
+        } else {
+            "vi2en"
+        };
     }
-    if kind == "vi2en" {
+    if matches!(kind, "vi2en" | "pinyin" | "vi2ja") {
         options.clear();
     } else {
         options.shuffle(&mut rng);
@@ -662,10 +742,89 @@ async fn session(
         )?;
     }
     tx.commit()?;
-    let question=state.question.as_ref().and_then(|q|s.library.course_words.iter().find(|w|w.id==q.word_id).map(|w|json!({"word_id":w.id,"kind":q.kind,"options":q.options,"prompt":if q.kind=="en2vi"{&w.term}else if q.kind=="listen"{"Nghe và chọn từ đúng"}else{&w.meaning_vi},"audio_text":if q.kind=="listen"{Some(&w.term)}else{None}})));
+    let question = state.question.as_ref().and_then(|q| {
+        s.library
+            .course_words
+            .iter()
+            .find(|w| w.id == q.word_id)
+            .map(|w| question_view(&s.library, q, w))
+    });
     Ok(Json(
         json!({"id":id,"mode":state.mode,"total":state.total,"completed":state.completed,"turn":state.turn,"question":question}),
     ))
+}
+/// First example sentence that contains the term, for the fill-in-the-blank kind.
+fn cloze_example(w: &CourseWord) -> Option<&ZhExample> {
+    w.zh.as_ref()?
+        .examples
+        .iter()
+        .find(|e| e.zh.contains(&w.term))
+}
+fn question_view(lib: &Library, q: &Question, w: &CourseWord) -> Value {
+    let (prompt, hint) = match q.kind.as_str() {
+        "en2vi" | "zh2vi" | "ja2vi" | "kanji2vi" => (w.term.clone(), None),
+        "listen" => ("Nghe và chọn từ đúng".to_string(), None),
+        "pinyin" => (w.term.clone(), Some(w.meaning_vi.clone())),
+        "cloze" => cloze_example(w).map_or_else(
+            || (w.term.clone(), None),
+            |e| (e.zh.replacen(&w.term, "＿＿", 1), Some(e.vi.clone())),
+        ),
+        _ => (w.meaning_vi.clone(), None),
+    };
+    json!({"word_id":w.id,"kind":q.kind,"lang":lib.course_word_lang(w),"options":q.options,"prompt":prompt,"hint":hint,"audio_text":if q.kind=="listen"{Some(&w.term)}else{None}})
+}
+/// Chinese answers ignore spacing and full-width forms; traditional is accepted for the term.
+fn zh_term_eq(w: &CourseWord, given: &str) -> bool {
+    let norm = |s: &str| -> String {
+        crate::zh::text::fold_fullwidth(s)
+            .chars()
+            .filter(|c| !c.is_whitespace())
+            .flat_map(char::to_lowercase)
+            .collect()
+    };
+    let g = norm(given);
+    g == norm(&w.term)
+        || w.zh
+            .as_ref()
+            .and_then(|z| z.trad.as_deref())
+            .is_some_and(|t| g == norm(t))
+}
+/// Japanese answers: the written form, its kana or an accepted variant, ignoring spacing and
+/// full-width forms. Kana-only typing is accepted because IMEs and learners often skip kanji.
+fn ja_term_eq(w: &CourseWord, given: &str) -> bool {
+    let norm = |s: &str| -> String {
+        crate::cjk::text::fold_fullwidth(s)
+            .chars()
+            .filter(|c| !c.is_whitespace())
+            .flat_map(char::to_lowercase)
+            .collect()
+    };
+    let g = norm(given);
+    !g.is_empty()
+        && (g == norm(&w.term)
+            || w.ja.as_ref().is_some_and(|j| {
+                (!j.kana.is_empty() && g == norm(&j.kana)) || j.alt.iter().any(|a| g == norm(a))
+            }))
+}
+/// (correct, feedback) for one answer; feedback only distinguishes pinyin tone slips.
+fn grade(kind: &str, w: &CourseWord, given: &str) -> (bool, Option<&'static str>) {
+    use crate::zh::pinyin::{PinyinGrade, grade_pinyin};
+    match kind {
+        "zh2vi" | "ja2vi" | "kanji2vi" => (typed(given) == typed(&w.meaning_vi), None),
+        "vi2zh" | "listen" | "cloze" if w.zh.is_some() => (zh_term_eq(w, given), None),
+        "vi2ja" | "listen" if w.ja.is_some() => (ja_term_eq(w, given), None),
+        "pinyin" => match w.zh.as_ref().map_or(PinyinGrade::Wrong, |z| {
+            grade_pinyin(given, &z.pinyin, Some(&w.term))
+        }) {
+            PinyinGrade::Correct => (true, Some("ok")),
+            PinyinGrade::ToneOnly { .. } => (false, Some("wrong_tone")),
+            PinyinGrade::Wrong => (false, Some("wrong")),
+        },
+        k => {
+            let expected = if k == "en2vi" { &w.meaning_vi } else { &w.term };
+            (typed(given) == typed(expected), None)
+        }
+    }
 }
 // Mobile keyboards type curly apostrophes and doubled spaces; 75 terms contain "'".
 fn typed(s: &str) -> String {
@@ -712,12 +871,7 @@ async fn answer(
         .iter()
         .find(|w| w.id == q.word_id)
         .ok_or_else(ApiError::not_found)?;
-    let expected = if q.kind == "en2vi" {
-        &word.meaning_vi
-    } else {
-        &word.term
-    };
-    let correct = typed(&input.answer) == typed(expected);
+    let (correct, feedback) = grade(&q.kind, word, &input.answer);
     let elapsed = (Utc::now().timestamp_millis() - q.shown_at).clamp(0, 600000);
     let rating = if !correct {
         1
@@ -775,7 +929,7 @@ async fn answer(
     )?;
     tx.commit()?;
     Ok(Json(
-        json!({"correct":correct,"entry":word,"rating":if should_schedule{Some(rating)}else{None},"completed":state.completed,"total":state.total,"done":state.queue.is_empty()}),
+        json!({"correct":correct,"feedback":feedback,"entry":word,"rating":if should_schedule{Some(rating)}else{None},"completed":state.completed,"total":state.total,"done":state.queue.is_empty()}),
     ))
 }
 

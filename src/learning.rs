@@ -310,6 +310,54 @@ pub fn word_diff(expected: &str, actual: &str) -> Value {
     diff.reverse();
     json!({"accuracy":if a.is_empty(){0.0}else{(1.0-dp[a.len()][b.len()] as f64/a.len() as f64).max(0.0)},"diff":diff,"note_vi":"So khớp văn bản; nhãn chỉ gợi ý lỗi chữ, không đo âm vị hay phát âm từ transcript."})
 }
+/// Chinese dictation: LCS over characters after normalize_zh, so punctuation, spacing and
+/// traditional forms never cost points. Errors are classed homophone / tone_only / substitution /
+/// missing / extra; `accuracy` is the share of expected characters typed correctly.
+fn zh_dictation(lib: &content::Library, line: &content::AudioLine, typed: &str) -> Value {
+    use crate::zh::{lookup, text};
+    let readings = lookup::char_readings(lib);
+    let expected = text::normalize_zh(&line.text);
+    let got = text::normalize_zh(typed);
+    let diff = text::diff_chars(&expected, &got, &|c| {
+        readings.get(&c).cloned().unwrap_or_default()
+    });
+    let traditional = text::t2s(typed) != typed;
+    json!({"lang":"zh","accuracy":text::char_accuracy(&diff),"diff":lookup::diff_rows(&diff),
+        "expected":line.text,"pinyin":line.pinyin,"chars":expected.chars().count(),"traditional_typed":traditional,
+        "note_vi":"So khớp theo ký tự; bỏ qua dấu câu, khoảng trắng và phồn/giản. Nhãn homophone/tone_only chỉ gợi ý lỗi chữ cùng âm, không đo phát âm."})
+}
+/// Japanese dictation (J0 baseline): character LCS after width folding, with punctuation and
+/// spacing ignored and katakana compared as hiragana. Kana typed for kanji still counts as
+/// wrong until the reading-aware grader (JAPANESE_PLAN.md §3.3) lands.
+fn ja_dictation(line: &content::AudioLine, typed: &str) -> Value {
+    use crate::cjk::text::{Align, accuracy, align, fold_fullwidth};
+    let norm = |s: &str| -> String {
+        crate::ja::kana::to_hiragana(&fold_fullwidth(s))
+            .chars()
+            .filter(|c| c.is_alphanumeric())
+            .flat_map(char::to_lowercase)
+            .collect()
+    };
+    let expected = norm(&line.text);
+    let steps = align(&expected, &norm(typed));
+    let rows: Vec<Value> = steps
+        .iter()
+        .map(|a| match *a {
+            Align::Same(c) => json!({"expected":c,"actual":c,"category":"ok"}),
+            Align::Sub(e, g) => json!({"expected":e,"actual":g,"category":"substitution"}),
+            Align::Missing(c) => json!({"expected":c,"actual":"","category":"missing"}),
+            Align::Extra(c) => json!({"expected":"","actual":c,"category":"extra"}),
+        })
+        .collect();
+    let same = steps.iter().filter(|a| matches!(a, Align::Same(_))).count();
+    let want = steps
+        .iter()
+        .filter(|a| !matches!(a, Align::Extra(_)))
+        .count();
+    json!({"lang":"ja","accuracy":accuracy(same, want, steps.len()),"diff":rows,"expected":line.text,
+        "furigana":line.furigana,"chars":expected.chars().count(),
+        "note_vi":"So khớp theo ký tự; bỏ qua dấu câu, khoảng trắng; katakana so như hiragana."})
+}
 #[derive(Deserialize)]
 struct DictationInput {
     item_id: String,
@@ -332,7 +380,13 @@ async fn dictation(
     }
     let c = s.db.conn();
     crate::tests_api::ensure_unlocked(&c, u, &item.id)?;
-    let result = word_diff(&line.text, &i.text);
+    let result = if item.exam.lang() == "zh" {
+        zh_dictation(&s.library, line, &i.text)
+    } else if item.exam == Exam::Jlpt {
+        ja_dictation(line, &i.text)
+    } else {
+        word_diff(&line.text, &i.text)
+    };
     c.execute("INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json) VALUES(?1,?2,?3,?4,?5)",params![u,i.item_id,i.line_index as i64,i.text,result.to_string()])?;
     Ok(Json(result))
 }
@@ -403,7 +457,7 @@ fn make_plan(s: &AppState, u: i64) -> Result<Value, ApiError> {
     let toeic = match Exam::parse(&exam) {
         Some(Exam::Toeic) => true,
         Some(Exam::Ielts) => false,
-        Some(Exam::Hsk) => return Ok(json!({"tasks":[],"phase":"Lộ trình"})),
+        Some(Exam::Hsk | Exam::Jlpt) => return Ok(json!({"tasks":[],"phase":"Lộ trình"})),
         None => return Err(ApiError::internal("invalid stored exam")),
     };
     let days = date
@@ -494,6 +548,11 @@ async fn plan(
     if crate::api::active_exam(&s.db.conn(), u)? == Some(Exam::Hsk) {
         return Err(ApiError::bad_request(
             "Kế hoạch ngày cũ chỉ dành cho TOEIC/IELTS; HSK dùng Lộ trình",
+        ));
+    }
+    if crate::api::active_exam(&s.db.conn(), u)? == Some(Exam::Jlpt) {
+        return Err(ApiError::bad_request(
+            "Kế hoạch ngày cũ chỉ dành cho TOEIC/IELTS; JLPT dùng Lộ trình",
         ));
     }
     Ok(Json(make_plan(&s, u)?))
@@ -660,6 +719,8 @@ struct StudyQuery {
     exam: Exam,
     skill: Skill,
     level: Option<u8>,
+    /// HSK only: items up to this HSK level (7 = the shared 7–9 paper).
+    hsk_level: Option<u8>,
 }
 async fn study_materials(
     State(s): State<AppState>,
@@ -679,6 +740,9 @@ async fn study_materials(
                     || (it.id.starts_with("extensive-") && it.exam.lang() == q.exam.lang()))
                 && it.skill == q.skill
                 && q.level.is_none_or(|level| it.level <= level)
+                && q.hsk_level.is_none_or(|cap| {
+                    it.hsk_level.is_none_or(|h| h.min(7) <= cap.min(7))
+                })
                 && (!it.passages.is_empty() || !it.audio_script.is_empty())
         })
         .collect();
@@ -729,17 +793,19 @@ async fn finish_study(
     let row: Option<(String,i64,Option<i64>,Option<i64>)> = tx.query_row("SELECT item_id,started_at,seconds,words FROM study_sessions WHERE id=?1 AND user_id=?2",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?))).optional()?;
     let (item_id, started, old_seconds, old_words) = row.ok_or_else(ApiError::not_found)?;
     let item = s.library.item(&item_id).ok_or_else(ApiError::not_found)?;
+    // Japanese counts 文字 (kana + kanji); units() would see a kana run as one word.
+    let count = |t: &str| {
+        if item.exam == Exam::Jlpt {
+            crate::ja::text::count_chars(t) as i64
+        } else {
+            tokens(t).len() as i64
+        }
+    };
     let words = old_words.unwrap_or_else(|| {
         if item.skill == Skill::Listening {
-            item.audio_script
-                .iter()
-                .map(|p| tokens(&p.text).len() as i64)
-                .sum()
+            item.audio_script.iter().map(|p| count(&p.text)).sum()
         } else {
-            item.passages
-                .iter()
-                .map(|p| tokens(&p.text).len() as i64)
-                .sum()
+            item.passages.iter().map(|p| count(&p.text)).sum()
         }
     });
     let seconds = old_seconds.unwrap_or(
@@ -759,7 +825,8 @@ async fn finish_study(
     }
     tx.commit()?;
     Ok(Json(
-        json!({"id":id,"seconds":seconds,"words":words,"wpm":words as f64*60.0/seconds.max(1) as f64}),
+        json!({"id":id,"seconds":seconds,"words":words,"wpm":words as f64*60.0/seconds.max(1) as f64,
+            "unit":if item.exam.lang()!="en" {"char"} else {"word"},"cpm":words as f64*60.0/seconds.max(1) as f64}),
     ))
 }
 

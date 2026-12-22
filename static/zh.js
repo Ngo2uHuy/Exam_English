@@ -5,12 +5,7 @@
   const TONE_MARKS = {a:'āáǎàa',e:'ēéěèe',i:'īíǐìi',o:'ōóǒòo',u:'ūúǔùu',v:'ǖǘǚǜü'};
   const LANG = 'zh-CN';
 
-  // Enter while composing pinyin picks a candidate; Safari reports it as keyCode 229 with isComposing already false.
-  const composing = event => !!event && (event.isComposing === true || event.keyCode === 229);
-  const onEnter = (node, handler) => node.addEventListener('keydown', event => {
-    if (event.key !== 'Enter' || composing(event)) return;
-    handler(event);
-  });
+  const cjk = globalThis.EnglishPathCjk, {composing, onEnter} = cjk;
 
   const countChars = text => (String(text || '').match(HAN_ALL) || []).length;
   const hasHan = text => HAN.test(String(text || ''));
@@ -47,35 +42,11 @@
   const setPinyin = (container, visible) => { if (container) container.dataset.pinyin = visible ? 'on' : 'off'; };
 
   // Marks Han-containing text with lang="zh-CN" so Windows does not pick Japanese glyph forms.
-  function markLang(scope) {
-    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const parent = node.parentElement;
-      if (parent && !parent.hasAttribute('lang') && !parent.closest('[lang^="zh"]') && HAN.test(node.nodeValue)) parent.lang = LANG;
-    }
-  }
-  let observer = null, frame = 0;
-  function watch(root) {
-    if (observer || !root || typeof MutationObserver === 'undefined') return;
-    observer = new MutationObserver(() => {
-      if (frame || document.body.dataset.lang !== 'zh') return;
-      frame = requestAnimationFrame(() => { frame = 0; markLang(root); });
-    });
-    observer.observe(root, {childList: true, subtree: true, characterData: true});
-  }
+  const markLang = scope => cjk.markLang(scope, HAN, LANG, '[lang^="zh"]');
+  const watch = cjk.watcher(markLang, () => document.body.dataset.lang === 'zh');
 
   // Splits on 。！？；，; chunks are at most `max` characters.
-  function chunks(text, max = 100) {
-    const parts = [], pieces = String(text || '').match(/[^。！？；，!?;,\n]+[。！？；，!?;,]*/gu) || [];
-    let buffer = '';
-    for (const piece of pieces) {
-      if (buffer && [...(buffer + piece)].length > max) { parts.push(buffer.trim()); buffer = ''; }
-      buffer += piece;
-      while ([...buffer].length > max) { const chars = [...buffer]; parts.push(chars.slice(0, max).join('').trim()); buffer = chars.slice(max).join(''); }
-    }
-    if (buffer.trim()) parts.push(buffer.trim());
-    return parts;
-  }
+  const chunks = (text, max = 100) => cjk.chunks(text, max, '。！？；，!?;,');
   const rateFor = level => level <= 2 ? .85 : level <= 6 ? .95 : 1;
 
   // Browser voices: zh-CN / cmn-Hans first, zh-TW only when nothing else exists, never zh-HK (Cantonese).
@@ -85,20 +56,56 @@
     return simplified.length ? simplified : all.filter(v => /^zh[-_]TW/i.test(v.lang));
   }
   const hasVoice = () => voices().length > 0;
-  // One voice per speaker; with a single voice available the pitch varies instead.
-  function voiceFor(map, line, list) {
+  const voiceFor = (map, line, list) => cjk.voiceFor(map, line, list, /xiaoxiao|xiaoyi|huihui|yaoyao|female|tingting|meijia|sinji/i, /yunxi|yunyang|yunjian|kangkang|male|zhiwei/i);
+
+  // Local Qwen3-TTS (opt-in server side, ZH_LOCAL_TTS=1): used only when /api/speech/status says langs.zh.
+  let serverStatus = null, current = null;
+  const serverZh = () => serverStatus ||= fetch('/api/speech/status', {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(s => s?.langs?.zh === true, () => false);
+  const SERVER_VOICES = {female: ['vivian', 'serena'], male: ['uncle_fu', 'eric', 'aiden', 'ryan']};
+  // Same speaker keeps the same voice for the whole dialogue; speakers of one gender rotate through its voices.
+  function serverVoice(map, line) {
     const key = line.speaker || '';
     if (!map.has(key)) {
-      const female = list.filter(v => /xiaoxiao|xiaoyi|huihui|yaoyao|female|tingting|meijia|sinji/i.test(v.name)), male = list.filter(v => /yunxi|yunyang|yunjian|kangkang|male|zhiwei/i.test(v.name));
-      const kind = line.gender === 'male' ? male : line.gender === 'female' ? female : [], pool = kind.length ? kind : list;
-      const n = map.size;
-      map.set(key, {voice: pool[n % pool.length] || null, pitch: list.length > 1 ? 1 : [1, .85, 1.15, .7][n % 4]});
+      const kind = line.gender === 'female' ? 'female' : 'male', used = [...map.values()].filter(v => SERVER_VOICES[kind].includes(v)).length;
+      map.set(key, SERVER_VOICES[kind][used % SERVER_VOICES[kind].length]);
     }
     return map.get(key);
   }
+  function stop() { current?.abort(); window.speechSynthesis?.cancel?.(); }
+
+  const {playServerLine} = cjk;
+  async function speakServer(lines, options) {
+    const {rate = .95, onLine = () => {}, isCancelled = () => false} = options, control = new AbortController(), {signal} = control, map = new Map();
+    current = control;
+    // Server TTS is slow on CPU: request the next line while the current one plays.
+    const request = line => fetch('/api/speech', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify({text: line.text, lang: 'zh', voice_id: serverVoice(map, line), gender: line.gender === 'female' ? 'female' : 'male'})})
+      .then(r => { if (!r.ok) throw new Error('speech ' + r.status); return r.json(); }).then(d => d.url);
+    let index = 0, pending = null;
+    try {
+      pending = lines.length ? request(lines[0]) : null;
+      for (; index < lines.length; index++) {
+        if (isCancelled() || signal.aborted) return {ok: true};
+        const ahead = index + 1 < lines.length ? request(lines[index + 1]) : null;
+        ahead?.catch(() => {});
+        onLine(index);
+        const finished = await playServerLine(pending, signal, isCancelled, rate);
+        if (!finished) return {ok: true};
+        pending = ahead;
+      }
+      return {ok: true};
+    } catch (error) {
+      if (error?.name === 'AbortError' || signal.aborted || isCancelled()) return {ok: true};
+      // Server failed mid-way: continue with the browser voice from the failing line.
+      return speakBrowser(lines.slice(index), {...options, onLine: i => onLine(index + i)});
+    } finally { if (current === control) current = null; }
+  }
+  async function speak(lines, options = {}) {
+    if (await serverZh() && !(options.isCancelled?.())) return speakServer(lines, options);
+    return speakBrowser(lines, options);
+  }
 
   // lines: [{text, speaker?, gender?}]. Resolves {ok:false, reason:'no-voice'|'unsupported'} so callers can show the transcript.
-  function speak(lines, options = {}) {
+  function speakBrowser(lines, options = {}) {
     const {rate = .95, onLine = () => {}, isCancelled = () => false} = options;
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return Promise.resolve({ok: false, reason: 'unsupported'});
     const list = voices();
@@ -130,5 +137,5 @@
     window.speechSynthesis.addEventListener?.('voiceschanged', done, {once: true}); setTimeout(done, 1000);
   });
 
-  window.EnglishPathZh = {LANG, composing, onEnter, countChars, hasHan, looksLatin, toneMark, numberedToMarks, ruby, setPinyin, markLang, watch, chunks, rateFor, voices, hasVoice, ready, speak};
+  window.EnglishPathZh = {LANG, composing, onEnter, countChars, hasHan, looksLatin, toneMark, numberedToMarks, ruby, setPinyin, markLang, watch, chunks, rateFor, voices, hasVoice, ready, speak, stop};
 })();

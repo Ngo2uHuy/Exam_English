@@ -176,6 +176,24 @@ pub fn router(state: AppState) -> Router {
                 )
             }),
         )
+        .route(
+            "/cjk.js",
+            get(|| async {
+                static_asset(
+                    "text/javascript; charset=utf-8",
+                    include_str!("../static/cjk.js"),
+                )
+            }),
+        )
+        .route(
+            "/ja.js",
+            get(|| async {
+                static_asset(
+                    "text/javascript; charset=utf-8",
+                    include_str!("../static/ja.js"),
+                )
+            }),
+        )
         .route("/sw.js", get(|| async { service_worker() }))
         .route(
             "/manifest.webmanifest",
@@ -218,6 +236,7 @@ pub fn router(state: AppState) -> Router {
         .merge(crate::roadmap::routes())
         .merge(crate::timer::routes())
         .merge(crate::zh::routes())
+        .merge(crate::ja::routes())
         .fallback(|| async { ApiError::not_found() })
         .layer(DefaultBodyLimit::max(64 * 1024))
         .layer(middleware::from_fn_with_state(state.clone(), exam_scope))
@@ -277,7 +296,7 @@ fn static_asset(content_type: &'static str, body: &'static str) -> Response {
 
 /// The worker's version is a hash of every embedded asset, so each build gets its own cache.
 fn service_worker() -> Response {
-    const ASSETS: [&str; 11] = [
+    const ASSETS: [&str; 13] = [
         include_str!("../static/index.html"),
         include_str!("../static/app.js"),
         include_str!("../static/experience.js"),
@@ -286,6 +305,8 @@ fn service_worker() -> Response {
         include_str!("../static/reports.js"),
         include_str!("../static/roadmap.js"),
         include_str!("../static/zh.js"),
+        include_str!("../static/cjk.js"),
+        include_str!("../static/ja.js"),
         include_str!("../static/style.css"),
         include_str!("../static/manifest.webmanifest"),
         include_str!("../static/icon.svg"),
@@ -500,8 +521,13 @@ async fn profiles_list(
             Some((exam, v))
         })
         .collect::<Vec<_>>();
-    // English first, then Chinese: the switcher lists them in this order.
-    profiles.sort_by_key(|(exam, _)| (exam.lang(), exam.as_str()));
+    // English, Chinese, then Japanese (LANGS order): the switcher lists them in this order.
+    profiles.sort_by_key(|(exam, _)| {
+        (
+            content::LANGS.iter().position(|l| *l == exam.lang()),
+            exam.as_str(),
+        )
+    });
     let profiles: Vec<Value> = profiles.into_iter().map(|(_, v)| v).collect();
     Ok(Json(
         json!({"active":active_exam(&c, id)?,"profiles":profiles}),
@@ -544,7 +570,11 @@ async fn profile_put(
                     && input.target * 2.0 == (input.target * 2.0).round()
             }
             Exam::Hsk => (1.0..=9.0).contains(&input.target) && input.target.fract() == 0.0,
+            Exam::Jlpt => (1.0..=5.0).contains(&input.target) && input.target.fract() == 0.0,
         };
+    if input.exam == Exam::Jlpt && !valid_target {
+        return Err(ApiError::bad_request("Mục tiêu JLPT là N1–N5"));
+    }
     if !valid_target || !(15..=240).contains(&input.daily_minutes) {
         return Err(ApiError::bad_request(
             "Mục tiêu: TOEIC 450–990 (bước 5), IELTS 5.0–8.5 (bước 0.5), HSK cấp 1–9; thời gian 15–240 phút/ngày",
@@ -557,9 +587,9 @@ async fn profile_put(
             return Err(ApiError::bad_request("Ngày thi không được ở quá khứ"));
         }
     }
-    // Each exam keeps its own estimates. HSK section scores depend on the level sat, so a
-    // new target level invalidates them.
-    let level_bound = input.exam == Exam::Hsk;
+    // Each exam keeps its own estimates. HSK and JLPT section scores depend on the level sat
+    // (JLPT 得点区分 differ between N1–N3 and N4–N5), so a new target level invalidates them.
+    let level_bound = matches!(input.exam, Exam::Hsk | Exam::Jlpt);
     let mut conn = state.db.conn();
     let tx = conn.transaction()?;
     tx.execute(
@@ -586,18 +616,59 @@ struct ExamQuery {
     exam: Exam,
 }
 
+#[derive(Deserialize)]
+struct CatalogQuery {
+    exam: Exam,
+    /// HSK only: count just this level (7 covers the shared 7–9 paper).
+    hsk_level: Option<u8>,
+    /// JLPT only: count just this N level (1..5).
+    jlpt_level: Option<u8>,
+}
+
+/// HSK 7–9 share one paper, so levels compare by band.
+fn hsk_band(level: u8) -> u8 {
+    level.min(7)
+}
+
+fn item_in_level(item: &content::Item, level: Option<u8>) -> bool {
+    level.is_none_or(|l| item.hsk_level.is_some_and(|h| hsk_band(h) == hsk_band(l)))
+}
+
+/// `jlpt_level` filter: 1..5 and only for JLPT, like `hsk_level` for HSK.
+fn check_jlpt_level(exam: Exam, level: Option<u8>) -> Result<(), ApiError> {
+    if level.is_some_and(|n| exam != Exam::Jlpt || !(1..=5).contains(&n)) {
+        return Err(ApiError::bad_request("jlpt_level 1–5, chỉ dùng cho JLPT"));
+    }
+    Ok(())
+}
+
 async fn catalog(
     State(state): State<AppState>,
     _user: CurrentUser,
-    Query(query): Query<ExamQuery>,
-) -> Json<Value> {
-    Json(
-        json!({"sections":content::SECTIONS.iter().filter(|s| s.exam == query.exam).map(|s| {
-        let items: Vec<_> = state.library.items_in(s.exam,Some(s.skill),Some(s.code)).collect();
+    Query(query): Query<CatalogQuery>,
+) -> Result<Json<Value>, ApiError> {
+    if query
+        .hsk_level
+        .is_some_and(|l| query.exam != Exam::Hsk || !(1..=9).contains(&l))
+    {
+        return Err(ApiError::bad_request("hsk_level 1–9, chỉ dùng cho HSK"));
+    }
+    check_jlpt_level(query.exam, query.jlpt_level)?;
+    let sections: Vec<Value> = content::SECTIONS.iter().filter(|s| s.exam == query.exam).map(|s| {
+        let items: Vec<_> = state.library.items_in(s.exam,Some(s.skill),Some(s.code)).filter(|it| item_in_level(it, query.hsk_level) && query.jlpt_level.is_none_or(|n| it.jlpt_level == Some(n))).collect();
         let tasks = state.library.tasks.iter().filter(|t| t.exam==s.exam && t.skill==s.skill && t.section==s.code).count();
-        json!({"skill":s.skill,"section":s.code,"name_vi":s.name_vi,"items":items.len(),"questions":items.iter().map(|it| it.questions.len()).sum::<usize>(),"tasks":tasks})
-    }).collect::<Vec<_>>() }),
-    )
+        let mut levels: std::collections::BTreeMap<u8, usize> = Default::default();
+        let mut qtypes: std::collections::BTreeSet<String> = Default::default();
+        for it in &items {
+            if let Some(l) = it.exam_level() {
+                *levels.entry(if it.exam == Exam::Hsk { hsk_band(l) } else { l }).or_default() += 1;
+            }
+            qtypes.extend(it.questions.iter().map(|q| serde_json::to_value(q.kind).ok().and_then(|v| v.as_str().map(String::from)).unwrap_or_default()));
+        }
+        json!({"skill":s.skill,"section":s.code,"name_vi":s.name_vi,"items":items.len(),"questions":items.iter().map(|it| it.questions.len()).sum::<usize>(),"tasks":tasks,
+            "practice":content::is_item_section(s.exam,s.skill,s.code),"levels":levels,"qtypes":qtypes})
+    }).collect();
+    Ok(Json(json!({"sections":sections})))
 }
 
 #[derive(Deserialize)]
@@ -609,6 +680,15 @@ struct PracticeInput {
     mode: Option<String>,
     #[serde(default)]
     item_id: Option<String>,
+    /// HSK only: practise exactly this level (7 = the shared 7–9 paper). Default: up to the target level.
+    #[serde(default)]
+    hsk_level: Option<u8>,
+    /// JLPT only: practise exactly this N level. Default: N levels no harder than the target.
+    #[serde(default)]
+    jlpt_level: Option<u8>,
+    /// Only items having a question of this type (judge, mcq, matching, gap, order, arrange…).
+    #[serde(default)]
+    qtype: Option<content::QType>,
 }
 
 async fn practice_start(
@@ -616,13 +696,22 @@ async fn practice_start(
     CurrentUser(user_id): CurrentUser,
     Json(input): Json<PracticeInput>,
 ) -> Result<Json<Value>, ApiError> {
-    if !matches!(input.skill, Skill::Listening | Skill::Reading)
+    let hsk_writing = input.exam == Exam::Hsk && input.skill == Skill::Writing;
+    if !(matches!(input.skill, Skill::Listening | Skill::Reading) || hsk_writing)
         || (input.mode.as_deref() != Some("mixed")
-            && content::section_info(input.exam, input.skill, &input.section).is_none()
+            && content::section_info(input.exam, input.skill, &input.section)
+                .is_none_or(|s| !content::is_item_section(s.exam, s.skill, s.code))
             && !(input.section == "topic" && input.item_id.is_some()))
     {
         return Err(ApiError::bad_request("Chọn section Nghe/Đọc hợp lệ"));
     }
+    if input
+        .hsk_level
+        .is_some_and(|l| input.exam != Exam::Hsk || !(1..=9).contains(&l))
+    {
+        return Err(ApiError::bad_request("hsk_level 1–9, chỉ dùng cho HSK"));
+    }
+    check_jlpt_level(input.exam, input.jlpt_level)?;
     if input
         .mode
         .as_deref()
@@ -673,6 +762,25 @@ async fn practice_start(
         let locked = crate::tests_api::locked_items(&conn, user_id)?;
         candidates.retain(|item| !locked.contains(&item.id));
     }
+    if input.exam == Exam::Hsk {
+        // Without an explicit level, stay at or below the target so a HSK 2 learner never gets HSK 6 text.
+        let cap = hsk_band(profile.target as u8);
+        match input.hsk_level {
+            Some(_) => candidates.retain(|it| item_in_level(it, input.hsk_level)),
+            None => candidates.retain(|it| it.hsk_level.is_none_or(|h| hsk_band(h) <= cap)),
+        }
+    }
+    if input.exam == Exam::Jlpt {
+        // N counts down, so "no harder than the target" compares ranks, never raw N.
+        let cap = crate::ja::rank(profile.target as u8);
+        match input.jlpt_level {
+            Some(n) => candidates.retain(|it| it.jlpt_level == Some(n)),
+            None => candidates.retain(|it| it.jlpt_level.is_none_or(|n| crate::ja::rank(n) <= cap)),
+        }
+    }
+    if let Some(kind) = input.qtype {
+        candidates.retain(|it| it.questions.iter().any(|q| q.kind == kind));
+    }
     candidates.shuffle(&mut rand::rng());
     let mut statement =
         conn.prepare("SELECT item_id,MAX(id) FROM answers WHERE user_id=?1 GROUP BY item_id")?;
@@ -690,6 +798,7 @@ async fn practice_start(
         Exam::Toeic => (profile.target / 200.).clamp(1., 5.),
         Exam::Ielts => (profile.target - 3.).clamp(1., 5.),
         Exam::Hsk => f64::from(crate::zh::blueprint::difficulty_band(profile.target as u8).1),
+        Exam::Jlpt => f64::from(crate::ja::validate::difficulty_band(profile.target as u8).1),
     };
     let rank = |item: &&content::Item| {
         let ability = item
@@ -697,7 +806,10 @@ async fn practice_start(
             .iter()
             .map(|q| {
                 mastery
-                    .get(&(item.section.clone(), q.skill_tag.clone()))
+                    .get(&(
+                        item.section.clone(),
+                        content::mastery_tag(item, &q.skill_tag),
+                    ))
                     .copied()
                     .unwrap_or(2.5)
             })
@@ -809,6 +921,14 @@ async fn practice_submit(
     }
     let mut correct = 0;
     let mut feedback = Vec::new();
+    let zh_readings =
+        (item.exam == Exam::Hsk).then(|| crate::zh::lookup::char_readings(&state.library));
+    let readings = |c: char| {
+        zh_readings
+            .as_ref()
+            .and_then(|m| m.get(&c).cloned())
+            .unwrap_or_default()
+    };
     if item.skill == Skill::Reading
         && item.section != "part5"
         && item.questions.iter().any(|q| {
@@ -848,13 +968,14 @@ async fn practice_submit(
                 params![user_id,item.id,question.id,response,db::after_days(1)])?;
         }
         if !item.foundation {
+            let tag = content::mastery_tag(item, &question.skill_tag);
             let rating: f64 = tx.query_row("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4",
-            params![user_id,item.exam.as_str(),item.section,question.skill_tag],|r| r.get(0)).optional()?.unwrap_or(2.5);
+            params![user_id,item.exam.as_str(),item.section,tag],|r| r.get(0)).optional()?.unwrap_or(2.5);
             let expected = 1.0 / (1.0 + (f64::from(item.level) - rating).exp());
             let next_rating = (rating + 0.4 * (f64::from(ok) - expected)).clamp(0.0, 5.0);
             tx.execute("INSERT INTO mastery(user_id,exam,section,skill_tag,rating,n,correct) VALUES(?1,?2,?3,?4,?5,1,?6)
             ON CONFLICT(user_id,exam,section,skill_tag) DO UPDATE SET n=n+1,correct=mastery.correct+excluded.correct,rating=excluded.rating",
-            params![user_id,item.exam.as_str(),item.section,question.skill_tag,next_rating,ok])?;
+            params![user_id,item.exam.as_str(),item.section,tag,next_rating,ok])?;
         }
         let selected = input.evidence.as_ref().and_then(|e| e.get(&question.id));
         let evidence_match = selected.map(|e| {
@@ -877,12 +998,24 @@ async fn practice_submit(
                 && passage.contains(&e)
                 && overlap * 2 >= canonical_words.len().max(1)
         });
-        feedback.push(json!({"id":question.id,"response":response,"correct":ok,"answer":question.answer_display(),"explanation_vi":question.explanation_vi,"evidence":question.evidence,"selected_evidence":selected,"evidence_match":evidence_match,"trap_vi":question.trap_vi,"skill_tag":question.skill_tag}));
+        let zh_detail = if ok || item.exam != Exam::Hsk {
+            None
+        } else {
+            question.zh_feedback(response, &readings)
+        };
+        let answer_option = question.answer_option();
+        feedback.push(json!({"zh":zh_detail,"answer_text":answer_option.as_ref().map(|o| &o.0),"answer_pinyin":answer_option.as_ref().and_then(|o| o.1.as_ref()),"id":question.id,"response":response,"correct":ok,"answer":question.answer_display(),"explanation_vi":question.explanation_vi,"evidence":question.evidence,"selected_evidence":selected,"evidence_match":evidence_match,"trap_vi":question.trap_vi,"skill_tag":question.skill_tag}));
     }
     let reading_wpm = (item.skill == Skill::Reading && seconds > 0).then(|| {
         item.passages
             .iter()
-            .map(|p| crate::learning::tokens(&p.text).len())
+            .map(|p| {
+                if item.exam == Exam::Jlpt {
+                    crate::ja::text::count_chars(&p.text)
+                } else {
+                    crate::learning::tokens(&p.text).len()
+                }
+            })
             .sum::<usize>() as f64
             * 60.0
             / seconds as f64
@@ -897,7 +1030,7 @@ async fn practice_submit(
             item.questions.len(),
         ))?
     };
-    let result = json!({"attempt_id":id,"correct":correct,"total":item.questions.len(),"score":score,"feedback":feedback,"reading_wpm":reading_wpm});
+    let result = json!({"attempt_id":id,"correct":correct,"total":item.questions.len(),"score":score,"feedback":feedback,"reading_wpm":reading_wpm,"reading_unit":if item.exam.lang()!="en" {"char"} else {"word"}});
     tx.execute("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3 WHERE id=?4 AND user_id=?5", params![item.questions.len() as i64,correct as i64,serde_json::to_string(&result)?,id,user_id])?;
     tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![user_id,db::today(),seconds.min(3600)])?;
     tx.commit()?;
@@ -1502,5 +1635,59 @@ mod tests {
             )
             .unwrap();
         assert_eq!(reset, (None, false));
+        // JLPT: integer N 1..5, its own profile; en ↔ zh ↔ ja switching keeps every row.
+        for target in [0.0, 3.5, 6.0] {
+            let (status, err) = call(
+                Method::PUT,
+                "/api/profile",
+                Some(json!({"exam":"jlpt","target":target,"daily_minutes":30})),
+            )
+            .await;
+            assert_eq!(
+                (status, err["error"].as_str()),
+                (StatusCode::BAD_REQUEST, Some("Mục tiêu JLPT là N1–N5"))
+            );
+        }
+        let (status, ja) = call(
+            Method::PUT,
+            "/api/profile",
+            Some(json!({"exam":"jlpt","target":3,"daily_minutes":30})),
+        )
+        .await;
+        assert_eq!((status, ja["lang"].as_str()), (StatusCode::OK, Some("ja")));
+        let (_, list) = call(Method::GET, "/api/profiles", None).await;
+        let langs: Vec<_> = list["profiles"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|p| p["lang"].as_str().unwrap())
+            .collect();
+        assert_eq!(langs, ["en", "zh", "ja"]);
+        assert_eq!(list["active"], "jlpt");
+        for exam in ["hsk", "toeic", "jlpt"] {
+            let (status, active) = call(
+                Method::POST,
+                "/api/profile/active",
+                Some(json!({ "exam": exam })),
+            )
+            .await;
+            assert_eq!(
+                (status, active["exam"].as_str()),
+                (StatusCode::OK, Some(exam))
+            );
+        }
+        let kept: i64 = db
+            .conn()
+            .query_row(
+                "SELECT COUNT(*) FROM exam_profiles WHERE user_id=1 AND (exam<>'toeic' OR est_listening=300)",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(kept, 3);
+        assert_eq!(
+            call(Method::GET, "/api/plan", None).await.0,
+            StatusCode::BAD_REQUEST
+        );
     }
 }

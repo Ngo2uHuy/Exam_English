@@ -1,0 +1,59 @@
+{
+  "note": "Bản thô nằm ở local/ja-sources/ (gitignore). Chạy: node scripts/ja/extract_sources.cjs --fetch --pin để tải và ghim sha256.",
+  "files": [
+    {
+      "id": "waller-license",
+      "path": "waller/LICENSE",
+      "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/LICENSE",
+      "license": "MIT (c) 2026 Bluskyo (mã của bản chép)",
+      "sha256": "afe1568b466e7dc6db6bfcd76cd2418b12e6e9ea35322f6d44074156b4e65e55"
+    },
+    {
+      "id": "waller-readme",
+      "path": "waller/README.md",
+      "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/README.md",
+      "license": "Ghi nguồn dữ liệu: tanos.co.uk/jlpt, Creative Commons BY, Jonathan Waller",
+      "sha256": "436568f97b7e0eac1711efd68764bd0128148733af51966f495a1e78c4eef838"
+    },
+    {
+      "id": "waller-vocab-n5",
+      "path": "waller/data/vocab/parsedData/n5_vocab_cleaned.csv",
+      "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/data/vocab/parsedData/n5_vocab_cleaned.csv",
+      "license": "CC BY (Jonathan Waller, tanos.co.uk/jlpt), chép bởi Bluskyo/JLPT_Vocabulary",
+      "version": "commit 4358f93 (2026-07-15)",
+      "sha256": "bf8590ae8d34110e3d7191b478107de482393d5373fb0367fe8f9b046cf6e2a8"
+    },
+    {
+      "id": "waller-vocab-n4",
+      "path": "waller/data/vocab/parsedData/n4_vocab_cleaned.csv",
+      "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/data/vocab/parsedData/n4_vocab_cleaned.csv",
+      "license": "CC BY (Jonathan Waller, tanos.co.uk/jlpt), chép bởi Bluskyo/JLPT_Vocabulary",
+      "version": "commit 4358f93 (2026-07-15)",
+      "sha256": "c0c96e4a048e2619855effbfe8a42c09a7dcb8e79cffa843c971958fba7fd282"
+    },
+    {
+      "id": "waller-kanji-n5",
+      "path": "waller/data/kanji/parsedData/n5_kanji.csv",
+      "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/data/kanji/parsedData/n5_kanji.csv",
+      "license": "CC BY (Jonathan Waller, tanos.co.uk/jlpt), chép bởi Bluskyo/JLPT_Vocabulary",
+      "version": "commit 4358f93 (2026-07-15)",
+      "sha256": "eb0b1f3c077f62b325a096562461bae6c5d4fb21015637210a3a3ef91713e651"
+    },
+    {
+      "id": "waller-kanji-n4",
+      "path": "waller/data/kanji/parsedData/n4_kanji.csv",
+      "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/data/kanji/parsedData/n4_kanji.csv",
+      "license": "CC BY (Jonathan Waller, tanos.co.uk/jlpt), chép bởi Bluskyo/JLPT_Vocabulary",
+      "version": "commit 4358f93 (2026-07-15)",
+      "sha256": "42a8993084e741d6885147f181a886a5e2d515e137a8433cbf2820f8c5086a1c"
+    },
+    {
+      "id": "unihan",
+      "path": "unihan/Unihan.zip",
+      "url": "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip",
+      "license": "Unicode License v3 (https://www.unicode.org/license.txt)",
+      "version": "Unicode 18.0.0",
+      "sha256": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e"
+    }
+  ]
+}

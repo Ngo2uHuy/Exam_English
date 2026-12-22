@@ -26,8 +26,15 @@ use tokio::{
 };
 
 const MAX_AUDIO: usize = 32 * 1024 * 1024;
+const ZH_VOICES: [&str; 6] = ["vivian", "serena", "uncle_fu", "eric", "aiden", "ryan"];
 const VOICES: [&str; 10] = ["M1", "M2", "M3", "M4", "M5", "F1", "F2", "F3", "F4", "F5"];
 struct Assets {
+    runtime: PathBuf,
+    model: PathBuf,
+    stamp: String,
+}
+/// Chinese engine: opt-in only (`ZH_LOCAL_TTS=1`) because Qwen3-TTS is slow on CPU and needs ~3 GB RAM.
+struct ZhAssets {
     runtime: PathBuf,
     model: PathBuf,
     stamp: String,
@@ -39,6 +46,10 @@ struct Engine {
 }
 pub struct Speech {
     assets: Option<Assets>,
+    zh: Option<ZhAssets>,
+    /// Japanese through Supertonic `language:"ja"`: opt-in (`JA_LOCAL_TTS=1`) until the
+    /// listening gate (JAPANESE_PLAN.md §4) passes; the browser ja-JP voice is the default.
+    ja: bool,
     cache: PathBuf,
     client: reqwest::Client,
     engine: Mutex<Option<Engine>>,
@@ -120,8 +131,33 @@ impl Speech {
         } else {
             None
         };
+        let zh_model = std::env::var_os("ZH_TTS_MODEL")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| {
+                models.join("native_tts/Qwen3TTS/qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf")
+            });
+        let zh = if std::env::var("ZH_LOCAL_TTS").as_deref() == Ok("1")
+            && runtime.is_file()
+            && zh_model.is_file()
+        {
+            let metadata = std::fs::metadata(&zh_model)?;
+            let modified = metadata
+                .modified()?
+                .duration_since(SystemTime::UNIX_EPOCH)?
+                .as_nanos();
+            Some(ZhAssets {
+                runtime: runtime.canonicalize()?,
+                model: zh_model.canonicalize()?,
+                stamp: format!("qwen3tts-zh-v1:{}:{modified}", metadata.len()),
+            })
+        } else {
+            None
+        };
+        let ja = std::env::var("JA_LOCAL_TTS").as_deref() == Ok("1") && assets.is_some();
         Ok(Self {
             assets,
+            zh,
+            ja,
             cache: std::env::var_os("TTS_CACHE_DIR")
                 .map(PathBuf::from)
                 .unwrap_or_else(|| PathBuf::from("local/tts")),
@@ -142,12 +178,24 @@ impl Speech {
             return Ok(e.port);
         }
         *slot = None;
-        let assets = self.assets.as_ref().ok_or_else(|| {
-            ApiError(
-                StatusCode::SERVICE_UNAVAILABLE,
-                "Chưa tìm thấy model Supertonic-3 trong kho SuperMOOO".into(),
-            )
-        })?;
+        let runtime = self
+            .assets
+            .as_ref()
+            .map(|a| &a.runtime)
+            .or_else(|| self.zh.as_ref().map(|z| &z.runtime))
+            .ok_or_else(|| {
+                ApiError(
+                    StatusCode::SERVICE_UNAVAILABLE,
+                    "Chưa tìm thấy model Supertonic-3 trong kho SuperMOOO".into(),
+                )
+            })?;
+        let mut models = Vec::new();
+        if let Some(a) = &self.assets {
+            models.push(json!({"id":"supertonic","family":"supertonic","path":a.model,"task":"tts","mode":"offline","session_options":{}}));
+        }
+        if let Some(z) = &self.zh {
+            models.push(json!({"id":"qwen3tts","family":"qwen3_tts","path":z.model,"task":"tts","mode":"offline","session_options":{}}));
+        }
         tokio::fs::create_dir_all(&self.cache)
             .await
             .map_err(ApiError::internal)?;
@@ -160,18 +208,18 @@ impl Speech {
             .join(format!("runtime-{}-{port}.json", std::process::id()));
         let threads =
             std::thread::available_parallelism().map_or(2, |n| n.get().div_ceil(2).clamp(1, 4));
-        tokio::fs::write(&config,json!({"host":"127.0.0.1","port":port,"backend":"cpu","threads":threads,"lazy_load":true,"max_loaded_models":1,"idle_unload_ms":120000,"log_request_body":false,"max_request_body_bytes":65536,"busy_timeout_ms":180000,"ui":false,"models":[{"id":"supertonic","family":"supertonic","path":assets.model,"task":"tts","mode":"offline","session_options":{}}]}).to_string()).await.map_err(ApiError::internal)?;
+        tokio::fs::write(&config,json!({"host":"127.0.0.1","port":port,"backend":"cpu","threads":threads,"lazy_load":true,"max_loaded_models":1,"idle_unload_ms":120000,"log_request_body":false,"max_request_body_bytes":65536,"busy_timeout_ms":180000,"ui":false,"models":models}).to_string()).await.map_err(ApiError::internal)?;
         let log = std::fs::OpenOptions::new()
             .create(true)
             .append(true)
             .open(self.cache.join("runtime.log"))
             .map_err(ApiError::internal)?;
-        let mut command = Command::new(&assets.runtime);
+        let mut command = Command::new(runtime);
         command
             .arg("--config")
             .arg(config.canonicalize().map_err(ApiError::internal)?)
             .arg("--no-ui")
-            .current_dir(assets.runtime.parent().unwrap())
+            .current_dir(runtime.parent().unwrap())
             .stdin(Stdio::null())
             .stdout(log.try_clone().map_err(ApiError::internal)?)
             .stderr(log)
@@ -225,39 +273,63 @@ impl Speech {
         ))
     }
     async fn synthesize(&self, user: i64, input: Input) -> Result<String, ApiError> {
-        let assets = self.assets.as_ref().ok_or_else(|| {
+        let (zh, ja) = match input.lang.as_deref() {
+            None | Some("en") => (false, false),
+            Some("zh") => (true, false),
+            Some("ja") => (false, true),
+            Some(_) => return Err(ApiError::bad_request("lang cần là en, zh hoặc ja")),
+        };
+        let stamp = if zh {
+            self.zh.as_ref().map(|z| z.stamp.as_str())
+        } else if ja && !self.ja {
+            None
+        } else {
+            self.assets.as_ref().map(|a| a.stamp.as_str())
+        }
+        .ok_or_else(|| {
             ApiError(
                 StatusCode::SERVICE_UNAVAILABLE,
-                "Model đọc local chưa được cấu hình".into(),
+                "Chưa có giọng đọc local cho ngôn ngữ này; dùng giọng trình duyệt".into(),
             )
         })?;
-        if input.lang.as_deref().is_some_and(|l| l != "en") {
-            return Err(ApiError(
-                StatusCode::SERVICE_UNAVAILABLE,
-                "Chưa có giọng đọc local cho ngôn ngữ này; dùng giọng trình duyệt".into(),
-            ));
-        }
         let text = input.text.trim();
+        // Qwen3-TTS runs ~2x slower than real time on CPU; short lines keep one request under the timeout.
+        let max_chars = if zh || ja { 200 } else { 4000 };
         if text.is_empty()
             || text.len() > 8000
-            || text.chars().count() > 4000
+            || text.chars().count() > max_chars
             || text.chars().any(|c| c.is_control() && !c.is_whitespace())
         {
             return Err(ApiError::bad_request(
-                "Lời đọc cần 1–4000 ký tự, tối đa 8000 byte",
+                "Lời đọc cần 1–4000 ký tự (tiếng Trung/Nhật tối đa 200), tối đa 8000 byte",
             ));
         }
+        let female = input.gender.as_deref() == Some("female");
         let voice = input.voice_id.unwrap_or_else(|| {
-            if input.gender.as_deref() == Some("female") {
-                "F1".into()
-            } else {
-                "M1".into()
+            match (zh, female) {
+                (true, true) => "vivian",
+                (true, false) => "uncle_fu",
+                (false, true) => "F1",
+                (false, false) => "M1",
             }
+            .into()
         });
-        if !VOICES.contains(&voice.as_str()) {
-            return Err(ApiError::bad_request("Giọng local cần M1–M5 hoặc F1–F5"));
+        if !(if zh { &ZH_VOICES[..] } else { &VOICES[..] }).contains(&voice.as_str()) {
+            return Err(ApiError::bad_request(if zh {
+                "Giọng tiếng Trung cần vivian, serena, uncle_fu, eric, aiden hoặc ryan"
+            } else {
+                "Giọng local cần M1–M5 hoặc F1–F5"
+            }));
         }
-        let id: String = Sha256::digest(format!("{}\0{user}\0{voice}\0{text}", assets.stamp))
+        // Japanese shares the Supertonic stamp with English, so its key also carries the
+        // language ("OK", "123" must not return English audio). English keeps the old key
+        // so its cache survives.
+        let key = if ja {
+            format!("{stamp}\0{user}\0ja\0{voice}\0{text}")
+        } else {
+            format!("{stamp}\0{user}\0{voice}\0{text}")
+        };
+        let id: String = Sha256::digest(key)
             .iter()
             .map(|b| format!("{b:02x}"))
             .collect();
@@ -277,7 +349,17 @@ impl Speech {
             return Ok(id);
         }
         let port = self.ensure_engine(&mut engine).await?;
-        let response=self.client.post(format!("http://127.0.0.1:{port}/v1/audio/speech")).json(&json!({"model":"supertonic","input":text,"response_format":"wav","language":"en","options":{"voice_id":voice}})).send().await;
+        let body = if zh {
+            json!({"model":"qwen3tts","input":text,"response_format":"wav","language":"zh","options":{"voice_id":voice,"language":"zh","do_sample":false,"max_tokens":(text.chars().count() * 12 + 60).min(1500)}})
+        } else {
+            json!({"model":"supertonic","input":text,"response_format":"wav","language":if ja {"ja"} else {"en"},"options":{"voice_id":voice}})
+        };
+        let response = self
+            .client
+            .post(format!("http://127.0.0.1:{port}/v1/audio/speech"))
+            .json(&body)
+            .send()
+            .await;
         let mut response = match response {
             Ok(r) if r.status().is_success() => r,
             _ => return Err(ApiError(
@@ -327,7 +409,7 @@ struct Input {
     text: String,
     voice_id: Option<String>,
     gender: Option<String>,
-    /// `en` (default) | `zh`. Only English has a local engine until Đợt 1D.
+    /// `en` (default) | `zh` (needs `ZH_LOCAL_TTS=1`) | `ja` (needs `JA_LOCAL_TTS=1`).
     #[serde(default)]
     lang: Option<String>,
 }
@@ -339,7 +421,7 @@ pub fn routes() -> Router<AppState> {
 }
 async fn status(State(s): State<AppState>, _: CurrentUser) -> Json<Value> {
     Json(
-        json!({"engine":if s.speech.assets.is_some(){"supertonic3"}else{"browser"},"available":s.speech.assets.is_some(),"model":"Supertonic-3","voices":VOICES,"local":s.speech.assets.is_some(),"langs":{"en":s.speech.assets.is_some(),"zh":false},"note_vi":"Model local đọc tiếng Anh; giọng nam/nữ có sẵn, không bảo đảm tái tạo accent của metadata bài học. Tạo lần đầu có thể cần chờ; các lần sau dùng cache."}),
+        json!({"engine":if s.speech.assets.is_some(){"supertonic3"}else{"browser"},"available":s.speech.assets.is_some(),"model":"Supertonic-3","voices":VOICES,"local":s.speech.assets.is_some(),"langs":{"en":s.speech.assets.is_some(),"zh":s.speech.zh.is_some(),"ja":s.speech.ja},"zh_voices":ZH_VOICES,"note_vi":"Model local đọc tiếng Anh; giọng nam/nữ có sẵn, không bảo đảm tái tạo accent của metadata bài học. Tạo lần đầu có thể cần chờ; các lần sau dùng cache."}),
     )
 }
 async fn synthesize(
@@ -347,9 +429,14 @@ async fn synthesize(
     CurrentUser(u): CurrentUser,
     Json(input): Json<Input>,
 ) -> Result<Json<Value>, ApiError> {
+    let engine = if input.lang.as_deref() == Some("zh") {
+        "qwen3tts"
+    } else {
+        "supertonic3"
+    };
     let id = s.speech.synthesize(u, input).await?;
     Ok(Json(
-        json!({"url":format!("/api/speech/{id}"),"engine":"supertonic3"}),
+        json!({"url":format!("/api/speech/{id}"),"engine":engine}),
     ))
 }
 async fn audio(

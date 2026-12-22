@@ -1,0 +1,304 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-a-r-passage-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Thông báo họp",
+      "topic": "school",
+      "passages": [
+        {
+          "text": "同学们，明天下午三点在二号教室开会。请大家不要迟到，也不要忘记带笔记本。如果有事不能来，请先给张老师打电话。",
+          "pinyin": "Tóngxuémen, míngtiān xiàwǔ sān diǎn zài èr hào jiàoshì kāihuì. Qǐng dàjiā búyào chídào, yě búyào wàngjì dài bǐjìběn. Rúguǒ yǒu shì bù néng lái, qǐng xiān gěi Zhāng lǎoshī dǎdiànhuà."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "明天下午在哪儿开会？",
+          "prompt_pinyin": "Míngtiān xiàwǔ zài nǎr kāihuì?",
+          "options": [
+            "图书馆",
+            "办公室",
+            "二号教室"
+          ],
+          "options_pinyin": [
+            "túshūguǎn",
+            "bàngōngshì",
+            "èr hào jiàoshì"
+          ],
+          "answer": "C",
+          "explanation_vi": "通知说在二号教室开会。",
+          "evidence": "明天下午三点在二号教室开会",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "不能来的人应该怎么做？",
+          "prompt_pinyin": "Bù néng lái de rén yīnggāi zěnme zuò?",
+          "options": [
+            "给张老师打电话",
+            "写一封信",
+            "请朋友来"
+          ],
+          "options_pinyin": [
+            "gěi Zhāng lǎoshī dǎdiànhuà",
+            "xiě yì fēng xìn",
+            "qǐng péngyou lái"
+          ],
+          "answer": "A",
+          "explanation_vi": "通知说有事不能来，请先给张老师打电话。",
+          "evidence": "请先给张老师打电话",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-r-passage-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Người thích vận động",
+      "topic": "hobby",
+      "passages": [
+        {
+          "text": "我的朋友小明喜欢运动。他每天早上六点起床，先去跑步，然后吃早饭。周末他常常和朋友一起去踢足球。他说运动让他的身体更好，也让他每天都很高兴。",
+          "pinyin": "Wǒ de péngyou Xiǎomíng xǐhuan yùndòng. Tā měi tiān zǎoshang liù diǎn qǐchuáng, xiān qù pǎobù, ránhòu chī zǎofàn. Zhōumò tā chángcháng hé péngyou yìqǐ qù tī zúqiú. Tā shuō yùndòng ràng tā de shēntǐ gèng hǎo, yě ràng tā měi tiān dōu hěn gāoxìng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小明起床以后先做什么？",
+          "prompt_pinyin": "Xiǎomíng qǐchuáng yǐhòu xiān zuò shénme?",
+          "options": [
+            "吃早饭",
+            "跑步",
+            "踢足球"
+          ],
+          "options_pinyin": [
+            "chī zǎofàn",
+            "pǎobù",
+            "tī zúqiú"
+          ],
+          "answer": "B",
+          "explanation_vi": "短文说他起床后“先去跑步，然后吃早饭”。",
+          "evidence": "先去跑步，然后吃早饭",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "运动让小明怎么样？",
+          "prompt_pinyin": "Yùndòng ràng Xiǎomíng zěnmeyàng?",
+          "options": [
+            "身体更好，也更高兴",
+            "成绩更好",
+            "朋友更多"
+          ],
+          "options_pinyin": [
+            "shēntǐ gèng hǎo, yě gèng gāoxìng",
+            "chéngjì gèng hǎo",
+            "péngyou gèng duō"
+          ],
+          "answer": "A",
+          "explanation_vi": "他说运动让他身体更好，也让他每天都很高兴。",
+          "evidence": "运动让他的身体更好，也让他每天都很高兴",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-r-passage-3",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Tờ giấy nhắn",
+      "topic": "family",
+      "passages": [
+        {
+          "text": "小红：我今天晚上要和朋友吃饭，七点回来。冰箱里有面条儿和鸡蛋，你先吃饭，不用等我。妈妈",
+          "pinyin": "Xiǎohóng: wǒ jīntiān wǎnshang yào hé péngyou chī fàn, qī diǎn huílái. Bīngxiāng lǐ yǒu miàntiáor hé jīdàn, nǐ xiān chī fàn, búyòng děng wǒ. Māma"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "妈妈今天晚上要做什么？",
+          "prompt_pinyin": "Māma jīntiān wǎnshang yào zuò shénme?",
+          "options": [
+            "去图书馆学习",
+            "在家做饭",
+            "和朋友吃饭"
+          ],
+          "options_pinyin": [
+            "qù túshūguǎn xuéxí",
+            "zài jiā zuòfàn",
+            "hé péngyou chī fàn"
+          ],
+          "answer": "C",
+          "explanation_vi": "纸条上写“我今天晚上要和朋友吃饭”。",
+          "evidence": "我今天晚上要和朋友吃饭",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "小红晚上应该怎么做？",
+          "prompt_pinyin": "Xiǎohóng wǎnshang yīnggāi zěnme zuò?",
+          "options": [
+            "等妈妈回来再吃",
+            "自己先吃饭",
+            "去饭店找妈妈"
+          ],
+          "options_pinyin": [
+            "děng māma huílái zài chī",
+            "zìjǐ xiān chī fàn",
+            "qù fàndiàn zhǎo māma"
+          ],
+          "answer": "B",
+          "explanation_vi": "妈妈写“你先吃饭，不用等我”。",
+          "evidence": "你先吃饭，不用等我",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-r-passage-4",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Mùa đông phương Bắc",
+      "topic": "weather",
+      "passages": [
+        {
+          "text": "我在北方上学，那里的冬天很冷，常常下雪。可是教室里有空调，一点儿也不冷。我和同学们喜欢在下雪的时候去公园玩，大家一起照相，非常开心。",
+          "pinyin": "Wǒ zài běifāng shàngxué, nàlǐ de dōngtiān hěn lěng, chángcháng xià xuě. Kěshì jiàoshì lǐ yǒu kōngtiáo, yìdiǎnr yě bù lěng. Wǒ hé tóngxuémen xǐhuan zài xià xuě de shíhou qù gōngyuán wán, dàjiā yìqǐ zhàoxiàng, fēicháng kāixīn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "那里的冬天怎么样？",
+          "prompt_pinyin": "Nàlǐ de dōngtiān zěnmeyàng?",
+          "options": [
+            "很热",
+            "很冷，常常下雪",
+            "常常下雨"
+          ],
+          "options_pinyin": [
+            "hěn rè",
+            "hěn lěng, chángcháng xià xuě",
+            "chángcháng xiàyǔ"
+          ],
+          "answer": "B",
+          "explanation_vi": "短文说那里的冬天很冷，常常下雪。",
+          "evidence": "那里的冬天很冷，常常下雪",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "教室里为什么不冷？",
+          "prompt_pinyin": "Jiàoshì lǐ wèishénme bù lěng?",
+          "options": [
+            "因为有空调",
+            "因为有太阳",
+            "因为人很多"
+          ],
+          "options_pinyin": [
+            "yīnwèi yǒu kōngtiáo",
+            "yīnwèi yǒu tàiyáng",
+            "yīnwèi rén hěn duō"
+          ],
+          "answer": "A",
+          "explanation_vi": "短文说教室里有空调，一点儿也不冷。",
+          "evidence": "教室里有空调，一点儿也不冷",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-r-passage-5",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Mua áo sơ mi",
+      "topic": "shopping",
+      "passages": [
+        {
+          "text": "昨天我去商场买了一件衬衫，一百二十块。回家以后，妈妈说太贵了。我说，这件衬衫很好看，而且比别的店便宜三十块。妈妈听了也笑了。",
+          "pinyin": "Zuótiān wǒ qù shāngchǎng mǎi le yí jiàn chènshān, yì bǎi èr shí kuài. Huí jiā yǐhòu, māma shuō tài guì le. Wǒ shuō, zhè jiàn chènshān hěn hǎokàn, érqiě bǐ biéde diàn piányi sān shí kuài. Māma tīng le yě xiào le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "衬衫多少钱？",
+          "prompt_pinyin": "Chènshān duōshao qián?",
+          "options": [
+            "一百五十块",
+            "九十块",
+            "一百二十块"
+          ],
+          "options_pinyin": [
+            "yì bǎi wǔ shí kuài",
+            "jiǔ shí kuài",
+            "yì bǎi èr shí kuài"
+          ],
+          "answer": "C",
+          "explanation_vi": "短文第一句说衬衫一百二十块。",
+          "evidence": "一百二十块",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "别的店的这件衬衫多少钱？",
+          "prompt_pinyin": "Biéde diàn de zhè jiàn chènshān duōshao qián?",
+          "options": [
+            "一百块",
+            "一百二十块",
+            "一百五十块"
+          ],
+          "options_pinyin": [
+            "yì bǎi kuài",
+            "yì bǎi èr shí kuài",
+            "yì bǎi wǔ shí kuài"
+          ],
+          "answer": "C",
+          "explanation_vi": "这家店比别的店便宜三十块，所以别的店是一百五十块。",
+          "evidence": "比别的店便宜三十块",
+          "skill_tag": "inference"
+        }
+      ]
+    }
+  ]
+}

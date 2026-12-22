@@ -1,8 +1,9 @@
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
-    content::{self, Exam, Item, Skill},
+    content::{self, Exam, Item, Skill, Task},
     db, scoring,
+    zh::blueprint::{self, Part},
 };
 use axum::{
     Json, Router,
@@ -81,38 +82,37 @@ fn select_exact<'a>(items: &[&'a Item], target: usize) -> Option<Vec<&'a Item>> 
         .as_ref()
         .map(|ids| ids.iter().map(|&i| items[i]).collect())
 }
-fn select_items<'a>(s: &'a AppState, i: &Start) -> Result<Vec<&'a Item>, ApiError> {
+/// HSK content level of an item or task; 7–9 share band 7.
+fn hsk_band(level: Option<u8>) -> Option<u8> {
+    level.map(|l| l.min(7))
+}
+fn select_items<'a>(
+    s: &'a AppState,
+    i: &Start,
+    hsk: Option<u8>,
+) -> Result<Vec<&'a Item>, ApiError> {
     if i.skill == Skill::General {
-        let mut items = select_items(
-            s,
-            &Start {
+        let mut items = vec![];
+        for skill in [Skill::Listening, Skill::Reading] {
+            let part = Start {
                 exam: i.exam,
-                skill: Skill::Listening,
+                skill,
                 mode: i.mode.clone(),
-            },
-        )?;
-        items.extend(select_items(
-            s,
-            &Start {
-                exam: i.exam,
-                skill: Skill::Reading,
-                mode: i.mode.clone(),
-            },
-        )?);
+            };
+            items.extend(select_items(s, &part, hsk)?);
+        }
         return Ok(items);
     }
     let mut available: Vec<_> = s
         .library
         .items_in(i.exam, Some(i.skill), None)
         .filter(|item| !item.id.starts_with("extensive-"))
+        .filter(|item| hsk.is_none() || hsk_band(item.hsk_level) == hsk)
         .collect();
     available.shuffle(&mut rand::rng());
     if i.mode == "full" {
         if i.exam == Exam::Hsk {
-            return Err(ApiError(
-                StatusCode::CONFLICT,
-                "Đề full HSK chờ blueprint đã đối chiếu đề mẫu (Đợt 4)".into(),
-            ));
+            return Err(ApiError::internal("HSK full mocks follow the blueprint"));
         }
         if i.exam == Exam::Ielts {
             let required = if i.skill == Skill::Listening {
@@ -218,11 +218,21 @@ async fn start(
     CurrentUser(u): CurrentUser,
     Json(i): Json<Start>,
 ) -> Result<Json<Value>, ApiError> {
-    if !matches!(i.skill, Skill::Listening | Skill::Reading | Skill::General)
-        || !["mini", "full", "diagnostic"].contains(&i.mode.as_str())
-    {
+    let skill_ok = match (i.exam, i.skill) {
+        (_, Skill::Listening | Skill::Reading | Skill::General) => true,
+        (Exam::Hsk, Skill::Writing) => true,
+        // HSKK is only sat as a whole paper.
+        (Exam::Hsk, Skill::Speaking) => i.mode == "full",
+        _ => false,
+    };
+    // JLPT papers are built per level from ja::blueprint (J3); until then the English builder
+    // and its durations must not serve a JLPT mock.
+    if i.exam == Exam::Jlpt {
+        return Err(ApiError::bad_request("Thi thử JLPT chưa có"));
+    }
+    if !skill_ok || !["mini", "full", "diagnostic"].contains(&i.mode.as_str()) {
         return Err(ApiError::bad_request(
-            "Mode mini/full/diagnostic và kỹ năng listening/reading",
+            "Mode mini/full/diagnostic và kỹ năng listening/reading (HSK thêm writing; speaking = thi thử HSKK full)",
         ));
     }
     let profile: Option<(String, f64)> =
@@ -236,32 +246,20 @@ async fn start(
     let Some((exam, target)) = profile.filter(|(exam, _)| exam == i.exam.as_str()) else {
         return Err(ApiError::bad_request("Lưu hồ sơ đúng kỳ thi trước"));
     };
-    // Item selection below is TOEIC/IELTS-shaped and ignores hsk_level; Đợt 4 builds HSK papers.
-    if exam == Exam::Hsk.as_str() {
-        return Err(ApiError::bad_request(
-            "Thi thử và chẩn đoán HSK sẽ có khi blueprint đề được đối chiếu (Đợt 4)",
-        ));
-    }
-    let paper = crate::zh::blueprint::paper(target as u8);
-    let mut items = select_items(&s, &i)?;
-    items.sort_by_key(|it| exam_order(it));
-    let duration = match (i.exam, i.skill, i.mode.as_str()) {
-        (_, Skill::General, "diagnostic") => 1800,
-        (_, Skill::General, "mini") => 2400,
-        (Exam::Toeic, Skill::General, _) => 7200,
-        (Exam::Ielts, Skill::General, _) => 6000,
-        (Exam::Hsk, Skill::General, _) => i64::from(paper.listening_min + paper.reading_min) * 60,
-        (_, _, "diagnostic") => 1800,
-        (_, _, "mini") => 1200,
-        (Exam::Toeic, Skill::Listening, _) => 2700,
-        (Exam::Toeic, _, _) => 4500,
-        (Exam::Ielts, Skill::Listening, _) => 2400,
-        (Exam::Ielts, _, _) => 3600,
-        (Exam::Hsk, Skill::Listening, _) => i64::from(paper.listening_min) * 60,
-        (Exam::Hsk, _, _) => i64::from(paper.reading_min) * 60,
+    let built = if exam == Exam::Hsk.as_str() {
+        build_hsk(&s, u, &i, crate::reports::hsk_level(target))?
+    } else {
+        let mut items = select_items(&s, &i, None)?;
+        items.sort_by_key(|it| exam_order(it));
+        Built {
+            items,
+            tasks: vec![],
+            paper: None,
+            duration: en_duration(i.exam, i.skill, &i.mode),
+        }
     };
-    let deadline = chrono::Utc::now().timestamp() + duration;
-    let ids: Vec<_> = items.iter().map(|x| x.id.clone()).collect();
+    let deadline = chrono::Utc::now().timestamp() + built.duration;
+    let ids: Vec<_> = built.items.iter().map(|x| x.id.clone()).collect();
     let kind = if i.mode == "diagnostic" {
         "diagnostic".into()
     } else {
@@ -269,10 +267,285 @@ async fn start(
     };
     let id = {
         let c = s.db.conn();
-        c.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,items_json,duration_sec,deadline) VALUES(?1,?2,?3,?4,'mixed',?5,?6,?7)",params![u,kind,i.exam.as_str(),i.skill.as_str(),json!(ids).to_string(),duration,deadline])?;
+        c.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,items_json,duration_sec,deadline,tasks_json,paper_json) VALUES(?1,?2,?3,?4,'mixed',?5,?6,?7,?8,?9)",params![u,kind,i.exam.as_str(),i.skill.as_str(),json!(ids).to_string(),built.duration,deadline,json!(built.tasks).to_string(),built.paper.map(|p|p.to_string())])?;
         c.last_insert_rowid()
     };
     view(&s, u, id)
+}
+fn en_duration(exam: Exam, skill: Skill, mode: &str) -> i64 {
+    let toeic = exam == Exam::Toeic;
+    match (skill, mode) {
+        (Skill::General, "diagnostic") => 1800,
+        (Skill::General, "mini") => 2400,
+        (Skill::General, _) if toeic => 7200,
+        (Skill::General, _) => 6000,
+        (_, "diagnostic") => 1800,
+        (_, "mini") => 1200,
+        (Skill::Listening, _) if toeic => 2700,
+        (_, _) if toeic => 4500,
+        (Skill::Listening, _) => 2400,
+        _ => 3600,
+    }
+}
+struct Built<'a> {
+    items: Vec<&'a Item>,
+    tasks: Vec<String>,
+    /// HSK only: `{hsk_level, kind: hsk|hskk, parts:[{skill,no,label_vi,sections,count,ids,substituted}]}`.
+    paper: Option<Value>,
+    duration: i64,
+}
+fn conflict(msg: String) -> ApiError {
+    ApiError(StatusCode::CONFLICT, msg)
+}
+/// Tasks of one blueprint part at the paper's level. Tasks whose samples the learner has not
+/// opened come first; a diagnostic takes only those so the estimate stays blind.
+fn pick_tasks(
+    s: &AppState,
+    seen: &std::collections::HashSet<String>,
+    part: &Part,
+    level: u8,
+    used: &[String],
+    blind: bool,
+) -> Option<(Vec<String>, bool)> {
+    for (codes, substituted) in [(part.sections, false), (part.fallback, true)] {
+        let mut found: Vec<&Task> = s
+            .library
+            .tasks
+            .iter()
+            .filter(|t| {
+                t.exam == Exam::Hsk
+                    && !t.foundation
+                    && t.skill == part.skill
+                    && codes.contains(&t.section.as_str())
+                    && hsk_band(t.hsk_level) == Some(level)
+                    && (!part.prep || t.prep_seconds.is_some())
+                    && !used.contains(&t.id)
+                    && !(blind && seen.contains(&t.id))
+            })
+            .collect();
+        found.shuffle(&mut rand::rng());
+        found.sort_by_key(|t| seen.contains(&t.id));
+        if found.len() >= part.count {
+            return Some((
+                found[..part.count].iter().map(|t| t.id.clone()).collect(),
+                substituted,
+            ));
+        }
+    }
+    None
+}
+/// Fills every item part of a paper from one `test_id` set: each part takes whole items of
+/// its section(s) summing to exactly its question count, in paper order. Returns the set
+/// closest to complete as the reason when none fits.
+fn assemble_paper<'a>(
+    parts: &[&'static Part],
+    pool: &[&'a Item],
+    groups: &[String],
+) -> Result<Vec<(&'static Part, Vec<&'a Item>)>, String> {
+    if parts.iter().all(|p| p.task) {
+        return Ok(vec![]);
+    }
+    let mut best: Option<(usize, String)> = None;
+    for group in groups {
+        let mut left: Vec<&Item> = pool
+            .iter()
+            .copied()
+            .filter(|it| it.test_id.as_deref() == Some(group))
+            .collect();
+        left.shuffle(&mut rand::rng());
+        let (mut picked, mut missing, mut short) = (vec![], vec![], 0);
+        for part in parts.iter().filter(|p| !p.task) {
+            let mut candidates: Vec<&Item> =
+                left.iter().copied().filter(|x| part.fits(x)).collect();
+            // Items pinned to this part go first, so an unpinned item cannot crowd them out
+            // and leave a later part sharing the form short.
+            candidates.sort_by_key(|x| x.paper_part != Some(part.no));
+            if let Some(sel) = select_exact(&candidates, part.count) {
+                left.retain(|x| !sel.iter().any(|y| y.id == x.id));
+                picked.push((*part, sel));
+            } else {
+                let have: usize = candidates.iter().map(|x| x.questions.len()).sum();
+                short += part.count.abs_diff(have).max(1);
+                let qtypes: Vec<String> = part
+                    .qtypes
+                    .iter()
+                    .map(|q| json!(q).as_str().unwrap_or_default().to_string())
+                    .collect();
+                missing.push(format!(
+                    "{} phần {} ({}, {} {}) cần {} câu, có {}",
+                    crate::reports::skill_vi(part.skill.as_str()),
+                    part.no,
+                    part.label_vi,
+                    part.sections.join("/"),
+                    qtypes.join("/"),
+                    part.count,
+                    have
+                ));
+            }
+        }
+        if missing.is_empty() {
+            return Ok(picked);
+        }
+        if best.as_ref().is_none_or(|(n, _)| short < *n) {
+            best = Some((short, format!("{group}: {}", missing.join("; "))));
+        }
+    }
+    Err(best.map_or_else(
+        || "chưa có bộ câu nào của cấp này gom bằng test_id".to_string(),
+        |(_, m)| m,
+    ))
+}
+fn part_json(part: &Part, ids: &[String], substituted: bool) -> Value {
+    json!({"skill":part.skill,"no":part.no,"label_vi":part.label_vi,"sections":part.sections,"qtypes":part.qtypes,"count":part.count,"task":part.task,"ids":ids,"substituted":substituted})
+}
+/// HSK attempts: full papers follow `zh::blueprint` part by part from one `test_id` set;
+/// mini and diagnostic draw items of the target level only.
+fn build_hsk<'a>(s: &'a AppState, u: i64, i: &Start, target: u8) -> Result<Built<'a>, ApiError> {
+    let seen: std::collections::HashSet<String> = {
+        let c = s.db.conn();
+        let mut st = c.prepare("SELECT task_id FROM model_views WHERE user_id=?1")?;
+        st.query_map([u], |r| r.get::<_, String>(0))?
+            .collect::<Result<_, _>>()?
+    };
+    if i.skill == Skill::Speaking {
+        let sp = blueprint::speaking(target)
+            .ok_or_else(|| ApiError::bad_request("Thi thử HSKK (nói) có ở mục tiêu HSK 3–6"))?;
+        let (mut tasks, mut parts) = (vec![], vec![]);
+        for part in sp.parts {
+            let (ids, sub) = pick_tasks(s, &seen, part, sp.level, &tasks, false).ok_or_else(|| {
+                conflict(format!(
+                    "Chưa đủ đề HSKK {}: phần {} ({}) cần {} câu {}; bổ sung task rồi validate.",
+                    sp.level, part.no, part.label_vi, part.count, part.sections.join("/")
+                ))
+            })?;
+            parts.push(part_json(part, &ids, sub));
+            tasks.extend(ids);
+        }
+        return Ok(Built {
+            items: vec![],
+            tasks,
+            paper: Some(
+                json!({"hsk_level":sp.level,"kind":"hskk","parts":parts,"max_score":sp.max_score,"pass_score":sp.pass_score}),
+            ),
+            duration: i64::from(sp.minutes) * 60,
+        });
+    }
+    let paper = blueprint::paper(target);
+    let level = paper.level;
+    if i.skill == Skill::Writing && paper.writing_min == 0 {
+        return Err(ApiError::bad_request("HSK 1 không có phần Viết"));
+    }
+    if i.mode != "full" {
+        let mut items = select_items(s, i, Some(level))?;
+        let mut tasks = vec![];
+        if i.skill == Skill::General && paper.writing_min > 0 {
+            let w = Start {
+                exam: i.exam,
+                skill: Skill::Writing,
+                mode: i.mode.clone(),
+            };
+            // Objective writing items are optional here; levels without them still diagnose L/R.
+            if let Ok(found) = select_items(s, &w, Some(level)) {
+                items.extend(found);
+            }
+            if i.mode == "diagnostic" {
+                let essay = paper
+                    .parts
+                    .iter()
+                    .find(|p| p.task && p.skill == Skill::Writing);
+                if let Some(part) = essay {
+                    let one = Part { count: 1, ..*part };
+                    if let Some((ids, _)) = pick_tasks(s, &seen, &one, level, &[], true) {
+                        tasks = ids;
+                    }
+                }
+            }
+        }
+        items.sort_by_key(|it| exam_order(it));
+        let duration = match (i.skill, i.mode.as_str()) {
+            (_, "diagnostic") => 1800,
+            (Skill::General, _) => 2400,
+            _ => 1200,
+        };
+        return Ok(Built {
+            items,
+            tasks,
+            paper: Some(json!({"hsk_level":level,"kind":"hsk","parts":[]})),
+            duration,
+        });
+    }
+    if paper.parts.is_empty() {
+        return Err(conflict(format!(
+            "Cấu trúc đề HSK {} chưa được đối chiếu đề mẫu chính thức; dùng mini.",
+            if level == 7 {
+                "7–9".to_string()
+            } else {
+                level.to_string()
+            }
+        )));
+    }
+    let skills = if i.skill == Skill::General {
+        paper.skills()
+    } else {
+        vec![i.skill]
+    };
+    let parts: Vec<&Part> = paper
+        .parts
+        .iter()
+        .filter(|p| skills.contains(&p.skill))
+        .collect();
+    let pool: Vec<&Item> = s
+        .library
+        .items
+        .iter()
+        .filter(|it| it.exam == Exam::Hsk && hsk_band(it.hsk_level) == Some(level))
+        .collect();
+    let mut groups: Vec<String> = s
+        .library
+        .test_ids(Exam::Hsk)
+        .into_iter()
+        .filter(|g| pool.iter().any(|it| it.test_id.as_deref() == Some(g)))
+        .collect();
+    groups.shuffle(&mut rand::rng());
+    let chosen = assemble_paper(&parts, &pool, &groups).map_err(|why| {
+        conflict(format!(
+            "Chưa ghép đủ đề full HSK {level} đúng cấu trúc đề mẫu ({why}). Chọn mini hoặc bổ sung bộ đề cùng test_id rồi validate."
+        ))
+    })?;
+    let (mut items, mut tasks, mut layout) = (vec![], vec![], vec![]);
+    // Paper order: parts as printed, not section-code order (HSK1 alternates picture/dialog).
+    for part in &parts {
+        if part.task {
+            let (ids, sub) = pick_tasks(s, &seen, part, level, &tasks, false).ok_or_else(|| {
+                conflict(format!(
+                    "Chưa đủ đề cho {} phần {} ({}): cần {} đề {} HSK {level}.",
+                    crate::reports::skill_vi(part.skill.as_str()),
+                    part.no,
+                    part.label_vi,
+                    part.count,
+                    part.sections.join("/")
+                ))
+            })?;
+            layout.push(part_json(part, &ids, sub));
+            tasks.extend(ids);
+        } else if let Some((_, sel)) = chosen.iter().find(|(p, _)| std::ptr::eq(*p, *part)) {
+            let ids: Vec<String> = sel.iter().map(|x| x.id.clone()).collect();
+            layout.push(part_json(part, &ids, false));
+            items.extend(sel.iter().copied());
+        }
+    }
+    let duration = skills
+        .iter()
+        .map(|sk| i64::from(paper.minutes(*sk)) * 60)
+        .sum();
+    Ok(Built {
+        items,
+        tasks,
+        paper: Some(
+            json!({"hsk_level":level,"kind":"hsk","parts":layout,"max_score":paper.max_score,"pass_score":paper.pass_score}),
+        ),
+        duration,
+    })
 }
 /// Items in a test the learner is still sitting. Practice, study, dictation and the error
 /// notebook would otherwise reveal their transcripts and answers mid-test.
@@ -280,12 +553,53 @@ pub fn locked_items(
     c: &rusqlite::Connection,
     u: i64,
 ) -> Result<std::collections::HashSet<String>, ApiError> {
-    let mut stmt = c.prepare("SELECT items_json FROM attempts WHERE user_id=?1 AND kind IN ('mock_mini','mock_full','diagnostic') AND score_json IS NULL AND deadline>unixepoch('now')")?;
+    // Essay/speaking tasks of a running HSK mock are locked too: their samples stay hidden.
+    let mut stmt = c.prepare("SELECT items_json,tasks_json FROM attempts WHERE user_id=?1 AND kind IN ('mock_mini','mock_full','diagnostic') AND score_json IS NULL AND deadline>unixepoch('now')")?;
     let mut locked = std::collections::HashSet::new();
-    for ids in stmt.query_map([u], |r| r.get::<_, String>(0))? {
-        locked.extend(serde_json::from_str::<Vec<String>>(&ids?)?);
+    for row in stmt.query_map([u], |r| {
+        Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
+    })? {
+        let (items, tasks) = row?;
+        locked.extend(serde_json::from_str::<Vec<String>>(&items)?);
+        locked.extend(serde_json::from_str::<Vec<String>>(&tasks)?);
     }
     Ok(locked)
+}
+/// An essay or speaking answer may join attempt `attempt_id` only while that attempt is
+/// running, the task belongs to it, its skill window is open and it has no answer yet.
+pub fn task_slot(
+    c: &rusqlite::Connection,
+    u: i64,
+    attempt_id: i64,
+    task_id: &str,
+    skill: Skill,
+) -> Result<(), ApiError> {
+    let r = record(c, u, attempt_id)?;
+    let now = chrono::Utc::now().timestamp();
+    if r.score.is_some() || now >= r.deadline {
+        return Err(conflict("Bài thi đã hết giờ hoặc đã nộp".into()));
+    }
+    if !r.tasks.iter().any(|t| t == task_id) {
+        return Err(ApiError::bad_request("Đề viết/nói không thuộc bài thi"));
+    }
+    let (start, end) = section_window(&r, skill);
+    if now < start || now >= end {
+        return Err(conflict(format!(
+            "Phần {} đang khóa hoặc đã hết giờ",
+            crate::reports::skill_vi(skill.as_str())
+        )));
+    }
+    if c.query_row(
+        "SELECT 1 FROM submissions WHERE attempt_id=?1 AND task_id=?2 AND user_id=?3",
+        params![attempt_id, task_id, u],
+        |_| Ok(()),
+    )
+    .optional()?
+    .is_some()
+    {
+        return Err(conflict("Câu này đã nộp trong bài thi".into()));
+    }
+    Ok(())
 }
 pub fn ensure_unlocked(c: &rusqlite::Connection, u: i64, item_id: &str) -> Result<(), ApiError> {
     if locked_items(c, u)?.contains(item_id) {
@@ -305,25 +619,55 @@ struct Record {
     skill: Skill,
     kind: String,
     duration: i64,
+    tasks: Vec<String>,
+    paper: Option<Value>,
 }
-// Combined full mocks have a fixed listening window followed by reading.
-// Derive windows from persisted timestamps so reloads cannot reset either clock.
+impl Record {
+    fn hsk_level(&self) -> u8 {
+        self.paper
+            .as_ref()
+            .and_then(|p| p["hsk_level"].as_u64())
+            .map_or(1, |l| l.clamp(1, 9) as u8)
+    }
+    /// Skill windows of a combined full mock in sitting order, with their lengths.
+    fn segments(&self) -> Vec<(Skill, i64)> {
+        match self.exam {
+            Exam::Toeic => vec![
+                (Skill::Listening, 2700),
+                (Skill::Reading, self.duration - 2700),
+            ],
+            Exam::Ielts => vec![
+                (Skill::Listening, 2400),
+                (Skill::Reading, self.duration - 2400),
+            ],
+            Exam::Hsk => {
+                let p = blueprint::paper(self.hsk_level());
+                p.skills()
+                    .into_iter()
+                    .map(|s| (s, i64::from(p.minutes(s)) * 60))
+                    .collect()
+            }
+            // Never built until the JLPT mock wave (start() rejects it); one window keeps
+            // stray records timed as a whole.
+            Exam::Jlpt => vec![(Skill::Reading, self.duration)],
+        }
+    }
+}
+// Combined full mocks have fixed consecutive windows (listening, reading, then HSK writing).
+// Derive windows from persisted timestamps so reloads cannot reset any clock.
 fn section_window(r: &Record, skill: Skill) -> (i64, i64) {
     let start = r.deadline - r.duration;
     if r.kind != "mock_full" || r.skill != Skill::General {
         return (start, r.deadline);
     }
-    let split = start
-        + match r.exam {
-            Exam::Toeic => 2700,
-            Exam::Ielts => 2400,
-            Exam::Hsk => crate::zh::blueprint::listening_seconds(r.duration),
-        };
-    if skill == Skill::Listening {
-        (start, split)
-    } else {
-        (split, r.deadline)
+    let mut at = start;
+    for (s, len) in r.segments() {
+        if s == skill {
+            return (at, at + len);
+        }
+        at += len;
     }
+    (start, r.deadline)
 }
 fn active_answers(
     s: &AppState,
@@ -357,9 +701,11 @@ fn record(c: &rusqlite::Connection, u: i64, id: i64) -> Result<Record, ApiError>
         String,
         String,
         i64,
+        String,
+        Option<String>,
     );
-    let row:Option<AttemptRecord>=c.query_row("SELECT items_json,score_json,deadline,draft_json,exam,skill,kind,duration_sec FROM attempts WHERE id=?1 AND user_id=?2 AND kind IN ('mock_mini','mock_full','diagnostic')",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?))).optional()?;
-    let (ids, score, deadline, draft, exam, skill, kind, duration) =
+    let row:Option<AttemptRecord>=c.query_row("SELECT items_json,score_json,deadline,draft_json,exam,skill,kind,duration_sec,tasks_json,paper_json FROM attempts WHERE id=?1 AND user_id=?2 AND kind IN ('mock_mini','mock_full','diagnostic')",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?,r.get(8)?,r.get(9)?))).optional()?;
+    let (ids, score, deadline, draft, exam, skill, kind, duration, tasks, paper) =
         row.ok_or_else(ApiError::not_found)?;
     Ok(Record {
         ids: serde_json::from_str(&ids)?,
@@ -370,6 +716,8 @@ fn record(c: &rusqlite::Connection, u: i64, id: i64) -> Result<Record, ApiError>
         skill: Skill::parse(&skill).ok_or_else(|| ApiError::internal("skill"))?,
         kind,
         duration,
+        tasks: serde_json::from_str(&tasks)?,
+        paper: paper.map(|v| serde_json::from_str(&v)).transpose()?,
     })
 }
 fn validate(s: &AppState, r: &Record, input: &Answers) -> Result<(), ApiError> {
@@ -400,15 +748,62 @@ fn view(s: &AppState, u: i64, id: i64) -> Result<Json<Value>, ApiError> {
         st.query_map([id], |r| r.get::<_, String>(0))?
             .collect::<Result<Vec<_>, _>>()?
     };
-    let windows: Vec<_> = [Skill::Listening, Skill::Reading]
+    let skills: Vec<Skill> = if r.exam == Exam::Hsk {
+        // HSK windows follow what the attempt holds (writing, HSKK speaking), in paper order.
+        let held: Vec<Skill> = r
+            .ids
+            .iter()
+            .filter_map(|id| s.library.item(id).map(|it| it.skill))
+            .chain(
+                r.tasks
+                    .iter()
+                    .filter_map(|id| s.library.task(id).map(|t| t.skill)),
+            )
+            .collect();
+        [
+            Skill::Listening,
+            Skill::Reading,
+            Skill::Writing,
+            Skill::Speaking,
+        ]
         .into_iter()
-        .filter(|skill| r.skill == Skill::General || r.skill == *skill)
+        .filter(|sk| held.contains(sk))
+        .collect()
+    } else {
+        [Skill::Listening, Skill::Reading]
+            .into_iter()
+            .filter(|skill| r.skill == Skill::General || r.skill == *skill)
+            .collect()
+    };
+    let windows: Vec<_> = skills
+        .into_iter()
         .map(|skill| {
             let (start, end) = section_window(&r, skill);
             json!({"skill":skill,"starts_at":start,"deadline":end})
         })
         .collect();
-    let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"deadline":r.deadline,"server_now":chrono::Utc::now().timestamp(),"duration_sec":r.duration,"section_windows":windows,"answers":r.draft,"audio_claimed":claimed,"items":r.ids.iter().filter_map(|id|s.library.item(id)).map(|it|public_item(it,r.score.is_some())).collect::<Vec<_>>(),"result":r.score});
+    let mut result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"deadline":r.deadline,"server_now":chrono::Utc::now().timestamp(),"duration_sec":r.duration,"section_windows":windows,"answers":r.draft,"audio_claimed":claimed,"items":r.ids.iter().filter_map(|id|s.library.item(id)).map(|it|public_item(it,r.score.is_some())).collect::<Vec<_>>(),"result":r.score});
+    if r.exam == Exam::Hsk {
+        let submitted: HashMap<String, i64> = {
+            let mut st = tx
+                .prepare("SELECT task_id,id FROM submissions WHERE attempt_id=?1 AND user_id=?2")?;
+            st.query_map(params![id, u], |r| Ok((r.get(0)?, r.get(1)?)))?
+                .collect::<Result<_, _>>()?
+        };
+        result["hsk_level"] = json!(r.hsk_level());
+        result["paper"] = r.paper.clone().unwrap_or(Value::Null);
+        result["tasks"] = json!(
+            r.tasks
+                .iter()
+                .filter_map(|t| s.library.task(t))
+                .map(|t| {
+                    let mut v = content::task_public(t);
+                    v["submission_id"] = json!(submitted.get(&t.id));
+                    v
+                })
+                .collect::<Vec<_>>()
+        );
+    }
     tx.commit()?;
     Ok(Json(result))
 }
@@ -524,10 +919,13 @@ fn finish(
     let mut correct = 0;
     let mut total = 0;
     let mut raw: HashMap<Skill, (usize, usize)> = HashMap::new();
+    let mut per_item: HashMap<&str, usize> = HashMap::new();
     let mut feedback = vec![];
     for item_id in &r.ids {
         let it = s.library.item(item_id).ok_or_else(ApiError::not_found)?;
+        // HSK Elo is kept per level (`tag@hN`, CHINESE_PLAN.md §1.2 Đợt 2B); answers keep the plain tag.
         for q in &it.questions {
+            let tag = content::mastery_tag(it, &q.skill_tag);
             let response = answers
                 .get(item_id)
                 .and_then(|a| a.get(&q.id))
@@ -539,16 +937,20 @@ fn finish(
             let counts = raw.entry(it.skill).or_default();
             counts.0 += usize::from(ok);
             counts.1 += 1;
+            *per_item.entry(it.id.as_str()).or_default() += usize::from(ok);
             c.execute("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",params![id,u,it.id,q.id,it.exam.as_str(),it.section,q.skill_tag,it.level,response,ok])?;
             if !ok {
                 c.execute("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,?5) ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,due_at=excluded.due_at,stage=0,resolved=0,wrong_count=wrong_count+1",params![u,it.id,q.id,response,db::after_days(1)])?;
             }
-            let rating:f64=c.query_row("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4",params![u,it.exam.as_str(),it.section,q.skill_tag],|r|r.get(0)).optional()?.unwrap_or(2.5);
+            let rating:f64=c.query_row("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4",params![u,it.exam.as_str(),it.section,tag],|r|r.get(0)).optional()?.unwrap_or(2.5);
             let expected = 1.0 / (1.0 + (f64::from(it.level) - rating).exp());
             let next = (rating + 0.4 * (f64::from(ok) - expected)).clamp(0.0, 5.0);
-            c.execute("INSERT INTO mastery(user_id,exam,section,skill_tag,rating,n,correct) VALUES(?1,?2,?3,?4,?5,1,?6) ON CONFLICT(user_id,exam,section,skill_tag) DO UPDATE SET rating=excluded.rating,n=n+1,correct=mastery.correct+excluded.correct",params![u,it.exam.as_str(),it.section,q.skill_tag,next,ok])?;
+            c.execute("INSERT INTO mastery(user_id,exam,section,skill_tag,rating,n,correct) VALUES(?1,?2,?3,?4,?5,1,?6) ON CONFLICT(user_id,exam,section,skill_tag) DO UPDATE SET rating=excluded.rating,n=n+1,correct=mastery.correct+excluded.correct",params![u,it.exam.as_str(),it.section,tag,next,ok])?;
             feedback.push(json!({"item_id":it.id,"id":q.id,"response":response,"correct":ok,"answer":q.answer_display(),"evidence":q.evidence,"explanation_vi":q.explanation_vi,"trap_vi":q.trap_vi,"skill_tag":q.skill_tag}));
         }
+    }
+    if r.exam == Exam::Hsk {
+        return finish_hsk(s, c, u, id, r, answers, expired, raw, per_item, feedback);
     }
     let mut scores = serde_json::Map::new();
     for (skill, (correct, total)) in &raw {
@@ -557,26 +959,170 @@ fn finish(
     let score = if r.skill != Skill::General {
         json!(scoring::estimate(r.exam, r.skill, correct, total))
     } else {
-        json!({"value":match r.exam {Exam::Toeic | Exam::Hsk => Some(scores.values().filter_map(|v|v["score"]["value"].as_f64()).sum::<f64>()), Exam::Ielts => None},"estimated":true,"note_vi":"Mô phỏng Nghe + Đọc; chưa áp giới hạn chuyển phần riêng. IELTS overall chỉ có khi đủ bốn kỹ năng."})
+        json!({"value":match r.exam {Exam::Toeic | Exam::Hsk => Some(scores.values().filter_map(|v|v["score"]["value"].as_f64()).sum::<f64>()), Exam::Ielts | Exam::Jlpt => None},"estimated":true,"note_vi":"Mô phỏng Nghe + Đọc; chưa áp giới hạn chuyển phần riêng. IELTS overall chỉ có khi đủ bốn kỹ năng."})
     };
-    let elapsed = (chrono::Utc::now().timestamp() - (r.deadline - r.duration)).clamp(0, r.duration);
+    let elapsed = elapsed_sec(r);
     let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"correct":correct,"total":total,"score":score,"scores":scores,"feedback":feedback,"expired":expired,"elapsed_sec":elapsed,"note_vi":"Điểm ước tính từ bộ tự biên soạn; không phải điểm thi chính thức."});
     c.execute("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3,draft_json=?4 WHERE id=?5 AND user_id=?6",params![total as i64,correct as i64,result.to_string(),json!(answers).to_string(),id,u])?;
     if r.kind == "diagnostic" {
         for (skill, (correct, total)) in raw {
-            let sql = if skill == Skill::Listening {
-                "UPDATE exam_profiles SET est_listening=?1 WHERE user_id=?2 AND exam=?3"
-            } else {
-                "UPDATE exam_profiles SET est_reading=?1 WHERE user_id=?2 AND exam=?3"
-            };
-            c.execute(
-                sql,
-                params![
-                    scoring::estimate(r.exam, skill, correct, total).value,
-                    u,
-                    r.exam.as_str()
-                ],
-            )?;
+            let value = scoring::estimate(r.exam, skill, correct, total).value;
+            set_estimate(c, u, r.exam, skill, value)?;
+        }
+        crate::production::update_diagnostic(c, u)?;
+    }
+    c.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),elapsed])?;
+    Ok(result)
+}
+fn elapsed_sec(r: &Record) -> i64 {
+    (chrono::Utc::now().timestamp() - (r.deadline - r.duration)).clamp(0, r.duration)
+}
+fn set_estimate(
+    c: &rusqlite::Connection,
+    u: i64,
+    exam: Exam,
+    skill: Skill,
+    value: f64,
+) -> Result<(), ApiError> {
+    let sql = match skill {
+        Skill::Listening => {
+            "UPDATE exam_profiles SET est_listening=?1 WHERE user_id=?2 AND exam=?3"
+        }
+        Skill::Reading => "UPDATE exam_profiles SET est_reading=?1 WHERE user_id=?2 AND exam=?3",
+        Skill::Writing => "UPDATE exam_profiles SET est_writing=?1 WHERE user_id=?2 AND exam=?3",
+        Skill::Speaking => "UPDATE exam_profiles SET est_speaking=?1 WHERE user_id=?2 AND exam=?3",
+        Skill::General => return Ok(()),
+    };
+    c.execute(sql, params![value, u, exam.as_str()])?;
+    Ok(())
+}
+/// HSK scoring: every part is 0..100 (objective questions plus essay/speaking tasks, a task
+/// counting as one question worth its estimate), the total uses the level's paper and pass
+/// mark, HSKK is its own 0..100 paper. Estimates go to the profile on the same 0..100 scale.
+#[allow(clippy::too_many_arguments)]
+fn finish_hsk(
+    s: &AppState,
+    c: &rusqlite::Connection,
+    u: i64,
+    id: i64,
+    r: &Record,
+    answers: &Answers,
+    expired: bool,
+    raw: HashMap<Skill, (usize, usize)>,
+    per_item: HashMap<&str, usize>,
+    feedback: Vec<Value>,
+) -> Result<Value, ApiError> {
+    let level = r.hsk_level();
+    let (mut estimates, mut ids) = (HashMap::new(), HashMap::new());
+    {
+        let mut st = c.prepare("SELECT task_id,COALESCE(json_extract(heuristic_json,'$.point_estimate'),0),id FROM submissions WHERE attempt_id=?1 AND user_id=?2")?;
+        let rows = st.query_map(params![id, u], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, f64>(1)?,
+                r.get::<_, i64>(2)?,
+            ))
+        })?;
+        for row in rows {
+            let (task, pe, sid) = row?;
+            estimates.insert(task.clone(), pe);
+            ids.insert(task, sid);
+        }
+    }
+    // skill -> (objective correct, questions incl. tasks, task points)
+    let mut parts: HashMap<Skill, (usize, usize, f64)> = raw
+        .into_iter()
+        .map(|(sk, (k, n))| (sk, (k, n, 0.0)))
+        .collect();
+    let mut task_rows = vec![];
+    for task_id in &r.tasks {
+        let t = s.library.task(task_id).ok_or_else(ApiError::not_found)?;
+        // A task left unanswered scores 0, like a blank answer sheet.
+        let pe = estimates
+            .get(task_id)
+            .copied()
+            .unwrap_or(0.0)
+            .clamp(0.0, 100.0);
+        let e = parts.entry(t.skill).or_default();
+        e.1 += 1;
+        e.2 += pe / 100.0;
+        task_rows.push(json!({"task_id":t.id,"section":t.section,"skill":t.skill,"submission_id":ids.get(task_id),"point_estimate":estimates.get(task_id),"submitted":ids.contains_key(task_id)}));
+        // Results reveal samples; later diagnostics must not count this task as blind.
+        c.execute(
+            "INSERT OR IGNORE INTO model_views(user_id,task_id) VALUES(?1,?2)",
+            params![u, t.id],
+        )?;
+    }
+    let note = "Mỗi phần 0–100 = tỷ lệ đúng; câu Viết/Nói tự luận tính theo điểm ước tính offline. CTI dùng thang chuẩn hóa nên đây chỉ là ước tính.";
+    let mut scores = serde_json::Map::new();
+    let mut part_value: HashMap<Skill, f64> = HashMap::new();
+    let (mut correct, mut total, mut points) = (0usize, 0usize, 0.0f64);
+    for (skill, (k, n, tp)) in &parts {
+        let value = scoring::hsk_points(*k as f64 + tp, *n);
+        part_value.insert(*skill, value);
+        correct += k;
+        total += n;
+        points += *k as f64 + tp;
+        scores.insert(skill.as_str().into(), json!({"correct":k,"total":n,"task_points":(tp*10.0).round()/10.0,"score":scoring::Score{value,estimated:true,note_vi:note}}));
+    }
+    let paper = blueprint::paper(level);
+    let score = if r.skill == Skill::Speaking {
+        let sp = blueprint::speaking(level);
+        let value = part_value.get(&Skill::Speaking).copied().unwrap_or(0.0);
+        let pass = sp.map_or(60, |p| p.pass_score);
+        json!({"value":value,"max":100,"pass":pass,"passed":value >= f64::from(pass),"scale":"HSKK 0–100","estimated":true,"note_vi":"Ước tính offline từ bản ghi lời nói (không chấm phát âm); HSKK chính thức do giám khảo chấm."})
+    } else if r.skill == Skill::General {
+        let skills = paper.skills();
+        let values: Vec<Option<f64>> = skills
+            .iter()
+            .map(|sk| part_value.get(sk).copied())
+            .collect();
+        let complete = values.iter().all(Option::is_some);
+        let present: Vec<f64> = values.iter().flatten().copied().collect();
+        let t = scoring::hsk_total(level, &present);
+        json!({"value":t.value,"max":paper.max_score,"pass":paper.pass_score,"passed":if complete {t.passed} else {None},
+            "missing":skills.iter().zip(&values).filter(|(_, v)| v.is_none()).map(|(sk, _)| sk.as_str()).collect::<Vec<_>>(),
+            "scale":format!("HSK tổng {} điểm (mỗi phần 0–100)", paper.max_score),"estimated":true,"note_vi":note})
+    } else {
+        let value = part_value.get(&r.skill).copied().unwrap_or(0.0);
+        json!(scoring::Score {
+            value,
+            estimated: true,
+            note_vi: note
+        })
+    };
+    // Per printed part, so the result page can show "Nghe phần 1: 4/5".
+    let layout: Vec<Value> = r
+        .paper
+        .as_ref()
+        .and_then(|p| p["parts"].as_array())
+        .map(|parts| {
+            parts
+                .iter()
+                .map(|p| {
+                    let ids: Vec<&str> = p["ids"].as_array().map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
+                    let (got, of) = if p["task"].as_bool().unwrap_or(false) {
+                        let pts: f64 = ids.iter().map(|t| estimates.get(*t).copied().unwrap_or(0.0).clamp(0.0, 100.0) / 100.0).sum();
+                        (pts, ids.len())
+                    } else {
+                        let k: usize = ids.iter().map(|i| per_item.get(i).copied().unwrap_or(0)).sum();
+                        let n: usize = ids.iter().filter_map(|i| s.library.item(i)).map(|i| i.questions.len()).sum();
+                        (k as f64, n)
+                    };
+                    json!({"skill":p["skill"],"no":p["no"],"label_vi":p["label_vi"],"substituted":p["substituted"],"correct":(got*10.0).round()/10.0,"total":of,"score":scoring::hsk_points(got, of)})
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let elapsed = elapsed_sec(r);
+    let substituted = layout.iter().any(|p| p["substituted"] == json!(true));
+    let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"hsk_level":level,"correct":correct,"total":total,"score":score,"scores":scores,"parts":layout,"tasks":task_rows,"feedback":feedback,"expired":expired,"elapsed_sec":elapsed,
+        "note_vi":if substituted {"Điểm ước tính từ bộ tự biên soạn; một số phần dùng dạng câu gần nhất vì chưa có đúng dạng đề mẫu. Không phải điểm thi chính thức."} else {"Điểm ước tính từ bộ tự biên soạn; không phải điểm thi chính thức."}});
+    // `correct` counts objective answers plus task points rounded, out of questions + tasks.
+    c.execute("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3,draft_json=?4 WHERE id=?5 AND user_id=?6",params![total as i64,points.round() as i64,result.to_string(),json!(answers).to_string(),id,u])?;
+    if r.kind == "diagnostic" {
+        for (skill, value) in &part_value {
+            set_estimate(c, u, r.exam, *skill, *value)?;
         }
         crate::production::update_diagnostic(c, u)?;
     }
@@ -587,6 +1133,7 @@ fn finish(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::content::QType;
     #[test]
     fn only_unsubmitted_running_tests_lock_items() {
         let db = crate::db::Db::open_in_memory().unwrap();
@@ -663,6 +1210,8 @@ mod tests {
             skill: Skill::General,
             kind: "mock_full".into(),
             duration: 7200,
+            tasks: vec![],
+            paper: None,
         };
         assert_eq!(section_window(&record, Skill::Listening), (10000, 12700));
         assert_eq!(section_window(&record, Skill::Reading), (12700, 17200));
@@ -673,5 +1222,192 @@ mod tests {
         assert_eq!(section_window(&record, Skill::Reading), (12400, 16000));
         record.kind = "mock_mini".into();
         assert_eq!(section_window(&record, Skill::Reading), (10000, 16000));
+        // HSK3: listening 28' (incl. 5' answer sheet), reading 30', writing 20'.
+        record.exam = Exam::Hsk;
+        record.kind = "mock_full".into();
+        record.duration = 78 * 60;
+        record.deadline = 10000 + 78 * 60;
+        record.paper = Some(json!({"hsk_level":3}));
+        assert_eq!(section_window(&record, Skill::Listening), (10000, 11680));
+        assert_eq!(section_window(&record, Skill::Reading), (11680, 13480));
+        assert_eq!(section_window(&record, Skill::Writing), (13480, 14680));
+        record.paper = Some(json!({"hsk_level":1}));
+        record.duration = 35 * 60;
+        record.deadline = 10000 + 35 * 60;
+        assert_eq!(section_window(&record, Skill::Reading), (10900, 12100));
+        assert_eq!(section_window(&record, Skill::Writing), (10000, 12100));
+    }
+
+    fn hsk_item(
+        id: &str,
+        test_id: &str,
+        skill: &str,
+        section: &str,
+        qtype: &str,
+        questions: usize,
+    ) -> Item {
+        let qs: Vec<Value> = (0..questions)
+            .map(
+                |q| json!({"id":format!("q{q}"),"type":qtype,"options":["A","B","C"],"answer":"A"}),
+            )
+            .collect();
+        serde_json::from_value(json!({"id":id,"exam":"hsk","skill":skill,"section":section,"level":1,"hsk_level":1,"test_id":test_id,"title":"t","questions":qs})).unwrap()
+    }
+
+    /// One complete set laid out from the blueprint itself: a matching part comes as A–F
+    /// groups of 5 questions, every other part as single-question items.
+    fn set_from_blueprint(level: u8, test_id: &str) -> Vec<Item> {
+        let mut items = vec![];
+        for (i, part) in blueprint::paper(level)
+            .parts
+            .iter()
+            .filter(|p| !p.task)
+            .enumerate()
+        {
+            let qtype = json!(part.qtypes[0]).as_str().unwrap().to_string();
+            let size = if qtype == "matching" { 5 } else { 1 };
+            for n in 0..part.count / size {
+                items.push(hsk_item(
+                    &format!("{test_id}-{i}-{n}"),
+                    test_id,
+                    part.skill.as_str(),
+                    part.sections[0],
+                    &qtype,
+                    size,
+                ));
+            }
+        }
+        items
+    }
+
+    #[test]
+    fn hsk_full_paper_never_swaps_forms_between_parts() {
+        for level in 1..=3 {
+            let parts: Vec<&'static Part> = blueprint::paper(level).parts.iter().collect();
+            let items = set_from_blueprint(level, "a");
+            let pool: Vec<&Item> = items.iter().collect();
+            // Selection shuffles; repeat so a lucky order cannot hide a swap.
+            for _ in 0..40 {
+                let paper = assemble_paper(&parts, &pool, &["a".into()]).unwrap();
+                for (part, sel) in &paper {
+                    assert_eq!(
+                        sel.iter().map(|i| i.questions.len()).sum::<usize>(),
+                        part.count
+                    );
+                    for it in sel {
+                        assert!(part.sections.contains(&it.section.as_str()));
+                        assert!(
+                            it.questions.iter().all(|q| part.qtypes.contains(&q.kind)),
+                            "HSK{level} {:?} phần {}: {}",
+                            part.skill,
+                            part.no,
+                            it.id
+                        );
+                    }
+                }
+                let mut ids: Vec<&str> = paper
+                    .iter()
+                    .flat_map(|(_, s)| s.iter().map(|i| i.id.as_str()))
+                    .collect();
+                let n = ids.len();
+                ids.sort();
+                ids.dedup();
+                assert_eq!(ids.len(), n, "no item serves two parts");
+            }
+        }
+        // HSK1 listening: part 1 is always "chọn 1 trong 3" (mcq), part 3 always A–F matching.
+        let l = |no: u8| {
+            blueprint::paper(1)
+                .parts
+                .iter()
+                .find(|p| p.skill == Skill::Listening && p.no == no)
+                .unwrap()
+        };
+        assert_eq!(
+            (l(1).qtypes, l(3).qtypes),
+            (&[QType::Mcq][..], &[QType::Matching][..])
+        );
+        let hsk2 = |no: u8| {
+            blueprint::paper(2)
+                .parts
+                .iter()
+                .find(|p| p.skill == Skill::Listening && p.no == no)
+                .unwrap()
+        };
+        assert_eq!(
+            (hsk2(1).qtypes, hsk2(2).qtypes),
+            (&[QType::Mcq][..], &[QType::Matching][..])
+        );
+    }
+
+    #[test]
+    fn hsk_full_paper_refuses_the_wrong_form_and_honours_pinned_parts() {
+        let parts: Vec<&'static Part> = blueprint::paper(1).parts.iter().collect();
+        // Set "b": listening part 3 written as ten 3-option picture questions, no A–F group.
+        let mut b: Vec<Item> = set_from_blueprint(1, "b")
+            .into_iter()
+            .filter(|i| !(i.section == "l_picture" && i.questions[0].kind == QType::Matching))
+            .collect();
+        for n in 0..5 {
+            b.push(hsk_item(
+                &format!("b-x{n}"),
+                "b",
+                "listening",
+                "l_picture",
+                "mcq",
+                1,
+            ));
+        }
+        let pool: Vec<&Item> = b.iter().collect();
+        let why = assemble_paper(&parts, &pool, &["b".into()]).err().unwrap();
+        assert!(
+            why.starts_with(
+                "b: Nghe phần 3 (Ghép hội thoại với tranh A–F, l_picture matching) cần 5 câu, có 0"
+            ),
+            "{why}"
+        );
+        // HSK1 Nghe 2 and 4 share section and type; `paper_part` keeps each item in its part.
+        let mut a = set_from_blueprint(1, "a");
+        for it in a.iter_mut().filter(|i| i.section == "l_dialog") {
+            it.paper_part = Some(if it.id.contains("-1-") { 2 } else { 4 });
+        }
+        let pool: Vec<&Item> = a.iter().collect();
+        for _ in 0..40 {
+            let paper = assemble_paper(&parts, &pool, &["a".into()]).unwrap();
+            for (part, sel) in &paper {
+                assert!(
+                    sel.iter()
+                        .all(|i| i.paper_part.is_none_or(|n| n == part.no))
+                );
+            }
+        }
+        assert!(assemble_paper(&parts, &pool, &[]).is_err());
+    }
+
+    #[test]
+    fn hsk_tasks_and_items_of_a_running_mock_are_locked() {
+        let db = crate::db::Db::open_in_memory().unwrap();
+        let c = db.conn();
+        c.execute(
+            "INSERT INTO users(username,display_name,password_hash) VALUES('u','u','x')",
+            [],
+        )
+        .unwrap();
+        c.execute("INSERT INTO attempts(user_id,kind,exam,skill,items_json,tasks_json,paper_json,duration_sec,deadline) VALUES(1,'mock_full','hsk','general','[\"i1\"]','[\"t1\"]','{\"hsk_level\":3}',4680,unixepoch('now')+600)",[]).unwrap();
+        let locked = locked_items(&c, 1).unwrap();
+        assert!(locked.contains("i1") && locked.contains("t1"));
+        // 600 s left of 78': writing (last 20') is open, listening is over.
+        assert!(task_slot(&c, 1, 1, "t1", Skill::Writing).is_ok());
+        assert!(task_slot(&c, 1, 1, "t1", Skill::Listening).is_err());
+        assert!(task_slot(&c, 1, 1, "t2", Skill::Writing).is_err());
+        assert!(
+            task_slot(&c, 2, 1, "t1", Skill::Writing).is_err(),
+            "other users see nothing"
+        );
+        c.execute("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,attempt_id) VALUES(1,'t1','hsk','writing','w_sentence','我',1)",[]).unwrap();
+        assert!(
+            task_slot(&c, 1, 1, "t1", Skill::Writing).is_err(),
+            "one answer per task"
+        );
     }
 }

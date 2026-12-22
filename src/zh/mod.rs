@@ -17,7 +17,7 @@ use axum::{
     routing::{get, post},
 };
 
-use crate::api::{ApiError, AppState};
+use crate::api::AppState;
 
 pub fn routes() -> Router<AppState> {
     Router::new()
@@ -26,12 +26,4 @@ pub fn routes() -> Router<AppState> {
         .route("/api/zh/lookup", get(lookup::lookup))
         .route("/api/zh/tones", get(tones::drill))
         .route("/api/zh/tones/answer", post(tones::answer))
-}
-
-/// Endpoints reserved in the router before their wave lands.
-pub(crate) fn not_ready() -> ApiError {
-    ApiError(
-        axum::http::StatusCode::NOT_IMPLEMENTED,
-        "Tính năng tiếng Trung này chưa sẵn sàng".into(),
-    )
 }

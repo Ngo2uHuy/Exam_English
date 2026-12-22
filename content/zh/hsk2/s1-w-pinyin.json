@@ -1,0 +1,119 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s1-w-pinyin-1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ: 茶",
+      "topic": "food",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "我每天早上都喝一杯（chá）。",
+          "prompt_pinyin": "Wǒ měitiān zǎoshang dōu hē yì bēi ( ).",
+          "answer": "茶",
+          "explanation_vi": "Pinyin chá ứng với 茶 (trà); 喝一杯茶 là uống một cốc trà.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-w-pinyin-2",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ: 生日",
+      "topic": "birthday",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "明天是我的（shēngrì），朋友们都来我家。",
+          "prompt_pinyin": "Míngtiān shì wǒ de ( ), péngyoumen dōu lái wǒ jiā.",
+          "answer": "生日",
+          "explanation_vi": "Pinyin shēngrì ứng với 生日 (sinh nhật).",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-w-pinyin-3",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ: 便宜",
+      "topic": "shopping",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "这件衣服很（piányi），我买了一件。",
+          "prompt_pinyin": "Zhè jiàn yīfu hěn ( ), wǒ mǎi le yí jiàn.",
+          "answer": "便宜",
+          "explanation_vi": "Pinyin piányi ứng với 便宜 (rẻ), hợp với việc mua quần áo.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-w-pinyin-4",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ: 老师",
+      "topic": "school",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "他是我的汉语（lǎoshī）。",
+          "prompt_pinyin": "Tā shì wǒ de Hànyǔ ( ).",
+          "answer": "老师",
+          "explanation_vi": "Pinyin lǎoshī ứng với 老师 (giáo viên).",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-w-pinyin-5",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ: 冷",
+      "topic": "weather",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "今天天气很（lěng），你多穿一点儿衣服。",
+          "prompt_pinyin": "Jīntiān tiānqì hěn ( ), nǐ duō chuān yìdiǎnr yīfu.",
+          "answer": "冷",
+          "explanation_vi": "Pinyin lěng ứng với 冷 (lạnh); vì lạnh nên mặc thêm áo.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    }
+  ]
+}

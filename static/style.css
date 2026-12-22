@@ -635,3 +635,72 @@ body[data-lang=zh] .flashcard .hanzi,.hanzi-card{font-size:clamp(48px,12vw,96px)
   .lang-switch.open .lang-list .btn{width:100%;min-height:44px;justify-content:flex-start;text-align:left}
 }
 @media(max-width:767px),(pointer:coarse){.lang-switch .btn{min-height:44px;min-width:44px}}
+
+/* ---- Chinese vocabulary, hanzi page, tone drill ---- */
+body[data-zh-pinyin=off] .zh-text rt,body[data-zh-pinyin=off] .zh-py{display:none}
+body[data-zh-hv=off] .zh-hv{display:none}
+.hanzi-card rt{font-size:.25em}
+.hanzi-card.hanzi-small{font-size:clamp(28px,8vw,40px);text-align:left}
+.zh-toolbar .btn[aria-pressed=true],.zh-modes .btn[aria-pressed=true]{background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:700}
+.zh-filters{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:var(--s4);margin-block:var(--s4)}
+.zh-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.zh-word,.zh-entry,.zh-drill{min-width:0;overflow-wrap:anywhere}
+.zh-prompt{font-size:clamp(32px,9vw,56px);line-height:1.3}
+.zh-choice{font-size:var(--fs-lg)}
+.zh-char{min-width:44px;min-height:44px;font-size:var(--fs-lg)}
+.zh-example p{margin:0}
+.zh-facts{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s4);margin:0}
+.zh-facts dt{color:var(--muted,inherit);font-weight:600}
+.zh-facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.zh-wrongtone{padding:var(--s3);border-left:4px solid var(--warn,#b45309)}
+.zh-options{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.zh-tone-table{width:100%;table-layout:fixed;border-collapse:collapse}
+.zh-tone-table caption{text-align:left;font-size:var(--fs-sm);padding-bottom:var(--s2)}
+.zh-tone-table th,.zh-tone-table td{padding:2px;text-align:center;font-size:var(--fs-xs)}
+.zh-tone-cell{width:100%;min-width:0;min-height:44px;padding:var(--s1);font-size:var(--fs-xs);border:1px solid var(--border);border-radius:var(--r-sm,6px);background:var(--surface);color:inherit;cursor:pointer}
+.zh-tone-cell[data-level=good]{background:#dcfce7;color:#14532d}
+.zh-tone-cell[data-level=mid]{background:#fef9c3;color:#713f12}
+.zh-tone-cell[data-level=bad]{background:#fee2e2;color:#7f1d1d}
+@media(max-width:480px){.zh-filters{grid-template-columns:minmax(0,1fr)}}
+/* HSK practice, production and mock (2C/3C/4C) */
+.zh-py{display:block;font-size:.7em;font-weight:400;line-height:1.4;color:var(--muted)}
+.zh-py-on .zh-py{display:block!important}
+.zh-py-off .zh-py{display:none!important}
+.zh-bank{padding:var(--s3)}
+.zh-bank-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.zh-bank-list li{display:flex;gap:var(--s2);align-items:baseline;min-width:0;overflow-wrap:anywhere}
+.zh-bank-list strong{flex:none;min-width:1.5em}
+.zh-letters{gap:var(--s2)}
+.zh-letters .option,.zh-judge .option{min-width:48px;min-height:48px;justify-content:center;border:1px solid var(--border);border-radius:var(--r-sm,6px);padding:0 var(--s3);cursor:pointer;font-weight:700;font-size:var(--fs-lg)}
+.zh-letters .option:has(input:checked),.zh-judge .option:has(input:checked){background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.zh-letters .option input,.zh-judge .option input{margin-right:var(--s2)}
+.zh-builder .zh-chip{min-width:48px;min-height:48px;font-size:var(--fs-lg)}
+.zh-builder .zh-chip[aria-pressed=true]{opacity:.5}
+.zh-ime-hint{display:block;color:var(--warn)}
+.zh-tap{cursor:pointer;border-radius:3px}
+.zh-tap:hover,.zh-tap.active{background:var(--primary-soft);color:var(--primary)}
+.zh-tap:focus-visible,[role=group]:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.zh-lookup{position:sticky;bottom:var(--s3);z-index:5;border:2px solid var(--primary)}
+.zh-lookup p,.zh-lookup h3{margin:0}
+.zh-diff p{margin:0 0 var(--s1)}
+.zh-task-head{grid-column:1/-1;margin:var(--s3) 0 0}
+.zh-source{font-size:var(--fs-lg)}
+.zh-alert{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.zh-scorebar{position:relative;height:14px;margin:var(--s3) 0;border-radius:7px;background:var(--surface-2)}
+.zh-scorebar span{display:block;height:100%;border-radius:7px;background:var(--warn)}
+.zh-scorebar span[data-passed=true]{background:var(--success)}
+.zh-scorebar i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--text)}
+.zh-verdict.pass{color:var(--success)}
+.zh-verdict.fail{color:var(--warn)}
+@media(max-width:480px){.zh-bank-list{grid-template-columns:minmax(0,1fr)}.zh-lookup{bottom:0}}
+
+/* ---- Japanese typography and furigana ---- */
+:lang(ja){font-family:"Yu Gothic UI","Yu Gothic",Meiryo,"Hiragino Sans","Noto Sans CJK JP","Noto Sans JP",sans-serif;letter-spacing:0}
+:lang(ja) ruby{ruby-position:over;line-height:2.1}
+:lang(ja) rt{font-size:.5em;letter-spacing:0;font-weight:400}
+/* rt keeps its box (visibility, not display) so lines do not jump when furigana is toggled. */
+[data-furigana=off] .ja-text rt,body[data-ja-furigana=off] .ja-text rt{visibility:hidden}
+[data-furigana=over] .ja-text ruby[data-known] rt,body[data-ja-furigana=over] .ja-text ruby[data-known] rt{visibility:hidden}
+body[data-lang=ja] .passage,body[data-lang=ja] .question h3{line-height:1.9}
+body[data-lang=ja] .flashcard .kanji-card,.kanji-card{font-size:clamp(48px,12vw,96px);line-height:1.2;text-align:center}
+.ja-note{margin:var(--s2) 0 0;font-size:var(--fs-xs)}

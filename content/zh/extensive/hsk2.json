@@ -1,0 +1,434 @@
+{
+  "items": [
+    {
+      "id": "extensive-zh-hsk2-01",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "去北京旅游",
+      "topic": "travel",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "上个月，我和妈妈去北京旅游。我们坐飞机去，到了机场，我们打车去酒店。酒店在一个商场旁边，离地铁很近。我们每天走路去玩，累了就在饭馆里休息。我吃了鱼，妈妈喝了红茶。我们买了很多东西，送给朋友和爷爷奶奶。虽然有点儿累，但是我们玩得很快乐。我希望明年还能去北京。",
+          "pinyin": "Shàng gè yuè, wǒ hé māma qù Běijīng lǚyóu. Wǒmen zuò fēijī qù, dào le jīchǎng, wǒmen dǎchē qù jiǔdiàn. Jiǔdiàn zài yí gè shāngchǎng pángbiān, lí dìtiě hěn jìn. Wǒmen měi tiān zǒulù qù wán, lèi le jiù zài fànguǎn li xiūxi. Wǒ chī le yú, māma hē le hóngchá. Wǒmen mǎi le hěn duō dōngxi, sòng gěi péngyou hé yéye nǎinai. Suīrán yǒudiǎnr lèi, dànshì wǒmen wán de hěn kuàilè. Wǒ xīwàng míngnián hái néng qù Běijīng."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们怎么去北京？",
+          "prompt_pinyin": "Tāmen zěnme qù Běijīng?",
+          "options": [
+            "坐飞机",
+            "坐火车",
+            "坐公交车"
+          ],
+          "options_pinyin": [
+            "Zuò fēijī",
+            "Zuò huǒchē",
+            "Zuò gōngjiāochē"
+          ],
+          "answer": "A",
+          "explanation_vi": "Văn bản nói họ đi máy bay; taxi chỉ dùng từ sân bay đến khách sạn. Dịch: Tháng trước, tôi và mẹ đi du lịch Bắc Kinh. Chúng tôi đi máy bay, đến sân bay thì bắt taxi đến khách sạn. Khách sạn ở cạnh một trung tâm thương mại, rất gần tàu điện ngầm. Ngày nào chúng tôi cũng đi bộ đi chơi, mệt thì nghỉ ở quán ăn. Tôi ăn cá, mẹ uống trà đỏ. Chúng tôi mua rất nhiều đồ, tặng bạn bè và ông bà. Tuy hơi mệt nhưng chúng tôi chơi rất vui. Tôi hy vọng sang năm vẫn có thể đến Bắc Kinh.",
+          "evidence": "我们坐飞机去",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk2-02",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "我的生日",
+      "topic": "daily_life",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "下个星期六是我的生日，我十五岁了。妈妈问我想怎么过生日。我说：“我想请同学来家里玩。”妈妈说：“好，我和爸爸给你做很多好吃的菜。”爸爸告诉我，他要送给我一块新手表，但是不让我现在看。我很高兴，已经开始等那一天了。我准备请五个朋友来，我们可以唱歌，跳舞，也可以玩一玩。希望那天天气很好。",
+          "pinyin": "Xià gè xīngqīliù shì wǒ de shēngrì, wǒ shíwǔ suì le. Māma wèn wǒ xiǎng zěnme guò shēngrì. Wǒ shuō: “Wǒ xiǎng qǐng tóngxué lái jiā li wán.” Māma shuō: “Hǎo, wǒ hé bàba gěi nǐ zuò hěn duō hǎochī de cài.” Bàba gàosu wǒ, tā yào sòng gěi wǒ yí kuài xīn shǒubiǎo, dànshì bú ràng wǒ xiànzài kàn. Wǒ hěn gāoxìng, yǐjīng kāishǐ děng nà yì tiān le. Wǒ zhǔnbèi qǐng wǔ gè péngyou lái, wǒmen kěyǐ chàng gē, tiàowǔ, yě kěyǐ wán yi wán. Xīwàng nà tiān tiānqì hěn hǎo."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "爸爸要送他什么？",
+          "prompt_pinyin": "Bàba yào sòng tā shénme?",
+          "options": [
+            "书包",
+            "手表",
+            "手机"
+          ],
+          "options_pinyin": [
+            "Shūbāo",
+            "Shǒubiǎo",
+            "Shǒujī"
+          ],
+          "answer": "B",
+          "explanation_vi": "Bố sẽ tặng một chiếc đồng hồ mới; cặp sách và điện thoại không được nhắc đến. Dịch: Thứ Bảy tuần sau là sinh nhật tôi, tôi mười lăm tuổi. Mẹ hỏi tôi muốn tổ chức sinh nhật thế nào. Tôi nói: “Con muốn mời các bạn đến nhà chơi.” Mẹ nói: “Được, mẹ và bố sẽ nấu thật nhiều món ngon cho con.” Bố bảo tôi bố sẽ tặng tôi một chiếc đồng hồ mới, nhưng không cho tôi xem bây giờ. Tôi rất vui, đã bắt đầu chờ ngày đó. Tôi định mời năm người bạn đến, chúng tôi có thể hát, nhảy, cũng có thể chơi một chút. Mong hôm đó trời đẹp.",
+          "evidence": "他要送给我一块新手表",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk2-03",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "明天考试",
+      "topic": "school",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "明天我们班有汉语考试。我从星期一开始准备，每天学习两个小时。我学词，也做题。有些词我经常忘，同学小李告诉我：“你每天晚上写三次，就不会忘了。”我这样做了三天，现在我不忘词了。老师说：“别太累，今天早一点儿休息。”我听老师的，八点就上床了，希望明天考得不错。",
+          "pinyin": "Míngtiān wǒmen bān yǒu Hànyǔ kǎoshì. Wǒ cóng xīngqīyī kāishǐ zhǔnbèi, měi tiān xuéxí liǎng gè xiǎoshí. Wǒ xué cí, yě zuò tí. Yǒuxiē cí wǒ jīngcháng wàng, tóngxué Xiǎo Lǐ gàosu wǒ: “Nǐ měi tiān wǎnshang xiě sān cì, jiù bú huì wàng le.” Wǒ zhèyàng zuò le sān tiān, xiànzài wǒ bú wàng cí le. Lǎoshī shuō: “Bié tài lèi, jīntiān zǎo yìdiǎnr xiūxi.” Wǒ tīng lǎoshī de, bā diǎn jiù shàng chuáng le, xīwàng míngtiān kǎo de búcuò."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小李告诉他怎么学词？",
+          "prompt_pinyin": "Xiǎo Lǐ gàosu tā zěnme xué cí?",
+          "options": [
+            "每天晚上写三次",
+            "每天早上读三次",
+            "看三天电视"
+          ],
+          "options_pinyin": [
+            "Měi tiān wǎnshang xiě sān cì",
+            "Měi tiān zǎoshang dú sān cì",
+            "Kàn sān tiān diànshì"
+          ],
+          "answer": "A",
+          "explanation_vi": "Tiểu Lý khuyên mỗi tối viết ba lần; văn bản không nhắc đọc buổi sáng hay xem ti vi. Dịch: Ngày mai lớp chúng tôi có bài kiểm tra tiếng Hán. Tôi bắt đầu ôn từ thứ Hai, mỗi ngày học hai tiếng. Tôi học thuộc từ trước, rồi làm bài. Có một số từ tôi hay quên, bạn học Tiểu Lý bảo tôi: “Mỗi tối cậu viết ba lần thì sẽ không quên nữa.” Tôi làm như vậy ba ngày, bây giờ tôi không quên từ nữa. Thầy cô nói: “Đừng mệt quá, hôm nay nghỉ sớm một chút.” Tôi nghe lời thầy cô, tám giờ đã lên giường, mong ngày mai làm bài tốt.",
+          "evidence": "你每天晚上写三次",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk2-04",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "我的爱好",
+      "topic": "hobby",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "我的爱好是运动。我喜欢跑步，喜欢游泳，也喜欢踢足球。每个星期六上午，我和同学在学校里踢足球，我们玩得很高兴。天气很热的时候，我去游泳，水里很舒服。爸爸说运动对身体好，他也经常和我一起去跑步。妈妈不喜欢运动，她的爱好是唱歌和跳舞。我们一家人都很快乐。",
+          "pinyin": "Wǒ de àihào shì yùndòng. Wǒ xǐhuan pǎobù, xǐhuan yóuyǒng, yě xǐhuan tī zúqiú. Měi gè xīngqīliù shàngwǔ, wǒ hé tóngxué zài xuéxiào li tī zúqiú, wǒmen wán de hěn gāoxìng. Tiānqì hěn rè de shíhou, wǒ qù yóuyǒng, shuǐ li hěn shūfu. Bàba shuō yùndòng duì shēntǐ hǎo, tā yě jīngcháng hé wǒ yìqǐ qù pǎobù. Māma bù xǐhuan yùndòng, tā de àihào shì chàng gē hé tiàowǔ. Wǒmen yì jiā rén dōu hěn kuàilè."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "谁不喜欢运动？",
+          "prompt_pinyin": "Shéi bù xǐhuan yùndòng?",
+          "options": [
+            "爸爸",
+            "妈妈",
+            "我"
+          ],
+          "options_pinyin": [
+            "Bàba",
+            "Māma",
+            "Wǒ"
+          ],
+          "answer": "B",
+          "explanation_vi": "Văn bản nói mẹ không thích thể thao; bố và tôi đều thích. Dịch: Sở thích của tôi là thể thao. Tôi thích chạy bộ, thích bơi, cũng thích đá bóng. Sáng thứ Bảy hằng tuần, tôi cùng bạn học đá bóng ở trường, chúng tôi chơi rất vui. Khi trời nóng, tôi đi bơi, ở trong nước rất dễ chịu. Bố nói thể thao tốt cho sức khỏe, bố cũng thường cùng tôi đi chạy bộ. Mẹ không thích thể thao, sở thích của mẹ là hát và nhảy. Cả nhà chúng tôi đều rất vui vẻ.",
+          "evidence": "妈妈不喜欢运动",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk2-05",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "起床晚了",
+      "topic": "daily_life",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "今天早上我起床很晚，已经七点半了。我拿着书包就往外跑。学校离我家有点儿远，走路要四十分钟，八点上课，我只能坐公交车。我跑到车站，公交车来了。车上人很多，但是我很高兴。到了学校，同学们都在教室里，老师还没来，我没有晚。我对自己说：“明天要早一点儿起床。”",
+          "pinyin": "Jīntiān zǎoshang wǒ qǐchuáng hěn wǎn, yǐjīng qī diǎn bàn le. Wǒ názhe shūbāo jiù wǎng wài pǎo. Xuéxiào lí wǒ jiā yǒudiǎnr yuǎn, zǒulù yào sìshí fēnzhōng, bā diǎn shàngkè, wǒ zhǐ néng zuò gōngjiāochē. Wǒ pǎo dào chēzhàn, gōngjiāochē lái le. Chē shang rén hěn duō, dànshì wǒ hěn gāoxìng. Dào le xuéxiào, tóngxuémen dōu zài jiàoshì li, lǎoshī hái méi lái, wǒ méiyǒu wǎn. Wǒ duì zìjǐ shuō: “Míngtiān yào zǎo yìdiǎnr qǐchuáng.”"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他怎么去学校？",
+          "prompt_pinyin": "Tā zěnme qù xuéxiào?",
+          "options": [
+            "走路",
+            "坐公交车",
+            "坐出租车"
+          ],
+          "options_pinyin": [
+            "Zǒulù",
+            "Zuò gōngjiāochē",
+            "Zuò chūzūchē"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đi bộ mất bốn mươi phút nên anh chỉ có thể đi xe buýt. Dịch: Sáng nay tôi dậy rất muộn, đã bảy rưỡi rồi. Tôi cầm cặp sách chạy ra ngoài. Trường hơi xa nhà tôi, đi bộ mất bốn mươi phút, tám giờ vào học nên tôi chỉ có thể đi xe buýt. Tôi chạy đến bến xe thì xe buýt vừa đến. Trên xe rất đông người, nhưng tôi rất vui. Đến trường, các bạn đều đã ở trong lớp, thầy cô còn chưa đến, tôi không bị muộn. Tôi tự nhủ: “Mai phải dậy sớm hơn.”",
+          "evidence": "我只能坐公交车",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk2-06",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "去药店",
+      "topic": "health",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "星期五下午，我觉得头很疼，身体也不舒服，可能是生病了。妈妈让我去药店买药，她自己在家做饭。药店在学校旁边，走路五分钟。药店里的人告诉我，这个药一天吃三次，每次吃两个，还要多喝水。回到家，我吃了药，睡了一个下午。晚上，我已经好多了。妈妈笑着说：“你要多运动，身体好了，就不会生病。”",
+          "pinyin": "Xīngqīwǔ xiàwǔ, wǒ juéde tóu hěn téng, shēntǐ yě bù shūfu, kěnéng shì shēngbìng le. Māma ràng wǒ qù yàodiàn mǎi yào, tā zìjǐ zài jiā zuòfàn. Yàodiàn zài xuéxiào pángbiān, zǒulù wǔ fēnzhōng. Yàodiàn li de rén gàosu wǒ, zhège yào yì tiān chī sān cì, měi cì chī liǎng gè, hái yào duō hē shuǐ. Huí dào jiā, wǒ chī le yào, shuì le yí gè xiàwǔ. Wǎnshang, wǒ yǐjīng hǎo duō le. Māma xiàozhe shuō: “Nǐ yào duō yùndòng, shēntǐ hǎo le, jiù bú huì shēngbìng.”"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "药一天吃几次？",
+          "prompt_pinyin": "Yào yì tiān chī jǐ cì?",
+          "options": [
+            "一次",
+            "两次",
+            "三次"
+          ],
+          "options_pinyin": [
+            "Yí cì",
+            "Liǎng cì",
+            "Sān cì"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người ở hiệu thuốc dặn mỗi ngày uống ba lần; hai là số viên mỗi lần. Dịch: Chiều thứ Sáu, tôi thấy đau đầu, người cũng khó chịu, có lẽ là bị ốm. Mẹ bảo tôi đi hiệu thuốc mua thuốc, mẹ ở nhà nấu cơm. Hiệu thuốc ở cạnh trường, đi bộ năm phút. Người ở hiệu thuốc bảo tôi thuốc này một ngày uống ba lần, mỗi lần hai viên, còn phải uống nhiều nước. Về đến nhà, tôi uống thuốc, ngủ cả buổi chiều. Buổi tối tôi đã khỏe hơn nhiều. Mẹ cười nói: “Con nên vận động nhiều, người khỏe thì sẽ không bị ốm.”",
+          "evidence": "这个药一天吃三次",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk2-07",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "新同学",
+      "topic": "school",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "今天我们班来了一个新同学。老师让她介绍一下自己。她走到前面，说：“大家好，我叫马丽，今年十六岁，从上海来。我喜欢唱歌，也喜欢画画。我爸爸是医生，妈妈是老师。我的汉语不太好，希望大家帮我。我想和大家做朋友。”同学们都笑了，坐在她旁边的小红对她说：“我们下课一起玩吧。”",
+          "pinyin": "Jīntiān wǒmen bān lái le yí gè xīn tóngxué. Lǎoshī ràng tā jièshào yíxià zìjǐ. Tā zǒu dào qiánmiàn, shuō: “Dàjiā hǎo, wǒ jiào Mǎ Lì, jīnnián shíliù suì, cóng Shànghǎi lái. Wǒ xǐhuan chàng gē, yě xǐhuan huà huà. Wǒ bàba shì yīshēng, māma shì lǎoshī. Wǒ de Hànyǔ bú tài hǎo, xīwàng dàjiā bāng wǒ. Wǒ xiǎng hé dàjiā zuò péngyou.” Tóngxuémen dōu xiào le, zuò zài tā pángbiān de Xiǎohóng duì tā shuō: “Wǒmen xiàkè yìqǐ wán ba.”"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "马丽从哪儿来？",
+          "prompt_pinyin": "Mǎ Lì cóng nǎr lái?",
+          "options": [
+            "上海",
+            "北京",
+            "学校"
+          ],
+          "options_pinyin": [
+            "Shànghǎi",
+            "Běijīng",
+            "Xuéxiào"
+          ],
+          "answer": "A",
+          "explanation_vi": "Mã Lệ tự giới thiệu mình đến từ Thượng Hải; Bắc Kinh là nơi cô đang học. Dịch: Hôm nay lớp chúng tôi có một bạn mới. Cô giáo bảo bạn ấy tự giới thiệu. Bạn đi lên phía trước, nói: “Chào các bạn, mình là Mã Lệ, năm nay mười sáu tuổi, đến từ Thượng Hải. Mình thích hát, cũng thích vẽ. Bố mình là bác sĩ, mẹ là giáo viên. Tiếng Hán của mình chưa tốt lắm, mong các bạn giúp mình. Mình muốn làm bạn với mọi người.” Các bạn đều cười, Tiểu Hồng ngồi cạnh bạn nói: “Giờ ra chơi bọn mình cùng chơi nhé.”",
+          "evidence": "从上海来",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk2-08",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "买裤子",
+      "topic": "shopping",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "星期天，我和姐姐去商场买裤子。商场里人很多，我们看了很多条。有一条黑色的，一百八十块，我觉得有点儿贵。还有一条白色的，一百二十块，很便宜，我穿着也很好看。姐姐说：“这条比黑色的好看，也便宜。”我买了白色的。出来的时候，姐姐说：“我们去饭馆吃面条儿吧。”我说：“好，我请你！”",
+          "pinyin": "Xīngqītiān, wǒ hé jiějie qù shāngchǎng mǎi kùzi. Shāngchǎng li rén hěn duō, wǒmen kàn le hěn duō tiáo. Yǒu yì tiáo hēisè de, yìbǎi bāshí kuài, wǒ juéde yǒudiǎnr guì. Hái yǒu yì tiáo báisè de, yìbǎi èrshí kuài, hěn piányi, wǒ chuānzhe yě hěn hǎokàn. Jiějie shuō: “Zhè tiáo bǐ hēisè de hǎokàn, yě piányi.” Wǒ mǎi le báisè de. Chūlái de shíhou, jiějie shuō: “Wǒmen qù fànguǎn chī miàntiáor ba.” Wǒ shuō: “Hǎo, wǒ qǐng nǐ!”"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他买了什么颜色的裤子？",
+          "prompt_pinyin": "Tā mǎi le shénme yánsè de kùzi?",
+          "options": [
+            "黑色",
+            "白色",
+            "红色"
+          ],
+          "options_pinyin": [
+            "Hēisè",
+            "Báisè",
+            "Hóngsè"
+          ],
+          "answer": "B",
+          "explanation_vi": "Anh chọn chiếc màu trắng vì rẻ hơn và đẹp hơn; chiếc màu đen hơi đắt. Dịch: Chủ nhật, tôi và chị gái đi trung tâm thương mại mua quần. Trong trung tâm rất đông người, chúng tôi xem rất nhiều chiếc. Có một chiếc màu đen, một trăm tám mươi tệ, tôi thấy hơi đắt. Còn một chiếc màu trắng, một trăm hai mươi tệ, rất rẻ, tôi mặc cũng rất đẹp. Chị nói: “Chiếc này đẹp hơn chiếc màu đen, lại còn rẻ.” Tôi mua chiếc màu trắng. Lúc đi ra, chị nói: “Mình đi quán ăn ăn mì đi.” Tôi nói: “Được, em mời chị!”",
+          "evidence": "我买了白色的",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk2-09",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "爷爷的生日",
+      "topic": "family",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "昨天是爷爷的生日，我们一家人去饭馆吃饭。饭馆就在我家前面，走路几分钟就到。爷爷喜欢吃鱼，奶奶喜欢吃肉，我喜欢吃面条儿。妈妈点了一条鱼，一个肉菜，还有面条儿。吃饭的时候，我们送给爷爷一件新衣服。爷爷笑着说：“谢谢你们，我今天很快乐！”奶奶说：“身体好，每天都是生日。”",
+          "pinyin": "Zuótiān shì yéye de shēngrì, wǒmen yì jiā rén qù fànguǎn chīfàn. Fànguǎn jiù zài wǒ jiā qiánmiàn, zǒulù jǐ fēnzhōng jiù dào. Yéye xǐhuan chī yú, nǎinai xǐhuan chī ròu, wǒ xǐhuan chī miàntiáor. Māma diǎn le yì tiáo yú, yí gè ròu cài, hái yǒu miàntiáor. Chīfàn de shíhou, wǒmen sòng gěi yéye yí jiàn xīn yīfu. Yéye xiàozhe shuō: “Xièxie nǐmen, wǒ jīntiān hěn kuàilè!” Nǎinai shuō: “Shēntǐ hǎo, měi tiān dōu shì shēngrì.”"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们送给爷爷什么？",
+          "prompt_pinyin": "Tāmen sòng gěi yéye shénme?",
+          "options": [
+            "一件新衣服",
+            "一块手表",
+            "一条鱼"
+          ],
+          "options_pinyin": [
+            "Yí jiàn xīn yīfu",
+            "Yí kuài shǒubiǎo",
+            "Yì tiáo yú"
+          ],
+          "answer": "A",
+          "explanation_vi": "Cả nhà tặng ông một chiếc áo mới; cá là món mẹ gọi. Dịch: Hôm qua là sinh nhật ông, cả nhà chúng tôi đi quán ăn dùng bữa. Quán ngay phía trước nhà tôi, đi bộ vài phút là đến. Ông thích ăn cá, bà thích ăn thịt, tôi thích ăn mì. Mẹ gọi một con cá, một món thịt và mì. Trong bữa ăn, chúng tôi tặng ông một chiếc áo mới. Ông cười nói: “Cảm ơn các con, hôm nay ông rất vui!” Bà nói: “Khỏe mạnh thì ngày nào cũng là sinh nhật.”",
+          "evidence": "我们送给爷爷一件新衣服",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk2-10",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "在网上学汉语",
+      "topic": "study",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "我的汉语老师在中国，我们在网上上课，每个星期三次，每次一个小时。开始的时候，我听不懂，老师说得很快，我就告诉她：“老师，请说慢一点儿。”她笑了，说得慢了。现在我已经认识三百个汉字，也能写一些字。每次上课，老师介绍今天学什么，再问我们问题。我很喜欢这样上课。我希望明年去中国，看看老师。",
+          "pinyin": "Wǒ de Hànyǔ lǎoshī zài Zhōngguó, wǒmen zài wǎngshàng shàngkè, měi gè xīngqī sān cì, měi cì yí gè xiǎoshí. Kāishǐ de shíhou, wǒ tīng bu dǒng, lǎoshī shuō de hěn kuài, wǒ jiù gàosu tā: “Lǎoshī, qǐng shuō màn yìdiǎnr.” Tā xiào le, shuō de màn le. Xiànzài wǒ yǐjīng rènshi sānbǎi gè Hànzì, yě néng xiě yìxiē zì. Měi cì shàngkè, lǎoshī jièshào jīntiān xué shénme, zài wèn wǒmen wèntí. Wǒ hěn xǐhuan zhèyàng shàngkè. Wǒ xīwàng míngnián qù Zhōngguó, kànkan lǎoshī."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "老师为什么说得慢了？",
+          "prompt_pinyin": "Lǎoshī wèishénme shuō de màn le?",
+          "options": [
+            "学生请她说慢一点儿",
+            "她今天很累",
+            "今天的课很长"
+          ],
+          "options_pinyin": [
+            "Xuésheng qǐng tā shuō màn yìdiǎnr",
+            "Tā jīntiān hěn lèi",
+            "Jīntiān de kè hěn cháng"
+          ],
+          "answer": "A",
+          "explanation_vi": "Học sinh nói nghe không hiểu và xin cô nói chậm lại, sau đó cô nói chậm hơn. Dịch: Cô giáo tiếng Hán của tôi ở Trung Quốc, chúng tôi học trực tuyến, mỗi tuần ba buổi, mỗi buổi một tiếng. Lúc mới đầu tôi nghe không hiểu, cô nói rất nhanh, tôi liền nói với cô: “Thưa cô, xin cô nói chậm một chút.” Cô cười, nói chậm lại. Bây giờ tôi đã biết ba trăm chữ Hán, cũng viết được một số chữ. Mỗi buổi học, cô giới thiệu trước hôm nay học gì, rồi hỏi chúng tôi câu hỏi. Tôi rất thích học như vậy. Tôi hy vọng sang năm đến Trung Quốc để gặp cô.",
+          "evidence": "请说慢一点儿",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    }
+  ]
+}

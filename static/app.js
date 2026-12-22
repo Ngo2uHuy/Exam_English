@@ -10,15 +10,25 @@ let speechConfig = null, speechController = null, speechAudio = null, speechCanc
 let fieldId = 0;
 let experience = null, experienceUserId = null, speechRelease = null;
 const platform = globalThis.EnglishPathPlatform;
-const navGroups = [['Học hôm nay',[['dashboard','Tổng quan'],['roadmap','Lộ trình'],['profile','Mục tiêu của tôi']]],['Luyện Nghe - Đọc',[['practice','Luyện tập'],['study','Đọc/nghe mở rộng'],['reading','Tin tức & sách'],['topics','Chủ đề & lĩnh vực']]],['Viết - Nói',[['writing','Luyện Viết'],['speaking','Luyện Nói']]],['Thi thử',[['tests','Thi thử & chẩn đoán'],['errors','Sổ lỗi sai']]],['Tiến độ',[['reports','Thống kê & báo cáo']]],['Từ vựng & Ngữ pháp',[['srs','Ôn flashcard'],['courses','Khóa từ vựng'],['vocab','Từ vựng'],['grammar','Game ngữ pháp']]],['YouTube',[['youtube','YouTube']]],['Tài liệu',[['lessons','Bài học'],['resources','Tài liệu web']]]];
-const zh = globalThis.EnglishPathZh;
+const navGroups = [['Học hôm nay',[['dashboard','Tổng quan'],['roadmap','Lộ trình'],['profile','Mục tiêu của tôi']]],['Luyện Nghe - Đọc',[['practice','Luyện tập'],['study','Đọc/nghe mở rộng'],['reading','Tin tức & sách'],['topics','Chủ đề & lĩnh vực']]],['Viết - Nói',[['writing','Luyện Viết'],['speaking','Luyện Nói']]],['Thi thử',[['tests','Thi thử & chẩn đoán'],['errors','Sổ lỗi sai']]],['Tiến độ',[['reports','Thống kê & báo cáo']]],['Từ vựng & Ngữ pháp',[['srs','Ôn flashcard'],['courses','Khóa từ vựng'],['vocab','Từ vựng'],['tones','Luyện thanh điệu'],['grammar','Game ngữ pháp']]],['YouTube',[['youtube','YouTube']]],['Tài liệu',[['lessons','Bài học'],['resources','Tài liệu web']]]];
+const zh = globalThis.EnglishPathZh, ja = globalThis.EnglishPathJa;
 // Language is derived from the active exam profile (HSK -> zh). Pages below only exist for English content in v1.
 let profiles = null, profilePreselect = null;
-const isZh = (p = profile) => p?.lang === 'zh' || p?.exam === 'hsk';
-const voiceTag = () => isZh() ? 'zh-CN' : 'en-US';
+const langOf = (p = profile) => p?.lang === 'ja' || p?.exam === 'jlpt' ? 'ja' : p?.lang === 'zh' || p?.exam === 'hsk' ? 'zh' : 'en';
+const isZh = (p = profile) => langOf(p) === 'zh';
+const isJa = (p = profile) => langOf(p) === 'ja';
+const LANG_TAGS = {en:'en-US',zh:'zh-CN',ja:'ja-JP'};
+const voiceTag = () => LANG_TAGS[langOf()];
+// lang attribute for inputs that take CJK text; English keeps the browser default.
+const cjkTag = p => ({zh:'zh-CN',ja:'ja'})[langOf(p)];
 const enOnlyPages = new Set(['reading','topics','youtube','lessons','resources','grammar']);
-const targetText = p => p.exam === 'hsk' ? `cấp ${p.target}` : p.target;
-const examLabel = p => `${isZh(p) ? '中' : 'EN'} · ${p.exam === 'hsk' ? 'HSK' : p.exam.toUpperCase()} ${p.target}`;
+const zhOnlyPages = new Set(['tones']);
+// Japanese v1 has no Viết/Nói and no English-only pages; Từ vựng returns with the vocabulary wave (J1).
+const jaHiddenPages = new Set([...enOnlyPages,'tones','writing','speaking','vocab']);
+const hiddenPages = () => ({zh:enOnlyPages,ja:jaHiddenPages,en:zhOnlyPages})[langOf()];
+const targetText = p => p.exam === 'hsk' ? `cấp ${p.target}` : p.exam === 'jlpt' ? `N${p.target}` : p.target;
+const LANG_MARK = {en:'EN',zh:'中',ja:'日'}, EXAM_NAME = {hsk:'HSK',jlpt:'JLPT'};
+const examLabel = p => `${LANG_MARK[langOf(p)]} · ${EXAM_NAME[p.exam] || p.exam.toUpperCase()} ${p.exam === 'jlpt' ? 'N' : ''}${p.target}`;
 // GET endpoints whose data depends on the exam; the service worker keys its cache on the URL, so ?exam= must always be sent.
 const EXAM_SCOPED = /^\/(dashboard|progress|plan|roadmap(\/calendar)?|reports\/(summary|weekly)|courses(\/[^?]*)?|course-lessons\/[^?]*|grammar|submissions(\/\d+)?|srs|errors)(\?|$)/;
 const skillNames = {listening:'Nghe',reading:'Đọc',writing:'Viết',speaking:'Nói',general:'Nghe + Đọc'};
@@ -113,6 +123,7 @@ async function applyRoute() {
     if (head === 'task') { return renderTaskEditor(await api(`/tasks/${slug(id)}`).catch(error => { const kept = error.offline && platform?.recent.get('task',id); if (!kept) throw error; return kept; })); }
     if (head === 'submission') return await openSubmission(Number(id));
     if (head === 'topics') { page = 'topics'; return await openTopic(id); }
+    if (head === 'vocab' && id === 'hanzi' && isZh() && parts[2]) { page = 'vocab'; return await openHanzi(parts[2]); }
     if (head === 'lesson') { page = 'courses'; return await openCourseLesson(id); }
     if (head === 'grammar') { page = 'grammar'; return await openGrammarSession(Number(id)); }
     if (head === 'youtube') { page = 'youtube'; return await openYoutube(id); }
@@ -120,7 +131,7 @@ async function applyRoute() {
     if (head === 'study') {
       page = 'study';
       for (const skill of ['reading','listening']) {
-        const found = (await api(`/study?exam=${profile.exam}&skill=${skill}&level=5`)).items.find(item => item.id === id);
+        const found = (await api(`/study?exam=${profile.exam}&skill=${skill}&${isZh() ? 'hsk_level=7' : 'level=5'}`)).items.find(item => item.id === id);
         if (found) return openStudy(found);
       }
     }
@@ -258,10 +269,12 @@ function shell(title, subtitle) {
   root.querySelector('#subtitle').textContent = subtitle;
   if(speechConfig?.engine==='supertonic3')root.querySelector('#subtitle').after(el('small','Giọng đọc: Supertonic-3 chạy trên máy · giọng nam/nữ; accent có thể khác bài gốc.','speech-engine muted'));
   root.querySelector('.badge').textContent = profile ? `${profile.exam.toUpperCase()} · Mục tiêu ${targetText(profile)}` : 'Bước đầu tiên';
-  document.body.dataset.lang = isZh() ? 'zh' : 'en';
+  document.body.dataset.lang = langOf();
+  if (isZh()) zhApplyPrefs();
+  if (isJa()) jaApplyPrefs();
   if (profile) root.querySelector('.topbar-end').prepend(langSwitch());
   for (const [group,items] of navGroups) {
-    const visible = items.filter(([id]) => !(isZh() && enOnlyPages.has(id)));
+    const visible = items.filter(([id]) => !hiddenPages().has(id));
     if (!visible.length) continue;
     root.querySelector('nav').append(el('p',group,'nav-group'));
     for (const [id,label] of visible) {
@@ -272,7 +285,8 @@ function shell(title, subtitle) {
       root.querySelector('nav').append(node);
     }
   }
-  if (isZh()) root.querySelector('nav').append(el('p','Tin tức & sách, Chủ đề, YouTube, Ngữ pháp và Tài liệu web hiện chỉ có tiếng Anh.','nav-note muted'));
+  if (isJa()) root.querySelector('#subtitle').after(jaToolbar());
+  if (isZh() || isJa()) root.querySelector('nav').append(el('p','Tin tức & sách, Chủ đề, YouTube, Ngữ pháp và Tài liệu web hiện chỉ có tiếng Anh.','nav-note muted'));
   const logout = button('Đăng xuất', async () => {
     if (pendingSave) await pendingSave();
     await studyTimer.flush();
@@ -302,10 +316,10 @@ function langSwitch() {
   toggle.classList.add('lang-current'); toggle.setAttribute('aria-haspopup','true'); toggle.setAttribute('aria-expanded','false');
   for (const p of rows) {
     const item = button(examLabel(p),async () => { wrap.classList.remove('open'); if (p.exam !== profile.exam) await switchExam(p.exam); },true);
-    item.dataset.exam = p.exam; item.setAttribute('aria-pressed',String(p.exam === profile.exam)); if (isZh(p)) item.lang = 'zh-CN'; list.append(item);
+    item.dataset.exam = p.exam; item.setAttribute('aria-pressed',String(p.exam === profile.exam)); if (cjkTag(p)) item.lang = cjkTag(p); list.append(item);
   }
-  // A second language is offered while one side (English or Chinese) has no profile yet.
-  const missing = !rows.some(p => isZh(p)) ? 'hsk' : !rows.some(p => !isZh(p)) ? 'toeic' : null;
+  // Another language is offered while any of English/Chinese/Japanese has no profile yet; the goal form lists the rest.
+  const missing = [['hsk','zh'],['jlpt','ja'],['toeic','en']].find(([,lang]) => !rows.some(p => langOf(p) === lang))?.[0] || null;
   if (missing) list.append(button('+ Thêm ngôn ngữ',() => { wrap.classList.remove('open'); profilePreselect = missing; return navigate('profile'); },true));
   wrap.append(toggle,list); return wrap;
 }
@@ -347,13 +361,14 @@ async function navigate(next) {
   if (pendingSave) await pendingSave();
   page = next;
   if (!profile && page !== 'profile') page = 'profile';
-  if (isZh() && enOnlyPages.has(page)) page = 'dashboard';
+  if (hiddenPages().has(page)) page = 'dashboard';
   go(`#/${page}`);
   if (page === 'profile') return renderProfile();
   if (page === 'practice') return renderPracticeList();
   if (page === 'lessons') return renderLessons();
   if (page === 'resources') return renderResources();
-  if (page === 'vocab') return renderVocab();
+  if (page === 'vocab') return isZh() ? renderZhVocab() : renderVocab();
+  if (page === 'tones') return renderTones();
   if (page === 'srs') return renderCards();
   if (page === 'courses') return renderCourses();
   if (page === 'topics') return renderTopics();
@@ -385,27 +400,29 @@ async function runAction(action) {
     const data = await api('/tests','POST',{exam:profile.exam,skill:params.skill || 'general',mode:params.mode});
     page = 'tests'; testIds(ids => [...new Set([...ids,data.attempt_id])]); return renderTest(data);
   }
+  if (target === 'courses' && params.mode) return runCourseAction(params);
   const pages = navGroups.flatMap(([,items]) => items.map(([key]) => key));
   return navigate(pages.includes(target) ? target : 'dashboard');
 }
 
 function renderProfile() {
   const view = shell('Đặt mục tiêu của bạn', 'Chọn kỳ thi và nhịp học phù hợp với lịch sinh hoạt. Bạn có thể thay đổi bất cứ lúc nào.');
-  view.innerHTML = `<form class="card stack profile-form"><label class="field">Kỳ thi<select name="exam"><option value="toeic">TOEIC</option><option value="ielts">IELTS Academic</option><option value="hsk">HSK 3.0 (tiếng Trung)</option></select></label><label class="field">Điểm mục tiêu<input type="number" name="target" required><select name="hsk_level" hidden>${[1,2,3,4,5,6,7,8,9].map(n => `<option value="${n}">HSK ${n}</option>`).join('')}</select></label><p class="muted hsk-note" hidden>HSK 3.0 có 9 cấp. Chọn cấp 7, 8 hay 9 đều thi chung một đề 7–9. HSKK (thi nói) là kỳ thi riêng.</p><div class="grid"><label class="field">Ngày thi (không bắt buộc)<input type="date" name="exam_date"></label><label class="field">Số phút học mỗi ngày<input type="number" name="daily_minutes" min="15" max="240" required></label></div><div><button class="btn" type="submit">Lưu mục tiêu</button></div><small>Khi chuyển kỳ thi, lịch sử bài luyện của kỳ thi trước vẫn được giữ lại.</small></form>`;
+  view.innerHTML = `<form class="card stack profile-form"><label class="field">Kỳ thi<select name="exam"><option value="toeic">TOEIC</option><option value="ielts">IELTS Academic</option><option value="hsk">HSK 3.0 (tiếng Trung)</option><option value="jlpt">JLPT (tiếng Nhật)</option></select></label><label class="field">Điểm mục tiêu<input type="number" name="target" required><select name="hsk_level" hidden>${[1,2,3,4,5,6,7,8,9].map(n => `<option value="${n}">HSK ${n}</option>`).join('')}</select><select name="jlpt_level" hidden>${[5,4,3,2,1].map(n => `<option value="${n}">N${n}</option>`).join('')}</select></label><p class="muted jlpt-note" hidden>JLPT thi tháng 7 và tháng 12 hằng năm (chọn ngày thi gần nhất). Kỳ thi không có phần Nói/Viết. Đổi cấp N sẽ xóa ước tính điểm cũ.</p><p class="muted hsk-note" hidden>HSK 3.0 có 9 cấp. Chọn cấp 7, 8 hay 9 đều thi chung một đề 7–9. HSKK (thi nói) là kỳ thi riêng.</p><div class="grid"><label class="field">Ngày thi (không bắt buộc)<input type="date" name="exam_date"></label><label class="field">Số phút học mỗi ngày<input type="number" name="daily_minutes" min="15" max="240" required></label></div><div><button class="btn" type="submit">Lưu mục tiêu</button></div><small>Khi chuyển kỳ thi, lịch sử bài luyện của kỳ thi trước vẫn được giữ lại.</small></form>`;
   const form = view.querySelector('form');
   const fields = form.elements;
   fields.exam.value = profilePreselect || profile?.exam || 'toeic'; profilePreselect = null;
   // The form edits the profile of the chosen exam: reuse its saved values when that exam already has one.
   const saved = exam => (profile?.exam === exam ? profile : profiles?.find(p => p.exam === exam));
   function updateTarget() {
-    const kind = fields.exam.value, toeic = kind === 'toeic', hsk = kind === 'hsk', old = saved(kind);
-    fields.target.hidden = hsk; fields.target.disabled = hsk; fields.hsk_level.hidden = !hsk; fields.hsk_level.disabled = !hsk;
-    form.querySelector('.hsk-note').hidden = !hsk;
+    const kind = fields.exam.value, toeic = kind === 'toeic', hsk = kind === 'hsk', jlpt = kind === 'jlpt', old = saved(kind), band = hsk || jlpt;
+    fields.target.hidden = band; fields.target.disabled = band; fields.hsk_level.hidden = !hsk; fields.hsk_level.disabled = !hsk; fields.jlpt_level.hidden = !jlpt; fields.jlpt_level.disabled = !jlpt;
+    form.querySelector('.hsk-note').hidden = !hsk; form.querySelector('.jlpt-note').hidden = !jlpt;
     fields.target.min = toeic ? 450 : 5;
     fields.target.max = toeic ? 990 : 8.5;
     fields.target.step = toeic ? 5 : .5;
-    fields.target.value = old && !hsk ? old.target : (toeic ? 750 : 6.5);
+    fields.target.value = old && !band ? old.target : (toeic ? 750 : 6.5);
     fields.hsk_level.value = old && hsk ? old.target : 3;
+    fields.jlpt_level.value = old && jlpt ? old.target : 4;
   }
   updateTarget();
   fields.exam.addEventListener('change', () => { updateTarget(); const old = saved(fields.exam.value); if (old) { fields.daily_minutes.value = old.daily_minutes || 45; fields.exam_date.value = old.exam_date || ''; } });
@@ -419,8 +436,8 @@ function renderProfile() {
     const submit = form.querySelector('button');
     submit.disabled = true;
     try {
-      const level = fields.exam.value === 'hsk';
-      profile = await api('/profile', 'PUT', { exam: fields.exam.value, target: Number(level ? fields.hsk_level.value : fields.target.value), exam_date: fields.exam_date.value || null, daily_minutes: Number(fields.daily_minutes.value) });
+      const picked = {hsk:fields.hsk_level,jlpt:fields.jlpt_level}[fields.exam.value] || fields.target;
+      profile = await api('/profile', 'PUT', { exam: fields.exam.value, target: Number(picked.value), exam_date: fields.exam_date.value || null, daily_minutes: Number(fields.daily_minutes.value) });
       platform?.session.save(user,profile); await loadProfiles();
       await navigate('dashboard');
     } catch (error) { showError(error); }
@@ -479,7 +496,7 @@ async function renderDashboard() {
   view.insertBefore(estimates,view.lastChild);
   if (dashboard.weak_tags.length) {
     const weak = el('section',undefined,'card'); weak.append(el('h2','Kỹ năng cần luyện thêm'));
-    for (const tag of dashboard.weak_tags) weak.append(el('p',`${tag.section} · ${tag.skill_tag}: ${tag.correct}/${tag.n} đúng`));
+    for (const tag of dashboard.weak_tags) weak.append(el('p',`${tag.section} · ${tagLabel(tag.skill_tag)}: ${tag.correct}/${tag.n} đúng`));
     view.insertBefore(weak,view.lastChild);
   }
   const history = el('div',undefined,'card');
@@ -564,16 +581,16 @@ function addPhraseCard(view, phrase = '', meaning = '', sourceItem, title = 'Lư
 async function renderStudy() {
   go('#/study');
   const view = shell('Đọc/nghe mở rộng','Chọn bài dễ hiểu; nếu phải tra quá nhiều từ, giảm level. Skim lấy ý chính, scan tìm thông tin; không tính điểm thi.');
-  const skill = select([['reading','Đọc'],['listening','Nghe']]), level = select([['1','Level 1'],['2','Level 2'],['3','Level 3'],['4','Level 4'],['5','Level 5']]);
-  level.value = '3'; const list = el('div',undefined,'grid');
-  view.append(field('Kỹ năng',skill),field('Độ khó tối đa',level),list);
+  const skill = select([['reading','Đọc'],['listening','Nghe']]), level = isZh() ? select([1,2,3,4,5,6,7].map(n => [String(n),n === 7 ? 'HSK 7–9' : `HSK ${n}`])) : select([['1','Level 1'],['2','Level 2'],['3','Level 3'],['4','Level 4'],['5','Level 5']]);
+  level.value = isZh() ? String(Math.min(7,Math.max(1,Number(profile.target) || 1))) : '3'; const list = el('div',undefined,'grid');
+  view.append(field('Kỹ năng',skill),field(isZh() ? 'Cấp HSK tối đa' : 'Độ khó tối đa',level),list);
   let loadVersion = 0;
   async function load() {
-    const version = ++loadVersion, data = await api(`/study?exam=${profile.exam}&skill=${skill.value}&level=${level.value}`);
+    const version = ++loadVersion, data = await api(`/study?exam=${profile.exam}&skill=${skill.value}&${isZh() ? 'hsk_level' : 'level'}=${level.value}`);
     if (!view.isConnected || version !== loadVersion) return;
     list.replaceChildren();
     for (const item of data.items) {
-      const card = el('section',undefined,'card'); card.append(el('h3',item.title),el('p',`${skillNames[item.skill]} · Level ${item.level}${item.id.startsWith('extensive-') ? ' · Tiếng Anh chung' : ''}`),button('Mở bài',() => openStudy(item))); list.append(card);
+      const card = el('section',undefined,'card'); card.append(el('h3',item.title),el('p',`${skillNames[item.skill]} · ${isZh() ? `HSK ${item.hsk_level || item.level}` : `Level ${item.level}`}${item.id.startsWith('extensive-') ? ' · Tiếng Anh chung' : ''}`),button('Mở bài',() => openStudy(item))); list.append(card);
     }
     if (!data.items.length) list.append(el('p','Chưa có bài ở level này.'));
   }
@@ -585,7 +602,8 @@ function openStudy(item) {
   const view = shell(item.title,'Đọc/nghe để hiểu ý chính. Bắt đầu phiên, hoàn thành bài rồi ghi nhận thời gian.');
   const mode = select(item.skill === 'reading' ? [['extensive','Đọc mở rộng'],['skim','Skimming · 60 giây'],['scan','Scanning · 30 giây']] : [['extensive','Nghe mở rộng']]);
   const status = el('p'), body = el('div'); body.hidden = true;
-  const lookup = addPhraseCard(body,'','',item.id,'Tra từ hoặc lưu cụm trong bài');
+  const zhOn = isZh(), zhLookup = zhOn ? zhLookupBox() : null;
+  const lookup = zhOn ? null : addPhraseCard(body,'','',item.id,'Tra từ hoặc lưu cụm trong bài');
   let session, started, timer, active = false, lookupVersion = 0;
   async function lookupWord(word) {
     const version = ++lookupVersion;
@@ -600,7 +618,9 @@ function openStudy(item) {
       if (view.isConnected && version === lookupVersion) lookup.status.textContent = `${entry.meaning_vi} · ${entry.example} · Đã thêm SRS.`;
     } else { lookup.back.value = ''; lookup.status.textContent = 'Chưa có nghĩa trong kho. Nhập nghĩa đã xác minh rồi lưu cụm.'; }
   }
+  if (zhOn) body.append(zhToolbar());
   for (const passage of item.passages || []) {
+    if (zhOn) { body.append(zhPassage(passage,zhLookup)); continue; }
     const text = el('p',undefined,'passage');
     for (const token of passage.text.split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/u)) {
       if (/^[A-Za-z]/u.test(token)) { const word = el('span',token,'study-word'); word.tabIndex = 0; word.setAttribute('role','button'); word.addEventListener('click',() => { void lookupWord(token).catch(showError); }); word.addEventListener('keydown',event => { if (event.key === 'Enter') { event.preventDefault(); void lookupWord(token).catch(showError); } }); text.append(word); }
@@ -608,14 +628,15 @@ function openStudy(item) {
     }
     body.append(text);
   }
-  if (item.audio_script?.length) body.append(button('Nghe bài',() => speak(item.audio_script),true),details('Transcript để đối chiếu',item.audio_script.map(l => l.text).join('\n')));
+  if (zhLookup) body.append(zhLookup.box);
+  if (item.audio_script?.length) body.append(kbPlayButton('Nghe bài',() => speak(item.audio_script)),details('Transcript để đối chiếu',item.audio_script.map(l => l.text).join('\n')));
   const response = el('textarea'); response.rows = 3; response.placeholder = 'Một câu tóm tắt ý chính, hoặc thông tin bạn tìm được…'; const responseField = field('Ghi nhớ sau khi đọc/nghe',response); body.append(responseField);
   keepDraft(responseField,`study:${item.id}`);
   const finish = button('Hoàn thành và lưu thời gian',async () => {
     if (!session) return;
     const result = await api(`/study/${session.id}/finish`,'POST',{seconds:Math.floor((performance.now()-started)/1000)});
     active = false; clearInterval(timer); stopAudio(); finish.disabled = true; finish.dataset.keepDisabled = 'true';
-    status.textContent = `Đã lưu ${result.seconds} giây · ${result.words} từ · ${Math.round(result.wpm)} từ/phút (ước tính theo toàn bài).`;
+    status.textContent = result.unit === 'char' ? `Đã lưu ${result.seconds} giây · ${result.words} chữ · ${Math.round(result.cpm)} chữ/phút (ước tính theo toàn bài).` : `Đã lưu ${result.seconds} giây · ${result.words} từ · ${Math.round(result.wpm)} từ/phút (ước tính theo toàn bài).`;
   });
   finish.disabled = true;
   const start = button('Bắt đầu phiên',async () => {
@@ -623,6 +644,7 @@ function openStudy(item) {
     if (!view.isConnected) return;
     started = performance.now(); active = true; body.hidden = false; mode.disabled = true; start.disabled = true; start.dataset.keepDisabled = 'true'; finish.disabled = false;
     const limit = mode.value === 'skim' ? 60 : mode.value === 'scan' ? 30 : 0;
+    if (zhOn && item.skill === 'reading' && !limit) addCountdown(body,Math.max(60,Math.round(zh.countChars((item.passages || []).map(p => p.text).join('')) * .6)),'Định mức đọc (~100 chữ/phút)');
     status.textContent = limit ? `Còn ${limit} giây; ${mode.value === 'skim' ? 'tìm ý chính' : 'chọn một tên/số/ngày trong bài để định vị'}.` : 'Đang học…';
     timer = setInterval(() => {
       const elapsed = Math.floor((performance.now()-started)/1000);
@@ -653,24 +675,36 @@ async function renderPracticeList() {
   if (!view.isConnected) return;
   const mode = select([['adaptive','Theo điểm yếu'],['drill','Theo phần đã chọn'],['mixed','Trộn dạng trong cùng kỹ năng']]);
   view.append(field('Cách chọn bài',mode));
-  for (const [skill,title] of [['listening','Nghe hiểu'],['reading','Đọc hiểu']]) {
-    view.append(el('h2',title,'section-header'));
-    const grid = el('div',undefined,'grid');
-    const sections = data.sections.filter(s => s.skill === skill && s.items > 0);
-    for (const section of sections) {
-      const card = el('section',undefined,'card');
-      card.append(el('p',profile.exam.toUpperCase(),'eyebrow'),el('h3',section.name_vi),el('p',`${section.items} bài · ${section.questions} câu hỏi`,'muted'),button('Luyện phần này →',async () => {
-        const attempt = await api('/practice','POST',{exam:profile.exam,skill,section:section.section,mode:mode.value});
-        if (view.isConnected) renderAttempt(attempt);
-      })); grid.append(card);
+  // HSK: pick the level (default every level up to the target) and the question form; both are sent to /practice.
+  const top = Math.min(7,Math.max(1,Number(profile.target) || 1));
+  const level = select([['','Mọi cấp ≤ mục tiêu'],...Array.from({length:top},(_,i) => [String(i + 1),i === 6 ? 'HSK 7–9' : `HSK ${i + 1}`])]);
+  const qtype = select([['','Mọi dạng câu'],['mcq','Chọn đáp án (A/B/C)'],['judge','Đúng/sai (对/错)'],['matching','Ghép A–F'],['gap','Điền chữ / pinyin'],['order','Sắp xếp câu'],['arrange','Sắp xếp từ']]);
+  if (isZh()) { const filters = el('div',undefined,'zh-filters'); filters.append(field('Cấp HSK',level),field('Dạng câu',qtype)); view.append(filters,zhToolbar()); }
+  const lists = el('div'); view.append(lists);
+  const skills = isZh() ? [['listening','Nghe hiểu'],['reading','Đọc hiểu'],['writing','Viết (câu khách quan)']] : [['listening','Nghe hiểu'],['reading','Đọc hiểu']];
+  const draw = () => {
+    lists.replaceChildren();
+    for (const [skill,title] of skills) {
+      lists.append(el('h2',title,'section-header'));
+      const grid = el('div',undefined,'grid');
+      const sections = data.sections.map(s => ({...s,count:isZh() && level.value ? s.levels?.[level.value] || 0 : s.items})).filter(s => s.skill === skill && s.practice !== false && s.count > 0 && (!isZh() || !qtype.value || (s.qtypes || []).includes(qtype.value)));
+      for (const section of sections) {
+        const card = el('section',undefined,'card');
+        card.append(el('p',profile.exam.toUpperCase(),'eyebrow'),el('h3',section.name_vi),el('p',isZh() && level.value ? `${section.count} bài ở cấp này` : `${section.items} bài · ${section.questions} câu hỏi`,'muted'),button('Luyện phần này →',async () => {
+          const attempt = await api('/practice','POST',{exam:profile.exam,skill,section:section.section,mode:mode.value,...(isZh() && level.value ? {hsk_level:Number(level.value)} : {}),...(isZh() && qtype.value ? {qtype:qtype.value} : {})});
+          if (view.isConnected) renderAttempt(attempt);
+        })); grid.append(card);
+      }
+      if (!sections.length) grid.append(el('p',isZh() && (level.value || qtype.value) ? 'Chưa có bài khớp cấp/dạng câu này.' : 'Nội dung đang được bổ sung.','empty'));
+      lists.append(grid);
     }
-    if (!sections.length) grid.append(el('p','Nội dung đang được bổ sung.','empty'));
-    view.append(grid);
-  }
+  };
+  level.addEventListener('change',draw); qtype.addEventListener('change',draw); draw();
 }
 
 function speak(lines, rate = .9, onLine = () => {}) {
   if (isZh()) return speakZh(lines,rate,onLine);
+  if (isJa()) return speakJa(lines,rate,onLine);
   if (speechConfig?.engine === 'supertonic3') return speakLocal(lines,rate,onLine);
   if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) throw new Error('Trình duyệt chưa hỗ trợ đọc văn bản. Hãy dùng Chrome hoặc Edge.');
   const release = experience?.hold('speech');
@@ -709,6 +743,25 @@ async function speakZh(lines, rate, onLine) {
         const reason = result.reason === 'no-voice' || result.reason === 'unsupported' ? 'Thiết bị chưa có giọng đọc tiếng Trung (zh-CN). Cài giọng tại Settings → Time & Language → Speech (Windows) hoặc dùng Edge. Transcript:' : 'Không phát được giọng đọc tiếng Trung. Transcript:';
         status.hidden = false; status.replaceChildren(el('span',reason),el('span',lines.map(line => line.text).join('\n'),'zh-transcript'));
       } else showError(new Error('Không phát được giọng đọc tiếng Trung.'));
+    } else if (status && epoch === speechEpoch) status.hidden = true;
+  } finally { finish(); }
+}
+
+// Japanese uses the browser's ja-JP voices unless the server reports langs.ja === true; without a voice the transcript is shown.
+async function speakJa(lines, rate, onLine) {
+  stopAudio(); const epoch = speechEpoch, release = experience?.hold('speech'), status = document.querySelector('#speech-status');
+  speechRelease = release;
+  const finish = () => { release?.(); if (speechRelease === release) speechRelease = null; };
+  try {
+    await ja.ready();
+    if (epoch !== speechEpoch) return;
+    const result = await ja.speak(lines,{rate,onLine,isCancelled:() => epoch !== speechEpoch});
+    if (!result.ok && epoch === speechEpoch) {
+      if (status) {
+        const reason = result.reason === 'no-voice' || result.reason === 'unsupported' ? 'Thiết bị chưa có giọng đọc tiếng Nhật (ja-JP). Cài giọng tại Settings → Time & Language → Speech (Windows) hoặc dùng Edge. Transcript:' : 'Không phát được giọng đọc tiếng Nhật. Transcript:';
+        status.hidden = false; status.replaceChildren(el('span',reason),el('span',lines.map(line => ja.plain(line.text)).join('\n'),'zh-transcript'));
+        status.lang = 'ja';
+      } else showError(new Error('Không phát được giọng đọc tiếng Nhật.'));
     } else if (status && epoch === speechEpoch) status.hidden = true;
   } finally { finish(); }
 }
@@ -793,14 +846,17 @@ function renderAttempt(attempt) {
   const {item,result} = attempt;
   const audioLines = [...(item.audio_script || [])];
   if (item.options_audio_only) audioLines.splice(0,audioLines.length,...practiceAudio(item));
-  const view = shell(item.title,`${item.foundation ? 'Nền tảng dùng chung · không phải đề thi' : item.exam.toUpperCase() + ' · ' + item.section} · ${item.questions.length} câu`);
+  const view = shell(item.title,`${item.foundation ? 'Nền tảng dùng chung · không phải đề thi' : item.exam.toUpperCase() + (item.hsk_level ? ' ' + (item.hsk_level === 7 ? '7–9' : item.hsk_level) : '') + ' · ' + item.section} · ${item.questions.length} câu`);
   // Chinese has no spaces: reading is budgeted per Han character (~100/min) and listening per spoken character (~4/s).
   const hanLength = lines => zh.countChars(lines.map(line => line.text ?? line).join(''));
-  if (!result && item.skill === 'reading') addCountdown(view,isZh() ? Math.max(60,Math.round(zh.countChars(item.context) * .6) + item.questions.length * 20) : item.exam === 'ielts' ? 1200 : item.questions.length * 60,'Định mức đọc');
+  const zhReadText = [item.context,...(item.passages || []).map(p => p.text),...item.questions.flatMap(q => [q.prompt,...(q.options || [])])].join('');
+  const zhOn = isZh(), shared = zhOn && zhSharedBank(item), lookup = zhOn && item.skill === 'reading' ? zhLookupBox() : null;
+  if (zhOn) view.append(zhToolbar());
+  if (!result && item.skill === 'reading') addCountdown(view,isZh() ? Math.max(60,Math.round(zh.countChars(zhReadText) * .6) + item.questions.length * 20) : item.exam === 'ielts' ? 1200 : item.questions.length * 60,'Định mức đọc (~100 chữ/phút)');
   else if (!result && item.skill === 'listening') addCountdown(view,isZh() ? Math.max(60,Math.round(hanLength(audioLines) * .25) + item.questions.length * 20) : Math.max(60,Math.round(audioLines.join(' ').split(/\s+/).length * .4) + item.questions.length * 15),'Định mức nghe');
   if (!result && item.skill === 'listening') view.append(el('p','Trước khi nghe: đọc câu hỏi, dự đoán loại thông tin (tên, số, thời gian, lý do) và chú ý câu tự sửa.','card'));
   view.append(button(attempt.topic_id ? '← Về chủ đề' : '← Chọn phần khác',() => attempt.topic_id ? openTopic(attempt.topic_id) : navigate('practice'),true));
-  if (item.context) view.append(el('p',item.context,'passage'));
+  if (item.context) view.append(zhOn ? zhPassage({text:item.context},lookup) : el('p',item.context,'passage'));
   if (item.image) appendImage(view,item.image);
   if (item.image_description && (!item.image || result)) view.append(el('p',`Mô tả tranh: ${item.image_description}`,'passage'));
   if (item.graphic) view.append(el('pre',item.graphic,'passage'));
@@ -809,17 +865,24 @@ function renderAttempt(attempt) {
     audio.append(el('p','Nghe đoạn hội thoại / bài nói'),kbMark(button('▶ Phát bài nghe',() => speak(audioLines)),'play'),document.createTextNode(' '),button('Dừng',stopAudio,true),el('p','Giọng đọc tổng hợp phụ thuộc thiết bị; transcript mở sau khi nộp.','footnote'));
     view.append(audio);
   }
-  for (const passage of item.passages || []) {
+  const numbered = (passage,index) => shared && passage.label === String(index + 1);
+  if (shared) view.append(zhBank(item.questions[0]));
+  for (const [index,passage] of (item.passages || []).entries()) {
+    if (numbered(passage,index)) continue;
     if (passage.label) view.append(el('h2',passage.label));
-    view.append(el('div',passage.text,'passage'));
+    view.append(zhOn ? zhPassage(passage,lookup) : el('div',passage.text,'passage'));
   }
+  if (lookup) view.append(lookup.box);
   const form = el('form',undefined,'card');
+  if (zhOn) form.addEventListener('keydown',event => { if (event.key === 'Enter' && zh.composing(event)) event.preventDefault(); });
   const inputs = new Map();
   const evidenceInputs = new Map();
   for (const [index,question] of item.questions.entries()) {
     const field = el('fieldset',undefined,'question');
-    field.append(el('legend',`${index+1}. ${question.prompt || 'Chọn câu trả lời đúng'}`));
-    if (question.labels.length) {
+    if (zhOn) zhFillQuestion(field,{item,question,name:`question-${index}`,number:index + 1,value:result?.feedback[index]?.response || '',disabled:!!result,shared,passage:shared ? (item.passages || []).find((p,i) => numbered(p,i)) ?? null : null,lookup});
+    else field.append(el('legend',`${index+1}. ${question.prompt || 'Chọn câu trả lời đúng'}`));
+    if (zhOn) { /* rendered above */ }
+    else if (question.labels.length) {
       for (const [optionIndex,label] of question.labels.entries()) {
         const option = el('label',undefined,'option');
         const input = document.createElement('input');
@@ -837,7 +900,7 @@ function renderAttempt(attempt) {
     }
     inputs.set(question.id,`question-${index}`);
     if (!result && item.skill === 'reading' && item.section !== 'part5') {
-      const evidence = el('textarea'); evidence.maxLength = 4000;
+      const evidence = el('textarea'); evidence.maxLength = 4000; if (zhOn) evidence.lang = 'zh-CN';
       evidence.placeholder = 'Bôi đen câu trong bài đọc rồi bấm Lấy câu đã chọn, hoặc nhập trực tiếp.';
       field.append(window.document.createTextNode('Bằng chứng cho đáp án'),evidence,button('Lấy câu đã chọn',() => {
         const selection = window.getSelection();
@@ -849,7 +912,9 @@ function renderAttempt(attempt) {
       const feedback = result.feedback.find(f => f.id === question.id);
       if (feedback) {
         const box = el('div',undefined,`feedback${feedback.correct ? ' correct' : ''}`);
-        box.append(el('strong',`${feedback.correct ? '✓ Đúng' : 'Cần xem lại'} · Đáp án: ${feedback.answer}`),el('p',feedback.explanation_vi));
+        box.append(el('strong',`${feedback.correct ? '✓ Đúng' : 'Cần xem lại'} · Đáp án: ${feedback.answer}${feedback.answer_text ? ` · ${feedback.answer_text}` : ''}`),el('p',feedback.explanation_vi));
+        if (feedback.answer_pinyin) box.append(zhPy(feedback.answer_pinyin));
+        if (feedback.zh) box.append(zhFeedback(feedback.zh));
         if (feedback.evidence) box.append(el('p',`Bằng chứng: ${feedback.evidence}`));
         if (feedback.trap_vi) box.append(el('p',`Lưu ý: ${feedback.trap_vi}`));
         if (feedback.selected_evidence) box.append(el('p',`Bạn đã chọn: ${feedback.selected_evidence} · ${feedback.evidence_match ? `khớp bằng chứng · ${feedback.correct ? 'định vị và hiểu đúng' : 'đã định vị; kiểm tra cách hiểu/paraphrase'}` : 'cần luyện định vị thông tin'}`));
@@ -888,7 +953,7 @@ function renderAttempt(attempt) {
     const summary = el('section',undefined,'card hero');
     summary.append(el('p','Hoàn thành bài luyện','eyebrow'),el('h2',`${result.correct}/${result.total} câu trả lời đúng`),el('small',result.score.note_vi));
     if (result.score.value != null) summary.append(el('p',`Điểm quy đổi tham khảo: ${result.score.value}`));
-    if (result.reading_wpm != null) summary.append(el('p',`${Math.round(result.reading_wpm)} từ/phút · gồm thời gian trả lời câu hỏi`));
+    if (result.reading_wpm != null) summary.append(el('p',`${Math.round(result.reading_wpm)} ${result.reading_unit === 'char' ? 'chữ' : 'từ'}/phút · gồm thời gian trả lời câu hỏi`));
     view.append(summary);
   }
   view.append(form);
@@ -899,6 +964,7 @@ function renderAttempt(attempt) {
     const paragraphs = audioLines.map((line,index) => {
       const node = el('p',undefined,'transcript-line'), tags = annotations[index], notes = [];
       node.append(el('span',`${line.speaker ? `${line.speaker}: ` : ''}${line.text}`));
+      if (line.pinyin) node.append(zhPy(line.pinyin));
       if (tags.evidence.length) { node.classList.add('transcript-evidence'); notes.push(`Bằng chứng/đáp án · Câu ${tags.evidence.join(', ')}`); }
       if (tags.distractors.length) { node.classList.add('transcript-distractor'); notes.push(`Trùng phương án nhiễu · Câu ${tags.distractors.join(', ')}`); }
       if (notes.length) node.append(el('small',notes.join(' — '),'transcript-tags'));
@@ -1020,6 +1086,12 @@ function addItemVocab(view, item) {
 
 function renderDiff(data) {
   const box = el('div',undefined,'diff');
+  if (data.lang === 'zh') {
+    box.append(el('p',`Khớp theo chữ: ${Math.round(data.accuracy * 100)}%`),zhDiffTokens(data.diff));
+    if (data.pinyin) box.append(el('p',`Pinyin: ${data.pinyin}`,'muted'));
+    if (data.traditional_typed) box.append(el('p','Bạn gõ chữ phồn thể; đã quy về giản thể khi chấm.','muted'));
+    box.append(el('p',data.note_vi,'footnote')); return box;
+  }
   box.append(el('p',`Khớp văn bản: ${Math.round(data.accuracy * 100)}%`));
   const labels = {ending_spelling:'đuôi từ',possible_homophone:'có thể đồng âm',missing_function_word:'thiếu từ chức năng',missing:'thiếu từ',extra:'thừa từ',substitution:'khác từ'};
   for (const part of data.diff) {
@@ -1030,16 +1102,16 @@ function renderDiff(data) {
 }
 
 // The recorder owns its tracks, recognition session and temporary playback URL.
-function recorder(view, transcript, duration, limit = 0) {
+function recorder(view, transcript, duration, limit = 0, auto = false) {
   const box = el('section',undefined,'audio stack');
   const status = el('p','Bản ghi chỉ lưu trong phiên này; có thể tải về trước khi rời trang.','footnote');
   const player = el('audio'); player.controls = true; player.hidden = true;
   const download = el('a','Tải bản ghi'); download.hidden = true;
   const recognitionOption = el('input'); recognitionOption.type = 'checkbox';
   const option = el('label',undefined,'option');
-  option.append(recognitionOption,el('span','Tạo transcript tự động (tùy trình duyệt; âm thanh có thể được gửi tới dịch vụ nhận dạng của trình duyệt).'));
+  option.append(recognitionOption,el('span',isZh() ? 'Nhận dạng giọng nói tiếng Trung (zh-CN) của trình duyệt. Cần mạng; âm thanh được gửi tới nhà cung cấp nhận dạng của trình duyệt (Chrome/Edge).' : 'Tạo transcript tự động (tùy trình duyệt; âm thanh có thể được gửi tới dịch vụ nhận dạng của trình duyệt).'));
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  recognitionOption.disabled = !Recognition;
+  recognitionOption.disabled = !Recognition; recognitionOption.checked = auto && !!Recognition;
   let stream, media, recognition, url, timer, started, recordingRelease, live = true, textBefore = '';
   const stop = () => {
     clearInterval(timer);
@@ -1085,7 +1157,7 @@ function recorder(view, transcript, duration, limit = 0) {
           textBefore = transcript.value.trim();
           recognition.onresult = event => {
             if (!live) return;
-            const words = Array.from(event.results).map(result => result[0].transcript).join(' ');
+            const words = Array.from(event.results).map(result => result[0].transcript).join(isZh() ? '' : ' ');
             transcript.value = `${textBefore} ${words}`.trim(); transcript.dispatchEvent(new Event('input'));
           };
           recognition.onerror = () => { status.textContent = 'Nhận dạng giọng nói bị ngắt; bản ghi vẫn tiếp tục. Hãy tự sửa transcript.'; };
@@ -1099,7 +1171,7 @@ function recorder(view, transcript, duration, limit = 0) {
     }
   });
   const stopButton = button('Dừng ghi',stop,true); stopButton.disabled = true;
-  box.append(option,el('p',Recognition ? 'Transcript tự động có thể sai. Chấm offline dùng văn bản, không phân tích phát âm.' : 'Trình duyệt chưa có nhận dạng giọng nói; nhập transcript sau khi nghe lại.','footnote'));
+  box.append(option,el('p',Recognition ? 'Transcript tự động có thể sai. Chấm offline dùng văn bản, không phân tích phát âm.' : isZh() ? 'Trình duyệt này không có nhận dạng giọng nói (ví dụ Firefox). Hãy ghi âm, nghe lại rồi gõ tay câu bạn đã nói vào ô transcript.' : 'Trình duyệt chưa có nhận dạng giọng nói; nhập transcript sau khi nghe lại.','footnote'));
   const actions = el('div',undefined,'actions'); actions.append(startButton,stopButton); box.append(actions,status,player,download); view.append(box);
   cleanups.push(() => { live = false; stop(); player.pause(); if (url) URL.revokeObjectURL(url); });
   return {stop,isRecording:() => !!started,position:() => player.currentTime};
@@ -1111,14 +1183,14 @@ function addListeningReview(view, item) {
   const box = el('section',undefined,'card stack'); box.append(el('h2','Nghe lại → chép chính tả → shadowing'));
   const line = select(lines.map((part,index) => [String(index),`Câu ${index + 1}${part.speaker ? ` · ${part.speaker}` : ''}`]));
   const speed = select([['0.8','0.8×'],['1','1.0×'],['1.1','1.1×']]);
-  const text = el('textarea'); text.rows = 3; text.maxLength = 4000;
+  const text = el('textarea'); text.rows = 3; text.maxLength = 4000; if (cjkTag()) text.lang = cjkTag();
   const result = el('div');
   line.dataset.kb = 'line'; speed.dataset.kb = 'speed';
-  box.append(field('Chọn câu',line),field('Tốc độ',speed),kbMark(button('▶ Nghe câu này',() => speak([lines[Number(line.value)]],Number(speed.value))),'play'),field('Chép lại câu bạn nghe được',text),button('Đối chiếu',async () => {
+  box.append(field('Chọn câu',line),field('Tốc độ',speed),kbMark(button('▶ Nghe câu này',() => speak([lines[Number(line.value)]],Number(speed.value))),'play'),field(isZh() ? 'Chép lại câu bạn nghe được (chữ Hán)' : 'Chép lại câu bạn nghe được',text),button('Đối chiếu',async () => {
     const data = await api('/dictation','POST',{item_id:item.id,line_index:Number(line.value),text:text.value});
     if (box.isConnected) result.replaceChildren(renderDiff(data));
   }),result);
-  const transcript = el('textarea'); transcript.rows = 2;
+  const transcript = el('textarea'); transcript.rows = 2; if (cjkTag()) transcript.lang = cjkTag();
   const duration = el('input'); duration.type = 'number'; duration.min = 1; duration.max = 14400;
   box.append(el('h3','Nhại lại câu vừa nghe'),field('Transcript (tùy chọn)',transcript),field('Thời lượng ghi (giây)',duration));
     view.append(box); recorder(box,transcript,duration);
@@ -1248,22 +1320,32 @@ async function renderTests(offset = 0) {
   page = 'tests';
   const view = shell('Thi thử & chẩn đoán','Bài thi có giờ, lưu nháp lên server và mở lời giải sau khi nộp.');
   const form = el('form',undefined,'card stack');
-  const skill = select([['general','Nghe + Đọc'],['listening','Nghe'],['reading','Đọc']]);
-  const mode = select([['mini','Thi thử ngắn'],['full','Đề đầy đủ Nghe/Đọc'],['diagnostic','Chẩn đoán đầu vào']]);
+  const zhOn = isZh(), level = Math.min(7,Math.max(1,Number(profile.target) || 1));
+  // HSK: the paper level follows the target; HSK1 has no Writing paper and HSKK mocks exist for targets 3-6 only.
+  const skill = select(zhOn ? [['general',level >= 2 ? 'Nghe + Đọc + Viết' : 'Nghe + Đọc'],['listening','Nghe'],['reading','Đọc'],...(level >= 2 ? [['writing','Viết']] : []),...(level >= 3 && level <= 6 ? [['speaking','Nói · thi thử HSKK']] : [])] : [['general','Nghe + Đọc'],['listening','Nghe'],['reading','Đọc']]);
+  const mode = select(zhOn ? [['full','Đề đầy đủ theo cấu trúc HSK'],['mini','Thi thử ngắn'],['diagnostic','Chẩn đoán đầu vào']] : [['mini','Thi thử ngắn'],['full','Đề đầy đủ Nghe/Đọc'],['diagnostic','Chẩn đoán đầu vào']]);
   const submit = el('button','Bắt đầu bài mới','btn'); submit.type = 'submit';
-  form.append(field('Kỹ năng',skill),field('Chế độ',mode),el('p','Audio TTS cấp một lượt cho mỗi bài nghe. Kiểm tra loa và giọng tiếng Anh trước khi bắt đầu. Đề đầy đủ Nghe + Đọc khóa từng phần theo đồng hồ server: làm Nghe trước, sau đó chuyển sang Đọc. Bài mini/chẩn đoán dùng tổng thời gian.','footnote'),submit);
+  const shortage = el('section',undefined,'card zh-alert'); shortage.setAttribute('role','alert'); shortage.hidden = true;
+  if (zhOn) skill.addEventListener('change',() => { if (skill.value === 'speaking') mode.value = 'full'; mode.disabled = skill.value === 'speaking'; });
+  form.append(field('Kỹ năng',skill),field('Chế độ',mode),zhOn ? el('p',`Cấp thi: ${level === 7 ? 'HSK 7–9' : `HSK ${level}`} (theo mục tiêu của bạn). Đề đầy đủ ghép đúng số câu từng phần; đồng hồ chia theo phần và khóa phần trước khi bắt đầu phần sau. HSK1–2 hiện pinyin trên đề, HSK3 trở lên không hiện. Chọn "Nói" để thi thử HSKK (chỉ đề đầy đủ). Điểm Viết/Nói là ước tính offline, không phải điểm chính thức.`,'footnote') : el('p','Audio TTS cấp một lượt cho mỗi bài nghe. Kiểm tra loa và giọng tiếng Anh trước khi bắt đầu. Đề đầy đủ Nghe + Đọc khóa từng phần theo đồng hồ server: làm Nghe trước, sau đó chuyển sang Đọc. Bài mini/chẩn đoán dùng tổng thời gian.','footnote'),submit,shortage);
   form.addEventListener('submit',async event => {
-    event.preventDefault(); submit.disabled = true;
+    event.preventDefault(); submit.disabled = true; shortage.hidden = true;
     try {
       const data = await api('/tests','POST',{exam:profile.exam,skill:skill.value,mode:mode.value});
       testIds(ids => [...new Set([...ids,data.attempt_id])]);
       if (view.isConnected) renderTest(data);
-    } catch (error) { showError(error); } finally { submit.disabled = false; }
+    } catch (error) {
+      // 409 means the paper cannot be assembled yet (level not verified, or a part lacks questions); say what to do next.
+      if (zhOn && error.status === 409) {
+        shortage.replaceChildren(el('h2','Chưa ghép được đề này'),el('p',error.message),el('p','Bộ đề của cấp này chưa đủ câu hỏi hoặc chưa được đối chiếu với đề mẫu. Bạn có thể làm "Thi thử ngắn", luyện từng phần ở mục Luyện tập, hoặc quay lại sau khi bộ đề được bổ sung.','muted'));
+        shortage.append(button('Chuyển sang Thi thử ngắn',() => { mode.value = 'mini'; mode.disabled = false; shortage.hidden = true; },true)); shortage.hidden = false; shortage.scrollIntoView({block:'nearest'});
+      } else showError(error);
+    } finally { submit.disabled = false; }
   });
   view.append(form);
   const audio = el('section',undefined,'card'); audio.append(button('▶ Kiểm tra giọng đọc',() => speak([{text:isZh() ? '欢迎。请确认您能清楚地听到这段录音。' : 'Welcome. Please check that you can hear this recording clearly.',voice:voiceTag()}]),true)); view.append(audio);
   const diagnostic = el('section',undefined,'card');
-  diagnostic.append(el('h2','Chẩn đoán đủ 4 kỹ năng'),el('p','Chẩn đoán riêng Nghe hoặc Đọc có 30 phút mỗi kỹ năng. Nghe + Đọc là bài sàng lọc ngắn chung 30 phút, không thay thế hai phiên riêng. Làm thêm một bài Viết và Nói với tùy chọn cập nhật đầu vào; điểm dựa trên văn bản, chưa đo phát âm.'),button('Chẩn đoán Viết',() => renderTasks('writing',true),true),button('Chẩn đoán Nói',() => renderTasks('speaking',true),true));
+  diagnostic.append(el('h2','Chẩn đoán đủ 4 kỹ năng'),el('p',zhOn ? 'Chẩn đoán HSK gồm Nghe, Đọc và Viết khách quan đúng cấp trong 30 phút. Có thể làm thêm bài Viết hoặc Nói (ước tính 0–100) để bổ sung đầu vào.' : 'Chẩn đoán riêng Nghe hoặc Đọc có 30 phút mỗi kỹ năng. Nghe + Đọc là bài sàng lọc ngắn chung 30 phút, không thay thế hai phiên riêng. Làm thêm một bài Viết và Nói với tùy chọn cập nhật đầu vào; điểm dựa trên văn bản, chưa đo phát âm.'),button('Chẩn đoán Viết',() => renderTasks('writing',true),true),button('Chẩn đoán Nói',() => renderTasks('speaking',true),true));
   view.append(diagnostic);
   const history = el('section',undefined,'card stack'); history.append(el('h2','Lịch sử thi thử của bạn')); view.append(history);
   const loadHistory = async () => {
@@ -1327,12 +1409,24 @@ function remainingTime(deadline, serverNow, startedAt, now = performance.now()) 
 function renderTest(data) {
   page = 'tests';
   go(`#/tests/${data.attempt_id}`);
-  const view = shell(`Bài thi #${data.attempt_id}`,`${data.exam.toUpperCase()} · ${skillNames[data.skill]} · ${data.mode} · ${clock(data.duration_sec)}`);
+  const zhOn = isZh() && !!data.hsk_level, hskk = data.paper?.kind === 'hskk';
+  const skillLabel = zhOn && hskk ? 'HSKK' : zhOn && data.skill === 'general' && (data.tasks?.length || data.items.some(i => i.skill === 'writing')) ? 'Nghe + Đọc + Viết' : skillNames[data.skill];
+  const view = shell(`Bài thi #${data.attempt_id}`,`${data.exam.toUpperCase()}${zhOn ? ' ' + (data.hsk_level === 7 ? '7–9' : data.hsk_level) : ''} · ${skillLabel} · ${data.mode} · ${clock(data.duration_sec)}`);
   const result = data.result, answers = structuredClone(data.answers || {});
   const form = el('form'), bar = el('div',undefined,'test-bar card');
+  // The blueprint decides pinyin: HSK1-2 print it above the characters, HSK3 does not; after submitting the P toggle returns.
+  if (zhOn && !result) form.classList.add(data.hsk_level <= 2 ? 'zh-py-on' : 'zh-py-off');
+  if (zhOn) form.addEventListener('keydown',event => { if (event.key === 'Enter' && (zh.composing(event) || event.target.tagName === 'INPUT')) event.preventDefault(); });
   const timer = el('strong',result ? 'Đã hoàn thành' : ''), status = el('span',result ? '' : 'Nháp được lưu khi bạn đổi đáp án.','muted');
   const submit = el('button','Nộp bài','btn'); submit.type = 'submit';
   bar.append(timer,status); if (!result) bar.append(submit); form.append(bar); view.append(form);
+  if (zhOn && result) view.insertBefore(zhToolbar(),form);
+  if (zhOn && data.paper?.parts?.length) {
+    const overview = el('details',undefined,'card'); overview.append(el('summary',`Cấu trúc đề · ${hskk ? 'HSKK' : `HSK ${data.hsk_level}`} · ${data.paper.parts.reduce((n,part) => n + part.count,0)} câu`));
+    const list = el('ul',undefined,'zh-bank-list');
+    for (const part of data.paper.parts) list.append(el('li',`${skillNames[part.skill]} · phần ${part.no}: ${part.label_vi} · ${part.count} câu${part.task ? ' (bài tự luận, ước tính)' : ''}${part.substituted ? ' · dùng dạng gần nhất do bộ đề thiếu' : ''}`));
+    overview.append(list); view.insertBefore(overview,form);
+  }
   const startedAt = performance.now();
   let closed = !!result, submitting = false, retryAfter = 0;
   const saver = draftSaver(snapshot => api(`/tests/${data.attempt_id}/draft`,'PUT',{answers:snapshot}),message => { status.textContent = message; });
@@ -1379,7 +1473,8 @@ function renderTest(data) {
   for (const item of data.items) {
     const section = el('section',undefined,'card test-item');
     section.dataset.skill = item.skill;
-    section.append(el('h2',`${skillNames[item.skill]} · ${item.section} · ${item.title}`)); appendContext(section,item);
+    const shared = zhOn && zhSharedBank(item);
+    section.append(el('h2',`${skillNames[item.skill]} · ${item.section} · ${item.title}`)); if (zhOn) zhAppendContext(section,item,shared); else appendContext(section,item);
     if (item.skill === 'listening') {
       if (result) section.append(button('Nghe lại',() => speak(practiceAudio(item)),true));
       else {
@@ -1401,7 +1496,10 @@ function renderTest(data) {
     for (const question of item.questions) {
       const name = `answer-${++number}`;
       const feedback = result?.feedback.find(f => f.item_id === item.id && f.id === question.id);
-      const fieldset = questionField({...question,prompt:`${number}. ${question.prompt || 'Chọn câu trả lời đúng'}`},name,feedback?.response || answers[item.id]?.[question.id] || '',!!result,item.options_audio_only && !result);
+      const index = item.questions.indexOf(question);
+      let fieldset;
+      if (zhOn) { fieldset = el('fieldset',undefined,'question'); zhFillQuestion(fieldset,{item,question,name,number,value:feedback?.response || answers[item.id]?.[question.id] || '',disabled:!!result,shared,passage:shared ? (item.passages || []).find((p,i) => p.label === String(index + 1)) ?? null : null}); }
+      else fieldset = questionField({...question,prompt:`${number}. ${question.prompt || 'Chọn câu trả lời đúng'}`},name,feedback?.response || answers[item.id]?.[question.id] || '',!!result,item.options_audio_only && !result);
       if (!result) fieldset.addEventListener('input',event => {
         answers[item.id] ||= {}; answers[item.id][question.id] = event.target.value;
         void saver.update(answers).catch(error => { if (view.isConnected) showError(error); });
@@ -1411,6 +1509,8 @@ function renderTest(data) {
         box.append(el('strong',`${feedback.correct ? 'Đúng' : 'Cần xem lại'} · ${feedback.answer}`),el('p',feedback.explanation_vi));
         if (feedback.evidence) box.append(el('p',`Bằng chứng: ${feedback.evidence}`));
         if (feedback.trap_vi) box.append(el('p',`Lưu ý: ${feedback.trap_vi}`));
+        if (feedback.answer_text) box.append(el('p',`Đáp án: ${feedback.answer_text}`));
+        if (feedback.zh) box.append(zhFeedback(feedback.zh));
         fieldset.append(box);
       }
       section.append(fieldset);
@@ -1418,8 +1518,14 @@ function renderTest(data) {
     form.append(section);
     if (result && practiceAudio(item).length) {
       section.append(details('Transcript',practiceAudio(item).map(line => `${line.speaker || ''}: ${line.text}`).join('\n')));
+      if (zhOn && item.audio_script?.some(line => line.pinyin)) section.append(details('Pinyin của transcript',item.audio_script.map(line => line.pinyin || '').join('\n')));
     }
   }
+  if (zhOn) for (const task of data.tasks || []) {
+    const submitted = result?.tasks?.find(t => t.task_id === task.id);
+    form.append(zhMockTask(task,data,{result,submitted,hskLevel:data.hsk_level}));
+  }
+  if (result && zhOn && result.parts) { renderZhMockResult(view,form,data,result); return; }
   if (result) {
     const summary = el('section',undefined,'card hero');
     summary.append(el('h2',`${result.correct}/${result.total} câu đúng`));
@@ -1466,7 +1572,11 @@ async function renderTasks(skill, diagnostic = false) {
   const option = el('label',undefined,'option'); option.append(mode,el('span','Dùng bài này để cập nhật ước tính đầu vào (chấm văn bản tham khảo).')); view.append(option);
   if (!data.tasks.length) view.append(el('p','Chưa có đề cho kỹ năng này.','empty'));
   const grid = el('div',undefined,'grid');
-  for (const task of data.tasks) {
+  const zhOrder = Object.keys(ZH_TASK_NAMES);
+  const tasks = isZh() ? [...data.tasks].sort((a,b) => zhOrder.indexOf(a.section) - zhOrder.indexOf(b.section)) : data.tasks;
+  let lastSection = '';
+  for (const task of tasks) {
+    if (isZh() && task.section !== lastSection) { lastSection = task.section; grid.append(el('h3',ZH_TASK_NAMES[task.section] || task.section,'section-header zh-task-head')); }
     const card = el('section',undefined,'card');
     card.append(el('small',task.shared ? 'Phát âm tiếng Anh chung · không dùng chẩn đoán' : task.section),el('h3',task.title),el('p',task.topic || '', 'muted'),button('Mở đề',() => renderTaskEditor(task,null,task.shared ? false : mode.checked))); grid.append(card);
   }
@@ -1480,11 +1590,12 @@ async function renderTasks(skill, diagnostic = false) {
     const byTask = new Map(); for (const s of recent) { if (!byTask.has(s.task_id)) byTask.set(s.task_id,[]); byTask.get(s.task_id).push(s); }
     for (const [taskId,rounds] of byTask) if (rounds.length >= 2) {
       const title = data.tasks.find(task => task.id === taskId)?.title || 'Bài nói đã nộp';
-      view.append(progressChart(`Cùng chủ đề ${title} · tốc độ`,rounds.map(s => ({label:`#${s.id} · ${s.metrics.duration_sec}s`,value:Math.round(s.metrics.wpm)})),'từ/phút'),progressChart('Từ đệm trong các lượt (không đo khoảng dừng)',rounds.map(s => ({label:`#${s.id}`,value:s.metrics.fillers})),'lần'));
+      view.append(progressChart(`Cùng chủ đề ${title} · tốc độ`,rounds.map(s => ({label:`#${s.id} · ${s.metrics.duration_sec}s`,value:Math.round(s.metrics.wpm ?? s.metrics.chars_per_min ?? 0)})),isZh() ? 'chữ/phút' : 'từ/phút'),progressChart('Từ đệm trong các lượt (không đo khoảng dừng)',rounds.map(s => ({label:`#${s.id}`,value:s.metrics.fillers})),'lần'));
     }
   }
 }
 
+const ZH_TASK_NAMES = {w_sentence:'Viết một câu theo từ cho sẵn',t_written:'Dịch Việt → Trung (viết)',s_repeat:'Nghe và nhắc lại (HSKK)',s_answer:'Trả lời câu hỏi (HSKK)',s_view:'Nói theo chủ đề (HSKK)',s_picture:'Nhìn tranh nói (HSKK)',s_retell:'Nghe kể lại (HSKK)',t_oral:'Dịch Việt → Trung (nói)'};
 function genreParts(task) {
   if (task.section === 'task1_academic') return ['Mở bài: diễn đạt lại dữ liệu','Overview: hai xu hướng/đặc điểm nổi bật','Chi tiết 1: so sánh kèm số liệu','Chi tiết 2: đối chiếu nhóm còn lại'];
   if (task.section.includes('email')) return ['Lời chào và mục đích','Trả lời từng yêu cầu + chi tiết','Hành động tiếp theo và lời kết'];
@@ -1524,7 +1635,13 @@ function renderTaskEditor(task, parent = null, diagnostic = false) {
   go(`#/task/${slug(task.id)}`); platform?.recent.set('task',task.id,task);
   const view = shell(task.title,`${task.foundation ? 'Nền tảng dùng chung' : task.exam.toUpperCase()} · ${skillNames[task.skill]} · ${parent ? 'Sửa bài đã nộp' : diagnostic ? 'Chẩn đoán đầu vào' : 'Thực hành'}`);
   if (diagnostic) experience?.setExam(true);
-  view.append(button(task.topic_id ? '← Về chủ đề' : '← Chọn đề',() => task.topic_id ? openTopic(task.topic_id) : renderTasks(task.skill,diagnostic),true),el('div',task.prompt,'passage'));
+  const zhOn = isZh(), repeat = zhOn && task.section === 's_repeat', translate = zhOn && ['t_written','t_oral'].includes(task.section);
+  view.append(button(task.topic_id ? '← Về chủ đề' : '← Chọn đề',() => task.topic_id ? openTopic(task.topic_id) : renderTasks(task.skill,diagnostic),true));
+  if (zhOn) view.append(zhToolbar());
+  if (repeat) {
+    view.append(el('div','Nghe câu rồi nhắc lại đúng từng chữ, giữ đúng thanh điệu. Câu gốc chỉ hiện sau khi nộp.','passage'),kbPlayButton('▶ Nghe câu',() => speak([{text:task.prompt}],zh.rateFor(task.hsk_level || 3))));
+  } else view.append(zhOn ? zhLine(task.prompt,task.prompt_pinyin,'div','passage') : el('div',task.prompt,'passage'));
+  if (translate && task.source_text) { const source = el('div',task.source_text,'passage zh-source'); source.lang = 'vi'; view.append(el('h2','Câu cần dịch','section-header'),source); }
   if (task.image) appendImage(view,task.image);
   if (task.data && !(task.image && ['w_picture','s_describe_picture'].includes(task.section))) view.append(el('pre',task.data,'passage'));
   if (task.questions?.length) for (const question of task.questions) view.append(el('p',question));
@@ -1534,20 +1651,21 @@ function renderTaskEditor(task, parent = null, diagnostic = false) {
   if (task.useful_language?.length) view.append(details('Cụm từ hữu ích',task.useful_language.join('\n')));
   const form = el('form',undefined,'card stack'), text = el('textarea');
   text.rows = 14; text.maxLength = 30000; text.required = true; text.value = parent?.text || '';
-  text.placeholder = task.skill === 'speaking' ? 'Nghe bản ghi rồi nhập hoặc sửa transcript tiếng Anh tại đây…' : 'Viết bài tiếng Anh tại đây…';
+  text.placeholder = zhOn ? (task.skill === 'speaking' ? 'Bản nhận dạng giọng nói (ASR) hoặc gõ lại câu bạn đã nói, bằng chữ Hán…' : translate ? 'Viết bản dịch tiếng Trung tại đây…' : 'Viết bằng chữ Hán tại đây…') : task.skill === 'speaking' ? 'Nghe bản ghi rồi nhập hoặc sửa transcript tiếng Anh tại đây…' : 'Viết bài tiếng Anh tại đây…';
   const duration = el('input'); duration.type = 'number'; duration.min = task.skill === 'speaking' ? 1 : 0; duration.max = 14400; duration.step = 1; duration.value = parent?.metrics?.duration_sec || ''; duration.required = task.skill === 'speaking';
   const counter = el('p',undefined,'muted');
   const unit = isZh() ? 'chữ' : 'từ';
-  const updateCount = () => { counter.textContent = `${isZh() ? zh.countChars(text.value) : text.value.trim() ? text.value.trim().split(/\s+/u).length : 0} ${unit}${task.min_words ? ` · Mục tiêu ${task.min_words} ${unit}` : ''}`; };
-  if (isZh()) text.lang = 'zh-CN';
+  const minUnits = zhOn ? task.min_chars || task.min_words : task.min_words;
+  const updateCount = () => { counter.textContent = `${isZh() ? zh.countChars(text.value) : text.value.trim() ? text.value.trim().split(/\s+/u).length : 0} ${unit}${minUnits ? ` · Mục tiêu ${minUnits} ${unit}` : ''}${zhOn && task.skill === 'writing' && zh.looksLatin(text.value) ? ' · Bạn đang gõ chữ Latin: hãy bật bộ gõ pinyin (IME) để gõ chữ Hán.' : ''}`; };
+  if (cjkTag()) text.lang = cjkTag();
   text.addEventListener('input',updateCount); updateCount();
   const outline = el('textarea'); outline.rows = 3; outline.placeholder = 'Ý chính → lý do → ví dụ';
   form.append(field('Dàn ý riêng (không chấm, không lưu)',outline),field(task.skill === 'speaking' ? 'Transcript có thể chỉnh sửa' : 'Bài làm',text),counter,field('Thời lượng thực hành (giây)',duration));
-  if (task.skill === 'writing') {
+  if (task.skill === 'writing' && !zhOn) {
     const scaffold = el('details',undefined,'card'); scaffold.append(el('summary','Điền khung trước khi viết độc lập'));
     const parts = genreParts(task), fields = parts.map(label => { const input = el('textarea'); input.rows = 2; scaffold.append(field(label,input)); return input; });
     scaffold.append(button('Chuyển khung thành dàn ý',() => { outline.value = fields.map((input,i) => `${parts[i]}: ${input.value}`).join('\n'); },true)); form.prepend(scaffold);
-    if (!diagnostic) {
+    if (!diagnostic && task.has_samples !== false && !translate) {
       const models = el('div'); const learn = button('Học theo mẫu trước khi viết',async () => {
         const data = await api(`/tasks/${task.id}/model`); if (!view.isConnected) return;
         models.replaceChildren(el('p',data.note_vi),...data.samples.map(sample => structuredModel(task,sample)));
@@ -1562,14 +1680,15 @@ function renderTaskEditor(task, parent = null, diagnostic = false) {
     addCountdown(form,task.response_seconds || 120,'Thời gian nói');
     const limit = select([['0','Tự dừng'],['120','Lượt 1 · 2 phút'],['90','Lượt 2 · 90 giây'],['60','Lượt 3 · 1 phút'],...(task.response_seconds ? [[String(task.response_seconds),`Theo đề · ${task.response_seconds} giây`]] : [])]);
     form.append(field('Lặp cùng chủ đề: chọn giới hạn rồi ghi từng lượt',limit));
-    capture = recorder(form,text,duration,() => Number(limit.value));
+    if (zhOn && task.response_seconds) limit.value = String(task.response_seconds);
+    capture = recorder(form,text,duration,() => Number(limit.value),zhOn);
     form.append(field('Tự nghe: đánh dấu thời điểm ngập ngừng/âm cuối và cách sửa',selfReview),button('Đánh dấu thời điểm đang nghe',() => { selfReview.value += `${selfReview.value ? '\n' : ''}${clock(capture.position())}: `; selfReview.focus(); },true));
     form.append(el('p','Mỗi lượt nói có thể nộp thành một phiên bản mới để so sánh WPM và từ đệm. Tải bản ghi trước khi nộp.','footnote'));
   } else {
-    addCountdown(form,(task.time_minutes || (task.exam === 'ielts' ? (/1/.test(task.section) ? 20 : 40) : 30)) * 60,'Thời gian viết');
+    addCountdown(form,(task.time_minutes || (translate ? 5 : task.exam === 'ielts' ? (/1/.test(task.section) ? 20 : 40) : 30)) * 60,'Thời gian viết');
     // Fallback is 30 minutes for TOEIC and HSK alike; an HSK task states its own time_minutes from the blueprint.
   }
-  for (const label of task.skill === 'writing' ? ['Đã trả lời đúng yêu cầu và có ý chính rõ ràng','Đã kiểm tra bố cục, từ nối và ví dụ','Đã kiểm tra từ vựng, thì và số ít/số nhiều'] : ['Đã nghe lại bản ghi và đánh dấu chỗ ngập ngừng','Đã sửa transcript theo đúng lời mình nói']) {
+  for (const label of task.skill === 'writing' ? (zhOn ? ['Đã làm đúng yêu cầu (từ cho sẵn hoặc đủ ý của câu cần dịch)','Đã kiểm tra chữ Hán và dấu câu 。？！','Đã đọc lại và sửa lỗi dễ thấy'] : ['Đã trả lời đúng yêu cầu và có ý chính rõ ràng','Đã kiểm tra bố cục, từ nối và ví dụ','Đã kiểm tra từ vựng, thì và số ít/số nhiều']) : ['Đã nghe lại bản ghi và đánh dấu chỗ ngập ngừng','Đã sửa transcript theo đúng lời mình nói']) {
     const check = el('input'); check.type = 'checkbox'; check.required = true;
     const row = el('label',undefined,'option'); row.append(check,el('span',label)); form.append(row);
   }
@@ -1578,6 +1697,7 @@ function renderTaskEditor(task, parent = null, diagnostic = false) {
   form.addEventListener('submit',async event => {
     event.preventDefault();
     if (capture?.isRecording()) { showError(new Error('Dừng ghi và nghe lại bản ghi trước khi nộp.')); return; }
+    if (zhOn && task.skill === 'speaking' && !zh.hasHan(text.value) && !/[a-zü]/i.test(text.value)) { showError(new Error('Chưa có transcript: dùng nhận dạng giọng nói hoặc gõ lại câu bạn đã nói.')); return; }
     if (new TextEncoder().encode(text.value).length > 30000) { showError(new Error('Bài làm vượt giới hạn 30000 byte.')); return; }
     submit.disabled = true; let queued = false;
     try {
@@ -1650,22 +1770,33 @@ async function renderSubmission(data) {
   page = data.task.topic_id ? 'topics' : data.task.skill;
   go(`#/submission/${data.id}`);
   const view = shell('Phản hồi bài làm',`${data.task.title} · Bài #${data.id}${data.parent_id ? ` · Sửa từ #${data.parent_id}` : ''}`);
-  const heuristic = data.heuristic, metrics = data.metrics;
+  const heuristic = data.heuristic, metrics = data.metrics, zhOn = isZh() && heuristic.scale === 'hsk_0_100';
   const hero = el('section',undefined,'card hero');
-  hero.append(el('h2',data.task.foundation ? 'Phản hồi luyện ngôn ngữ' : `Khoảng văn bản tham khảo: ${rangeText(heuristic.band_range)}`),el('p',data.task.foundation ? 'Bài theo chủ đề, không quy đổi thành điểm thi.' : isZh() ? 'Tín hiệu văn bản tham khảo. Không phải điểm HSK/HSKK chính thức.' : 'Thang 0–9 từ dấu hiệu văn bản. Không phải điểm thi chính thức hay điểm TOEIC Writing/Speaking.'),el('p',`${metrics.word_count} ${isZh() ? 'chữ' : 'từ'} · ${metrics.paragraphs} đoạn${data.task.skill === 'speaking' ? ` · ${Math.round(metrics.wpm)} từ/phút · ${metrics.fillers} từ đệm` : ''}`));
-  for (const note of heuristic.feedback_vi) hero.append(el('p',note,'muted'));
-  view.append(hero,details('Bài đã nộp',data.text));
-  const names = {task_response:'Đáp ứng yêu cầu (dấu hiệu văn bản)',coherence:'Mạch lạc',lexical_resource:'Vốn từ',grammar:'Ngữ pháp',fluency_text_proxy:'Trôi chảy (ước tính văn bản)',pronunciation:'Phát âm'};
+  if (zhOn) {
+    hero.append(el('p','Ước tính offline · thang 0–100','eyebrow'),el('h2',`Ước tính ${heuristic.point_estimate}/100 · khoảng ${rangeText(heuristic.band_range)}`),el('p',heuristic.label_vi,'muted'),el('p',`${metrics.char_count} chữ · ${metrics.sentences} câu${data.task.skill === 'speaking' ? ` · ${Math.round(metrics.chars_per_min)} chữ/phút · ${metrics.fillers} từ đệm` : ''}`));
+    if (metrics.chrf != null) hero.append(el('p',`Độ gần bản tham khảo (chrF): ${Math.round(metrics.chrf * 100)}% · phủ từ khóa: ${Math.round((metrics.term_coverage || 0) * 100)}% · tỉ lệ độ dài: ${Math.round((metrics.length_ratio || 0) * 100)}%`));
+    if (metrics.repeat_accuracy != null) hero.append(el('p',`Khớp câu gốc theo chữ (ASR): ${Math.round(metrics.repeat_accuracy * 100)}%`));
+  } else hero.append(el('h2',data.task.foundation ? 'Phản hồi luyện ngôn ngữ' : `Khoảng văn bản tham khảo: ${rangeText(heuristic.band_range)}`),el('p',data.task.foundation ? 'Bài theo chủ đề, không quy đổi thành điểm thi.' : isZh() ? 'Tín hiệu văn bản tham khảo. Không phải điểm HSK/HSKK chính thức.' : 'Thang 0–9 từ dấu hiệu văn bản. Không phải điểm thi chính thức hay điểm TOEIC Writing/Speaking.'),el('p',`${metrics.word_count} ${isZh() ? 'chữ' : 'từ'} · ${metrics.paragraphs} đoạn${data.task.skill === 'speaking' ? ` · ${Math.round(metrics.wpm)} từ/phút · ${metrics.fillers} từ đệm` : ''}`));
+  for (const note of heuristic.feedback_vi) if (!(zhOn && note.startsWith('Ước tính offline'))) hero.append(el('p',note,'muted'));
+  view.append(hero);
+  if (zhOn) { const own = details('Bài đã nộp',data.text); own.lang = 'zh-CN'; view.append(own); } else view.append(details('Bài đã nộp',data.text));
+  const names = {accuracy:'Độ khớp với câu gốc (ASR)',similarity:'Độ gần bản tham khảo (chrF)',required_terms:'Phủ từ khóa bắt buộc',length:'Độ dài',keywords:'Dùng từ cho sẵn',task_coverage:'Đủ ý theo yêu cầu',cohesion:'Từ nối và cấu trúc',vocabulary_level:'Từ vựng theo cấp',task_response:'Đáp ứng yêu cầu (dấu hiệu văn bản)',coherence:'Mạch lạc',lexical_resource:'Vốn từ',grammar:'Ngữ pháp',fluency_text_proxy:'Trôi chảy (ước tính văn bản)',pronunciation:'Phát âm'};
   const table = el('table'), body = el('tbody');
   for (const [name,value] of Object.entries(heuristic.criteria)) { const row = el('tr'); row.append(el('th',names[name] || name),el('td',rangeText(value))); body.append(row); }
   table.append(body); const criteria = el('section',undefined,'card'); criteria.append(el('h2','Theo tiêu chí'),table); view.append(criteria);
   const focused = heuristic.focused_errors?.length ? heuristic.focused_errors : heuristic.errors.slice(0,3);
   const errors = el('section',undefined,'card'); errors.append(el('h2','Tập trung sửa tối đa 3 nhóm lỗi'));
   if (!focused.length) errors.append(el('p','Chưa phát hiện mẫu lỗi trong bộ quy tắc; hãy tiếp tục tự kiểm tra nội dung và ngữ pháp.'));
-  for (const error of focused) errors.append(el('p',`${error.original} → ${error.correction}`),el('p',error.explanation_vi,'muted'));
+  for (const error of focused) errors.append(el('p',error.correction ? `${error.original} → ${error.correction}` : error.original),el('p',error.explanation_vi,'muted'));
   for (const exercise of heuristic.next_exercises || []) errors.append(el('p',`• ${exercise}`));
   view.append(errors,details('Bản sửa theo quy tắc — cần tự kiểm tra',heuristic.corrected_text));
-  if (metrics.read_aloud) view.append(renderDiff(metrics.read_aloud));
+  if (metrics.read_aloud && zhOn) {
+    const box = el('section',undefined,'card stack'), ra = metrics.read_aloud;
+    box.append(el('h2','Đối chiếu với câu gốc'),el('p',`Khớp ${Math.round(ra.accuracy * 100)}% theo ${ra.mode === 'pinyin' ? 'pinyin' : 'chữ'} (ước tính từ văn bản ASR, không đo phát âm)`),zhAsrDiff(ra.diff));
+    if (ra.tone_hint) box.append(el('p','Gợi ý thanh điệu: có chữ đúng âm nhưng sai thanh. Nghe lại câu gốc và chú ý thanh của từng chữ.','vocab-note'));
+    box.append(zhLine(data.task.prompt,data.task.prompt_pinyin,'p','passage')); view.append(box);
+  } else if (metrics.read_aloud) view.append(renderDiff(metrics.read_aloud));
+  if (data.references?.length) view.append(details('Bản dịch tham khảo (có thể có cách dịch khác cũng đúng)',data.references.join('\n')));
   let comparison = data.comparison;
   if (!comparison && data.parent_id) {
     try {
@@ -1675,9 +1806,9 @@ async function renderSubmission(data) {
   }
   if (!view.isConnected) return;
   if (comparison) {
-    const box = el('section',undefined,'card'); box.append(el('h2','So sánh trước → sau'),el('p',`Số từ: ${comparison.before_metrics.word_count} → ${metrics.word_count}`));
+    const box = el('section',undefined,'card'); box.append(el('h2','So sánh trước → sau'),el('p',zhOn ? `Số chữ: ${comparison.before_metrics.char_count} → ${metrics.char_count}` : `Số từ: ${comparison.before_metrics.word_count} → ${metrics.word_count}`));
     if (!data.task.foundation) box.append(el('p',`Khoảng tham khảo: ${rangeText(comparison.before_heuristic.band_range)} → ${rangeText(comparison.after_heuristic.band_range)}`));
-    if (data.task.skill === 'speaking') box.append(el('p',`Từ/phút: ${Math.round(comparison.before_metrics.wpm)} → ${Math.round(metrics.wpm)} · Từ đệm: ${comparison.before_metrics.fillers} → ${metrics.fillers}`));
+    if (data.task.skill === 'speaking') box.append(el('p',zhOn ? `Chữ/phút: ${Math.round(comparison.before_metrics.chars_per_min)} → ${Math.round(metrics.chars_per_min)} · Từ đệm: ${comparison.before_metrics.fillers} → ${metrics.fillers}` : `Từ/phút: ${Math.round(comparison.before_metrics.wpm)} → ${Math.round(metrics.wpm)} · Từ đệm: ${comparison.before_metrics.fillers} → ${metrics.fillers}`));
     view.append(box);
   }
   if (heuristic.self_review) view.append(details('Tự nhận xét trước khi xem phản hồi',heuristic.self_review));
@@ -1723,6 +1854,7 @@ function courseImage(url, label) {
 }
 
 function courseWord(w) {
+  if (w.zh) return zhWordCard(w);
   const card = el('section',undefined,'card stack');
   card.append(el('h2',w.term),el('p',[w.ipa,w.part_of_speech].filter(Boolean).join(' · ')),el('p',w.meaning_vi));
   const image = courseImage(w.image_url,`Minh họa: ${w.term}`); if (image) card.append(image);
@@ -1964,12 +2096,12 @@ async function startCourseSession(mode,lessonId,topicId) {
     box.replaceChildren();
     if (index >= data.preview.length) { box.append(el('p','Đã xem hết thẻ. Thử nhớ lại mà không nhìn nghĩa.'),button('Bắt đầu kiểm tra',() => runCourseQuiz(data.id,view,box,mode,lessonId,topicId))); return; }
     const w = data.preview[index], card = el('section',undefined,'card flashcard stack');
-    card.append(el('p',`Thẻ ${index+1}/${data.preview.length}`,'eyebrow'),el('h2',w.term),el('p',`${w.ipa} · ${w.part_of_speech}`));
+    card.append(el('p',`Thẻ ${index+1}/${data.preview.length}`,'eyebrow'),...(w.zh ? [zhHead(w)] : [el('h2',w.term),el('p',`${w.ipa} · ${w.part_of_speech}`)]));
     const back = el('div',undefined,'stack'); back.hidden = true;
-    back.append(el('p',w.meaning_vi),el('p',w.example_en),el('p',w.example_vi));
+    if (w.zh) back.append(zhDetails(w)); else back.append(el('p',w.meaning_vi),el('p',w.example_en),el('p',w.example_vi));
     const image = courseImage(w.image_url,w.term);if (image) back.append(image);
     back.append(button('Thẻ tiếp',() => {index++;preview();}));
-    card.append(button('Nghe từ',() => speak([{text:w.term}]),true),button('Lật thẻ',() => {back.hidden=false;experience?.animate(card,'flip');}),button('Mình đã thuộc từ này',async () => {
+    card.append(zhToolbarIf(),kbPlayButton('Nghe từ',() => speak([{text:w.term}])),button('Lật thẻ',() => {back.hidden=false;experience?.animate(card,'flip');}),button('Mình đã thuộc từ này',async () => {
       await api(`/course-sessions/${data.id}/known`,'POST',{word_id:w.id});index++;preview();
     },true),back);box.append(card);
   }
@@ -1987,32 +2119,542 @@ async function runCourseQuiz(id,view,box,mode,lessonId,topicId) {
     else if (mode === 'learn') box.append(button('Về bài học / học nhóm tiếp',() => openCourseLesson(lessonId),true));
     return;
   }
-  const q = state.question, card = el('section',undefined,'card stack');
-  card.append(el('p',q.kind === 'en2vi' ? 'Chọn nghĩa tiếng Việt' : q.kind === 'listen' ? 'Nghe và chọn từ đúng' : 'Gõ từ tiếng Anh','eyebrow'),el('h2',q.prompt));
-  if (q.audio_text) card.append(button('Nghe lại',() => speak([{text:q.audio_text}]),true));
+  const q = state.question, card = el('section',undefined,'card stack'), isZhQ = q.lang === 'zh';
+  const kindLabel = isZhQ ? ZH_KIND_LABELS[q.kind] : q.kind === 'en2vi' ? 'Chọn nghĩa tiếng Việt' : q.kind === 'listen' ? 'Nghe và chọn từ đúng' : 'Gõ từ tiếng Anh';
+  const prompt = el('h2',q.prompt); if (isZhQ && zh.hasHan(q.prompt)) { prompt.lang = 'zh-CN'; prompt.className = 'zh-prompt'; }
+  card.append(el('p',kindLabel || 'Trả lời','eyebrow'),prompt);
+  if (q.hint) card.append(el('p',q.hint,'muted'));
+  if (isZhQ) card.append(zhToolbar());
+  if (q.audio_text) card.append(kbPlayButton('Nghe lại',() => speak([{text:q.audio_text}])));
   const controls = el('div',undefined,'stack'),feedback = el('div',undefined,'stack'); controls.dataset.kbChoices = '';
   async function submit(answer) {
     const data = await api(`/course-sessions/${id}/answer`,'POST',{turn:state.turn,answer}); if (!view.isConnected) return;
     controls.replaceChildren();stopAudio();
-    const next = button('Tiếp tục',() => runCourseQuiz(id,view,box,mode,lessonId,topicId));
-    feedback.replaceChildren(el('h3',data.correct ? 'Chính xác' : 'Chưa đúng — từ này sẽ quay lại'),courseWord(data.entry),next);
+    const next = button('Tiếp tục',() => runCourseQuiz(id,view,box,mode,lessonId,topicId)), wrongTone = data.feedback === 'wrong_tone';
+    feedback.replaceChildren(el('h3',data.correct ? 'Chính xác' : wrongTone ? 'Đúng âm tiết nhưng sai thanh điệu — từ này sẽ quay lại' : 'Chưa đúng — từ này sẽ quay lại'));
+    if (wrongTone) { const detail = el('p',`Bạn gõ: ${answer} · Đúng là: ${data.entry.zh?.pinyin || ''}`,'zh-wrongtone'); detail.setAttribute('role','alert'); feedback.append(detail); }
+    feedback.append(courseWord(data.entry),next);
     experience?.feedback(data.done ? 'complete' : data.correct ? 'correct' : 'retry',data.done ? 'Hoàn thành lượt học! Hẹn gặp lại những từ này ở lịch ôn nhé.' : data.correct ? 'Chính xác! Thử dùng từ này trong một câu của bạn nhé.' : 'Không sao, từ này sẽ quay lại để bạn thử thêm lần nữa.',`course:${id}:${state.turn}`);
     experience?.animate(feedback,data.correct ? 'correct' : 'wrong');
     next.focus();
   }
-  if (q.kind === 'vi2en') {
+  if (q.kind === 'vi2en' || q.kind === 'pinyin') {
     const form = el('form',undefined,'stack'),input = el('input'),check = el('button','Kiểm tra','btn');input.autocomplete='off';input.required=true;input.maxLength=2000;check.type='submit';
-    form.append(field('Từ tiếng Anh',input),check);
+    if (q.kind === 'pinyin') {
+      // Enter while composing pinyin only picks an IME candidate; keyCode 229 is how Safari reports it.
+      input.lang = 'zh-CN'; input.spellcheck = false; input.setAttribute('autocapitalize','off'); input.placeholder = 'vd: ni3hao3 hoặc nǐhǎo';
+      input.addEventListener('keydown',event => { if (event.key === 'Enter' && zh.composing(event)) event.preventDefault(); });
+      const preview = el('small',undefined,'muted zh-preview'); preview.setAttribute('aria-live','polite');
+      input.addEventListener('input',() => { const marked = zh.numberedToMarks(input.value); preview.textContent = marked !== input.value ? `→ ${marked}` : ''; });
+      form.append(field('Pinyin',input),preview,check);
+    } else form.append(field('Từ tiếng Anh',input),check);
     form.addEventListener('submit',async event => {event.preventDefault();check.disabled=true;try {await submit(input.value);}catch(error){check.disabled=false;showError(error);}});controls.append(form);
   } else {
-    for (const option of q.options) controls.append(button(option,async () => {
-      const buttons = [...controls.querySelectorAll('button')];buttons.forEach(b => {b.disabled=true;});
-      try {await submit(option);}catch(error){buttons.forEach(b => {b.disabled=false;});throw error;}
-    },true));
+    for (const option of q.options) {
+      const choice = button(option,async () => {
+        const buttons = [...controls.querySelectorAll('button')];buttons.forEach(b => {b.disabled=true;});
+        try {await submit(option);}catch(error){buttons.forEach(b => {b.disabled=false;});throw error;}
+      },true);
+      if (isZhQ && zh.hasHan(option)) { choice.lang = 'zh-CN'; choice.classList.add('zh-choice'); }
+      controls.append(choice);
+    }
   }
   card.append(controls,feedback);box.append(card);
   controls.querySelector('input,button')?.focus();
   if (q.audio_text) speak([{text:q.audio_text}]);
+}
+
+// ---------------------------------------------------------------- Chinese vocabulary (HSK)
+const ZH_KIND_LABELS = {zh2vi:'Chọn nghĩa tiếng Việt',vi2zh:'Chọn chữ Hán đúng',listen:'Nghe và chọn chữ Hán đúng',pinyin:'Gõ pinyin (có thể gõ số thanh, vd ma3)',cloze:'Chọn chữ điền vào chỗ trống'};
+const ZH_LEVELS = [['','Tất cả cấp'],...[1,2,3,4,5,6].map(n => [String(n),`HSK ${n}`]),['7','HSK 7–9']];
+const zhVocab = {level:'',q:'',offset:0};
+const ZH_PAGE = 30;
+let tonesMode = 'listen', toneKeys = null;
+// Furigana mode (all / over / off) is stored per user so it survives a language switch.
+const jaFuriganaKey = () => `ep:ja:furigana:${user?.id ?? 0}`;
+const jaFurigana = () => { try { return localStorage.getItem(jaFuriganaKey()) || (Number(profile?.target) >= 4 ? 'all' : 'over'); } catch { return 'all'; } };
+function jaApplyPrefs() { document.body.dataset.jaFurigana = jaFurigana(); }
+const zhPref = (key, fallback = 'on') => { try { return localStorage.getItem(`ep:zh:${key}`) || fallback; } catch { return fallback; } };
+function zhApplyPrefs() { document.body.dataset.zhPinyin = zhPref('pinyin'); document.body.dataset.zhHv = zhPref('hv'); }
+// The play button carries data-kb=play so the R key repeats it (Chinese only; English keeps its own bindings).
+function kbPlayButton(text, handler) {
+  const node = button(text,handler,true); if (isZh() || isJa()) node.dataset.kb = 'play'; return node;
+}
+function zhToolbar() {
+  const bar = el('div',undefined,'actions zh-toolbar'); bar.setAttribute('role','group'); bar.setAttribute('aria-label','Hiển thị chữ Hán');
+  const items = [['pinyin','Pinyin','zhPinyin','P'],['hv','Hán Việt','zhHv','H']], nodes = [];
+  const sync = () => nodes.forEach(([node,attr]) => node.setAttribute('aria-pressed',String(document.body.dataset[attr] !== 'off')));
+  for (const [key,label,attr,shortcut] of items) {
+    const node = button(label,() => {
+      try { localStorage.setItem(`ep:zh:${key}`,document.body.dataset[attr] === 'off' ? 'on' : 'off'); } catch { /* storage blocked: toggle only for this page */ }
+      document.body.dataset[attr] = document.body.dataset[attr] === 'off' ? 'on' : 'off'; document.querySelectorAll('.zh-toolbar').forEach(b => b.dispatchEvent(new Event('zh-sync')));
+    },true);
+    node.dataset.kb = key === 'hv' ? 'hanviet' : key; platform?.keys.tag(node,shortcut); nodes.push([node,attr]); bar.append(node);
+  }
+  bar.addEventListener('zh-sync',sync); sync();
+  return bar;
+}
+// Furigana switch (all / only beyond my level / off). P cycles it, like pinyin for Chinese.
+const JA_FURIGANA_LABELS = {all:'Furigana: tất cả',over:'Furigana: chỉ chữ vượt cấp',off:'Furigana: tắt'};
+function jaToolbar() {
+  const bar = el('div',undefined,'actions ja-toolbar'); bar.setAttribute('role','group'); bar.setAttribute('aria-label','Hiển thị furigana');
+  const node = button('',() => {
+    const mode = ja.nextFurigana(document.body.dataset.jaFurigana || 'all');
+    try { localStorage.setItem(jaFuriganaKey(),mode); } catch { /* storage blocked: toggle only for this page */ }
+    document.body.dataset.jaFurigana = mode; sync();
+  },true);
+  const sync = () => { const mode = document.body.dataset.jaFurigana || 'all'; node.textContent = JA_FURIGANA_LABELS[mode]; node.setAttribute('aria-pressed',String(mode !== 'off')); };
+  node.dataset.kb = 'furigana'; platform?.keys.tag(node,'P'); sync(); bar.append(node); return bar;
+}
+const zhToolbarIf = () => isZh() ? zhToolbar() : document.createDocumentFragment();
+
+// ---------------------------------------------------------------- HSK practice, production and mock helpers
+
+// Item context for an HSK mock: pinyin lines follow the paper's pinyin rule; numbered passages of A–F items are shown under their question.
+function zhAppendContext(view, item, shared) {
+  if (item.image) appendImage(view,item.image);
+  if (item.context) view.append(zhPassage({text:item.context}));
+  if (item.image_description && !item.image) view.append(el('p',`Mô tả tranh: ${item.image_description}`,'passage'));
+  if (item.graphic) view.append(el('pre',item.graphic,'passage'));
+  if (shared) view.append(zhBank(item.questions[0]));
+  for (const [index,passage] of (item.passages || []).entries()) {
+    if (shared && passage.label === String(index + 1)) continue;
+    if (passage.label) view.append(el('h3',passage.label));
+    view.append(zhPassage(passage));
+  }
+}
+function zhScoreBar(value, max, pass) {
+  const bar = el('div',undefined,'zh-scorebar'), fill = el('span'), line = el('i');
+  bar.setAttribute('role','img'); bar.setAttribute('aria-label',`Điểm ${value}/${max}, vạch đạt ${pass}`);
+  fill.style.width = `${Math.min(100,Math.max(0,100 * value / max))}%`; line.style.left = `${Math.min(100,100 * pass / max)}%`;
+  fill.dataset.passed = String(value >= pass); bar.append(fill,line); return bar;
+}
+// A Writing/Speaking task inside a mock: submitted through /submissions with attempt_id so it counts in the paper's score.
+function zhMockTask(task, data, {result, submitted, hskLevel}) {
+  const section = el('section',undefined,'card test-item stack'), speaking = task.skill === 'speaking', repeat = task.section === 's_repeat';
+  section.dataset.skill = task.skill;
+  const state = el('p',undefined,'task-state muted'), id = task.submission_id || submitted?.submission_id;
+  section.append(el('h2',`${skillNames[task.skill]} · ${ZH_TASK_NAMES[task.section] || task.section}`));
+  if (repeat && !result) section.append(el('p','Nghe câu rồi nhắc lại đúng từng chữ.','passage'),kbPlayButton('▶ Nghe câu',() => speak([{text:task.prompt}],zh.rateFor(hskLevel))));
+  else section.append(zhLine(task.prompt,task.prompt_pinyin,'div','passage'));
+  if (task.image) appendImage(section,task.image);
+  if (task.data) section.append(el('p',task.data,'passage'));
+  if (task.keywords?.length) section.append(el('p',`Từ cho sẵn: ${task.keywords.join(' · ')}`));
+  if (result) {
+    section.append(el('p',submitted?.submitted ? `Đã nộp · ước tính ${submitted.point_estimate}/100` : 'Chưa nộp · tính 0 điểm','muted'));
+    if (id) section.append(button('Xem phản hồi',() => openSubmission(id),true));
+    return section;
+  }
+  const text = el('textarea'), duration = el('input'), counter = el('p',undefined,'muted'), pending = {};
+  text.rows = speaking ? 2 : 3; text.maxLength = 4000; text.lang = 'zh-CN'; text.setAttribute('aria-label',speaking ? 'Bản ASR hoặc câu bạn đã nói' : 'Câu trả lời');
+  text.placeholder = speaking ? 'Bản nhận dạng giọng nói (ASR) hoặc gõ tay câu bạn đã nói…' : 'Viết bằng chữ Hán…';
+  duration.type = 'number'; duration.min = 1; duration.max = 600; duration.step = 1;
+  const update = () => { counter.textContent = `${zh.countChars(text.value)} chữ${task.min_chars ? ` · Mục tiêu ${task.min_chars} chữ` : ''}${!speaking && zh.looksLatin(text.value) ? ' · Hãy bật bộ gõ pinyin (IME) để gõ chữ Hán.' : ''}`; };
+  text.addEventListener('input',update); update();
+  let capture = null;
+  if (speaking) {
+    if (task.prep_seconds) addCountdown(section,task.prep_seconds,'Chuẩn bị');
+    section.append(field('Bản ASR / transcript (có thể sửa)',text),counter);
+    capture = recorder(section,text,duration,task.response_seconds || 0,true);
+    section.append(field('Thời lượng nói (giây)',duration));
+  } else section.append(text,counter);
+  const submit = el('button','Nộp phần này','btn'); submit.type = 'button'; let busy = false;
+  const lock = message => { state.textContent = message; for (const node of section.querySelectorAll('input,textarea,button')) { node.dataset.keepDisabled = 'true'; node.disabled = true; } };
+  if (id) lock('Đã nộp ✓ Điểm ước tính hiện sau khi nộp cả đề.');
+  submit.addEventListener('click',async () => {
+    if (busy) return;
+    if (capture?.isRecording()) { showError(new Error('Dừng ghi âm trước khi nộp.')); return; }
+    if (!text.value.trim()) { showError(new Error('Chưa có nội dung để nộp.')); return; }
+    if (speaking && !(Number(duration.value) > 0)) { showError(new Error('Nhập thời lượng nói (giây) trước khi nộp.')); return; }
+    const signature = JSON.stringify([text.value,duration.value]);
+    if (pending.signature !== signature) Object.assign(pending,{signature,id:crypto.randomUUID()});
+    busy = true;
+    try {
+      const sub = await api('/submissions','POST',{task_id:task.id,text:text.value,attempt_id:data.attempt_id,client_id:pending.id,...(speaking ? {duration_sec:Number(duration.value)} : {})});
+      task.submission_id = sub.id; lock('Đã nộp ✓ Điểm ước tính hiện sau khi nộp cả đề.');
+    } catch (error) { showError(error); } finally { busy = false; }
+  });
+  section.append(submit,state);
+  section.addEventListener('keydown',event => { if (event.key === 'Enter' && event.target.tagName === 'INPUT') event.preventDefault(); });
+  return section;
+}
+function renderZhMockResult(view, form, data, result) {
+  const score = result.score || {}, summary = el('section',undefined,'card hero');
+  const verdict = score.passed === true ? 'Đạt' : score.passed === false ? 'Chưa đạt' : '';
+  summary.append(el('p',`Kết quả ước tính · ${data.paper?.kind === 'hskk' ? 'HSKK' : `HSK ${data.hsk_level === 7 ? '7–9' : data.hsk_level}`}`,'eyebrow'));
+  if (score.max) {
+    const head = el('h2',`${score.value}/${score.max}${verdict ? ' · ' : ''}`); if (verdict) head.append(el('span',verdict,`zh-verdict ${score.passed ? 'pass' : 'fail'}`)); summary.append(head);
+    if (score.pass) summary.append(zhScoreBar(score.value,score.max,score.pass),el('small',`Vạch đạt: ${score.pass}/${score.max}`,'muted'));
+  } else summary.append(el('h2',`${result.correct}/${result.total} câu đúng`));
+  const missing = [].concat(score.missing || []).filter(Boolean);
+  if (score.passed == null && missing.length) summary.append(el('p',`Chưa kết luận đạt/không đạt vì thiếu phần: ${missing.map(m => skillNames[m] || m).join(', ')}.`));
+  if (result.parts?.length) {
+    const table = el('table'), body = el('tbody'), head = el('tr');
+    for (const label of ['Phần','Đúng/Tổng','Điểm (0–100)']) head.append(el('th',label));
+    const thead = el('thead'); thead.append(head); table.append(thead);
+    for (const part of result.parts) { const row = el('tr'); row.append(el('td',`${skillNames[part.skill]} ${part.no} · ${part.label_vi}${part.substituted ? ' (dạng thay thế)' : ''}`),el('td',`${part.correct}/${part.total}`),el('td',String(part.score?.value ?? part.score ?? '—'))); body.append(row); }
+    table.append(body); const wrap = el('div',undefined,'scroll-x'); wrap.append(table); summary.append(wrap);
+  }
+  for (const [skill,part] of Object.entries(result.scores || {})) summary.append(el('p',`${skillNames[skill]}: ${part.score?.value ?? '—'}/100${['writing','speaking'].includes(skill) ? ' (ước tính)' : ''}`));
+  summary.append(el('small',`${result.expired ? 'Hết giờ: chấm theo nháp đã lưu. ' : ''}Điểm Viết/Nói là ước tính offline từ văn bản, quy đổi thang 0–100 theo số câu; không phải điểm HSK/HSKK chính thức.`));
+  view.insertBefore(summary,form);
+  addReflection(view,{attempt_id:data.attempt_id});
+  view.append(button('← Chọn bài thi',() => navigate('tests'),true));
+}
+// Mastery rows are keyed "{tag}@hN" per HSK level; learners only see the plain tag.
+const tagLabel = tag => String(tag || '').replace(/@h\d+$/,'');
+const zhPy = text => el('span',text,'zh-py');
+function zhLine(text, pinyin, tag = 'p', className) {
+  const node = el(tag,undefined,className); node.lang = 'zh-CN'; node.append(document.createTextNode(text));
+  if (pinyin) node.append(zhPy(pinyin));
+  return node;
+}
+const ZH_DIFF_LABELS = {correct:'đúng',homophone:'đồng âm',tone_only:'sai thanh',substitution:'sai chữ',missing:'thiếu chữ',extra:'thừa chữ'};
+function zhDiffTokens(diff) {
+  const wrap = el('div',undefined,'zh-diff'), line = el('p'), counts = {};
+  line.lang = 'zh-CN';
+  for (const part of diff || []) {
+    const ok = part.category === 'correct';
+    const token = el('span',ok ? part.expected : `${part.actual || '∅'} → ${part.expected || '∅'}`,ok ? 'diff-correct' : 'diff-error');
+    token.title = ZH_DIFF_LABELS[part.category] || ''; token.dataset.category = part.category;
+    if (!ok) counts[part.category] = (counts[part.category] || 0) + 1;
+    line.append(token,document.createTextNode(' '));
+  }
+  wrap.append(line);
+  const summary = Object.entries(counts).map(([category,n]) => `${ZH_DIFF_LABELS[category] || category} ×${n}`).join(' · ');
+  if (summary) wrap.append(el('small',`Lỗi: ${summary}`,'muted'));
+  return wrap;
+}
+// Speech-recognition diff (read_aloud) uses op/got instead of category/actual.
+const zhAsrDiff = diff => zhDiffTokens((diff || []).map(d => ({category:{same:'correct',tone:'tone_only',wrong:'substitution'}[d.op] || d.op,expected:d.expected,actual:d.got})));
+function zhFeedback(z) {
+  const box = el('div',undefined,'diff zh-feedback');
+  if (z.kind === 'chars') { box.append(el('p',`Khớp ${Math.round((z.accuracy || 0) * 100)}% theo chữ`),zhDiffTokens(z.diff)); return box; }
+  const notes = {ok:'Đúng pinyin.',wrong_tone:'Đúng âm tiết nhưng sai thanh điệu.',wrong:'Chưa đúng pinyin.'};
+  box.append(el('p',notes[z.grade] || notes.wrong));
+  if (z.missing_tone) box.append(el('p','Thiếu dấu/số thanh điệu ở một âm tiết.','muted'));
+  if (Array.isArray(z.positions) && z.positions.length) box.append(el('p',`Âm tiết cần xem lại: ${z.positions.map(n => Number(n) + 1).join(', ')}`,'muted'));
+  return box;
+}
+
+// Tap-a-character lookup through /api/zh/lookup: used by reading practice and extensive reading.
+function zhLookupBox() {
+  const box = el('aside',undefined,'card zh-lookup stack'); box.hidden = true; box.setAttribute('role','status');
+  let seq = 0;
+  async function show(text, at) {
+    const mine = ++seq; box.hidden = false; box.replaceChildren(el('p','Đang tra từ…','muted'));
+    const data = await api(`/zh/lookup?q=${encodeURIComponent(text)}&at=${at}`);
+    if (mine !== seq || !box.isConnected) return;
+    box.replaceChildren();
+    const matches = data.matches || [];
+    if (!matches.length) box.append(el('p','Không có trong từ điển HSK của ứng dụng.','muted'));
+    for (const match of matches.slice(0,3)) {
+      const head = el('h3',match.text,'zh-lookup-term'); head.lang = 'zh-CN'; box.append(head);
+      for (const entry of match.entries.slice(0,3)) {
+        const line = el('p'); line.append(el('strong',entry.term),document.createTextNode(` ${entry.pinyin}${entry.hanviet ? ` · ${entry.hanviet}` : ''} · ${entry.meaning_vi}${entry.hsk ? ` · HSK ${entry.hsk === 7 ? '7–9' : entry.hsk}` : ''}`)); line.firstChild.lang = 'zh-CN'; box.append(line);
+      }
+    }
+    box.append(button('Đóng',() => { box.hidden = true; },true));
+  }
+  return {box,show};
+}
+// Every Han character is a tap target; the container also takes ← → and Enter so lookup works without a pointer.
+function zhTappable(container, text, lookup) {
+  const chars = []; let current = -1;
+  container.lang = 'zh-CN'; container.tabIndex = 0; container.setAttribute('role','group');
+  container.setAttribute('aria-label','Bài đọc. Bấm vào một chữ hoặc dùng phím ← → rồi Enter để tra từ.');
+  const pick = (node,at) => { chars.forEach(n => n.classList.remove('active')); node.classList.add('active'); void lookup.show(text,at).catch(showError); };
+  [...text].forEach((ch,at) => {
+    if (!zh.hasHan(ch)) { container.append(document.createTextNode(ch)); return; }
+    const node = el('span',ch,'zh-tap'); node.addEventListener('click',() => { current = chars.indexOf(node); pick(node,at); });
+    node.dataset.at = String(at); chars.push(node); container.append(node);
+  });
+  container.addEventListener('keydown',event => {
+    if (!chars.length || zh.composing(event)) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault(); current = Math.min(chars.length - 1,Math.max(0,current + (event.key === 'ArrowRight' ? 1 : -1)));
+      chars.forEach(n => n.classList.remove('active')); chars[current].classList.add('active');
+    } else if (event.key === 'Enter' && current >= 0) { event.preventDefault(); pick(chars[current],Number(chars[current].dataset.at)); }
+  });
+}
+function zhPassage(passage, lookup) {
+  const wrap = el('div',undefined,'passage');
+  if (!zh.hasHan(passage.text)) wrap.append(el('p',passage.text));
+  else if (lookup) { const text = el('p'); zhTappable(text,passage.text,lookup); wrap.append(text); } else wrap.append(zhLine(passage.text));
+  if (passage.pinyin) wrap.append(zhPy(passage.pinyin));
+  return wrap;
+}
+// Matching sections (A–F) share one option list across every question.
+const zhSharedBank = item => item.questions.length > 0 && item.questions.every(q => q.type === 'matching' && JSON.stringify(q.options) === JSON.stringify(item.questions[0].options));
+function zhBank(question) {
+  const bank = el('section',undefined,'card zh-bank'), list = el('ul',undefined,'zh-bank-list');
+  bank.append(el('h3','Các lựa chọn dùng chung (mỗi lựa chọn có thể dùng một lần)'));
+  question.labels.forEach((label,i) => { const row = el('li'); row.append(el('strong',label),zhLine(question.options[i],question.options_pinyin?.[i],'span')); list.append(row); });
+  bank.append(list); return bank;
+}
+// order/arrange without dragging: tap pieces in sequence, undo or clear; typing straight into the box also works.
+function zhBuilder(question, input, disabled) {
+  const order = question.type === 'order', pieces = question.options || [], labels = question.labels?.length ? question.labels : pieces.map((_,i) => String.fromCharCode(65 + i));
+  const picked = [], box = el('div',undefined,'zh-builder stack'), row = el('div',undefined,'zh-options'); let syncing = false;
+  if (order) { const list = el('ul',undefined,'zh-bank-list'); pieces.forEach((piece,i) => { const li = el('li'); li.append(el('strong',labels[i]),zhLine(piece,question.options_pinyin?.[i],'span')); list.append(li); }); box.append(list); }
+  const chips = pieces.map((piece,i) => {
+    const chip = el('button',order ? labels[i] : piece,'btn secondary zh-chip'); chip.type = 'button'; chip.disabled = disabled; chip.lang = 'zh-CN';
+    chip.setAttribute('aria-label',order ? `Chọn ${labels[i]}` : `Thêm ${piece}`);
+    chip.addEventListener('click',() => { picked.push(i); sync(); });
+    row.append(chip); return chip;
+  });
+  const sync = () => {
+    chips.forEach((chip,i) => { chip.disabled = disabled || picked.includes(i); chip.setAttribute('aria-pressed',String(picked.includes(i))); });
+    syncing = true; input.value = order ? picked.map(i => labels[i]).join(' ') : picked.map(i => pieces[i]).join(''); input.dispatchEvent(new Event('input',{bubbles:true})); syncing = false;
+  };
+  input.addEventListener('input',() => { if (!syncing) { picked.length = 0; chips.forEach(chip => { chip.disabled = disabled; chip.setAttribute('aria-pressed','false'); }); } });
+  const undo = el('button','Hoàn tác','btn secondary'), clear = el('button','Xóa hết','btn secondary');
+  for (const node of [undo,clear]) { node.type = 'button'; node.disabled = disabled; }
+  undo.addEventListener('click',() => { picked.pop(); sync(); }); clear.addEventListener('click',() => { picked.length = 0; sync(); });
+  const actions = el('div',undefined,'actions'); actions.append(undo,clear);
+  box.append(row,input,actions); return box;
+}
+// One question of an HSK item: pinyin lines (toggle-able), letter chips for A–F, tap-to-build for order/arrange, IME-aware input for gaps.
+function zhFillQuestion(field, {item,question,name,number,value = '',disabled = false,shared = false,passage = null,lookup = null}) {
+  const legend = el('legend',`${number}. ${question.prompt || 'Chọn câu trả lời đúng'}`);
+  if (question.prompt_pinyin) legend.append(zhPy(question.prompt_pinyin));
+  field.append(legend);
+  if (passage) field.append(zhPassage(passage,lookup));
+  if (question.type === 'order' || question.type === 'arrange') {
+    const input = el('input'); input.type = 'text'; input.name = name; input.value = value; input.maxLength = 1000; input.autocomplete = 'off'; input.disabled = disabled; input.lang = 'zh-CN';
+    input.setAttribute('aria-label',`Đáp án câu ${number}`);
+    field.append(zhBuilder(question,input,disabled)); return;
+  }
+  if (question.labels?.length) {
+    const group = el('div',undefined,`zh-options${shared ? ' zh-letters' : ''}${question.type === 'judge' ? ' zh-judge' : ''}`);
+    for (const [i,label] of question.labels.entries()) {
+      const option = el('label',undefined,'option'), input = el('input'), text = el('span');
+      input.type = 'radio'; input.name = name; input.value = label; input.checked = value === label; input.disabled = disabled;
+      text.append(document.createTextNode(shared || !question.options?.[i] ? label : `${label}. ${question.options[i]}`));
+      if (!shared && question.options_pinyin?.[i]) text.append(zhPy(question.options_pinyin[i]));
+      option.append(input,text); group.append(option);
+    }
+    field.append(group); return;
+  }
+  const input = el('input'), hint = el('small','Bạn đang gõ chữ Latin. Hãy bật bộ gõ pinyin (IME) để gõ chữ Hán.','zh-ime-hint'); hint.hidden = true;
+  input.type = 'text'; input.name = name; input.value = value; input.maxLength = 1000; input.autocomplete = 'off'; input.disabled = disabled; input.lang = 'zh-CN';
+  input.setAttribute('aria-label',`Đáp án câu ${number}`);
+  input.addEventListener('keydown',event => { if (event.key === 'Enter' && zh.composing(event)) event.preventDefault(); });
+  input.addEventListener('input',() => { hint.hidden = !(item.section === 'w_pinyin' && zh.looksLatin(input.value)); });
+  field.append(input,hint);
+}
+
+function zhHead(w) {
+  const head = el('div',undefined,'hanzi-card'); head.lang = 'zh-CN'; head.append(zh.ruby([[w.term,w.zh.pinyin]])); return head;
+}
+// Meaning, Hán Việt, notes, examples and per-character links; shared by the vocabulary list, lessons, quiz feedback and preview back.
+function zhDetails(w) {
+  const z = w.zh, box = el('div',undefined,'stack zh-details');
+  const meta = [z.hsk ? `HSK ${z.hsk === 7 ? '7–9' : z.hsk}` : '',...(z.pos || []),z.trad ? `phồn thể ${z.trad}` : '',z.measure ? `lượng từ ${z.measure}` : ''].filter(Boolean).join(' · ');
+  if (meta) box.append(el('small',meta,'muted'));
+  if (z.hanviet) box.append(el('p',`Hán Việt: ${z.hanviet}`,'zh-hv'));
+  box.append(el('p',w.meaning_vi,'zh-meaning'));
+  if (z.hv_trap) box.append(el('p',`Bẫy Hán Việt: ${z.hv_trap}`,'vocab-note'));
+  if (z.note_vi) box.append(el('p',z.note_vi,'vocab-note'));
+  for (const ex of (z.examples || []).slice(0,2)) {
+    const line = el('div',undefined,'zh-example'), text = el('p',ex.zh); text.lang = 'zh-CN';
+    line.append(text,el('p',ex.pinyin,'zh-py muted'),el('p',ex.vi,'muted')); box.append(line);
+  }
+  const chars = [...new Set([...w.term].filter(c => zh.hasHan(c)))];
+  if (chars.length) {
+    const row = el('div',undefined,'actions zh-chars');
+    for (const ch of chars) { const node = button(ch,() => openHanzi(ch),true); node.lang = 'zh-CN'; node.classList.add('zh-char'); node.setAttribute('aria-label',`Xem chữ ${ch}: số nét, bộ thủ, các từ chứa chữ này`); row.append(node); }
+    box.append(row);
+  }
+  if (z.status === 'draft') box.append(el('small','Nội dung chưa rà soát.','muted'));
+  return box;
+}
+function zhWordCard(w, {list = false} = {}) {
+  const card = el('section',undefined,'card stack zh-word');
+  card.append(zhHead(w),zhDetails(w));
+  const play = button('Nghe từ & ví dụ',() => speak([{text:w.term},...(w.zh.examples?.[0] ? [{text:w.zh.examples[0].zh}] : [])]),true);
+  if (!list && isZh()) play.dataset.kb = 'play';
+  card.append(play);
+  if (w.progress) card.append(el('small',`Cấp ${w.progress.level}/5 · ${w.progress.reps} lượt ôn · Đến hạn ${new Date(w.progress.due_at*1000).toLocaleString('vi-VN')}`));
+  return card;
+}
+
+async function renderZhVocab() {
+  page = 'vocab'; go('#/vocab');
+  const view = shell('Từ vựng HSK','Tra theo chữ Hán, pinyin (có hoặc không dấu, ma3), Hán Việt hoặc nghĩa tiếng Việt. Bấm một chữ để xem số nét và bộ thủ.');
+  const level = select(ZH_LEVELS), search = el('input'); search.type = 'search'; search.placeholder = 'Chữ Hán, pinyin, Hán Việt, nghĩa'; search.autocomplete = 'off'; search.maxLength = 100;
+  level.value = zhVocab.level; search.value = zhVocab.q;
+  const filters = el('div',undefined,'zh-filters'); filters.append(field('Cấp HSK',level),field('Tìm từ',search));
+  const status = el('p',undefined,'muted'), list = el('div',undefined,'grid zh-grid'), pager = el('div',undefined,'actions section-header');
+  status.setAttribute('role','status');
+  view.append(zhToolbar(),filters,status,list,pager);
+  let seq = 0, timer = 0;
+  async function load() {
+    const mine = ++seq, params = new URLSearchParams({limit:String(ZH_PAGE),offset:String(zhVocab.offset)});
+    if (zhVocab.level) params.set('level',zhVocab.level);
+    if (zhVocab.q) params.set('q',zhVocab.q);
+    const data = await api(`/zh/words?${params}`); if (mine !== seq || !view.isConnected) return;
+    status.textContent = `${data.total.toLocaleString('vi-VN')} từ · Trang ${Math.floor(zhVocab.offset / ZH_PAGE) + 1}`;
+    list.replaceChildren(...data.words.map(w => zhWordCard(w,{list:true})));
+    if (!data.words.length) list.append(el('p','Không có từ phù hợp.','empty'));
+    pager.replaceChildren();
+    if (zhVocab.offset > 0) pager.append(button('← Trang trước',() => { zhVocab.offset = Math.max(0,zhVocab.offset - ZH_PAGE); return load(); },true));
+    if (zhVocab.offset + ZH_PAGE < data.total) pager.append(button('Trang sau →',() => { zhVocab.offset += ZH_PAGE; return load(); },true));
+  }
+  const schedule = () => { clearTimeout(timer); timer = setTimeout(() => { zhVocab.q = search.value.trim(); zhVocab.offset = 0; load().catch(showError); },300); };
+  cleanups.push(() => clearTimeout(timer));
+  // Candidates picked in a pinyin IME fire input events too; wait for compositionend before searching.
+  search.addEventListener('input',event => { if (!event.isComposing) schedule(); });
+  search.addEventListener('compositionend',schedule);
+  level.addEventListener('change',() => { zhVocab.level = level.value; zhVocab.offset = 0; load().catch(showError); });
+  await load();
+}
+
+async function openHanzi(ch) {
+  page = 'vocab'; go(`#/vocab/hanzi/${slug(ch)}`);
+  const view = shell('Chữ Hán','Số nét, bộ thủ, Hán Việt và các từ HSK có chứa chữ này.');
+  const data = await api(`/zh/hanzi/${encodeURIComponent(ch)}`); if (!view.isConnected) return;
+  const c = data.char, card = el('section',undefined,'card stack zh-hanzi'), big = el('div',c.char,'hanzi-card'); big.lang = 'zh-CN';
+  const facts = el('dl',undefined,'zh-facts'), fact = (label,value) => { if (value === undefined || value === null || value === '') return; const dd = el('dd',String(value)); if (zh.hasHan(String(value))) dd.lang = 'zh-CN'; facts.append(el('dt',label),dd); };
+  fact('Số nét',c.strokes); fact('Bộ thủ',`${c.radical}${c.radical_vi ? ` · ${c.radical_vi}` : ''}`);
+  fact('Cách đọc',(c.readings || []).map(r => r.hanviet ? `${r.pinyin} (${r.hanviet})` : r.pinyin).join('; '));
+  fact('Phồn thể',(c.trad || []).join(' '));
+  fact('HSK nhận diện',c.hsk_read); fact('HSK viết',c.hsk_write);
+  card.append(big,facts,button('Nghe',() => speak([{text:c.char}]),true));
+  if (c.status === 'draft') card.append(el('small','Dữ liệu chữ chưa rà soát.','muted'));
+  const words = el('div',undefined,'grid zh-grid'); for (const w of data.words) {
+    const item = el('section',undefined,'card stack zh-entry'), head = el('div',undefined,'hanzi-card hanzi-small'); head.lang = 'zh-CN'; head.append(zh.ruby([[w.term,w.pinyin]]));
+    item.append(head,el('small',[w.hsk ? `HSK ${w.hsk === 7 ? '7–9' : w.hsk}` : '',...(w.pos || [])].filter(Boolean).join(' · '),'muted'));
+    if (w.hanviet) item.append(el('p',`Hán Việt: ${w.hanviet}`,'zh-hv'));
+    item.append(el('p',w.meaning_vi)); words.append(item);
+  }
+  view.append(button('← Về từ vựng HSK',renderZhVocab,true),card,el('h2',`${data.total_words} từ chứa chữ này`),words);
+  if (!data.words.length) words.append(el('p','Chưa có từ HSK nào chứa chữ này.','empty'));
+}
+
+// ---------------------------------------------------------------- Tone drill
+function recognizeZh() {
+  return new Promise((resolve,reject) => {
+    const R = window.SpeechRecognition || window.webkitSpeechRecognition, rec = new R();
+    rec.lang = 'zh-CN'; rec.interimResults = false; rec.maxAlternatives = 1;
+    rec.onresult = event => resolve(event.results[0][0].transcript);
+    rec.onerror = event => reject(new Error(event.error === 'no-speech' ? 'Không nghe thấy giọng nói. Thử lại.' : event.error === 'not-allowed' ? 'Trình duyệt chưa được cấp quyền dùng micro.' : `Không nhận được giọng nói (${event.error}).`));
+    rec.onend = () => reject(new Error('Không nhận được kết quả. Thử lại.'));
+    rec.start();
+  });
+}
+const comboLabel = combo => `${combo[0]} + ${combo[1] === '5' ? 'nhẹ' : combo[1]}`;
+
+async function renderTones() {
+  page = 'tones'; go('#/tones');
+  const view = shell('Luyện thanh điệu','Hai âm tiết, 20 cặp thanh (thanh đầu 1–4, thanh sau 1–5; 5 là thanh nhẹ). Cặp bạn hay sai được ưu tiên.');
+  const canSpeak = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const modes = [['listen','Nghe & chọn thanh'],['type','Gõ pinyin'],...(canSpeak ? [['speak','Nói (zh-CN)']] : [])];
+  if (!modes.some(([id]) => id === tonesMode)) tonesMode = 'listen';
+  const tabs = el('div',undefined,'actions zh-modes'); tabs.setAttribute('role','group'); tabs.setAttribute('aria-label','Chế độ luyện thanh');
+  const drill = el('section',undefined,'card stack zh-drill'), statsBox = el('section',undefined,'card stack zh-stats');
+  const tabNodes = modes.map(([id,label]) => { const node = button(label,async () => { tonesMode = id; syncTabs(); await next(); },true); node.dataset.mode = id; return node; });
+  const syncTabs = () => tabNodes.forEach(node => node.setAttribute('aria-pressed',String(node.dataset.mode === tonesMode)));
+  tabs.append(...tabNodes); syncTabs();
+  view.append(zhToolbar(),tabs,drill,statsBox);
+  cleanups.push(() => { toneKeys = null; });
+  let epoch = 0;
+
+  function drawStats(stats) {
+    statsBox.replaceChildren(el('h2','Thống kê thanh điệu'),el('p',`${stats.total} lượt · đúng ${stats.correct} · đã luyện ${stats.covered}/20 cặp`,'muted'));
+    const byCombo = new Map(stats.combos.map(c => [c.combo,c])), table = el('table',undefined,'zh-tone-table'), head = el('tr');
+    table.append(el('caption','Đúng/tổng theo cặp thanh. Hàng: thanh âm tiết đầu; cột: thanh âm tiết sau. Bấm một ô để luyện cặp đó.'));
+    head.append(el('th','đầu \\ sau'));
+    for (let n = 1; n <= 5; n++) { const th = el('th',n === 5 ? 'nhẹ' : String(n)); th.scope = 'col'; head.append(th); }
+    const thead = el('thead'); thead.append(head); table.append(thead);
+    const body = el('tbody');
+    for (let a = 1; a <= 4; a++) {
+      const row = el('tr'), th = el('th',String(a)); th.scope = 'row'; row.append(th);
+      for (let b = 1; b <= 5; b++) {
+        const combo = `${a}${b}`, c = byCombo.get(combo) || {attempts:0,correct:0}, td = el('td'), rate = c.attempts ? c.correct / c.attempts : null;
+        const cell = el('button',c.attempts ? `${c.correct}/${c.attempts}` : '–','zh-tone-cell'); cell.type = 'button';
+        cell.dataset.combo = combo; cell.dataset.level = rate === null ? 'none' : rate >= .8 ? 'good' : rate >= .5 ? 'mid' : 'bad';
+        cell.setAttribute('aria-label',`Thanh ${comboLabel(combo)}: ${c.attempts ? `đúng ${c.correct} trên ${c.attempts}` : 'chưa luyện'}. Bấm để luyện.`);
+        cell.addEventListener('click',() => { next(combo).catch(showError); });
+        td.append(cell); row.append(td);
+      }
+      body.append(row);
+    }
+    table.append(body); statsBox.append(table);
+    statsBox.append(el('h3','Các cặp hay nhầm'));
+    if (stats.confusions.length) { const ul = el('ul',undefined,'zh-confusions'); for (const x of stats.confusions) ul.append(el('li',`Cần thanh ${comboLabel(x.expected)} nhưng chọn ${x.answered.length === 2 ? comboLabel(x.answered) : x.answered} · ${x.count} lần`)); statsBox.append(ul); }
+    else statsBox.append(el('p','Chưa có cặp nào hay nhầm.','muted'));
+  }
+
+  async function next(combo) {
+    const mine = ++epoch; toneKeys = null; stopAudio();
+    drill.replaceChildren(el('p','Đang tải…','muted'));
+    const data = await api(`/zh/tones?mode=${tonesMode}${combo ? `&combo=${combo}` : ''}`); if (mine !== epoch || !view.isConnected) return;
+    drawStats(data.stats); drawDrill(data);
+  }
+
+  function drawDrill(d) {
+    drill.replaceChildren();
+    const controls = el('div',undefined,'stack'), feedback = el('div',undefined,'stack'); feedback.setAttribute('role','status');
+    const term = (tag = 'h2') => { const h = el(tag,d.term,'zh-prompt'); h.lang = 'zh-CN'; return h; };
+    let answered = false;
+    async function submit(answer) {
+      if (answered) return; answered = true; toneKeys = null;
+      let result;
+      try { result = await api('/zh/tones/answer','POST',{word_id:d.word_id,mode:d.mode,answer}); } catch (error) { answered = false; throw error; }
+      if (!view.isConnected) return;
+      controls.replaceChildren(); drawStats(result.stats);
+      const w = result.word, nextBtn = button('Từ tiếp theo',() => next());
+      const title = result.correct ? 'Chính xác' : result.feedback === 'wrong_tone' ? 'Sai thanh điệu' : 'Chưa đúng';
+      const info = el('p',undefined,'zh-wordinfo'); info.lang = 'zh-CN'; info.textContent = `${w.term} · ${w.pinyin || ''}`;
+      feedback.replaceChildren(el('h3',title),info,el('p',`Hán Việt: ${w.hanviet || '—'} · ${w.meaning_vi}`,'zh-hv'),el('p',`Cặp thanh đúng: ${comboLabel(result.expected)}${result.correct ? '' : ` · bạn trả lời: ${result.answered.length === 2 ? comboLabel(result.answered) : result.answered}`}`));
+      if (d.pair) { const pair = el('p',`Dễ nhầm với ${d.pair.word.term} (${d.pair.word.pinyin}) · thanh ${comboLabel(d.pair.combo)}`,'vocab-note'); feedback.append(pair); }
+      feedback.append(nextBtn); experience?.animate(feedback,result.correct ? 'correct' : 'wrong'); nextBtn.focus();
+    }
+    drill.append(el('p',{listen:'Nghe từ hai âm tiết rồi chọn cặp thanh',type:'Gõ pinyin của từ (có thể gõ số thanh, vd ma3)',speak:'Đọc to từ này'}[d.mode],'eyebrow'));
+    if (d.mode === 'listen') {
+      const play = kbPlayButton('▶ Nghe lại',() => speak([{text:d.audio_text}])); drill.append(play);
+      const hint = el('p','Bấm cặp thanh bên dưới hoặc nhấn hai phím 1–5 (5 là thanh nhẹ).','muted'), buffer = el('p',undefined,'zh-buffer'); buffer.setAttribute('aria-live','polite');
+      for (const combo of d.options) { const node = button(comboLabel(combo),() => submit(combo),true); node.dataset.combo = combo; node.setAttribute('aria-label',`Thanh ${combo[0]} và thanh ${combo[1] === '5' ? 'nhẹ' : combo[1]}`); controls.append(node); }
+      controls.classList.add('zh-options'); controls.before?.call; drill.append(hint,controls,buffer);
+      let first = '';
+      toneKeys = digit => {
+        if (answered) return false;
+        if (!first) { first = digit; buffer.textContent = `Thanh đầu: ${digit} · chọn thanh sau (1–5)`; return true; }
+        const combo = first + digit; first = ''; buffer.textContent = ''; void submit(combo).catch(showError); return true;
+      };
+      void speak([{text:d.audio_text}]);
+    } else if (d.mode === 'type') {
+      drill.append(term(),el('p',d.meaning_vi,'muted'));
+      const form = el('form',undefined,'stack'), input = el('input'), check = el('button','Kiểm tra','btn'), preview = el('small',undefined,'muted zh-preview'); check.type = 'submit';
+      input.autocomplete = 'off'; input.required = true; input.maxLength = 100; input.lang = 'zh-CN'; input.spellcheck = false; input.setAttribute('autocapitalize','off'); input.placeholder = 'vd: ni3hao3 hoặc nǐhǎo';
+      input.addEventListener('keydown',event => { if (event.key === 'Enter' && zh.composing(event)) event.preventDefault(); });
+      input.addEventListener('input',() => { const marked = zh.numberedToMarks(input.value); preview.textContent = marked !== input.value ? `→ ${marked}` : ''; });
+      form.append(field('Pinyin',input),preview,check);
+      form.addEventListener('submit',event => { event.preventDefault(); check.disabled = true; submit(input.value).catch(error => { check.disabled = false; showError(error); }); });
+      controls.append(form); drill.append(controls); setTimeout(() => input.focus(),0);
+    } else {
+      drill.append(term(),el('p',d.meaning_vi,'muted'),el('small','Nhận giọng nói dùng dịch vụ của trình duyệt (Chrome/Edge): âm thanh được gửi tới nhà cung cấp của trình duyệt.','muted'));
+      const say = button('🎤 Bắt đầu nói',async () => { say.textContent = '… Đang nghe'; try { const text = await recognizeZh(); await submit(text); } finally { say.textContent = '🎤 Bắt đầu nói'; } });
+      controls.append(say); drill.append(controls);
+    }
+    drill.append(feedback);
+  }
+  await next();
+}
+
+// Roadmap sessions open the vocabulary course pages with params.mode: learn (next lesson with new words), review or tones.
+async function runCourseAction(params) {
+  if (params.mode === 'tones') return navigate('tones');
+  if (params.mode === 'review') return startCourseSession('review');
+  if (params.mode === 'learn') {
+    for (const row of (await api('/courses')).courses) {
+      const lesson = (await api(`/courses/${encodeURIComponent(row.course.id)}`)).lessons.find(r => r.learned < r.words);
+      if (lesson) return startCourseSession('learn',lesson.lesson.id);
+    }
+    showError(new Error('Đã học hết từ mới trong các khóa hiện có.'));
+  }
+  return renderCourses();
 }
 
 // ---------------------------------------------------------------- YouTube
@@ -2407,9 +3049,12 @@ function kbStep(select, step) {
   node.selectedIndex = next; node.dispatchEvent(new Event('change',{bubbles:true})); return true;
 }
 const kbGrades = () => [...document.querySelectorAll('#view .flashcard .actions button')].filter(node => kbVisible(node) && !node.disabled);
-const answerKeys = ['1','2','3','4'], letterKeys = ['a','b','c','d'];
+const answerKeys = ['1','2','3','4'], letterKeys = ['a','b','c','d','e','f'];
 const appKeys = [
   ...[...answerKeys,...letterKeys].map(key => ({keys:[key],exam:true,help:key === '1' ? ['Làm bài','1–4 hoặc A–D','Chọn đáp án'] : undefined,run: () => kbPick((answerKeys.includes(key) ? answerKeys : letterKeys).indexOf(key))})),
+  {keys:['1','2','3','4','5'],run: event => toneKeys ? toneKeys(event.key) : false},
+  {keys:['p'],run: () => kbClick(document.querySelector('#view [data-kb=pinyin]') || document.querySelector('[data-kb=furigana]'))},
+  {keys:['h'],run: () => kbClick(document.querySelector('#view [data-kb=hanviet]'))},
   {keys:['1','2','3','4','5'],help:['Flashcard','1–5','Chấm mức nhớ'],run: event => { const grades = kbGrades(); return grades.length === 5 ? kbClick(grades[Number(event.key) - 1]) : false; }},
   {keys:['ArrowRight'],exam:true,help:['Làm bài','← →','Chuyển câu'],run: () => kbMove(1)},
   {keys:['ArrowLeft'],exam:true,run: () => kbMove(-1)},
@@ -2454,7 +3099,7 @@ function annotateKeys() {
   for (const node of root.querySelectorAll('button')) { const hint = KB_HINTS[node.textContent.trim()]; if (hint) platform.keys.tag(node,hint); }
   kbGrades().forEach((node,index,list) => { if (list.length === 5) platform.keys.tag(node,String(index + 1)); });
 }
-zh?.watch(root);
+zh?.watch(root); ja?.watch(root);
 if (platform) new MutationObserver(() => { if (!hintFrame) hintFrame = requestAnimationFrame(annotateKeys); }).observe(root,{childList:true,subtree:true});
 
 (async () => {

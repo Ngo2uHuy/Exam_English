@@ -127,6 +127,9 @@ pub fn item(it: &Item, warnings: &mut Vec<String>) -> Vec<String> {
     if texts.iter().any(|t| halfwidth_punct_near_han(t)) {
         warnings.push(format!("{}: dấu câu nửa độ cạnh chữ Hán", it.id));
     }
+    if it.paper_part.is_some_and(|p| !(1..=4).contains(&p)) {
+        e.push("paper_part phải 1..4".into());
+    }
     let allowed = allowed_types(&it.section);
     for q in &it.questions {
         let tag = &q.id;
@@ -208,7 +211,7 @@ pub fn task(t: &Task, warnings: &mut Vec<String>) -> Vec<String> {
 pub fn vocab(lib: &Library, errors: &mut Vec<String>, warnings: &mut Vec<String>) {
     for c in &lib.courses {
         if !LANGS.contains(&c.lang.as_str()) {
-            errors.push(format!("{}: lang phải là en/zh", c.id));
+            errors.push(format!("{}: lang phải là en/zh/ja", c.id));
         }
     }
     let course_lang: HashMap<&str, &str> = lib

@@ -126,6 +126,9 @@ test('bảng chữ: đủ chữ của HSK1-3, nét, bộ, Hán Việt',()=>{
     assert.ok(c.radical>=1&&c.radical<=214&&c.radical_vi,c.char);
     assert.ok(c.readings.length>0&&c.readings.every(r=>r.pinyin&&r.hanviet&&!/\s/.test(r.hanviet)),c.char);
     assert.ok(['draft','reviewed'].includes(c.status),c.char);
+    // Mọi chữ phải có thanh gốc 1-4, trừ trợ từ chỉ có thanh nhẹ.
+    const toned=c.readings.some(r=>/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(r.pinyin.normalize('NFC')));
+    assert.equal(toned,!'么们吗吧呢啊的'.includes(c.char),`thanh gốc: ${c.char}`);
   }
   const need=new Set(words.flatMap(w=>[...w.term].filter(isHan)));
   for(const ch of need)assert.ok(chars.has(ch),`thiếu chữ ${ch}`);
@@ -169,4 +172,64 @@ test('content/zh/resources.json ghi công nguồn mở',()=>{
 test('validator Rust (tùy chọn: ZH_DATA_CARGO=1)',{skip:!process.env.ZH_DATA_CARGO},()=>{
   const r=spawnSync('cargo',['run','-q','--','validate'],{cwd:root,encoding:'utf8'});
   assert.equal(r.status,0,(r.stderr+r.stdout).split('\n').filter(l=>/Lỗi/.test(l)).join('\n'));
+});
+
+
+// Quét pinyin mọi trường trong hsk1/hsk2/hsk3/extensive/tasks/sample (gồm cả quy ước không ghi biến điệu 3-3): số âm tiết, âm tiết hợp lệ, 3-3, và khớp cách đọc của chữ.
+test('pinyin hsk1-3/extensive/tasks/sample: số âm tiết, âm tiết hợp lệ, 3-3, cách đọc khớp chữ',()=>{
+  const MARK={'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4};
+  const parse=s=>{let tone=0;const b=[...s.normalize('NFC').toLowerCase()].map(c=>{if(MARK[c]){tone=MARK[c];return strip(c)}return c}).join('');return{base:b,tone}};
+  const rd=new Map();
+  const add=(ch,py)=>{const p=parse(py);if(!rd.has(ch))rd.set(ch,new Set());rd.get(ch).add(p.base+'|'+p.tone)};
+  for(const c of json('content/zh/hanzi/chars.json').zh_chars)for(const r of c.readings||[])add(c.char,r.pinyin);
+  // Bổ sung cách đọc từ từ vựng: từ 1 chữ, hoặc từ nhiều chữ tách được đúng số âm tiết (chữ đa âm chưa có trong readings).
+  for(const w of words){const hs=[...w.term].filter(isHan);const py=(w.zh&&w.zh.pinyin)||'';if(!hs.length||!/[a-zA-Z]/.test(py))continue;
+    for(const alt of py.split(/[\/,]/)){const toks=alt.match(/[A-Za-zÀ-ɏ]+/g)||[];const rec=(s,n)=>{if(s==='')return n===0?[]:null;if(n===0)return null;for(let l=Math.min(6,s.length);l>=1;l--){const h=s.slice(0,l),b=parse(h).base;if(syl.has(b)||b==='r'){const r=rec(s.slice(l),n-1);if(r)return[h,...r]}}return null};
+      const sp=rec(toks.join('').replace(/['’]/g,''),hs.length);if(sp)hs.forEach((c,i)=>add(c,sp[i]))}}
+  const letters=/[A-Za-zÀ-ɏ]+/g;
+  const errs={count:[],syl:[],t33:[],read:[]};const unknown=new Set();
+  const segs=tok=>{const memo=new Map();const rec=str=>{if(str==='')return[[]];if(memo.has(str))return memo.get(str);const out=[];for(let l=Math.min(6,str.length);l>=1&&out.length<40;l--){const h=str.slice(0,l),bb=parse(h).base;if(syl.has(bb)||bb==='r')for(const r of rec(str.slice(l))){out.push([h,...r]);if(out.length>=40)break}}memo.set(str,out);return out};return rec(tok.normalize('NFC').replace(/['’]/g,''))};
+  const okRead=(ch,s)=>{const p=parse(s);if(p.base==='r'&&ch==='儿')return true;if(p.tone===0)return true;
+    if(ch==='一'&&p.base==='yi'&&(p.tone===2||p.tone===4))return true;if(ch==='不'&&p.base==='bu'&&p.tone===2)return true;
+    const rs=rd.get(ch);if(!rs)return null;return rs.has(p.base+'|'+p.tone)||[...rs].some(x=>x.startsWith(p.base+'|')&&p.tone===0)};
+  const seg=(han,py,where)=>{
+    const hs=[...han],idx=[];hs.forEach((c,i)=>{if(isHan(c))idx.push(i)});
+    const toks=py.match(letters)||[];
+    const bad=toks.find(t=>!segs(t).length);
+    if(bad){errs.syl.push(`${where}: âm tiết không hợp lệ "${bad}" | ${han} / ${py}`);return}
+    const opts=toks.map(segs);const memo=new Map();
+    // DP: chọn cách tách mỗi token sao cho tổng âm tiết = số chữ Hán và ít lệch cách đọc nhất
+    const go=(i,pos)=>{if(i===opts.length)return pos===idx.length?{m:0,acc:[]}:null;const k=i+'|'+pos;if(memo.has(k))return memo.get(k);let best=null;
+      for(const o of opts[i]){if(pos+o.length>idx.length)continue;const r=go(i+1,pos+o.length);if(!r)continue;const m=r.m+o.reduce((n,x,j)=>n+(okRead(hs[idx[pos+j]],x)===false?1:0),0);if(!best||m<best.m)best={m,acc:[...o,...r.acc]}}
+      memo.set(k,best);return best};
+    const best=go(0,0);
+    if(!best){errs.count.push(`${where}: số âm tiết ≠ số chữ Hán | ${han} / ${py}`);return}
+    const f=best.acc;
+    f.forEach((s,j)=>{const ch=hs[idx[j]];const r=okRead(ch,s);if(r===null)unknown.add(ch);else if(r===false)errs.read.push(`${where}: ${ch} đọc "${s}" không có trong readings | ${han} / ${py}`)});
+    for(let i=0;i+1<f.length;i++){const a=parse(f[i]),b=parse(f[i+1]);if(a.tone===2&&b.tone===3&&idx[i+1]===idx[i]+1){const rs=rd.get(hs[idx[i]]);if(rs&&rs.has(a.base+'|3')&&!rs.has(a.base+'|2'))errs.t33.push(`${where}: ${hs[idx[i]]} ${f[i]} ${f[i+1]} | ${han}`)}}
+  };
+  const pair=(han,py,where,answer)=>{
+    let h=han,p=py;
+    const pm=p.match(/^(.*?)\s*\(([^)]*)\)\s*$/),hm=h.match(/^(.*?)[（(][^）)]*[）)]\s*$/);
+    if(pm&&hm){if(Array.isArray(answer)&&typeof answer[0]==='string')pair(answer[0],pm[2],where);p=pm[1];h=hm[1]}
+    const hp=h.split('____'),pp=p.split('____');
+    if(hp.length!==pp.length){errs.count.push(`${where}: số chỗ trống lệch`);return}
+    hp.forEach((x,i)=>{if(/[A-Za-zÀ-ɏ]/.test(pp[i]))seg(x,pp[i],where)});
+  };
+  const walk=(n,where)=>{
+    if(Array.isArray(n))return n.forEach(x=>walk(x,where));
+    if(!n||typeof n!=='object')return;
+    for(const[k,v]of Object.entries(n)){
+      if(k==='pinyin'&&typeof v==='string'&&typeof n.text==='string')pair(n.text,v,where+(n.id||''));
+      else if(k==='prompt_pinyin'&&typeof v==='string'&&typeof n.prompt==='string')pair(n.prompt,v,where+(n.id||''),n.answer);
+      else if(k==='options_pinyin'&&Array.isArray(v)&&Array.isArray(n.options))v.forEach((p,i)=>typeof n.options[i]==='string'&&pair(n.options[i],p,where+(n.id||'')));
+      else walk(v,where);
+    }
+  };
+  for(const d of['hsk1','hsk2','hsk3','extensive','tasks','sample'])
+    for(const f of fs.readdirSync(path.join(root,'content/zh',d)).filter(x=>x.endsWith('.json')))
+      walk(json(`content/zh/${d}/${f}`),`${d}/${f}:`);
+  if(unknown.size)console.log('Chữ không có trong bảng readings (bỏ qua):',[...unknown].join(''));
+  const all=Object.entries(errs).flatMap(([k,v])=>v.map(x=>`[${k}] ${x}`));
+  assert.ok(all.length===0,`${all.length} lỗi pinyin:\n`+all.slice(0,60).map(x=>x.replace(/\|.*$/,'').slice(0,160)).join('\n'));
 });

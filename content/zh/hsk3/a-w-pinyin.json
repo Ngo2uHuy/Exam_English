@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-a-w-pinyin-1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ (A)",
+      "topic": "daily_life",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "我家附近有一个很大的____。（gōngyuán）",
+          "prompt_pinyin": "Wǒ jiā fùjìn yǒu yí gè hěn dà de ____. (gōngyuán)",
+          "answer": [
+            "公园"
+          ],
+          "explanation_vi": "公园 (gōngyuán): công viên. 公 trong 公共, 园 là vườn; đừng nhầm 园 với 圆 (tròn).",
+          "skill_tag": "zh_char_form"
+        },
+        {
+          "id": "q2",
+          "type": "gap",
+          "prompt": "妈妈做的____很好吃。（jiǎozi）",
+          "prompt_pinyin": "Māma zuò de ____ hěn hǎochī. (jiǎozi)",
+          "answer": [
+            "饺子"
+          ],
+          "explanation_vi": "饺子 (jiǎozi): sủi cảo. Bộ 饣 (thực) bên trái chữ 饺 cho biết đây là đồ ăn.",
+          "skill_tag": "zh_char_form"
+        },
+        {
+          "id": "q3",
+          "type": "gap",
+          "prompt": "他每天早上都去____。（pǎobù）",
+          "prompt_pinyin": "Tā měi tiān zǎoshang dōu qù ____. (pǎobù)",
+          "answer": [
+            "跑步"
+          ],
+          "explanation_vi": "跑步 (pǎobù): chạy bộ. 跑 có bộ 足 (chân), 步 là bước.",
+          "skill_tag": "zh_char_form"
+        },
+        {
+          "id": "q4",
+          "type": "gap",
+          "prompt": "请问，去____怎么走？（jīchǎng）",
+          "prompt_pinyin": "Qǐngwèn, qù ____ zěnme zǒu? (jīchǎng)",
+          "answer": [
+            "机场"
+          ],
+          "explanation_vi": "机场 (jīchǎng): sân bay. 机 có bộ 木, 场 có bộ 土; đừng nhầm 场 với 汤.",
+          "skill_tag": "zh_char_form"
+        },
+        {
+          "id": "q5",
+          "type": "gap",
+          "prompt": "我想给朋友买一个生日____。（lǐwù）",
+          "prompt_pinyin": "Wǒ xiǎng gěi péngyou mǎi yí gè shēngrì ____. (lǐwù)",
+          "answer": [
+            "礼物"
+          ],
+          "explanation_vi": "礼物 (lǐwù): quà. 礼 có bộ 礻 (thị), 物 có bộ 牛.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    }
+  ]
+}

@@ -30,6 +30,9 @@ pub struct Topic {
     pub lang: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hsk: Option<u8>,
+    /// JLPT N 1..5 for `lang:"ja"` topics.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub jlpt: Option<u8>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]

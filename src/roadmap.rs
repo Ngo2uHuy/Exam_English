@@ -19,7 +19,7 @@ use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
     content::{self, Exam, Library},
-    reports::{self, Prof, skill_vi, today, unix_at, utc_at},
+    reports::{self, Prof, hsk_level, skill_vi, today, unix_at, utc_at},
 };
 
 pub fn routes() -> Router<AppState> {
@@ -124,22 +124,68 @@ pub(crate) fn phase_plan(weeks: u32, diagnostic_done: bool) -> Vec<Phase> {
     out
 }
 
-pub(crate) fn main_skills(exam: Exam) -> &'static [&'static str] {
+pub(crate) fn main_skills(exam: Exam, target: f64) -> &'static [&'static str] {
     match exam {
         Exam::Toeic => &["listening", "reading"],
         Exam::Ielts => &reports::MAIN_SKILLS,
-        // HSKK (speaking) is a separate exam; 1F narrows this by level (HSK1 has no writing).
-        Exam::Hsk => &["listening", "reading", "writing"],
+        // HSKK speaking is a separate exam (opt-in like TOEIC S&W). Words are a main skill up
+        // to HSK3; writing follows the paper of the level (HSK1 has none).
+        Exam::Hsk => {
+            let level = hsk_level(target);
+            let writing = crate::zh::blueprint::paper(level).writing_min > 0;
+            match (level <= 3, writing) {
+                (true, false) => &["listening", "reading", "vocabulary"],
+                (true, true) => &["listening", "reading", "writing", "vocabulary"],
+                (false, true) => &["listening", "reading", "writing"],
+                (false, false) => &["listening", "reading"],
+            }
+        }
+        // JLPT has no Speaking/Writing paper; kana/kanji/word quotas join in J1.
+        Exam::Jlpt => &["listening", "reading"],
     }
+}
+
+/// HSK sections that match the paper of a level, for writing and HSKK speaking
+/// (CHINESE_PLAN.md §2.5); empty means "any section of the skill".
+fn hsk_sections(level: u8, skill: &str) -> &'static [&'static str] {
+    match (skill, level) {
+        ("writing", 2) => &["w_component", "w_pinyin"],
+        ("writing", 3) => &["w_pinyin", "w_sentence"],
+        ("writing", 4) => &["w_arrange", "w_short"],
+        ("writing", 5) => &["w_pic_story", "w_essay"],
+        ("writing", 6) => &["w_practical", "w_essay"],
+        ("writing", 7..) => &["w_chart", "w_topic"],
+        ("speaking", ..=3) => &["s_repeat", "s_picture", "s_answer"],
+        ("speaking", 4..=6) => &["s_retell", "s_picture", "s_answer"],
+        ("speaking", _) => &["s_explain", "s_respond", "s_view"],
+        _ => &[],
+    }
+}
+
+/// Exams whose plan may add optional speaking practice outside the scored skills.
+fn speaking_opt_in(exam: Exam, target: f64) -> bool {
+    match exam {
+        Exam::Toeic => true,
+        // HSKK is registered alongside the written exam from level 3.
+        Exam::Hsk => hsk_level(target) >= 3,
+        Exam::Ielts | Exam::Jlpt => false,
+    }
+}
+
+/// New HSK words a day so that every missing word up to the target level is met before the exam.
+pub(crate) fn new_words_per_day(missing: i64, from: NaiveDate, exam_date: NaiveDate) -> u32 {
+    let days = (exam_date - from).num_days().max(1);
+    u32::try_from((missing.max(0) + days - 1) / days).unwrap_or(u32::MAX)
 }
 
 /// Larger gap to target and low recent accuracy get more main sessions; `adjust` carries weekly review.
 pub(crate) fn compute_weights(
     exam: Exam,
+    target: f64,
     status: &[reports::SkillStatus],
     adjust: &BTreeMap<String, f64>,
 ) -> BTreeMap<String, f64> {
-    main_skills(exam)
+    main_skills(exam, target)
         .iter()
         .map(|skill| {
             let s = status.iter().find(|s| s.skill == *skill);
@@ -192,6 +238,8 @@ fn activity_vi(activity: &str) -> &'static str {
         "youtube" => "Nghe qua YouTube",
         "extensive" => "Đọc/nghe mở rộng",
         "error_review" => "Ôn sổ lỗi sai",
+        "new_words" => "Học từ mới",
+        "tones" => "Luyện thanh điệu",
         _ => "Buổi học",
     }
 }
@@ -215,6 +263,10 @@ fn action(exam: Exam, skill: &str, activity: &str, section: Option<&str>, extra:
             "diagnostic":extra["diagnostic"].as_bool().unwrap_or(false),"timed":extra["timed"].as_bool().unwrap_or(false)}})
         }
         "flashcards" => json!({"page":"courses","params":{}}),
+        "new_words" => {
+            json!({"page":"courses","params":{"mode":"learn","new_words":extra["new_words"]}})
+        }
+        "tones" => json!({"page":"courses","params":{"mode":"tones"}}),
         "grammar" => json!({"page":"grammar","params":{}}),
         "youtube" => json!({"page":"youtube","params":{}}),
         "extensive" => json!({"page":"study","params":{"exam":e,"skill":skill}}),
@@ -233,8 +285,10 @@ pub(crate) struct Plan {
     pub weights: BTreeMap<String, f64>,
     pub diagnostic_done: bool,
     pub sections: HashMap<String, String>,
-    /// TOEIC only: also schedule Speaking/Writing practice (separate from the L&R score).
+    /// Optional practice outside the score: TOEIC Speaking/Writing, HSKK speaking (HSK ≥ 3).
     pub sw: bool,
+    /// HSK only: new words a day until the target level's word list is covered.
+    pub new_per_day: u32,
 }
 
 /// Share of an average Listening/Reading weight given to each of Speaking and Writing in a TOEIC S&W plan.
@@ -312,7 +366,10 @@ fn make(
         {
             format!("{} · {} · {}", skill_vi(skill), activity_vi(activity), name)
         }
-        _ => format!("{} · {}", skill_vi(skill), activity_vi(activity)),
+        _ => match extra["new_words"].as_u64() {
+            Some(n) => format!("{} · {} ({n} từ)", skill_vi(skill), activity_vi(activity)),
+            None => format!("{} · {}", skill_vi(skill), activity_vi(activity)),
+        },
     };
     let mut payload = json!({"action":action(plan.exam, skill, activity, section, &extra),"phase":phase.key(),"section":section});
     if let (Some(o), Some(e)) = (payload.as_object_mut(), extra.as_object()) {
@@ -334,7 +391,23 @@ fn make(
 
 /// Sessions for every available day from `from` on. Priority: 3 test, 2 main skill, 1 support.
 pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<usize>) -> Vec<Gen> {
-    let skills = main_skills(plan.exam);
+    let skills = main_skills(plan.exam, plan.target);
+    let hsk = plan.exam == Exam::Hsk;
+    // HSK and JLPT have no scheduled diagnostic or mock yet (verified paper blueprints first).
+    let no_mock = matches!(plan.exam, Exam::Hsk | Exam::Jlpt);
+    let level = hsk_level(plan.target);
+    // New HSK words ride on the vocabulary main session up to HSK3, on the daily word block above.
+    let vocab_main = skills.contains(&"vocabulary");
+    let mut last_new: Option<NaiveDate> = None;
+    let mut new_words = |d: NaiveDate| -> Option<u32> {
+        if plan.new_per_day == 0 {
+            return None;
+        }
+        let since = last_new.unwrap_or(from.max(plan.start) - Duration::days(1));
+        last_new = Some(d);
+        let days = u32::try_from((d - since).num_days().max(1)).unwrap_or(1);
+        Some(plan.new_per_day.saturating_mul(days))
+    };
     let mut wrr = Wrr(skills
         .iter()
         .map(|s| {
@@ -345,10 +418,12 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
             )
         })
         .collect());
-    if plan.sw && plan.exam == Exam::Toeic {
+    if plan.sw && speaking_opt_in(plan.exam, plan.target) {
         let mean = wrr.0.iter().map(|x| x.1).sum::<f64>() / wrr.0.len().max(1) as f64;
         let w = (mean * SW_WEIGHT_RATIO).max(0.2);
-        wrr.0.push(("writing", w, 0.0));
+        if plan.exam == Exam::Toeic {
+            wrr.0.push(("writing", w, 0.0));
+        }
         wrr.0.push(("speaking", w, 0.0));
     }
     let mut counters: HashMap<&'static str, usize> = HashMap::new();
@@ -369,7 +444,7 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
             Exam::Toeic => &[30],
             Exam::Ielts => &[30, 40, 15],
             // HSK diagnostics and mocks need the verified paper blueprint (Đợt 4).
-            Exam::Hsk => &[],
+            Exam::Hsk | Exam::Jlpt => &[],
         };
         let mut candidates = days(plan.start, last).filter(|d| plan.cap(*d) > 0);
         for need in needs {
@@ -386,8 +461,8 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
         let study: Vec<NaiveDate> = days(week_start, week_end)
             .filter(|d| plan.cap(*d) > 0)
             .collect();
-        let wants_mock = plan.exam != Exam::Hsk
-            && (is_last || (matches!(phase, Phase::Skills | Phase::Timed) && w % 2 == 1));
+        let wants_mock =
+            !no_mock && (is_last || (matches!(phase, Phase::Skills | Phase::Timed) && w % 2 == 1));
         let mock_day = if wants_mock && !skip_mock_weeks.contains(&w) {
             study
                 .iter()
@@ -449,6 +524,14 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                         let paper = crate::zh::blueprint::paper(plan.target as u8);
                         paper.listening_min + paper.reading_min
                     }
+                    // 言語知識・読解 + 聴解 blocks of the level (JAPANESE_PLAN.md §2.6).
+                    Exam::Jlpt => match plan.target as u8 {
+                        5 => 90,
+                        4 => 115,
+                        3 => 140,
+                        2 => 155,
+                        _ => 165,
+                    },
                 })
                 .and_then(|full| {
                     let limit = cap * OVERLOAD_PCT / 100;
@@ -499,8 +582,18 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                 *k += 1;
                 *k - 1
             };
-            let production = matches!(skill, "writing" | "speaking");
-            let activity: &'static str = if production {
+            // HSK1–3 writing is objective items, practised like listening and reading.
+            let production = matches!(skill, "writing" | "speaking")
+                && !(hsk && skill == "writing" && level <= 3);
+            let level_sections = if hsk { hsk_sections(level, skill) } else { &[] };
+            let new_n = (skill == "vocabulary").then(|| new_words(d)).flatten();
+            let activity: &'static str = if skill == "vocabulary" {
+                if new_n.is_some() {
+                    "new_words"
+                } else {
+                    "flashcards"
+                }
+            } else if production {
                 if skill == "writing" {
                     "writing_task"
                 } else {
@@ -512,7 +605,8 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                     Phase::Skills if w >= skills_mid && n % 3 == 2 => "mixed",
                     Phase::Skills if n % 2 == 0 => "drill",
                     Phase::Skills => "adaptive",
-                    Phase::Timed if n % 2 == 0 && main_m >= 20 => "mock_mini",
+                    // HSK mocks need the verified paper blueprint (Đợt 4).
+                    Phase::Timed if n % 2 == 0 && main_m >= 20 && !no_mock => "mock_mini",
                     Phase::Timed | Phase::Taper => "mixed",
                 }
             };
@@ -520,7 +614,15 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                 follow_m += main_m - 20;
                 main_m = 20;
             }
-            let section: Option<String> = if production {
+            let section: Option<String> = if skill == "vocabulary" {
+                None
+            } else if !level_sections.is_empty() {
+                plan.sections
+                    .get(skill)
+                    .filter(|s| !production && level_sections.contains(&s.as_str()))
+                    .cloned()
+                    .or_else(|| Some(level_sections[n % level_sections.len()].to_string()))
+            } else if production {
                 let list = sections(plan.exam, skill);
                 list.get(n % list.len().max(1)).map(|s| s.to_string())
             } else {
@@ -531,36 +633,57 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
             };
             let timed = production && matches!(phase, Phase::Timed | Phase::Taper);
             if vocab > 0 {
-                add("vocabulary", "flashcards", vocab, 1, None, json!({}));
+                match (hsk && !vocab_main).then(|| new_words(d)).flatten() {
+                    Some(k) => add(
+                        "vocabulary",
+                        "new_words",
+                        vocab,
+                        1,
+                        None,
+                        json!({"new_words":k}),
+                    ),
+                    None => add("vocabulary", "flashcards", vocab, 1, None, json!({})),
+                }
             }
-            add(
-                skill,
-                activity,
-                main_m,
-                2,
-                section.as_deref(),
-                json!({"timed":timed}),
-            );
+            let mut extra = json!({"timed":timed});
+            if let Some(k) = new_n {
+                extra["new_words"] = json!(k);
+            }
+            add(skill, activity, main_m, 2, section.as_deref(), extra);
             if follow_m > 0 {
-                let follow = match phase {
-                    Phase::Diagnostic | Phase::Foundation => {
-                        if study_n.is_multiple_of(2) {
-                            "grammar"
-                        } else {
-                            match skill {
-                                "reading" => "extensive",
-                                "writing" => "grammar",
-                                _ => "youtube",
+                // Grammar game, YouTube and extensive reading are English-only in v1; HSK
+                // foundation weeks drill tones instead (CHINESE_PLAN.md §1.4).
+                let follow = if plan.exam == Exam::Jlpt {
+                    "error_review"
+                } else if hsk {
+                    match phase {
+                        Phase::Diagnostic | Phase::Foundation if study_n.is_multiple_of(2) => {
+                            "tones"
+                        }
+                        _ => "error_review",
+                    }
+                } else {
+                    match phase {
+                        Phase::Diagnostic | Phase::Foundation => {
+                            if study_n.is_multiple_of(2) {
+                                "grammar"
+                            } else {
+                                match skill {
+                                    "reading" => "extensive",
+                                    "writing" => "grammar",
+                                    _ => "youtube",
+                                }
                             }
                         }
+                        Phase::Skills if production => "grammar",
+                        _ => "error_review",
                     }
-                    Phase::Skills if production => "grammar",
-                    _ => "error_review",
                 };
                 let follow_skill = match follow {
                     "grammar" => "grammar",
                     "youtube" => "listening",
                     "extensive" => "reading",
+                    "tones" => "vocabulary",
                     _ => skill,
                 };
                 add(follow_skill, follow, follow_m, 1, None, json!({}));
@@ -595,6 +718,8 @@ pub(crate) fn goals_for<'a>(
             "error_review" => (7, "errors", "general"),
             "youtube" => (8, "youtube", "listening"),
             "extensive" => (9, "extensive", "reading"),
+            "tones" => (10, "tones", "vocabulary"),
+            // The new-word goal counts words, not sessions (see refresh_goals).
             _ => continue,
         };
         *counts.entry((order, kind, skill.to_string())).or_default() += 1;
@@ -624,10 +749,11 @@ pub(crate) fn goals_for<'a>(
                 "mock_full" => json!({"kind":"mock","mode":"full","skill":"general","count":n,"label_vi":format!("{n} đề full {both} có giờ")}),
                 "diagnostic" => json!({"kind":"diagnostic","skill":"general","count":n,"label_vi":"Hoàn thành bài chẩn đoán Nghe + Đọc"}),
                 "production" => json!({"kind":"production","skill":skill,"count":n,"min_band":band,
-                    "label_vi":match band {Some(b) => format!("{n} bài {sv} đạt band tham khảo ≥ {b}"), None if exam == Exam::Toeic => format!("{n} bài {sv} (luyện S&W riêng, không tính vào điểm L&R)"), None => format!("{n} bài {sv}")}}),
+                    "label_vi":match band {Some(b) => format!("{n} bài {sv} đạt band tham khảo ≥ {b}"), None if exam == Exam::Toeic => format!("{n} bài {sv} (luyện S&W riêng, không tính vào điểm L&R)"), None if exam == Exam::Hsk && skill == "speaking" => format!("{n} bài {sv} HSKK (thi riêng, không tính vào điểm HSK)"), None => format!("{n} bài {sv}")}}),
                 "grammar" => json!({"kind":"grammar","skill":"grammar","count":n,"label_vi":format!("{n} lượt game ngữ pháp (≥ 5 câu/lượt)")}),
                 "errors" => json!({"kind":"errors","skill":"general","count":n * 5,"label_vi":format!("Ôn lại {} câu trong sổ lỗi sai", n * 5)}),
                 "youtube" => json!({"kind":"youtube","skill":"listening","count":n,"label_vi":format!("{n} ngày luyện nghe YouTube")}),
+                "tones" => json!({"kind":"tones","skill":"vocabulary","count":n,"label_vi":format!("{n} ngày luyện thanh điệu (≥ 10 câu/ngày)")}),
                 _ => json!({"kind":"extensive","skill":"reading","count":n,"label_vi":format!("{n} bài đọc/nghe mở rộng")}),
             }
         })
@@ -649,6 +775,9 @@ pub(crate) fn goals_for<'a>(
     }
     goals
 }
+
+/// Words whose first review in the language falls in [?2, ?3): words learned in that range.
+const NEW_WORDS_SQL: &str = "SELECT COUNT(*) FROM (SELECT MIN(reviewed_at) f FROM course_reviews WHERE user_id=?1 AND lang=?4 GROUP BY word_id) WHERE f>=?2 AND f<?3";
 
 fn count(c: &Connection, sql: &str, p: impl rusqlite::Params) -> rusqlite::Result<i64> {
     c.prepare_cached(sql)?.query_row(p, |r| r.get(0))
@@ -731,6 +860,12 @@ fn goal_progress(
             params![u, fu, tu],
         ),
         "minutes" => Ok(reports::day_seconds(c, u, from, to)?.values().sum::<i64>() / 60),
+        "new_words" => count(c, NEW_WORDS_SQL, params![u, fx, tx, exam.lang()]),
+        "tones" => count(
+            c,
+            "SELECT COUNT(*) FROM (SELECT date(created_at,'localtime') FROM zh_tone_log WHERE user_id=?1 AND created_at>=?2 AND created_at<?3 GROUP BY 1 HAVING COUNT(*)>=10)",
+            params![u, fu, tu],
+        ),
         _ => Ok(0),
     }
 }
@@ -885,7 +1020,38 @@ fn weak_sections(c: &Connection, u: i64, exam: Exam) -> rusqlite::Result<HashMap
     Ok(out)
 }
 
-fn plan_of(c: &Connection, u: i64, rm: &Roadmap, p: &Prof) -> Result<Plan, ApiError> {
+/// No diagnostic week when none can be scheduled: HSK diagnostics wait for the paper blueprint (Đợt 4).
+fn diagnostic_settled(p: &Prof) -> bool {
+    p.diagnostic_done || matches!(p.exam, Exam::Hsk | Exam::Jlpt)
+}
+
+/// HSK words still missing up to the target level and the daily share until the exam.
+fn vocab_quota(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    exam: Exam,
+    target: f64,
+    from: NaiveDate,
+    exam_date: NaiveDate,
+) -> rusqlite::Result<Option<(i64, u32)>> {
+    if exam != Exam::Hsk {
+        return Ok(None);
+    }
+    let missing = reports::hsk_missing(&reports::hsk_words(c, lib, u)?, target);
+    Ok(Some((missing, new_words_per_day(missing, from, exam_date))))
+}
+
+fn plan_of(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    rm: &Roadmap,
+    p: &Prof,
+    from: NaiveDate,
+) -> Result<Plan, ApiError> {
+    let new_per_day =
+        vocab_quota(c, lib, u, rm.exam, rm.target, from, rm.exam_date)?.map_or(0, |q| q.1);
     let mut st = c.prepare_cached(
         "SELECT phase FROM roadmap_weeks WHERE roadmap_id=?1 ORDER BY week_index",
     )?;
@@ -907,7 +1073,8 @@ fn plan_of(c: &Connection, u: i64, rm: &Roadmap, p: &Prof) -> Result<Plan, ApiEr
         weights: rm.weights.weights.clone(),
         diagnostic_done: p.diagnostic_done,
         sections: weak_sections(c, u, rm.exam)?,
-        sw: rm.avail.include_speaking_writing && rm.exam == Exam::Toeic,
+        sw: rm.avail.include_speaking_writing && speaking_opt_in(rm.exam, rm.target),
+        new_per_day,
     })
 }
 
@@ -950,12 +1117,21 @@ fn refresh_goals(c: &Connection, plan: &Plan, rm_id: i64, from: NaiveDate) -> Re
             .prepare_cached("SELECT skill,activity,minutes FROM roadmap_sessions WHERE week_id=?1 AND status NOT IN ('missed','skipped')")?
             .query_map([week], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
             .collect::<Result<_, _>>()?;
-        let goals = goals_for(
+        let mut goals = goals_for(
             plan.exam,
             plan.target,
             Phase::parse(&phase).unwrap_or(Phase::Skills),
             rows.iter().map(|(s, a, m)| (s.as_str(), a.as_str(), *m)),
         );
+        let new_words: i64 = c.query_row(
+            "SELECT COALESCE(SUM(json_extract(payload_json,'$.new_words')),0) FROM roadmap_sessions WHERE week_id=?1 AND status NOT IN ('missed','skipped')",
+            [week],
+            |r| r.get(0),
+        )?;
+        if new_words > 0 {
+            goals.push(json!({"kind":"new_words","skill":"vocabulary","count":new_words,"id":"new_words::vocabulary",
+                "label_vi":format!("Học {new_words} từ mới HSK")}));
+        }
         c.execute(
             "UPDATE roadmap_weeks SET goals_json=?1 WHERE id=?2",
             params![Value::from(goals).to_string(), week],
@@ -1056,7 +1232,7 @@ fn resolve(
         days,
         start_time,
         rest_dates: rest,
-        include_speaking_writing: p.exam == Exam::Toeic
+        include_speaking_writing: speaking_opt_in(p.exam, p.target)
             && i.include_speaking_writing.unwrap_or(false),
     };
     let rest_set: HashSet<NaiveDate> = avail
@@ -1088,7 +1264,7 @@ pub(crate) fn create_roadmap(
     let weeks = ((exam_date - today).num_days() + 6) / 7;
     let status = reports::skill_status(c, lib, u, p)?;
     let weights = Weights {
-        weights: compute_weights(p.exam, &status, &BTreeMap::new()),
+        weights: compute_weights(p.exam, p.target, &status, &BTreeMap::new()),
         adjust: BTreeMap::new(),
     };
     let old: Option<i64> = c
@@ -1105,7 +1281,7 @@ pub(crate) fn create_roadmap(
     c.execute("INSERT INTO roadmaps(user_id,exam,start_date,exam_date,target,availability_json,weights_json,version) VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
         params![u,p.exam.as_str(),today.to_string(),exam_date.to_string(),p.target,serde_json::to_string(&avail)?,serde_json::to_string(&weights)?,old.map_or(1,|v| v+1)])?;
     let id = c.last_insert_rowid();
-    let phases = phase_plan(weeks as u32, p.diagnostic_done);
+    let phases = phase_plan(weeks as u32, diagnostic_settled(p));
     for (w, phase) in phases.iter().enumerate() {
         let start = today + Duration::days(7 * w as i64);
         let end = (start + Duration::days(6)).min(exam_date - Duration::days(1));
@@ -1113,7 +1289,7 @@ pub(crate) fn create_roadmap(
             params![id,u,w as i64,start.to_string(),end.to_string(),phase.key(),if w==0 {"active"} else {"upcoming"}])?;
     }
     let rm = load(c, u, p.exam)?.ok_or_else(|| ApiError::internal("roadmap vanished"))?;
-    let plan = plan_of(c, u, &rm, p)?;
+    let plan = plan_of(c, lib, u, &rm, p, today)?;
     insert_gens(c, u, id, &generate(&plan, today, &HashSet::new()))?;
     refresh_goals(c, &plan, id, today)?;
     Ok(id)
@@ -1130,6 +1306,8 @@ fn evidence_class(activity: &str) -> &'static str {
         "grammar" => "grammar",
         "youtube" => "youtube",
         "extensive" => "extensive",
+        "new_words" => "new_words",
+        "tones" => "tones",
         _ => "error_review",
     }
 }
@@ -1190,6 +1368,15 @@ fn evidence(
             "SELECT (SELECT COUNT(*) FROM study_sessions WHERE user_id=?1 AND finished_at>=?2 AND finished_at<?3)+(SELECT COUNT(*) FROM reading_sessions WHERE user_id=?1 AND finished_at>=?2 AND finished_at<?3)",
             params![u, f, t],
         )?,
+        "new_words" => at_least(count(c, NEW_WORDS_SQL, params![u, fx, tx, exam.lang()])?, 5),
+        "tones" => at_least(
+            count(
+                c,
+                "SELECT COUNT(*) FROM zh_tone_log WHERE user_id=?1 AND created_at>=?2 AND created_at<?3",
+                params![u, f, t],
+            )?,
+            10,
+        ),
         _ => at_least(
             count(
                 c,
@@ -1422,11 +1609,14 @@ fn review_weeks(c: &Connection, u: i64, rm: &Roadmap, today: NaiveDate) -> Resul
         let behind: HashSet<String> = goals
             .iter()
             .filter(|g| {
-                matches!(g["kind"].as_str(), Some("practice" | "production")) && g["done"] == false
+                matches!(
+                    g["kind"].as_str(),
+                    Some("practice" | "production" | "new_words")
+                ) && g["done"] == false
             })
             .filter_map(|g| g["skill"].as_str().map(str::to_string))
             .collect();
-        for skill in main_skills(rm.exam) {
+        for skill in main_skills(rm.exam, rm.target) {
             let a = adjust.entry(skill.to_string()).or_default();
             *a = if behind.contains(*skill) {
                 (*a + 0.2).min(0.6)
@@ -1477,7 +1667,7 @@ fn regenerate(
     }
     let status = reports::skill_status(c, lib, u, p)?;
     let weights = Weights {
-        weights: compute_weights(rm.exam, &status, &rm.weights.adjust),
+        weights: compute_weights(rm.exam, rm.target, &status, &rm.weights.adjust),
         adjust: rm.weights.adjust.clone(),
     };
     c.execute("DELETE FROM roadmap_sessions WHERE roadmap_id=?1 AND user_id=?2 AND day>=?3 AND status='planned' AND original_day IS NULL", params![rm.id, u, from.to_string()])?;
@@ -1486,7 +1676,7 @@ fn regenerate(
         .query_map([rm.id], |r| r.get::<_, i64>(0))?
         .map(|w| w.map(|w| w as usize))
         .collect::<Result<_, _>>()?;
-    let mut plan = plan_of(c, u, rm, p)?;
+    let mut plan = plan_of(c, lib, u, rm, p, from)?;
     plan.weights = weights.weights.clone();
     insert_gens(c, u, rm.id, &generate(&plan, from, &skip))?;
     refresh_goals(c, &plan, rm.id, from)?;
@@ -1639,6 +1829,105 @@ const METHOD_NOTES: [&str; 7] = [
     "Tỷ lệ đúng mục tiêu 70–85% theo nguyên tắc độ khó vừa sức trong PLAN.md; band chỉ tiêu Viết/Nói là band tham khảo từ dấu hiệu văn bản; quy đổi 5 thẻ/phút là giả định của ứng dụng, không phải số liệu nghiên cứu.",
 ];
 
+const JLPT_METHOD_NOTES: [&str; 3] = [
+    "Giai đoạn: nền tảng → xây kỹ năng → luyện đề có giờ → tổng ôn & giảm tải. Chẩn đoán và thi thử JLPT chưa xếp lịch.",
+    "JLPT chỉ thi 言語知識 (chữ, từ, ngữ pháp), Đọc hiểu và Nghe hiểu; không có Nói/Viết nên lộ trình chỉ xoay Nghe và Đọc.",
+    "Buổi bị lỡ được dời trong 7 ngày, không vượt 130% số phút của ngày.",
+];
+
+const HSK_METHOD_NOTES: [&str; 6] = [
+    "Giai đoạn: nền tảng → xây kỹ năng → luyện đề có giờ → tổng ôn & giảm tải. Chẩn đoán và thi thử HSK chờ khung đề chính thức nên chưa xếp lịch.",
+    "Kỹ năng chính theo cấp mục tiêu: HSK1 Nghe, Đọc, Từ vựng; HSK2–3 thêm Viết (dạng khách quan); từ HSK4 Nghe, Đọc, Viết. Nói (HSKK) là kỳ thi riêng, chỉ xếp khi bạn chọn và từ cấp 3.",
+    "Hạn mức từ mới mỗi ngày = số từ HSK còn chưa học tới cấp mục tiêu ÷ số ngày tới kỳ thi (làm tròn lên); ngày nghỉ được cộng dồn vào buổi học kế tiếp.",
+    "Kỹ năng chính xoay vòng theo trọng số: khoảng cách tới mục tiêu (60/100 mỗi phần, độ phủ từ với Từ vựng) càng lớn thì càng nhiều buổi.",
+    "Tuần nền tảng xen luyện thanh điệu; buổi bị lỡ được dời trong 7 ngày, không vượt 130% số phút của ngày.",
+    "Học song song tiếng Anh và tiếng Trung: tổng phút hai lộ trình được so với số phút/ngày lớn nhất bạn đặt trong các hồ sơ; vượt thì có cảnh báo.",
+];
+
+/// HSK: words missing up to the target level and the new-word quota from today.
+fn vocab_quota_json(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    rm: &Roadmap,
+    today: NaiveDate,
+) -> Result<Value, ApiError> {
+    let Some((missing, per_day)) = vocab_quota(c, lib, u, rm.exam, rm.target, today, rm.exam_date)?
+    else {
+        return Ok(Value::Null);
+    };
+    Ok(json!({
+        "target_level": hsk_level(rm.target),
+        "missing": missing,
+        "days_remaining": (rm.exam_date - today).num_days().max(0),
+        "per_day": per_day,
+        "warning_vi": (per_day > HEAVY_NEW_WORDS).then(|| format!(
+            "Cần {per_day} từ mới mỗi ngày để kịp cấp mục tiêu; mức này khá nặng, cân nhắc lùi ngày thi hoặc tăng thời gian học."
+        )),
+    }))
+}
+
+/// Above this many new words a day the quota is flagged as hard to keep.
+const HEAVY_NEW_WORDS: u32 = 30;
+/// Days ahead checked for a combined overload of several roadmaps.
+const COMBINED_DAYS: i64 = 28;
+
+/// Planned minutes of every roadmap of the user (both languages) against the daily budget:
+/// the largest `daily_minutes` the learner set in any exam profile. `null` with one roadmap.
+fn combined_load(
+    c: &Connection,
+    u: i64,
+    rm: &Roadmap,
+    today: NaiveDate,
+) -> Result<Value, ApiError> {
+    let others: Vec<String> = c
+        .prepare_cached(
+            "SELECT exam FROM roadmaps WHERE user_id=?1 AND exam<>?2 AND exam_date>?3 ORDER BY exam",
+        )?
+        .query_map(params![u, rm.exam.as_str(), today.to_string()], |r| {
+            r.get(0)
+        })?
+        .collect::<Result<_, _>>()?;
+    if others.is_empty() {
+        return Ok(Value::Null);
+    }
+    let budget: i64 = c.query_row(
+        "SELECT COALESCE(MAX(daily_minutes),0) FROM exam_profiles WHERE user_id=?1",
+        [u],
+        |r| r.get(0),
+    )?;
+    let to = today + Duration::days(COMBINED_DAYS - 1);
+    let per_day: Vec<(String, i64, i64)> = c
+        .prepare_cached("SELECT s.day,COALESCE(SUM(CASE WHEN r.exam=?2 THEN s.minutes END),0),COALESCE(SUM(CASE WHEN r.exam<>?2 THEN s.minutes END),0) FROM roadmap_sessions s JOIN roadmaps r ON r.id=s.roadmap_id AND r.user_id=s.user_id WHERE s.user_id=?1 AND s.day>=?3 AND s.day<=?4 AND s.status IN ('planned','moved','done') GROUP BY s.day ORDER BY s.day")?
+        .query_map(
+            params![u, rm.exam.as_str(), today.to_string(), to.to_string()],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )?
+        .collect::<Result<_, _>>()?;
+    let over: Vec<&(String, i64, i64)> = per_day
+        .iter()
+        .filter(|(_, mine, other)| *other > 0 && mine + other > budget)
+        .collect();
+    let max = per_day.iter().map(|(_, a, b)| a + b).max().unwrap_or(0);
+    let names = others
+        .iter()
+        .map(|e| e.to_uppercase())
+        .collect::<Vec<_>>()
+        .join(", ");
+    Ok(json!({
+        "other_exams": others,
+        "budget_minutes": budget,
+        "days": COMBINED_DAYS,
+        "max_minutes": max,
+        "overloaded_days": over.len(),
+        "first_overloaded": over.first().map(|d| &d.0),
+        "warning_vi": (!over.is_empty()).then(|| format!(
+            "Lộ trình {} chạy song song: {} trong {COMBINED_DAYS} ngày tới có tổng thời gian học vượt quỹ {budget} phút/ngày (nhiều nhất {max} phút). Giảm số phút của một lộ trình hoặc thêm ngày nghỉ.",
+            names, if over.len() == 1 { "1 ngày".to_string() } else { format!("{} ngày", over.len()) }
+        )),
+    }))
+}
+
 fn defaults(p: &Prof, today: NaiveDate) -> Value {
     let exam_date = p
         .exam_date
@@ -1648,7 +1937,7 @@ fn defaults(p: &Prof, today: NaiveDate) -> Value {
     let weeks = exam_date.map_or(12, |d| ((d - today).num_days() + 6) / 7);
     let m = p.daily_minutes.clamp(10, 240);
     json!({"exam_date":exam_date.map(|d| d.to_string()),"weeks":weeks,"availability":{"days":WEEKDAYS.iter().map(|d| (d.to_string(), json!(m))).collect::<serde_json::Map<_,_>>(),"start_time":"19:00","rest_dates":[],"include_speaking_writing":false},
-        "phases":phase_plan(weeks as u32, p.diagnostic_done).iter().map(|p| p.key()).collect::<Vec<_>>()})
+        "phases":phase_plan(weeks as u32, diagnostic_settled(p)).iter().map(|p| p.key()).collect::<Vec<_>>()})
 }
 
 pub(crate) fn overview(
@@ -1744,7 +2033,9 @@ pub(crate) fn overview(
             "completion_pct": if total[0] > 0 { (total[1] * 1000 / total[0]) as f64 / 10.0 } else { 0.0 },
         },
         "sync": changes,
-        "method_note_vi": METHOD_NOTES,
+        "method_note_vi": match rm.exam { Exam::Hsk => &HSK_METHOD_NOTES[..], Exam::Jlpt => &JLPT_METHOD_NOTES[..], Exam::Toeic | Exam::Ielts => &METHOD_NOTES[..] },
+        "vocab_quota": vocab_quota_json(c, lib, u, &rm, today)?,
+        "combined": combined_load(c, u, &rm, today)?,
     }))
 }
 
@@ -1819,6 +2110,23 @@ pub(crate) fn calendar_json(
         .prepare_cached("SELECT week_index,phase FROM roadmap_weeks WHERE roadmap_id=?1")?
         .query_map([rm.id], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?;
+    // Minutes already planned by the user's roadmaps of other exams, for the combined budget.
+    let other: HashMap<String, i64> = c
+        .prepare_cached("SELECT s.day,SUM(s.minutes) FROM roadmap_sessions s JOIN roadmaps r ON r.id=s.roadmap_id AND r.user_id=s.user_id WHERE s.user_id=?1 AND r.exam<>?2 AND s.day>=?3 AND s.day<=?4 AND s.status IN ('planned','moved','done') GROUP BY s.day")?
+        .query_map(
+            params![u, rm.exam.as_str(), from.to_string(), to.to_string()],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )?
+        .collect::<Result<_, _>>()?;
+    let budget: Option<i64> = if other.is_empty() {
+        None
+    } else {
+        c.query_row(
+            "SELECT MAX(daily_minutes) FROM exam_profiles WHERE user_id=?1",
+            [u],
+            |r| r.get(0),
+        )?
+    };
     let mut by_day: BTreeMap<String, Vec<Value>> = BTreeMap::new();
     let mut listed = sessions(
         c,
@@ -1849,6 +2157,7 @@ pub(crate) fn calendar_json(
                 "available_minutes": rm.cap(d),
                 "rest": rm.rest.contains(&d),
                 "is_exam_day": d == rm.exam_date,
+                "other_minutes": other.get(&d.to_string()).copied().unwrap_or(0),
                 "planned_minutes": planned,
                 "week_index": in_plan.then_some(week + 1),
                 "phase": phase,
@@ -1858,7 +2167,7 @@ pub(crate) fn calendar_json(
         })
         .collect();
     Ok(
-        json!({"from":from.to_string(),"to":to.to_string(),"start_date":rm.start.to_string(),"exam_date":rm.exam_date.to_string(),"days":out}),
+        json!({"from":from.to_string(),"to":to.to_string(),"start_date":rm.start.to_string(),"exam_date":rm.exam_date.to_string(),"budget_minutes":budget,"days":out}),
     )
 }
 
@@ -2113,7 +2422,11 @@ pub(crate) fn ics_body(c: &Connection, u: i64, rm: &Roadmap) -> Result<String, A
         end: exam_day + Duration::days(1),
         all_day: true,
         summary: format!("Ngày thi {}", rm.exam.as_str().to_uppercase()),
-        description: format!("Mục tiêu: {}", rm.target),
+        description: match rm.exam {
+            Exam::Hsk => format!("Mục tiêu: HSK {}", hsk_level(rm.target)),
+            Exam::Jlpt => format!("Mục tiêu: JLPT N{}", rm.target as u8),
+            Exam::Toeic | Exam::Ielts => format!("Mục tiêu: {}", rm.target),
+        },
     });
     Ok(build_ics(
         &format!("Lộ trình {}", rm.exam.as_str().to_uppercase()),
@@ -2292,6 +2605,7 @@ mod tests {
             diagnostic_done: true,
             sections: HashMap::new(),
             sw: false,
+            new_per_day: 0,
         }
     }
 
@@ -2371,6 +2685,7 @@ mod tests {
         );
         let weights = compute_weights(
             Exam::Ielts,
+            7.0,
             &[reports::SkillStatus {
                 skill: "writing",
                 current: Some(5.0),
@@ -2773,6 +3088,217 @@ mod tests {
                 .unwrap()
                 .avail
                 .include_speaking_writing
+        );
+    }
+
+    fn hsk_plan(level: f64, weeks: u32, new_per_day: u32, sw: bool) -> Plan {
+        let mut p = plan(Exam::Hsk, weeks, &[]);
+        p.target = level;
+        p.new_per_day = new_per_day;
+        p.sw = sw;
+        p
+    }
+
+    #[test]
+    fn hsk_main_skills_follow_the_level() {
+        assert_eq!(
+            main_skills(Exam::Hsk, 1.0),
+            ["listening", "reading", "vocabulary"]
+        );
+        for level in [2.0, 3.0] {
+            assert_eq!(
+                main_skills(Exam::Hsk, level),
+                ["listening", "reading", "writing", "vocabulary"]
+            );
+        }
+        for level in [4.0, 6.0, 9.0] {
+            assert_eq!(
+                main_skills(Exam::Hsk, level),
+                ["listening", "reading", "writing"]
+            );
+        }
+        // English plans do not depend on the target.
+        assert_eq!(main_skills(Exam::Toeic, 990.0), ["listening", "reading"]);
+        assert_eq!(main_skills(Exam::Ielts, 7.0), reports::MAIN_SKILLS);
+        assert!(speaking_opt_in(Exam::Hsk, 3.0) && !speaking_opt_in(Exam::Hsk, 2.0));
+        let start = d("2027-01-04");
+        assert_eq!(
+            new_words_per_day(1000, start, start + Duration::days(50)),
+            20
+        );
+        assert_eq!(
+            new_words_per_day(1001, start, start + Duration::days(50)),
+            21
+        );
+        assert_eq!(new_words_per_day(0, start, start + Duration::days(50)), 0);
+        assert_eq!(new_words_per_day(-5, start, start + Duration::days(5)), 0);
+        assert_eq!(new_words_per_day(7, start, start), 7);
+    }
+
+    #[test]
+    fn hsk_plan_spreads_new_words_and_skips_english_only_activities() {
+        let p = hsk_plan(3.0, 6, 20, false);
+        let gens = generate(&p, p.start, &HashSet::new());
+        let new: Vec<&Gen> = gens.iter().filter(|g| g.activity == "new_words").collect();
+        assert!(!new.is_empty());
+        // Up to HSK3 the new words are the vocabulary main session.
+        assert!(
+            new.iter()
+                .all(|g| g.skill == "vocabulary" && g.priority == 2)
+        );
+        assert!(new[0].title.contains("từ)"), "{}", new[0].title);
+        let total: u64 = new
+            .iter()
+            .map(|g| g.payload["new_words"].as_u64().unwrap())
+            .sum();
+        let days = (p.exam_date - p.start).num_days() as u64;
+        // Rest days carry over, so the plan covers the quota up to the last word session.
+        assert!(total <= 20 * days && total >= 20 * (days - 14), "{total}");
+        assert_eq!(
+            new[0].payload["action"]["params"]["new_words"],
+            new[0].payload["new_words"]
+        );
+        for g in &gens {
+            assert!(
+                !matches!(
+                    g.activity,
+                    "youtube" | "extensive" | "grammar" | "mock_mini" | "mock_full" | "diagnostic"
+                ),
+                "{}",
+                g.activity
+            );
+            assert_ne!(g.skill, "speaking");
+        }
+        // HSK3 writing is objective practice on the level's sections.
+        let writing: Vec<&Gen> = gens
+            .iter()
+            .filter(|g| g.skill == "writing" && g.priority == 2)
+            .collect();
+        assert!(!writing.is_empty());
+        assert!(writing.iter().all(|g| g.activity != "writing_task"
+            && matches!(
+                g.payload["section"].as_str(),
+                Some("w_pinyin" | "w_sentence")
+            )));
+        let goals = goals_for(
+            Exam::Hsk,
+            3.0,
+            Phase::Foundation,
+            [("vocabulary", "tones", 15), ("vocabulary", "new_words", 30)],
+        );
+        assert_eq!(goals[0]["kind"], "tones");
+        assert_eq!(goals.last().unwrap()["count"], 45);
+
+        // HSK4 has no vocabulary main skill: new words ride on the daily word block,
+        // writing becomes production tasks and HSKK speaking appears only when chosen.
+        let p4 = hsk_plan(4.0, 6, 10, true);
+        let gens = generate(&p4, p4.start, &HashSet::new());
+        assert!(
+            gens.iter()
+                .filter(|g| g.activity == "new_words")
+                .all(|g| g.priority == 1)
+        );
+        assert!(gens.iter().any(|g| g.activity == "new_words"));
+        assert!(
+            gens.iter()
+                .filter(|g| g.skill == "writing" && g.priority == 2)
+                .all(|g| {
+                    g.activity == "writing_task"
+                        && matches!(g.payload["section"].as_str(), Some("w_arrange" | "w_short"))
+                })
+        );
+        let speaking: Vec<&Gen> = gens
+            .iter()
+            .filter(|g| g.skill == "speaking" && g.priority == 2)
+            .collect();
+        assert!(!speaking.is_empty());
+        assert!(speaking.iter().all(|g| matches!(
+            g.payload["section"].as_str(),
+            Some("s_retell" | "s_picture" | "s_answer")
+        )));
+        let goals = goals_for(
+            Exam::Hsk,
+            4.0,
+            Phase::Skills,
+            [("speaking", "speaking_task", 20)],
+        );
+        assert!(goals[0]["label_vi"].as_str().unwrap().contains("HSKK"));
+        // HSK1 never schedules speaking, even when asked.
+        let p1 = hsk_plan(1.0, 4, 0, true);
+        let gens = generate(&p1, p1.start, &HashSet::new());
+        assert!(
+            gens.iter()
+                .all(|g| g.skill != "speaking" && g.skill != "writing")
+        );
+        assert!(gens.iter().all(|g| g.activity != "new_words"));
+    }
+
+    #[test]
+    fn two_languages_over_the_daily_budget_warn_and_stay_private() {
+        let db = crate::db::Db::open_in_memory().unwrap();
+        let lib = fixture_library();
+        let mut conn = db.conn();
+        let c = conn.transaction().unwrap();
+        let a = user(&c, "a", "toeic", 800.0);
+        let b = user(&c, "b", "toeic", 800.0);
+        let every = |m: u32| -> BTreeMap<String, u32> {
+            WEEKDAYS.iter().map(|d| (d.to_string(), m)).collect()
+        };
+        let input = |m| CreateInput {
+            weeks: Some(4),
+            availability: Some(every(m)),
+            ..Default::default()
+        };
+        let today = today();
+        for u in [a, b] {
+            let p = reports::require_profile(&c, u).unwrap();
+            create_roadmap(&c, &lib, u, &p, &input(60), today).unwrap();
+        }
+        // One roadmap: nothing to compare.
+        let pa = reports::require_profile(&c, a).unwrap();
+        assert!(overview(&c, &lib, a, &pa, today, false).unwrap()["combined"].is_null());
+        crate::db::set_profile(&c, a, "hsk", 2.0, 30);
+        let ph = reports::require_profile(&c, a).unwrap();
+        assert_eq!(ph.exam, Exam::Hsk);
+        create_roadmap(&c, &lib, a, &ph, &input(40), today).unwrap();
+        let o = overview(&c, &lib, a, &ph, today, false).unwrap();
+        let combined = &o["combined"];
+        assert_eq!(combined["other_exams"], json!(["toeic"]));
+        // Budget is the largest daily_minutes among the profiles (TOEIC 30 from `user`, HSK 30).
+        assert_eq!(combined["budget_minutes"], 30);
+        assert!(combined["overloaded_days"].as_i64().unwrap() > 0);
+        assert!(combined["warning_vi"].as_str().unwrap().contains("TOEIC"));
+        assert!(o["vocab_quota"]["per_day"].is_number());
+        assert_eq!(o["roadmap"]["exam"], "hsk");
+        assert!(o["method_note_vi"][1].as_str().unwrap().contains("HSK1"));
+        let cal = calendar_json(&c, &lib, a, &ph, None, None, today).unwrap();
+        assert_eq!(cal["budget_minutes"], 30);
+        assert!(
+            cal["days"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|d| d["other_minutes"].as_i64().unwrap() > 0)
+        );
+        // Each exam keeps its own roadmap, calendar and ICS feed.
+        let rm_hsk = load(&c, a, Exam::Hsk).unwrap().unwrap();
+        let rm_toeic = load(&c, a, Exam::Toeic).unwrap().unwrap();
+        assert_ne!(rm_hsk.id, rm_toeic.id);
+        let ics = ics_body(&c, a, &rm_hsk).unwrap();
+        assert!(ics.contains("X-WR-CALNAME:Lộ trình HSK"));
+        assert!(ics.contains("Mục tiêu: HSK 2"));
+        assert!(!ics.contains(&format!("roadmap-{}-", rm_toeic.id)));
+        // Another learner's roadmaps never count toward this budget.
+        let pb = reports::require_profile(&c, b).unwrap();
+        assert!(overview(&c, &lib, b, &pb, today, false).unwrap()["combined"].is_null());
+        let cal_b = calendar_json(&c, &lib, b, &pb, None, None, today).unwrap();
+        assert!(cal_b["budget_minutes"].is_null());
+        assert!(
+            cal_b["days"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .all(|d| d["other_minutes"] == 0)
         );
     }
 }

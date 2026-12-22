@@ -1,0 +1,521 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s1-l-picture-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Mua quần áo",
+      "topic": "shopping",
+      "image_description": "Ba bức tranh được mô tả bằng chữ trong các phương án.",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我在商店买衣服，这件很漂亮。",
+          "pinyin": "Wǒ zài shāngdiàn mǎi yīfu, zhè jiàn hěn piàoliang."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Cô ấy ăn cơm ở nhà hàng.",
+            "Cô ấy mua quần áo ở cửa hàng.",
+            "Cô ấy học ở trường."
+          ],
+          "answer": "B",
+          "explanation_vi": "Người nói nói 我在商店买衣服 (tôi mua quần áo ở cửa hàng).",
+          "evidence": "我在商店买衣服",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-picture-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Trời mưa",
+      "topic": "weather",
+      "image_description": "Ba bức tranh được mô tả bằng chữ trong các phương án.",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "外面下雨了，你别出去了。",
+          "pinyin": "Wàimiàn xiàyǔ le, nǐ bié chūqù le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Bên ngoài đang mưa.",
+            "Bên ngoài trời đẹp.",
+            "Bên ngoài đang có tuyết."
+          ],
+          "answer": "A",
+          "explanation_vi": "Nghe 下雨 (trời mưa), không phải 下雪 (tuyết rơi).",
+          "evidence": "外面下雨了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-picture-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Bố đi làm",
+      "topic": "transport",
+      "image_description": "Ba bức tranh được mô tả bằng chữ trong các phương án.",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我爸爸每天坐地铁去公司。",
+          "pinyin": "Wǒ bàba měitiān zuò dìtiě qù gōngsī."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Bố lái xe đi làm.",
+            "Bố đi máy bay đi làm.",
+            "Bố đi tàu điện ngầm đi làm."
+          ],
+          "answer": "C",
+          "explanation_vi": "Bố đi làm bằng 地铁 (tàu điện ngầm).",
+          "evidence": "每天坐地铁去公司",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-picture-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Đi khám bệnh",
+      "topic": "health",
+      "image_description": "Ba bức tranh được mô tả bằng chữ trong các phương án.",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "他头疼，在医院看病。",
+          "pinyin": "Tā tóu téng, zài yīyuàn kànbìng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Anh ấy khám bệnh ở bệnh viện.",
+            "Anh ấy thi ở trường.",
+            "Anh ấy ngủ ở nhà."
+          ],
+          "answer": "A",
+          "explanation_vi": "Anh ấy đau đầu nên 在医院看病 (khám bệnh ở bệnh viện).",
+          "evidence": "在医院看病",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-picture-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Chỉ đường",
+      "topic": "directions",
+      "image_description": "Ba bức tranh được mô tả bằng chữ trong các phương án.",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你往前走，火车站就在右边。",
+          "pinyin": "Nǐ wǎng qián zǒu, huǒchēzhàn jiù zài yòubian."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Ga tàu ở bên trái.",
+            "Ga tàu ở bên phải.",
+            "Ga tàu ở phía sau."
+          ],
+          "answer": "B",
+          "explanation_vi": "Ga tàu ở 右边 (bên phải).",
+          "evidence": "火车站就在右边",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-picture-6",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Ghép hội thoại với tranh A–F",
+      "topic": "daily_life",
+      "image_description": "Nhóm 1 (câu 1–5): A. Một người đàn ông đang chạy bộ. B. Một cô gái đang gọi điện thoại. C. Hai người đang mua quần áo ở cửa hàng. D. Một cậu bé đang đá bóng. E. Một người đang xem ti vi ở nhà. F. Một chiếc taxi đỗ trước sân bay. Nhóm 2 (câu 6–10): A. Một người đang uống trà. B. Một cô gái đang đọc sách ở nhà. C. Hai người đang đi xe buýt. D. Một người đang đi khám ở bệnh viện. E. Một con mèo đang ngủ trên ghế. F. Một người đang bơi.",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "这件衣服多少钱？",
+          "pinyin": "Zhè jiàn yīfu duōshao qián?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "一百块。",
+          "pinyin": "Yì bǎi kuài."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你每天早上做什么？",
+          "pinyin": "Nǐ měitiān zǎoshang zuò shénme?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我每天早上去跑步。",
+          "pinyin": "Wǒ měitiān zǎoshang qù pǎobù."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你今天晚上做什么？",
+          "pinyin": "Nǐ jīntiān wǎnshang zuò shénme?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我在家看电视。",
+          "pinyin": "Wǒ zài jiā kàn diànshì."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你在做什么？",
+          "pinyin": "Nǐ zài zuò shénme?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我在给妈妈打电话。",
+          "pinyin": "Wǒ zài gěi māma dǎ diànhuà."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你的弟弟在做什么？",
+          "pinyin": "Nǐ de dìdi zài zuò shénme?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "他在踢足球。",
+          "pinyin": "Tā zài tī zúqiú."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我头疼。",
+          "pinyin": "Wǒ tóuténg."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你去医院看看吧。",
+          "pinyin": "Nǐ qù yīyuàn kànkan ba."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你喝什么？",
+          "pinyin": "Nǐ hē shénme?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我喝茶。",
+          "pinyin": "Wǒ hē chá."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你怎么去公司？",
+          "pinyin": "Nǐ zěnme qù gōngsī?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我坐公交车去。",
+          "pinyin": "Wǒ zuò gōngjiāochē qù."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "星期六你想做什么？",
+          "pinyin": "Xīngqīliù nǐ xiǎng zuò shénme?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我想去游泳。",
+          "pinyin": "Wǒ xiǎng qù yóuyǒng."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你在家做什么？",
+          "pinyin": "Nǐ zài jiā zuò shénme?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我在看书。",
+          "pinyin": "Wǒ zài kàn shū."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Nhóm 1, câu 1: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "C",
+          "explanation_vi": "Hỏi giá quần áo: tranh C, hai người mua quần áo ở cửa hàng.",
+          "evidence": "多少钱",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Nhóm 1, câu 2: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "A",
+          "explanation_vi": "Người nam đi chạy bộ mỗi sáng: tranh A.",
+          "evidence": "去跑步",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Nhóm 1, câu 3: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "E",
+          "explanation_vi": "Người nữ ở nhà xem ti vi: tranh E.",
+          "evidence": "在家看电视",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Nhóm 1, câu 4: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "B",
+          "explanation_vi": "Người nữ đang gọi điện cho mẹ: tranh B.",
+          "evidence": "打电话",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Nhóm 1, câu 5: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "D",
+          "explanation_vi": "Em trai đang đá bóng: tranh D.",
+          "evidence": "踢足球",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q6",
+          "type": "matching",
+          "prompt": "Nhóm 2, câu 6: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "D",
+          "explanation_vi": "Bị đau đầu nên đi bệnh viện: tranh D.",
+          "evidence": "去医院",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q7",
+          "type": "matching",
+          "prompt": "Nhóm 2, câu 7: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "A",
+          "explanation_vi": "Người nam uống trà: tranh A.",
+          "evidence": "我喝茶",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q8",
+          "type": "matching",
+          "prompt": "Nhóm 2, câu 8: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đi làm bằng xe buýt: tranh C.",
+          "evidence": "坐公交车",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q9",
+          "type": "matching",
+          "prompt": "Nhóm 2, câu 9: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "F",
+          "explanation_vi": "Người nữ muốn đi bơi: tranh F.",
+          "evidence": "游泳",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q10",
+          "type": "matching",
+          "prompt": "Nhóm 2, câu 10: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "B",
+          "explanation_vi": "Người nữ ở nhà đọc sách: tranh B.",
+          "evidence": "看书",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

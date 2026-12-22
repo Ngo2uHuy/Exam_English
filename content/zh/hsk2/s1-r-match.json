@@ -1,0 +1,276 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s1-r-match-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_match",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu: Hỏi và đáp",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "A",
+          "text": "没关系，快进来吧。",
+          "pinyin": "Méiguānxi, kuài jìnlái ba."
+        },
+        {
+          "label": "B",
+          "text": "我喝咖啡，谢谢。",
+          "pinyin": "Wǒ hē kāfēi, xièxie."
+        },
+        {
+          "label": "C",
+          "text": "不客气。",
+          "pinyin": "Bú kèqi."
+        },
+        {
+          "label": "D",
+          "text": "好啊，我们一起去吧。",
+          "pinyin": "Hǎo a, wǒmen yìqǐ qù ba."
+        },
+        {
+          "label": "E",
+          "text": "我叫王小明，你呢？",
+          "pinyin": "Wǒ jiào Wáng Xiǎomíng, nǐ ne?"
+        },
+        {
+          "label": "F",
+          "text": "我家在北京。",
+          "pinyin": "Wǒ jiā zài Běijīng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "你喝茶还是喝咖啡？",
+          "prompt_pinyin": "Nǐ hē chá háishi hē kāfēi?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "B",
+          "explanation_vi": "Câu hỏi lựa chọn, đáp 我喝咖啡 (tôi uống cà phê).",
+          "evidence": "我喝咖啡，谢谢。",
+          "skill_tag": "zh_word_order"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "你叫什么名字？",
+          "prompt_pinyin": "Nǐ jiào shénme míngzi?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "E",
+          "explanation_vi": "Hỏi tên thì đáp 我叫…",
+          "evidence": "我叫王小明，你呢？",
+          "skill_tag": "zh_word_order"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "今天天气真好，我们去玩儿吧！",
+          "prompt_pinyin": "Jīntiān tiānqì zhēn hǎo, wǒmen qù wánr ba!",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "D",
+          "explanation_vi": "Lời rủ đi chơi, đáp 好啊，我们一起去吧。",
+          "evidence": "好啊，我们一起去吧。",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "对不起，我来晚了。",
+          "prompt_pinyin": "Duìbuqǐ, wǒ lái wǎn le.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "A",
+          "explanation_vi": "Xin lỗi thì đáp 没关系 (không sao).",
+          "evidence": "没关系，快进来吧。",
+          "skill_tag": "zh_word_order"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "谢谢你帮我！",
+          "prompt_pinyin": "Xièxie nǐ bāng wǒ!",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "C",
+          "explanation_vi": "Cảm ơn thì đáp 不客气 (đừng khách sáo).",
+          "evidence": "不客气。",
+          "skill_tag": "zh_word_order"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-r-match-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_match",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu: Hỏi và đáp (2)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "A",
+          "text": "会，我说得不太好。",
+          "pinyin": "Huì, wǒ shuō de bú tài hǎo."
+        },
+        {
+          "label": "B",
+          "text": "三十块钱。",
+          "pinyin": "Sānshí kuài qián."
+        },
+        {
+          "label": "C",
+          "text": "我家有四口人。",
+          "pinyin": "Wǒ jiā yǒu sì kǒu rén."
+        },
+        {
+          "label": "D",
+          "text": "他在学校学习。",
+          "pinyin": "Tā zài xuéxiào xuéxí."
+        },
+        {
+          "label": "E",
+          "text": "因为我今天很忙。",
+          "pinyin": "Yīnwèi wǒ jīntiān hěn máng."
+        },
+        {
+          "label": "F",
+          "text": "我想去商店。",
+          "pinyin": "Wǒ xiǎng qù shāngdiàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "你家有几口人？",
+          "prompt_pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "C",
+          "explanation_vi": "Hỏi số người trong nhà, đáp 我家有四口人.",
+          "evidence": "我家有四口人。",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "你为什么不去？",
+          "prompt_pinyin": "Nǐ wèishénme bú qù?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "E",
+          "explanation_vi": "Hỏi lý do, đáp 因为…",
+          "evidence": "因为我今天很忙。",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "这个多少钱？",
+          "prompt_pinyin": "Zhège duōshao qián?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "B",
+          "explanation_vi": "Hỏi giá, đáp 三十块钱.",
+          "evidence": "三十块钱。",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "你会说汉语吗？",
+          "prompt_pinyin": "Nǐ huì shuō Hànyǔ ma?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "A",
+          "explanation_vi": "Hỏi có biết nói không, đáp 会…",
+          "evidence": "会，我说得不太好。",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "你想去哪儿？",
+          "prompt_pinyin": "Nǐ xiǎng qù nǎr?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "F",
+          "explanation_vi": "Hỏi muốn đi đâu, đáp 我想去商店.",
+          "evidence": "我想去商店。",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

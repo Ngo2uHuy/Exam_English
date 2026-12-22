@@ -792,3 +792,134 @@ async fn full_mock_refuses_insufficient_library() {
         StatusCode::CONFLICT
     );
 }
+
+#[tokio::test]
+async fn jlpt_profile_stays_out_of_english_and_chinese_branches() {
+    let (_s, app, a, _) = setup();
+    let get = |url: &'static str| {
+        let (app, a) = (app.clone(), a.clone());
+        async move { ok(req(&app, &a, "GET", url, Value::Null).await) }
+    };
+    ok(req(
+        &app,
+        &a,
+        "PUT",
+        "/api/profile",
+        json!({"exam":"jlpt","target":5,"daily_minutes":30}),
+    )
+    .await);
+    let courses = get("/api/courses").await;
+    assert_eq!(courses["lang"], "ja");
+    let kinds: Vec<&str> = courses["courses"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c["kind"].as_str().unwrap())
+        .collect();
+    assert!(
+        kinds.contains(&"word") && kinds.contains(&"kanji"),
+        "{kinds:?}"
+    );
+    assert!(
+        get("/api/courses?lang=en").await["courses"][0]
+            .get("kind")
+            .is_none()
+    );
+    assert_eq!(get("/api/ja/levels").await["kanji"]["日"], 5);
+    // Kanji cards get their own question kind, never the English typing branch.
+    let session = ok(req(
+        &app,
+        &a,
+        "POST",
+        "/api/course-sessions",
+        json!({"mode":"learn","lesson_id":"jlpt-kanji-n5-l01"}),
+    )
+    .await);
+    let url = format!("/api/course-sessions/{}", session["id"]);
+    let question = ok(req(&app, &a, "GET", &url, Value::Null).await);
+    assert_eq!(question["question"]["kind"], "kanji2vi");
+    assert_eq!(question["question"]["lang"], "ja");
+    let catalog = get("/api/catalog?exam=jlpt").await;
+    assert!(
+        catalog["sections"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|s| s["section"] == "g_kumitate" && s["levels"]["5"] == 1)
+    );
+    assert_eq!(
+        req(
+            &app,
+            &a,
+            "GET",
+            "/api/catalog?exam=jlpt&jlpt_level=6",
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::BAD_REQUEST
+    );
+    let star = ok(req(
+        &app,
+        &a,
+        "POST",
+        "/api/practice",
+        json!({"exam":"jlpt","skill":"reading","section":"g_kumitate"}),
+    )
+    .await);
+    assert!(star["item"]["questions"][0].get("star_order").is_none());
+    let practice = ok(req(
+        &app,
+        &a,
+        "POST",
+        "/api/practice",
+        json!({"exam":"jlpt","skill":"reading","section":"r_tanbun","jlpt_level":5}),
+    )
+    .await);
+    let url = format!("/api/practice/{}/submit", practice["attempt_id"]);
+    let result = ok(req(
+        &app,
+        &a,
+        "POST",
+        &url,
+        json!({"answers":{"q1":"2"},"evidence":{"q1":"こうえんで　ごはんを　食べました。"}}),
+    )
+    .await);
+    assert_eq!(result["correct"], 1);
+    assert_eq!(result["reading_unit"], "char");
+    assert_eq!(result["score"]["value"], 120.0);
+    // No JLPT mock or legacy daily plan yet; prediction is JLPT's own, never IELTS overall.
+    assert_eq!(
+        req(
+            &app,
+            &a,
+            "POST",
+            "/api/tests",
+            json!({"exam":"jlpt","skill":"general","mode":"mini"})
+        )
+        .await
+        .0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        req(&app, &a, "GET", "/api/plan", Value::Null).await.0,
+        StatusCode::BAD_REQUEST
+    );
+    let summary = get("/api/reports/summary").await;
+    assert!(
+        summary["prediction"]["scale"]
+            .as_str()
+            .unwrap()
+            .starts_with("JLPT"),
+        "{}",
+        summary["prediction"]
+    );
+    let langs: Vec<&str> = summary["time"]["by_lang"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|l| l["lang"].as_str().unwrap())
+        .collect();
+    assert_eq!(langs, ["en", "zh", "ja"]);
+    assert!(get("/api/speech/status").await["langs"]["ja"].is_boolean());
+}

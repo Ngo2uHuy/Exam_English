@@ -39,6 +39,8 @@ Biến môi trường đang dùng:
 | `SUPERMOOO_ROOT` | repo `SuperMOOO` cạnh repo này | Nơi có `tools/audiocpp_v0.9.8_cpu/audiocpp_server.exe` |
 | `SUPERMOOO_MODELS` | đọc con trỏ workspace SuperMOOO | Thư mục `Models`, chứa `native_tts/Supertonic3/supertonic-3-q8_0.gguf` |
 | `LOCAL_TTS_RUNTIME` | tự tìm trong Tools/tools | Ghi đè đường dẫn runtime đã cài, không tải model tự động |
+| `ZH_LOCAL_TTS` | tắt | `1` bật giọng tiếng Trung local Qwen3-TTS 1.7B CustomVoice Q8 qua cùng `audiocpp_server` (cần `LOCAL_TTS_RUNTIME`/runtime đã cài). Mặc định tắt: tiếng Trung dùng giọng `zh-CN` của trình duyệt, không có giọng thì hiện transcript. Đo trên CPU: lần đầu ~90 giây (gồm nạp model ~2,7 GB, RAM ~3 GB), câu ngắn khi model đã nạp ~35 giây cho ~16 giây audio, chậm hơn thời gian thực; mỗi câu tối đa 200 ký tự, kết quả được cache theo text+giọng. Giọng: `vivian`/`serena` (nữ), `uncle_fu`/`eric`/`aiden`/`ryan` (nam) |
+| `ZH_TTS_MODEL` | `<Models>/native_tts/Qwen3TTS/qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf` | Ghi đè đường dẫn model Qwen3-TTS (chỉ dùng khi `ZH_LOCAL_TTS=1`) |
 | `TTS_CACHE_DIR` | `local/tts` | Cấu hình, log và cache WAV riêng theo user của Exam_English |
 
 Đường dẫn tương đối tính từ thư mục chạy command. `validate` và `stats` không tạo database. Thư mục không tồn tại, không có JSON hoặc nội dung lỗi đều trả exit code khác 0; `serve` cũng từ chối khởi động nếu nội dung lỗi.
@@ -123,6 +125,14 @@ Từ vựng HSK1-3 (1.000 từ) và bảng chữ nằm ở `content/zh/vocab` v�
 - [ivankra/hsk30](https://github.com/ivankra/hsk30): pinyin, phồn thể, cấp GF0025-2021 và bảng phồn→giản `src/zh/t2s.tsv`. MIT, © Ivan Krasilnikov, Shawky, Pleco Inc.
 - [Unihan](https://www.unicode.org/charts/unihan.html) (Unicode License v3, © 1991-2026 Unicode, Inc.): số nét, bộ thủ, cách đọc dùng để đối chiếu pinyin.
 - Nghĩa Việt, Hán Việt, từ loại, câu ví dụ, tên 214 bộ thủ và cách chia bài do dự án tự soạn. Không đóng gói CC-CEDICT. Mục `status: draft` là chưa được người rà soát.
+
+## Nguồn dữ liệu tiếng Nhật
+
+Từ vựng JLPT N5-N4 (1.317 từ) và kanji (245 chữ) nằm ở `content/ja/vocab` và `content/ja/kanji`; chỉ dùng nội bộ. Pipeline: `scripts/ja/extract_sources.cjs` (đọc `local/ja-sources/`, kiểm sha256 trong `scripts/ja/sources.json`) rồi `scripts/ja/build_lexicon.cjs`; thêm `--check` để kiểm sinh lại khớp byte, chạy được khi offline.
+
+- [Jonathan Waller, JLPT N5-N1 lists](https://www.tanos.co.uk/jlpt/) (CC BY): danh sách từ/kanji và cấp N, lấy qua bản chép [Bluskyo/JLPT_Vocabulary](https://github.com/Bluskyo/JLPT_Vocabulary) ghim commit 4358f93 (mã MIT). JLPT N5-N1 vocabulary and kanji lists by Jonathan Waller (tanos.co.uk), CC BY. Không phải danh sách chính thức của JLPT.
+- [Unihan](https://www.unicode.org/charts/unihan.html) (Unicode License v3, © 1991-2026 Unicode, Inc.): số nét, bộ thủ, cờ Jōyō, cách đọc on/kun để đối chiếu.
+- Nghĩa Việt, Hán Việt, từ loại, câu ví dụ có furigana, tên bộ thủ và cách chia bài do dự án tự soạn. Không đóng gói JMdict, KANJIDIC2, KanjiVG hay dữ liệu CC BY-SA. N5 và kanji là `reviewed` sau khi tự đọc lại; N4 còn `draft`; furigana chưa có người Nhật bản ngữ rà.
 
 ## Hợp đồng API hiện tại
 

@@ -33,6 +33,7 @@ const ALL_SKILLS: [&str; 7] = [
     "grammar",
     "youtube",
 ];
+const LANG_NOTE: &str = "Thời gian học, chuỗi ngày học và mục tiêu phút/ngày tính chung mọi ngôn ngữ; tỷ lệ theo ngôn ngữ lấy từ đồng hồ học của kỳ thi đang chọn lúc học.";
 const TIME_NOTE: &str = "Mỗi ngày lấy giá trị lớn hơn giữa thời gian đồng hồ học (heartbeat khi đang mở bài) và thời gian ghi nhận khi nộp bài; hai nguồn đo cùng một quãng học nên không cộng dồn.";
 
 pub(crate) fn skill_vi(skill: &str) -> &'static str {
@@ -98,6 +99,140 @@ pub(crate) fn require_profile(c: &Connection, u: i64) -> Result<Prof, ApiError> 
 
 pub(crate) fn today() -> NaiveDate {
     chrono::Local::now().date_naive()
+}
+
+/// HSK target level 1..9; 7, 8 and 9 share one paper and one word band.
+pub(crate) fn hsk_level(target: f64) -> u8 {
+    target.round().clamp(1.0, 9.0) as u8
+}
+
+/// Words added per band in the 2025 syllabus (cumulative 300/500/1000/2000/3600/5400/11000,
+/// CHINESE_PLAN.md §2.5); index 6 is band 7–9.
+const HSK_SYLLABUS_WORDS: [i64; 7] = [300, 200, 500, 1000, 1600, 1800, 5600];
+/// A card counts as known at the top course level of courses.rs (review state, stability ≥ 21 days).
+const MASTERED_STABILITY: f64 = 21.0;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub(crate) struct LevelWords {
+    pub level: u8,
+    pub total: i64,
+    pub learned: i64,
+    pub mastered: i64,
+}
+
+/// HSK course words per band (1..=7) and how many this learner has started and mastered.
+pub(crate) fn hsk_words(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+) -> rusqlite::Result<[LevelWords; 7]> {
+    let mut st = c.prepare_cached(
+        "SELECT word_id,state,stability FROM course_cards WHERE user_id=?1 AND lang=?2",
+    )?;
+    let cards: HashMap<String, (i64, f64)> = st
+        .query_map(params![u, Exam::Hsk.lang()], |r| {
+            Ok((r.get(0)?, (r.get(1)?, r.get(2)?)))
+        })?
+        .collect::<Result<_, _>>()?;
+    let mut out: [LevelWords; 7] = std::array::from_fn(|i| LevelWords {
+        level: i as u8 + 1,
+        ..LevelWords::default()
+    });
+    for w in &lib.course_words {
+        let Some(zh) = &w.zh else { continue };
+        if lib.course_word_lang(w) != Exam::Hsk.lang() {
+            continue;
+        }
+        let band = &mut out[usize::from(zh.hsk.clamp(1, 7)) - 1];
+        band.total += 1;
+        if let Some((state, stability)) = cards.get(&w.id) {
+            band.learned += 1;
+            band.mastered += i64::from(*state == 2 && *stability >= MASTERED_STABILITY);
+        }
+    }
+    Ok(out)
+}
+
+/// Words of all bands up to the target level that the learner has not started yet.
+pub(crate) fn hsk_missing(words: &[LevelWords; 7], target: f64) -> i64 {
+    let band = hsk_level(target).min(7);
+    words
+        .iter()
+        .filter(|w| w.level <= band)
+        .map(|w| w.total - w.learned)
+        .sum()
+}
+
+fn share(part: i64, total: i64) -> Value {
+    json!((total > 0).then(|| round1(part as f64 * 100.0 / total as f64)))
+}
+
+fn coverage_json(words: &[LevelWords; 7], target: f64) -> Value {
+    let band = hsk_level(target).min(7);
+    let levels: Vec<Value> = words
+        .iter()
+        .filter(|w| w.level <= band || w.total > 0)
+        .map(|w| {
+            json!({
+                "level": w.level,
+                "label_vi": if w.level == 7 { "HSK 7–9".to_string() } else { format!("HSK {}", w.level) },
+                "total": w.total,
+                "learned": w.learned,
+                "mastered": w.mastered,
+                "learned_pct": share(w.learned, w.total),
+                "mastered_pct": share(w.mastered, w.total),
+                "syllabus_words": HSK_SYLLABUS_WORDS[usize::from(w.level) - 1],
+                "in_target": w.level <= band,
+            })
+        })
+        .collect();
+    let upto = words.iter().filter(|w| w.level <= band);
+    let (total, learned, mastered) = upto.fold((0, 0, 0), |a, w| {
+        (a.0 + w.total, a.1 + w.learned, a.2 + w.mastered)
+    });
+    json!({
+        "target_level": hsk_level(target),
+        "levels": levels,
+        "to_target": {"total": total, "learned": learned, "mastered": mastered, "missing": total - learned,
+            "learned_pct": share(learned, total), "mastered_pct": share(mastered, total),
+            "syllabus_words": HSK_SYLLABUS_WORDS[..usize::from(band)].iter().sum::<i64>()},
+        "note_vi": "Đã học = đã mở thẻ trong khóa từ HSK; đã thuộc = thẻ ở mức ôn cao nhất (độ ổn định FSRS ≥ 21 ngày). Tổng lấy theo kho từ của ứng dụng; số từ của đại cương 2025 ghi kèm để đối chiếu.",
+    })
+}
+
+/// Minutes per language from the study clock; the pooled total in `time` stays the reference.
+fn lang_minutes(c: &Connection, u: i64, from: NaiveDate, to: NaiveDate) -> rusqlite::Result<Value> {
+    let mut st = c.prepare_cached(
+        "SELECT lang,SUM(seconds) FROM study_time_lang WHERE user_id=?1 AND day BETWEEN ?2 AND ?3 GROUP BY lang",
+    )?;
+    let seconds: HashMap<String, i64> = st
+        .query_map(params![u, from.to_string(), to.to_string()], |r| {
+            Ok((r.get(0)?, r.get(1)?))
+        })?
+        .collect::<Result<_, _>>()?;
+    let all: i64 = seconds.values().sum();
+    // en/zh rows are always listed (their shape predates Japanese); ja only once it is used.
+    let ja_used = seconds.contains_key("ja")
+        || c.query_row(
+            "SELECT EXISTS(SELECT 1 FROM exam_profiles WHERE user_id=?1 AND exam=?2)",
+            params![u, Exam::Jlpt.as_str()],
+            |r| r.get::<_, bool>(0),
+        )?;
+    Ok(json!(
+        content::LANGS
+            .iter()
+            .filter(|lang| **lang != "ja" || ja_used)
+            .map(|lang| {
+                let s = seconds.get(*lang).copied().unwrap_or(0);
+                let label = match *lang {
+                    "zh" => "Tiếng Trung",
+                    "ja" => "Tiếng Nhật",
+                    _ => "Tiếng Anh",
+                };
+                json!({"lang": lang, "label_vi": label, "minutes": s / 60, "pct": share(s, all)})
+            })
+            .collect::<Vec<_>>()
+    ))
 }
 
 fn local_midnight(day: NaiveDate) -> chrono::DateTime<chrono::Utc> {
@@ -326,11 +461,18 @@ pub(crate) fn period(
                 continue;
             };
             let skill = item.skill.as_str();
-            if !matches!(skill, "listening" | "reading") {
+            // HSK writing items are objective; their answers count as questions, while the
+            // writing exercise count stays the number of graded submissions.
+            let hsk_writing = exam == Exam::Hsk && skill == "writing";
+            if !matches!(skill, "listening" | "reading") && !hsk_writing {
                 continue;
             }
             let a = Agg {
-                exercises: i64::from(seen.insert((skill, attempt))),
+                exercises: if hsk_writing {
+                    0
+                } else {
+                    i64::from(seen.insert((skill, attempt)))
+                },
                 questions: n,
                 correct: k as f64,
                 ..Agg::default()
@@ -453,7 +595,12 @@ pub(crate) fn skill_status(
     }
     let mut out = Vec::new();
     for (i, skill) in MAIN_SKILLS.into_iter().enumerate() {
-        let (current, source, samples, accuracy) = if i < 2 {
+        // HSK1–3 writing is objective (characters, word order), so answers score it like L/R.
+        let objective = i < 2
+            || (p.exam == Exam::Hsk
+                && skill == "writing"
+                && recent.get(skill).is_some_and(|r| r.1 >= 10));
+        let (current, source, samples, accuracy) = if objective {
             let (k, n) = recent.get(skill).copied().unwrap_or_default();
             let sk = Skill::parse(skill).unwrap_or(Skill::Listening);
             if n >= 10 {
@@ -498,14 +645,15 @@ pub(crate) fn skill_status(
             (Exam::Toeic, true) => Some(((p.target / 2.0 / 5.0).round() * 5.0).clamp(5.0, 495.0)),
             (Exam::Toeic, false) => None,
             (Exam::Ielts, _) => Some(p.target),
-            // HSK sections score 0–100; 60 each matches the 180/300 pass mark (1F refines per level).
-            (Exam::Hsk, _) => Some(60.0),
+            (Exam::Hsk, _) => hsk_part_target(p.target, skill),
+            // Per-part 基準点 and pass marks arrive with the JLPT prediction (J3).
+            (Exam::Jlpt, _) => None,
         };
         let gap = current.zip(target).map(|(c, t)| (t - c).max(0.0));
         let gap_norm = gap.map(|g| match p.exam {
             Exam::Toeic => g / 55.0,
             Exam::Ielts => g,
-            Exam::Hsk => g / 10.0,
+            Exam::Hsk | Exam::Jlpt => g / 10.0,
         });
         out.push(SkillStatus {
             skill,
@@ -518,7 +666,41 @@ pub(crate) fn skill_status(
             accuracy,
         });
     }
+    if p.exam == Exam::Hsk {
+        // Word coverage up to the target level drives the vocabulary share of an HSK roadmap.
+        let words = hsk_words(c, lib, u)?;
+        let band = hsk_level(p.target).min(7);
+        let (total, learned) = words
+            .iter()
+            .filter(|w| w.level <= band)
+            .fold((0, 0), |a, w| (a.0 + w.total, a.1 + w.learned));
+        let current = (total > 0).then(|| round1(learned as f64 * 100.0 / total as f64));
+        let gap = current.map(|c| (100.0 - c).max(0.0));
+        out.push(SkillStatus {
+            skill: "vocabulary",
+            current,
+            source: "word_coverage",
+            samples: learned,
+            target: current.map(|_| 100.0),
+            gap,
+            gap_norm: gap.map(|g| g / 100.0),
+            accuracy: None,
+        });
+    }
     Ok(out)
+}
+
+/// Reference score of one HSK part: the total pass mark split evenly (120/200, 180/300 are
+/// 60 a part; 7–9 has no pass mark, 60 stays the reference). HSK1 has no writing part and
+/// HSKK speaking is a separate exam.
+fn hsk_part_target(target: f64, skill: &str) -> Option<f64> {
+    let paper = crate::zh::blueprint::paper(hsk_level(target));
+    let parts = if paper.writing_min > 0 { 3.0 } else { 2.0 };
+    match skill {
+        "speaking" => None,
+        "writing" if paper.writing_min == 0 => None,
+        _ => Some(paper.pass_score.map_or(60.0, |s| f64::from(s) / parts)),
+    }
 }
 
 fn confidence(levels: &[i64]) -> (&'static str, &'static str) {
@@ -546,7 +728,7 @@ fn prediction(p: &Prof, status: &[SkillStatus]) -> Value {
         .map(|s| (s.skill.to_string(), json!(s.samples)))
         .collect();
     if p.exam == Exam::Hsk {
-        let paper = crate::zh::blueprint::paper(p.target as u8);
+        let paper = crate::zh::blueprint::paper(hsk_level(p.target));
         let parts: &[&str] = if paper.writing_min > 0 {
             &["listening", "reading", "writing"]
         } else {
@@ -565,7 +747,7 @@ fn prediction(p: &Prof, status: &[SkillStatus]) -> Value {
                 .iter()
                 .filter_map(|s| get(s))
                 .map(|s| {
-                    if s.skill == "writing" {
+                    if s.source == "heuristic_band" {
                         level_ws(s)
                     } else {
                         level_lr(s)
@@ -573,16 +755,49 @@ fn prediction(p: &Prof, status: &[SkillStatus]) -> Value {
                 })
                 .collect::<Vec<_>>(),
         );
+        let total = value.map(|_| {
+            let scores: Vec<f64> = values.iter().flatten().copied().collect();
+            scoring::hsk_total(hsk_level(p.target), &scores)
+        });
+        let part_rows: Vec<Value> = parts
+            .iter()
+            .zip(&values)
+            .map(|(skill, v)| {
+                let s = get(skill);
+                json!({"skill": skill, "label_vi": skill_vi(skill), "value": v, "max": 100,
+                    "target": s.and_then(|s| s.target), "source": s.map(|s| s.source)})
+            })
+            .collect();
         return json!({
-            "value": value,
+            "value": total.as_ref().map(|t| t.value),
             "scale": format!("HSK tổng {} điểm (mỗi phần 0–100)", paper.max_score),
             "target": paper.pass_score,
             "gap": value.zip(paper.pass_score).map(|(v, t)| (f64::from(t) - v).max(0.0)),
+            "passed": total.as_ref().and_then(|t| t.passed),
+            "parts": part_rows,
+            "hskk": get("speaking").and_then(|s| s.current),
             "missing": parts.iter().zip(&values).filter(|(_, v)| v.is_none()).map(|(s, _)| *s).collect::<Vec<_>>(),
             "confidence": if value.is_none() {"low"} else {level},
             "confidence_vi": if value.is_none() {"Thấp"} else {level_vi},
             "samples": samples,
             "note_vi": "Mỗi phần = 100 × đúng/tổng; CTI dùng thang chuẩn hóa nên đây chỉ là ước tính. HSKK (nói) tính riêng."
+        });
+    }
+    if p.exam == Exam::Jlpt {
+        // Without this branch JLPT would fall into the IELTS overall below. Pass/fail per
+        // 得点区分 lands with the JLPT mock wave; until then only the inputs are reported.
+        let parts = ["listening", "reading"];
+        return json!({
+            "value": null,
+            "scale": "JLPT (dự đoán đỗ/trượt sẽ có khi có đề thi thử JLPT)",
+            "target": p.target,
+            "gap": null,
+            "parts": [],
+            "missing": parts.iter().filter(|s| get(s).and_then(|s| s.current).is_none()).collect::<Vec<_>>(),
+            "confidence": "low",
+            "confidence_vi": "Thấp",
+            "samples": samples,
+            "note_vi": "JLPT không thi Nói/Viết; điểm Nghe/Đọc hiện chỉ là tỉ lệ đúng quy đổi."
         });
     }
     if p.exam == Exam::Toeic {
@@ -653,7 +868,11 @@ fn status_json(s: &SkillStatus, exam: Exam) -> Value {
         "scale": match exam {
             Exam::Toeic if lr => "TOEIC 5–495",
             Exam::Toeic | Exam::Ielts => "band 0–9",
+            Exam::Hsk if s.skill == "vocabulary" => "Độ phủ từ tới cấp mục tiêu 0–100%",
             Exam::Hsk => "HSK 0–100",
+            Exam::Jlpt if s.skill == "listening" => "JLPT 聴解 0–60",
+            Exam::Jlpt if s.skill == "reading" => "JLPT 言語知識・読解 0–120",
+            Exam::Jlpt => "JLPT không thi phần này",
         },
         "source": s.source,
         "samples": s.samples,
@@ -739,7 +958,10 @@ fn weaknesses(
             })
         })
         .collect();
-    let grammar: Vec<Value> = {
+    // error_profile holds English writing/speaking categories only (no exam column).
+    let grammar: Vec<Value> = if exam.lang() != "en" {
+        Vec::new()
+    } else {
         let mut st = c.prepare_cached(
             "SELECT category,count FROM error_profile WHERE user_id=?1 AND count>0 ORDER BY count DESC LIMIT 5",
         )?;
@@ -764,8 +986,12 @@ fn weaknesses(
                 words.push((w.term.clone(), w.meaning_vi.clone(), lapses, "courses"));
             }
         }
-        let mut st = c.prepare_cached("SELECT word,MAX(lapses) FROM review_cards WHERE user_id=?1 AND lapses>0 GROUP BY word ORDER BY MAX(lapses) DESC LIMIT 10")?;
-        for row in st.query_map([u], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
+        // SM-2 cards without an exam are English library words.
+        let codes = json!(Exam::codes_for_lang(exam.lang())).to_string();
+        let mut st = c.prepare_cached("SELECT word,MAX(lapses) FROM review_cards WHERE user_id=?1 AND lapses>0 AND COALESCE(exam,'toeic') IN (SELECT value FROM json_each(?2)) GROUP BY word ORDER BY MAX(lapses) DESC LIMIT 10")?;
+        for row in st.query_map(params![u, codes], |r| {
+            Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?))
+        })? {
             let (word, lapses) = row?;
             words.push((word, String::new(), lapses, "srs"));
         }
@@ -801,12 +1027,12 @@ fn weaknesses(
 }
 
 fn mock_timeline(c: &Connection, u: i64, exam: Exam) -> rusqlite::Result<Vec<Value>> {
-    let mut st = c.prepare_cached("SELECT id,kind,skill,finished_at,correct,total,json_extract(score_json,'$.score.value'),json_extract(score_json,'$.scores.listening.score.value'),json_extract(score_json,'$.scores.reading.score.value') FROM attempts WHERE user_id=?1 AND exam=?2 AND kind IN ('diagnostic','mock_mini','mock_full') AND finished_at IS NOT NULL ORDER BY finished_at DESC,id DESC LIMIT 30")?;
+    let mut st = c.prepare_cached("SELECT id,kind,skill,finished_at,correct,total,json_extract(score_json,'$.score.value'),json_extract(score_json,'$.scores.listening.score.value'),json_extract(score_json,'$.scores.reading.score.value'),json_extract(score_json,'$.scores.writing.score.value'),json_extract(score_json,'$.scores.speaking.score.value'),json_extract(score_json,'$.score.passed'),json_extract(score_json,'$.hsk_level'),json_extract(score_json,'$.score.max') FROM attempts WHERE user_id=?1 AND exam=?2 AND kind IN ('diagnostic','mock_mini','mock_full') AND finished_at IS NOT NULL ORDER BY finished_at DESC,id DESC LIMIT 30")?;
     let mut rows = st
         .query_map(params![u, exam.as_str()], |r| {
             let finished: String = r.get(3)?;
             let (k, n): (i64, i64) = (r.get(4)?, r.get(5)?);
-            Ok(json!({
+            let mut row = json!({
                 "attempt_id": r.get::<_, i64>(0)?,
                 "kind": r.get::<_, String>(1)?,
                 "skill": r.get::<_, Option<String>>(2)?,
@@ -817,7 +1043,16 @@ fn mock_timeline(c: &Connection, u: i64, exam: Exam) -> rusqlite::Result<Vec<Val
                 "score": r.get::<_, Option<f64>>(6)?,
                 "listening": r.get::<_, Option<f64>>(7)?,
                 "reading": r.get::<_, Option<f64>>(8)?,
-            }))
+            });
+            // HSK mocks: writing part, HSKK, and pass/fail against the level's paper.
+            if exam == Exam::Hsk {
+                row["writing"] = json!(r.get::<_, Option<f64>>(9)?);
+                row["speaking"] = json!(r.get::<_, Option<f64>>(10)?);
+                row["passed"] = json!(r.get::<_, Option<bool>>(11)?);
+                row["hsk_level"] = json!(r.get::<_, Option<i64>>(12)?);
+                row["max"] = json!(r.get::<_, Option<f64>>(13)?);
+            }
+            Ok(row)
         })?
         .collect::<Result<Vec<_>, _>>()?;
     rows.reverse();
@@ -977,6 +1212,12 @@ pub(crate) fn summary_json(
             "goal_met_pct": round1(totals["goal_met_days"].as_f64().unwrap_or(0.0) * 100.0 / days as f64),
             "streak_current": streak_current,
             "streak_longest": streak_longest,
+            "by_lang": lang_minutes(c, u, from, today)?,
+        },
+        "vocab_coverage": if p.exam == Exam::Hsk {
+            coverage_json(&hsk_words(c, lib, u)?, p.target)
+        } else {
+            Value::Null
         },
         "heatmap": {"from": heat_from.to_string(), "to": today.to_string(), "weeks": 12, "days": heat_days},
         "skills": skills,
@@ -994,7 +1235,8 @@ pub(crate) fn summary_json(
         "notes_vi": [
             TIME_NOTE,
             "Từ vựng chỉ tính lượt ôn của khóa từ (FSRS); flashcard SM-2 không lưu lịch sử từng lượt nên chỉ dùng cho danh sách từ hay quên.",
-            "Ngữ pháp và YouTube không gắn kỳ thi nên tính chung cho mọi kỳ thi."
+            "Ngữ pháp và YouTube không gắn kỳ thi nên tính chung cho mọi kỳ thi.",
+            LANG_NOTE,
         ],
     }))
 }
@@ -1151,6 +1393,7 @@ pub(crate) fn weekly_json(
         "roadmap": roadmap.get("this_week").cloned().unwrap_or(Value::Null),
         "next_week": next_week,
         "time_note_vi": TIME_NOTE,
+        "time_by_lang": lang_minutes(c, u, monday, sunday)?,
     }))
 }
 
@@ -1295,6 +1538,108 @@ pub(crate) mod tests {
         let w = weekly_json(&c, &lib, a, None).unwrap();
         assert!(w["summary_vi"].as_str().unwrap().contains("phút"));
         assert!(weekly_json(&c, &lib, a, Some("2999-W01")).is_err());
+    }
+
+    #[test]
+    fn hsk_coverage_counts_words_up_to_the_target_band() {
+        let mut words: [LevelWords; 7] = std::array::from_fn(|i| LevelWords {
+            level: i as u8 + 1,
+            ..LevelWords::default()
+        });
+        words[0] = LevelWords {
+            level: 1,
+            total: 300,
+            learned: 120,
+            mastered: 30,
+        };
+        words[1] = LevelWords {
+            level: 2,
+            total: 200,
+            learned: 10,
+            mastered: 0,
+        };
+        words[2] = LevelWords {
+            level: 3,
+            total: 500,
+            learned: 0,
+            mastered: 0,
+        };
+        assert_eq!(hsk_missing(&words, 1.0), 180);
+        assert_eq!(hsk_missing(&words, 3.0), 870);
+        // 8 and 9 share band 7–9.
+        assert_eq!(hsk_missing(&words, 9.0), hsk_missing(&words, 7.0));
+        let cov = coverage_json(&words, 2.0);
+        assert_eq!(cov["target_level"], 2);
+        assert_eq!(cov["to_target"]["total"], 500);
+        assert_eq!(cov["to_target"]["learned"], 130);
+        assert_eq!(cov["to_target"]["learned_pct"], 26.0);
+        assert_eq!(cov["to_target"]["mastered_pct"], 6.0);
+        assert_eq!(cov["to_target"]["syllabus_words"], 500);
+        // Bands with words beyond the target stay visible but marked.
+        let levels = cov["levels"].as_array().unwrap();
+        assert_eq!(levels.len(), 3);
+        assert_eq!(levels[2]["in_target"], false);
+        assert_eq!(levels[0]["mastered_pct"], 10.0);
+        assert_eq!(hsk_part_target(1.0, "writing"), None);
+        assert_eq!(hsk_part_target(1.0, "reading"), Some(60.0));
+        assert_eq!(hsk_part_target(3.0, "writing"), Some(60.0));
+        assert_eq!(hsk_part_target(3.0, "speaking"), None);
+    }
+
+    #[test]
+    fn hsk_summary_splits_time_by_language_and_pools_the_streak() {
+        let db = crate::db::Db::open_in_memory().unwrap();
+        let lib = fixture_library();
+        let c = db.conn();
+        let a = user(&c, "a", "toeic", 700.0);
+        let b = user(&c, "b", "hsk", 3.0);
+        crate::db::set_profile(&c, a, "hsk", 1.0, 30);
+        let today = today();
+        // Yesterday English only, today Chinese only: one pooled streak of 2 days.
+        for (ago, lang, secs) in [(1, "en", 1200), (0, "zh", 600)] {
+            let day = (today - Duration::days(ago)).to_string();
+            c.execute(
+                "INSERT INTO study_time(user_id,day,seconds) VALUES(?1,?2,?3)",
+                params![a, day, secs],
+            )
+            .unwrap();
+            c.execute(
+                "INSERT INTO study_time_lang(user_id,day,lang,seconds) VALUES(?1,?2,?3,?4)",
+                params![a, day, lang, secs],
+            )
+            .unwrap();
+        }
+        let s = summary_json(&c, &lib, a, "7d").unwrap();
+        assert_eq!(s["exam"], "hsk");
+        assert_eq!(s["time"]["streak_current"], 2);
+        assert_eq!(s["time"]["total_minutes"], 30);
+        let by_lang = s["time"]["by_lang"].as_array().unwrap();
+        assert_eq!(by_lang[0]["lang"], "en");
+        assert_eq!(by_lang[0]["minutes"], 20);
+        assert_eq!(by_lang[1]["minutes"], 10);
+        assert_eq!(by_lang[1]["pct"], 33.3);
+        assert_eq!(s["vocab_coverage"]["target_level"], 1);
+        // HSK1 has two parts (no writing) out of 200, each 0–100.
+        let parts = s["prediction"]["parts"].as_array().unwrap();
+        assert_eq!(parts.len(), 2);
+        assert!(parts.iter().all(|p| p["max"] == 100 && p["target"] == 60.0));
+        assert_eq!(s["prediction"]["target"], 120);
+        assert!(s["weaknesses"]["grammar"].as_array().unwrap().is_empty());
+        let w = weekly_json(&c, &lib, a, None).unwrap();
+        assert!(w["time_by_lang"].as_array().unwrap().len() == 2);
+        // Another learner's clock never leaks in.
+        let other = summary_json(&c, &lib, b, "7d").unwrap();
+        assert!(
+            other["time"]["by_lang"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .all(|l| l["minutes"] == 0)
+        );
+        assert_eq!(other["prediction"]["parts"].as_array().unwrap().len(), 3);
+        // English summaries carry no HSK coverage.
+        crate::db::set_profile(&c, a, "toeic", 700.0, 30);
+        assert!(summary_json(&c, &lib, a, "7d").unwrap()["vocab_coverage"].is_null());
     }
 
     #[test]

@@ -24,6 +24,7 @@ pub struct Library {
     pub grammar_topics: Vec<crate::grammar::Topic>,
     pub grammar_exercises: Vec<crate::grammar::Exercise>,
     pub zh_chars: Vec<crate::zh::hanzi::ZhChar>,
+    pub ja_kanji: Vec<crate::ja::kanji::JaKanji>,
     item_idx: HashMap<String, usize>,
     task_idx: HashMap<String, usize>,
     word_idx: HashMap<String, usize>,
@@ -147,6 +148,7 @@ impl Library {
                 "grammar_topics",
                 "grammar_exercises",
                 "zh_chars",
+                "ja_kanji",
             ] {
                 if let Some(value) = obj.get(key) {
                     matched = true;
@@ -207,25 +209,42 @@ impl Library {
                     ));
                 }
             }
+            if let Some(arr) = obj.get("ja_kanji").and_then(Value::as_array) {
+                matched = true;
+                parse_each(&name, arr, &mut lib.ja_kanji, &mut rep);
+                if !arr.is_empty() && file_lang(&name) != "ja" {
+                    rep.warnings.push(format!(
+                        "{name}: nội dung tiếng Nhật phải nằm trong content/ja/ và ngược lại"
+                    ));
+                }
+            }
             if !matched {
                 rep.errors
                     .push(format!("{name}: cần khoá items/tasks/words/lessons"));
             }
-            let zh_flags = lib.items[before.0..]
+            let langs = lib.items[before.0..]
                 .iter()
-                .map(|i| i.exam == Exam::Hsk)
-                .chain(lib.tasks[before.1..].iter().map(|t| t.exam == Exam::Hsk))
-                .chain(lib.courses[before.2..].iter().map(|c| c.lang == "zh"))
+                .map(|i| i.exam.lang())
+                .chain(lib.tasks[before.1..].iter().map(|t| t.exam.lang()))
+                .chain(lib.courses[before.2..].iter().map(|c| c.lang.as_str()))
                 .chain(
                     lib.grammar_topics[before.3..]
                         .iter()
-                        .map(|t| t.lang == "zh"),
+                        .map(|t| t.lang.as_str()),
                 );
-            for zh in zh_flags {
-                if !crate::zh::validate::placed_right(&name, zh) {
-                    rep.warnings.push(format!(
-                        "{name}: nội dung tiếng Trung phải nằm trong content/zh/ và ngược lại"
-                    ));
+            for lang in langs {
+                // zh keeps its own check (and message); ja content belongs under ja/ only.
+                let zh_ok = crate::zh::validate::placed_right(&name, lang == "zh");
+                if !zh_ok || (lang == "ja") != (file_lang(&name) == "ja") {
+                    rep.warnings.push(if zh_ok {
+                        format!(
+                            "{name}: nội dung tiếng Nhật phải nằm trong content/ja/ và ngược lại"
+                        )
+                    } else {
+                        format!(
+                            "{name}: nội dung tiếng Trung phải nằm trong content/zh/ và ngược lại"
+                        )
+                    });
                     break;
                 }
             }
@@ -234,6 +253,8 @@ impl Library {
         crate::courses::validate(&lib, &mut rep.errors);
         crate::zh::validate::vocab(&lib, &mut rep.errors, &mut rep.warnings);
         crate::zh::validate::chars(&lib, &mut rep.errors, &mut rep.warnings);
+        crate::ja::validate::vocab(&lib, &mut rep.errors, &mut rep.warnings);
+        crate::ja::validate::kanji(&lib, &mut rep.errors);
         let course_lang: HashMap<&str, &str> = lib
             .courses
             .iter()
@@ -299,7 +320,12 @@ impl Library {
                 || r.license_note_vi.is_empty()
                 || !url_valid
                 || !ids.insert(r.id.clone())
-                || !urls.insert(r.url.trim_end_matches('/').to_string())
+                // Unique per language: zh and ja may both cite the same reference (Unihan).
+                || !urls.insert((
+                    matches!(r.exam, ExamScope::Hsk),
+                    matches!(r.exam, ExamScope::Jlpt),
+                    r.url.trim_end_matches('/').to_string(),
+                ))
                 || !["practice", "mock", "lesson", "reference", "reader"].contains(&r.kind.as_str())
                 || !["free", "free_registration", "free_limited"].contains(&r.access.as_str())
                 || r.verified_at
@@ -340,6 +366,9 @@ impl Library {
             }
             if t.exam == Exam::Hsk {
                 errs.extend(crate::zh::validate::task(&t, &mut rep.warnings));
+            }
+            if (t.jlpt_level.is_some() || t.prompt_furigana.is_some()) && t.exam != Exam::Jlpt {
+                errs.push("jlpt_level/prompt_furigana chỉ dùng cho JLPT".into());
             }
             if is_item_section(t.exam, t.skill, &t.section) {
                 errs.push("section này dùng item, không dùng task".into());
@@ -466,6 +495,16 @@ fn collect_json(dir: &Path, out: &mut Vec<PathBuf>, rep: &mut LoadReport) {
     }
 }
 
+/// Language tree of a content file: `zh`/`ja` from its first path component, else `en`.
+/// Compared per component so `\` and `/` separators both work.
+fn file_lang(file: &str) -> &'static str {
+    match Path::new(file).components().next() {
+        Some(std::path::Component::Normal(c)) if c == "zh" => "zh",
+        Some(std::path::Component::Normal(c)) if c == "ja" => "ja",
+        _ => "en",
+    }
+}
+
 fn parse_each<T: serde::de::DeserializeOwned>(
     file: &str,
     arr: &[Value],
@@ -505,6 +544,9 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
     if it.id.trim().is_empty() {
         e.push("id rỗng".into());
     }
+    if it.paper_part.is_some() && it.exam != Exam::Hsk {
+        e.push("paper_part chỉ dùng cho item HSK".into());
+    }
     if !(1..=5).contains(&it.level) {
         e.push("level phải 1..5".into());
     }
@@ -539,9 +581,13 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
                 e.push("listening thiếu audio_script".into());
             }
         }
-        // HSK sentence-level formats carry their text in the question prompt; zh::validate checks it.
+        // HSK and JLPT sentence-level formats carry their text in the question prompt;
+        // zh::validate / ja::validate check it.
         Skill::Reading => {
-            if it.passages.is_empty() && it.section != "part5" && it.exam != Exam::Hsk {
+            if it.passages.is_empty()
+                && it.section != "part5"
+                && !matches!(it.exam, Exam::Hsk | Exam::Jlpt)
+            {
                 e.push("reading thiếu passages".into());
             }
         }
@@ -550,6 +596,11 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
     }
     if it.exam == Exam::Hsk {
         e.extend(crate::zh::validate::item(it, &mut rep.warnings));
+    }
+    if it.exam == Exam::Jlpt {
+        e.extend(crate::ja::validate::item(it, &mut rep.warnings));
+    } else if it.jlpt_level.is_some() || it.questions.iter().any(|q| q.star_order.is_some()) {
+        e.push("jlpt_level/star_order chỉ dùng cho JLPT".into());
     }
 
     let haystack = squash(
@@ -712,6 +763,7 @@ pub fn practice_audio(item: &Item) -> Vec<AudioLine> {
                     gender: None,
                     text: question.prompt.clone(),
                     pinyin: None,
+                    furigana: None,
                 });
             }
             for (label, option) in question.labels().iter().zip(&question.options) {
@@ -721,6 +773,7 @@ pub fn practice_audio(item: &Item) -> Vec<AudioLine> {
                     gender: None,
                     text: format!("{label}. {option}"),
                     pinyin: None,
+                    furigana: None,
                 });
             }
         }
@@ -737,7 +790,14 @@ pub fn item_public(it: &Item) -> Value {
     if let Some(qs) = v.get_mut("questions").and_then(Value::as_array_mut) {
         for (q, src) in qs.iter_mut().zip(&it.questions) {
             if let Some(o) = q.as_object_mut() {
-                for k in ["answer", "explanation_vi", "evidence", "trap_vi"] {
+                // star_order spells out the key of a ★ question.
+                for k in [
+                    "answer",
+                    "explanation_vi",
+                    "evidence",
+                    "trap_vi",
+                    "star_order",
+                ] {
                     o.remove(k);
                 }
                 o.insert("labels".into(), serde_json::json!(src.labels()));
@@ -780,6 +840,9 @@ mod tests {
             trap_vi: None,
             prompt_pinyin: None,
             options_pinyin: None,
+            prompt_furigana: None,
+            options_furigana: None,
+            star_order: None,
         }
     }
 
@@ -1055,5 +1118,136 @@ mod tests {
         assert_eq!(lib.tasks.len(), 2);
         assert_eq!(report.warnings.len(), 1, "{:?}", report.warnings);
         assert!(report.warnings[0].starts_with("misplaced.json"));
+    }
+
+    #[test]
+    fn zh_answers_ignore_width_punctuation_and_traditional() {
+        let han = q(
+            QType::Gap,
+            Answer::Many(vec!["生日".into(), "生日快乐".into()]),
+        );
+        assert!(han.is_correct(" 生 日。"));
+        assert!(han.is_correct("生日"));
+        assert!(!han.is_correct("生曰"));
+        let mut py = q(QType::Gap, Answer::One("chá".into()));
+        py.prompt_pinyin = Some("( )".into());
+        assert!(py.is_correct("cha2") && py.is_correct("CHÁ") && !py.is_correct("cha"));
+        let judge = q(QType::Judge, Answer::One("对".into()));
+        assert!(judge.is_correct("√") && judge.is_correct("T") && !judge.is_correct("错"));
+        let order = q(QType::Order, Answer::One("BAC".into()));
+        assert!(
+            order.is_correct("ＢＡＣ") && order.is_correct("b,a,c") && order.is_correct("B A C")
+        );
+        let arrange = q(QType::Arrange, Answer::One("我喜欢苹果。".into()));
+        assert!(arrange.is_correct("我 喜欢 苹果"));
+        assert!(!arrange.is_correct("苹果喜欢我"));
+        let fb = arrange.zh_feedback("我喜欢香蕉", &|_| vec![]).unwrap();
+        assert_eq!(fb["first_mismatch"], 3);
+    }
+
+    #[test]
+    fn hsk_mastery_tags_are_per_level_band() {
+        let mut it: Item = serde_json::from_value(serde_json::json!({"id":"a","exam":"hsk","skill":"reading","section":"r_gap","level":1,"title":"t","hsk_level":2,"questions":[]})).unwrap();
+        assert_eq!(mastery_tag(&it, "detail"), "detail@h2");
+        it.hsk_level = Some(9);
+        assert_eq!(mastery_tag(&it, "detail"), "detail@h7");
+        it.exam = Exam::Toeic;
+        assert_eq!(mastery_tag(&it, "detail"), "detail");
+    }
+
+    #[test]
+    fn jlpt_exam_codes_scope_and_mastery() {
+        assert_eq!(Exam::parse("jlpt"), Some(Exam::Jlpt));
+        assert_eq!(
+            (Exam::Jlpt.lang(), Exam::Jlpt.foundation_code()),
+            ("ja", "foundation_ja")
+        );
+        assert_eq!(Exam::codes_for_lang("ja"), vec!["foundation_ja", "jlpt"]);
+        assert_eq!(Exam::codes_for_lang("zh"), vec!["foundation_zh", "hsk"]);
+        assert!(LANGS.contains(&"ja") && Exam::ALL.contains(&Exam::Jlpt));
+        assert!(ExamScope::Jlpt.matches(Exam::Jlpt) && !ExamScope::Both.matches(Exam::Jlpt));
+        assert!(!ExamScope::Jlpt.matches(Exam::Hsk));
+        let mut it: Item = serde_json::from_value(serde_json::json!({"id":"j","exam":"jlpt","skill":"reading","section":"v_yomi","level":1,"title":"t","questions":[],"jlpt_level":5})).unwrap();
+        assert_eq!(mastery_tag(&it, "detail"), "detail@n5");
+        assert_eq!(it.exam_level(), Some(5));
+        it.exam = Exam::Toeic;
+        assert_eq!(mastery_tag(&it, "detail"), "detail");
+    }
+
+    #[test]
+    fn ja_content_loads_and_validator_flags_bad_entries() {
+        use serde_json::json;
+        let dir = std::env::temp_dir().join(format!(
+            "ee_ja_{}_{}",
+            std::process::id(),
+            rand::random::<u64>()
+        ));
+        std::fs::create_dir_all(dir.join("ja")).unwrap();
+        let mcq = |extra: Value| {
+            let mut q = json!({"id":"q1","type":"mcq","prompt":"これは　なんですか。","options":["a","b","c","d"],"option_labels":["1","2","3","4"],"answer":"1","explanation_vi":"x"});
+            for (k, v) in extra.as_object().unwrap() {
+                q[k] = v.clone();
+            }
+            q
+        };
+        let item = |id: &str, section: &str, q: Value| json!({"id":id,"exam":"jlpt","skill":"reading","section":section,"jlpt_level":5,"level":1,"status":"reviewed","title":"t","questions":[q]});
+        let items = json!({"items":[
+            item("ok", "v_yomi", mcq(json!({}))),
+            item("bad-labels", "v_yomi", mcq(json!({"option_labels":["A","B","C","D"]}))),
+            item("bad-ruby", "v_yomi", mcq(json!({"prompt":"本です。","prompt_furigana":"{本|hon}です。"}))),
+            item("bad-star", "g_kumitate", mcq(json!({"prompt":"＿＿ ＿＿ ＿★＿ ＿＿","star_order":"2413","answer":"2"}))),
+            item("bad-section", "part5", mcq(json!({}))),
+        ]});
+        std::fs::write(dir.join("ja/items.json"), items.to_string()).unwrap();
+        let course = json!({
+            "courses":[{"id":"c","slug":"c","title":"C","goal":"g","description":"d","order":1,"lang":"ja"}],
+            "course_lessons":[{"id":"l","course_id":"c","title":"L","subtitle":"","emoji":"","image_url":null,"order":1}],
+            "course_words":[
+                {"id":"ja:食べる:たべる","lesson_id":"l","term":"食べる","meaning_vi":"ăn","image_url":null,"ja":{"kana":"たべる","hanviet":"thực","jlpt":5,"pos":["v1"],"status":"draft","examples":[{"ja":"パンを食べます。","furigana":"パンを{食|た}べます。","vi":"Ăn bánh mì."}]}},
+                {"id":"ja:水:みず","lesson_id":"l","term":"水","meaning_vi":"nước","image_url":null,"ja":{"kana":"みず","hanviet":"thủy","jlpt":5,"pos":["n"],"status":"reviewed","examples":[{"ja":"水を飲みます。","furigana":"{水|すい}を{飲|の}みます。","vi":"Uống nước."}]}},
+                {"id":"ja:x:エックス","lesson_id":"l","term":"x","meaning_vi":"x","image_url":null,"ja":{"kana":"エックス","jlpt":0,"pos":["zz"],"status":"draft"}},
+                {"id":"jak:食","lesson_id":"l","term":"食","meaning_vi":"thực — ăn","image_url":null,"ja":{"kind":"kanji","jlpt":5}}
+            ],
+            "ja_kanji":[
+                {"char":"食","jlpt":5,"strokes":9,"radical":184,"on":["ショク"],"kun":["た.べる"],"hanviet":"thực","meaning_vi":"ăn","status":"reviewed"},
+                {"char":"水","jlpt":5,"strokes":4,"radical":85,"on":["すい"],"kun":["みず"],"status":"reviewed"}
+            ]
+        });
+        std::fs::write(dir.join("ja/course.json"), course.to_string()).unwrap();
+        // A JLPT item outside content/ja/ loads but is reported as misplaced.
+        std::fs::write(
+            dir.join("misplaced.json"),
+            json!({"items":[item("out", "v_yomi", mcq(json!({})))]}).to_string(),
+        )
+        .unwrap();
+        let (lib, report) = Library::load(&dir);
+        std::fs::remove_dir_all(&dir).ok();
+        let has = |needle: &str| report.errors.iter().any(|e| e.contains(needle));
+        assert!(
+            has("bad-labels: q1: option_labels phải là 1–4"),
+            "{:?}",
+            report.errors
+        );
+        assert!(has("bad-ruby: q1.prompt: furigana phần đọc"));
+        assert!(has("bad-star: q1: answer phải là mảnh nằm ở ★"));
+        assert!(has("bad-section: section 'part5' không hợp lệ"));
+        assert!(has("ja:x:エックス: từ JLPT cần id"));
+        assert!(has("kanji '水'"));
+        assert_eq!(report.errors.len(), 7, "{:?}", report.errors);
+        // Draft words are counted by `validate`, not warned; a wrong example reading warns.
+        assert_eq!(
+            report.warnings,
+            vec![
+                "misplaced.json: nội dung tiếng Nhật phải nằm trong content/ja/ và ngược lại"
+                    .to_string(),
+                "ja:水:みず: cách đọc trong ví dụ lệch ja.kana".to_string(),
+            ]
+        );
+        assert!(lib.item("ok").is_some() && lib.item("out").is_some());
+        assert_eq!(lib.ja_kanji.len(), 2);
+        assert_eq!(
+            lib.course_word_lang(lib.course_word("jak:食").unwrap()),
+            "ja"
+        );
     }
 }

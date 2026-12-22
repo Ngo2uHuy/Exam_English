@@ -1,0 +1,55 @@
+# Bản chép Waller còn dòng lỗi (cặp từ-cách đọc chéo, biến thể cũ, đuôi する). Dòng:
+#   drop|từ|kana|lý do         bỏ hẳn dòng này
+#   fix|từ|kana|từ mới|kana mới|lý do
+#   add|cấp|từ|kana|lý do        thêm dòng (khi một dòng gốc gộp hai cách đọc)
+drop|じゃ|じゃあ|cặp chéo, giữ じゃ và じゃあ riêng
+drop|じゃあ|じゃ|cặp chéo
+drop|そうして|そして|cặp chéo, giữ そうして và そして riêng
+drop|そして|そうして|cặp chéo
+drop|キロ|キログラム|cặp chéo, giữ キロ, キログラム, キロメートル riêng
+drop|キログラム|キロ|cặp chéo
+drop|キロ|キロメートル|cặp chéo
+drop|キロメートル|キロ|cặp chéo
+drop|いい|よい|cặp chéo, giữ いい và よい riêng
+drop|よい|いい|cặp chéo
+drop|より|ほう|cặp chéo, giữ より và ほう riêng
+drop|ほう|より|cặp chéo
+drop|伯父|おじいさん|kana sai (伯父 là おじさん)
+drop|叔父|おじいさん|kana sai (叔父 là おじさん)
+drop|河|かわ|biến thể của 川
+drop|円い|まるい|biến thể của 丸い
+drop|ラジオカセット|ラジオカセット|trùng ラジカセ
+drop|けれど|けれども|cặp chéo, giữ けれど và けれども riêng
+drop|けれども|けれど|cặp chéo
+drop|コンピュータ|コンピュータ|trùng コンピューター
+drop|コンピュータ|コンピューター|trùng
+drop|コンピューター|コンピュータ|trùng
+drop|リポート|リポート|biến thể của レポート
+drop|レポート|リポート|biến thể
+drop|リポート|レポート|biến thể
+drop|やはり|やっぱり|cặp chéo, giữ やはり và やっぱり riêng
+drop|やっぱり|やはり|cặp chéo
+drop|堅|かたい|giữ 固い làm đại diện
+drop|硬|かたい|giữ 固い làm đại diện
+drop|お・金持ち|おかねもち|trùng 金持ち
+fix|明い|あかるい|明るい|あかるい|viết đúng okurigana
+fix|終る|おわる|終わる|おわる|viết đúng okurigana
+fix|曲る|まがる|曲がる|まがる|viết đúng okurigana
+fix|見る 観る|みる|見る|みる|bản chép ghép hai chữ
+fix|誰|だれか|誰か|だれか|ghi đủ từ
+fix|掃除|そうじする|掃除|そうじ|bỏ đuôi する
+fix|勉強|べんきょうする|勉強|べんきょう|bỏ đuôi する
+fix|練習|れんしゅうする|練習|れんしゅう|bỏ đuôi する
+fix|散歩|さんぽする|散歩|さんぽ|bỏ đuôi する
+fix|コピーする|コピーする|コピー|コピー|bỏ đuôi する
+fix|集る|あつまる|集まる|あつまる|viết đúng okurigana
+fix|上る|あがる|上がる|あがる|viết đúng okurigana
+fix|落る|おちる|落ちる|おちる|viết đúng okurigana
+fix|決る|きまる|決まる|きまる|viết đúng okurigana
+fix|起す|おこす|起こす|おこす|viết đúng okurigana
+fix|落す|おとす|落とす|おとす|viết đúng okurigana
+fix|楽む|たのしむ|楽しむ|たのしむ|viết đúng okurigana
+fix|お・金持ち|かねもち|金持ち|かねもち|bỏ dấu chấm giữa
+fix|消しゴム|けしゴム|消しゴム|けしごむ|chuẩn hóa kana
+fix|十|じゅう とお|十|じゅう|bản chép gộp hai cách đọc trong một dòng
+add|5|十|とお|tách từ dòng gộp ở trên

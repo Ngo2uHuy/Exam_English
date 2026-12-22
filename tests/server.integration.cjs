@@ -47,7 +47,7 @@ test('real picture assets require a session and picture descriptions stay hidden
 test('migration 002 to 014 preserves existing users and review schedules',async () => {
   const old=await startServer({legacyDatabase:true});
   try {
-    assert.equal(old.db.prepare('PRAGMA user_version').get().user_version,14);
+    assert.equal(old.db.prepare('PRAGMA user_version').get().user_version,16);
     assert.equal(old.db.prepare('SELECT display_name FROM users').get().display_name,'Existing learner');
     const card=old.db.prepare('SELECT context,due_at,entry_json,exam FROM review_cards').get();
     assert.equal(card.context,'existing context'); assert.equal(card.due_at,'2026-01-01');
@@ -64,7 +64,7 @@ test('real sessions, CSRF header, login/logout and migrated SQLite schema',async
   assert.equal((await anon.request('/me')).display_name,'Learner');
   await anon.request('/auth/logout','POST',{},204);
   await anon.request('/me','GET',undefined,401);
-  assert.equal(server.db.prepare('PRAGMA user_version').get().user_version,14);
+  assert.equal(server.db.prepare('PRAGMA user_version').get().user_version,16);
   assert.equal(server.db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');
   assert.deepEqual(server.db.prepare('PRAGMA foreign_key_check').all(),[]);
   const session = server.db.prepare('SELECT token_hash FROM sessions LIMIT 1').get();

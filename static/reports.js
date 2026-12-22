@@ -136,7 +136,7 @@ function rpMocks(data) {
   if (!list.length) return rpCard('Điểm thi thử & chẩn đoán',el('p','Chưa có bài thi thử hoặc chẩn đoán nào. Làm một bài chẩn đoán để biết điểm xuất phát.','empty'),button('Làm chẩn đoán đầu vào',() => navigate('tests'),true));
   const useScore = list.every(m => m.score != null);
   // HSK partial scores are on a 0-100 scale like accuracy.
-  const [lo,hi] = useScore ? ({toeic:[0,990],ielts:[0,9],hsk:[0,100]}[profile.exam] || [0,100]) : [0,100], value = m => useScore ? m.score : m.accuracy, target = useScore && profile.exam !== 'hsk' ? data.prediction?.target ?? profile.target : null;
+  const [lo,hi] = useScore ? ({toeic:[0,990],ielts:[0,9],hsk:[0,100]}[profile.exam] || [0,100]) : [0,100], value = m => useScore ? (profile.exam === 'hsk' && m.max > 100 ? Math.round(100 * m.score / m.max) : m.score) : m.accuracy, target = useScore && profile.exam !== 'hsk' ? data.prediction?.target ?? profile.target : null;
   const left = 40, top = 14, plot = 140, count = Math.max(list.length,2), width = Math.max(420,left + count * 56), step = (width - left) / count, height = top + plot + 24;
   const yOf = v => top + plot - plot * (v - lo) / (hi - lo), xOf = i => left + step / 2 + i * step;
   const chart = rpSvg('svg',{viewBox:`0 0 ${width} ${height}`,class:'rp-svg lines',role:'img','aria-label':`Điểm ${list.length} bài thi thử/chẩn đoán theo thời gian${target != null ? `, mục tiêu ${target}` : ''}`});
@@ -149,8 +149,9 @@ function rpMocks(data) {
   });
   if (width > 480) chart.style.minWidth = `${width}px`;
   const scroller = el('div',undefined,'scroll-x'); scroller.append(chart);
-  const rows = list.map(m => [rpDay(m.date),RP_KIND[m.kind] || m.kind,skillNames[m.skill] || 'Nghe + Đọc',`${m.correct}/${m.total}`,`${rpNum(m.accuracy)}%`,rpNum(m.score)]);
-  return rpCard('Điểm thi thử & chẩn đoán',el('p',useScore ? 'Đường nét đứt là điểm mục tiêu. Hình thoi là bài chẩn đoán.' : 'Chưa có điểm quy đổi cho các bài này nên biểu đồ hiện tỉ lệ đúng.','muted'),scroller,rpTable('Bài thi thử và chẩn đoán',['Ngày','Loại','Kỹ năng','Đúng/Tổng','Chính xác','Điểm quy đổi'],rows));
+  const hasPass = list.some(m => m.passed != null);
+  const rows = list.map(m => [rpDay(m.date),RP_KIND[m.kind] || m.kind,skillNames[m.skill] || 'Nghe + Đọc',`${m.correct}/${m.total}`,`${rpNum(m.accuracy)}%`,m.max ? `${rpNum(m.score)}/${m.max}` : rpNum(m.score),...(hasPass ? [m.passed == null ? '—' : m.passed ? 'Đạt' : 'Chưa đạt'] : [])]);
+  return rpCard('Điểm thi thử & chẩn đoán',el('p',useScore ? 'Đường nét đứt là điểm mục tiêu. Hình thoi là bài chẩn đoán.' : 'Chưa có điểm quy đổi cho các bài này nên biểu đồ hiện tỉ lệ đúng.','muted'),scroller,rpTable('Bài thi thử và chẩn đoán',['Ngày','Loại','Kỹ năng','Đúng/Tổng','Chính xác','Điểm quy đổi',...(hasPass ? ['Kết quả'] : [])],rows));
 }
 
 function rpSkillTable(skills) {
@@ -182,10 +183,31 @@ function rpWeakness(weak) {
     box.append(section);
   };
   group('Gợi ý hành động',(weak.actions || []).map(a => [`${a.title_vi} — ${a.reason_vi}`,{page:a.page,params:a.params},'Bắt đầu']));
-  group('Dạng câu hay sai',(weak.question_types || []).map(t => [`${t.section_vi} · ${t.skill_tag}: đúng ${t.accuracy == null ? '—' : `${Math.round(t.accuracy)}%`} (sai ${t.wrong}/${t.questions} câu)`,t.action,'Luyện dạng này']));
+  group('Dạng câu hay sai',(weak.question_types || []).map(t => [`${t.section_vi} · ${tagLabel(t.skill_tag)}: đúng ${t.accuracy == null ? '—' : `${Math.round(t.accuracy)}%`} (sai ${t.wrong}/${t.questions} câu)`,t.action,'Luyện dạng này']));
   group('Lỗi ngữ pháp thường gặp',(weak.grammar || []).map(g => [`${g.label_vi}: ${g.count} lần`,g.action,'Ôn ngữ pháp']));
   group('Từ hay quên',(weak.words || []).map(w => [`${w.word} — ${w.meaning_vi} (quên ${w.lapses} lần)`,w.action,'Ôn từ']));
   if (weak.errors_due) group('Sổ lỗi sai',[[`${weak.errors_due} câu sai đã đến hạn ôn lại`,{page:'errors',params:{}},'Mở sổ lỗi']]);
+  return box;
+}
+
+// Pooled study time split by language (study clock); streak and daily goal stay shared.
+function rpLangTime(byLang) {
+  const rows = (byLang || []).filter(l => l.minutes > 0);
+  if (rows.length < 2) return null;
+  const box = rpCard('Thời gian theo ngôn ngữ');
+  for (const l of rows) { const row = el('div',undefined,'rm-goal'), bar = el('progress',undefined,'goal-bar'); bar.max = 100; bar.value = l.pct || 0; bar.setAttribute('aria-label',`${l.label_vi}: ${l.minutes} phút`); row.append(el('span',l.label_vi),el('small',`${l.minutes} phút · ${rpNum(l.pct)}%`,'muted'),bar); box.append(row); }
+  box.append(el('small','Chuỗi ngày học và mục tiêu phút/ngày tính chung cho mọi ngôn ngữ.','muted'));
+  return box;
+}
+
+function rpCoverage(cov) {
+  const box = rpCard(`Độ phủ từ vựng tới ${profile.exam === 'jlpt' ? `N${cov.target_level}` : `HSK ${cov.target_level}`}`), t = cov.to_target;
+  box.append(el('p',`Đã học ${t.learned}/${t.total} từ (${rpNum(t.learned_pct)}%) · đã thuộc ${t.mastered} (${rpNum(t.mastered_pct)}%) · còn ${t.missing} từ chưa học.`));
+  for (const l of cov.levels) {
+    const row = el('div',undefined,'rm-goal'), bar = el('progress',undefined,'goal-bar'); bar.max = Math.max(1,l.total); bar.value = l.learned; bar.setAttribute('aria-label',`${l.label_vi}: đã học ${l.learned}/${l.total}`);
+    row.append(el('span',`${l.label_vi}${l.in_target ? '' : ' (ngoài mục tiêu)'}`),el('small',`học ${l.learned}/${l.total} · thuộc ${l.mastered}`,'muted'),bar); box.append(row);
+  }
+  box.append(rpTable('Độ phủ từ theo cấp',['Cấp','Tổng (kho)','Đã học','Đã thuộc','Đại cương 2025'],cov.levels.map(l => [l.label_vi,l.total,`${l.learned} (${rpNum(l.learned_pct)}%)`,`${l.mastered} (${rpNum(l.mastered_pct)}%)`,l.syllabus_words])),el('small',cov.note_vi,'muted'));
   return box;
 }
 
@@ -233,7 +255,11 @@ async function rpOverview(body) {
   const card = kpi('Điểm dự đoán',pred.value == null ? 'Chưa đủ dữ liệu' : rpNum(pred.value),pred.value == null ? pred.note_vi : `Mục tiêu ${rpNum(pred.target)}${pred.gap > 0 ? ` · còn thiếu ${rpNum(pred.gap)}` : ' · đã đạt'}`);
   card.append(el('span',`Độ tin cậy ${pred.confidence_vi?.toLowerCase() || ''} · ${typeof pred.samples === 'object' ? Object.values(pred.samples).reduce((sum,n) => sum + n,0) : pred.samples} mẫu`,`badge confidence ${pred.confidence || ''}`));
   if (pred.missing?.length) card.append(el('small',`Thiếu dữ liệu: ${pred.missing.map(s => RP_SKILLS[s] || s).join(', ')}`,'muted'));
-  out.push(kpis,el('p',pred.note_vi || '','muted'),rpHeatmap(data.heatmap),rpMinutes(t),rpTrend(data.skills),rpMocks(data),rpSkillTable(data.skills),rpWeakness(data.weaknesses));
+  if (pred.parts?.length) card.append(el('small',pred.parts.map(p => `${p.label_vi} ${rpNum(p.value)}/100`).join(' · '),'muted'));
+  out.push(kpis,el('p',pred.note_vi || '','muted'));
+  if (data.vocab_coverage) out.push(rpCoverage(data.vocab_coverage));
+  const langTime = rpLangTime(t.by_lang); if (langTime) out.push(langTime);
+  out.push(rpHeatmap(data.heatmap),rpMinutes(t),rpTrend(data.skills),rpMocks(data),rpSkillTable(data.skills),rpWeakness(data.weaknesses));
   body.replaceChildren(...out);
 }
 
@@ -262,6 +288,7 @@ async function rpWeek(body, week) {
   kpi('Bài Viết/Nói',String(totals.submissions),totals.avg_band != null ? `Band tham khảo ${rpNum(totals.avg_band)}` : '',rpDelta(delta.submissions,'bài'));
   kpi('Chuỗi ngày học',`${data.streak} ngày`);
   out.push(head,kpis);
+  const weekLang = rpLangTime(data.time_by_lang); if (weekLang) out.push(weekLang);
   const ach = rpCard('Thành tích trong tuần');
   if (data.achievements.length) { const list = el('ul'); for (const text of data.achievements) list.append(el('li',text)); ach.append(list); }
   else ach.append(el('p','Tuần này chưa có thành tích nổi bật. Học đều đặn vài ngày là có ngay!','empty'));

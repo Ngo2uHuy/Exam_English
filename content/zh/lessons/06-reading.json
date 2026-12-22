@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-zh-reading-hsk1-3",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": null,
+      "title": "Đọc HSK1–3: ghép câu, điền từ, đọc hiểu",
+      "level_min": 1,
+      "order": 6,
+      "body_md": "## Mục tiêu\nLàm nhanh và chính xác các dạng Đọc ở HSK1–3 bằng cách nhìn cấu trúc câu và từ khóa, thay vì dịch từng chữ. Thời gian của phần Đọc theo số liệu hiện có: HSK1 khoảng 20 phút, HSK2 khoảng 25 phút, HSK3 khoảng 30 phút ◐, nên bạn chỉ có khoảng một phút cho mỗi câu.\n\n## Các dạng câu (tên theo ứng dụng)\n| Dạng | Cấp | Nội dung |\n|---|---|---|\n| Câu với tranh | 1–2 | Chọn tranh hoặc câu phù hợp |\n| Ghép câu | 1–3 | Ghép câu hỏi với câu trả lời, hoặc hai câu liền nhau |\n| Chọn từ điền chỗ trống | 1–3 | Chọn từ cho trước điền vào câu hoặc đoạn |\n| Đọc hiểu | 1–3 | Đọc đoạn ngắn rồi chọn đáp án |\nPhân bố số câu từng dạng của mỗi cấp ◐ cần kiểm chứng trên đề mẫu chính thức.\n\n## Ghép câu\n1. Nhìn **từ nghi vấn** của câu hỏi để đoán loại câu trả lời:\n   - 谁 → người; 什么 → vật, việc; 几点, 什么时候 → thời gian.\n   - 在哪儿, 去哪儿 → nơi chốn; 多少钱, 几个 → số lượng, tiền.\n   - 为什么 → lý do (thường có 因为, 因此 hay một mệnh đề giải thích).\n   - 怎么样 → nhận xét, cảm giác; 吗 → thường trả lời bằng 是/不是, 对/不对, 有/没有.\n2. Câu trả lời thường **lặp lại hoặc thay thế** một từ của câu hỏi: 你喜欢什么？ - 我喜欢苹果。\n3. Ghép những câu chắc chắn trước, câu còn lại loại trừ. Nếu số phương án nhiều hơn số câu thì sẽ có phương án thừa; đừng ép dùng hết.\n\n## Chọn từ điền chỗ trống\n1. Đọc cả câu, xác định chỗ trống cần **từ loại** gì:\n   - Trước danh từ: lượng từ (一**个**人, 三**本**书) hoặc tính từ.\n   - Trước tính từ: 很, 太, 非常, 特别.\n   - Trước động từ: 不, 没, 也, 都, 已经, 正在, 可能, 会, 想.\n   - Sau động từ có bổ ngữ: 得 (跑得很快), hoặc 了, 过.\n2. Với 的, 地, 得: 的 nối trước danh từ (我的书), 地 nối trước động từ (认真地学习), 得 nối sau động từ (说得很好).\n3. Nếu hai từ cùng từ loại thì dựa vào nghĩa cả câu.\n4. Thử đọc cả câu với từ đã chọn; câu thấy \"trơn\" và có nghĩa mới là đáp án.\n\n## Đọc hiểu\n1. Đọc **câu hỏi trước**, gạch từ khóa, rồi mới đọc đoạn.\n2. Tìm trong đoạn câu có từ khóa; đáp án thường là phần **diễn đạt lại** của câu đó, không phải sao chép nguyên văn.\n3. Cẩn thận với **bẫy**:\n   - đáp án có từ trong đoạn nhưng gán sai người hoặc thời gian;\n   - phủ định (不, 没, 别), và ý đối lập sau 但是, 可是;\n   - phép tính đơn giản về thời gian hoặc số lượng.\n4. Câu hỏi ý chính: đọc câu đầu và câu cuối của đoạn.\n\n## Quản lý thời gian\n- Đặt mốc: HSK1 khoảng 1 phút một câu; chỗ nào không chắc thì đánh dấu, chọn tạm rồi làm tiếp.\n- Đừng bỏ trống câu nào, trừ khi quy định chấm điểm ghi khác (cần kiểm chứng ❓).\n- Dành 2 đến 3 phút cuối kiểm lại câu đã đánh dấu.\n\n## Luyện tập\n1. Dùng bài đọc mở rộng của ứng dụng: đọc một đoạn mỗi ngày, ghi lại 3 từ mới, trả lời câu hỏi, kiểm tra bản dịch sau khi xong.\n2. Làm sổ \"bẫy đã gặp\": ghi mỗi lần chọn sai và lý do (bỏ sót phủ định, nhầm người, nhầm thời gian)."
+    }
+  ]
+}

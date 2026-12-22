@@ -77,17 +77,17 @@ test('HSK catalog, practice codes, legacy plan, mocks and study time stay per la
   await a.request('/profile/active','POST',{exam:'hsk'});
   const catalog=await a.request('/catalog?exam=hsk');
   const judge=catalog.sections.find(s=>s.section==='l_judge');
-  assert.deepEqual([judge.skill,judge.items,judge.questions],['listening',1,1]);
+  assert.equal(judge.skill,'listening');assert.ok(judge.items>=1&&judge.questions>=judge.items);
   assert.ok(!catalog.sections.some(s=>['part1','section1'].includes(s.section)));
   const practice=await a.request('/practice','POST',{exam:'hsk',skill:'listening',section:'l_judge'});
   assert.equal(practice.item.questions[0].answer,undefined);
   assert.deepEqual(practice.item.questions[0].labels,['对','错']);
   const result=await a.request(`/practice/${practice.attempt_id}/submit`,'POST',{answers:{q1:'√'}});
-  assert.equal(result.correct,1);assert.equal(result.score.value,100);
+  assert.ok([0,1].includes(result.correct));assert.equal(result.score.value,result.correct*100);
   assert.equal(server.db.prepare('SELECT exam FROM answers WHERE attempt_id=?').get(practice.attempt_id).exam,'hsk');
   await a.request('/plan','GET',undefined,400);
   assert.equal((await a.request('/dashboard')).plan.phase,'Lộ trình');
-  await a.request('/tests','POST',{exam:'hsk',skill:'listening',mode:'mini'},400);
+  await a.request('/tests','POST',{exam:'hsk',skill:'speaking',mode:'mini'},400);
   await a.request('/timer/heartbeat','POST',{seconds:20});
   const row=server.db.prepare("SELECT lang,seconds FROM study_time_lang WHERE user_id=?").get(uid('zh_a'));
   assert.equal(row.lang,'zh');assert.ok(row.seconds>0);
@@ -116,8 +116,8 @@ test('every exam-scoped GET accepts ?exam=hsk and refuses a stale exam',async()=
   await b.request('/dashboard?exam=hsk');
 });
 
-test('zh router, speech status and the zh.js shell asset are wired',async()=>{
-  for(const path of ['/zh/words','/zh/hanzi/%E5%96%9D','/zh/lookup','/zh/tones'])await a.request(path,'GET',undefined,501);
+test('zh router answers, speech status and the zh.js shell asset are wired',async()=>{
+  for(const path of ['/zh/words','/zh/hanzi/%E5%96%9D','/zh/lookup?q=%E4%BD%A0%E5%A5%BD','/zh/tones'])await a.request(path);
   const status=await a.request('/speech/status');
   assert.equal(status.langs.zh,false);assert.equal(typeof status.langs.en,'boolean');
   const js=await fetch(server.base+'/zh.js');

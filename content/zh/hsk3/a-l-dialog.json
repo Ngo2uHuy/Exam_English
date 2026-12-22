@@ -1,0 +1,504 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-a-l-dialog-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 电影时间",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "电影几点开始？",
+          "pinyin": "Diànyǐng jǐ diǎn kāishǐ?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "七点半。你快一点儿，我们已经晚了。",
+          "pinyin": "Qī diǎn bàn. Nǐ kuài yìdiǎnr, wǒmen yǐjīng wǎn le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "电影几点开始？",
+          "prompt_pinyin": "Diànyǐng jǐ diǎn kāishǐ?",
+          "options": [
+            "七点",
+            "七点半",
+            "八点半"
+          ],
+          "options_pinyin": [
+            "qī diǎn",
+            "qī diǎn bàn",
+            "bā diǎn bàn"
+          ],
+          "answer": "B",
+          "explanation_vi": "男的说电影七点半开始。",
+          "evidence": "七点半",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-dialog-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 买衣服",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "这件衣服多少钱？",
+          "pinyin": "Zhè jiàn yīfu duōshao qián?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "一百二十块，不过今天便宜二十块。",
+          "pinyin": "Yì bǎi èr shí kuài, bú guò jīntiān piányi èr shí kuài."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "这件衣服今天多少钱？",
+          "prompt_pinyin": "Zhè jiàn yīfu jīntiān duōshao qián?",
+          "options": [
+            "一百二十块",
+            "一百四十块",
+            "一百块"
+          ],
+          "options_pinyin": [
+            "yì bǎi èr shí kuài",
+            "yì bǎi sì shí kuài",
+            "yì bǎi kuài"
+          ],
+          "answer": "C",
+          "explanation_vi": "原价一百二十块，今天便宜二十块，所以是一百块。",
+          "evidence": "一百二十块，不过今天便宜二十块",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-dialog-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 没上班",
+      "topic": "health",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你怎么没有来上班？",
+          "pinyin": "Nǐ zěnme méiyǒu lái shàngbān?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我昨天发烧了，今天还有点儿不舒服。",
+          "pinyin": "Wǒ zuótiān fāshāo le, jīntiān hái yǒudiǎnr bù shūfu."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的怎么了？",
+          "prompt_pinyin": "Nǚ de zěnme le?",
+          "options": [
+            "她生病了",
+            "她忘记了时间",
+            "她要去旅游"
+          ],
+          "options_pinyin": [
+            "tā shēngbìng le",
+            "tā wàngjì le shíjiān",
+            "tā yào qù lǚyóu"
+          ],
+          "answer": "A",
+          "explanation_vi": "女的说发烧、不舒服，说明她生病了。",
+          "evidence": "我昨天发烧了，今天还有点儿不舒服",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-dialog-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 在哪儿",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你在哪儿？我在你家门口。",
+          "pinyin": "Nǐ zài nǎr? Wǒ zài nǐ jiā ménkǒu."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我在图书馆，你等我一会儿，我马上回去。",
+          "pinyin": "Wǒ zài túshūguǎn, nǐ děng wǒ yíhuìr, wǒ mǎshàng huíqù."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的现在在哪儿？",
+          "prompt_pinyin": "Nǚ de xiànzài zài nǎr?",
+          "options": [
+            "在家里",
+            "在学校门口",
+            "在图书馆"
+          ],
+          "options_pinyin": [
+            "zài jiā lǐ",
+            "zài xuéxiào ménkǒu",
+            "zài túshūguǎn"
+          ],
+          "answer": "C",
+          "explanation_vi": "女的说“我在图书馆”。",
+          "evidence": "我在图书馆",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-dialog-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 周末",
+      "topic": "hobby",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你周末喜欢做什么？",
+          "pinyin": "Nǐ zhōumò xǐhuan zuò shénme?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我喜欢在家看书，有时候也去游泳。",
+          "pinyin": "Wǒ xǐhuan zài jiā kàn shū, yǒu shíhou yě qù yóuyǒng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的周末常常做什么？",
+          "prompt_pinyin": "Nán de zhōumò chángcháng zuò shénme?",
+          "options": [
+            "在家看书",
+            "去跑步",
+            "去看电影"
+          ],
+          "options_pinyin": [
+            "zài jiā kàn shū",
+            "qù pǎobù",
+            "qù kàn diànyǐng"
+          ],
+          "answer": "A",
+          "explanation_vi": "男的说喜欢在家看书，游泳只是“有时候”。",
+          "evidence": "我喜欢在家看书",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-dialog-6",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 谁高",
+      "topic": "family",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你和你姐姐谁高？",
+          "pinyin": "Nǐ hé nǐ jiějie shéi gāo?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我比她高一点儿。",
+          "pinyin": "Wǒ bǐ tā gāo yìdiǎnr."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "谁比较高？",
+          "prompt_pinyin": "Shéi bǐjiào gāo?",
+          "options": [
+            "女的",
+            "姐姐",
+            "一样高"
+          ],
+          "options_pinyin": [
+            "nǚ de",
+            "jiějie",
+            "yíyàng gāo"
+          ],
+          "answer": "A",
+          "explanation_vi": "女的说“我比她高一点儿”，所以女的更高。",
+          "evidence": "我比她高一点儿",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-dialog-7",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 别喝咖啡",
+      "topic": "health",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我最近总是睡不好。",
+          "pinyin": "Wǒ zuìjìn zǒngshì shuì bù hǎo."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "晚上别喝咖啡，早点睡觉。",
+          "pinyin": "Wǎnshang bié hē kāfēi, zǎo diǎn shuìjiào."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的让女的怎么做？",
+          "prompt_pinyin": "Nán de ràng nǚ de zěnme zuò?",
+          "options": [
+            "多喝水",
+            "晚上别喝咖啡",
+            "早上去跑步"
+          ],
+          "options_pinyin": [
+            "duō hē shuǐ",
+            "wǎnshang bié hē kāfēi",
+            "zǎoshang qù pǎobù"
+          ],
+          "answer": "B",
+          "explanation_vi": "男的建议她晚上别喝咖啡，早点睡觉。",
+          "evidence": "晚上别喝咖啡，早点睡觉",
+          "skill_tag": "purpose"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-dialog-8",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 怎么去",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我们坐地铁去，还是坐出租车去？",
+          "pinyin": "Wǒmen zuò dìtiě qù, háishi zuò chūzūchē qù?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "坐地铁吧，下班的时候路上车太多了。",
+          "pinyin": "Zuò dìtiě ba, xiàbān de shíhou lùshang chē tài duō le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们为什么坐地铁？",
+          "prompt_pinyin": "Tāmen wèishénme zuò dìtiě?",
+          "options": [
+            "地铁便宜一点儿",
+            "路上车太多",
+            "出租车坏了"
+          ],
+          "options_pinyin": [
+            "dìtiě piányi yìdiǎnr",
+            "lùshang chē tài duō",
+            "chūzūchē huài le"
+          ],
+          "answer": "B",
+          "explanation_vi": "男的说下班时路上车太多，所以选地铁。",
+          "evidence": "下班的时候路上车太多了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-dialog-9",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 爷爷",
+      "topic": "family",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "这张照片里的人是谁？",
+          "pinyin": "Zhè zhāng zhàopiàn lǐ de rén shì shéi?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "是我爷爷，他今年八十岁了，身体很好。",
+          "pinyin": "Shì wǒ yéye, tā jīnnián bā shí suì le, shēntǐ hěn hǎo."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "照片里的人是谁？",
+          "prompt_pinyin": "Zhàopiàn lǐ de rén shì shéi?",
+          "options": [
+            "男的的老师",
+            "女的的朋友",
+            "女的的爷爷"
+          ],
+          "options_pinyin": [
+            "nán de de lǎoshī",
+            "nǚ de de péngyou",
+            "nǚ de de yéye"
+          ],
+          "answer": "C",
+          "explanation_vi": "女的说照片里的人是她的爷爷。",
+          "evidence": "是我爷爷",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-dialog-10",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 明天天气",
+      "topic": "weather",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "明天天气怎么样？",
+          "pinyin": "Míngtiān tiānqì zěnmeyàng?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "听说有雨，你别忘了带伞。",
+          "pinyin": "Tīngshuō yǒu yǔ, nǐ bié wàng le dài sǎn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "明天天气怎么样？",
+          "prompt_pinyin": "Míngtiān tiānqì zěnmeyàng?",
+          "options": [
+            "很热",
+            "有风",
+            "有雨"
+          ],
+          "options_pinyin": [
+            "hěn rè",
+            "yǒu fēng",
+            "yǒu yǔ"
+          ],
+          "answer": "C",
+          "explanation_vi": "男的说听说明天有雨，让她带伞。",
+          "evidence": "听说有雨",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

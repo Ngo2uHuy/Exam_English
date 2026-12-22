@@ -1,0 +1,169 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s1-w-component-1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_component",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Chọn bộ phận chữ: 吗",
+      "topic": "characters",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（　）＋马＝吗",
+          "prompt_pinyin": "( ) + mǎ = ma",
+          "options": [
+            "女",
+            "口",
+            "手"
+          ],
+          "options_pinyin": [
+            "nǚ",
+            "kǒu",
+            "shǒu"
+          ],
+          "answer": "B",
+          "explanation_vi": "Chữ 吗 gồm bộ 口 (khẩu) bên trái và 马 bên phải.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-w-component-2",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_component",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Chọn bộ phận chữ: 明",
+      "topic": "characters",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "日＋（　）＝明",
+          "prompt_pinyin": "rì + ( ) = míng",
+          "options": [
+            "大",
+            "小",
+            "月"
+          ],
+          "options_pinyin": [
+            "dà",
+            "xiǎo",
+            "yuè"
+          ],
+          "answer": "C",
+          "explanation_vi": "Chữ 明 gồm 日 (mặt trời) và 月 (mặt trăng).",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-w-component-3",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_component",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Chọn bộ phận chữ: 起",
+      "topic": "characters",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（　）＋己＝起",
+          "prompt_pinyin": "( ) + jǐ = qǐ",
+          "options": [
+            "走",
+            "足",
+            "口"
+          ],
+          "options_pinyin": [
+            "zǒu",
+            "zú",
+            "kǒu"
+          ],
+          "answer": "A",
+          "explanation_vi": "Chữ 起 gồm 走 (bộ tẩu) và 己.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-w-component-4",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_component",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Chọn bộ phận chữ: 玩",
+      "topic": "characters",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "王＋（　）＝玩",
+          "prompt_pinyin": "wáng + ( ) = wán",
+          "options": [
+            "己",
+            "元",
+            "大"
+          ],
+          "options_pinyin": [
+            "jǐ",
+            "yuán",
+            "dà"
+          ],
+          "answer": "B",
+          "explanation_vi": "Chữ 玩 gồm 王 (bộ ngọc) và 元.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-w-component-5",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_component",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Chọn bộ phận chữ: 跑",
+      "topic": "characters",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "足＋（　）＝跑",
+          "prompt_pinyin": "zú + ( ) = pǎo",
+          "options": [
+            "包",
+            "马",
+            "门"
+          ],
+          "options_pinyin": [
+            "bāo",
+            "mǎ",
+            "mén"
+          ],
+          "answer": "A",
+          "explanation_vi": "Chữ 跑 gồm 足 (bộ túc, liên quan đến chân) và 包.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    }
+  ]
+}

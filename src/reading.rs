@@ -2916,14 +2916,21 @@ async fn card_add(
         save_cards(&mut c, u, &found.base, &context, None, None, None)?;
     } else {
         // Course words have no entry in the library, so the card carries its own copy tied to one exam.
+        // Reading words are English: never tie them to HSK, even while Chinese is the active
+        // profile; fall back to the learner's most recent English profile.
         let exam = match i.exam.as_deref() {
-            Some(e) => Exam::parse(e),
-            None => c
-                .query_row("SELECT exam FROM profiles WHERE user_id=?1", [u], |r| {
-                    r.get::<_, String>(0)
-                })
-                .optional()?
-                .and_then(|e| Exam::parse(&e)),
+            Some(e) => Exam::parse(e).filter(|e| e.lang() == "en"),
+            None => match crate::api::active_exam(&c, u)?.filter(|e| e.lang() == "en") {
+                Some(e) => Some(e),
+                None => c
+                    .query_row(
+                        "SELECT exam FROM exam_profiles WHERE user_id=?1 AND exam IN ('toeic','ielts') ORDER BY updated_at DESC LIMIT 1",
+                        [u],
+                        |r| r.get::<_, String>(0),
+                    )
+                    .optional()?
+                    .and_then(|e| Exam::parse(&e)),
+            },
         }
         .ok_or_else(|| ApiError::bad_request("Chọn kỳ thi (toeic hoặc ielts) để lưu từ này"))?;
         let context = if sentence.is_empty() {

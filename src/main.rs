@@ -1,11 +1,13 @@
 mod ai;
 mod api;
 mod auth;
+mod cjk;
 mod config;
 mod content;
 mod courses;
 mod db;
 mod grammar;
+mod ja;
 mod learning;
 mod production;
 mod reading;
@@ -101,6 +103,34 @@ async fn run() -> anyhow::Result<()> {
             zh_words.len(),
             zh_words.iter().filter(|z| z.status == "draft").count(),
             library.zh_chars.len()
+        );
+        let ja_blocks: Vec<_> = library
+            .course_words
+            .iter()
+            .filter_map(|w| w.ja.as_ref())
+            .collect();
+        let (ja_kanji_cards, ja_words): (Vec<&courses::JaWord>, Vec<&courses::JaWord>) =
+            ja_blocks.into_iter().partition(|j| j.is_kanji());
+        println!(
+            "Tiếng Nhật: {} từ JLPT ({} draft chưa rà soát); {} thẻ kanji; {} chữ trong bảng kanji ({} draft, thiếu {} chữ dùng trong từ N5–N3); {} item JLPT",
+            ja_words.len(),
+            ja_words
+                .iter()
+                .filter(|j| j.status.as_deref() == Some("draft"))
+                .count(),
+            ja_kanji_cards.len(),
+            library.ja_kanji.len(),
+            library
+                .ja_kanji
+                .iter()
+                .filter(|k| k.status == "draft")
+                .count(),
+            ja::validate::missing_kanji(&library).len(),
+            library
+                .items
+                .iter()
+                .filter(|i| i.exam == content::Exam::Jlpt)
+                .count()
         );
         for (section, count, questions) in library.stats() {
             println!("{section:<28} {count:>4} bài/từ   {questions:>4} câu");

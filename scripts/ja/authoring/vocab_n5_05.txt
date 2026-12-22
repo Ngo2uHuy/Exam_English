@@ -1,0 +1,130 @@
+5|どこ|どこ|pron|pron|ở đâu|{駅|えき}はどこですか。|Nhà ga ở đâu?|r
+5|所|ところ|place|n|nơi; chỗ|{静|しず}かな{所|ところ}に{住|す}みたいです。|Tôi muốn sống ở nơi yên tĩnh.|r
+5|年|とし|time|n|năm; tuổi|{年|とし}をとると{体|からだ}が{弱|よわ}くなります。|Khi lớn tuổi thì cơ thể yếu đi.|r
+5|図書館|としょかん|place|n|thư viện|{図書館|としょかん}は{静|しず}かです。|Thư viện yên tĩnh.|r
+5|どちら|どちら|pron|pron|đâu; cái nào; ai (lịch sự)|お{国|くに}はどちらですか。|Bạn là người nước nào?|r
+5|どっち|どっち|pron|pron|cái nào (thân mật)|どっちが{好|す}きですか。|Bạn thích cái nào hơn?|r
+5|とても|とても|adv|adv|rất|{今日|きょう}はとても{暑|あつ}いです。|Hôm nay rất nóng.|r
+5|どなた|どなた|pron|pron|ai (lịch sự)|どなたですか。|Xin hỏi ai đấy ạ?|r
+5|隣|となり|place|n|bên cạnh; hàng xóm|{私|わたし}の{隣|となり}に{座|すわ}ってください。|Xin hãy ngồi cạnh tôi.|r
+5|どの|どの|pron|pron|... nào|どの{本|ほん}が{好|す}きですか。|Bạn thích cuốn sách nào?|r
+5|飛ぶ|とぶ|vmove|v5|bay|{鳥|とり}が{空|そら}を{飛|と}んでいます。|Chim đang bay trên trời.|r
+5|止まる|とまる|vstate|v5|dừng (tự dừng)|{電車|でんしゃ}が{止|と}まりました。|Tàu điện đã dừng.|r|trans=i;pair=止める
+5|友達|ともだち|fam|n|bạn bè|{友達|ともだち}と{映画|えいが}を{見|み}ます。|Tôi xem phim với bạn.|r
+5|土曜日|どようび|time|n|thứ Bảy|{土曜日|どようび}は{休|やす}みです。|Thứ Bảy là ngày nghỉ.|r
+5|鳥|とり|nature|n|chim|{木|き}に{鳥|とり}がいます。|Có con chim trên cây.|r
+5|とり肉|とりにく|food|n|thịt gà|とり{肉|にく}を{焼|や}きます。|Tôi nướng thịt gà.|r|alt=鶏肉
+5|取る|とる|vdo|v5|lấy; cầm; nhận|{塩|しお}を{取|と}ってください。|Xin hãy lấy giúp tôi lọ muối.|r|trans=t
+5|撮る|とる|vdo|v5|chụp (ảnh); quay (phim)|ここで{写真|しゃしん}を{撮|と}ってもいいですか。|Tôi chụp ảnh ở đây được không?|r|trans=t
+5|どれ|どれ|pron|pron|cái nào|あなたのかばんはどれですか。|Cái cặp của bạn là cái nào?|r
+5|ナイフ|ナイフ|home|n|con dao|ナイフでパンを{切|き}ります。|Tôi cắt bánh mì bằng dao.|r|origin=en: knife
+5|中|なか|place|n|bên trong; giữa|かばんの{中|なか}に{本|ほん}があります。|Trong cặp có sách.|r
+5|長い|ながい|adji|adj-i|dài|{髪|かみ}が{長|なが}いです。|Tóc tôi dài.|r
+5|鳴く|なく|nature|v5|kêu (chim, thú)|{鳥|とり}が{鳴|な}いています。|Chim đang hót.|r
+5|無くす|なくす|vdo|v5|làm mất|{財布|さいふ}を{無|な}くしました。|Tôi đã làm mất ví.|r|alt=失くす,亡くす;usually_kana=1;trans=t
+5|なぜ|なぜ|pron|adv|tại sao|なぜ{学校|がっこう}を{休|やす}みましたか。|Tại sao bạn nghỉ học?|r|alt=何故
+5|夏|なつ|time|n|mùa hè|{夏|なつ}は{暑|あつ}いですが、{好|す}きです。|Mùa hè nóng nhưng tôi thích.|r
+5|夏休み|なつやすみ|school|n|kỳ nghỉ hè|{夏休|なつやす}みに{国|くに}へ{帰|かえ}ります。|Kỳ nghỉ hè tôi về nước.|r
+5|など|など|conj|prt|vân vân; chẳng hạn như|{本|ほん}やノートなどを{買|か}いました。|Tôi đã mua sách, vở, v.v.|r|alt=等
+5|七つ|ななつ|num|num|bảy cái; bảy tuổi|{子供|こども}は{七|なな}つです。|Đứa trẻ bảy tuổi.|r
+5|七日|なのか|time|n|ngày mùng 7; 7 ngày|{七日|なのか}に{会|あ}いましょう。|Chúng ta gặp nhau vào ngày mùng 7 nhé.|r
+5|名前|なまえ|school|n|tên|{名前|なまえ}を{書|か}いてください。|Xin hãy viết tên.|r
+5|習う|ならう|school|v5|học (từ ai đó)|{先生|せんせい}に{英語|えいご}を{習|なら}います。|Tôi học tiếng Anh với cô giáo.|r
+5|並ぶ|ならぶ|vstate|v5|xếp hàng; được xếp|{切符|きっぷ}を{買|か}うために{並|なら}びます。|Tôi xếp hàng để mua vé.|r|trans=i;pair=並べる
+5|並べる|ならべる|vdo|v1|xếp; bày|{本|ほん}を{机|つくえ}の{上|うえ}に{並|なら}べます。|Tôi xếp sách lên bàn.|r|trans=t;pair=並ぶ
+5|なる|なる|vstate|v5|trở thành; trở nên|{医者|いしゃ}になりたいです。|Tôi muốn trở thành bác sĩ.|r|alt=成る;usually_kana=1
+5|何|なん|pron|pron|cái gì (trước だ, です, の, từ đếm)|{何|なん}のために{勉強|べんきょう}しますか。|Bạn học để làm gì?|r
+5|何|なに|pron|pron|cái gì|{何|なに}を{食|た}べますか。|Bạn ăn gì?|r
+5|二|に|num|num|hai|{二|に}と{三|さん}で{五|ご}です。|Hai cộng ba là năm.|r
+5|賑やか|にぎやか|adjn|adj-na|náo nhiệt; nhộn nhịp|{町|まち}はとても{賑|にぎ}やかです。|Thị trấn rất náo nhiệt.|r
+5|肉|にく|food|n|thịt|{肉|にく}より{魚|さかな}が{好|す}きです。|Tôi thích cá hơn thịt.|r
+5|西|にし|place|n|phía tây|{西|にし}の{空|そら}が{赤|あか}いです。|Bầu trời phía tây đỏ.|r
+5|日曜日|にちようび|time|n|Chủ nhật|{日曜日|にちようび}は{家|いえ}にいます。|Chủ nhật tôi ở nhà.|r
+5|荷物|にもつ|trans|n|hành lý; đồ đạc|{荷物|にもつ}が{多|おお}いです。|Hành lý nhiều.|r
+5|ニュース|ニュース|leisure|n|tin tức|{毎晩|まいばん}ニュースを{見|み}ます。|Mỗi tối tôi xem tin tức.|r|origin=en: news
+5|庭|にわ|home|n|vườn; sân|{庭|にわ}に{花|はな}があります。|Trong vườn có hoa.|r
+5|脱ぐ|ぬぐ|vdo|v5|cởi (quần áo, giày)|ここで{上着|うわぎ}を{脱|ぬ}いでください。|Xin hãy cởi áo khoác ở đây.|r|trans=t
+5|温い|ぬるい|adji|adj-i|ấm nguội; âm ấm|このお{茶|ちゃ}は{温|ぬる}いです。|Trà này đã nguội.|r|usually_kana=1
+5|ネクタイ|ネクタイ|cloth|n|cà vạt|{毎日|まいにち}ネクタイをします。|Mỗi ngày tôi đeo cà vạt.|r|origin=en: necktie
+5|猫|ねこ|nature|n|con mèo|{猫|ねこ}は{魚|さかな}が{好|す}きです。|Mèo thích cá.|r
+5|寝る|ねる|vdo|v1|ngủ; đi ngủ|{夜|よる}は{十一時|じゅういちじ}に{寝|ね}ます。|Buổi tối tôi đi ngủ lúc 11 giờ.|r
+5|ノート|ノート|school|n|vở; sổ ghi chép|ノートに{漢字|かんじ}を{書|か}きます。|Tôi viết kanji vào vở.|r|origin=en: notebook
+5|登る|のぼる|vmove|v5|leo; trèo|{山|やま}に{登|のぼ}ります。|Tôi leo núi.|r
+5|飲み物|のみもの|food|n|đồ uống|{冷|つめ}たい{飲|の}み{物|もの}をください。|Cho tôi đồ uống lạnh.|r
+5|飲む|のむ|food|v5|uống|{水|みず}を{飲|の}みます。|Tôi uống nước.|r|trans=t
+5|乗る|のる|vmove|v5|lên (xe, tàu); đi (phương tiện)|{電車|でんしゃ}に{乗|の}ります。|Tôi lên tàu điện.|r
+5|歯|は|body|n|răng|{毎日|まいにち}{歯|は}を{磨|みが}きます。|Mỗi ngày tôi đánh răng.|r
+5|パーティー|パーティー|leisure|n|bữa tiệc|{誕生日|たんじょうび}のパーティーをします。|Tôi tổ chức tiệc sinh nhật.|r|origin=en: party
+5|はい|はい|greet|interj|vâng; dạ|「{分|わ}かりましたか。」「はい、{分|わ}かりました。」|"Bạn hiểu chưa?" "Vâng, tôi hiểu rồi."|r
+5|灰皿|はいざら|home|n|gạt tàn thuốc|{机|つくえ}の{上|うえ}に{灰皿|はいざら}があります。|Có cái gạt tàn trên bàn.|r
+5|入る|はいる|vmove|v5|vào|{部屋|へや}に{入|はい}ってください。|Xin hãy vào phòng.|r|trans=i;pair=入れる
+5|葉書|はがき|school|n|bưu thiếp|{友達|ともだち}に{葉書|はがき}を{出|だ}します。|Tôi gửi bưu thiếp cho bạn.|r
+5|はく|はく|vdo|v5|đi (giày, tất); mặc (quần, váy)|{新|あたら}しい{靴|くつ}をはきます。|Tôi đi đôi giày mới.|r|alt=履く,穿く;usually_kana=1
+5|箱|はこ|home|n|cái hộp|{箱|はこ}に{本|ほん}を{入|い}れます。|Tôi bỏ sách vào hộp.|r
+5|橋|はし|place|n|cây cầu|{川|かわ}に{橋|はし}があります。|Trên sông có cây cầu.|r|trap=Đồng âm với はし (đũa, 箸) và はし (mép, 端); phân biệt bằng chữ Hán.
+5|はし|はし|food|n|đũa|はしでご{飯|はん}を{食|た}べます。|Tôi ăn cơm bằng đũa.|r|alt=箸
+5|始まる|はじまる|vstate|v5|bắt đầu (tự bắt đầu)|{映画|えいが}は{七時|しちじ}に{始|はじ}まります。|Bộ phim bắt đầu lúc 7 giờ.|r|trans=i;pair=始める
+5|初め|はじめ|time|n|đầu; lúc đầu|{来月|らいげつ}の{初|はじ}めに{会|あ}いましょう。|Hẹn gặp đầu tháng sau.|r
+5|始め|はじめ|time|n|sự bắt đầu|{始|はじ}めから{終|お}わりまで{見|み}ました。|Tôi đã xem từ đầu đến cuối.|r
+5|初めて|はじめて|adv|adv|lần đầu tiên|{日本|にほん}へ{来|く}るのは{初|はじ}めてです。|Đây là lần đầu tôi đến Nhật.|r
+5|走る|はしる|vmove|v5|chạy|{公園|こうえん}を{走|はし}ります。|Tôi chạy trong công viên.|r
+5|バス|バス|trans|n|xe buýt|バスで{学校|がっこう}へ{行|い}きます。|Tôi đến trường bằng xe buýt.|r|origin=en: bus
+5|バター|バター|food|n|bơ|パンにバターをつけます。|Tôi phết bơ lên bánh mì.|r|origin=en: butter
+5|二十歳|はたち|time|n|hai mươi tuổi|{来年|らいねん}{二十歳|はたち}になります。|Sang năm tôi sẽ hai mươi tuổi.|r|alt=二十才
+5|働く|はたらく|work|v5|làm việc|{父|ちち}は{毎日|まいにち}{働|はたら}いています。|Bố tôi làm việc mỗi ngày.|r
+5|八|はち|num|num|tám|{八|はち}は{四|よん}の{二倍|にばい}です。|Tám gấp đôi bốn.|r
+5|二十日|はつか|time|n|ngày 20; 20 ngày|{二十日|はつか}に{旅行|りょこう}します。|Ngày 20 tôi đi du lịch.|r
+5|花|はな|nature|n|hoa|{庭|にわ}に{花|はな}が{咲|さ}いています。|Hoa đang nở trong vườn.|r
+5|鼻|はな|body|n|mũi|{鼻|はな}が{高|たか}いです。|Anh ấy mũi cao.|r
+5|話|はなし|school|n|câu chuyện; cuộc nói chuyện|おもしろい{話|はなし}を{聞|き}きました。|Tôi đã nghe một câu chuyện thú vị.|r
+5|話す|はなす|vmind|v5|nói; nói chuyện|{先生|せんせい}と{日本語|にほんご}で{話|はな}します。|Tôi nói chuyện với thầy bằng tiếng Nhật.|r
+5|早い|はやい|adji|adj-i|sớm|{今朝|けさ}は{早|はや}かったです。|Sáng nay tôi dậy sớm.|r
+5|速い|はやい|adji|adj-i|nhanh (tốc độ)|{新幹線|しんかんせん}は{速|はや}いです。|Tàu Shinkansen nhanh.|r
+5|春|はる|time|n|mùa xuân|{春|はる}は{暖|あたた}かいです。|Mùa xuân ấm áp.|r
+5|貼る|はる|vdo|v5|dán|{封筒|ふうとう}に{切手|きって}を{貼|は}ります。|Tôi dán tem lên phong bì.|r|trans=t
+5|晴れ|はれ|nature|n|trời nắng; trời quang|{明日|あした}は{晴|は}れです。|Ngày mai trời nắng.|r
+5|晴れる|はれる|nature|v1|trời quang; tạnh|{午後|ごご}は{晴|は}れるでしょう。|Chiều nay trời sẽ quang.|r
+5|半|はん|time|n|một nửa; rưỡi|{七時|しちじ}{半|はん}に{起|お}きます。|Tôi dậy lúc 7 giờ rưỡi.|r
+5|晩|ばん|time|n|buổi tối; đêm|{今日|きょう}の{晩|ばん}は{何|なに}を{食|た}べますか。|Tối nay bạn ăn gì?|r
+5|パン|パン|food|n|bánh mì|{朝|あさ}はパンを{食|た}べます。|Buổi sáng tôi ăn bánh mì.|r|origin=pt: pão
+5|ハンカチ|ハンカチ|cloth|n|khăn tay|ハンカチで{手|て}を{拭|ふ}きます。|Tôi lau tay bằng khăn tay.|r|origin=en: handkerchief
+5|番号|ばんごう|school|n|số; số hiệu|{電話|でんわ}{番号|ばんごう}を{教|おし}えてください。|Xin cho tôi biết số điện thoại.|r
+5|晩御飯|ばんごはん|food|n|bữa tối|{家族|かぞく}と{晩御飯|ばんごはん}を{食|た}べます。|Tôi ăn tối cùng gia đình.|r
+5|半分|はんぶん|num|n|một nửa|ケーキを{半分|はんぶん}{食|た}べました。|Tôi đã ăn một nửa cái bánh.|r
+5|東|ひがし|place|n|phía đông|{太陽|たいよう}は{東|ひがし}から{出|で}ます。|Mặt trời mọc từ phía đông.|r
+5|引く|ひく|vdo|v5|kéo; kẻ (đường); tra (từ điển); bị (cảm)|{辞書|じしょ}を{引|ひ}きます。|Tôi tra từ điển.|r|trans=t
+5|弾く|ひく|leisure|v5|chơi (đàn); gảy|ピアノを{弾|ひ}きます。|Tôi chơi đàn piano.|r|trans=t
+5|低い|ひくい|adji|adj-i|thấp|あの{山|やま}は{低|ひく}いです。|Ngọn núi kia thấp.|r
+5|飛行機|ひこうき|trans|n|máy bay|{飛行機|ひこうき}で{東京|とうきょう}へ{行|い}きます。|Tôi đi Tokyo bằng máy bay.|r
+5|左|ひだり|place|n|bên trái|{左|ひだり}に{曲|ま}がってください。|Xin hãy rẽ trái.|r
+5|人|ひと|fam|n|người|あの{人|ひと}は{先生|せんせい}です。|Người kia là giáo viên.|r
+5|一つ|ひとつ|num|num|một cái; một tuổi|りんごを{一|ひと}つください。|Cho tôi một quả táo.|r
+5|一月|ひとつき|time|n|một tháng (thời lượng)|{日本|にほん}に{一月|ひとつき}いました。|Tôi đã ở Nhật một tháng.|r
+5|一人|ひとり|num|n|một người; một mình|{私|わたし}は{一人|ひとり}で{住|す}んでいます。|Tôi sống một mình.|r
+5|暇|ひま|adjn|adj-na,n|rảnh rỗi; thời gian rảnh|{今日|きょう}は{暇|ひま}です。|Hôm nay tôi rảnh.|r
+5|百|ひゃく|num|num|trăm|{百円|ひゃくえん}の{物|もの}を{買|か}いました。|Tôi đã mua đồ giá 100 yên.|r
+5|病院|びょういん|place|n|bệnh viện|{病院|びょういん}へ{行|い}きます。|Tôi đi bệnh viện.|r
+5|病気|びょうき|body|n|bệnh|{妹|いもうと}は{病気|びょうき}です。|Em gái tôi bị ốm.|r
+5|昼|ひる|time|n|ban ngày; buổi trưa|{昼|ひる}は{家|いえ}にいません。|Ban ngày tôi không ở nhà.|r
+5|昼御飯|ひるごはん|food|n|bữa trưa|{昼御飯|ひるごはん}は{何|なに}を{食|た}べますか。|Bữa trưa bạn ăn gì?|r
+5|広い|ひろい|adji|adj-i|rộng|この{部屋|へや}は{広|ひろ}いです。|Căn phòng này rộng.|r
+5|フィルム|フィルム|leisure|n|phim (máy ảnh)|カメラのフィルムを{買|か}います。|Tôi mua phim cho máy ảnh.|r|origin=en: film
+5|封筒|ふうとう|school|n|phong bì|{封筒|ふうとう}に{手紙|てがみ}を{入|い}れます。|Tôi bỏ thư vào phong bì.|r
+5|プール|プール|place|n|bể bơi|プールで{泳|およ}ぎます。|Tôi bơi ở bể bơi.|r|origin=en: pool
+5|フォーク|フォーク|home|n|cái nĩa|フォークで{肉|にく}を{食|た}べます。|Tôi ăn thịt bằng nĩa.|r|origin=en: fork
+5|吹く|ふく|nature|v5|thổi (gió)|{風|かぜ}が{吹|ふ}いています。|Gió đang thổi.|r
+5|服|ふく|cloth|n|quần áo|{新|あたら}しい{服|ふく}を{買|か}いました。|Tôi đã mua quần áo mới.|r
+5|二つ|ふたつ|num|num|hai cái; hai tuổi|りんごを{二|ふた}つください。|Cho tôi hai quả táo.|r
+5|豚肉|ぶたにく|food|n|thịt lợn|{豚肉|ぶたにく}を{焼|や}きます。|Tôi nướng thịt lợn.|r
+5|二人|ふたり|num|n|hai người|{二人|ふたり}で{行|い}きましょう。|Hai chúng ta cùng đi nhé.|r
+5|二日|ふつか|time|n|ngày mùng 2; 2 ngày|{二日|ふつか}に{会|あ}いましょう。|Chúng ta gặp nhau vào ngày mùng 2 nhé.|r
+5|太い|ふとい|adji|adj-i|to; dày (bút, cây)|{太|ふと}いペンで{書|か}きます。|Tôi viết bằng bút nét to.|r
+5|冬|ふゆ|time|n|mùa đông|{冬|ふゆ}は{雪|ゆき}が{降|ふ}ります。|Mùa đông có tuyết rơi.|r
+5|降る|ふる|nature|v5|rơi (mưa, tuyết)|{昨日|きのう}は{雪|ゆき}が{降|ふ}りました。|Hôm qua tuyết đã rơi.|r
+5|古い|ふるい|adji|adj-i|cũ|この{建物|たてもの}は{古|ふる}いです。|Tòa nhà này cũ.|r
+5|ふろ|ふろ|home|n|bồn tắm; phòng tắm|ふろに{入|はい}ります。|Tôi tắm bồn.|r|alt=風呂
+5|文章|ぶんしょう|school|n|đoạn văn; bài văn|{短|みじか}い{文章|ぶんしょう}を{読|よ}みます。|Tôi đọc một đoạn văn ngắn.|r
+5|ページ|ページ|school|n|trang|{十|じゅう}ページを{開|ひら}いてください。|Xin hãy mở trang 10.|r|origin=en: page
+5|下手|へた|adjn|adj-na|kém; không giỏi|{私|わたし}は{歌|うた}が{下手|へた}です。|Tôi hát dở.|r
+5|ベッド|ベッド|home|n|cái giường|ベッドで{寝|ね}ます。|Tôi ngủ trên giường.|r|origin=en: bed
+5|ペット|ペット|nature|n|thú cưng|ペットを{飼|か}っていますか。|Bạn có nuôi thú cưng không?|r|origin=en: pet

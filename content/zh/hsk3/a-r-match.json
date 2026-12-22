@@ -1,0 +1,336 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-a-r-match-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_match",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu: Hỏi và đáp (1)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "你今天怎么没有去上班？",
+          "pinyin": "Nǐ jīntiān zěnme méiyǒu qù shàngbān?"
+        },
+        {
+          "label": "2",
+          "text": "请问，去图书馆怎么走？",
+          "pinyin": "Qǐngwèn, qù túshūguǎn zěnme zǒu?"
+        },
+        {
+          "label": "3",
+          "text": "这双鞋多少钱？",
+          "pinyin": "Zhè shuāng xié duōshao qián?"
+        },
+        {
+          "label": "4",
+          "text": "你想喝点什么？",
+          "pinyin": "Nǐ xiǎng hē diǎn shénme?"
+        },
+        {
+          "label": "5",
+          "text": "明天的天气怎么样？",
+          "pinyin": "Míngtiān de tiānqì zěnmeyàng?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "一直往前走，图书馆在银行旁边。",
+            "我想喝绿茶，谢谢。",
+            "听说会下雨，出门别忘了带伞。",
+            "对，我也觉得他唱得很好听。",
+            "我生病了，医生让我休息。",
+            "一百八十块，比昨天便宜。"
+          ],
+          "options_pinyin": [
+            "Yìzhí wǎng qián zǒu, túshūguǎn zài yínháng pángbiān.",
+            "Wǒ xiǎng hē lǜchá, xièxie.",
+            "Tīngshuō huì xiàyǔ, chūmén bié wàng le dài sǎn.",
+            "Duì, wǒ yě juéde tā chàng de hěn hǎotīng.",
+            "Wǒ shēngbìng le, yīshēng ràng wǒ xiūxi.",
+            "Yì bǎi bā shí kuài, bǐ zuótiān piányi."
+          ],
+          "answer": "E",
+          "explanation_vi": "问为什么没上班，回答说生病了，要休息，两句意思相连。 Câu trả lời đúng: 我生病了，医生让我休息。",
+          "evidence": "你今天怎么没有去上班？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "一直往前走，图书馆在银行旁边。",
+            "我想喝绿茶，谢谢。",
+            "听说会下雨，出门别忘了带伞。",
+            "对，我也觉得他唱得很好听。",
+            "我生病了，医生让我休息。",
+            "一百八十块，比昨天便宜。"
+          ],
+          "options_pinyin": [
+            "Yìzhí wǎng qián zǒu, túshūguǎn zài yínháng pángbiān.",
+            "Wǒ xiǎng hē lǜchá, xièxie.",
+            "Tīngshuō huì xiàyǔ, chūmén bié wàng le dài sǎn.",
+            "Duì, wǒ yě juéde tā chàng de hěn hǎotīng.",
+            "Wǒ shēngbìng le, yīshēng ràng wǒ xiūxi.",
+            "Yì bǎi bā shí kuài, bǐ zuótiān piányi."
+          ],
+          "answer": "A",
+          "explanation_vi": "问路要回答怎么走。 Câu trả lời đúng: 一直往前走，图书馆在银行旁边。",
+          "evidence": "请问，去图书馆怎么走？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "一直往前走，图书馆在银行旁边。",
+            "我想喝绿茶，谢谢。",
+            "听说会下雨，出门别忘了带伞。",
+            "对，我也觉得他唱得很好听。",
+            "我生病了，医生让我休息。",
+            "一百八十块，比昨天便宜。"
+          ],
+          "options_pinyin": [
+            "Yìzhí wǎng qián zǒu, túshūguǎn zài yínháng pángbiān.",
+            "Wǒ xiǎng hē lǜchá, xièxie.",
+            "Tīngshuō huì xiàyǔ, chūmén bié wàng le dài sǎn.",
+            "Duì, wǒ yě juéde tā chàng de hěn hǎotīng.",
+            "Wǒ shēngbìng le, yīshēng ràng wǒ xiūxi.",
+            "Yì bǎi bā shí kuài, bǐ zuótiān piányi."
+          ],
+          "answer": "F",
+          "explanation_vi": "问价钱要回答数目。 Câu trả lời đúng: 一百八十块，比昨天便宜。",
+          "evidence": "这双鞋多少钱？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "一直往前走，图书馆在银行旁边。",
+            "我想喝绿茶，谢谢。",
+            "听说会下雨，出门别忘了带伞。",
+            "对，我也觉得他唱得很好听。",
+            "我生病了，医生让我休息。",
+            "一百八十块，比昨天便宜。"
+          ],
+          "options_pinyin": [
+            "Yìzhí wǎng qián zǒu, túshūguǎn zài yínháng pángbiān.",
+            "Wǒ xiǎng hē lǜchá, xièxie.",
+            "Tīngshuō huì xiàyǔ, chūmén bié wàng le dài sǎn.",
+            "Duì, wǒ yě juéde tā chàng de hěn hǎotīng.",
+            "Wǒ shēngbìng le, yīshēng ràng wǒ xiūxi.",
+            "Yì bǎi bā shí kuài, bǐ zuótiān piányi."
+          ],
+          "answer": "B",
+          "explanation_vi": "问想喝什么，回答要说想喝的饮料。 Câu trả lời đúng: 我想喝绿茶，谢谢。",
+          "evidence": "你想喝点什么？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "一直往前走，图书馆在银行旁边。",
+            "我想喝绿茶，谢谢。",
+            "听说会下雨，出门别忘了带伞。",
+            "对，我也觉得他唱得很好听。",
+            "我生病了，医生让我休息。",
+            "一百八十块，比昨天便宜。"
+          ],
+          "options_pinyin": [
+            "Yìzhí wǎng qián zǒu, túshūguǎn zài yínháng pángbiān.",
+            "Wǒ xiǎng hē lǜchá, xièxie.",
+            "Tīngshuō huì xiàyǔ, chūmén bié wàng le dài sǎn.",
+            "Duì, wǒ yě juéde tā chàng de hěn hǎotīng.",
+            "Wǒ shēngbìng le, yīshēng ràng wǒ xiūxi.",
+            "Yì bǎi bā shí kuài, bǐ zuótiān piányi."
+          ],
+          "answer": "C",
+          "explanation_vi": "问天气，回答说明天下雨。 Câu trả lời đúng: 听说会下雨，出门别忘了带伞。",
+          "evidence": "明天的天气怎么样？",
+          "skill_tag": "matching_information"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-r-match-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_match",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu: Hỏi và đáp (2)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "你喜欢什么运动？",
+          "pinyin": "Nǐ xǐhuan shénme yùndòng?"
+        },
+        {
+          "label": "2",
+          "text": "我可以坐这里吗？",
+          "pinyin": "Wǒ kěyǐ zuò zhèlǐ ma?"
+        },
+        {
+          "label": "3",
+          "text": "你的生日是几月几号？",
+          "pinyin": "Nǐ de shēngrì shì jǐ yuè jǐ hào?"
+        },
+        {
+          "label": "4",
+          "text": "电影几点开始？",
+          "pinyin": "Diànyǐng jǐ diǎn kāishǐ?"
+        },
+        {
+          "label": "5",
+          "text": "你怎么哭了？",
+          "pinyin": "Nǐ zěnme kū le?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "我的手机丢了，找不到了。",
+            "我最喜欢游泳，每个星期去两次。",
+            "晚上七点半，还有一个小时。",
+            "五月二十号，快到了。",
+            "可以，请坐。",
+            "不客气，这是我应该做的。"
+          ],
+          "options_pinyin": [
+            "Wǒ de shǒujī diū le, zhǎo bú dào le.",
+            "Wǒ zuì xǐhuan yóuyǒng, měi gè xīngqī qù liǎng cì.",
+            "Wǎnshang qī diǎn bàn, hái yǒu yí gè xiǎoshí.",
+            "Wǔ yuè èr shí hào, kuài dào le.",
+            "Kěyǐ, qǐng zuò.",
+            "Búkèqi, zhè shì wǒ yīnggāi zuò de."
+          ],
+          "answer": "B",
+          "explanation_vi": "问喜欢的运动，回答说游泳。 Câu trả lời đúng: 我最喜欢游泳，每个星期去两次。",
+          "evidence": "你喜欢什么运动？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "我的手机丢了，找不到了。",
+            "我最喜欢游泳，每个星期去两次。",
+            "晚上七点半，还有一个小时。",
+            "五月二十号，快到了。",
+            "可以，请坐。",
+            "不客气，这是我应该做的。"
+          ],
+          "options_pinyin": [
+            "Wǒ de shǒujī diū le, zhǎo bú dào le.",
+            "Wǒ zuì xǐhuan yóuyǒng, měi gè xīngqī qù liǎng cì.",
+            "Wǎnshang qī diǎn bàn, hái yǒu yí gè xiǎoshí.",
+            "Wǔ yuè èr shí hào, kuài dào le.",
+            "Kěyǐ, qǐng zuò.",
+            "Búkèqi, zhè shì wǒ yīnggāi zuò de."
+          ],
+          "answer": "E",
+          "explanation_vi": "问能不能坐，回答“可以”。 Câu trả lời đúng: 可以，请坐。",
+          "evidence": "我可以坐这里吗？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "我的手机丢了，找不到了。",
+            "我最喜欢游泳，每个星期去两次。",
+            "晚上七点半，还有一个小时。",
+            "五月二十号，快到了。",
+            "可以，请坐。",
+            "不客气，这是我应该做的。"
+          ],
+          "options_pinyin": [
+            "Wǒ de shǒujī diū le, zhǎo bú dào le.",
+            "Wǒ zuì xǐhuan yóuyǒng, měi gè xīngqī qù liǎng cì.",
+            "Wǎnshang qī diǎn bàn, hái yǒu yí gè xiǎoshí.",
+            "Wǔ yuè èr shí hào, kuài dào le.",
+            "Kěyǐ, qǐng zuò.",
+            "Búkèqi, zhè shì wǒ yīnggāi zuò de."
+          ],
+          "answer": "D",
+          "explanation_vi": "问日期，回答说五月二十号。 Câu trả lời đúng: 五月二十号，快到了。",
+          "evidence": "你的生日是几月几号？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "我的手机丢了，找不到了。",
+            "我最喜欢游泳，每个星期去两次。",
+            "晚上七点半，还有一个小时。",
+            "五月二十号，快到了。",
+            "可以，请坐。",
+            "不客气，这是我应该做的。"
+          ],
+          "options_pinyin": [
+            "Wǒ de shǒujī diū le, zhǎo bú dào le.",
+            "Wǒ zuì xǐhuan yóuyǒng, měi gè xīngqī qù liǎng cì.",
+            "Wǎnshang qī diǎn bàn, hái yǒu yí gè xiǎoshí.",
+            "Wǔ yuè èr shí hào, kuài dào le.",
+            "Kěyǐ, qǐng zuò.",
+            "Búkèqi, zhè shì wǒ yīnggāi zuò de."
+          ],
+          "answer": "C",
+          "explanation_vi": "问时间，回答说晚上七点半。 Câu trả lời đúng: 晚上七点半，还有一个小时。",
+          "evidence": "电影几点开始？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "我的手机丢了，找不到了。",
+            "我最喜欢游泳，每个星期去两次。",
+            "晚上七点半，还有一个小时。",
+            "五月二十号，快到了。",
+            "可以，请坐。",
+            "不客气，这是我应该做的。"
+          ],
+          "options_pinyin": [
+            "Wǒ de shǒujī diū le, zhǎo bú dào le.",
+            "Wǒ zuì xǐhuan yóuyǒng, měi gè xīngqī qù liǎng cì.",
+            "Wǎnshang qī diǎn bàn, hái yǒu yí gè xiǎoshí.",
+            "Wǔ yuè èr shí hào, kuài dào le.",
+            "Kěyǐ, qǐng zuò.",
+            "Búkèqi, zhè shì wǒ yīnggāi zuò de."
+          ],
+          "answer": "A",
+          "explanation_vi": "问为什么哭，回答说手机丢了。 Câu trả lời đúng: 我的手机丢了，找不到了。",
+          "evidence": "你怎么哭了？",
+          "skill_tag": "matching_information"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-b-l-picture-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Ghép hội thoại với tranh A–F (1)",
+      "topic": "daily_life",
+      "image_description": "Sáu bức tranh A–F được mô tả bằng chữ trong các phương án; mỗi tranh khớp nhiều nhất một hội thoại, một tranh không dùng.",
+      "audio_script": [
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第一题。",
+          "pinyin": "Dì yī tí."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你周末有时间吗？一起去打篮球吧。",
+          "pinyin": "Nǐ zhōumò yǒu shíjiān ma? Yìqǐ qù dǎ lánqiú ba."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "好啊，几点去？",
+          "pinyin": "Hǎo a, jǐ diǎn qù?"
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第二题。",
+          "pinyin": "Dì èr tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你好，我要两张今天下午的票。",
+          "pinyin": "Nǐhǎo, wǒ yào liǎng zhāng jīntiān xiàwǔ de piào."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好的，一共八十块。",
+          "pinyin": "Hǎo de, yígòng bā shí kuài."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第三题。",
+          "pinyin": "Dì sān tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "这件衣服太脏了，我要洗洗。",
+          "pinyin": "Zhè jiàn yīfu tài zāng le, wǒ yào xǐxi."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我来帮你吧。",
+          "pinyin": "Wǒ lái bāng nǐ ba."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第四题。",
+          "pinyin": "Dì sì tí."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你唱得真好听！",
+          "pinyin": "Nǐ chàng de zhēn hǎotīng!"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "谢谢，我每个星期都去学校学唱歌。",
+          "pinyin": "Xièxie, wǒ měi gè xīngqī dōu qù xuéxiào xué chàng gē."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第五题。",
+          "pinyin": "Dì wǔ tí."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "请站在这里，我给你们拍照。",
+          "pinyin": "Qǐng zhàn zài zhèlǐ, wǒ gěi nǐmen pāizhào."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "好的，请快一点儿。",
+          "pinyin": "Hǎo de, qǐng kuài yìdiǎnr."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "一个女人在唱歌，一个男人在听",
+            "男人在帮女人洗衣服",
+            "两个人说好去打篮球",
+            "一个男人在家里看电视",
+            "一个女人在车站买票",
+            "一个男人在给两个人拍照"
+          ],
+          "options_pinyin": [
+            "yí gè nǚrén zài chàng gē, yí gè nánrén zài tīng",
+            "nánrén zài bāng nǚrén xǐ yīfu",
+            "liǎng gè rén shuō hǎo qù dǎ lánqiú",
+            "yí gè nánrén zài jiā lǐ kàn diànshì",
+            "yí gè nǚrén zài chēzhàn mǎi piào",
+            "yí gè nánrén zài gěi liǎng gè rén pāizhào"
+          ],
+          "answer": "C",
+          "explanation_vi": "男的请女的周末一起打篮球，女的答应了。 Đáp án: 两个人说好去打篮球",
+          "evidence": "一起去打篮球吧",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "一个女人在唱歌，一个男人在听",
+            "男人在帮女人洗衣服",
+            "两个人说好去打篮球",
+            "一个男人在家里看电视",
+            "一个女人在车站买票",
+            "一个男人在给两个人拍照"
+          ],
+          "options_pinyin": [
+            "yí gè nǚrén zài chàng gē, yí gè nánrén zài tīng",
+            "nánrén zài bāng nǚrén xǐ yīfu",
+            "liǎng gè rén shuō hǎo qù dǎ lánqiú",
+            "yí gè nánrén zài jiā lǐ kàn diànshì",
+            "yí gè nǚrén zài chēzhàn mǎi piào",
+            "yí gè nánrén zài gěi liǎng gè rén pāizhào"
+          ],
+          "answer": "E",
+          "explanation_vi": "女的要买票，男的报价钱，这是在车站买票。 Đáp án: 一个女人在车站买票",
+          "evidence": "我要两张今天下午的票",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "一个女人在唱歌，一个男人在听",
+            "男人在帮女人洗衣服",
+            "两个人说好去打篮球",
+            "一个男人在家里看电视",
+            "一个女人在车站买票",
+            "一个男人在给两个人拍照"
+          ],
+          "options_pinyin": [
+            "yí gè nǚrén zài chàng gē, yí gè nánrén zài tīng",
+            "nánrén zài bāng nǚrén xǐ yīfu",
+            "liǎng gè rén shuō hǎo qù dǎ lánqiú",
+            "yí gè nánrén zài jiā lǐ kàn diànshì",
+            "yí gè nǚrén zài chēzhàn mǎi piào",
+            "yí gè nánrén zài gěi liǎng gè rén pāizhào"
+          ],
+          "answer": "B",
+          "explanation_vi": "女的说要洗脏衣服，男的说帮她。 Đáp án: 男人在帮女人洗衣服",
+          "evidence": "我要洗洗",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "一个女人在唱歌，一个男人在听",
+            "男人在帮女人洗衣服",
+            "两个人说好去打篮球",
+            "一个男人在家里看电视",
+            "一个女人在车站买票",
+            "一个男人在给两个人拍照"
+          ],
+          "options_pinyin": [
+            "yí gè nǚrén zài chàng gē, yí gè nánrén zài tīng",
+            "nánrén zài bāng nǚrén xǐ yīfu",
+            "liǎng gè rén shuō hǎo qù dǎ lánqiú",
+            "yí gè nánrén zài jiā lǐ kàn diànshì",
+            "yí gè nǚrén zài chēzhàn mǎi piào",
+            "yí gè nánrén zài gěi liǎng gè rén pāizhào"
+          ],
+          "answer": "A",
+          "explanation_vi": "男的夸女的唱得好听，女的说她学唱歌。 Đáp án: 一个女人在唱歌，一个男人在听",
+          "evidence": "你唱得真好听",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "一个女人在唱歌，一个男人在听",
+            "男人在帮女人洗衣服",
+            "两个人说好去打篮球",
+            "一个男人在家里看电视",
+            "一个女人在车站买票",
+            "一个男人在给两个人拍照"
+          ],
+          "options_pinyin": [
+            "yí gè nǚrén zài chàng gē, yí gè nánrén zài tīng",
+            "nánrén zài bāng nǚrén xǐ yīfu",
+            "liǎng gè rén shuō hǎo qù dǎ lánqiú",
+            "yí gè nánrén zài jiā lǐ kàn diànshì",
+            "yí gè nǚrén zài chēzhàn mǎi piào",
+            "yí gè nánrén zài gěi liǎng gè rén pāizhào"
+          ],
+          "answer": "F",
+          "explanation_vi": "男的说要给他们拍照。 Đáp án: 一个男人在给两个人拍照",
+          "evidence": "我给你们拍照",
+          "skill_tag": "photo_description"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-picture-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Ghép hội thoại với tranh A–F (2)",
+      "topic": "daily_life",
+      "image_description": "Sáu bức tranh A–F được mô tả bằng chữ trong các phương án; mỗi tranh khớp nhiều nhất một hội thoại, một tranh không dùng.",
+      "audio_script": [
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第六题。",
+          "pinyin": "Dì liù tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你看起来很累。",
+          "pinyin": "Nǐ kàn qǐlái hěn lèi."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "昨天工作到很晚，我现在只想睡觉。",
+          "pinyin": "Zuótiān gōngzuò dào hěn wǎn, wǒ xiànzài zhǐ xiǎng shuìjiào."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第七题。",
+          "pinyin": "Dì qī tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "今天我打扫房间，你去买菜吧。",
+          "pinyin": "Jīntiān wǒ dǎsǎo fángjiān, nǐ qù mǎi cài ba."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好的，我马上去。",
+          "pinyin": "Hǎo de, wǒ mǎshàng qù."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第八题。",
+          "pinyin": "Dì bā tí."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "电影马上开始了，我们进去吧。",
+          "pinyin": "Diànyǐng mǎshàng kāishǐ le, wǒmen jìnqù ba."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "等一下，我去买水。",
+          "pinyin": "Děng yíxià, wǒ qù mǎi shuǐ."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第九题。",
+          "pinyin": "Dì jiǔ tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "水冷不冷？",
+          "pinyin": "Shuǐ lěng bù lěng?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "不冷，游泳很舒服，你快下来！",
+          "pinyin": "Bù lěng, yóuyǒng hěn shūfu, nǐ kuài xiàlái!"
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第十题。",
+          "pinyin": "Dì shí tí."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "今天晚饭吃什么？",
+          "pinyin": "Jīntiān wǎnfàn chī shénme?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我做鱼，你去买点水果。",
+          "pinyin": "Wǒ zuò yú, nǐ qù mǎi diǎn shuǐguǒ."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第6题",
+          "options": [
+            "两个人在电影院门口",
+            "一个男人在河里游泳",
+            "一个男人在看新闻",
+            "一个男人很累，想睡觉",
+            "女人在家里准备做饭",
+            "女人在家里打扫房间"
+          ],
+          "options_pinyin": [
+            "liǎng gè rén zài diànyǐngyuàn ménkǒu",
+            "yí gè nánrén zài hé lǐ yóuyǒng",
+            "yí gè nánrén zài kàn xīnwén",
+            "yí gè nánrén hěn lèi, xiǎng shuìjiào",
+            "nǚrén zài jiā lǐ zhǔnbèi zuòfàn",
+            "nǚrén zài jiā lǐ dǎsǎo fángjiān"
+          ],
+          "answer": "D",
+          "explanation_vi": "男的说工作到很晚，现在想睡觉。 Đáp án: 一个男人很累，想睡觉",
+          "evidence": "我现在只想睡觉",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第7题",
+          "options": [
+            "两个人在电影院门口",
+            "一个男人在河里游泳",
+            "一个男人在看新闻",
+            "一个男人很累，想睡觉",
+            "女人在家里准备做饭",
+            "女人在家里打扫房间"
+          ],
+          "options_pinyin": [
+            "liǎng gè rén zài diànyǐngyuàn ménkǒu",
+            "yí gè nánrén zài hé lǐ yóuyǒng",
+            "yí gè nánrén zài kàn xīnwén",
+            "yí gè nánrén hěn lèi, xiǎng shuìjiào",
+            "nǚrén zài jiā lǐ zhǔnbèi zuòfàn",
+            "nǚrén zài jiā lǐ dǎsǎo fángjiān"
+          ],
+          "answer": "F",
+          "explanation_vi": "女的说她打扫房间，让男的去买菜。 Đáp án: 女人在家里打扫房间",
+          "evidence": "今天我打扫房间",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第8题",
+          "options": [
+            "两个人在电影院门口",
+            "一个男人在河里游泳",
+            "一个男人在看新闻",
+            "一个男人很累，想睡觉",
+            "女人在家里准备做饭",
+            "女人在家里打扫房间"
+          ],
+          "options_pinyin": [
+            "liǎng gè rén zài diànyǐngyuàn ménkǒu",
+            "yí gè nánrén zài hé lǐ yóuyǒng",
+            "yí gè nánrén zài kàn xīnwén",
+            "yí gè nánrén hěn lèi, xiǎng shuìjiào",
+            "nǚrén zài jiā lǐ zhǔnbèi zuòfàn",
+            "nǚrén zài jiā lǐ dǎsǎo fángjiān"
+          ],
+          "answer": "A",
+          "explanation_vi": "男的说电影马上开始，说明他们在电影院门口。 Đáp án: 两个人在电影院门口",
+          "evidence": "电影马上开始了",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第9题",
+          "options": [
+            "两个人在电影院门口",
+            "一个男人在河里游泳",
+            "一个男人在看新闻",
+            "一个男人很累，想睡觉",
+            "女人在家里准备做饭",
+            "女人在家里打扫房间"
+          ],
+          "options_pinyin": [
+            "liǎng gè rén zài diànyǐngyuàn ménkǒu",
+            "yí gè nánrén zài hé lǐ yóuyǒng",
+            "yí gè nánrén zài kàn xīnwén",
+            "yí gè nánrén hěn lèi, xiǎng shuìjiào",
+            "nǚrén zài jiā lǐ zhǔnbèi zuòfàn",
+            "nǚrén zài jiā lǐ dǎsǎo fángjiān"
+          ],
+          "answer": "B",
+          "explanation_vi": "男的说游泳很舒服，叫她下来，所以他在水里游泳。 Đáp án: 一个男人在河里游泳",
+          "evidence": "游泳很舒服",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第10题",
+          "options": [
+            "两个人在电影院门口",
+            "一个男人在河里游泳",
+            "一个男人在看新闻",
+            "一个男人很累，想睡觉",
+            "女人在家里准备做饭",
+            "女人在家里打扫房间"
+          ],
+          "options_pinyin": [
+            "liǎng gè rén zài diànyǐngyuàn ménkǒu",
+            "yí gè nánrén zài hé lǐ yóuyǒng",
+            "yí gè nánrén zài kàn xīnwén",
+            "yí gè nánrén hěn lèi, xiǎng shuìjiào",
+            "nǚrén zài jiā lǐ zhǔnbèi zuòfàn",
+            "nǚrén zài jiā lǐ dǎsǎo fángjiān"
+          ],
+          "answer": "E",
+          "explanation_vi": "女的说她做鱼，让男的去买水果，所以是在家准备晚饭。 Đáp án: 女人在家里准备做饭",
+          "evidence": "我做鱼",
+          "skill_tag": "photo_description"
+        }
+      ]
+    }
+  ]
+}

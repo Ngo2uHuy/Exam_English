@@ -1,0 +1,93 @@
+# 級|term|kana|chủ đề|từ loại|nghĩa Việt|ví dụ (furigana {漢字|よみ})|dịch Việt|status (r/d)|extras (trans=t|i; pair=từ; alt=a,b; usually_kana=1; trap=..; hv=..; origin=..)
+5|会う|あう|vmove|v5|gặp; gặp gỡ|{友達|ともだち}に{会|あ}います。|Tôi gặp bạn bè.|r|trans=i
+5|青|あお|color|n|màu xanh (lam)|{青|あお}は{好|す}きな{色|いろ}です。|Xanh lam là màu tôi thích.|r
+5|青い|あおい|color|adj-i|xanh (lam); xanh (trời, biển)|{空|そら}が{青|あお}いです。|Bầu trời xanh.|r
+5|赤|あか|color|n|màu đỏ|{赤|あか}と{白|しろ}の{花|はな}です。|Đó là hoa màu đỏ và trắng.|r
+5|赤い|あかい|color|adj-i|đỏ|{赤|あか}い{車|くるま}が{見|み}えます。|Tôi thấy một chiếc xe màu đỏ.|r
+5|明るい|あかるい|adji|adj-i|sáng; tươi sáng; vui vẻ|この{部屋|へや}は{明|あか}るいです。|Căn phòng này sáng.|r
+5|秋|あき|time|n|mùa thu|{秋|あき}は{涼|すず}しいです。|Mùa thu mát mẻ.|r
+5|開く|あく|vstate|v5|mở (cửa tự mở); được mở|{店|みせ}は{九時|くじ}に{開|あ}きます。|Cửa hàng mở lúc 9 giờ.|r|trans=i;pair=開ける
+5|開ける|あける|vdo|v1|mở (cái gì)|{窓|まど}を{開|あ}けてください。|Xin hãy mở cửa sổ.|r|trans=t;pair=開く
+5|上げる|あげる|vdo|v1|nâng lên; đưa lên; tặng cho|{手|て}を{上|あ}げてください。|Xin hãy giơ tay lên.|r|trans=t;pair=上がる
+5|朝|あさ|time|n|buổi sáng|{朝|あさ}は{早|はや}く{起|お}きます。|Buổi sáng tôi dậy sớm.|r
+5|朝御飯|あさごはん|food|n|bữa sáng|{毎日|まいにち}{朝御飯|あさごはん}を{食|た}べます。|Hằng ngày tôi ăn sáng.|r
+5|あさって|あさって|time|n|ngày kia|あさってはテストがあります。|Ngày kia có bài kiểm tra.|r|alt=明後日
+5|足|あし|body|n|chân; bàn chân|{足|あし}が{痛|いた}いです。|Tôi đau chân.|r
+5|明日|あした|time|n|ngày mai|{明日|あした}は{日曜日|にちようび}です。|Ngày mai là Chủ nhật.|r
+5|あそこ|あそこ|pron|pron|chỗ kia; đằng kia|あそこに{銀行|ぎんこう}があります。|Ở đằng kia có ngân hàng.|r
+5|遊ぶ|あそぶ|vdo|v5|chơi; đi chơi|{公園|こうえん}で{遊|あそ}びます。|Tôi chơi ở công viên.|r
+5|暖かい|あたたかい|adji|adj-i|ấm; ấm áp|{今日|きょう}は{暖|あたた}かいです。|Hôm nay trời ấm.|r
+5|頭|あたま|body|n|đầu|{頭|あたま}が{痛|いた}いです。|Tôi đau đầu.|r
+5|新しい|あたらしい|adji|adj-i|mới|{新|あたら}しい{靴|くつ}を{買|か}いました。|Tôi đã mua đôi giày mới.|r
+5|あちら|あちら|pron|pron|phía kia; chỗ kia (lịch sự)|トイレはあちらです。|Nhà vệ sinh ở phía kia.|r
+5|暑い|あつい|adji|adj-i|nóng (thời tiết)|{夏|なつ}は{暑|あつ}いです。|Mùa hè nóng.|r
+5|熱い|あつい|adji|adj-i|nóng (nước, đồ vật)|{熱|あつ}いお{茶|ちゃ}を{飲|の}みます。|Tôi uống trà nóng.|r
+5|厚い|あつい|adji|adj-i|dày|この{本|ほん}は{厚|あつ}いです。|Cuốn sách này dày.|r
+5|あっち|あっち|pron|pron|bên kia (thân mật)|あっちへ{行|い}きましょう。|Chúng ta đi sang bên kia nhé.|r
+5|後|あと|time|n|sau; sau đó|{後|あと}で{電話|でんわ}します。|Lát nữa tôi sẽ gọi điện.|r
+5|あなた|あなた|pron|pron|bạn; anh/chị (ngôi thứ hai)|あなたの{名前|なまえ}は{何|なん}ですか。|Tên bạn là gì?|r|alt=貴方
+5|兄|あに|fam|n|anh trai (của mình)|{兄|あに}は{会社員|かいしゃいん}です。|Anh trai tôi là nhân viên công ty.|r
+5|姉|あね|fam|n|chị gái (của mình)|{姉|あね}は{先生|せんせい}です。|Chị gái tôi là giáo viên.|r
+5|あの|あの|pron|pron|... kia (cái kia, người kia)|あの{人|ひと}は{誰|だれ}ですか。|Người kia là ai?|r
+5|アパート|アパート|home|n|căn hộ; chung cư nhỏ|{私|わたし}はアパートに{住|す}んでいます。|Tôi sống trong một căn hộ.|r|origin=en: apartment
+5|あびる|あびる|vdo|v1|tắm; dội (nước)|{朝|あさ}シャワーをあびます。|Buổi sáng tôi tắm vòi sen.|r|alt=浴びる
+5|危ない|あぶない|adji|adj-i|nguy hiểm|ここは{危|あぶ}ないです。|Chỗ này nguy hiểm.|r
+5|甘い|あまい|adji|adj-i|ngọt|このケーキは{甘|あま}いです。|Cái bánh này ngọt.|r
+5|あまり|あまり|adv|adv|không ... lắm (đi với phủ định); quá|{今日|きょう}はあまり{寒|さむ}くないです。|Hôm nay không lạnh lắm.|r
+5|雨|あめ|nature|n|mưa|{雨|あめ}が{降|ふ}っています。|Trời đang mưa.|r
+5|飴|あめ|food|n|kẹo|{子供|こども}が{飴|あめ}を{食|た}べています。|Đứa trẻ đang ăn kẹo.|r
+5|洗う|あらう|vdo|v5|rửa; giặt|{手|て}を{洗|あら}います。|Tôi rửa tay.|r
+5|ある|ある|vstate|v5|có; ở (đồ vật, vật vô tri)|{机|つくえ}の{上|うえ}に{本|ほん}があります。|Có một cuốn sách trên bàn.|r|alt=有る,在る
+5|歩く|あるく|vmove|v5|đi bộ|{駅|えき}まで{歩|ある}きます。|Tôi đi bộ đến nhà ga.|r
+5|あれ|あれ|pron|pron|cái kia; kia|あれは{何|なん}ですか。|Cái kia là gì?|r
+5|いい|いい|adji|adj-i|tốt; được|{天気|てんき}がいいです。|Thời tiết đẹp.|r|alt=良い
+5|よい|よい|adji|adj-i|tốt (cách nói trang trọng)|{今日|きょう}はよい{天気|てんき}ですね。|Hôm nay thời tiết đẹp nhỉ.|r|alt=良い
+5|いいえ|いいえ|greet|interj|không (đáp lại)|「{学生|がくせい}ですか。」「いいえ、{先生|せんせい}です。」|"Bạn là sinh viên à?" "Không, tôi là giáo viên."|r
+5|言う|いう|vmind|v5|nói|{先生|せんせい}は「おはよう」と{言|い}いました。|Cô giáo nói "chào buổi sáng".|r
+5|家|いえ|home|n|nhà|{私|わたし}の{家|いえ}は{駅|えき}の{近|ちか}くです。|Nhà tôi ở gần nhà ga.|r
+5|いかが|いかが|adv|adv|thế nào (lịch sự)|コーヒーはいかがですか。|Bạn dùng cà phê nhé?|r|alt=如何
+5|行く|いく|vmove|v5|đi|{明日|あした}{学校|がっこう}へ{行|い}きます。|Ngày mai tôi đến trường.|r
+5|いくつ|いくつ|num|n|bao nhiêu (cái); mấy tuổi|りんごはいくつありますか。|Có mấy quả táo?|r|alt=幾つ
+5|いくら|いくら|money|n|bao nhiêu (tiền)|これはいくらですか。|Cái này bao nhiêu tiền?|r|alt=幾ら
+5|池|いけ|nature|n|ao; hồ nhỏ|{公園|こうえん}に{池|いけ}があります。|Trong công viên có cái ao.|r
+5|医者|いしゃ|fam|n|bác sĩ|{父|ちち}は{医者|いしゃ}です。|Bố tôi là bác sĩ.|r
+5|いす|いす|home|n|cái ghế|いすに{座|すわ}ってください。|Xin hãy ngồi xuống ghế.|r|alt=椅子
+5|忙しい|いそがしい|adji|adj-i|bận|{今週|こんしゅう}は{忙|いそが}しいです。|Tuần này tôi bận.|r
+5|痛い|いたい|adji|adj-i|đau|{歯|は}が{痛|いた}いです。|Tôi đau răng.|r
+5|一|いち|num|num|một|「{一|いち}、{二|に}、{三|さん}」と{言|い}います。|Tôi nói "một, hai, ba".|r
+5|一日|いちにち|time|n|một ngày; cả ngày|{一日中|いちにちじゅう}{勉強|べんきょう}しました。|Tôi đã học suốt một ngày.|r
+5|いちばん|いちばん|adv|adv|nhất; số một|{日本|にほん}で{富士山|ふじさん}がいちばん{高|たか}いです。|Ở Nhật, núi Phú Sĩ cao nhất.|r|alt=一番
+5|いつ|いつ|pron|pron|khi nào|{誕生日|たんじょうび}はいつですか。|Sinh nhật của bạn là khi nào?|r
+5|五日|いつか|time|n|ngày mùng 5; 5 ngày|{五日|いつか}に{会|あ}いましょう。|Chúng ta gặp nhau vào ngày mùng 5 nhé.|r
+5|一緒|いっしょ|adv|n,adv|cùng nhau|{友達|ともだち}と{一緒|いっしょ}に{行|い}きます。|Tôi đi cùng bạn.|r
+5|五つ|いつつ|num|num|năm cái; năm tuổi|りんごを{五|いつ}つ{買|か}いました。|Tôi đã mua năm quả táo.|r
+5|いつも|いつも|adv|adv|luôn luôn; lúc nào cũng|いつも{七時|しちじ}に{起|お}きます。|Lúc nào tôi cũng dậy lúc 7 giờ.|r
+5|犬|いぬ|nature|n|con chó|{犬|いぬ}が{好|す}きです。|Tôi thích chó.|r
+5|今|いま|time|n|bây giờ|{今|いま}{何時|なんじ}ですか。|Bây giờ là mấy giờ?|r
+5|意味|いみ|school|n|ý nghĩa|この{言葉|ことば}の{意味|いみ}は{何|なん}ですか。|Nghĩa của từ này là gì?|r
+5|妹|いもうと|fam|n|em gái (của mình)|{妹|いもうと}は{高校生|こうこうせい}です。|Em gái tôi là học sinh cấp ba.|r
+5|嫌|いや|adjn|adj-na|ghét; không thích; khó chịu|{雨|あめ}の{日|ひ}は{嫌|いや}です。|Tôi không thích ngày mưa.|r
+5|入口|いりぐち|place|n|lối vào|{入口|いりぐち}はあちらです。|Lối vào ở phía kia.|r
+5|居る|いる|vstate|v1|có; ở (người, động vật)|{部屋|へや}に{誰|だれ}かいますか。|Có ai trong phòng không?|r|usually_kana=1
+5|要る|いる|vstate|v5|cần|お{金|かね}が{要|い}ります。|Tôi cần tiền.|r|usually_kana=1
+5|入れる|いれる|vdo|v1|cho vào; bỏ vào|コーヒーに{砂糖|さとう}を{入|い}れます。|Tôi bỏ đường vào cà phê.|r|trans=t;pair=入る
+5|色|いろ|color|n|màu sắc|どんな{色|いろ}が{好|す}きですか。|Bạn thích màu gì?|r
+5|いろいろ|いろいろ|adjn|adj-na,adv|nhiều loại; đủ thứ|{店|みせ}にいろいろな{物|もの}があります。|Trong cửa hàng có đủ thứ đồ.|r|alt=色々
+5|上|うえ|place|n|trên|{猫|ねこ}が{木|き}の{上|うえ}にいます。|Con mèo ở trên cây.|r
+5|後ろ|うしろ|place|n|phía sau|{私|わたし}の{後|うし}ろに{誰|だれ}かいます。|Có ai đó ở phía sau tôi.|r
+5|薄い|うすい|adji|adj-i|mỏng; nhạt|この{本|ほん}は{薄|うす}いです。|Cuốn sách này mỏng.|r
+5|歌|うた|leisure|n|bài hát|{日本|にほん}の{歌|うた}が{好|す}きです。|Tôi thích bài hát Nhật.|r
+5|歌う|うたう|leisure|v5|hát|{友達|ともだち}と{歌|うた}います。|Tôi hát cùng bạn.|r
+5|生まれる|うまれる|vstate|v1|được sinh ra|{私|わたし}は{東京|とうきょう}で{生|う}まれました。|Tôi sinh ra ở Tokyo.|r
+5|海|うみ|nature|n|biển|{夏|なつ}に{海|うみ}へ{行|い}きます。|Mùa hè tôi đi biển.|r
+5|売る|うる|money|v5|bán|この{店|みせ}は{果物|くだもの}を{売|う}っています。|Cửa hàng này bán trái cây.|r
+5|煩い|うるさい|adji|adj-i|ồn ào; phiền phức|{隣|となり}の{部屋|へや}はうるさいです。|Phòng bên cạnh ồn ào.|r|usually_kana=1
+5|上着|うわぎ|cloth|n|áo khoác; áo ngoài|{寒|さむ}いので{上着|うわぎ}を{着|き}ます。|Vì lạnh nên tôi mặc áo khoác.|r
+5|絵|え|leisure|n|tranh|{壁|かべ}に{絵|え}があります。|Trên tường có bức tranh.|r
+5|映画|えいが|leisure|n|phim; điện ảnh|{昨日|きのう}{映画|えいが}を{見|み}ました。|Hôm qua tôi đã xem phim.|r
+5|映画館|えいがかん|place|n|rạp chiếu phim|{映画館|えいがかん}は{駅|えき}の{前|まえ}です。|Rạp chiếu phim ở trước nhà ga.|r
+5|英語|えいご|school|n|tiếng Anh|{英語|えいご}を{勉強|べんきょう}しています。|Tôi đang học tiếng Anh.|r
+5|ええ|ええ|greet|interj|vâng; dạ|「{元気|げんき}ですか。」「ええ、{元気|げんき}です。」|"Bạn khỏe không?" "Vâng, tôi khỏe."|r
+5|駅|えき|place|n|nhà ga|{駅|えき}まで{十分|じゅっぷん}です。|Đến nhà ga mất 10 phút.|r
+5|エレベーター|エレベーター|home|n|thang máy|エレベーターで{五階|ごかい}へ{行|い}きます。|Tôi đi lên tầng 5 bằng thang máy.|r|origin=en: elevator
+5|鉛筆|えんぴつ|school|n|bút chì|{鉛筆|えんぴつ}で{書|か}きます。|Tôi viết bằng bút chì.|r

@@ -1,0 +1,247 @@
+# char|on (katakana, cách nhau bằng dấu cách)|kun (hiragana, "." trước okurigana)|Hán Việt|nghĩa Việt|status (r=reviewed, d=draft)|extras (on_hv=ON:âm,...)
+# Danh sách chữ lấy từ scripts/ja/data/waller_kanji.tsv; số nét, bộ, Jōyō lấy từ Unihan. Âm on/kun lọc từ kJapanese, giữ cách đọc thường gặp ở N5-N4.
+一|イチ イツ|ひと.つ|nhất|một|r
+七|シチ|なな.つ なの|thất|bảy|r
+万|マン バン||vạn|mười nghìn; vạn|r
+三|サン|み.つ|tam|ba|r
+上|ジョウ|うえ うわ かみ あ.げる あ.がる のぼ.る|thượng|trên; lên|r
+下|カ ゲ|した しも もと さ.げる さ.がる くだ.る くだ.さる お.りる|hạ|dưới; xuống|r
+不|フ ブ||bất|không; bất|r
+世|セイ セ|よ|thế|đời; thế giới|r
+中|チュウ|なか|trung|giữa; trong|r
+主|シュ|ぬし おも あるじ|chủ|chủ; chính|r
+九|キュウ ク|ここの.つ|cửu|chín|r
+事|ジ|こと|sự|việc; sự việc|r
+二|ニ|ふた.つ|nhị|hai|r
+五|ゴ|いつ.つ|ngũ|năm|r
+京|キョウ ケイ|みやこ|kinh|kinh đô|r
+人|ジン ニン|ひと|nhân|người|r
+今|コン キン|いま|kim|bây giờ; nay|r
+仕|シ ジ|つか.える|sĩ|làm việc; phục vụ|r
+代|ダイ タイ|か.わる よ しろ|đại|thay thế; thời đại|r
+以|イ||dĩ|bằng; từ ... trở đi|r
+休|キュウ|やす.む|hưu|nghỉ|r
+会|カイ エ|あ.う|hội|gặp; hội|r
+住|ジュウ|す.む|trú|sống; cư trú|r
+体|タイ|からだ|thể|cơ thể|r
+何|カ|なに なん|hà|cái gì; nào|r
+作|サク サ|つく.る|tác|làm; chế tạo|r
+使|シ|つか.う|sử|dùng; sai khiến|r
+借|シャク|か.りる|tá|mượn|r
+元|ゲン ガン|もと|nguyên|gốc; khỏe (元気)|r
+兄|ケイ キョウ|あに|huynh|anh trai|r
+先|セン|さき|tiên|trước; tiên|r
+入|ニュウ|い.る い.れる はい.る|nhập|vào; cho vào|r
+八|ハチ|や.つ|bát|tám|r
+公|コウ|おおやけ|công|công; chung|r
+六|ロク|む.っつ|lục|sáu|r
+円|エン|まる.い|viên|yên (tiền Nhật); tròn|r
+写|シャ|うつ.す|tả|chép; chụp|r
+冬|トウ|ふゆ|đông|mùa đông|r
+出|シュツ|で.る だ.す|xuất|ra; đưa ra|r
+切|セツ サイ|き.る|thiết|cắt|r
+別|ベツ|わか.れる|biệt|chia tay; khác|r
+前|ゼン|まえ|tiền|trước|r
+力|リョク リキ|ちから|lực|sức; lực|r
+勉|ベン||miễn|cố gắng; học|r
+動|ドウ|うご.く|động|động; chuyển động|r
+北|ホク|きた|bắc|bắc|r
+医|イ||y|y học; thầy thuốc|r
+十|ジュウ|とお|thập|mười|r
+千|セン|ち|thiên|nghìn|r
+午|ゴ|うま|ngọ|trưa; giờ Ngọ|r
+半|ハン|なか.ば|bán|một nửa|r
+南|ナン|みなみ|nam|nam|r
+去|キョ|さ.る|khứ|đi qua; đã qua|r
+友|ユウ|とも|hữu|bạn|r
+口|コウ ク|くち|khẩu|miệng; cửa|r
+古|コ|ふる.い|cổ|cũ|r
+台|ダイ タイ||đài|bệ; (đếm máy móc, xe)|r
+右|ウ ユウ|みぎ|hữu|bên phải|r
+同|ドウ|おな.じ|đồng|giống; cùng|r
+名|メイ ミョウ|な|danh|tên|r
+味|ミ|あじ|vị|vị|r
+品|ヒン|しな|phẩm|hàng; phẩm chất|r
+員|イン||viên|thành viên; nhân viên|r
+問|モン|と.う とい|vấn|hỏi; câu hỏi|r
+四|シ|よ.つ よん|tứ|bốn|r
+図|ズ ト|はか.る|đồ|hình; bản vẽ|r
+国|コク|くに|quốc|nước; quốc gia|r
+土|ド ト|つち|thổ|đất|r
+地|チ ジ||địa|đất; địa|r
+堂|ドウ||đường|sảnh; nhà lớn|r
+場|ジョウ|ば|trường|nơi; chỗ|r
+売|バイ|う.る|mại|bán|r
+夏|カ|なつ|hạ|mùa hè|r
+夕|セキ|ゆう|tịch|chiều tối|r
+外|ガイ ゲ|そと ほか|ngoại|ngoài; nước ngoài|r
+多|タ|おお.い|đa|nhiều|r
+夜|ヤ|よる よ|dạ|đêm|r
+大|ダイ タイ|おお.きい|đại|lớn|r
+天|テン|あめ あま|thiên|trời|r
+女|ジョ ニョ|おんな|nữ|phụ nữ; nữ|r
+妹|マイ|いもうと|muội|em gái|r
+姉|シ|あね|tỷ|chị gái|r
+始|シ|はじ.める|thủy|bắt đầu|r
+子|シ ス|こ|tử|con; trẻ|r
+字|ジ|あざ|tự|chữ|r
+学|ガク|まな.ぶ|học|học|r
+安|アン|やす.い|an|rẻ; yên ổn|r
+室|シツ|むろ|thất|phòng|r
+家|カ ケ|いえ うち や|gia|nhà; gia đình|r
+小|ショウ|ちい.さい こ お|tiểu|nhỏ|r
+少|ショウ|すく.ない すこ.し|thiểu|ít; một chút|r
+屋|オク|や|ốc|nhà; cửa hàng|r
+山|サン|やま|sơn|núi|r
+川|セン|かわ|xuyên|sông|r
+工|コウ ク||công|thợ; công nghiệp|r
+左|サ|ひだり|tả|bên trái|r
+帰|キ|かえ.る|quy|về|r
+年|ネン|とし|niên|năm; tuổi|r
+広|コウ|ひろ.い|quảng|rộng|r
+店|テン|みせ|điếm|cửa hàng|r
+度|ド|たび|độ|lần; mức độ|r
+建|ケン|た.てる|kiến|xây dựng|r
+弟|テイ ダイ|おとうと|đệ|em trai|r
+強|キョウ|つよ.い|cường|mạnh|r
+待|タイ|ま.つ|đãi|đợi|r
+後|ゴ コウ|のち うし.ろ あと|hậu|sau; phía sau|r
+心|シン|こころ|tâm|tim; lòng|r
+思|シ|おも.う|tư|nghĩ|r
+急|キュウ|いそ.ぐ|cấp|vội; gấp|r
+悪|アク|わる.い|ác|xấu; ác|r
+意|イ||ý|ý; ý nghĩ|r
+手|シュ|て|thủ|tay|r
+持|ジ|も.つ|trì|cầm; mang; có|r
+教|キョウ|おし.える|giáo|dạy|r
+文|ブン モン|ふみ|văn|văn; câu văn|r
+料|リョウ||liệu|nguyên liệu; phí|r
+新|シン|あたら.しい|tân|mới|r
+方|ホウ|かた|phương|hướng; phía; người (lịch sự)|r
+旅|リョ|たび|lữ|du lịch|r
+族|ゾク||tộc|gia tộc; dân tộc|r
+日|ニチ ジツ|ひ か|nhật|ngày; mặt trời|r
+早|ソウ|はや.い|tảo|sớm|r
+明|メイ|あか.るい あき.らか|minh|sáng; rõ|r
+映|エイ|うつ.る うつ.す|ánh|chiếu; phản chiếu|r
+春|シュン|はる|xuân|mùa xuân|r
+昼|チュウ|ひる|trú|ban ngày|r
+時|ジ|とき|thời|giờ; lúc|r
+曜|ヨウ||diệu|ngày trong tuần|r
+書|ショ|か.く|thư|viết; sách|r
+月|ゲツ ガツ|つき|nguyệt|tháng; mặt trăng|r
+有|ユウ|あ.る|hữu|có|r
+服|フク||phục|quần áo; phục|r
+朝|チョウ|あさ|triều|buổi sáng|r
+木|ボク モク|き|mộc|cây; gỗ|r
+本|ホン|もと|bản|sách; gốc|r
+来|ライ|く.る|lai|đến|r
+東|トウ|ひがし|đông|đông|r
+校|コウ||hiệu|trường học|r
+業|ギョウ|わざ|nghiệp|nghề; công việc|r
+楽|ガク ラク|たの.しい たの.しむ|lạc|vui; âm nhạc|r|on_hv=ガク:nhạc
+歌|カ|うた うた.う|ca|bài hát; hát|r
+止|シ|と.まる と.める|chỉ|dừng|r
+正|セイ ショウ|ただ.しい|chính|đúng; chính|r
+歩|ホ|ある.く|bộ|đi bộ|r
+死|シ|し.ぬ|tử|chết|r
+母|ボ|はは|mẫu|mẹ|r
+毎|マイ||mỗi|mỗi; hằng|r
+気|キ ケ||khí|khí; tinh thần; không khí|r
+水|スイ|みず|thủy|nước|r
+注|チュウ|そそ.ぐ|chú|rót; chú ý|r
+洋|ヨウ||dương|phương Tây; biển lớn|r
+海|カイ|うみ|hải|biển|r
+漢|カン||hán|Hán; chữ Hán|r
+火|カ|ひ|hỏa|lửa|r
+父|フ|ちち|phụ|cha|r
+牛|ギュウ|うし|ngưu|bò|r
+物|ブツ モツ|もの|vật|đồ vật|r
+特|トク||đặc|đặc biệt|r
+犬|ケン|いぬ|khuyển|chó|r
+理|リ||lý|lý lẽ; lý do|r
+生|セイ ショウ|い.きる う.まれる なま|sinh|sống; sinh ra; tươi|r
+用|ヨウ|もち.いる|dụng|dùng; việc|r
+田|デン|た|điền|ruộng|r
+男|ダン ナン|おとこ|nam|đàn ông; nam|r
+町|チョウ|まち|đinh|thị trấn; phố|r
+画|ガ カク||họa|tranh; nét|r
+界|カイ||giới|giới; thế giới|r
+病|ビョウ|や.む|bệnh|bệnh|r
+発|ハツ||phát|phát; xuất phát|r
+白|ハク|しろ.い|bạch|trắng|r
+百|ヒャク|もも|bách|trăm|r
+目|モク|め|mục|mắt|r
+真|シン|ま|chân|thật; chính xác|r
+着|チャク|き.る つ.く|trước|mặc; đến|r
+知|チ|し.る|tri|biết|r
+研|ケン|と.ぐ|nghiên|mài; nghiên cứu|r
+社|シャ|やしろ|xã|công ty; đền thờ|r
+私|シ|わたし わたくし|tư|tôi; riêng tư|r
+秋|シュウ|あき|thu|mùa thu|r
+究|キュウ|きわ.める|cứu|nghiên cứu sâu|r
+空|クウ|そら あ.く から|không|bầu trời; trống|r
+立|リツ|た.つ|lập|đứng; dựng|r
+答|トウ|こた.える|đáp|trả lời|r
+紙|シ|かみ|chỉ|giấy|r
+終|シュウ|お.わる|chung|kết thúc|r
+習|シュウ|なら.う|tập|học (tập); luyện tập|r
+考|コウ|かんが.える|khảo|suy nghĩ|r
+者|シャ|もの|giả|người (làm gì đó)|r
+聞|ブン モン|き.く|văn|nghe; hỏi|r
+肉|ニク||nhục|thịt|r
+自|ジ シ|みずか.ら|tự|tự mình|r
+色|ショク シキ|いろ|sắc|màu|r
+花|カ|はな|hoa|hoa|r
+英|エイ||anh|Anh; tinh hoa|r
+茶|チャ サ||trà|trà|r
+行|コウ ギョウ|い.く おこな.う|hành|đi; thực hiện|r
+西|セイ サイ|にし|tây|tây|r
+見|ケン|み.る み.える|kiến|nhìn; thấy|r
+親|シン|おや した.しい|thân|cha mẹ; thân thiết|r
+言|ゲン ゴン|い.う こと|ngôn|nói; lời|r
+計|ケイ|はか.る|kế|đo; kế hoạch|r
+試|シ|こころ.みる ため.す|thí|thử; thi|r
+話|ワ|はな.す はなし|thoại|nói chuyện; câu chuyện|r
+語|ゴ|かた.る|ngữ|ngôn ngữ; từ|r
+読|ドク|よ.む|độc|đọc|r
+買|バイ|か.う|mãi|mua|r
+貸|タイ|か.す|thải|cho mượn; cho thuê|r
+質|シツ シチ|ただ.す|chất|chất lượng; hỏi|r
+赤|セキ|あか.い|xích|đỏ|r
+走|ソウ|はし.る|tẩu|chạy|r
+起|キ|お.きる|khởi|thức dậy; khởi|r
+足|ソク|あし た.りる|túc|chân; đủ|r
+車|シャ|くるま|xa|xe|r
+転|テン|ころ.ぶ|chuyển|lăn; chuyển|r
+近|キン|ちか.い|cận|gần|r
+送|ソウ|おく.る|tống|gửi; tiễn|r
+通|ツウ|とお.る かよ.う|thông|đi qua; đi lại|r
+週|シュウ||chu|tuần|r
+運|ウン|はこ.ぶ|vận|vận chuyển; vận|r
+道|ドウ|みち|đạo|đường; đạo|r
+重|ジュウ|おも.い|trọng|nặng; quan trọng|r
+野|ヤ|の|dã|đồng ruộng; hoang dã|r
+金|キン|かね|kim|vàng; tiền|r
+銀|ギン||ngân|bạc|r
+長|チョウ|なが.い|trường|dài; trưởng|r
+開|カイ|ひら.く あ.く あ.ける|khai|mở|r
+間|カン|あいだ ま|gian|khoảng giữa; gian|r
+院|イン||viện|viện|r
+集|シュウ|あつ.まる あつ.める|tập|tập hợp|r
+雨|ウ|あめ|vũ|mưa|r
+電|デン||điện|điện|r
+青|セイ|あお.い|thanh|xanh|r
+音|オン|おと ね|âm|âm thanh|r
+題|ダイ||đề|đề; tiêu đề|r
+風|フウ|かぜ|phong|gió|r
+食|ショク|た.べる く.う|thực|ăn|r
+飯|ハン|めし|phạn|cơm|r
+飲|イン|の.む|ẩm|uống|r
+館|カン||quán|tòa nhà; quán|r
+駅|エキ||dịch|nhà ga|r
+験|ケン||nghiệm|kiểm nghiệm; thử|r
+高|コウ|たか.い|cao|cao; đắt|r
+魚|ギョ|さかな うお|ngư|cá|r
+鳥|チョウ|とり|điểu|chim|r
+黒|コク|くろ.い|hắc|đen|r

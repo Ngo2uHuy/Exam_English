@@ -1,0 +1,498 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-a-l-picture-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Ghép hội thoại với tranh A–F (1)",
+      "topic": "daily_life",
+      "image_description": "Sáu bức tranh A–F được mô tả bằng chữ trong các phương án; mỗi tranh khớp nhiều nhất một hội thoại, một tranh không dùng.",
+      "audio_script": [
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第一题。",
+          "pinyin": "Dì yī tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "请问，去机场怎么走？",
+          "pinyin": "Qǐngwèn, qù jīchǎng zěnme zǒu?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你坐地铁吧，很方便，一个小时就到。",
+          "pinyin": "Nǐ zuò dìtiě ba, hěn fāngbiàn, yí gè xiǎoshí jiù dào."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第二题。",
+          "pinyin": "Dì èr tí."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "这个西瓜怎么卖？",
+          "pinyin": "Zhège xīguā zěnme mài?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "十块钱一斤，很甜，你尝尝。",
+          "pinyin": "Shí kuài qián yì jīn, hěn tián, nǐ chángchang."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第三题。",
+          "pinyin": "Dì sān tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "外面下雨了，你带伞了吗？",
+          "pinyin": "Wàimiàn xiàyǔ le, nǐ dài sǎn le ma?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "带了，在我的包里。",
+          "pinyin": "Dài le, zài wǒ de bāo lǐ."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第四题。",
+          "pinyin": "Dì sì tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你怎么了？哪儿不舒服？",
+          "pinyin": "Nǐ zěnme le? Nǎr bù shūfu?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我头疼，还有点儿发烧。",
+          "pinyin": "Wǒ tóu téng, hái yǒudiǎnr fāshāo."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第五题。",
+          "pinyin": "Dì wǔ tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "生日快乐！这是给你的礼物。",
+          "pinyin": "Shēngrì kuàilè! Zhè shì gěi nǐ de lǐwù."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "谢谢，我太高兴了。",
+          "pinyin": "Xièxie, wǒ tài gāoxìng le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "下雨天，两个人在伞下说话",
+            "一个女人在向男人问路",
+            "一个女人在送朋友生日礼物",
+            "一个男人在水果店买西瓜",
+            "两个人在商店里买衣服",
+            "一个男人在医院里看病"
+          ],
+          "options_pinyin": [
+            "xiàyǔ tiān, liǎng gè rén zài sǎn xià shuōhuà",
+            "yí gè nǚrén zài xiàng nánrén wèn lù",
+            "yí gè nǚrén zài sòng péngyou shēngrì lǐwù",
+            "yí gè nánrén zài shuǐguǒ diàn mǎi xīguā",
+            "liǎng gè rén zài shāngdiàn lǐ mǎi yīfu",
+            "yí gè nánrén zài yīyuàn lǐ kànbìng"
+          ],
+          "answer": "B",
+          "explanation_vi": "女的问去机场怎么走，男的让她坐地铁。 Đáp án: 一个女人在向男人问路",
+          "evidence": "去机场怎么走",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "下雨天，两个人在伞下说话",
+            "一个女人在向男人问路",
+            "一个女人在送朋友生日礼物",
+            "一个男人在水果店买西瓜",
+            "两个人在商店里买衣服",
+            "一个男人在医院里看病"
+          ],
+          "options_pinyin": [
+            "xiàyǔ tiān, liǎng gè rén zài sǎn xià shuōhuà",
+            "yí gè nǚrén zài xiàng nánrén wèn lù",
+            "yí gè nǚrén zài sòng péngyou shēngrì lǐwù",
+            "yí gè nánrén zài shuǐguǒ diàn mǎi xīguā",
+            "liǎng gè rén zài shāngdiàn lǐ mǎi yīfu",
+            "yí gè nánrén zài yīyuàn lǐ kànbìng"
+          ],
+          "answer": "D",
+          "explanation_vi": "男的问西瓜的价钱，女的说十块钱一斤，所以是在买西瓜。 Đáp án: 一个男人在水果店买西瓜",
+          "evidence": "十块钱一斤",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "下雨天，两个人在伞下说话",
+            "一个女人在向男人问路",
+            "一个女人在送朋友生日礼物",
+            "一个男人在水果店买西瓜",
+            "两个人在商店里买衣服",
+            "一个男人在医院里看病"
+          ],
+          "options_pinyin": [
+            "xiàyǔ tiān, liǎng gè rén zài sǎn xià shuōhuà",
+            "yí gè nǚrén zài xiàng nánrén wèn lù",
+            "yí gè nǚrén zài sòng péngyou shēngrì lǐwù",
+            "yí gè nánrén zài shuǐguǒ diàn mǎi xīguā",
+            "liǎng gè rén zài shāngdiàn lǐ mǎi yīfu",
+            "yí gè nánrén zài yīyuàn lǐ kànbìng"
+          ],
+          "answer": "A",
+          "explanation_vi": "对话说外面下雨了，还问有没有带伞。 Đáp án: 下雨天，两个人在伞下说话",
+          "evidence": "外面下雨了",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "下雨天，两个人在伞下说话",
+            "一个女人在向男人问路",
+            "一个女人在送朋友生日礼物",
+            "一个男人在水果店买西瓜",
+            "两个人在商店里买衣服",
+            "一个男人在医院里看病"
+          ],
+          "options_pinyin": [
+            "xiàyǔ tiān, liǎng gè rén zài sǎn xià shuōhuà",
+            "yí gè nǚrén zài xiàng nánrén wèn lù",
+            "yí gè nǚrén zài sòng péngyou shēngrì lǐwù",
+            "yí gè nánrén zài shuǐguǒ diàn mǎi xīguā",
+            "liǎng gè rén zài shāngdiàn lǐ mǎi yīfu",
+            "yí gè nánrén zài yīyuàn lǐ kànbìng"
+          ],
+          "answer": "F",
+          "explanation_vi": "女的问哪儿不舒服，男的说头疼发烧，所以是在医院看病。 Đáp án: 一个男人在医院里看病",
+          "evidence": "我头疼，还有点儿发烧",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "下雨天，两个人在伞下说话",
+            "一个女人在向男人问路",
+            "一个女人在送朋友生日礼物",
+            "一个男人在水果店买西瓜",
+            "两个人在商店里买衣服",
+            "一个男人在医院里看病"
+          ],
+          "options_pinyin": [
+            "xiàyǔ tiān, liǎng gè rén zài sǎn xià shuōhuà",
+            "yí gè nǚrén zài xiàng nánrén wèn lù",
+            "yí gè nǚrén zài sòng péngyou shēngrì lǐwù",
+            "yí gè nánrén zài shuǐguǒ diàn mǎi xīguā",
+            "liǎng gè rén zài shāngdiàn lǐ mǎi yīfu",
+            "yí gè nánrén zài yīyuàn lǐ kànbìng"
+          ],
+          "answer": "C",
+          "explanation_vi": "女的祝男的生日快乐，还送给他礼物。 Đáp án: 一个女人在送朋友生日礼物",
+          "evidence": "这是给你的礼物",
+          "skill_tag": "photo_description"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-picture-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Ghép hội thoại với tranh A–F (2)",
+      "topic": "daily_life",
+      "image_description": "Sáu bức tranh A–F được mô tả bằng chữ trong các phương án; mỗi tranh khớp nhiều nhất một hội thoại, một tranh không dùng.",
+      "audio_script": [
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第六题。",
+          "pinyin": "Dì liù tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "请问，这里可以打电话吗？",
+          "pinyin": "Qǐngwèn, zhèlǐ kěyǐ dǎdiànhuà ma?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "对不起，这里是图书馆，请安静。",
+          "pinyin": "Duìbùqǐ, zhèlǐ shì túshūguǎn, qǐng ānjìng."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第七题。",
+          "pinyin": "Dì qī tí."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你每天都运动吗？",
+          "pinyin": "Nǐ měi tiān dōu yùndòng ma?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "是的，我早上去公园跑步，跑半个小时。",
+          "pinyin": "Shì de, wǒ zǎoshang qù gōngyuán pǎobù, pǎo bàn gè xiǎoshí."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第八题。",
+          "pinyin": "Dì bā tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你想吃什么？",
+          "pinyin": "Nǐ xiǎng chī shénme?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我要一碗面条儿，再要一个鸡蛋。",
+          "pinyin": "Wǒ yào yì wǎn miàntiáor, zài yào yí gè jīdàn."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第九题。",
+          "pinyin": "Dì jiǔ tí."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "您好，我想去火车站，请快一点儿。",
+          "pinyin": "Nín hǎo, wǒ xiǎng qù huǒchē zhàn, qǐng kuài yìdiǎnr."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好的，请坐，二十分钟就到。",
+          "pinyin": "Hǎo de, qǐng zuò, èr shí fēnzhōng jiù dào."
+        },
+        {
+          "speaker": "旁白",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "第十题。",
+          "pinyin": "Dì shí tí."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "明天下午我们去踢足球，你去不去？",
+          "pinyin": "Míngtiān xiàwǔ wǒmen qù tī zúqiú, nǐ qù bú qù?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "去，我早就想去了。",
+          "pinyin": "Qù, wǒ zǎo jiù xiǎng qù le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第6题",
+          "options": [
+            "一个女人在公园里跑步",
+            "孩子们在教室里跳舞",
+            "两个人在饭馆里点菜",
+            "两个朋友在说去踢足球的事",
+            "人们在图书馆里看书",
+            "一个女人坐出租车去火车站"
+          ],
+          "options_pinyin": [
+            "yí gè nǚrén zài gōngyuán lǐ pǎobù",
+            "háizimen zài jiàoshì lǐ tiàowǔ",
+            "liǎng gè rén zài fànguǎn lǐ diǎn cài",
+            "liǎng gè péngyou zài shuō qù tī zúqiú de shì",
+            "rénmen zài túshūguǎn lǐ kàn shū",
+            "yí gè nǚrén zuò chūzūchē qù huǒchē zhàn"
+          ],
+          "answer": "E",
+          "explanation_vi": "男的说这里是图书馆，请安静，所以画面应是人们在图书馆里。 Đáp án: 人们在图书馆里看书",
+          "evidence": "这里是图书馆",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第7题",
+          "options": [
+            "一个女人在公园里跑步",
+            "孩子们在教室里跳舞",
+            "两个人在饭馆里点菜",
+            "两个朋友在说去踢足球的事",
+            "人们在图书馆里看书",
+            "一个女人坐出租车去火车站"
+          ],
+          "options_pinyin": [
+            "yí gè nǚrén zài gōngyuán lǐ pǎobù",
+            "háizimen zài jiàoshì lǐ tiàowǔ",
+            "liǎng gè rén zài fànguǎn lǐ diǎn cài",
+            "liǎng gè péngyou zài shuō qù tī zúqiú de shì",
+            "rénmen zài túshūguǎn lǐ kàn shū",
+            "yí gè nǚrén zuò chūzūchē qù huǒchē zhàn"
+          ],
+          "answer": "A",
+          "explanation_vi": "女的说她早上去公园跑步。 Đáp án: 一个女人在公园里跑步",
+          "evidence": "我早上去公园跑步",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第8题",
+          "options": [
+            "一个女人在公园里跑步",
+            "孩子们在教室里跳舞",
+            "两个人在饭馆里点菜",
+            "两个朋友在说去踢足球的事",
+            "人们在图书馆里看书",
+            "一个女人坐出租车去火车站"
+          ],
+          "options_pinyin": [
+            "yí gè nǚrén zài gōngyuán lǐ pǎobù",
+            "háizimen zài jiàoshì lǐ tiàowǔ",
+            "liǎng gè rén zài fànguǎn lǐ diǎn cài",
+            "liǎng gè péngyou zài shuō qù tī zúqiú de shì",
+            "rénmen zài túshūguǎn lǐ kàn shū",
+            "yí gè nǚrén zuò chūzūchē qù huǒchē zhàn"
+          ],
+          "answer": "C",
+          "explanation_vi": "男的说要面条儿和鸡蛋，这是在饭馆点菜。 Đáp án: 两个人在饭馆里点菜",
+          "evidence": "我要一碗面条儿，再要一个鸡蛋",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第9题",
+          "options": [
+            "一个女人在公园里跑步",
+            "孩子们在教室里跳舞",
+            "两个人在饭馆里点菜",
+            "两个朋友在说去踢足球的事",
+            "人们在图书馆里看书",
+            "一个女人坐出租车去火车站"
+          ],
+          "options_pinyin": [
+            "yí gè nǚrén zài gōngyuán lǐ pǎobù",
+            "háizimen zài jiàoshì lǐ tiàowǔ",
+            "liǎng gè rén zài fànguǎn lǐ diǎn cài",
+            "liǎng gè péngyou zài shuō qù tī zúqiú de shì",
+            "rénmen zài túshūguǎn lǐ kàn shū",
+            "yí gè nǚrén zuò chūzūchē qù huǒchē zhàn"
+          ],
+          "answer": "F",
+          "explanation_vi": "女的说想去火车站，男的让她坐，二十分钟就到，所以她在出租车上。 Đáp án: 一个女人坐出租车去火车站",
+          "evidence": "我想去火车站",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第10题",
+          "options": [
+            "一个女人在公园里跑步",
+            "孩子们在教室里跳舞",
+            "两个人在饭馆里点菜",
+            "两个朋友在说去踢足球的事",
+            "人们在图书馆里看书",
+            "一个女人坐出租车去火车站"
+          ],
+          "options_pinyin": [
+            "yí gè nǚrén zài gōngyuán lǐ pǎobù",
+            "háizimen zài jiàoshì lǐ tiàowǔ",
+            "liǎng gè rén zài fànguǎn lǐ diǎn cài",
+            "liǎng gè péngyou zài shuō qù tī zúqiú de shì",
+            "rénmen zài túshūguǎn lǐ kàn shū",
+            "yí gè nǚrén zuò chūzūchē qù huǒchē zhàn"
+          ],
+          "answer": "D",
+          "explanation_vi": "男的约女的明天踢足球，女的说去，所以两人在说踢足球的事。 Đáp án: 两个朋友在说去踢足球的事",
+          "evidence": "我们去踢足球",
+          "skill_tag": "photo_description"
+        }
+      ]
+    }
+  ]
+}

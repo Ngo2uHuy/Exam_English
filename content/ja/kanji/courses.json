@@ -1,0 +1,2947 @@
+{
+  "source": "Khóa kanji sinh tự động từ content/ja/kanji/kanji.json (xem nguồn trong file đó).",
+  "courses": [
+    {
+      "id": "jlpt-kanji-n5",
+      "slug": "jlpt-kanji-n5",
+      "title": "Kanji JLPT N5",
+      "goal": "Kanji JLPT N5",
+      "description": "79 chữ kanji JLPT N5 với âm on/kun, Hán Việt và nghĩa Việt.",
+      "order": 30,
+      "lang": "ja"
+    },
+    {
+      "id": "jlpt-kanji-n4",
+      "slug": "jlpt-kanji-n4",
+      "title": "Kanji JLPT N4",
+      "goal": "Kanji JLPT N4",
+      "description": "166 chữ kanji JLPT N4 với âm on/kun, Hán Việt và nghĩa Việt.",
+      "order": 40,
+      "lang": "ja"
+    }
+  ],
+  "course_lessons": [
+    {
+      "id": "jlpt-kanji-n5-l01",
+      "course_id": "jlpt-kanji-n5",
+      "title": "Kanji N5 - bài 1",
+      "subtitle": "日 一 国 人 年 大 十 二 本 中",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 1
+    },
+    {
+      "id": "jlpt-kanji-n5-l02",
+      "course_id": "jlpt-kanji-n5",
+      "title": "Kanji N5 - bài 2",
+      "subtitle": "長 出 三 時 行 見 月 後 前 生",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 2
+    },
+    {
+      "id": "jlpt-kanji-n5-l03",
+      "course_id": "jlpt-kanji-n5",
+      "title": "Kanji N5 - bài 3",
+      "subtitle": "五 間 上 東 四 今 金 九 入 学",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 3
+    },
+    {
+      "id": "jlpt-kanji-n5-l04",
+      "course_id": "jlpt-kanji-n5",
+      "title": "Kanji N5 - bài 4",
+      "subtitle": "高 円 子 外 八 六 下 来 気 小",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 4
+    },
+    {
+      "id": "jlpt-kanji-n5-l05",
+      "course_id": "jlpt-kanji-n5",
+      "title": "Kanji N5 - bài 5",
+      "subtitle": "七 山 話 女 北 午 百 書 先 名",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 5
+    },
+    {
+      "id": "jlpt-kanji-n5-l06",
+      "course_id": "jlpt-kanji-n5",
+      "title": "Kanji N5 - bài 6",
+      "subtitle": "川 千 水 半 男 西 電 校 語 土",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 6
+    },
+    {
+      "id": "jlpt-kanji-n5-l07",
+      "course_id": "jlpt-kanji-n5",
+      "title": "Kanji N5 - bài 7",
+      "subtitle": "木 聞 食 車 何 南 万 毎 白 天",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 7
+    },
+    {
+      "id": "jlpt-kanji-n5-l08",
+      "course_id": "jlpt-kanji-n5",
+      "title": "Kanji N5 - bài 8",
+      "subtitle": "母 火 右 読 友 左 休 父 雨",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 8
+    },
+    {
+      "id": "jlpt-kanji-n4-l01",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 1",
+      "subtitle": "会 同 事 自 社 発 者 地 業 方",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 1
+    },
+    {
+      "id": "jlpt-kanji-n4-l02",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 2",
+      "subtitle": "新 場 員 立 開 手 力 問 代 明",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 2
+    },
+    {
+      "id": "jlpt-kanji-n4-l03",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 3",
+      "subtitle": "動 京 目 通 言 理 体 田 主 題",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 3
+    },
+    {
+      "id": "jlpt-kanji-n4-l04",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 4",
+      "subtitle": "意 不 作 用 度 強 公 持 野 以",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 4
+    },
+    {
+      "id": "jlpt-kanji-n4-l05",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 5",
+      "subtitle": "思 家 世 多 正 安 院 心 界 教",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 5
+    },
+    {
+      "id": "jlpt-kanji-n4-l06",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 6",
+      "subtitle": "文 元 重 近 考 画 海 売 知 道",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 6
+    },
+    {
+      "id": "jlpt-kanji-n4-l07",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 7",
+      "subtitle": "集 別 物 使 品 計 死 特 私 始",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 7
+    },
+    {
+      "id": "jlpt-kanji-n4-l08",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 8",
+      "subtitle": "朝 運 終 台 広 住 真 有 口 少",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 8
+    },
+    {
+      "id": "jlpt-kanji-n4-l09",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 9",
+      "subtitle": "町 料 工 建 空 急 止 送 切 転",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 9
+    },
+    {
+      "id": "jlpt-kanji-n4-l10",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 10",
+      "subtitle": "研 足 究 楽 起 着 店 病 質 待",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 10
+    },
+    {
+      "id": "jlpt-kanji-n4-l11",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 11",
+      "subtitle": "試 族 銀 早 映 親 験 英 医 仕",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 11
+    },
+    {
+      "id": "jlpt-kanji-n4-l12",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 12",
+      "subtitle": "去 味 写 字 答 夜 音 注 帰 古",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 12
+    },
+    {
+      "id": "jlpt-kanji-n4-l13",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 13",
+      "subtitle": "歌 買 悪 図 週 室 歩 風 紙 黒",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 13
+    },
+    {
+      "id": "jlpt-kanji-n4-l14",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 14",
+      "subtitle": "花 春 赤 青 館 屋 色 走 秋 夏",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 14
+    },
+    {
+      "id": "jlpt-kanji-n4-l15",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 15",
+      "subtitle": "習 駅 洋 旅 服 夕 借 曜 飲 肉",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 15
+    },
+    {
+      "id": "jlpt-kanji-n4-l16",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 16",
+      "subtitle": "貸 堂 鳥 飯 勉 冬 昼 茶 弟 牛",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 16
+    },
+    {
+      "id": "jlpt-kanji-n4-l17",
+      "course_id": "jlpt-kanji-n4",
+      "title": "Kanji N4 - bài 17",
+      "subtitle": "魚 兄 犬 妹 姉 漢",
+      "emoji": "🈶",
+      "image_url": null,
+      "order": 17
+    }
+  ],
+  "course_words": [
+    {
+      "id": "jak:日",
+      "lesson_id": "jlpt-kanji-n5-l01",
+      "term": "日",
+      "meaning_vi": "nhật — ngày; mặt trời",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:一",
+      "lesson_id": "jlpt-kanji-n5-l01",
+      "term": "一",
+      "meaning_vi": "nhất — một",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:国",
+      "lesson_id": "jlpt-kanji-n5-l01",
+      "term": "国",
+      "meaning_vi": "quốc — nước; quốc gia",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:人",
+      "lesson_id": "jlpt-kanji-n5-l01",
+      "term": "人",
+      "meaning_vi": "nhân — người",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:年",
+      "lesson_id": "jlpt-kanji-n5-l01",
+      "term": "年",
+      "meaning_vi": "niên — năm; tuổi",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:大",
+      "lesson_id": "jlpt-kanji-n5-l01",
+      "term": "大",
+      "meaning_vi": "đại — lớn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:十",
+      "lesson_id": "jlpt-kanji-n5-l01",
+      "term": "十",
+      "meaning_vi": "thập — mười",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:二",
+      "lesson_id": "jlpt-kanji-n5-l01",
+      "term": "二",
+      "meaning_vi": "nhị — hai",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:本",
+      "lesson_id": "jlpt-kanji-n5-l01",
+      "term": "本",
+      "meaning_vi": "bản — sách; gốc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:中",
+      "lesson_id": "jlpt-kanji-n5-l01",
+      "term": "中",
+      "meaning_vi": "trung — giữa; trong",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:長",
+      "lesson_id": "jlpt-kanji-n5-l02",
+      "term": "長",
+      "meaning_vi": "trường — dài; trưởng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:出",
+      "lesson_id": "jlpt-kanji-n5-l02",
+      "term": "出",
+      "meaning_vi": "xuất — ra; đưa ra",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:三",
+      "lesson_id": "jlpt-kanji-n5-l02",
+      "term": "三",
+      "meaning_vi": "tam — ba",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:時",
+      "lesson_id": "jlpt-kanji-n5-l02",
+      "term": "時",
+      "meaning_vi": "thời — giờ; lúc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:行",
+      "lesson_id": "jlpt-kanji-n5-l02",
+      "term": "行",
+      "meaning_vi": "hành — đi; thực hiện",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:見",
+      "lesson_id": "jlpt-kanji-n5-l02",
+      "term": "見",
+      "meaning_vi": "kiến — nhìn; thấy",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:月",
+      "lesson_id": "jlpt-kanji-n5-l02",
+      "term": "月",
+      "meaning_vi": "nguyệt — tháng; mặt trăng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:後",
+      "lesson_id": "jlpt-kanji-n5-l02",
+      "term": "後",
+      "meaning_vi": "hậu — sau; phía sau",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:前",
+      "lesson_id": "jlpt-kanji-n5-l02",
+      "term": "前",
+      "meaning_vi": "tiền — trước",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:生",
+      "lesson_id": "jlpt-kanji-n5-l02",
+      "term": "生",
+      "meaning_vi": "sinh — sống; sinh ra; tươi",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:五",
+      "lesson_id": "jlpt-kanji-n5-l03",
+      "term": "五",
+      "meaning_vi": "ngũ — năm",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:間",
+      "lesson_id": "jlpt-kanji-n5-l03",
+      "term": "間",
+      "meaning_vi": "gian — khoảng giữa; gian",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:上",
+      "lesson_id": "jlpt-kanji-n5-l03",
+      "term": "上",
+      "meaning_vi": "thượng — trên; lên",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:東",
+      "lesson_id": "jlpt-kanji-n5-l03",
+      "term": "東",
+      "meaning_vi": "đông — đông",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:四",
+      "lesson_id": "jlpt-kanji-n5-l03",
+      "term": "四",
+      "meaning_vi": "tứ — bốn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:今",
+      "lesson_id": "jlpt-kanji-n5-l03",
+      "term": "今",
+      "meaning_vi": "kim — bây giờ; nay",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:金",
+      "lesson_id": "jlpt-kanji-n5-l03",
+      "term": "金",
+      "meaning_vi": "kim — vàng; tiền",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:九",
+      "lesson_id": "jlpt-kanji-n5-l03",
+      "term": "九",
+      "meaning_vi": "cửu — chín",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:入",
+      "lesson_id": "jlpt-kanji-n5-l03",
+      "term": "入",
+      "meaning_vi": "nhập — vào; cho vào",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:学",
+      "lesson_id": "jlpt-kanji-n5-l03",
+      "term": "学",
+      "meaning_vi": "học — học",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:高",
+      "lesson_id": "jlpt-kanji-n5-l04",
+      "term": "高",
+      "meaning_vi": "cao — cao; đắt",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:円",
+      "lesson_id": "jlpt-kanji-n5-l04",
+      "term": "円",
+      "meaning_vi": "viên — yên (tiền Nhật); tròn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:子",
+      "lesson_id": "jlpt-kanji-n5-l04",
+      "term": "子",
+      "meaning_vi": "tử — con; trẻ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:外",
+      "lesson_id": "jlpt-kanji-n5-l04",
+      "term": "外",
+      "meaning_vi": "ngoại — ngoài; nước ngoài",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:八",
+      "lesson_id": "jlpt-kanji-n5-l04",
+      "term": "八",
+      "meaning_vi": "bát — tám",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:六",
+      "lesson_id": "jlpt-kanji-n5-l04",
+      "term": "六",
+      "meaning_vi": "lục — sáu",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:下",
+      "lesson_id": "jlpt-kanji-n5-l04",
+      "term": "下",
+      "meaning_vi": "hạ — dưới; xuống",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:来",
+      "lesson_id": "jlpt-kanji-n5-l04",
+      "term": "来",
+      "meaning_vi": "lai — đến",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:気",
+      "lesson_id": "jlpt-kanji-n5-l04",
+      "term": "気",
+      "meaning_vi": "khí — khí; tinh thần; không khí",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:小",
+      "lesson_id": "jlpt-kanji-n5-l04",
+      "term": "小",
+      "meaning_vi": "tiểu — nhỏ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:七",
+      "lesson_id": "jlpt-kanji-n5-l05",
+      "term": "七",
+      "meaning_vi": "thất — bảy",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:山",
+      "lesson_id": "jlpt-kanji-n5-l05",
+      "term": "山",
+      "meaning_vi": "sơn — núi",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:話",
+      "lesson_id": "jlpt-kanji-n5-l05",
+      "term": "話",
+      "meaning_vi": "thoại — nói chuyện; câu chuyện",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:女",
+      "lesson_id": "jlpt-kanji-n5-l05",
+      "term": "女",
+      "meaning_vi": "nữ — phụ nữ; nữ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:北",
+      "lesson_id": "jlpt-kanji-n5-l05",
+      "term": "北",
+      "meaning_vi": "bắc — bắc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:午",
+      "lesson_id": "jlpt-kanji-n5-l05",
+      "term": "午",
+      "meaning_vi": "ngọ — trưa; giờ Ngọ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:百",
+      "lesson_id": "jlpt-kanji-n5-l05",
+      "term": "百",
+      "meaning_vi": "bách — trăm",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:書",
+      "lesson_id": "jlpt-kanji-n5-l05",
+      "term": "書",
+      "meaning_vi": "thư — viết; sách",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:先",
+      "lesson_id": "jlpt-kanji-n5-l05",
+      "term": "先",
+      "meaning_vi": "tiên — trước; tiên",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:名",
+      "lesson_id": "jlpt-kanji-n5-l05",
+      "term": "名",
+      "meaning_vi": "danh — tên",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:川",
+      "lesson_id": "jlpt-kanji-n5-l06",
+      "term": "川",
+      "meaning_vi": "xuyên — sông",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:千",
+      "lesson_id": "jlpt-kanji-n5-l06",
+      "term": "千",
+      "meaning_vi": "thiên — nghìn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:水",
+      "lesson_id": "jlpt-kanji-n5-l06",
+      "term": "水",
+      "meaning_vi": "thủy — nước",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:半",
+      "lesson_id": "jlpt-kanji-n5-l06",
+      "term": "半",
+      "meaning_vi": "bán — một nửa",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:男",
+      "lesson_id": "jlpt-kanji-n5-l06",
+      "term": "男",
+      "meaning_vi": "nam — đàn ông; nam",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:西",
+      "lesson_id": "jlpt-kanji-n5-l06",
+      "term": "西",
+      "meaning_vi": "tây — tây",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:電",
+      "lesson_id": "jlpt-kanji-n5-l06",
+      "term": "電",
+      "meaning_vi": "điện — điện",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:校",
+      "lesson_id": "jlpt-kanji-n5-l06",
+      "term": "校",
+      "meaning_vi": "hiệu — trường học",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:語",
+      "lesson_id": "jlpt-kanji-n5-l06",
+      "term": "語",
+      "meaning_vi": "ngữ — ngôn ngữ; từ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:土",
+      "lesson_id": "jlpt-kanji-n5-l06",
+      "term": "土",
+      "meaning_vi": "thổ — đất",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:木",
+      "lesson_id": "jlpt-kanji-n5-l07",
+      "term": "木",
+      "meaning_vi": "mộc — cây; gỗ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:聞",
+      "lesson_id": "jlpt-kanji-n5-l07",
+      "term": "聞",
+      "meaning_vi": "văn — nghe; hỏi",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:食",
+      "lesson_id": "jlpt-kanji-n5-l07",
+      "term": "食",
+      "meaning_vi": "thực — ăn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:車",
+      "lesson_id": "jlpt-kanji-n5-l07",
+      "term": "車",
+      "meaning_vi": "xa — xe",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:何",
+      "lesson_id": "jlpt-kanji-n5-l07",
+      "term": "何",
+      "meaning_vi": "hà — cái gì; nào",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:南",
+      "lesson_id": "jlpt-kanji-n5-l07",
+      "term": "南",
+      "meaning_vi": "nam — nam",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:万",
+      "lesson_id": "jlpt-kanji-n5-l07",
+      "term": "万",
+      "meaning_vi": "vạn — mười nghìn; vạn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:毎",
+      "lesson_id": "jlpt-kanji-n5-l07",
+      "term": "毎",
+      "meaning_vi": "mỗi — mỗi; hằng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:白",
+      "lesson_id": "jlpt-kanji-n5-l07",
+      "term": "白",
+      "meaning_vi": "bạch — trắng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:天",
+      "lesson_id": "jlpt-kanji-n5-l07",
+      "term": "天",
+      "meaning_vi": "thiên — trời",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:母",
+      "lesson_id": "jlpt-kanji-n5-l08",
+      "term": "母",
+      "meaning_vi": "mẫu — mẹ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:火",
+      "lesson_id": "jlpt-kanji-n5-l08",
+      "term": "火",
+      "meaning_vi": "hỏa — lửa",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:右",
+      "lesson_id": "jlpt-kanji-n5-l08",
+      "term": "右",
+      "meaning_vi": "hữu — bên phải",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:読",
+      "lesson_id": "jlpt-kanji-n5-l08",
+      "term": "読",
+      "meaning_vi": "độc — đọc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:友",
+      "lesson_id": "jlpt-kanji-n5-l08",
+      "term": "友",
+      "meaning_vi": "hữu — bạn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:左",
+      "lesson_id": "jlpt-kanji-n5-l08",
+      "term": "左",
+      "meaning_vi": "tả — bên trái",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:休",
+      "lesson_id": "jlpt-kanji-n5-l08",
+      "term": "休",
+      "meaning_vi": "hưu — nghỉ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:父",
+      "lesson_id": "jlpt-kanji-n5-l08",
+      "term": "父",
+      "meaning_vi": "phụ — cha",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:雨",
+      "lesson_id": "jlpt-kanji-n5-l08",
+      "term": "雨",
+      "meaning_vi": "vũ — mưa",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 5
+      }
+    },
+    {
+      "id": "jak:会",
+      "lesson_id": "jlpt-kanji-n4-l01",
+      "term": "会",
+      "meaning_vi": "hội — gặp; hội",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:同",
+      "lesson_id": "jlpt-kanji-n4-l01",
+      "term": "同",
+      "meaning_vi": "đồng — giống; cùng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:事",
+      "lesson_id": "jlpt-kanji-n4-l01",
+      "term": "事",
+      "meaning_vi": "sự — việc; sự việc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:自",
+      "lesson_id": "jlpt-kanji-n4-l01",
+      "term": "自",
+      "meaning_vi": "tự — tự mình",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:社",
+      "lesson_id": "jlpt-kanji-n4-l01",
+      "term": "社",
+      "meaning_vi": "xã — công ty; đền thờ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:発",
+      "lesson_id": "jlpt-kanji-n4-l01",
+      "term": "発",
+      "meaning_vi": "phát — phát; xuất phát",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:者",
+      "lesson_id": "jlpt-kanji-n4-l01",
+      "term": "者",
+      "meaning_vi": "giả — người (làm gì đó)",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:地",
+      "lesson_id": "jlpt-kanji-n4-l01",
+      "term": "地",
+      "meaning_vi": "địa — đất; địa",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:業",
+      "lesson_id": "jlpt-kanji-n4-l01",
+      "term": "業",
+      "meaning_vi": "nghiệp — nghề; công việc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:方",
+      "lesson_id": "jlpt-kanji-n4-l01",
+      "term": "方",
+      "meaning_vi": "phương — hướng; phía; người (lịch sự)",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:新",
+      "lesson_id": "jlpt-kanji-n4-l02",
+      "term": "新",
+      "meaning_vi": "tân — mới",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:場",
+      "lesson_id": "jlpt-kanji-n4-l02",
+      "term": "場",
+      "meaning_vi": "trường — nơi; chỗ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:員",
+      "lesson_id": "jlpt-kanji-n4-l02",
+      "term": "員",
+      "meaning_vi": "viên — thành viên; nhân viên",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:立",
+      "lesson_id": "jlpt-kanji-n4-l02",
+      "term": "立",
+      "meaning_vi": "lập — đứng; dựng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:開",
+      "lesson_id": "jlpt-kanji-n4-l02",
+      "term": "開",
+      "meaning_vi": "khai — mở",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:手",
+      "lesson_id": "jlpt-kanji-n4-l02",
+      "term": "手",
+      "meaning_vi": "thủ — tay",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:力",
+      "lesson_id": "jlpt-kanji-n4-l02",
+      "term": "力",
+      "meaning_vi": "lực — sức; lực",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:問",
+      "lesson_id": "jlpt-kanji-n4-l02",
+      "term": "問",
+      "meaning_vi": "vấn — hỏi; câu hỏi",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:代",
+      "lesson_id": "jlpt-kanji-n4-l02",
+      "term": "代",
+      "meaning_vi": "đại — thay thế; thời đại",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:明",
+      "lesson_id": "jlpt-kanji-n4-l02",
+      "term": "明",
+      "meaning_vi": "minh — sáng; rõ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:動",
+      "lesson_id": "jlpt-kanji-n4-l03",
+      "term": "動",
+      "meaning_vi": "động — động; chuyển động",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:京",
+      "lesson_id": "jlpt-kanji-n4-l03",
+      "term": "京",
+      "meaning_vi": "kinh — kinh đô",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:目",
+      "lesson_id": "jlpt-kanji-n4-l03",
+      "term": "目",
+      "meaning_vi": "mục — mắt",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:通",
+      "lesson_id": "jlpt-kanji-n4-l03",
+      "term": "通",
+      "meaning_vi": "thông — đi qua; đi lại",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:言",
+      "lesson_id": "jlpt-kanji-n4-l03",
+      "term": "言",
+      "meaning_vi": "ngôn — nói; lời",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:理",
+      "lesson_id": "jlpt-kanji-n4-l03",
+      "term": "理",
+      "meaning_vi": "lý — lý lẽ; lý do",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:体",
+      "lesson_id": "jlpt-kanji-n4-l03",
+      "term": "体",
+      "meaning_vi": "thể — cơ thể",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:田",
+      "lesson_id": "jlpt-kanji-n4-l03",
+      "term": "田",
+      "meaning_vi": "điền — ruộng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:主",
+      "lesson_id": "jlpt-kanji-n4-l03",
+      "term": "主",
+      "meaning_vi": "chủ — chủ; chính",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:題",
+      "lesson_id": "jlpt-kanji-n4-l03",
+      "term": "題",
+      "meaning_vi": "đề — đề; tiêu đề",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:意",
+      "lesson_id": "jlpt-kanji-n4-l04",
+      "term": "意",
+      "meaning_vi": "ý — ý; ý nghĩ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:不",
+      "lesson_id": "jlpt-kanji-n4-l04",
+      "term": "不",
+      "meaning_vi": "bất — không; bất",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:作",
+      "lesson_id": "jlpt-kanji-n4-l04",
+      "term": "作",
+      "meaning_vi": "tác — làm; chế tạo",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:用",
+      "lesson_id": "jlpt-kanji-n4-l04",
+      "term": "用",
+      "meaning_vi": "dụng — dùng; việc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:度",
+      "lesson_id": "jlpt-kanji-n4-l04",
+      "term": "度",
+      "meaning_vi": "độ — lần; mức độ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:強",
+      "lesson_id": "jlpt-kanji-n4-l04",
+      "term": "強",
+      "meaning_vi": "cường — mạnh",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:公",
+      "lesson_id": "jlpt-kanji-n4-l04",
+      "term": "公",
+      "meaning_vi": "công — công; chung",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:持",
+      "lesson_id": "jlpt-kanji-n4-l04",
+      "term": "持",
+      "meaning_vi": "trì — cầm; mang; có",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:野",
+      "lesson_id": "jlpt-kanji-n4-l04",
+      "term": "野",
+      "meaning_vi": "dã — đồng ruộng; hoang dã",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:以",
+      "lesson_id": "jlpt-kanji-n4-l04",
+      "term": "以",
+      "meaning_vi": "dĩ — bằng; từ ... trở đi",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:思",
+      "lesson_id": "jlpt-kanji-n4-l05",
+      "term": "思",
+      "meaning_vi": "tư — nghĩ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:家",
+      "lesson_id": "jlpt-kanji-n4-l05",
+      "term": "家",
+      "meaning_vi": "gia — nhà; gia đình",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:世",
+      "lesson_id": "jlpt-kanji-n4-l05",
+      "term": "世",
+      "meaning_vi": "thế — đời; thế giới",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:多",
+      "lesson_id": "jlpt-kanji-n4-l05",
+      "term": "多",
+      "meaning_vi": "đa — nhiều",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:正",
+      "lesson_id": "jlpt-kanji-n4-l05",
+      "term": "正",
+      "meaning_vi": "chính — đúng; chính",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:安",
+      "lesson_id": "jlpt-kanji-n4-l05",
+      "term": "安",
+      "meaning_vi": "an — rẻ; yên ổn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:院",
+      "lesson_id": "jlpt-kanji-n4-l05",
+      "term": "院",
+      "meaning_vi": "viện — viện",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:心",
+      "lesson_id": "jlpt-kanji-n4-l05",
+      "term": "心",
+      "meaning_vi": "tâm — tim; lòng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:界",
+      "lesson_id": "jlpt-kanji-n4-l05",
+      "term": "界",
+      "meaning_vi": "giới — giới; thế giới",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:教",
+      "lesson_id": "jlpt-kanji-n4-l05",
+      "term": "教",
+      "meaning_vi": "giáo — dạy",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:文",
+      "lesson_id": "jlpt-kanji-n4-l06",
+      "term": "文",
+      "meaning_vi": "văn — văn; câu văn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:元",
+      "lesson_id": "jlpt-kanji-n4-l06",
+      "term": "元",
+      "meaning_vi": "nguyên — gốc; khỏe (元気)",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:重",
+      "lesson_id": "jlpt-kanji-n4-l06",
+      "term": "重",
+      "meaning_vi": "trọng — nặng; quan trọng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:近",
+      "lesson_id": "jlpt-kanji-n4-l06",
+      "term": "近",
+      "meaning_vi": "cận — gần",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:考",
+      "lesson_id": "jlpt-kanji-n4-l06",
+      "term": "考",
+      "meaning_vi": "khảo — suy nghĩ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:画",
+      "lesson_id": "jlpt-kanji-n4-l06",
+      "term": "画",
+      "meaning_vi": "họa — tranh; nét",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:海",
+      "lesson_id": "jlpt-kanji-n4-l06",
+      "term": "海",
+      "meaning_vi": "hải — biển",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:売",
+      "lesson_id": "jlpt-kanji-n4-l06",
+      "term": "売",
+      "meaning_vi": "mại — bán",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:知",
+      "lesson_id": "jlpt-kanji-n4-l06",
+      "term": "知",
+      "meaning_vi": "tri — biết",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:道",
+      "lesson_id": "jlpt-kanji-n4-l06",
+      "term": "道",
+      "meaning_vi": "đạo — đường; đạo",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:集",
+      "lesson_id": "jlpt-kanji-n4-l07",
+      "term": "集",
+      "meaning_vi": "tập — tập hợp",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:別",
+      "lesson_id": "jlpt-kanji-n4-l07",
+      "term": "別",
+      "meaning_vi": "biệt — chia tay; khác",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:物",
+      "lesson_id": "jlpt-kanji-n4-l07",
+      "term": "物",
+      "meaning_vi": "vật — đồ vật",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:使",
+      "lesson_id": "jlpt-kanji-n4-l07",
+      "term": "使",
+      "meaning_vi": "sử — dùng; sai khiến",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:品",
+      "lesson_id": "jlpt-kanji-n4-l07",
+      "term": "品",
+      "meaning_vi": "phẩm — hàng; phẩm chất",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:計",
+      "lesson_id": "jlpt-kanji-n4-l07",
+      "term": "計",
+      "meaning_vi": "kế — đo; kế hoạch",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:死",
+      "lesson_id": "jlpt-kanji-n4-l07",
+      "term": "死",
+      "meaning_vi": "tử — chết",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:特",
+      "lesson_id": "jlpt-kanji-n4-l07",
+      "term": "特",
+      "meaning_vi": "đặc — đặc biệt",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:私",
+      "lesson_id": "jlpt-kanji-n4-l07",
+      "term": "私",
+      "meaning_vi": "tư — tôi; riêng tư",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:始",
+      "lesson_id": "jlpt-kanji-n4-l07",
+      "term": "始",
+      "meaning_vi": "thủy — bắt đầu",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:朝",
+      "lesson_id": "jlpt-kanji-n4-l08",
+      "term": "朝",
+      "meaning_vi": "triều — buổi sáng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:運",
+      "lesson_id": "jlpt-kanji-n4-l08",
+      "term": "運",
+      "meaning_vi": "vận — vận chuyển; vận",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:終",
+      "lesson_id": "jlpt-kanji-n4-l08",
+      "term": "終",
+      "meaning_vi": "chung — kết thúc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:台",
+      "lesson_id": "jlpt-kanji-n4-l08",
+      "term": "台",
+      "meaning_vi": "đài — bệ; (đếm máy móc, xe)",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:広",
+      "lesson_id": "jlpt-kanji-n4-l08",
+      "term": "広",
+      "meaning_vi": "quảng — rộng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:住",
+      "lesson_id": "jlpt-kanji-n4-l08",
+      "term": "住",
+      "meaning_vi": "trú — sống; cư trú",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:真",
+      "lesson_id": "jlpt-kanji-n4-l08",
+      "term": "真",
+      "meaning_vi": "chân — thật; chính xác",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:有",
+      "lesson_id": "jlpt-kanji-n4-l08",
+      "term": "有",
+      "meaning_vi": "hữu — có",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:口",
+      "lesson_id": "jlpt-kanji-n4-l08",
+      "term": "口",
+      "meaning_vi": "khẩu — miệng; cửa",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:少",
+      "lesson_id": "jlpt-kanji-n4-l08",
+      "term": "少",
+      "meaning_vi": "thiểu — ít; một chút",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:町",
+      "lesson_id": "jlpt-kanji-n4-l09",
+      "term": "町",
+      "meaning_vi": "đinh — thị trấn; phố",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:料",
+      "lesson_id": "jlpt-kanji-n4-l09",
+      "term": "料",
+      "meaning_vi": "liệu — nguyên liệu; phí",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:工",
+      "lesson_id": "jlpt-kanji-n4-l09",
+      "term": "工",
+      "meaning_vi": "công — thợ; công nghiệp",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:建",
+      "lesson_id": "jlpt-kanji-n4-l09",
+      "term": "建",
+      "meaning_vi": "kiến — xây dựng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:空",
+      "lesson_id": "jlpt-kanji-n4-l09",
+      "term": "空",
+      "meaning_vi": "không — bầu trời; trống",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:急",
+      "lesson_id": "jlpt-kanji-n4-l09",
+      "term": "急",
+      "meaning_vi": "cấp — vội; gấp",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:止",
+      "lesson_id": "jlpt-kanji-n4-l09",
+      "term": "止",
+      "meaning_vi": "chỉ — dừng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:送",
+      "lesson_id": "jlpt-kanji-n4-l09",
+      "term": "送",
+      "meaning_vi": "tống — gửi; tiễn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:切",
+      "lesson_id": "jlpt-kanji-n4-l09",
+      "term": "切",
+      "meaning_vi": "thiết — cắt",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:転",
+      "lesson_id": "jlpt-kanji-n4-l09",
+      "term": "転",
+      "meaning_vi": "chuyển — lăn; chuyển",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:研",
+      "lesson_id": "jlpt-kanji-n4-l10",
+      "term": "研",
+      "meaning_vi": "nghiên — mài; nghiên cứu",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:足",
+      "lesson_id": "jlpt-kanji-n4-l10",
+      "term": "足",
+      "meaning_vi": "túc — chân; đủ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:究",
+      "lesson_id": "jlpt-kanji-n4-l10",
+      "term": "究",
+      "meaning_vi": "cứu — nghiên cứu sâu",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:楽",
+      "lesson_id": "jlpt-kanji-n4-l10",
+      "term": "楽",
+      "meaning_vi": "lạc — vui; âm nhạc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:起",
+      "lesson_id": "jlpt-kanji-n4-l10",
+      "term": "起",
+      "meaning_vi": "khởi — thức dậy; khởi",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:着",
+      "lesson_id": "jlpt-kanji-n4-l10",
+      "term": "着",
+      "meaning_vi": "trước — mặc; đến",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:店",
+      "lesson_id": "jlpt-kanji-n4-l10",
+      "term": "店",
+      "meaning_vi": "điếm — cửa hàng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:病",
+      "lesson_id": "jlpt-kanji-n4-l10",
+      "term": "病",
+      "meaning_vi": "bệnh — bệnh",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:質",
+      "lesson_id": "jlpt-kanji-n4-l10",
+      "term": "質",
+      "meaning_vi": "chất — chất lượng; hỏi",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:待",
+      "lesson_id": "jlpt-kanji-n4-l10",
+      "term": "待",
+      "meaning_vi": "đãi — đợi",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:試",
+      "lesson_id": "jlpt-kanji-n4-l11",
+      "term": "試",
+      "meaning_vi": "thí — thử; thi",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:族",
+      "lesson_id": "jlpt-kanji-n4-l11",
+      "term": "族",
+      "meaning_vi": "tộc — gia tộc; dân tộc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:銀",
+      "lesson_id": "jlpt-kanji-n4-l11",
+      "term": "銀",
+      "meaning_vi": "ngân — bạc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:早",
+      "lesson_id": "jlpt-kanji-n4-l11",
+      "term": "早",
+      "meaning_vi": "tảo — sớm",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:映",
+      "lesson_id": "jlpt-kanji-n4-l11",
+      "term": "映",
+      "meaning_vi": "ánh — chiếu; phản chiếu",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:親",
+      "lesson_id": "jlpt-kanji-n4-l11",
+      "term": "親",
+      "meaning_vi": "thân — cha mẹ; thân thiết",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:験",
+      "lesson_id": "jlpt-kanji-n4-l11",
+      "term": "験",
+      "meaning_vi": "nghiệm — kiểm nghiệm; thử",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:英",
+      "lesson_id": "jlpt-kanji-n4-l11",
+      "term": "英",
+      "meaning_vi": "anh — Anh; tinh hoa",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:医",
+      "lesson_id": "jlpt-kanji-n4-l11",
+      "term": "医",
+      "meaning_vi": "y — y học; thầy thuốc",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:仕",
+      "lesson_id": "jlpt-kanji-n4-l11",
+      "term": "仕",
+      "meaning_vi": "sĩ — làm việc; phục vụ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:去",
+      "lesson_id": "jlpt-kanji-n4-l12",
+      "term": "去",
+      "meaning_vi": "khứ — đi qua; đã qua",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:味",
+      "lesson_id": "jlpt-kanji-n4-l12",
+      "term": "味",
+      "meaning_vi": "vị — vị",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:写",
+      "lesson_id": "jlpt-kanji-n4-l12",
+      "term": "写",
+      "meaning_vi": "tả — chép; chụp",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:字",
+      "lesson_id": "jlpt-kanji-n4-l12",
+      "term": "字",
+      "meaning_vi": "tự — chữ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:答",
+      "lesson_id": "jlpt-kanji-n4-l12",
+      "term": "答",
+      "meaning_vi": "đáp — trả lời",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:夜",
+      "lesson_id": "jlpt-kanji-n4-l12",
+      "term": "夜",
+      "meaning_vi": "dạ — đêm",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:音",
+      "lesson_id": "jlpt-kanji-n4-l12",
+      "term": "音",
+      "meaning_vi": "âm — âm thanh",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:注",
+      "lesson_id": "jlpt-kanji-n4-l12",
+      "term": "注",
+      "meaning_vi": "chú — rót; chú ý",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:帰",
+      "lesson_id": "jlpt-kanji-n4-l12",
+      "term": "帰",
+      "meaning_vi": "quy — về",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:古",
+      "lesson_id": "jlpt-kanji-n4-l12",
+      "term": "古",
+      "meaning_vi": "cổ — cũ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:歌",
+      "lesson_id": "jlpt-kanji-n4-l13",
+      "term": "歌",
+      "meaning_vi": "ca — bài hát; hát",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:買",
+      "lesson_id": "jlpt-kanji-n4-l13",
+      "term": "買",
+      "meaning_vi": "mãi — mua",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:悪",
+      "lesson_id": "jlpt-kanji-n4-l13",
+      "term": "悪",
+      "meaning_vi": "ác — xấu; ác",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:図",
+      "lesson_id": "jlpt-kanji-n4-l13",
+      "term": "図",
+      "meaning_vi": "đồ — hình; bản vẽ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:週",
+      "lesson_id": "jlpt-kanji-n4-l13",
+      "term": "週",
+      "meaning_vi": "chu — tuần",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:室",
+      "lesson_id": "jlpt-kanji-n4-l13",
+      "term": "室",
+      "meaning_vi": "thất — phòng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:歩",
+      "lesson_id": "jlpt-kanji-n4-l13",
+      "term": "歩",
+      "meaning_vi": "bộ — đi bộ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:風",
+      "lesson_id": "jlpt-kanji-n4-l13",
+      "term": "風",
+      "meaning_vi": "phong — gió",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:紙",
+      "lesson_id": "jlpt-kanji-n4-l13",
+      "term": "紙",
+      "meaning_vi": "chỉ — giấy",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:黒",
+      "lesson_id": "jlpt-kanji-n4-l13",
+      "term": "黒",
+      "meaning_vi": "hắc — đen",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:花",
+      "lesson_id": "jlpt-kanji-n4-l14",
+      "term": "花",
+      "meaning_vi": "hoa — hoa",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:春",
+      "lesson_id": "jlpt-kanji-n4-l14",
+      "term": "春",
+      "meaning_vi": "xuân — mùa xuân",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:赤",
+      "lesson_id": "jlpt-kanji-n4-l14",
+      "term": "赤",
+      "meaning_vi": "xích — đỏ",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:青",
+      "lesson_id": "jlpt-kanji-n4-l14",
+      "term": "青",
+      "meaning_vi": "thanh — xanh",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:館",
+      "lesson_id": "jlpt-kanji-n4-l14",
+      "term": "館",
+      "meaning_vi": "quán — tòa nhà; quán",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:屋",
+      "lesson_id": "jlpt-kanji-n4-l14",
+      "term": "屋",
+      "meaning_vi": "ốc — nhà; cửa hàng",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:色",
+      "lesson_id": "jlpt-kanji-n4-l14",
+      "term": "色",
+      "meaning_vi": "sắc — màu",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:走",
+      "lesson_id": "jlpt-kanji-n4-l14",
+      "term": "走",
+      "meaning_vi": "tẩu — chạy",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:秋",
+      "lesson_id": "jlpt-kanji-n4-l14",
+      "term": "秋",
+      "meaning_vi": "thu — mùa thu",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:夏",
+      "lesson_id": "jlpt-kanji-n4-l14",
+      "term": "夏",
+      "meaning_vi": "hạ — mùa hè",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:習",
+      "lesson_id": "jlpt-kanji-n4-l15",
+      "term": "習",
+      "meaning_vi": "tập — học (tập); luyện tập",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:駅",
+      "lesson_id": "jlpt-kanji-n4-l15",
+      "term": "駅",
+      "meaning_vi": "dịch — nhà ga",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:洋",
+      "lesson_id": "jlpt-kanji-n4-l15",
+      "term": "洋",
+      "meaning_vi": "dương — phương Tây; biển lớn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:旅",
+      "lesson_id": "jlpt-kanji-n4-l15",
+      "term": "旅",
+      "meaning_vi": "lữ — du lịch",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:服",
+      "lesson_id": "jlpt-kanji-n4-l15",
+      "term": "服",
+      "meaning_vi": "phục — quần áo; phục",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:夕",
+      "lesson_id": "jlpt-kanji-n4-l15",
+      "term": "夕",
+      "meaning_vi": "tịch — chiều tối",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:借",
+      "lesson_id": "jlpt-kanji-n4-l15",
+      "term": "借",
+      "meaning_vi": "tá — mượn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:曜",
+      "lesson_id": "jlpt-kanji-n4-l15",
+      "term": "曜",
+      "meaning_vi": "diệu — ngày trong tuần",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:飲",
+      "lesson_id": "jlpt-kanji-n4-l15",
+      "term": "飲",
+      "meaning_vi": "ẩm — uống",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:肉",
+      "lesson_id": "jlpt-kanji-n4-l15",
+      "term": "肉",
+      "meaning_vi": "nhục — thịt",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:貸",
+      "lesson_id": "jlpt-kanji-n4-l16",
+      "term": "貸",
+      "meaning_vi": "thải — cho mượn; cho thuê",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:堂",
+      "lesson_id": "jlpt-kanji-n4-l16",
+      "term": "堂",
+      "meaning_vi": "đường — sảnh; nhà lớn",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:鳥",
+      "lesson_id": "jlpt-kanji-n4-l16",
+      "term": "鳥",
+      "meaning_vi": "điểu — chim",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:飯",
+      "lesson_id": "jlpt-kanji-n4-l16",
+      "term": "飯",
+      "meaning_vi": "phạn — cơm",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:勉",
+      "lesson_id": "jlpt-kanji-n4-l16",
+      "term": "勉",
+      "meaning_vi": "miễn — cố gắng; học",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:冬",
+      "lesson_id": "jlpt-kanji-n4-l16",
+      "term": "冬",
+      "meaning_vi": "đông — mùa đông",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:昼",
+      "lesson_id": "jlpt-kanji-n4-l16",
+      "term": "昼",
+      "meaning_vi": "trú — ban ngày",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:茶",
+      "lesson_id": "jlpt-kanji-n4-l16",
+      "term": "茶",
+      "meaning_vi": "trà — trà",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:弟",
+      "lesson_id": "jlpt-kanji-n4-l16",
+      "term": "弟",
+      "meaning_vi": "đệ — em trai",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:牛",
+      "lesson_id": "jlpt-kanji-n4-l16",
+      "term": "牛",
+      "meaning_vi": "ngưu — bò",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:魚",
+      "lesson_id": "jlpt-kanji-n4-l17",
+      "term": "魚",
+      "meaning_vi": "ngư — cá",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:兄",
+      "lesson_id": "jlpt-kanji-n4-l17",
+      "term": "兄",
+      "meaning_vi": "huynh — anh trai",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:犬",
+      "lesson_id": "jlpt-kanji-n4-l17",
+      "term": "犬",
+      "meaning_vi": "khuyển — chó",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:妹",
+      "lesson_id": "jlpt-kanji-n4-l17",
+      "term": "妹",
+      "meaning_vi": "muội — em gái",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:姉",
+      "lesson_id": "jlpt-kanji-n4-l17",
+      "term": "姉",
+      "meaning_vi": "tỷ — chị gái",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    },
+    {
+      "id": "jak:漢",
+      "lesson_id": "jlpt-kanji-n4-l17",
+      "term": "漢",
+      "meaning_vi": "hán — Hán; chữ Hán",
+      "image_url": null,
+      "ja": {
+        "kind": "kanji",
+        "jlpt": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "tasks": [
+    {
+      "id": "zh-hskk3-b-rep-1",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_repeat",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Nhắc lại 1",
+      "topic": "daily_life",
+      "prompt": "你吃饭了吗？",
+      "prompt_pinyin": "Nǐ chī fàn le ma?",
+      "response_seconds": 10,
+      "tips_vi": "Nghe cả câu rồi nhắc lại đúng từng chữ, giữ đúng thanh điệu.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "你吃饭了吗？",
+          "comment_vi": "Câu hỏi có 吗: lên giọng nhẹ ở cuối."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-rep-2",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_repeat",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Nhắc lại 2",
+      "topic": "daily_life",
+      "prompt": "这个多少钱？",
+      "prompt_pinyin": "Zhège duōshao qián?",
+      "response_seconds": 10,
+      "tips_vi": "Nghe cả câu rồi nhắc lại đúng từng chữ, giữ đúng thanh điệu.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "这个多少钱？",
+          "comment_vi": "少 đọc nhẹ trong 多少; 钱 thanh 2."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-rep-3",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_repeat",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Nhắc lại 3",
+      "topic": "daily_life",
+      "prompt": "我家在学校旁边。",
+      "prompt_pinyin": "Wǒ jiā zài xuéxiào pángbiān.",
+      "response_seconds": 10,
+      "tips_vi": "Nghe cả câu rồi nhắc lại đúng từng chữ, giữ đúng thanh điệu.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "我家在学校旁边。",
+          "comment_vi": "校 thanh 4, 旁 thanh 2: phân biệt rõ."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-rep-4",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_repeat",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Nhắc lại 4",
+      "topic": "daily_life",
+      "prompt": "他正在看书呢。",
+      "prompt_pinyin": "Tā zhèngzài kàn shū ne.",
+      "response_seconds": 10,
+      "tips_vi": "Nghe cả câu rồi nhắc lại đúng từng chữ, giữ đúng thanh điệu.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "他正在看书呢。",
+          "comment_vi": "呢 đọc nhẹ cuối câu."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-rep-5",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_repeat",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Nhắc lại 5",
+      "topic": "daily_life",
+      "prompt": "我的手机在桌子上。",
+      "prompt_pinyin": "Wǒ de shǒujī zài zhuōzi shang.",
+      "response_seconds": 10,
+      "tips_vi": "Nghe cả câu rồi nhắc lại đúng từng chữ, giữ đúng thanh điệu.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "我的手机在桌子上。",
+          "comment_vi": "子 và 上 đọc nhẹ."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-rep-6",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_repeat",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Nhắc lại 6",
+      "topic": "daily_life",
+      "prompt": "我们明天下午去公园玩儿。",
+      "prompt_pinyin": "Wǒmen míngtiān xiàwǔ qù gōngyuán wánr.",
+      "response_seconds": 10,
+      "tips_vi": "Nghe cả câu rồi nhắc lại đúng từng chữ, giữ đúng thanh điệu.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "我们明天下午去公园玩儿。",
+          "comment_vi": "玩儿 có âm r cuối."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-rep-7",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_repeat",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Nhắc lại 7",
+      "topic": "daily_life",
+      "prompt": "今天比昨天冷，你多穿一点儿。",
+      "prompt_pinyin": "Jīntiān bǐ zuótiān lěng, nǐ duō chuān yìdiǎnr.",
+      "response_seconds": 10,
+      "tips_vi": "Nghe cả câu rồi nhắc lại đúng từng chữ, giữ đúng thanh điệu.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "今天比昨天冷，你多穿一点儿。",
+          "comment_vi": "Ngắt sau 冷; 一点儿 đọc yìdiǎnr."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-rep-8",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_repeat",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Nhắc lại 8",
+      "topic": "daily_life",
+      "prompt": "因为下雨，所以我们没去爬山。",
+      "prompt_pinyin": "Yīnwèi xià yǔ, suǒyǐ wǒmen méi qù páshān.",
+      "response_seconds": 10,
+      "tips_vi": "Nghe cả câu rồi nhắc lại đúng từng chữ, giữ đúng thanh điệu.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "因为下雨，所以我们没去爬山。",
+          "comment_vi": "Cặp 因为…所以 cần ngắt rõ sau dấu phẩy."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-pic-1",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_picture",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Tả tranh 1",
+      "topic": "daily_life",
+      "prompt": "请看图，说一说图片上有什么，他们在做什么。",
+      "prompt_pinyin": "Qǐng kàn tú, shuō yi shuō túpiàn shàng yǒu shénme, tāmen zài zuò shénme.",
+      "data": "Tranh: một người đàn ông chạy bộ buổi sáng bên sông.",
+      "response_seconds": 15,
+      "tips_vi": "Nhìn tranh và nói 1–2 câu đầy đủ trong 15 giây: ai, ở đâu, đang làm gì.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "他早上在河边跑步，天气很好。",
+          "comment_vi": "在…跑步 là cấu trúc cơ bản; thêm một chi tiết về thời gian hoặc thời tiết."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-pic-2",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_picture",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Tả tranh 2",
+      "topic": "daily_life",
+      "prompt": "请看图，说一说图片上有什么，他们在做什么。",
+      "prompt_pinyin": "Qǐng kàn tú, shuō yi shuō túpiàn shàng yǒu shénme, tāmen zài zuò shénme.",
+      "data": "Tranh: hai người trẻ đang chọn mua trái cây ở cửa hàng.",
+      "response_seconds": 15,
+      "tips_vi": "Nhìn tranh và nói 1–2 câu đầy đủ trong 15 giây: ai, ở đâu, đang làm gì.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "两个人在水果店买水果，他们想买苹果。",
+          "comment_vi": "Nêu địa điểm bằng 在…店; 想买 để nói ý định."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-pic-3",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_picture",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Tả tranh 3",
+      "topic": "daily_life",
+      "prompt": "请看图，说一说图片上有什么，他们在做什么。",
+      "prompt_pinyin": "Qǐng kàn tú, shuō yi shuō túpiàn shàng yǒu shénme, tāmen zài zuò shénme.",
+      "data": "Tranh: một cô gái kéo vali, vừa đi vừa gọi điện thoại ở sân bay.",
+      "response_seconds": 15,
+      "tips_vi": "Nhìn tranh và nói 1–2 câu đầy đủ trong 15 giây: ai, ở đâu, đang làm gì.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "她在机场打电话，旁边有一个行李箱。",
+          "comment_vi": "在…打电话; 旁边有… để tả vật bên cạnh."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-pic-4",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_picture",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Tả tranh 4",
+      "topic": "daily_life",
+      "prompt": "请看图，说一说图片上有什么，他们在做什么。",
+      "prompt_pinyin": "Qǐng kàn tú, shuō yi shuō túpiàn shàng yǒu shénme, tāmen zài zuò shénme.",
+      "data": "Tranh: bác sĩ đang khám bệnh cho một cậu bé, mẹ ngồi bên cạnh.",
+      "response_seconds": 15,
+      "tips_vi": "Nhìn tranh và nói 1–2 câu đầy đủ trong 15 giây: ai, ở đâu, đang làm gì.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "医生在给孩子看病，妈妈坐在旁边。",
+          "comment_vi": "给…看病 là cụm thường gặp; 坐在旁边 chỉ vị trí."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-pic-5",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_picture",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Tả tranh 5",
+      "topic": "daily_life",
+      "prompt": "请看图，说一说图片上有什么，他们在做什么。",
+      "prompt_pinyin": "Qǐng kàn tú, shuō yi shuō túpiàn shàng yǒu shénme, tāmen zài zuò shénme.",
+      "data": "Tranh: một con mèo ngủ trên ghế sofa cạnh cái bàn.",
+      "response_seconds": 15,
+      "tips_vi": "Nhìn tranh và nói 1–2 câu đầy đủ trong 15 giây: ai, ở đâu, đang làm gì.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "一只猫在沙发上睡觉，沙发在桌子旁边。",
+          "comment_vi": "Lượng từ của 猫 là 只; chuyển tiếp bằng câu chỉ vị trí của sofa."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-ans-1",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_answer",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Trả lời có chuẩn bị 1",
+      "topic": "daily_life",
+      "prompt": "请说说你的一天。",
+      "prompt_pinyin": "Qǐng shuōshuo nǐ de yì tiān.",
+      "prep_seconds": 180,
+      "response_seconds": 90,
+      "tips_vi": "Kể theo thứ tự: sáng, trưa, chiều, tối; dùng từ chỉ giờ.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "我每天早上七点起床，吃完早饭就去上班。中午在公司吃饭，下午六点下班。晚上我在家看书或者看电影，十一点睡觉。我的一天很忙，但是很快乐。",
+          "comment_vi": "Kể theo thứ tự thời gian, dùng 就/或者 để nối."
+        }
+      ]
+    },
+    {
+      "id": "zh-hskk3-b-ans-2",
+      "exam": "hsk",
+      "skill": "speaking",
+      "section": "s_answer",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "HSKK sơ cấp B: Trả lời có chuẩn bị 2",
+      "topic": "daily_life",
+      "prompt": "请介绍你的好朋友。",
+      "prompt_pinyin": "Qǐng jièshào nǐ de hǎo péngyou.",
+      "prep_seconds": 180,
+      "response_seconds": 90,
+      "tips_vi": "Giới thiệu tên, quan hệ, tính cách, việc hay làm cùng nhau.",
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "我的好朋友叫小红，她是我的同学。她很聪明，也很热情。我们常常一起学习，周末一起去玩儿。有她这样的朋友，我很高兴。",
+          "comment_vi": "Giới thiệu tên, quan hệ, tính cách, hoạt động chung."
+        }
+      ]
+    }
+  ]
+}

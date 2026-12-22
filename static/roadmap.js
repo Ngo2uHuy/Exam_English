@@ -57,9 +57,10 @@ function rmWizard(body, defaults, onCancel) {
   const actions = el('div',undefined,'actions'); actions.append(submit);
   if (onCancel) { const cancel = button('Hủy',onCancel,true); actions.append(cancel); }
   const sw = el('input'); sw.type = 'checkbox'; sw.checked = !!avail.include_speaking_writing;
-  const swRow = el('label',undefined,'option'); swRow.append(sw,el('span','Xếp thêm buổi TOEIC Speaking/Writing (luyện riêng, không tính vào điểm Listening & Reading)'));
+  const swRow = el('label',undefined,'option'), hskk = profile.exam === 'hsk' && Math.round(profile.target) >= 3, swOffered = profile.exam === 'toeic' || hskk;
+  swRow.append(sw,el('span',hskk ? 'Xếp thêm buổi luyện Nói HSKK (kỳ thi riêng, không tính vào điểm HSK)' : 'Xếp thêm buổi TOEIC Speaking/Writing (luyện riêng, không tính vào điểm Listening & Reading)'));
   form.append(days,field('Giờ bắt đầu học',start));
-  if (profile.exam === 'toeic') form.append(swRow);
+  if (swOffered) form.append(swRow);
   form.append(restRow,restList,error,actions);
   form.addEventListener('submit',async event => {
     event.preventDefault(); error.hidden = true;
@@ -67,7 +68,7 @@ function rmWizard(body, defaults, onCancel) {
     if (!chosen.length) { error.textContent = 'Chọn ít nhất một ngày học trong tuần.'; error.hidden = false; return; }
     const availability = Object.fromEntries(rows.map(r => [r.key,r.tick.checked ? Math.min(240,Math.max(10,Math.round(Number(r.minutes.value)) || 10)) : 0]));
     const payload = {availability,start_time:start.value || '19:00',rest_dates:[...rest]};
-    if (profile.exam === 'toeic') payload.include_speaking_writing = sw.checked;
+    if (swOffered) payload.include_speaking_writing = sw.checked;
     if (exam.value) payload.exam_date = exam.value; else if (weeks.value) payload.weeks = Math.min(52,Math.max(1,Math.round(Number(weeks.value))));
     submit.disabled = true;
     try {
@@ -121,8 +122,12 @@ function rmDrawSummary(box, data, body) {
   box.rmData = data;
   const r = data.roadmap, st = data.stats, out = [];
   const head = el('section',undefined,'card rm-head');
-  head.append(el('p',`${r.exam.toUpperCase()} · Mục tiêu ${r.target}`,'eyebrow'),el('h2',`Thi ngày ${rmFull(r.exam_date)} · còn ${r.days_remaining} ngày`),el('p',`${r.weeks_total} tuần · ${st.sessions_done}/${st.sessions_total} buổi đã hoàn thành (${Math.round(st.completion_pct)}%) · ${st.minutes_done}/${st.minutes_planned} phút`,'muted'));
+  head.append(el('p',r.exam === 'hsk' ? `HSK · Mục tiêu cấp ${r.target}` : r.exam === 'jlpt' ? `JLPT · Mục tiêu N${r.target}` : `${r.exam.toUpperCase()} · Mục tiêu ${r.target}`,'eyebrow'),el('h2',`Thi ngày ${rmFull(r.exam_date)} · còn ${r.days_remaining} ngày`),el('p',`${r.weeks_total} tuần · ${st.sessions_done}/${st.sessions_total} buổi đã hoàn thành (${Math.round(st.completion_pct)}%) · ${st.minutes_done}/${st.minutes_planned} phút`,'muted'));
   const total = el('progress',undefined,'goal-bar'); total.max = Math.max(1,st.sessions_total); total.value = st.sessions_done; total.setAttribute('aria-label','Tiến độ toàn lộ trình'); head.append(total);
+  const quota = data.vocab_quota;
+  if (quota) head.append(el('p',quota.per_day > 0 ? `Từ mới: ${quota.per_day} từ/ngày để học nốt ${quota.missing_words ?? quota.missing} từ tới ${profile.exam === 'jlpt' ? `N${quota.target_level}` : `HSK ${quota.target_level}`}${quota.days_remaining != null ? ` trong ${quota.days_remaining} ngày` : ""}.` : `Đã mở đủ từ của kho tới ${profile.exam === 'jlpt' ? `N${quota.target_level}` : `HSK ${quota.target_level}`}; tập trung ôn thẻ.`,'muted'));
+  if (quota?.warning_vi) head.append(el('p',quota.warning_vi,'banner warn'));
+  if (data.combined?.warning_vi) { const warn = el('p',`⚠ ${data.combined.warning_vi}`,'banner warn'); warn.setAttribute('role','status'); head.append(warn); }
   const confirm = el('div',undefined,'rm-confirm'); confirm.hidden = true;
   const again = el('button','Tạo lại lộ trình','btn secondary'); again.type = 'button';
   const message = el('p','Lộ trình hiện tại và các buổi chưa làm sẽ được thay thế bằng lộ trình mới. Các buổi đã làm vẫn nằm trong thống kê.'), yes = el('button','Đồng ý, tạo lại','btn'), no = el('button','Giữ lộ trình hiện tại','btn secondary');
@@ -130,7 +135,7 @@ function rmDrawSummary(box, data, body) {
   again.addEventListener('click',() => { confirm.hidden = false; yes.focus(); });
   no.addEventListener('click',() => { confirm.hidden = true; again.focus(); });
   yes.addEventListener('click',() => rmWizard(body,{exam_date:r.exam_date,weeks:r.weeks_total,availability:r.availability},() => rmOverview(body,box.rmData)));
-  const ics = el('a','Tải lịch (.ics)','btn secondary'); ics.href = '/api/roadmap/ics'; ics.download = 'lo-trinh.ics'; ics.type = 'text/calendar';
+  const ics = el('a','Tải lịch (.ics)','btn secondary'); ics.href = '/api/roadmap/ics'; ics.download = `lo-trinh-${r.exam}.ics`; ics.type = 'text/calendar';
   const actions = el('div',undefined,'actions');
   actions.append(button('Cân lại lộ trình',async () => { const fresh = await api('/roadmap/rebalance','POST',{}); if (!box.isConnected) return; platform?.say('Đã cân lại lộ trình'); rmOverview(body,fresh); },true),again,ics);
   head.append(actions,confirm,el('small','Tải file .ics rồi nhập vào Google Calendar (Cài đặt → Nhập & xuất) hoặc Outlook (Thêm lịch → Tải lên từ tệp). Lịch không tự đồng bộ: tải lại sau khi cân hoặc tạo lại lộ trình.','muted'));
@@ -193,7 +198,7 @@ function rmDrawSummary(box, data, body) {
 function rmCalendar(box, roadmap, onChange) {
   const state = rmState;
   state.cursor ||= rmToday(); state.day ||= rmToday();
-  let days = [], warning = '', seq = 0;
+  let days = [], warning = '', seq = 0, budget = null;
   const range = () => {
     if (state.view === 'week') { const from = rmMonday(state.cursor); return [from,rmAdd(from,6)]; }
     const first = `${state.cursor.slice(0,7)}-01`, from = rmMonday(first), d = rmDate(first), last = rmIso(new Date(d.getFullYear(),d.getMonth() + 1,0));
@@ -203,12 +208,14 @@ function rmCalendar(box, roadmap, onChange) {
     const mine = ++seq, [from,to] = range();
     const data = await api(`/roadmap/calendar?from=${from}&to=${to}`);
     if (mine !== seq || !box.isConnected) return;
-    days = data.days; draw();
+    days = data.days; budget = data.budget_minutes ?? null; draw();
   }
   const reload = () => load().catch(showError);
   const byDay = iso => days.find(d => d.date === iso);
   const find = id => days.flatMap(d => d.sessions).find(s => s.id === id);
-  const overloaded = d => d.available_minutes > 0 && d.planned_minutes > d.available_minutes * 1.3 || (d.rest && d.planned_minutes > 0);
+  // Other exams' roadmaps (the second language) share the same daily budget.
+  const combinedOver = d => budget != null && d.other_minutes > 0 && d.planned_minutes + d.other_minutes > budget;
+  const overloaded = d => d.available_minutes > 0 && d.planned_minutes > d.available_minutes * 1.3 || (d.rest && d.planned_minutes > 0) || combinedOver(d);
   function shift(step) {
     const d = rmDate(state.cursor);
     if (state.view === 'week') state.cursor = rmAdd(state.cursor,step * 7); else { d.setDate(1); d.setMonth(d.getMonth() + step); state.cursor = rmIso(d); }
@@ -250,7 +257,8 @@ function rmCalendar(box, roadmap, onChange) {
     const out = [el('small',bits.join(' · '),'muted')];
     if (day.is_exam_day) out.push(el('p','Ngày thi — chúc bạn làm bài thật tốt!','banner info'));
     if (day.rest) out.push(el('p','Ngày nghỉ đã chọn.','banner info'));
-    if (overloaded(day)) out.push(el('p',`⚠ Quá tải: xếp ${day.planned_minutes} phút trong khi bạn rảnh ${day.available_minutes} phút. Hãy dời bớt buổi sang ngày khác.`,'banner warn'));
+    if (combinedOver(day)) out.push(el('p',`⚠ Cộng lộ trình ngôn ngữ kia (${day.other_minutes} phút) là ${day.planned_minutes + day.other_minutes} phút, vượt quỹ ${budget} phút/ngày.`,'banner warn'));
+    else if (overloaded(day)) out.push(el('p',`⚠ Quá tải: xếp ${day.planned_minutes} phút trong khi bạn rảnh ${day.available_minutes} phút. Hãy dời bớt buổi sang ngày khác.`,'banner warn'));
     return out;
   }
   function detail(session) {

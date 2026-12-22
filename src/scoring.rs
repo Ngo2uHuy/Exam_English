@@ -115,10 +115,47 @@ pub fn ielts(correct: usize, total: usize, skill: Skill) -> f64 {
 
 /// HSK section score 0..100. CTI scales scores, so this proportion is only an estimate.
 pub fn hsk(correct: usize, total: usize) -> f64 {
+    hsk_points(correct as f64, total)
+}
+
+/// HSK part score 0..100 when essay/speaking tasks share the part with objective questions:
+/// each task counts as one question worth its 0..100 estimate / 100. CTI does not publish the
+/// weight of each writing question, so equal weights are an assumption (CHINESE_PLAN.md §2.5).
+pub fn hsk_points(points: f64, total: usize) -> f64 {
     if total == 0 {
         return 0.0;
     }
-    (100.0 * correct.min(total) as f64 / total as f64).round()
+    (100.0 * points.clamp(0.0, total as f64) / total as f64).round()
+}
+
+pub struct HskTotal {
+    pub value: f64,
+    /// Pass mark of the level's paper; HSK 7–9 has none (results are per part only).
+    pub passed: Option<bool>,
+}
+
+/// Total of the part scores (each 0..100) of a level's paper. HSKK speaking is never a part.
+pub fn hsk_total(level: u8, parts: &[f64]) -> HskTotal {
+    let paper = crate::zh::blueprint::paper(level);
+    let value = parts.iter().map(|v| v.clamp(0.0, 100.0)).sum::<f64>();
+    HskTotal {
+        value,
+        passed: paper.pass_score.map(|p| value >= f64::from(p)),
+    }
+}
+
+/// JLPT part estimate from the share correct: 聴解 0..60, 言語知識・読解 0..120. JEES equates
+/// scores (尺度得点), so this is a placeholder until the per-level JLPT scale (J3).
+pub fn jlpt(correct: usize, total: usize, skill: Skill) -> f64 {
+    let max = if skill == Skill::Listening {
+        60.0
+    } else {
+        120.0
+    };
+    if total == 0 {
+        return 0.0;
+    }
+    (max * correct.min(total) as f64 / total as f64).round()
 }
 
 pub fn overall(bands: [f64; 4]) -> f64 {
@@ -131,6 +168,7 @@ pub fn estimate(exam: Exam, skill: Skill, correct: usize, total: usize) -> Score
             Exam::Toeic => toeic_section(correct, total, skill),
             Exam::Ielts => ielts(correct, total, skill),
             Exam::Hsk => hsk(correct, total),
+            Exam::Jlpt => jlpt(correct, total, skill),
         },
         estimated: true,
         note_vi: "Ước tính tham khảo từ bài luyện ngắn; không phải điểm thi chính thức hay chẩn đoán đầy đủ.",
@@ -170,5 +208,21 @@ mod tests {
         assert_eq!(hsk(15, 20), 75.0);
         assert_eq!(hsk(25, 20), 100.0);
         assert_eq!(estimate(Exam::Hsk, Skill::Reading, 1, 3).value, 33.0);
+        // 5 pinyin questions (4 right) + 5 sentences estimated 60/100 each.
+        assert_eq!(hsk_points(4.0 + 5.0 * 0.6, 10), 70.0);
+        assert_eq!(hsk_points(12.0, 10), 100.0);
+        assert_eq!(hsk_points(-1.0, 10), 0.0);
+    }
+
+    #[test]
+    fn hsk_total_uses_the_level_pass_mark() {
+        // HSK1 has two parts out of 200 and passes at 120; HSK2–6 pass at 180/300.
+        assert_eq!(hsk_total(1, &[60.0, 60.0]).passed, Some(true));
+        assert_eq!(hsk_total(1, &[60.0, 59.0]).passed, Some(false));
+        let t = hsk_total(3, &[70.0, 60.0, 49.0]);
+        assert_eq!((t.value, t.passed), (179.0, Some(false)));
+        assert_eq!(hsk_total(3, &[120.0, 60.0, 0.0]).value, 160.0);
+        // 7–9 reports part scores only.
+        assert_eq!(hsk_total(9, &[90.0, 90.0, 90.0]).passed, None);
     }
 }

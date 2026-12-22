@@ -1,0 +1,553 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s2-l-dialog-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Điện thoại mới",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你的新手机多少钱？",
+          "pinyin": "Nǐ de xīn shǒujī duōshao qián?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "两千块。",
+          "pinyin": "Liǎng qiān kuài."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "真贵！",
+          "pinyin": "Zhēn guì!"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "但是它很好看。",
+          "pinyin": "Dànshì tā hěn hǎokàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的觉得手机怎么样？",
+          "prompt_pinyin": "Nán de juéde shǒujī zěnmeyàng?",
+          "options": [
+            "很好看",
+            "很便宜",
+            "很大"
+          ],
+          "options_pinyin": [
+            "hěn hǎokàn",
+            "hěn piányi",
+            "hěn dà"
+          ],
+          "answer": "A",
+          "explanation_vi": "Người nam nói 它很好看 (nó rất đẹp).",
+          "evidence": "但是它很好看",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-dialog-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Thứ bảy đi đâu",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "这个星期六你去哪儿玩儿？",
+          "pinyin": "Zhège xīngqīliù nǐ qù nǎr wánr?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我想去商店买东西，你呢？",
+          "pinyin": "Wǒ xiǎng qù shāngdiàn mǎi dōngxi, nǐ ne?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我在家学习。",
+          "pinyin": "Wǒ zài jiā xuéxí."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的星期六去哪儿？",
+          "prompt_pinyin": "Nǚ de xīngqīliù qù nǎr?",
+          "options": [
+            "学校",
+            "商店",
+            "公司"
+          ],
+          "options_pinyin": [
+            "xuéxiào",
+            "shāngdiàn",
+            "gōngsī"
+          ],
+          "answer": "B",
+          "explanation_vi": "Cô nói 我想去商店买东西; còn anh ở nhà học.",
+          "evidence": "我想去商店买东西",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-dialog-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Không khỏe",
+      "topic": "health",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你怎么不吃了？",
+          "pinyin": "Nǐ zěnme bù chī le?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我有点儿不舒服，头疼。",
+          "pinyin": "Wǒ yǒu diǎnr bù shūfu, tóu téng."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你去医院看看吧。",
+          "pinyin": "Nǐ qù yīyuàn kànkan ba."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的怎么了？",
+          "prompt_pinyin": "Nán de zěnme le?",
+          "options": [
+            "他很累",
+            "他很忙",
+            "他头疼"
+          ],
+          "options_pinyin": [
+            "Tā hěn lèi",
+            "Tā hěn máng",
+            "Tā tóu téng"
+          ],
+          "answer": "C",
+          "explanation_vi": "Anh nói 头疼 (đau đầu) và không khỏe.",
+          "evidence": "头疼",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-dialog-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Ra sân bay",
+      "topic": "transport",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "请问，去机场怎么走？",
+          "pinyin": "Qǐngwèn, qù jīchǎng zěnme zǒu?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "坐地铁，十五分钟就到。",
+          "pinyin": "Zuò dìtiě, shíwǔ fēnzhōng jiù dào."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的怎么去机场？",
+          "prompt_pinyin": "Nán de zěnme qù jīchǎng?",
+          "options": [
+            "打车",
+            "走路",
+            "坐地铁"
+          ],
+          "options_pinyin": [
+            "dǎchē",
+            "zǒulù",
+            "zuò dìtiě"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người nữ chỉ 坐地铁 (đi tàu điện ngầm), 15 phút là tới.",
+          "evidence": "坐地铁，十五分钟就到",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-dialog-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Quà sinh nhật",
+      "topic": "birthday",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "明天是你的生日，你想要什么？",
+          "pinyin": "Míngtiān shì nǐ de shēngrì, nǐ xiǎng yào shénme?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我想要一个新书包。",
+          "pinyin": "Wǒ xiǎng yào yí gè xīn shūbāo."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的想要什么？",
+          "prompt_pinyin": "Nán de xiǎng yào shénme?",
+          "options": [
+            "书包",
+            "手表",
+            "手机"
+          ],
+          "options_pinyin": [
+            "shūbāo",
+            "shǒubiǎo",
+            "shǒujī"
+          ],
+          "answer": "A",
+          "explanation_vi": "Anh muốn 新书包 (cặp sách mới).",
+          "evidence": "我想要一个新书包",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-dialog-6",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Biết bơi",
+      "topic": "sports",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你会游泳吗？",
+          "pinyin": "Nǐ huì yóuyǒng ma?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "会，但是我游得不太好。",
+          "pinyin": "Huì, dànshì wǒ yóu de bú tài hǎo."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的游泳游得怎么样？",
+          "prompt_pinyin": "Nǚ de yóuyǒng yóu de zěnmeyàng?",
+          "options": [
+            "很好",
+            "不太好",
+            "很快"
+          ],
+          "options_pinyin": [
+            "hěn hǎo",
+            "bú tài hǎo",
+            "hěn kuài"
+          ],
+          "answer": "B",
+          "explanation_vi": "Cô nói 游得不太好: bơi không giỏi lắm.",
+          "evidence": "我游得不太好",
+          "skill_tag": "zh_complement"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-dialog-7",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Giờ tan học",
+      "topic": "school",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你们几点下课？",
+          "pinyin": "Nǐmen jǐ diǎn xiàkè?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "四点半，你呢？",
+          "pinyin": "Sì diǎn bàn, nǐ ne?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我们五点。",
+          "pinyin": "Wǒmen wǔ diǎn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的几点下课？",
+          "prompt_pinyin": "Nán de jǐ diǎn xiàkè?",
+          "options": [
+            "五点",
+            "四点半",
+            "四点"
+          ],
+          "options_pinyin": [
+            "wǔ diǎn",
+            "sì diǎn bàn",
+            "sì diǎn"
+          ],
+          "answer": "B",
+          "explanation_vi": "Anh tan học lúc 四点半 (4 giờ rưỡi); 5 giờ là giờ của cô.",
+          "evidence": "四点半",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-dialog-8",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Đã đến Trung Quốc",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你去过中国吗？",
+          "pinyin": "Nǐ qù guo Zhōngguó ma?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "去过一次，我是去年去的。",
+          "pinyin": "Qù guo yí cì, wǒ shì qùnián qù de."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好玩儿吗？",
+          "pinyin": "Hǎowánr ma?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "非常好玩儿。",
+          "pinyin": "Fēicháng hǎowánr."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的什么时候去中国？",
+          "prompt_pinyin": "Nǚ de shénme shíhou qù Zhōngguó?",
+          "options": [
+            "去年",
+            "今年",
+            "明年"
+          ],
+          "options_pinyin": [
+            "qùnián",
+            "jīnnián",
+            "míngnián"
+          ],
+          "answer": "A",
+          "explanation_vi": "Cô nói 我是去年去的: đi hồi năm ngoái.",
+          "evidence": "我是去年去的",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-dialog-9",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Chữ không biết đọc",
+      "topic": "school",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "这个字怎么读？",
+          "pinyin": "Zhège zì zěnme dú?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我也不懂，我们问老师吧。",
+          "pinyin": "Wǒ yě bù dǒng, wǒmen wèn lǎoshī ba."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们要做什么？",
+          "prompt_pinyin": "Tāmen yào zuò shénme?",
+          "options": [
+            "写字",
+            "看电视",
+            "问老师"
+          ],
+          "options_pinyin": [
+            "xiě zì",
+            "kàn diànshì",
+            "wèn lǎoshī"
+          ],
+          "answer": "C",
+          "explanation_vi": "Anh nói 我们问老师吧: họ sẽ hỏi thầy giáo.",
+          "evidence": "我们问老师吧",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-dialog-10",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Giờ chiếu phim",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "电影六点开始，我们快走吧。",
+          "pinyin": "Diànyǐng liù diǎn kāishǐ, wǒmen kuài zǒu ba."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "好，等我一下，我拿一下包。",
+          "pinyin": "Hǎo, děng wǒ yíxià, wǒ ná yíxià bāo."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "电影几点开始？",
+          "prompt_pinyin": "Diànyǐng jǐ diǎn kāishǐ?",
+          "options": [
+            "六点",
+            "五点",
+            "七点"
+          ],
+          "options_pinyin": [
+            "liù diǎn",
+            "wǔ diǎn",
+            "qī diǎn"
+          ],
+          "answer": "A",
+          "explanation_vi": "Nghe 电影六点开始: phim bắt đầu lúc 6 giờ.",
+          "evidence": "电影六点开始",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    }
+  ]
+}

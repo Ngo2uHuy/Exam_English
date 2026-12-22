@@ -1,0 +1,119 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s2-w-pinyin-1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ: 旁边",
+      "topic": "directions",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "我家在学校（pángbiān）。",
+          "prompt_pinyin": "Wǒ jiā zài xuéxiào ( ).",
+          "answer": "旁边",
+          "explanation_vi": "Pinyin pángbiān ứng với 旁边 (bên cạnh).",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-w-pinyin-2",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ: 唱",
+      "topic": "hobby",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "她喜欢（chàng）歌，也喜欢跳舞。",
+          "prompt_pinyin": "Tā xǐhuan ( ) gē, yě xǐhuan tiàowǔ.",
+          "answer": "唱",
+          "explanation_vi": "Pinyin chàng ứng với 唱; 唱歌 là hát.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-w-pinyin-3",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ: 告诉",
+      "topic": "daily_life",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "我不知道他的名字，请你（gàosu）我。",
+          "prompt_pinyin": "Wǒ bù zhīdào tā de míngzi, qǐng nǐ ( ) wǒ.",
+          "answer": "告诉",
+          "explanation_vi": "Pinyin gàosu ứng với 告诉 (nói cho biết).",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-w-pinyin-4",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ: 问题",
+      "topic": "school",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "这个（wèntí）我不懂，请你帮我。",
+          "prompt_pinyin": "Zhège ( ) wǒ bù dǒng, qǐng nǐ bāng wǒ.",
+          "answer": "问题",
+          "explanation_vi": "Pinyin wèntí ứng với 问题 (câu hỏi, vấn đề).",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-w-pinyin-5",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ: 红色",
+      "topic": "colors",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "我最喜欢（hóngsè），你呢？",
+          "prompt_pinyin": "Wǒ zuì xǐhuan ( ), nǐ ne?",
+          "answer": "红色",
+          "explanation_vi": "Pinyin hóngsè ứng với 红色 (màu đỏ).",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    }
+  ]
+}

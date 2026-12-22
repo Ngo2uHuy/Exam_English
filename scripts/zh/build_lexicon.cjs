@@ -171,9 +171,18 @@ for (const lv of [1, 2, 3]) {
 }
 
 // --- bảng chữ ---
+const PARTICLES = new Set([...'么们吗吧呢啊的']); // chỉ có thanh nhẹ
 const zhChars = [];
 for (const [ch, r] of [...charRows].sort((a, b) => a[0].codePointAt(0) - b[0].codePointAt(0))) {
   const rd = charReadings.get(ch);
+  // Từ vựng chỉ cho cách đọc thanh nhẹ (行李 xíng li, 漂亮 piào liang): bổ sung thanh gốc từ readings.tsv, trừ trợ từ.
+  if (rd && !PARTICLES.has(ch) && ![...rd.keys()].some(k => { const t = parseSyl(k).tone; return t >= 1 && t <= 4; })) {
+    for (const x of readingsTsv.get(ch) || []) {
+      const t = parseSyl(x).tone; if (t < 1 || t > 4) continue;
+      const h = hvOf(ch, x); if (!h) { fail(`chữ ${ch}: thiếu Hán Việt cho thanh gốc ${x}`); continue; }
+      rd.set(x, h);
+    }
+  }
   if (!rd) { fail(`chữ ${ch} không có cách đọc từ từ vựng`); continue; }
   // gộp thanh nhẹ vào cách đọc cùng âm gốc
   const keys = [...rd.keys()];

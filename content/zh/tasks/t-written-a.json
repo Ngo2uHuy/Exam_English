@@ -1,0 +1,140 @@
+{
+  "tasks": [
+    {
+      "id": "zh-t-written-01",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 1",
+      "topic": "daily_life",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Tôi thường đi làm bằng tàu điện ngầm.",
+      "references": [
+        "我常常坐地铁去上班。",
+        "我经常坐地铁上班。"
+      ],
+      "required_terms": [
+        "地铁",
+        "上班"
+      ],
+      "min_chars": 6,
+      "tips_vi": "\"Đi bằng phương tiện\" dịch là 坐 + phương tiện (坐地铁). 常常 và 经常 đều đúng."
+    },
+    {
+      "id": "zh-t-written-02",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 2",
+      "topic": "weather",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Hôm nay trời lạnh, bạn nhớ mặc thêm áo.",
+      "references": [
+        "今天很冷，你记得多穿一件衣服。",
+        "今天天气冷，你要多穿点儿衣服。"
+      ],
+      "required_terms": [
+        "冷",
+        "穿"
+      ],
+      "min_chars": 6,
+      "tips_vi": "\"Mặc thêm\" là 多穿; áo là 衣服 với lượng từ 件. 记得 = nhớ."
+    },
+    {
+      "id": "zh-t-written-03",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 3",
+      "topic": "daily_life",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Mẹ tôi nấu ăn rất ngon.",
+      "references": [
+        "我妈妈做饭做得很好吃。",
+        "我妈妈做的饭很好吃。"
+      ],
+      "required_terms": [
+        "好吃"
+      ],
+      "min_chars": 6,
+      "tips_vi": "Hai cách: 做饭做得很好吃 (bổ ngữ trạng thái) hoặc 做的饭很好吃 (định ngữ với 的)."
+    },
+    {
+      "id": "zh-t-written-04",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 4",
+      "topic": "health",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Ngày mai tôi phải đi bệnh viện khám bệnh.",
+      "references": [
+        "明天我要去医院看病。",
+        "我明天得去医院看病。"
+      ],
+      "required_terms": [
+        "医院",
+        "看病"
+      ],
+      "min_chars": 6,
+      "tips_vi": "\"Phải\" dịch là 要 hoặc 得. Khám bệnh là 看病."
+    },
+    {
+      "id": "zh-t-written-05",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 5",
+      "topic": "school",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Anh ấy học tiếng Trung đã hai năm rồi.",
+      "references": [
+        "他学汉语已经两年了。",
+        "他学中文已经学了两年了。"
+      ],
+      "required_terms": [
+        "两年"
+      ],
+      "min_chars": 6,
+      "tips_vi": "Số 2 trước lượng từ/danh từ dùng 两 (两年), không dùng 二年. 了 cuối câu chỉ việc đã kéo dài đến nay."
+    },
+    {
+      "id": "zh-t-written-06",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung 6",
+      "topic": "weather",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Vì trời mưa nên chúng tôi không đi công viên.",
+      "references": [
+        "因为下雨，所以我们没去公园。",
+        "因为下雨了，我们没有去公园。"
+      ],
+      "required_terms": [
+        "下雨",
+        "公园"
+      ],
+      "min_chars": 6,
+      "tips_vi": "因为…所以… tương ứng \"vì…nên…\". Phủ định việc đã xảy ra dùng 没(有), không dùng 不."
+    }
+  ]
+}

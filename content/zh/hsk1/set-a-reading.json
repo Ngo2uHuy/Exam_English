@@ -1,0 +1,664 @@
+{
+  "notes": "Bộ A, phần Đọc HSK1 (20 câu: 5 ghép câu với tranh A–F, 5 ghép câu, 5 chọn từ điền trống, 5 đọc hiểu). Từ ngoài danh sách HSK1: chỉ tên riêng 李明, 王明, 小王, 李 (họ). Tranh mô tả bằng chữ (image_description).",
+  "items": [
+    {
+      "id": "zh-hsk1-a-r-picture-01",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_picture",
+      "test_id": "zh-hsk1-a",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu với tranh A–F",
+      "topic": "daily_life",
+      "image_description": "Sáu tranh A–F: A. Một người đang uống trà. B. Một cô gái đang gọi điện thoại. C. Trời đang mưa. D. Một người đang mua táo. E. Một con mèo ngồi trên ghế. F. Học sinh đang học ở trường.",
+      "passages": [
+        {
+          "label": "1",
+          "text": "她在打电话。",
+          "pinyin": "Tā zài dǎ diànhuà."
+        },
+        {
+          "label": "2",
+          "text": "学生在学校上课。",
+          "pinyin": "Xuésheng zài xuéxiào shàngkè."
+        },
+        {
+          "label": "3",
+          "text": "现在在下雨，很冷。",
+          "pinyin": "Xiànzài zài xià yǔ, hěn lěng."
+        },
+        {
+          "label": "4",
+          "text": "我想买五个苹果。",
+          "pinyin": "Wǒ xiǎng mǎi wǔ gè píngguǒ."
+        },
+        {
+          "label": "5",
+          "text": "猫在椅子上。",
+          "pinyin": "Māo zài yǐzi shang."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Chọn tranh phù hợp với câu 1.",
+          "options": [
+            "Một người đang uống trà.",
+            "Một cô gái đang gọi điện thoại.",
+            "Trời đang mưa.",
+            "Một người đang mua táo.",
+            "Một con mèo ngồi trên ghế.",
+            "Học sinh đang học ở trường."
+          ],
+          "answer": "B",
+          "explanation_vi": "Câu viết 打电话 (gọi điện thoại), chọn tranh B.",
+          "evidence": "她在打电话",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Chọn tranh phù hợp với câu 2.",
+          "options": [
+            "Một người đang uống trà.",
+            "Một cô gái đang gọi điện thoại.",
+            "Trời đang mưa.",
+            "Một người đang mua táo.",
+            "Một con mèo ngồi trên ghế.",
+            "Học sinh đang học ở trường."
+          ],
+          "answer": "F",
+          "explanation_vi": "Câu viết 学生在学校上课 (học sinh học ở trường), chọn tranh F.",
+          "evidence": "学生在学校上课",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Chọn tranh phù hợp với câu 3.",
+          "options": [
+            "Một người đang uống trà.",
+            "Một cô gái đang gọi điện thoại.",
+            "Trời đang mưa.",
+            "Một người đang mua táo.",
+            "Một con mèo ngồi trên ghế.",
+            "Học sinh đang học ở trường."
+          ],
+          "answer": "C",
+          "explanation_vi": "Câu viết 下雨 (trời mưa), chọn tranh C.",
+          "evidence": "现在在下雨",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Chọn tranh phù hợp với câu 4.",
+          "options": [
+            "Một người đang uống trà.",
+            "Một cô gái đang gọi điện thoại.",
+            "Trời đang mưa.",
+            "Một người đang mua táo.",
+            "Một con mèo ngồi trên ghế.",
+            "Học sinh đang học ở trường."
+          ],
+          "answer": "D",
+          "explanation_vi": "Câu viết 买苹果 (mua táo), chọn tranh D.",
+          "evidence": "我想买五个苹果",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Chọn tranh phù hợp với câu 5.",
+          "options": [
+            "Một người đang uống trà.",
+            "Một cô gái đang gọi điện thoại.",
+            "Trời đang mưa.",
+            "Một người đang mua táo.",
+            "Một con mèo ngồi trên ghế.",
+            "Học sinh đang học ở trường."
+          ],
+          "answer": "E",
+          "explanation_vi": "Câu viết 猫在椅子上 (mèo ở trên ghế), chọn tranh E.",
+          "evidence": "猫在椅子上",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-a-r-match-01",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_match",
+      "test_id": "zh-hsk1-a",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu: Hỏi và đáp",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "你叫什么名字？",
+          "pinyin": "Nǐ jiào shénme míngzi?"
+        },
+        {
+          "label": "2",
+          "text": "你今天去学校吗？",
+          "pinyin": "Nǐ jīntiān qù xuéxiào ma?"
+        },
+        {
+          "label": "3",
+          "text": "谢谢你！",
+          "pinyin": "Xièxie nǐ!"
+        },
+        {
+          "label": "4",
+          "text": "现在几点了？",
+          "pinyin": "Xiànzài jǐ diǎn le?"
+        },
+        {
+          "label": "5",
+          "text": "你喜欢吃什么？",
+          "pinyin": "Nǐ xǐhuan chī shénme?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Chọn câu trả lời cho câu 1.",
+          "options": [
+            "不客气。",
+            "我喜欢吃苹果。",
+            "我叫李明。",
+            "现在十点半。",
+            "去，我九点上课。",
+            "我家有五口人。"
+          ],
+          "options_pinyin": [
+            "bú kèqi",
+            "wǒ xǐhuan chī píngguǒ",
+            "wǒ jiào Lǐ Míng",
+            "xiànzài shí diǎn bàn",
+            "qù, wǒ jiǔ diǎn shàngkè",
+            "wǒ jiā yǒu wǔ kǒu rén"
+          ],
+          "answer": "C",
+          "explanation_vi": "Hỏi tên (你叫什么名字) thì đáp 我叫李明 (tôi tên là Lý Minh).",
+          "evidence": "你叫什么名字",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Chọn câu trả lời cho câu 2.",
+          "options": [
+            "不客气。",
+            "我喜欢吃苹果。",
+            "我叫李明。",
+            "现在十点半。",
+            "去，我九点上课。",
+            "我家有五口人。"
+          ],
+          "options_pinyin": [
+            "bú kèqi",
+            "wǒ xǐhuan chī píngguǒ",
+            "wǒ jiào Lǐ Míng",
+            "xiànzài shí diǎn bàn",
+            "qù, wǒ jiǔ diǎn shàngkè",
+            "wǒ jiā yǒu wǔ kǒu rén"
+          ],
+          "answer": "E",
+          "explanation_vi": "Hỏi hôm nay có đến trường không (你今天去学校吗) thì đáp 去，我九点上课 (đi, chín giờ tôi vào học).",
+          "evidence": "你今天去学校吗",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Chọn câu trả lời cho câu 3.",
+          "options": [
+            "不客气。",
+            "我喜欢吃苹果。",
+            "我叫李明。",
+            "现在十点半。",
+            "去，我九点上课。",
+            "我家有五口人。"
+          ],
+          "options_pinyin": [
+            "bú kèqi",
+            "wǒ xǐhuan chī píngguǒ",
+            "wǒ jiào Lǐ Míng",
+            "xiànzài shí diǎn bàn",
+            "qù, wǒ jiǔ diǎn shàngkè",
+            "wǒ jiā yǒu wǔ kǒu rén"
+          ],
+          "answer": "A",
+          "explanation_vi": "Nói cảm ơn (谢谢你) thì đáp 不客气 (đừng khách sáo).",
+          "evidence": "谢谢你",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Chọn câu trả lời cho câu 4.",
+          "options": [
+            "不客气。",
+            "我喜欢吃苹果。",
+            "我叫李明。",
+            "现在十点半。",
+            "去，我九点上课。",
+            "我家有五口人。"
+          ],
+          "options_pinyin": [
+            "bú kèqi",
+            "wǒ xǐhuan chī píngguǒ",
+            "wǒ jiào Lǐ Míng",
+            "xiànzài shí diǎn bàn",
+            "qù, wǒ jiǔ diǎn shàngkè",
+            "wǒ jiā yǒu wǔ kǒu rén"
+          ],
+          "answer": "D",
+          "explanation_vi": "Hỏi giờ (现在几点了) thì đáp 现在十点半 (bây giờ mười giờ rưỡi).",
+          "evidence": "现在几点了",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Chọn câu trả lời cho câu 5.",
+          "options": [
+            "不客气。",
+            "我喜欢吃苹果。",
+            "我叫李明。",
+            "现在十点半。",
+            "去，我九点上课。",
+            "我家有五口人。"
+          ],
+          "options_pinyin": [
+            "bú kèqi",
+            "wǒ xǐhuan chī píngguǒ",
+            "wǒ jiào Lǐ Míng",
+            "xiànzài shí diǎn bàn",
+            "qù, wǒ jiǔ diǎn shàngkè",
+            "wǒ jiā yǒu wǔ kǒu rén"
+          ],
+          "answer": "B",
+          "explanation_vi": "Hỏi thích ăn gì (你喜欢吃什么) thì đáp 我喜欢吃苹果 (tôi thích ăn táo).",
+          "evidence": "你喜欢吃什么",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-a-r-gap-01",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk1-a",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Chọn từ điền trống: Từ thường dùng",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "你是老师（　）？",
+          "pinyin": "Nǐ shì lǎoshī (__)?"
+        },
+        {
+          "label": "2",
+          "text": "我和朋友（　）是学生。",
+          "pinyin": "Wǒ hé péngyou (__) shì xuésheng."
+        },
+        {
+          "label": "3",
+          "text": "今天（　）冷。",
+          "pinyin": "Jīntiān (__) lěng."
+        },
+        {
+          "label": "4",
+          "text": "明天我（　）学校上课。",
+          "pinyin": "Míngtiān wǒ (__) xuéxiào shàngkè."
+        },
+        {
+          "label": "5",
+          "text": "这是我（　）手机。",
+          "pinyin": "Zhè shì wǒ (__) shǒujī."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 1.",
+          "options": [
+            "很",
+            "吗",
+            "想",
+            "的",
+            "去",
+            "都"
+          ],
+          "options_pinyin": [
+            "hěn",
+            "ma",
+            "xiǎng",
+            "de",
+            "qù",
+            "dōu"
+          ],
+          "answer": "B",
+          "explanation_vi": "Câu hỏi có/không cần trợ từ nghi vấn 吗 ở cuối câu.",
+          "evidence": "你是老师（　）",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 2.",
+          "options": [
+            "很",
+            "吗",
+            "想",
+            "的",
+            "去",
+            "都"
+          ],
+          "options_pinyin": [
+            "hěn",
+            "ma",
+            "xiǎng",
+            "de",
+            "qù",
+            "dōu"
+          ],
+          "answer": "F",
+          "explanation_vi": "Chủ ngữ là hai người (我和朋友), dùng 都 (đều) trước 是.",
+          "evidence": "我和朋友（　）是学生",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 3.",
+          "options": [
+            "很",
+            "吗",
+            "想",
+            "的",
+            "去",
+            "都"
+          ],
+          "options_pinyin": [
+            "hěn",
+            "ma",
+            "xiǎng",
+            "de",
+            "qù",
+            "dōu"
+          ],
+          "answer": "A",
+          "explanation_vi": "Cần phó từ chỉ mức độ 很 (rất) trước tính từ 冷.",
+          "evidence": "今天（　）冷",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 4.",
+          "options": [
+            "很",
+            "吗",
+            "想",
+            "的",
+            "去",
+            "都"
+          ],
+          "options_pinyin": [
+            "hěn",
+            "ma",
+            "xiǎng",
+            "de",
+            "qù",
+            "dōu"
+          ],
+          "answer": "E",
+          "explanation_vi": "Đến một nơi để học: 去学校上课 (đến trường học).",
+          "evidence": "明天我（　）学校上课",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 5.",
+          "options": [
+            "很",
+            "吗",
+            "想",
+            "的",
+            "去",
+            "都"
+          ],
+          "options_pinyin": [
+            "hěn",
+            "ma",
+            "xiǎng",
+            "de",
+            "qù",
+            "dōu"
+          ],
+          "answer": "D",
+          "explanation_vi": "Chỉ sở hữu: 我的手机 (điện thoại của tôi), cần trợ từ 的.",
+          "evidence": "这是我（　）手机",
+          "skill_tag": "zh_particle"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-a-r-passage-01",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk1-a",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Tin nhắn",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "text": "小王，今天下午我有课，三点回家。你四点来我家吧。——李明",
+          "pinyin": "Xiǎo Wáng, jīntiān xiàwǔ wǒ yǒu kè, sān diǎn huí jiā. Nǐ sì diǎn lái wǒ jiā ba. — Lǐ Míng"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "李明几点回家？",
+          "prompt_pinyin": "Lǐ Míng jǐ diǎn huí jiā?",
+          "options": [
+            "四点",
+            "三点",
+            "五点"
+          ],
+          "options_pinyin": [
+            "sì diǎn",
+            "sān diǎn",
+            "wǔ diǎn"
+          ],
+          "answer": "B",
+          "explanation_vi": "Trong tin nhắn có 三点回家 (ba giờ về nhà); bốn giờ là giờ Tiểu Vương đến.",
+          "evidence": "三点回家",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-a-r-passage-02",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk1-a",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Trường học",
+      "topic": "school",
+      "passages": [
+        {
+          "text": "我的学校很大。学校里有一个商店，也有一个书店。",
+          "pinyin": "Wǒ de xuéxiào hěn dà. Xuéxiào li yǒu yí gè shāngdiàn, yě yǒu yí gè shūdiàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "学校里有什么？",
+          "prompt_pinyin": "Xuéxiào li yǒu shénme?",
+          "options": [
+            "商店和书店",
+            "超市和医院",
+            "医院和书店"
+          ],
+          "options_pinyin": [
+            "shāngdiàn hé shūdiàn",
+            "chāoshì hé yīyuàn",
+            "yīyuàn hé shūdiàn"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đoạn văn nói 一个商店，也有一个书店 (có một cửa hàng, cũng có một hiệu sách).",
+          "evidence": "学校里有一个商店，也有一个书店",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-a-r-passage-03",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk1-a",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Cuối tuần",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "text": "今天是星期六，我不上班。早上我和妈妈去商店，下午我们在家看电影。",
+          "pinyin": "Jīntiān shì xīngqīliù, wǒ bú shàngbān. Zǎoshang wǒ hé māma qù shāngdiàn, xiàwǔ wǒmen zài jiā kàn diànyǐng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们下午做什么？",
+          "prompt_pinyin": "Tāmen xiàwǔ zuò shénme?",
+          "options": [
+            "去商店",
+            "在家看电影",
+            "上班"
+          ],
+          "options_pinyin": [
+            "qù shāngdiàn",
+            "zài jiā kàn diànyǐng",
+            "shàngbān"
+          ],
+          "answer": "B",
+          "explanation_vi": "Câu cuối: 下午我们在家看电影 (buổi chiều chúng tôi xem phim ở nhà); đi cửa hàng là buổi sáng.",
+          "evidence": "下午我们在家看电影",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-a-r-passage-04",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk1-a",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Hai đứa con",
+      "topic": "family",
+      "passages": [
+        {
+          "text": "我女儿四岁，儿子七岁。他们都喜欢吃苹果。",
+          "pinyin": "Wǒ nǚ'ér sì suì, érzi qī suì. Tāmen dōu xǐhuan chī píngguǒ."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "儿子几岁？",
+          "prompt_pinyin": "Érzi jǐ suì?",
+          "options": [
+            "七岁",
+            "四岁",
+            "八岁"
+          ],
+          "options_pinyin": [
+            "qī suì",
+            "sì suì",
+            "bā suì"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đoạn văn nói 儿子七岁 (con trai bảy tuổi); bốn tuổi là con gái.",
+          "evidence": "儿子七岁",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-a-r-passage-05",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk1-a",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Xin nghỉ",
+      "topic": "health",
+      "passages": [
+        {
+          "text": "李老师：我今天生病了，不能去上课。对不起！——王明",
+          "pinyin": "Lǐ lǎoshī: wǒ jīntiān shēngbìng le, bù néng qù shàngkè. Duìbuqǐ! — Wáng Míng"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "王明今天怎么了？",
+          "prompt_pinyin": "Wáng Míng jīntiān zěnme le?",
+          "options": [
+            "他很忙",
+            "他不想学习",
+            "他生病了"
+          ],
+          "options_pinyin": [
+            "tā hěn máng",
+            "tā bù xiǎng xuéxí",
+            "tā shēngbìng le"
+          ],
+          "answer": "C",
+          "explanation_vi": "Trong thư có 我今天生病了 (hôm nay em bị ốm), nên không thể đi học.",
+          "evidence": "我今天生病了",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

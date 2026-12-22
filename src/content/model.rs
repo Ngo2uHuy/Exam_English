@@ -1,4 +1,5 @@
 use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "lowercase")]
@@ -6,10 +7,11 @@ pub enum Exam {
     Toeic,
     Ielts,
     Hsk,
+    Jlpt,
 }
 
 impl Exam {
-    pub const ALL: [Exam; 3] = [Exam::Toeic, Exam::Ielts, Exam::Hsk];
+    pub const ALL: [Exam; 4] = [Exam::Toeic, Exam::Ielts, Exam::Hsk, Exam::Jlpt];
     /// Every `exam` code stored for a language, foundation pseudo-exams included.
     pub fn codes_for_lang(lang: &str) -> Vec<&'static str> {
         let mut codes: Vec<&'static str> = Exam::ALL
@@ -26,6 +28,7 @@ impl Exam {
             Exam::Toeic => "toeic",
             Exam::Ielts => "ielts",
             Exam::Hsk => "hsk",
+            Exam::Jlpt => "jlpt",
         }
     }
     pub fn parse(s: &str) -> Option<Exam> {
@@ -33,6 +36,7 @@ impl Exam {
             "toeic" => Some(Exam::Toeic),
             "ielts" => Some(Exam::Ielts),
             "hsk" => Some(Exam::Hsk),
+            "jlpt" => Some(Exam::Jlpt),
             _ => None,
         }
     }
@@ -41,6 +45,7 @@ impl Exam {
         match self {
             Exam::Toeic | Exam::Ielts => "en",
             Exam::Hsk => "zh",
+            Exam::Jlpt => "ja",
         }
     }
     /// Pseudo-exam stored for shared topic practice. One per language, otherwise the
@@ -49,11 +54,20 @@ impl Exam {
         match self {
             Exam::Toeic | Exam::Ielts => "foundation",
             Exam::Hsk => "foundation_zh",
+            Exam::Jlpt => "foundation_ja",
+        }
+    }
+    /// Content level for level-scaled exams (HSK level, JLPT N); None for TOEIC/IELTS.
+    pub fn level_of(self, hsk_level: Option<u8>, jlpt_level: Option<u8>) -> Option<u8> {
+        match self {
+            Exam::Hsk => hsk_level,
+            Exam::Jlpt => jlpt_level,
+            Exam::Toeic | Exam::Ielts => None,
         }
     }
 }
 
-pub const LANGS: [&str; 2] = ["en", "zh"];
+pub const LANGS: [&str; 3] = ["en", "zh", "ja"];
 
 /// Vocab and lessons may apply to several exams. `Both` means TOEIC + IELTS only.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
@@ -63,6 +77,7 @@ pub enum ExamScope {
     Ielts,
     Both,
     Hsk,
+    Jlpt,
 }
 
 impl ExamScope {
@@ -73,6 +88,7 @@ impl ExamScope {
                 | (ExamScope::Toeic, Exam::Toeic)
                 | (ExamScope::Ielts, Exam::Ielts)
                 | (ExamScope::Hsk, Exam::Hsk)
+                | (ExamScope::Jlpt, Exam::Jlpt)
         )
     }
 }
@@ -153,6 +169,21 @@ pub struct Item {
     /// `draft` | `reviewed`, required for HSK content.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
+    /// HSK only: printed part number (1..4 within the skill) this item must fill in a full
+    /// mock. Needed only where two parts share section and question type (HSK1 Nghe 2/4);
+    /// elsewhere `zh::blueprint` tells parts apart by section and question type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub paper_part: Option<u8>,
+    /// JLPT N level 1..5 (N5 = 5 is the easiest); compare difficulty through `ja::rank`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub jlpt_level: Option<u8>,
+}
+
+impl Item {
+    /// HSK level or JLPT N, whichever the item's exam uses.
+    pub fn exam_level(&self) -> Option<u8> {
+        self.exam.level_of(self.hsk_level, self.jlpt_level)
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -167,6 +198,9 @@ pub struct AudioLine {
     pub text: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pinyin: Option<String>,
+    /// Ruby markup `{漢字|かん|じ}`; `text` stays plain for TTS, counting and search.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub furigana: Option<String>,
 }
 
 fn default_voice() -> String {
@@ -181,6 +215,8 @@ pub struct Passage {
     pub text: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pinyin: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub furigana: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -249,6 +285,13 @@ pub struct Question {
     pub prompt_pinyin: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub options_pinyin: Option<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prompt_furigana: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub options_furigana: Option<Vec<String>>,
+    /// JLPT 文の組み立て: full correct order of the four pieces, e.g. "2413".
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub star_order: Option<String>,
 }
 
 pub const JUDGE: [&str; 2] = ["对", "错"];
@@ -310,13 +353,114 @@ impl Question {
                 let r = squeeze(&r);
                 self.answer.all().iter().any(|a| squeeze(a) == r)
             }
+            // Chinese keys compare after normalize_zh (width, punctuation, traditional forms);
+            // pinyin keys go through grade_pinyin so tone marks, digits and ü/v all count.
+            QType::Gap if self.has_han_key() => {
+                let n = crate::zh::text::normalize_zh(response);
+                !n.is_empty()
+                    && self
+                        .answer
+                        .all()
+                        .iter()
+                        .any(|a| crate::zh::text::normalize_zh(a) == n)
+            }
+            QType::Gap if self.prompt_pinyin.is_some() => self.answer.all().iter().any(|a| {
+                normalize_answer(a) == r
+                    || crate::zh::pinyin::grade_pinyin(response, a, None)
+                        == crate::zh::pinyin::PinyinGrade::Correct
+            }),
             _ => self.answer.all().iter().any(|a| normalize_answer(a) == r),
         }
+    }
+
+    fn has_han_key(&self) -> bool {
+        self.answer
+            .all()
+            .iter()
+            .any(|a| crate::zh::text::has_han(a))
+    }
+
+    /// Error detail for a wrong Chinese gap/arrange/pinyin answer; None for other questions.
+    pub fn zh_feedback(
+        &self,
+        response: &str,
+        readings: &dyn Fn(char) -> Vec<String>,
+    ) -> Option<Value> {
+        use crate::zh::{pinyin::PinyinGrade, text};
+        if response.trim().is_empty() {
+            return None;
+        }
+        if matches!(self.kind, QType::Gap | QType::Arrange) && self.has_han_key() {
+            let got = text::normalize_zh(response);
+            let (best, accuracy) = self
+                .answer
+                .all()
+                .iter()
+                .map(|a| {
+                    let d = text::diff_chars(&text::normalize_zh(a), &got, readings);
+                    let acc = text::char_accuracy(&d);
+                    (d, acc)
+                })
+                .max_by(|x, y| x.1.total_cmp(&y.1))?;
+            let first = best
+                .iter()
+                .position(|d| !matches!(d, text::CharDiff::Same(_)));
+            return Some(
+                json!({"kind":"chars","accuracy":accuracy,"first_mismatch":first,
+                "diff":crate::zh::lookup::diff_rows(&best)}),
+            );
+        }
+        if self.kind == QType::Gap && self.prompt_pinyin.is_some() {
+            let grade = self
+                .answer
+                .all()
+                .iter()
+                .map(|a| crate::zh::pinyin::grade_pinyin(response, a, None))
+                .min_by_key(|g| match g {
+                    PinyinGrade::Correct => 0,
+                    PinyinGrade::ToneOnly { .. } => 1,
+                    PinyinGrade::Wrong => 2,
+                })?;
+            return Some(match grade {
+                PinyinGrade::Correct => json!({"kind":"pinyin","grade":"ok"}),
+                PinyinGrade::ToneOnly { positions, missing } => {
+                    json!({"kind":"pinyin","grade":"wrong_tone","positions":positions,"missing_tone":missing})
+                }
+                PinyinGrade::Wrong => json!({"kind":"pinyin","grade":"wrong"}),
+            });
+        }
+        None
+    }
+
+    /// Text and pinyin of a lettered answer (mcq/matching), so feedback can show them without
+    /// the client re-deriving the option.
+    pub fn answer_option(&self) -> Option<(String, Option<String>)> {
+        if !matches!(self.kind, QType::Mcq | QType::Matching) {
+            return None;
+        }
+        let labels = self.labels();
+        let key = normalize_answer(self.answer.all().first()?);
+        let i = labels.iter().position(|l| normalize_answer(l) == key)?;
+        Some((
+            self.options.get(i)?.clone(),
+            self.options_pinyin.as_ref().and_then(|p| p.get(i).cloned()),
+        ))
     }
 
     /// Human readable correct answer, e.g. "B" or "14 / fourteen".
     pub fn answer_display(&self) -> String {
         self.answer.all().join(" / ")
+    }
+}
+
+/// Mastery key for an item's skill tag. HSK keeps one Elo per level band (7–9 share a paper),
+/// so ability earned at HSK 1 never drives HSK 3 selection.
+/// JLPT likewise keeps one per N level.
+pub fn mastery_tag(item: &Item, tag: &str) -> String {
+    match (item.exam, item.hsk_level, item.jlpt_level) {
+        (Exam::Hsk, Some(l), _) => format!("{tag}@h{}", l.min(7)),
+        (Exam::Jlpt, _, Some(n)) => format!("{tag}@n{n}"),
+        _ => tag.to_string(),
     }
 }
 
@@ -396,6 +540,10 @@ pub struct Task {
     pub references: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub required_terms: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub jlpt_level: Option<u8>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prompt_furigana: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -773,6 +921,84 @@ pub const SECTIONS: &[SectionInfo] = &[
     ),
     s(Exam::Hsk, Skill::Speaking, "s_view", "Nói – Nêu quan điểm"),
     s(Exam::Hsk, Skill::Speaking, "t_oral", "Dịch nói Việt→Trung"),
+    // JLPT sections are question formats too (the N level lives in `jlpt_level`). 言語知識 uses
+    // skill reading with v_/g_ codes, so the Skill enum and every report stay unchanged.
+    s(
+        Exam::Jlpt,
+        Skill::Reading,
+        "v_yomi",
+        "文字・語彙 – 漢字読み",
+    ),
+    s(Exam::Jlpt, Skill::Reading, "v_hyoki", "文字・語彙 – 表記"),
+    s(
+        Exam::Jlpt,
+        Skill::Reading,
+        "v_gokeisei",
+        "文字・語彙 – 語形成",
+    ),
+    s(
+        Exam::Jlpt,
+        Skill::Reading,
+        "v_bunmyaku",
+        "文字・語彙 – 文脈規定",
+    ),
+    s(
+        Exam::Jlpt,
+        Skill::Reading,
+        "v_iikae",
+        "文字・語彙 – 言い換え類義",
+    ),
+    s(Exam::Jlpt, Skill::Reading, "v_yoho", "文字・語彙 – 用法"),
+    s(
+        Exam::Jlpt,
+        Skill::Reading,
+        "g_keishiki",
+        "文法 – 文法形式の判断",
+    ),
+    s(
+        Exam::Jlpt,
+        Skill::Reading,
+        "g_kumitate",
+        "文法 – 文の組み立て ★",
+    ),
+    s(Exam::Jlpt, Skill::Reading, "g_bunsho", "文法 – 文章の文法"),
+    s(
+        Exam::Jlpt,
+        Skill::Reading,
+        "r_tanbun",
+        "読解 – 内容理解（短文）",
+    ),
+    s(
+        Exam::Jlpt,
+        Skill::Reading,
+        "r_chubun",
+        "読解 – 内容理解（中文）",
+    ),
+    s(
+        Exam::Jlpt,
+        Skill::Reading,
+        "r_chobun",
+        "読解 – 内容理解（長文）",
+    ),
+    s(Exam::Jlpt, Skill::Reading, "r_togo", "読解 – 統合理解"),
+    s(
+        Exam::Jlpt,
+        Skill::Reading,
+        "r_shucho",
+        "読解 – 主張理解（長文）",
+    ),
+    s(Exam::Jlpt, Skill::Reading, "r_joho", "読解 – 情報検索"),
+    s(Exam::Jlpt, Skill::Listening, "l_kadai", "聴解 – 課題理解"),
+    s(
+        Exam::Jlpt,
+        Skill::Listening,
+        "l_point",
+        "聴解 – ポイント理解",
+    ),
+    s(Exam::Jlpt, Skill::Listening, "l_gaiyo", "聴解 – 概要理解"),
+    s(Exam::Jlpt, Skill::Listening, "l_hatsuwa", "聴解 – 発話表現"),
+    s(Exam::Jlpt, Skill::Listening, "l_sokuji", "聴解 – 即時応答"),
+    s(Exam::Jlpt, Skill::Listening, "l_togo", "聴解 – 統合理解"),
 ];
 
 /// HSK objective writing sections are authored as items, not tasks.
@@ -832,4 +1058,15 @@ pub const SKILL_TAGS: &[(&str, &str)] = &[
     ("zh_synonym", "Từ gần nghĩa"),
     ("zh_idiom", "Thành ngữ"),
     ("zh_numbers_time", "Số & thời gian"),
+    ("ja_kanji_reading", "Cách đọc kanji"),
+    ("ja_orthography", "Chữ viết (表記)"),
+    ("ja_particle", "Trợ từ"),
+    ("ja_conjugation", "Chia động/tính từ"),
+    ("ja_keigo", "Kính ngữ"),
+    ("ja_grammar_form", "Mẫu ngữ pháp"),
+    ("ja_sentence_order", "Sắp xếp câu ★"),
+    ("ja_text_grammar", "Ngữ pháp đoạn văn"),
+    ("ja_info_search", "Tìm thông tin"),
+    ("ja_utterance", "Phát ngôn phù hợp"),
+    ("ja_quick_response", "Phản hồi nhanh"),
 ];

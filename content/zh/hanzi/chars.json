@@ -562,7 +562,11 @@
       "radical_vi": "đầu",
       "readings": [
         {
-          "pinyin": "liang",
+          "pinyin": "liàng",
+          "hanviet": "lượng"
+        },
+        {
+          "pinyin": "liáng",
           "hanviet": "lượng"
         }
       ],
@@ -886,7 +890,7 @@
       "radical_vi": "nhân",
       "readings": [
         {
-          "pinyin": "hou",
+          "pinyin": "hòu",
           "hanviet": "hậu"
         }
       ],
@@ -3412,7 +3416,7 @@
       "radical_vi": "miên",
       "readings": [
         {
-          "pinyin": "yi",
+          "pinyin": "yí",
           "hanviet": "nghi"
         }
       ],
@@ -4230,7 +4234,11 @@
       "radical_vi": "tâm",
       "readings": [
         {
-          "pinyin": "si",
+          "pinyin": "sāi",
+          "hanviet": "tư"
+        },
+        {
+          "pinyin": "sī",
           "hanviet": "tư"
         }
       ],
@@ -4291,7 +4299,7 @@
       "radical_vi": "tâm",
       "readings": [
         {
-          "pinyin": "xi",
+          "pinyin": "xī",
           "hanviet": "tức"
         }
       ],
@@ -5323,7 +5331,7 @@
       "radical_vi": "mộc",
       "readings": [
         {
-          "pinyin": "duo",
+          "pinyin": "duǒ",
           "hanviet": "đoá"
         }
       ],
@@ -5354,7 +5362,7 @@
       "radical_vi": "mộc",
       "readings": [
         {
-          "pinyin": "li",
+          "pinyin": "lǐ",
           "hanviet": "lý"
         }
       ],
@@ -5618,7 +5626,7 @@
       "radical_vi": "mộc",
       "readings": [
         {
-          "pinyin": "chu",
+          "pinyin": "chǔ",
           "hanviet": "sở"
         }
       ],
@@ -6914,7 +6922,11 @@
       "radical_vi": "mục",
       "readings": [
         {
-          "pinyin": "jing",
+          "pinyin": "jīng",
+          "hanviet": "tình"
+        },
+        {
+          "pinyin": "jǐng",
           "hanviet": "tình"
         }
       ],
@@ -8507,7 +8519,15 @@
       "radical_vi": "ngôn",
       "readings": [
         {
-          "pinyin": "shi",
+          "pinyin": "shì",
+          "hanviet": "thức"
+        },
+        {
+          "pinyin": "shí",
+          "hanviet": "thức"
+        },
+        {
+          "pinyin": "zhì",
           "hanviet": "thức"
         }
       ],
@@ -8524,7 +8544,7 @@
       "radical_vi": "ngôn",
       "readings": [
         {
-          "pinyin": "su",
+          "pinyin": "sù",
           "hanviet": "tố"
         }
       ],

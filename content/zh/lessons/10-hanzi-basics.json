@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-zh-hanzi-basics",
+      "exam": "hsk",
+      "skill": "general",
+      "section": null,
+      "title": "Chữ Hán cơ bản: nét, bộ thủ và cách nhớ chữ",
+      "level_min": 1,
+      "order": 10,
+      "body_md": "## Mục tiêu\nHiểu cách chữ Hán được cấu tạo để nhớ chữ nhanh hơn và giảm lỗi nhầm chữ ở bài Viết.\n\n## Tám nét cơ bản\n| Nét | Tên | Ví dụ |\n|---|---|---|\n| 一 | ngang (横) | 二, 三 |\n| 丨 | sổ (竖) | 十, 中 |\n| 丿 | phẩy (撇) | 人, 八 |\n| ㇏ | mác (捺) | 人, 天 |\n| 丶 | chấm (点) | 六, 学 |\n| ㇀ | hất (提) | 打, 冷 |\n| 亅 | móc (钩) | 小, 水 |\n| ㇕ | gập (折) | 口, 日 |\nSố nét và thứ tự nét ảnh hưởng đến việc tra từ điển và viết đẹp.\n\n## Quy tắc thứ tự nét\n1. **Trên trước dưới**: 三, 学 (phần trên trước).\n2. **Trái trước phải**: 你, 好.\n3. **Ngang trước sổ**: 十, 干.\n4. **Phẩy trước mác**: 人, 八.\n5. **Ngoài trước trong**: 月, 同; khung bao kín thì \"vào nhà rồi mới đóng cửa\": 日, 国.\n6. **Giữa trước hai bên**: 小, 水.\nĐây là các quy tắc chung; một số chữ có ngoại lệ, hãy xem thứ tự nét trong từ điển khi nghi ngờ.\n\n## Bộ thủ thường gặp\nCó 214 bộ thủ Khang Hy; bắt đầu từ những bộ xuất hiện nhiều ở HSK1–3.\n| Bộ | Ý nghĩa | Ví dụ |\n|---|---|---|\n| 氵 | nước | 河, 汉, 酒 |\n| 讠 | lời nói | 说, 请, 课 |\n| 亻 | người | 你, 他, 们 |\n| 扌 | tay | 打, 拿, 找 |\n| 口 | miệng | 吃, 喝, 问 |\n| 木 | cây | 林, 桌, 树 |\n| 日 | mặt trời, ngày | 明, 时, 晚 |\n| 心 / 忄 | tim, tâm trạng | 想, 忙, 快 |\n| 艹 | cỏ | 茶, 花, 菜 |\n| 辶 | đi lại | 进, 过, 还 |\n\n## Cấu tạo chữ\nPhần lớn chữ Hán thông dụng là chữ **hình thanh**: một phần chỉ **nghĩa** (thường là bộ thủ) và một phần gợi **âm**.\n- 妈 mā: 女 (phụ nữ) + 马 mǎ (gợi âm).\n- 河 hé: 氵 (nước) + 可 kě (gợi âm gần).\n- 请 qǐng: 讠 (lời nói) + 青 qīng (gợi âm gần).\nPhần gợi âm chỉ **gần** chứ không đúng hoàn toàn, nên chỉ dùng để đoán.\n\n## Cặp chữ dễ nhầm ở HSK1–3\n| Cặp | Phân biệt |\n|---|---|\n| 大 / 太 | 太 có thêm một chấm ở dưới |\n| 人 / 入 | rất giống nhau: đọc rén / rù, nhìn kỹ hướng hai nét |\n| 他 / 她 / 它 | cùng đọc tā: người nam hoặc chung, người nữ, vật |\n| 已 / 己 | yǐ / jǐ: nhìn kỹ nét cuối và chỗ nét ngang gặp nét móc |\n| 买 / 卖 | 卖 có thêm 十 ở phía trên |\n\n## Giản thể và phồn thể\nỨng dụng soạn bài bằng **giản thể**; phồn thể chỉ hiển thị phụ và được chấp nhận khi chấm. Nếu bạn quen phồn thể (學, 國), hãy tập thêm giản thể (学, 国) vì đề HSK dùng giản thể.\n\n## Cách nhớ chữ\n1. Phân tích chữ thành các bộ phận quen thuộc và ghi lại.\n2. Viết tay vài lần để tay nhớ; sau đó thử viết từ trí nhớ.\n3. Gắn chữ với từ và câu ví dụ, không học chữ rời rạc.\n4. Ôn bằng thẻ nhắc cách quãng: nhìn nghĩa hoặc pinyin, nhớ lại chữ."
+    }
+  ]
+}

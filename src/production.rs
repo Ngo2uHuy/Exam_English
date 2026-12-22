@@ -53,6 +53,7 @@ async fn model(
     Path(id): Path<String>,
 ) -> Result<Json<Value>, ApiError> {
     let task = s.library.task(&id).ok_or_else(ApiError::not_found)?;
+    crate::tests_api::ensure_unlocked(&s.db.conn(), u, &task.id)?;
     s.db.conn().execute(
         "INSERT OR IGNORE INTO model_views(user_id,task_id) VALUES(?1,?2)",
         params![u, task.id],
@@ -181,12 +182,11 @@ fn replace_english_pattern(text: &str, original: &str, replacement: &str) -> Str
 }
 
 pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library) -> Value {
+    if task.exam == Exam::Hsk {
+        return crate::zh::grade::grade_zh(task, text, duration, library);
+    }
     let words = tokens(text);
-    // HSK length is counted in Han characters (min_chars), not whitespace words.
-    let count = match task.exam {
-        Exam::Toeic | Exam::Ielts => words.len(),
-        Exam::Hsk => crate::zh::grade::length(text),
-    };
+    let count = words.len();
     let unique = words.iter().collect::<HashSet<_>>().len();
     let lexical = mtld(&words);
     let sentences: Vec<_> = text
@@ -462,6 +462,8 @@ struct SubmissionInput {
     #[serde(default)]
     self_review: String,
     client_id: Option<String>,
+    /// HSK mock this answer belongs to (`/api/tests`); graded with the attempt.
+    attempt_id: Option<i64>,
 }
 async fn submit(
     State(s): State<AppState>,
@@ -514,6 +516,17 @@ async fn submit(
         drop(tx);
         drop(c);
         return replay(&s, u, id).map(Json);
+    }
+    if let Some(attempt) = i.attempt_id {
+        if i.diagnostic || i.parent_id.is_some() {
+            return Err(ApiError::bad_request(
+                "Bài trong đề thi không kèm diagnostic hay parent_id",
+            ));
+        }
+        crate::tests_api::task_slot(&tx, u, attempt, &task.id, task.skill)?;
+    } else {
+        // Tasks of a running mock stay closed to practice until it is submitted.
+        crate::tests_api::ensure_unlocked(&tx, u, &task.id)?;
     }
     let profile: Option<String> = tx
         .query_row("SELECT exam FROM profiles WHERE user_id=?1", [u], |r| {
@@ -599,7 +612,7 @@ async fn submit(
         }).collect::<Vec<_>>());
     }
     result["error_profile"] = json!(profile_errors);
-    tx.execute("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,duration_sec,metrics_json,heuristic_json,parent_id,diagnostic,client_id) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)",params![u,task.id,submission_exam,task.skill.as_str(),task.section,i.text,i.duration_sec,result["metrics"].to_string(),result["heuristic"].to_string(),i.parent_id,i.diagnostic,i.client_id])?;
+    tx.execute("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,duration_sec,metrics_json,heuristic_json,parent_id,diagnostic,client_id,attempt_id) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)",params![u,task.id,submission_exam,task.skill.as_str(),task.section,i.text,i.duration_sec,result["metrics"].to_string(),result["heuristic"].to_string(),i.parent_id,i.diagnostic,i.client_id,i.attempt_id])?;
     let id = tx.last_insert_rowid();
     if i.diagnostic {
         let low = result["heuristic"]["band_range"]["low"]
@@ -608,7 +621,16 @@ async fn submit(
         let high = result["heuristic"]["band_range"]["high"]
             .as_f64()
             .unwrap_or(0.0);
-        let value = (low + high) / 2.0;
+        // HSK parts are 0..100: the clamped ±10 range is not centred near 0 or 100, so use
+        // the point estimate rather than the band midpoint.
+        let value = if task.exam == Exam::Hsk {
+            result["heuristic"]["point_estimate"]
+                .as_f64()
+                .unwrap_or((low + high) / 2.0)
+                .clamp(0.0, 100.0)
+        } else {
+            (low + high) / 2.0
+        };
         let sql = if task.skill == Skill::Writing {
             "UPDATE exam_profiles SET est_writing=?1 WHERE user_id=?2 AND exam=?3"
         } else {
@@ -617,19 +639,33 @@ async fn submit(
         tx.execute(sql, params![value, u, task.exam.as_str()])?;
         update_diagnostic(&tx, u)?;
     }
-    tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),i.duration_sec.unwrap_or(60).min(7200)])?;
-    // The response below shows the samples, so later diagnostics on this task are no longer blind.
-    tx.execute(
-        "INSERT OR IGNORE INTO model_views(user_id,task_id) VALUES(?1,?2)",
-        params![u, task.id],
-    )?;
+    // Mock answers: the attempt logs its own elapsed time and reveals samples only once submitted.
+    if i.attempt_id.is_none() {
+        tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),i.duration_sec.unwrap_or(60).min(7200)])?;
+        // The response below shows the samples, so later diagnostics on this task are no longer blind.
+        tx.execute(
+            "INSERT OR IGNORE INTO model_views(user_id,task_id) VALUES(?1,?2)",
+            params![u, task.id],
+        )?;
+    }
     tx.commit()?;
     result["id"] = json!(id);
     result["task"] = content::task_public(task);
     result["task"]["exam"] = json!(submission_exam);
     result["task"]["shared"] = json!(shared);
     result["text"] = json!(i.text);
-    result["samples"] = json!(task.samples);
+    result["attempt_id"] = json!(i.attempt_id);
+    let hidden = i.attempt_id.is_some();
+    result["samples"] = if hidden {
+        json!([])
+    } else {
+        json!(task.samples)
+    };
+    result["references"] = if hidden {
+        json!([])
+    } else {
+        json!(task.references)
+    };
     result["parent_id"] = json!(i.parent_id);
     result["comparison"]=parent.map(|(metrics,heuristic)|json!({"before_metrics":serde_json::from_str::<Value>(&metrics).unwrap_or(Value::Null),"before_heuristic":serde_json::from_str::<Value>(&heuristic).unwrap_or(Value::Null),"after_metrics":result["metrics"],"after_heuristic":result["heuristic"]})).unwrap_or(Value::Null);
     Ok(Json(result))
@@ -648,7 +684,36 @@ fn replay(s: &AppState, u: i64, id: i64) -> Result<Value, ApiError> {
     Ok(out)
 }
 pub fn update_diagnostic(c: &rusqlite::Connection, u: i64) -> Result<(), rusqlite::Error> {
-    c.execute("UPDATE exam_profiles SET diagnostic_done=(est_listening IS NOT NULL AND est_reading IS NOT NULL AND est_writing IS NOT NULL AND est_speaking IS NOT NULL) WHERE user_id=?1 AND exam=(SELECT active_exam FROM users WHERE id=?1)",[u])?;
+    let target: Option<(String, f64)> = c
+        .query_row(
+            "SELECT exam,target FROM profiles WHERE user_id=?1",
+            [u],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )
+        .optional()?;
+    let Some((exam, target)) = target else {
+        return Ok(());
+    };
+    // HSK: the parts of the target level's paper (HSK1 has no writing); HSKK speaking is a
+    // separate exam and never blocks the diagnostic.
+    let sql = match Exam::parse(&exam) {
+        Some(Exam::Hsk)
+            if crate::zh::blueprint::paper(crate::reports::hsk_level(target)).writing_min == 0 =>
+        {
+            "UPDATE exam_profiles SET diagnostic_done=(est_listening IS NOT NULL AND est_reading IS NOT NULL) WHERE user_id=?1 AND exam=?2"
+        }
+        Some(Exam::Hsk) => {
+            "UPDATE exam_profiles SET diagnostic_done=(est_listening IS NOT NULL AND est_reading IS NOT NULL AND est_writing IS NOT NULL) WHERE user_id=?1 AND exam=?2"
+        }
+        // JLPT has no Speaking/Writing paper (JAPANESE_PLAN.md §0.4).
+        Some(Exam::Jlpt) => {
+            "UPDATE exam_profiles SET diagnostic_done=(est_listening IS NOT NULL AND est_reading IS NOT NULL) WHERE user_id=?1 AND exam=?2"
+        }
+        Some(Exam::Toeic | Exam::Ielts) | None => {
+            "UPDATE exam_profiles SET diagnostic_done=(est_listening IS NOT NULL AND est_reading IS NOT NULL AND est_writing IS NOT NULL AND est_speaking IS NOT NULL) WHERE user_id=?1 AND exam=?2"
+        }
+    };
+    c.execute(sql, params![u, exam])?;
     Ok(())
 }
 pub fn submission(s: &AppState, u: i64, id: i64) -> Result<Value, ApiError> {
@@ -662,16 +727,24 @@ pub fn submission(s: &AppState, u: i64, id: i64) -> Result<Value, ApiError> {
         Option<i64>,
         String,
         String,
+        Option<i64>,
+        bool,
     );
-    let record:Option<SubmissionRecord>=c.query_row("SELECT task_id,text,metrics_json,heuristic_json,ai_json,parent_id,created_at,exam FROM submissions WHERE id=?1 AND user_id=?2",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?))).optional()?;
-    let (t, text, metrics, heuristic, ai, parent, created, exam) =
+    // `running`: the answer belongs to a mock still being sat, so its samples stay hidden.
+    let record:Option<SubmissionRecord>=c.query_row("SELECT task_id,text,metrics_json,heuristic_json,ai_json,parent_id,created_at,exam,attempt_id,COALESCE((SELECT a.score_json IS NULL FROM attempts a WHERE a.id=submissions.attempt_id AND a.user_id=?2),0) FROM submissions WHERE id=?1 AND user_id=?2",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?,r.get(8)?,r.get(9)?))).optional()?;
+    let (t, text, metrics, heuristic, ai, parent, created, exam, attempt, running) =
         record.ok_or_else(ApiError::not_found)?;
     let task = s.library.task(&t).ok_or_else(ApiError::not_found)?;
     let mut public_task = content::task_public(task);
     public_task["exam"] = json!(exam);
     public_task["shared"] = json!(task.foundation || task.id.starts_with("pronunciation-"));
+    let (samples, references) = if running {
+        (json!([]), json!([]))
+    } else {
+        (json!(task.samples), json!(task.references))
+    };
     Ok(
-        json!({"id":id,"text":text,"task":public_task,"samples":task.samples,"references":task.references,"metrics":serde_json::from_str::<Value>(&metrics)?,"heuristic":serde_json::from_str::<Value>(&heuristic)?,"ai":ai.map(|v|serde_json::from_str::<Value>(&v)).transpose()?,"parent_id":parent,"created_at":created}),
+        json!({"id":id,"text":text,"task":public_task,"samples":samples,"references":references,"metrics":serde_json::from_str::<Value>(&metrics)?,"heuristic":serde_json::from_str::<Value>(&heuristic)?,"ai":ai.map(|v|serde_json::from_str::<Value>(&v)).transpose()?,"parent_id":parent,"created_at":created,"attempt_id":attempt}),
     )
 }
 async fn get_submission(

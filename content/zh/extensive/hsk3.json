@@ -1,0 +1,388 @@
+{
+  "items": [
+    {
+      "id": "extensive-zh-hsk3-01",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "难忘的周末",
+      "topic": "daily_life",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "这个周末天气很好，我和同事们决定去城市附近的山上玩。我们早上七点出发，骑自行车去，路上风有点儿大，但是太阳很好，大家都很开心。到了山下，我们一边爬山，一边聊天儿。中午我们坐在草地上吃饭，面包、水果和饮料都是同事们带来的。大家还照了很多照片，准备发给家人和朋友。回来的时候，我们都很累，可是特别满意。最近工作很忙，这样的周末对身体和生活都很重要，我希望以后能经常参加。",
+          "pinyin": "Zhège zhōumò tiānqì hěn hǎo, wǒ hé tóngshìmen juédìng qù chéngshì fùjìn de shān shang wán. Wǒmen zǎoshang qī diǎn chūfā, qí zìxíngchē qù, lùshang fēng yǒudiǎnr dà, dànshì tàiyáng hěn hǎo, dàjiā dōu hěn kāixīn. Dào le shān xià, wǒmen yìbiān pá shān, yìbiān liáotiānr. Zhōngwǔ wǒmen zuò zài cǎodì shang chīfàn, miànbāo, shuǐguǒ hé yǐnliào dōu shì tóngshìmen dài lái de. Dàjiā hái zhào le hěn duō zhàopiàn, zhǔnbèi fā gěi jiārén hé péngyou. Huílái de shíhou, wǒmen dōu hěn lèi, kěshì tèbié mǎnyì. Zuìjìn gōngzuò hěn máng, zhèyàng de zhōumò duì shēntǐ hé shēnghuó dōu hěn zhòngyào, wǒ xīwàng yǐhòu néng jīngcháng cānjiā."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们怎么去山上？",
+          "options": [
+            "骑自行车",
+            "坐地铁",
+            "开汽车"
+          ],
+          "answer": "A",
+          "explanation_vi": "Văn bản nói họ đi xe đạp; tàu điện ngầm và ô tô không được nhắc đến.",
+          "evidence": "骑自行车去",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "下面哪一句话是对的？",
+          "options": [
+            "他们中午在饭店吃饭",
+            "饮料和面包是同事们带来的",
+            "他们下午坐地铁回家"
+          ],
+          "answer": "B",
+          "explanation_vi": "Văn bản nói bánh mì, trái cây và đồ uống do đồng nghiệp mang đến; họ ăn trưa trên bãi cỏ. Dịch: Cuối tuần này thời tiết rất đẹp, tôi và các đồng nghiệp quyết định lên núi gần thành phố chơi. Bảy giờ sáng chúng tôi xuất phát, đi bằng xe đạp, trên đường gió hơi lớn nhưng nắng rất đẹp, ai cũng vui. Đến chân núi, chúng tôi vừa leo núi vừa trò chuyện. Buổi trưa chúng tôi ngồi trên bãi cỏ ăn cơm, bánh mì, trái cây và đồ uống đều do các đồng nghiệp mang đến. Mọi người còn chụp rất nhiều ảnh, định gửi cho người nhà và bạn bè. Lúc về chúng tôi đều rất mệt nhưng đặc biệt hài lòng. Dạo này công việc bận, cuối tuần như vậy rất quan trọng với sức khỏe và cuộc sống, tôi hy vọng sau này có thể thường xuyên tham gia.",
+          "evidence": "都是同事们带来的",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk3-02",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "我在中国留学",
+      "topic": "study",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "我在中国留学已经一年了。刚到的时候，我听不懂别人说话，也不习惯这里的生活，常常想家。后来，我决定多和中国同学聊天儿，每天练习说汉语。有一次，我在银行办卡，银行的人说得很快，我没听清楚，她很认真地又说了一遍。现在我的汉语越来越好，也认识了很多朋友。我觉得，只要努力，生活就会有变化。如果你也在学汉语，别怕说错，希望你能坚持下去。",
+          "pinyin": "Wǒ zài Zhōngguó liúxué yǐjīng yì nián le. Gāng dào de shíhou, wǒ tīng bu dǒng biérén shuōhuà, yě bù xíguàn zhèlǐ de shēnghuó, chángcháng xiǎng jiā. Hòulái, wǒ juédìng duō hé Zhōngguó tóngxué liáotiānr, měi tiān liànxí shuō Hànyǔ. Yǒu yí cì, wǒ zài yínháng bàn kǎ, yínháng de rén shuō de hěn kuài, wǒ méi tīng qīngchu, tā hěn rènzhēn de yòu shuō le yí biàn. Xiànzài wǒ de Hànyǔ yuèláiyuè hǎo, yě rènshi le hěn duō péngyou. Wǒ juéde, zhǐyào nǔlì, shēnghuó jiù huì yǒu biànhuà. Rúguǒ nǐ yě zài xué Hànyǔ, bié pà shuō cuò, xīwàng nǐ néng jiānchí xiàqù."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他在银行遇到了什么问题？",
+          "options": [
+            "他没听清楚银行的人说的话",
+            "他的银行卡丢了",
+            "他没有带护照"
+          ],
+          "answer": "A",
+          "explanation_vi": "Nhân viên ngân hàng nói nhanh và anh nghe không rõ; thẻ và hộ chiếu không được nhắc đến. Dịch: Tôi du học ở Trung Quốc đã được một năm. Lúc mới đến, tôi nghe không hiểu người khác nói, cũng không quen cuộc sống ở đây, thường nhớ nhà. Về sau, tôi quyết định trò chuyện nhiều hơn với bạn học Trung Quốc, mỗi ngày luyện nói tiếng Hán. Có lần tôi đi làm thẻ ở ngân hàng, nhân viên nói rất nhanh, tôi nghe không rõ, cô ấy rất nhẫn nại nói lại một lần nữa. Bây giờ tiếng Hán của tôi ngày càng tốt, cũng quen được nhiều bạn. Tôi nghĩ chỉ cần cố gắng thì cuộc sống sẽ thay đổi. Nếu bạn cũng đang học tiếng Hán, đừng sợ nói sai, mong bạn kiên trì.",
+          "evidence": "我没听清楚",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk3-03",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "新同事小张",
+      "topic": "work",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "小张是一家公司的新同事。刚上班的那天，他很早就到了办公室。他有点儿着急，因为下午有一个重要的会议，经理让他把会议的时间发给大家。他打开电脑，检查了邮件，认真地发给了每一个人。会议结束以后，经理对他说：“你做得很好，希望你以后也这样认真。”小张很高兴。他觉得，只要努力工作，就一定会有机会。",
+          "pinyin": "Xiǎo Zhāng shì yì jiā gōngsī de xīn tóngshì. Gāng shàngbān de nà tiān, tā hěn zǎo jiù dào le bàngōngshì. Tā yǒudiǎnr zháojí, yīnwèi xiàwǔ yǒu yí gè zhòngyào de huìyì, jīnglǐ ràng tā bǎ huìyì de shíjiān fā gěi dàjiā. Tā dǎkāi diànnǎo, jiǎnchá le yóujiàn, rènzhēn de fā gěi le měi yí gè rén. Huìyì jiéshù yǐhòu, jīnglǐ duì tā shuō: “Nǐ zuò de hěn hǎo, xīwàng nǐ yǐhòu yě zhèyàng rènzhēn.” Xiǎo Zhāng hěn gāoxìng. Tā juéde, zhǐyào nǔlì gōngzuò, jiù yídìng huì yǒu jīhuì."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "经理让小张做什么？",
+          "options": [
+            "检查电脑",
+            "把会议的时间发给大家",
+            "去机场接人"
+          ],
+          "answer": "B",
+          "explanation_vi": "Giám đốc bảo anh gửi giờ họp cho mọi người. Dịch: Tiểu Trương là đồng nghiệp mới của một công ty. Hôm mới đi làm, anh đến văn phòng rất sớm. Anh hơi lo lắng vì buổi chiều có một cuộc họp quan trọng, giám đốc bảo anh gửi giờ họp cho mọi người. Anh mở máy tính, kiểm tra thư, gửi cẩn thận cho từng người. Họp xong, giám đốc nói với anh: “Cậu làm rất tốt, mong sau này cậu cũng cẩn thận như vậy.” Tiểu Trương rất vui. Anh nghĩ, chỉ cần chăm chỉ làm việc thì nhất định sẽ có cơ hội.",
+          "evidence": "经理让他把会议的时间发给大家",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk3-04",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "我喜欢的季节",
+      "topic": "daily_life",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "一年有四个季节：春天、夏天、秋天和冬天。每个季节都有不同的天气。春天风比较大，夏天很热，冬天很冷。我最喜欢秋天，因为秋天不冷也不热，天气特别好。公园里的树变成黄色，很好看。周末我常常和朋友去公园，坐在草地上聊天儿，听音乐。你喜欢哪个季节？为什么？",
+          "pinyin": "Yì nián yǒu sì gè jìjié: chūntiān, xiàtiān, qiūtiān hé dōngtiān. Měi gè jìjié dōu yǒu bùtóng de tiānqì. Chūntiān fēng bǐjiào dà, xiàtiān hěn rè, dōngtiān hěn lěng. Wǒ zuì xǐhuan qiūtiān, yīnwèi qiūtiān bù lěng yě bú rè, tiānqì tèbié hǎo. Gōngyuán li de shù biànchéng huángsè, hěn hǎokàn. Zhōumò wǒ chángcháng hé péngyou qù gōngyuán, zuò zài cǎodì shang liáotiānr, tīng yīnyuè. Nǐ xǐhuan nǎge jìjié? Wèishénme?"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他为什么最喜欢秋天？",
+          "options": [
+            "秋天不冷也不热",
+            "秋天不用上班",
+            "秋天风比较大"
+          ],
+          "answer": "A",
+          "explanation_vi": "Văn bản nói mùa thu không lạnh cũng không nóng; gió lớn là đặc điểm của mùa xuân. Dịch: Một năm có bốn mùa: xuân, hạ, thu và đông. Mỗi mùa có thời tiết khác nhau. Mùa xuân gió khá lớn, mùa hè rất nóng, mùa đông rất lạnh. Tôi thích nhất mùa thu, vì mùa thu không lạnh cũng không nóng, thời tiết đặc biệt đẹp. Cây trong công viên chuyển sang màu vàng, rất đẹp. Cuối tuần tôi thường cùng bạn đến công viên, ngồi trên bãi cỏ trò chuyện, nghe nhạc. Bạn thích mùa nào? Vì sao?",
+          "evidence": "秋天不冷也不热",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk3-05",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "感冒了",
+      "topic": "health",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "上星期我感冒了，发烧，头疼，不想吃东西。我想，睡一晚就会好，可是一天以后，我更不舒服了。妈妈很担心，带我去了医院。医生检查了一下，说：“你需要多休息，多喝水，药要一天吃三次。最近天气变化大，你要注意身体。”回家以后，我听医生的话，三天就好了。现在我决定每天早上跑步，锻炼身体，希望以后不再生病。",
+          "pinyin": "Shàng xīngqī wǒ gǎnmào le, fāshāo, tóu téng, bù xiǎng chī dōngxi. Wǒ xiǎng, shuì yì wǎn jiù huì hǎo, kěshì yì tiān yǐhòu, wǒ gèng bù shūfu le. Māma hěn dānxīn, dài wǒ qù le yīyuàn. Yīshēng jiǎnchá le yíxià, shuō: “Nǐ xūyào duō xiūxi, duō hē shuǐ, yào yào yì tiān chī sān cì. Zuìjìn tiānqì biànhuà dà, nǐ yào zhùyì shēntǐ.” Huí jiā yǐhòu, wǒ tīng yīshēng de huà, sān tiān jiù hǎo le. Xiànzài wǒ juédìng měi tiān zǎoshang pǎobù, duànliàn shēntǐ, xīwàng yǐhòu bú zài shēngbìng."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "医生说他需要做什么？",
+          "options": [
+            "多休息，多喝水",
+            "马上住院",
+            "不要吃药"
+          ],
+          "answer": "A",
+          "explanation_vi": "Bác sĩ dặn nghỉ ngơi nhiều, uống nhiều nước và uống thuốc; không bảo nhập viện. Dịch: Tuần trước tôi bị cảm, sốt, đau đầu, không muốn ăn gì. Tôi nghĩ ngủ một đêm là khỏi, nhưng một ngày sau tôi còn khó chịu hơn. Mẹ rất lo, đưa tôi đến bệnh viện. Bác sĩ khám xong nói: “Cháu cần nghỉ ngơi nhiều, uống nhiều nước, thuốc một ngày uống ba lần. Dạo này thời tiết thay đổi nhiều, cháu phải chú ý sức khỏe.” Về nhà, tôi nghe lời bác sĩ, ba ngày là khỏi. Bây giờ tôi quyết định sáng nào cũng chạy bộ, rèn luyện thân thể, hy vọng sau này không bị ốm nữa.",
+          "evidence": "你需要多休息，多喝水",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk3-06",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "机场里的护照",
+      "topic": "travel",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "出发那天，我们很早就到了机场。检查行李的时候，朋友突然说他的护照不见了。他很着急，我们找了很久，终于在大衣里找到了。飞机马上就要起飞了，我们跑得很快，还好没有晚。坐到飞机上，朋友笑着说：“以后出门，我一定先检查护照。”我说：“对，行李可以少带一点儿，护照一定要带。”",
+          "pinyin": "Chūfā nà tiān, wǒmen hěn zǎo jiù dào le jīchǎng. Jiǎnchá xíngli de shíhou, péngyou tūrán shuō tā de hùzhào bú jiàn le. Tā hěn zháojí, wǒmen zhǎo le hěn jiǔ, zhōngyú zài dàyī li zhǎodào le. Fēijī mǎshàng jiù yào qǐfēi le, wǒmen pǎo de hěn kuài, hái hǎo méiyǒu wǎn. Zuò dào fēijī shang, péngyou xiàozhe shuō: “Yǐhòu chūmén, wǒ yídìng xiān jiǎnchá hùzhào.” Wǒ shuō: “Duì, xíngli kěyǐ shǎo dài yìdiǎnr, hùzhào yídìng yào dài.”"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "护照最后在哪儿找到了？",
+          "options": [
+            "行李箱里",
+            "大衣里",
+            "飞机上"
+          ],
+          "answer": "B",
+          "explanation_vi": "Văn bản nói cuối cùng tìm thấy hộ chiếu trong chiếc áo khoác. Dịch: Hôm xuất phát, chúng tôi đến sân bay rất sớm. Lúc kiểm tra hành lý, bạn tôi đột nhiên nói hộ chiếu của bạn ấy không thấy đâu. Bạn rất lo, chúng tôi tìm rất lâu, cuối cùng tìm thấy trong chiếc áo khoác. Máy bay sắp cất cánh, chúng tôi chạy rất nhanh, may mà không bị muộn. Ngồi trên máy bay, bạn cười nói: “Sau này ra ngoài, tớ nhất định kiểm tra hộ chiếu trước.” Tôi nói: “Đúng, hành lý có thể mang ít đi một chút, hộ chiếu thì nhất định phải mang.”",
+          "evidence": "终于在大衣里找到了",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk3-07",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "学校运动会",
+      "topic": "school",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "下个星期，学校有运动会，我参加一百米跑步和足球比赛。为了有好成绩，我每天早上练习，下午也锻炼。昨天练习的时候，我的腿突然有点儿疼，我很担心，不知道比赛的时候能不能跑快。体育老师对我说：“别着急，休息两天就好了。比赛的时候，最重要的是努力，别太想成绩。”听了老师的话，我放心多了。我决定先休息，再认真准备，希望比赛那天有好成绩。",
+          "pinyin": "Xià ge xīngqī, xuéxiào yǒu yùndònghuì, wǒ cānjiā yìbǎi mǐ pǎobù hé zúqiú bǐsài. Wèile yǒu hǎo chéngjì, wǒ měi tiān zǎoshang liànxí, xiàwǔ yě duànliàn. Zuótiān liànxí de shíhou, wǒ de tuǐ tūrán yǒudiǎnr téng, wǒ hěn dānxīn, bù zhīdào bǐsài de shíhou néng bu néng pǎo kuài. Tǐyù lǎoshī duì wǒ shuō: “Bié zháojí, xiūxi liǎng tiān jiù hǎo le. Bǐsài de shíhou, zuì zhòngyào de shì nǔlì, bié tài xiǎng chéngjì.” Tīng le lǎoshī de huà, wǒ fàngxīn duō le. Wǒ juédìng xiān xiūxi, zài rènzhēn zhǔnbèi, xīwàng bǐsài nà tiān yǒu hǎo chéngjì."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "体育老师说比赛时最重要的是什么？",
+          "options": [
+            "成绩",
+            "努力",
+            "休息"
+          ],
+          "answer": "B",
+          "explanation_vi": "Thầy nói điều quan trọng nhất là cố gắng; thầy còn dặn đừng nghĩ nhiều đến thành tích. Dịch: Tuần sau trường có đại hội thể thao, tôi tham gia chạy một trăm mét và thi đấu bóng đá. Để có thành tích tốt, sáng nào tôi cũng luyện tập, buổi chiều cũng rèn luyện. Hôm qua lúc tập, chân tôi đột nhiên hơi đau, tôi rất lo, không biết lúc thi có chạy nhanh được không. Thầy thể dục nói với tôi: “Đừng vội, nghỉ hai ngày là khỏi. Lúc thi, quan trọng nhất là cố gắng, đừng nghĩ nhiều đến thành tích.” Nghe lời thầy, tôi yên tâm hơn nhiều. Tôi quyết định nghỉ trước rồi chuẩn bị cẩn thận, hy vọng ngày thi có thành tích tốt.",
+          "evidence": "最重要的是努力",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk3-08",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "搬家以后",
+      "topic": "daily_life",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "上个月，我搬家了。新家在一个安静的小区，离公司很近，坐地铁只要二十分钟。房子不大，但是很干净，还有一个小花园，我很满意。搬家的时候，东西特别多，我一个人很忙。邻居阿姨看见了，来帮助我，还送给我一些水果。现在我们的关系很好，她常常请我去她家吃饭。我觉得，有好邻居，生活就会特别方便。",
+          "pinyin": "Shàng gè yuè, wǒ bānjiā le. Xīn jiā zài yí gè ānjìng de xiǎoqū, lí gōngsī hěn jìn, zuò dìtiě zhǐ yào èrshí fēnzhōng. Fángzi bú dà, dànshì hěn gānjìng, hái yǒu yí gè xiǎo huāyuán, wǒ hěn mǎnyì. Bānjiā de shíhou, dōngxi tèbié duō, wǒ yí gè rén hěn máng. Línjū āyí kànjiàn le, lái bāngzhù wǒ, hái sòng gěi wǒ yìxiē shuǐguǒ. Xiànzài wǒmen de guānxi hěn hǎo, tā chángcháng qǐng wǒ qù tā jiā chīfàn. Wǒ juéde, yǒu hǎo línjū, shēnghuó jiù huì tèbié fāngbiàn."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "搬家的时候，谁来帮助他？",
+          "options": [
+            "公司的同事",
+            "邻居阿姨",
+            "他的朋友"
+          ],
+          "answer": "B",
+          "explanation_vi": "Cô hàng xóm thấy anh bận nên đến giúp; đồng nghiệp và bạn bè không được nhắc đến. Dịch: Tháng trước tôi chuyển nhà. Nhà mới ở một khu dân cư yên tĩnh, gần công ty, đi tàu điện ngầm chỉ mất hai mươi phút. Nhà không lớn nhưng rất sạch, còn có một khu vườn nhỏ, tôi rất hài lòng. Lúc chuyển nhà đồ đạc rất nhiều, một mình tôi rất bận rộn. Cô hàng xóm thấy vậy đến giúp tôi, còn tặng tôi ít trái cây. Bây giờ quan hệ của chúng tôi rất tốt, cô thường mời tôi sang nhà ăn cơm. Tôi nghĩ có hàng xóm tốt thì cuộc sống sẽ đặc biệt thuận tiện.",
+          "evidence": "邻居阿姨看见了，来帮助我",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk3-09",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "图书馆借书",
+      "topic": "study",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "我家附近有一个大图书馆，周末我常常去那儿看书。图书馆里很安静，有很多书：历史书、故事书，还有音乐书和文化书。借书很方便，只要有一张卡，一次可以借五本，两个星期以后还。我最近借了一本关于中国历史的书，有些地方我不太明白，但是我觉得很有意思。我决定每个月读两本书，这样我的汉语水平也能提高。",
+          "pinyin": "Wǒ jiā fùjìn yǒu yí gè dà túshūguǎn, zhōumò wǒ chángcháng qù nàr kàn shū. Túshūguǎn li hěn ānjìng, yǒu hěn duō shū: lìshǐ shū, gùshi shū, hái yǒu yīnyuè shū hé wénhuà shū. Jiè shū hěn fāngbiàn, zhǐyào yǒu yì zhāng kǎ, yí cì kěyǐ jiè wǔ běn, liǎng gè xīngqī yǐhòu huán. Wǒ zuìjìn jiè le yì běn guānyú Zhōngguó lìshǐ de shū, yǒuxiē dìfang wǒ bú tài míngbai, dànshì wǒ juéde hěn yǒu yìsi. Wǒ juédìng měi gè yuè dú liǎng běn shū, zhèyàng wǒ de Hànyǔ shuǐpíng yě néng tígāo."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "一次可以借几本书？",
+          "options": [
+            "三本",
+            "五本",
+            "十本"
+          ],
+          "answer": "B",
+          "explanation_vi": "Văn bản nói mỗi lần mượn được năm quyển. Dịch: Gần nhà tôi có một thư viện lớn, cuối tuần tôi thường đến đó đọc sách. Trong thư viện rất yên tĩnh, có nhiều sách: sách lịch sử, sách truyện, còn có sách về âm nhạc và văn hóa. Mượn sách rất tiện, chỉ cần có một cái thẻ, mỗi lần mượn được năm quyển, hai tuần sau trả. Gần đây tôi mượn một quyển sách về lịch sử Trung Quốc, có vài chỗ tôi chưa hiểu lắm nhưng thấy rất thú vị. Tôi quyết định mỗi tháng đọc hai quyển sách, như vậy trình độ tiếng Hán của tôi cũng sẽ nâng cao.",
+          "evidence": "一次可以借五本",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk3-10",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "网上买东西",
+      "topic": "shopping",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "现在很多人喜欢在网上买东西，我也一样。上个星期，我在一个网站买了一个新耳机，比商店便宜很多。可是收到的时候，我看见颜色不对：我要的是黑色的，他们发来了白色的。我很生气，马上给网站写了一封邮件。一天以后，他们回答了我，说对不起，愿意给我换一个，我不用再给钱。这件事告诉我：在网上买东西，一定要注意看清楚；如果有问题，要马上告诉他们。",
+          "pinyin": "Xiànzài hěn duō rén xǐhuan zài wǎngshàng mǎi dōngxi, wǒ yě yíyàng. Shàng gè xīngqī, wǒ zài yí gè wǎngzhàn mǎi le yí gè xīn ěrjī, bǐ shāngdiàn piányi hěn duō. Kěshì shōudào de shíhou, wǒ kànjiàn yánsè bú duì: wǒ yào de shì hēisè de, tāmen fā lái le báisè de. Wǒ hěn shēngqì, mǎshàng gěi wǎngzhàn xiě le yì fēng yóujiàn. Yì tiān yǐhòu, tāmen huídá le wǒ, shuō duìbuqǐ, yuànyì gěi wǒ huàn yí gè, wǒ búyòng zài gěi qián. Zhè jiàn shì gàosu wǒ: zài wǎngshàng mǎi dōngxi, yídìng yào zhùyì kàn qīngchu; rúguǒ yǒu wèntí, yào mǎshàng gàosu tāmen."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他为什么给网站写邮件？",
+          "options": [
+            "东西太贵",
+            "颜色不对",
+            "东西没有到"
+          ],
+          "answer": "B",
+          "explanation_vi": "Anh viết thư vì nhận được tai nghe màu trắng, không đúng màu đen đã chọn. Dịch: Bây giờ nhiều người thích mua đồ trên mạng, tôi cũng vậy. Tuần trước tôi mua một chiếc tai nghe mới ở một trang web, rẻ hơn cửa hàng nhiều. Nhưng lúc nhận hàng, tôi thấy màu sai: tôi cần màu đen, họ lại gửi màu trắng. Tôi rất tức giận, lập tức viết thư cho trang web. Một ngày sau họ trả lời, xin lỗi và đồng ý đổi cho tôi một chiếc, tôi không phải trả thêm tiền. Chuyện này cho tôi biết: mua đồ trên mạng nhất định phải chú ý xem kỹ; nếu có vấn đề phải báo ngay cho họ.",
+          "evidence": "我看见颜色不对",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s2-l-picture-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Gọi điện",
+      "topic": "daily_life",
+      "image_description": "Ba bức tranh được mô tả bằng chữ trong các phương án.",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "他在打电话，现在很忙。",
+          "pinyin": "Tā zài dǎ diànhuà, xiànzài hěn máng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Anh ấy đang viết chữ.",
+            "Anh ấy đang xem ti vi.",
+            "Anh ấy đang gọi điện thoại."
+          ],
+          "answer": "C",
+          "explanation_vi": "Nghe 他在打电话 (anh ấy đang gọi điện).",
+          "evidence": "他在打电话",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-picture-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Con cá",
+      "topic": "food",
+      "image_description": "Ba bức tranh được mô tả bằng chữ trong các phương án.",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "这条鱼很大，我们晚上吃鱼吧。",
+          "pinyin": "Zhè tiáo yú hěn dà, wǒmen wǎnshang chī yú ba."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Một con mèo to.",
+            "Một con cá to.",
+            "Một con chim nhỏ."
+          ],
+          "answer": "B",
+          "explanation_vi": "Chữ then chốt là 这条鱼很大: một con cá lớn.",
+          "evidence": "这条鱼很大",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-picture-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Ra sân bay",
+      "topic": "transport",
+      "image_description": "Ba bức tranh được mô tả bằng chữ trong các phương án.",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我们坐出租车去机场，已经晚了。",
+          "pinyin": "Wǒmen zuò chūzūchē qù jīchǎng, yǐjīng wǎn le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Họ đi taxi.",
+            "Họ đi xe buýt.",
+            "Họ đi tàu hỏa."
+          ],
+          "answer": "A",
+          "explanation_vi": "Họ đi 出租车 (taxi) ra sân bay.",
+          "evidence": "我们坐出租车去机场",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-picture-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Bơi lội",
+      "topic": "sports",
+      "image_description": "Ba bức tranh được mô tả bằng chữ trong các phương án.",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "她在游泳，游得很快。",
+          "pinyin": "Tā zài yóuyǒng, yóu de hěn kuài."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Cô ấy đang chạy bộ.",
+            "Cô ấy đang bơi.",
+            "Cô ấy đang nhảy múa."
+          ],
+          "answer": "B",
+          "explanation_vi": "Nghe 在游泳 (đang bơi).",
+          "evidence": "她在游泳",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-picture-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Chờ xe",
+      "topic": "transport",
+      "image_description": "Ba bức tranh được mô tả bằng chữ trong các phương án.",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我们在车站等公交车，车快要来了。",
+          "pinyin": "Wǒmen zài chēzhàn děng gōngjiāochē, chē kuàiyào lái le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Họ chờ máy bay ở sân bay.",
+            "Họ ăn cơm ở nhà hàng.",
+            "Họ chờ xe ở bến xe."
+          ],
+          "answer": "C",
+          "explanation_vi": "Họ ở 车站 (bến xe) chờ xe buýt.",
+          "evidence": "我们在车站等公交车",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-l-picture-6",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Ghép hội thoại với tranh A–F",
+      "topic": "daily_life",
+      "image_description": "Nhóm 1 (câu 1–5): A. Một cô gái đang nấu cơm trong bếp. B. Hai người đang đợi tàu ở ga. C. Một người đang mua táo. D. Một em bé đang ngủ trên giường. E. Một người đang viết chữ. F. Một chiếc ô màu đỏ. Nhóm 2 (câu 6–10): A. Một người đang hát. B. Một cô gái đang đi dưới trời mưa. C. Một người đang chơi bóng rổ. D. Một người đang ngủ trên ghế. E. Hai người đang xem phim ở rạp. F. Một cô gái đang uống nước.",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "妈妈在做什么？",
+          "pinyin": "Māma zài zuò shénme?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "她在做饭。",
+          "pinyin": "Tā zài zuòfàn."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "小明呢？",
+          "pinyin": "Xiǎomíng ne?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "他在睡觉，别说话。",
+          "pinyin": "Tā zài shuìjiào, bié shuōhuà."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你好，这个苹果多少钱？",
+          "pinyin": "Nǐ hǎo, zhège píngguǒ duōshao qián?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "五块钱。",
+          "pinyin": "Wǔ kuài qián."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你在写什么？",
+          "pinyin": "Nǐ zài xiě shénme?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我在写汉字。",
+          "pinyin": "Wǒ zài xiě Hànzì."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "火车几点到？",
+          "pinyin": "Huǒchē jǐ diǎn dào?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "六点，我们在车站等一会儿。",
+          "pinyin": "Liù diǎn, wǒmen zài chēzhàn děng yíhuìr."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "下雨了，你怎么回家？",
+          "pinyin": "Xiàyǔ le, nǐ zěnme huí jiā?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我坐出租车。",
+          "pinyin": "Wǒ zuò chūzūchē."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你喜欢做什么？",
+          "pinyin": "Nǐ xǐhuan zuò shénme?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我喜欢唱歌。",
+          "pinyin": "Wǒ xǐhuan chànggē."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "明天下午你去哪儿？",
+          "pinyin": "Míngtiān xiàwǔ nǐ qù nǎr?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我去打篮球。",
+          "pinyin": "Wǒ qù dǎ lánqiú."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "晚上我们去看电影吧。",
+          "pinyin": "Wǎnshang wǒmen qù kàn diànyǐng ba."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好啊，几点？",
+          "pinyin": "Hǎo a, jǐ diǎn?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "今天太热了，我想喝水。",
+          "pinyin": "Jīntiān tài rè le, wǒ xiǎng hē shuǐ."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "给你。",
+          "pinyin": "Gěi nǐ."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Nhóm 1, câu 1: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "A",
+          "explanation_vi": "Mẹ đang nấu cơm: tranh A.",
+          "evidence": "做饭",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Nhóm 1, câu 2: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "D",
+          "explanation_vi": "Bé đang ngủ nên đừng nói chuyện: tranh D.",
+          "evidence": "他在睡觉",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Nhóm 1, câu 3: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "C",
+          "explanation_vi": "Hỏi giá táo: tranh C, người đang mua táo.",
+          "evidence": "这个苹果多少钱",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Nhóm 1, câu 4: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "E",
+          "explanation_vi": "Người nữ đang viết chữ Hán: tranh E.",
+          "evidence": "我在写汉字",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Nhóm 1, câu 5: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "B",
+          "explanation_vi": "Hai người đợi tàu ở ga: tranh B.",
+          "evidence": "我们在车站等一会儿",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q6",
+          "type": "matching",
+          "prompt": "Nhóm 2, câu 6: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "B",
+          "explanation_vi": "Trời mưa nên cô gái đi dưới mưa: tranh B.",
+          "evidence": "下雨了",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q7",
+          "type": "matching",
+          "prompt": "Nhóm 2, câu 7: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "A",
+          "explanation_vi": "Người nam thích hát: tranh A.",
+          "evidence": "我喜欢唱歌",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q8",
+          "type": "matching",
+          "prompt": "Nhóm 2, câu 8: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người nữ đi chơi bóng rổ: tranh C.",
+          "evidence": "打篮球",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q9",
+          "type": "matching",
+          "prompt": "Nhóm 2, câu 9: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "E",
+          "explanation_vi": "Hai người rủ nhau đi xem phim: tranh E.",
+          "evidence": "看电影",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q10",
+          "type": "matching",
+          "prompt": "Nhóm 2, câu 10: chọn tranh khớp với hội thoại bạn nghe.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "F",
+          "explanation_vi": "Người nữ muốn uống nước: tranh F.",
+          "evidence": "我想喝水",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

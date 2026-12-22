@@ -1,0 +1,169 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s2-w-component-1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_component",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Chọn bộ phận chữ: 听",
+      "topic": "characters",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（　）＋斤＝听",
+          "prompt_pinyin": "( ) + jīn = tīng",
+          "options": [
+            "女",
+            "口",
+            "水"
+          ],
+          "options_pinyin": [
+            "nǚ",
+            "kǒu",
+            "shuǐ"
+          ],
+          "answer": "C",
+          "explanation_vi": "Chữ 听 gồm 口 (khẩu) bên trái và 斤 bên phải.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-w-component-2",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_component",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Chọn bộ phận chữ: 晴",
+      "topic": "characters",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "日＋（　）＝晴",
+          "prompt_pinyin": "rì + ( ) = qíng",
+          "options": [
+            "青",
+            "月",
+            "大"
+          ],
+          "options_pinyin": [
+            "qīng",
+            "yuè",
+            "dà"
+          ],
+          "answer": "A",
+          "explanation_vi": "Chữ 晴 (trời nắng) gồm 日 và 青.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-w-component-3",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_component",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Chọn bộ phận chữ: 她",
+      "topic": "characters",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（　）＋也＝她",
+          "prompt_pinyin": "( ) + yě = tā",
+          "options": [
+            "女",
+            "口",
+            "日"
+          ],
+          "options_pinyin": [
+            "nǚ",
+            "kǒu",
+            "rì"
+          ],
+          "answer": "B",
+          "explanation_vi": "Chữ 她 gồm 女 (bộ nữ) và 也.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-w-component-4",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_component",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Chọn bộ phận chữ: 问",
+      "topic": "characters",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "门＋（　）＝问",
+          "prompt_pinyin": "mén + ( ) = wèn",
+          "options": [
+            "大",
+            "口",
+            "日"
+          ],
+          "options_pinyin": [
+            "dà",
+            "kǒu",
+            "rì"
+          ],
+          "answer": "C",
+          "explanation_vi": "Chữ 问 gồm 门 và 口 (miệng, hỏi bằng miệng).",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-w-component-5",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_component",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Chọn bộ phận chữ: 姓",
+      "topic": "characters",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女＋（　）＝姓",
+          "prompt_pinyin": "nǚ + ( ) = xìng",
+          "options": [
+            "生",
+            "马",
+            "子"
+          ],
+          "options_pinyin": [
+            "shēng",
+            "mǎ",
+            "zǐ"
+          ],
+          "answer": "A",
+          "explanation_vi": "Chữ 姓 gồm 女 và 生.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s2-r-picture-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_picture",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Câu với tranh: Năm bức tranh",
+      "topic": "daily_life",
+      "image_description": "Sáu bức tranh A–F được mô tả bằng chữ ở phần đoạn văn; ghép mỗi câu với một tranh.",
+      "passages": [
+        {
+          "label": "A",
+          "text": "一个女孩儿在洗衣服。",
+          "pinyin": "Yí gè nǚháir zài xǐ yīfu."
+        },
+        {
+          "label": "B",
+          "text": "一个人在打电话。",
+          "pinyin": "Yí gè rén zài dǎ diànhuà."
+        },
+        {
+          "label": "C",
+          "text": "一个小孩儿在笑。",
+          "pinyin": "Yí gè xiǎoháir zài xiào."
+        },
+        {
+          "label": "D",
+          "text": "一些学生在踢足球。",
+          "pinyin": "Yìxiē xuésheng zài tī zúqiú."
+        },
+        {
+          "label": "E",
+          "text": "一只狗在门口等人。",
+          "pinyin": "Yì zhī gǒu zài ménkǒu děng rén."
+        },
+        {
+          "label": "F",
+          "text": "一个男人在做饭。",
+          "pinyin": "Yí gè nánrén zài zuòfàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "喂，你好，请问你是哪位？",
+          "prompt_pinyin": "Wèi, nǐ hǎo, qǐngwèn nǐ shì nǎ wèi?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "B",
+          "explanation_vi": "喂 và hỏi 你是哪位 là lời nói khi nghe điện thoại (tranh B).",
+          "evidence": "一个人在打电话",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "他今天很快乐，大家也都笑了。",
+          "prompt_pinyin": "Tā jīntiān hěn kuàilè, dàjiā yě dōu xiào le.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "C",
+          "explanation_vi": "Từ 笑 (cười) và 快乐 (vui) khớp tranh C.",
+          "evidence": "一个小孩儿在笑",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "我们和三班一起踢球，我踢得很好。",
+          "prompt_pinyin": "Wǒmen hé sān bān yìqǐ tī qiú, wǒ tī de hěn hǎo.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "D",
+          "explanation_vi": "踢球 (đá bóng) khớp tranh D.",
+          "evidence": "一些学生在踢足球",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "这件衣服是白色的，我要洗一下。",
+          "prompt_pinyin": "Zhè jiàn yīfu shì báisè de, wǒ yào xǐ yíxià.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "A",
+          "explanation_vi": "洗一下 và 衣服 khớp tranh A (giặt quần áo).",
+          "evidence": "一个女孩儿在洗衣服",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "它每天都在门口等我回家。",
+          "prompt_pinyin": "Tā měitiān dōu zài ménkǒu děng wǒ huíjiā.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "E",
+          "explanation_vi": "它 chỉ con vật và 在门口等 khớp tranh E (con chó đợi ở cửa).",
+          "evidence": "一只狗在门口等人",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "items": [
+    {
+      "id": "jlpt-n5-v-yomi-sample-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_yomi",
+      "jlpt_level": 5,
+      "level": 1,
+      "status": "reviewed",
+      "title": "漢字読み – Mẫu N5",
+      "topic": "Đi học",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "わたしは　まいにち　電車で　がっこうへ　いきます。",
+          "prompt_furigana": "わたしは　まいにち　電車で　がっこうへ　いきます。",
+          "options": ["でんしゃ", "でんしや", "てんしゃ", "てんしや"],
+          "option_labels": ["1", "2", "3", "4"],
+          "answer": "1",
+          "explanation_vi": "電車 đọc là でんしゃ (tàu điện); しゃ là âm ghép nhỏ ゃ, không phải しや.",
+          "skill_tag": "ja_kanji_reading"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-g-kumitate-sample-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_kumitate",
+      "jlpt_level": 5,
+      "level": 1,
+      "status": "reviewed",
+      "title": "文の組み立て – Mẫu N5",
+      "topic": "Đồ vật",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "つくえの　＿＿　＿＿　＿★＿　＿＿　あります。",
+          "options": ["に", "上", "本", "が"],
+          "options_furigana": ["に", "{上|うえ}", "{本|ほん}", "が"],
+          "option_labels": ["1", "2", "3", "4"],
+          "answer": "3",
+          "star_order": "2134",
+          "explanation_vi": "Câu đúng: つくえの 上に 本が あります (Trên bàn có quyển sách). Mảnh ở ★ là 本.",
+          "skill_tag": "ja_sentence_order"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-r-tanbun-sample-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_tanbun",
+      "jlpt_level": 5,
+      "level": 1,
+      "status": "reviewed",
+      "title": "内容理解（短文）– Mẫu N5",
+      "topic": "Cuối tuần",
+      "passages": [
+        {
+          "text": "きのうは　日曜日でした。わたしは　ともだちと　こうえんへ　いきました。こうえんで　ごはんを　食べました。",
+          "furigana": "きのうは　{日曜日|にちようび}でした。わたしは　ともだちと　こうえんへ　いきました。こうえんで　ごはんを　{食|た}べました。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "「わたし」は　きのう　どこで　ごはんを　食べましたか。",
+          "prompt_furigana": "「わたし」は　きのう　どこで　ごはんを　{食|た}べましたか。",
+          "options": ["うち", "こうえん", "がっこう", "ともだちの　うち"],
+          "option_labels": ["1", "2", "3", "4"],
+          "answer": "2",
+          "evidence": "こうえんで　ごはんを　食べました。",
+          "explanation_vi": "Đoạn văn viết こうえんで ごはんを 食べました: ăn cơm ở công viên.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-l-point-sample-01",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "jlpt_level": 5,
+      "level": 1,
+      "status": "reviewed",
+      "title": "ポイント理解 – Mẫu N5",
+      "topic": "Mua sắm",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "すみません、このりんごはいくらですか。",
+          "furigana": "すみません、このりんごはいくらですか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "ひとつ百円です。みっつで二百五十円です。",
+          "furigana": "ひとつ{百|ひゃく}{円|えん}です。みっつで{二|に}{百|ひゃく}{五|ご}{十|じゅう}{円|えん}です。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "じゃあ、みっつください。",
+          "furigana": "じゃあ、みっつください。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "おんなのひとは　いくら　はらいますか。",
+          "options": ["百円", "百五十円", "二百円", "二百五十円"],
+          "options_furigana": [
+            "{百|ひゃく}{円|えん}",
+            "{百|ひゃく}{五|ご}{十|じゅう}{円|えん}",
+            "{二|に}{百|ひゃく}{円|えん}",
+            "{二|に}{百|ひゃく}{五|ご}{十|じゅう}{円|えん}"
+          ],
+          "option_labels": ["1", "2", "3", "4"],
+          "answer": "4",
+          "evidence": "みっつで二百五十円です。",
+          "explanation_vi": "Mua ba quả (みっつ) giá 二百五十円 (250 yên).",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-l-sokuji-sample-01",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "jlpt_level": 5,
+      "level": 1,
+      "status": "reviewed",
+      "title": "即時応答 – Mẫu N5",
+      "topic": "Chào hỏi",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "おげんきですか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": ["はい、げんきです。", "はい、そうです。", "いいえ、けっこうです。"],
+          "option_labels": ["1", "2", "3"],
+          "answer": "1",
+          "explanation_vi": "Câu hỏi thăm sức khỏe おげんきですか đáp bằng はい、げんきです。",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    }
+  ]
+}
