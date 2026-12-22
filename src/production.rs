@@ -34,7 +34,7 @@ async fn tasks(
     Query(q): Query<TaskQuery>,
 ) -> Json<Value> {
     Json(
-        json!({"tasks":s.library.tasks.iter().filter(|t|(t.exam==q.exam || t.id.starts_with("pronunciation-"))&&t.skill==q.skill&&q.section.as_ref().is_none_or(|sec|&t.section==sec)).map(|t| {let mut value=content::task_public(t); if t.id.starts_with("pronunciation-") {value["exam"]=json!(q.exam);value["shared"]=json!(true);} value}).collect::<Vec<_>>()}),
+        json!({"tasks":s.library.tasks.iter().filter(|t|!t.foundation && (t.exam==q.exam || t.id.starts_with("pronunciation-"))&&t.skill==q.skill&&q.section.as_ref().is_none_or(|sec|&t.section==sec)).map(|t| {let mut value=content::task_public(t); if t.id.starts_with("pronunciation-") {value["exam"]=json!(q.exam);value["shared"]=json!(true);} value}).collect::<Vec<_>>()}),
     )
 }
 async fn task(
@@ -85,6 +85,78 @@ pub fn mtld(words: &[String]) -> f64 {
     (mtld_direction(words) + mtld_direction(&reversed)) / 2.0
 }
 
+// Small inflection hint for picture-task keywords, not a grammar or meaning parser.
+fn keyword_stem(word: &str) -> String {
+    let irregular = match word {
+        "men" => "man",
+        "women" => "woman",
+        "people" => "person",
+        "stood" => "stand",
+        "sat" => "sit",
+        "shook" | "shaken" => "shake",
+        other => other,
+    };
+    let mut stem = irregular.to_string();
+    if stem.ends_with("ies") || stem.ends_with("ied") {
+        stem.truncate(stem.len() - 3);
+        stem.push('y');
+    } else if (stem.len() > 4 && stem.ends_with("ing")) || (stem.len() > 3 && stem.ends_with("ed"))
+    {
+        let n = if stem.ends_with("ing") { 3 } else { 2 };
+        stem.truncate(stem.len() - n);
+        let tail: Vec<_> = stem.chars().rev().take(2).collect();
+        if tail.len() == 2 && tail[0] == tail[1] && !"aeiou".contains(tail[0]) {
+            stem.pop();
+        }
+    } else if stem.len() > 3 && stem.ends_with('s') && !stem.ends_with("ss") {
+        stem.pop();
+    }
+    if stem.ends_with('e') && stem.len() > 2 {
+        stem.pop();
+    }
+    stem
+}
+
+fn keyword_present(words: &[String], keyword: &str) -> bool {
+    let expected: Vec<_> = tokens(keyword).iter().map(|w| keyword_stem(w)).collect();
+    !expected.is_empty()
+        && words.windows(expected.len()).any(|span| {
+            span.iter()
+                .map(|w| keyword_stem(w))
+                .eq(expected.iter().cloned())
+        })
+}
+
+fn replace_english_pattern(text: &str, original: &str, replacement: &str) -> String {
+    // ASCII case folding preserves byte offsets even when the surrounding text is Unicode.
+    let lower = text.to_ascii_lowercase();
+    let mut result = String::with_capacity(text.len());
+    let mut end = 0;
+    for (start, matched) in lower.match_indices(original) {
+        result.push_str(&text[end..start]);
+        let source = &text[start..start + matched.len()];
+        let letters: Vec<_> = source.chars().filter(char::is_ascii_alphabetic).collect();
+        if !letters.is_empty() && letters.iter().all(char::is_ascii_uppercase) {
+            result.push_str(&replacement.to_ascii_uppercase());
+        } else if source
+            .chars()
+            .next()
+            .is_some_and(|c| c.is_ascii_uppercase())
+        {
+            let mut chars = replacement.chars();
+            if let Some(first) = chars.next() {
+                result.push(first.to_ascii_uppercase());
+            }
+            result.push_str(chars.as_str());
+        } else {
+            result.push_str(replacement);
+        }
+        end = start + matched.len();
+    }
+    result.push_str(&text[end..]);
+    result
+}
+
 pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library) -> Value {
     let words = tokens(text);
     let count = words.len();
@@ -117,7 +189,8 @@ pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library)
     .filter(|p| lower.contains(**p))
     .count();
     let complex = [
-        "although", "because", "whereas", "which", "who", "if", "unless", "while",
+        "although", "because", "whereas", "which", "who", "if", "unless", "while", "that", "whose",
+        "whether", "despite",
     ]
     .iter()
     .filter(|p| words.iter().any(|w| w == **p))
@@ -126,6 +199,44 @@ pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library)
         .iter()
         .filter(|w| library.word(w).is_some_and(|entry| entry.level >= 3))
         .count();
+    let prompt_words: HashSet<_> = tokens(&task.prompt).into_iter().collect();
+    let content_types: HashSet<_> = words
+        .iter()
+        .filter(|w| w.is_ascii() && w.len() > 3 && !prompt_words.contains(*w))
+        .collect();
+    let sophistication = content_types.iter().filter(|w| w.len() >= 8).count() as f64
+        / content_types.len().max(1) as f64;
+    let academic_ratio = academic as f64 / count.max(1) as f64;
+    let passive = words.windows(2).any(|w| {
+        ["is", "are", "was", "were", "be", "been", "being"].contains(&w[0].as_str())
+            && (w[1].ends_with("ed")
+                || [
+                    "made", "built", "given", "known", "shown", "seen", "taken", "written", "held",
+                    "sold",
+                ]
+                .contains(&w[1].as_str()))
+    });
+    let participial = lower
+        .split(',')
+        .skip(1)
+        .filter_map(|s| s.split_whitespace().next())
+        .any(|w| {
+            [
+                "making",
+                "allowing",
+                "leading",
+                "reducing",
+                "increasing",
+                "enabling",
+                "providing",
+                "resulting",
+                "leaving",
+                "reflecting",
+                "illustrating",
+                "suggesting",
+            ]
+            .contains(&w)
+        });
     let fillers = words
         .iter()
         .filter(|w| ["um", "uh", "erm", "like"].contains(&w.as_str()))
@@ -204,16 +315,27 @@ pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library)
     let coverage = (count as f64 / expected.max(1) as f64).min(1.0);
     let penalty = errors
         .iter()
+        .filter(|e| e["category"] != "sentence_boundary")
         .map(|e| e["count"].as_u64().unwrap_or(0))
         .sum::<u64>() as f64
         * 0.25;
-    let lex = (3.5 + (lexical / 60.0).min(3.0) + ((unique as f64 / count.max(1) as f64) * 0.5))
+    let lex = (4.0
+        + (lexical / 80.0).min(1.8)
+        + (sophistication * 4.0).min(2.0)
+        + (academic_ratio * 5.0).min(0.5)
+        + (unique as f64 / count.max(1) as f64) * 0.5)
         .clamp(1.0, 8.0);
-    let grammar = (4.0 + complex.min(4) as f64 * 0.45 + variance.sqrt().min(10.0) * 0.08 - penalty)
+    let grammar = (4.0
+        + complex.min(7) as f64 * 0.3
+        + f64::from(passive) * 0.35
+        + f64::from(participial) * 0.35
+        + variance.sqrt().min(10.0) * 0.06
+        - penalty)
         .clamp(1.0, 8.0);
-    let coherence = (3.5 + linking.min(5) as f64 * 0.45 + if paragraphs >= 3 { 0.75 } else { 0.0 })
+    // Explicit linkers are one signal; do not reward mechanical linker stuffing.
+    let coherence = (4.0 + linking.min(3) as f64 * 0.2 + if paragraphs >= 3 { 0.8 } else { 0.0 })
         .clamp(1.0, 8.0);
-    let response = (2.5
+    let mut response = (2.5
         + coverage * 3.5
         + if task.section == "task1_academic" && overview {
             0.5
@@ -221,7 +343,26 @@ pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library)
             0.0
         })
     .clamp(1.0, 8.0);
-    let floor = if count < 10 { 1.0 } else { 9.0 };
+    let keyword_hits = task
+        .keywords
+        .as_ref()
+        .map(|keys| keys.iter().filter(|k| keyword_present(&words, k)).count())
+        .unwrap_or(0);
+    let picture = task.section == "w_picture";
+    if picture {
+        let required = task.keywords.as_ref().map(Vec::len).unwrap_or(2).max(1);
+        response = (2.5
+            + 3.5 * keyword_hits as f64 / required as f64
+            + if sentences.len() == 1 { 0.5 } else { 0.0 })
+        .min(8.0);
+    }
+    let floor = if count < if picture { 3 } else { 10 } {
+        1.0
+    } else if count > 30 && unique * 10 < count {
+        2.0
+    } else {
+        9.0
+    };
     let fluency = (3.0
         + coverage * 2.0
         + if (80.0..=180.0).contains(&wpm) {
@@ -243,6 +384,9 @@ pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library)
         json!({"fluency_text_proxy":range(fluency),"lexical_resource":range(lex),"grammar":range(grammar),"pronunciation":Value::Null})
     };
     let mut feedback=vec!["Khoảng tham khảo từ dấu hiệu văn bản; không thay thế giám khảo và không xác minh đúng nội dung đề.".to_string()];
+    if picture {
+        feedback.push(format!("Nhận diện {keyword_hits}/{} từ khóa theo dạng từ thông dụng; {} câu. Tự kiểm tra nội dung có đúng ảnh và câu đã đủ chủ ngữ/động từ hay chưa.", task.keywords.as_ref().map(Vec::len).unwrap_or(0), sentences.len()));
+    }
     if count < expected {
         feedback.push(format!(
             "Bài có {count}/{expected} từ theo yêu cầu/gợi ý; phát triển thêm ý và ví dụ."
@@ -263,7 +407,7 @@ pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library)
         if let (Some(a), Some(b)) = (error["original"].as_str(), error["correction"].as_str())
             && a.len() < 40
         {
-            revised = revised.replace(a, b)
+            revised = replace_english_pattern(&revised, a, b)
         }
     }
     let read_aloud = if task.section == "s_read_aloud" {
@@ -274,7 +418,7 @@ pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library)
     } else {
         None
     };
-    json!({"metrics":{"word_count":count,"paragraphs":paragraphs,"sentences":sentences.len(),"average_sentence_words":average,"sentence_length_stddev":variance.sqrt(),"unique_words":unique,"mtld":lexical,"academic_word_ratio":academic as f64/count.max(1) as f64,"linking_phrases":linking,"complex_structure_signals":complex,"has_overview":overview,"wpm":wpm,"fillers":fillers,"duration_sec":duration,"read_aloud":read_aloud},"heuristic":{"estimated":true,"scale":"IELTS-like text rubric; TOEIC is not converted to official S/W score","criteria":criteria,"band_range":range(aggregate),"feedback_vi":feedback,"errors":errors,"focused_errors":[],"corrected_text":revised,"upgraded_text":Value::Null,"next_exercises":["Sửa lại một đoạn tập trung vào nhóm lỗi thường gặp.","Viết hoặc nói lại cùng ý bằng hai collocation mới.","Đối chiếu bài mẫu sau nộp, rồi nộp bản sửa."]}})
+    json!({"metrics":{"word_count":count,"paragraphs":paragraphs,"sentences":sentences.len(),"average_sentence_words":average,"sentence_length_stddev":variance.sqrt(),"unique_words":unique,"mtld":lexical,"academic_word_ratio":academic_ratio,"lexical_sophistication":sophistication,"passive_signal":passive,"participial_signal":participial,"keyword_hits":keyword_hits,"linking_phrases":linking,"complex_structure_signals":complex,"has_overview":overview,"wpm":wpm,"fillers":fillers,"duration_sec":duration,"read_aloud":read_aloud},"heuristic":{"estimated":true,"scale":"IELTS-like text rubric; TOEIC is not converted to official S/W score","criteria":criteria,"band_range":range(aggregate),"point_estimate":(aggregate.min(floor)*100.0).round()/100.0,"feedback_vi":feedback,"errors":errors,"focused_errors":[],"corrected_text":revised,"upgraded_text":Value::Null,"next_exercises":["Sửa lại một đoạn tập trung vào nhóm lỗi thường gặp.","Viết hoặc nói lại cùng ý bằng hai collocation mới.","Đối chiếu bài mẫu sau nộp, rồi nộp bản sửa."]}})
 }
 
 #[derive(Deserialize)]
@@ -308,6 +452,15 @@ async fn submit(
     }
     let mut result = grade(task, &i.text, i.duration_sec.unwrap_or(0), &s.library);
     result["heuristic"]["self_review"] = json!(i.self_review);
+    if task.foundation {
+        result["heuristic"]["band_range"] = Value::Null;
+        result["heuristic"]["point_estimate"] = Value::Null;
+        result["heuristic"]["scale"] = json!("language_practice");
+        result["heuristic"]["criteria"] = json!({});
+        result["heuristic"]["feedback_vi"] = json!([
+            "Bài nền tảng theo chủ đề: phản hồi ngôn ngữ, không quy đổi thành điểm thi. Kiểm tra nội dung và ý nghĩa bằng dàn ý, bài mẫu."
+        ]);
+    }
     let mut c = s.db.conn();
     let tx = c.transaction()?;
     let profile: Option<String> = tx
@@ -315,16 +468,18 @@ async fn submit(
             r.get(0)
         })
         .optional()?;
-    let shared = task.id.starts_with("pronunciation-");
+    let shared = task.foundation || task.id.starts_with("pronunciation-");
     if shared && i.diagnostic {
         return Err(ApiError::bad_request(
-            "Bài phát âm chung không dùng làm chẩn đoán kỳ thi",
+            "Bài nền tảng/phát âm chung không dùng làm chẩn đoán kỳ thi",
         ));
     }
     if profile.is_none() || (!shared && profile.as_deref() != Some(task.exam.as_str())) {
         return Err(ApiError::bad_request("Lưu hồ sơ đúng kỳ thi trước khi nộp"));
     }
-    let submission_exam = if shared {
+    let submission_exam = if task.foundation {
+        "foundation"
+    } else if shared {
         profile.as_deref().unwrap_or(task.exam.as_str())
     } else {
         task.exam.as_str()
@@ -424,7 +579,7 @@ pub fn submission(s: &AppState, u: i64, id: i64) -> Result<Value, ApiError> {
     let task = s.library.task(&t).ok_or_else(ApiError::not_found)?;
     let mut public_task = content::task_public(task);
     public_task["exam"] = json!(exam);
-    public_task["shared"] = json!(task.id.starts_with("pronunciation-"));
+    public_task["shared"] = json!(task.foundation || task.id.starts_with("pronunciation-"));
     Ok(
         json!({"id":id,"text":text,"task":public_task,"samples":task.samples,"metrics":serde_json::from_str::<Value>(&metrics)?,"heuristic":serde_json::from_str::<Value>(&heuristic)?,"ai":ai.map(|v|serde_json::from_str::<Value>(&v)).transpose()?,"parent_id":parent,"created_at":created}),
     )
@@ -480,5 +635,105 @@ mod tests {
         assert!(midpoint(&g2) > midpoint(&g1), "6.5={g1}, 8={g2}");
         let repeated = grade(task, &"information ".repeat(300), 2400, &lib);
         assert!(midpoint(&repeated) < midpoint(&g2));
+    }
+
+    #[test]
+    fn writing_calibration_orders_all_authored_pairs_without_sample_lookup() {
+        let (library, report) = content::Library::load(
+            &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("content"),
+        );
+        assert!(report.errors.is_empty());
+        let mut pairs = 0;
+        for task in library
+            .tasks
+            .iter()
+            .filter(|t| t.exam == content::Exam::Ielts && t.skill == Skill::Writing)
+        {
+            let low = task
+                .samples
+                .iter()
+                .find(|s| s.score.contains("6.5"))
+                .unwrap();
+            let high = task.samples.iter().find(|s| s.score.contains('8')).unwrap();
+            let a = grade(task, &low.text, 2400, &library);
+            let b = grade(task, &high.text, 2400, &library);
+            assert!(
+                b["heuristic"]["point_estimate"].as_f64().unwrap()
+                    > a["heuristic"]["point_estimate"].as_f64().unwrap(),
+                "{}: low={a}, high={b}",
+                task.id
+            );
+            pairs += 1;
+        }
+        assert_eq!(pairs, 21);
+    }
+
+    #[test]
+    fn short_picture_sentence_uses_keywords_and_their_inflections() {
+        let (library, _) = content::Library::load(
+            &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("content"),
+        );
+        let task = library.task("toeic-w-pic-001").unwrap();
+        let correct = grade(task, "A man uses a laptop at a table.", 60, &library);
+        let plural = grade(
+            task,
+            "Two men are using laptops at a cafe table.",
+            60,
+            &library,
+        );
+        let missing = grade(
+            task,
+            "A man sits at a table beside the window.",
+            60,
+            &library,
+        );
+        assert_eq!(correct["metrics"]["keyword_hits"], 2);
+        assert_eq!(plural["metrics"]["keyword_hits"], 2);
+        assert_eq!(missing["metrics"]["keyword_hits"], 1);
+        assert!(keyword_present(&tokens("The men used laptops."), "use"));
+        assert!(correct["heuristic"]["band_range"]["high"].as_f64().unwrap() > 2.0);
+        assert!(
+            correct["heuristic"]["criteria"]["task_response"]["low"]
+                .as_f64()
+                .unwrap()
+                > missing["heuristic"]["criteria"]["task_response"]["low"]
+                    .as_f64()
+                    .unwrap()
+        );
+    }
+
+    #[test]
+    fn uncertain_comma_hint_does_not_penalize_a_valid_dependent_clause() {
+        let (library, _) = content::Library::load(
+            &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("content"),
+        );
+        let task = library.task("ielts-w2-001").unwrap();
+        let text = "If a town invests carefully, I believe residents will benefit from better public services.";
+        let with_comma = grade(task, text, 60, &library);
+        let without_comma = grade(task, &text.replace(", ", " "), 60, &library);
+        assert_eq!(
+            with_comma["heuristic"]["point_estimate"],
+            without_comma["heuristic"]["point_estimate"]
+        );
+    }
+
+    #[test]
+    fn corrections_handle_sentence_initial_capitals_and_uppercase_words() {
+        let (library, _) = content::Library::load(
+            &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("content"),
+        );
+        let task = library.task("ielts-w2-001").unwrap();
+        let result = grade(
+            task,
+            "He go to work daily. In the other hand, people is sharing informations.",
+            60,
+            &library,
+        );
+        assert_eq!(
+            result["heuristic"]["corrected_text"],
+            "He goes to work daily. On the other hand, people are sharing information."
+        );
+        let result = grade(task, "INFORMATIONS", 60, &library);
+        assert_eq!(result["heuristic"]["corrected_text"], "INFORMATION");
     }
 }

@@ -7,6 +7,8 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/001_init.sql"),
     include_str!("../migrations/002_learning.sql"),
     include_str!("../migrations/003_study.sql"),
+    include_str!("../migrations/004_courses.sql"),
+    include_str!("../migrations/005_grammar.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.

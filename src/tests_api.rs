@@ -6,7 +6,7 @@ use crate::{
 };
 use axum::{
     Json, Router,
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::StatusCode,
     routing::{get, post, put},
 };
@@ -17,11 +17,30 @@ use serde_json::{Value, json};
 use std::collections::HashMap;
 pub fn routes() -> Router<AppState> {
     Router::new()
-        .route("/api/tests", post(start))
+        .route("/api/tests", get(history).post(start))
         .route("/api/tests/{id}", get(get_test))
         .route("/api/tests/{id}/draft", put(draft))
         .route("/api/tests/{id}/audio", post(audio))
         .route("/api/tests/{id}/submit", post(submit))
+}
+#[derive(Deserialize)]
+struct HistoryQuery {
+    exam: Exam,
+    #[serde(default)]
+    offset: u32,
+}
+async fn history(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+    Query(q): Query<HistoryQuery>,
+) -> Result<Json<Value>, ApiError> {
+    let c = s.db.conn();
+    let total: i64 = c.query_row("SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND exam=?2 AND kind IN ('mock_full','mock_mini','diagnostic')",params![u,q.exam.as_str()],|r|r.get(0))?;
+    let mut stmt=c.prepare("SELECT id,kind,skill,started_at,finished_at,total,correct,deadline FROM attempts WHERE user_id=?1 AND exam=?2 AND kind IN ('mock_full','mock_mini','diagnostic') ORDER BY id DESC LIMIT 20 OFFSET ?3")?;
+    let rows=stmt.query_map(params![u,q.exam.as_str(),q.offset],|r|Ok(json!({"id":r.get::<_,i64>(0)?,"kind":r.get::<_,String>(1)?,"skill":r.get::<_,Option<String>>(2)?,"started_at":r.get::<_,String>(3)?,"finished_at":r.get::<_,Option<String>>(4)?,"total":r.get::<_,i64>(5)?,"correct":r.get::<_,i64>(6)?,"deadline":r.get::<_,Option<i64>>(7)?})))?.collect::<Result<Vec<_>,_>>()?;
+    Ok(Json(
+        json!({"attempts":rows,"total":total,"offset":q.offset,"limit":20}),
+    ))
 }
 #[derive(Deserialize)]
 struct Start {
@@ -168,6 +187,7 @@ fn public_item(item: &Item, reveal: bool) -> Value {
     let mut v = content::item_public(item);
     if !reveal {
         v["audio_script"] = json!([]);
+        v["audio_file"] = Value::Null;
         if item.options_audio_only
             && let Some(qs) = v["questions"].as_array_mut()
         {
@@ -207,7 +227,7 @@ async fn start(
         (_, Skill::General, "mini") => 2400,
         (Exam::Toeic, Skill::General, _) => 7200,
         (Exam::Ielts, Skill::General, _) => 6000,
-        (_, _, "diagnostic") => 900,
+        (_, _, "diagnostic") => 1800,
         (_, _, "mini") => 1200,
         (Exam::Toeic, Skill::Listening, _) => 2700,
         (Exam::Toeic, _, _) => 4500,

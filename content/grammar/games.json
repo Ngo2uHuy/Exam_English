@@ -1,0 +1,2368 @@
+{
+  "grammar_topics": [
+    {
+      "id": "agreement",
+      "name_vi": "Hòa hợp chủ ngữ – động từ",
+      "rule_vi": "Xác định chủ ngữ chính: I am; he/she/it is/has; you/we/they are/have. Cụm đi kèm không đổi số của chủ ngữ.",
+      "level": 1,
+      "order": 1
+    },
+    {
+      "id": "present",
+      "name_vi": "Hiện tại đơn và thói quen",
+      "rule_vi": "Thói quen dùng hiện tại đơn. Ngôi ba số ít thêm -s/-es; sau does/does not dùng động từ nguyên mẫu.",
+      "level": 1,
+      "order": 2
+    },
+    {
+      "id": "past",
+      "name_vi": "Quá khứ đơn",
+      "rule_vi": "Sự việc đã kết thúc ở quá khứ dùng dạng quá khứ; sau did/did not dùng nguyên mẫu, không chia quá khứ lần nữa.",
+      "level": 1,
+      "order": 3
+    },
+    {
+      "id": "continuous",
+      "name_vi": "Các thì tiếp diễn",
+      "rule_vi": "Tiếp diễn = be phù hợp với chủ ngữ/thời điểm + V-ing. Now dùng am/is/are; tại một mốc quá khứ dùng was/were.",
+      "level": 2,
+      "order": 4
+    },
+    {
+      "id": "perfect",
+      "name_vi": "Hiện tại hoàn thành",
+      "rule_vi": "Hiện tại hoàn thành = have/has + past participle. Since nêu mốc bắt đầu; for nêu khoảng thời gian. Quá khứ có mốc đã kết thúc thường dùng quá khứ đơn.",
+      "level": 2,
+      "order": 5
+    },
+    {
+      "id": "future",
+      "name_vi": "Diễn đạt tương lai",
+      "rule_vi": "Sau will dùng nguyên mẫu. Be going to cần be hòa hợp. Mệnh đề thời gian bắt đầu bằng when dùng hiện tại đơn khi nói về tương lai.",
+      "level": 2,
+      "order": 6
+    },
+    {
+      "id": "articles",
+      "name_vi": "Mạo từ a/an/the",
+      "rule_vi": "A/an đi với danh từ đếm được số ít chưa xác định. Chọn a/an theo âm đầu, không chỉ chữ cái. The chỉ đối tượng đã xác định.",
+      "level": 1,
+      "order": 7
+    },
+    {
+      "id": "quantity",
+      "name_vi": "Danh từ và lượng từ",
+      "rule_vi": "Many/few/fewer đi với danh từ đếm được số nhiều; much/little đi với danh từ không đếm được. Advice/information/equipment thường không có -s.",
+      "level": 2,
+      "order": 8
+    },
+    {
+      "id": "prepositions",
+      "name_vi": "Giới từ trong ngữ cảnh",
+      "rule_vi": "At cho giờ cụ thể, on cho ngày/thứ, in cho tháng/năm. Học cả cụm như interested in, arrive at a station, depend on.",
+      "level": 1,
+      "order": 9
+    },
+    {
+      "id": "comparisons",
+      "name_vi": "So sánh",
+      "rule_vi": "Tính từ ngắn thường thêm -er/-est; tính từ dài dùng more/most. Không dùng cả more và -er cho cùng một tính từ. As ... as dùng dạng gốc.",
+      "level": 2,
+      "order": 10
+    },
+    {
+      "id": "modals",
+      "name_vi": "Động từ khuyết thiếu",
+      "rule_vi": "Can/could/should/must + nguyên mẫu không to. Must not diễn tả cấm; do not have to diễn tả không bắt buộc, không đồng nghĩa với cấm.",
+      "level": 2,
+      "order": 11
+    },
+    {
+      "id": "conditionals",
+      "name_vi": "Câu điều kiện",
+      "rule_vi": "Loại 1: if + hiện tại đơn, will + nguyên mẫu. Loại 2: if + quá khứ đơn, would + nguyên mẫu, diễn tả giả định khó có thật ở hiện tại.",
+      "level": 3,
+      "order": 12
+    },
+    {
+      "id": "relatives",
+      "name_vi": "Mệnh đề quan hệ",
+      "rule_vi": "Who chỉ người; which chỉ vật; whose chỉ sở hữu. Mệnh đề quan hệ bổ nghĩa cho danh từ và cần động từ phù hợp với đối tượng được thay thế.",
+      "level": 3,
+      "order": 13
+    },
+    {
+      "id": "connectors",
+      "name_vi": "Liên từ và cấu trúc câu",
+      "rule_vi": "Because + mệnh đề; because of/despite + danh từ hoặc V-ing. Although và but không cùng nối một cặp mệnh đề trong mẫu đang luyện.",
+      "level": 3,
+      "order": 14
+    }
+  ],
+  "grammar_exercises": [
+    {
+      "id": "grammar-agreement-choose-1",
+      "topic_id": "agreement",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "The list of rooms ___ on the desk.",
+      "choices": [
+        "is",
+        "are",
+        "be"
+      ],
+      "tokens": [],
+      "answers": [
+        "is"
+      ],
+      "explanation_vi": "Chủ ngữ là list (số ít), không phải rooms trong cụm of rooms.",
+      "contrast_vi": "are dùng với chủ ngữ số nhiều; be không đứng một mình ở hiện tại đơn.",
+      "tip_vi": "Xác định chủ ngữ chính: I am; he/she/it is/has; you/we/they are/have. Cụm đi kèm không đổi số của chủ ngữ."
+    },
+    {
+      "id": "grammar-agreement-choose-2",
+      "topic_id": "agreement",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "Both assistants ___ access badges.",
+      "choices": [
+        "have",
+        "has",
+        "having"
+      ],
+      "tokens": [],
+      "answers": [
+        "have"
+      ],
+      "explanation_vi": "Both assistants là chủ ngữ số nhiều nên dùng have.",
+      "contrast_vi": "has đi với ngôi ba số ít; having cần cấu trúc có trợ động từ phù hợp.",
+      "tip_vi": "Xác định chủ ngữ chính: I am; he/she/it is/has; you/we/they are/have. Cụm đi kèm không đổi số của chủ ngữ."
+    },
+    {
+      "id": "grammar-agreement-choose-3",
+      "topic_id": "agreement",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "My brother ___ not ready yet.",
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ],
+      "tokens": [],
+      "answers": [
+        "is"
+      ],
+      "explanation_vi": "My brother tương ứng he, dùng is.",
+      "contrast_vi": "are đi với you/we/they; am đi với I.",
+      "tip_vi": "Xác định chủ ngữ chính: I am; he/she/it is/has; you/we/they are/have. Cụm đi kèm không đổi số của chủ ngữ."
+    },
+    {
+      "id": "grammar-agreement-build-1",
+      "topic_id": "agreement",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “The two reports”.",
+      "choices": [],
+      "tokens": [
+        "The two reports",
+        "are",
+        "ready."
+      ],
+      "answers": [
+        "The two reports are ready."
+      ],
+      "explanation_vi": "The two reports là số nhiều, dùng are.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Xác định chủ ngữ chính: I am; he/she/it is/has; you/we/they are/have. Cụm đi kèm không đổi số của chủ ngữ."
+    },
+    {
+      "id": "grammar-agreement-build-2",
+      "topic_id": "agreement",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “The manager”.",
+      "choices": [],
+      "tokens": [
+        "The manager",
+        "has",
+        "a new assistant."
+      ],
+      "answers": [
+        "The manager has a new assistant."
+      ],
+      "explanation_vi": "The manager là số ít, dùng has.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Xác định chủ ngữ chính: I am; he/she/it is/has; you/we/they are/have. Cụm đi kèm không đổi số của chủ ngữ."
+    },
+    {
+      "id": "grammar-agreement-build-3",
+      "topic_id": "agreement",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “The key to these rooms”.",
+      "choices": [],
+      "tokens": [
+        "The key to these rooms",
+        "is",
+        "missing."
+      ],
+      "answers": [
+        "The key to these rooms is missing."
+      ],
+      "explanation_vi": "Chủ ngữ chính key là số ít, dù rooms ở gần động từ.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Xác định chủ ngữ chính: I am; he/she/it is/has; you/we/they are/have. Cụm đi kèm không đổi số của chủ ngữ."
+    },
+    {
+      "id": "grammar-agreement-fix-1",
+      "topic_id": "agreement",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: She have a meeting today.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "She has a meeting today."
+      ],
+      "explanation_vi": "She là ngôi ba số ít: have → has.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Xác định chủ ngữ chính: I am; he/she/it is/has; you/we/they are/have. Cụm đi kèm không đổi số của chủ ngữ."
+    },
+    {
+      "id": "grammar-agreement-fix-2",
+      "topic_id": "agreement",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: The windows is open.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "The windows are open."
+      ],
+      "explanation_vi": "Windows là số nhiều: is → are.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Xác định chủ ngữ chính: I am; he/she/it is/has; you/we/they are/have. Cụm đi kèm không đổi số của chủ ngữ."
+    },
+    {
+      "id": "grammar-agreement-fix-3",
+      "topic_id": "agreement",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: The information are useful.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "The information is useful."
+      ],
+      "explanation_vi": "Information không đếm được, dùng động từ số ít.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Xác định chủ ngữ chính: I am; he/she/it is/has; you/we/they are/have. Cụm đi kèm không đổi số của chủ ngữ."
+    },
+    {
+      "id": "grammar-present-choose-1",
+      "topic_id": "present",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "Lan usually ___ to work by bus.",
+      "choices": [
+        "goes",
+        "go",
+        "going"
+      ],
+      "tokens": [],
+      "answers": [
+        "goes"
+      ],
+      "explanation_vi": "Lan là ngôi ba số ít; usually chỉ thói quen.",
+      "contrast_vi": "go dùng với I/you/we/they; going cần trợ động từ.",
+      "tip_vi": "Thói quen dùng hiện tại đơn. Ngôi ba số ít thêm -s/-es; sau does/does not dùng động từ nguyên mẫu."
+    },
+    {
+      "id": "grammar-present-choose-2",
+      "topic_id": "present",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "He does not ___ coffee.",
+      "choices": [
+        "drink",
+        "drinks",
+        "drank"
+      ],
+      "tokens": [],
+      "answers": [
+        "drink"
+      ],
+      "explanation_vi": "Sau does not, động từ trở về nguyên mẫu drink.",
+      "contrast_vi": "Không thêm -s lần nữa sau does; drank là quá khứ.",
+      "tip_vi": "Thói quen dùng hiện tại đơn. Ngôi ba số ít thêm -s/-es; sau does/does not dùng động từ nguyên mẫu."
+    },
+    {
+      "id": "grammar-present-choose-3",
+      "topic_id": "present",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "___ your sister work here?",
+      "choices": [
+        "Does",
+        "Do",
+        "Is"
+      ],
+      "tokens": [],
+      "answers": [
+        "Does"
+      ],
+      "explanation_vi": "Câu hỏi hiện tại đơn với your sister dùng Does + chủ ngữ + động từ nguyên mẫu.",
+      "contrast_vi": "Do dùng với chủ ngữ số nhiều; Is không đi trực tiếp với work nguyên mẫu trong câu này.",
+      "tip_vi": "Thói quen dùng hiện tại đơn. Ngôi ba số ít thêm -s/-es; sau does/does not dùng động từ nguyên mẫu."
+    },
+    {
+      "id": "grammar-present-build-1",
+      "topic_id": "present",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “My sister”.",
+      "choices": [],
+      "tokens": [
+        "My sister",
+        "checks",
+        "her email",
+        "every morning."
+      ],
+      "answers": [
+        "My sister checks her email every morning."
+      ],
+      "explanation_vi": "My sister số ít nên check thêm -s; every morning nêu thói quen.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Thói quen dùng hiện tại đơn. Ngôi ba số ít thêm -s/-es; sau does/does not dùng động từ nguyên mẫu."
+    },
+    {
+      "id": "grammar-present-build-2",
+      "topic_id": "present",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “They”.",
+      "choices": [],
+      "tokens": [
+        "They",
+        "do not",
+        "work",
+        "on Sundays."
+      ],
+      "answers": [
+        "They do not work on Sundays."
+      ],
+      "explanation_vi": "They dùng do not + nguyên mẫu work.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Thói quen dùng hiện tại đơn. Ngôi ba số ít thêm -s/-es; sau does/does not dùng động từ nguyên mẫu."
+    },
+    {
+      "id": "grammar-present-build-3",
+      "topic_id": "present",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “Does”.",
+      "choices": [],
+      "tokens": [
+        "Does",
+        "the shop",
+        "open",
+        "at nine?"
+      ],
+      "answers": [
+        "Does the shop open at nine?"
+      ],
+      "explanation_vi": "Sau Does dùng open, không dùng opens.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Thói quen dùng hiện tại đơn. Ngôi ba số ít thêm -s/-es; sau does/does not dùng động từ nguyên mẫu."
+    },
+    {
+      "id": "grammar-present-fix-1",
+      "topic_id": "present",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: He go to school every day.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "He goes to school every day."
+      ],
+      "explanation_vi": "He cần goes trong hiện tại đơn.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Thói quen dùng hiện tại đơn. Ngôi ba số ít thêm -s/-es; sau does/does not dùng động từ nguyên mẫu."
+    },
+    {
+      "id": "grammar-present-fix-2",
+      "topic_id": "present",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: She does not likes tea.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "She does not like tea."
+      ],
+      "explanation_vi": "Does not đã mang dấu hiệu ngôi; likes trở về like.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Thói quen dùng hiện tại đơn. Ngôi ba số ít thêm -s/-es; sau does/does not dùng động từ nguyên mẫu."
+    },
+    {
+      "id": "grammar-present-fix-3",
+      "topic_id": "present",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: Do your father work here?",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "Does your father work here?"
+      ],
+      "explanation_vi": "Your father là số ít, dùng Does.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Thói quen dùng hiện tại đơn. Ngôi ba số ít thêm -s/-es; sau does/does not dùng động từ nguyên mẫu."
+    },
+    {
+      "id": "grammar-past-choose-1",
+      "topic_id": "past",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "We ___ the museum yesterday.",
+      "choices": [
+        "visited",
+        "visit",
+        "visiting"
+      ],
+      "tokens": [],
+      "answers": [
+        "visited"
+      ],
+      "explanation_vi": "Yesterday định vị một việc đã kết thúc: visited.",
+      "contrast_vi": "visit là hiện tại/nguyên mẫu; visiting không tự làm động từ chính ở đây.",
+      "tip_vi": "Sự việc đã kết thúc ở quá khứ dùng dạng quá khứ; sau did/did not dùng nguyên mẫu, không chia quá khứ lần nữa."
+    },
+    {
+      "id": "grammar-past-choose-2",
+      "topic_id": "past",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "Did she ___ the message?",
+      "choices": [
+        "receive",
+        "received",
+        "receives"
+      ],
+      "tokens": [],
+      "answers": [
+        "receive"
+      ],
+      "explanation_vi": "Did + chủ ngữ + receive nguyên mẫu.",
+      "contrast_vi": "Không dùng received hoặc receives sau did.",
+      "tip_vi": "Sự việc đã kết thúc ở quá khứ dùng dạng quá khứ; sau did/did not dùng nguyên mẫu, không chia quá khứ lần nữa."
+    },
+    {
+      "id": "grammar-past-choose-3",
+      "topic_id": "past",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "They ___ home early last night.",
+      "choices": [
+        "went",
+        "go",
+        "gone"
+      ],
+      "tokens": [],
+      "answers": [
+        "went"
+      ],
+      "explanation_vi": "Quá khứ của go là went.",
+      "contrast_vi": "gone cần trợ động từ trong cấu trúc hoàn thành; last night ở đây dùng went.",
+      "tip_vi": "Sự việc đã kết thúc ở quá khứ dùng dạng quá khứ; sau did/did not dùng nguyên mẫu, không chia quá khứ lần nữa."
+    },
+    {
+      "id": "grammar-past-build-1",
+      "topic_id": "past",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “We”.",
+      "choices": [],
+      "tokens": [
+        "We",
+        "finished",
+        "the project",
+        "last Friday."
+      ],
+      "answers": [
+        "We finished the project last Friday."
+      ],
+      "explanation_vi": "Last Friday chỉ quá khứ đã kết thúc, dùng finished.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Sự việc đã kết thúc ở quá khứ dùng dạng quá khứ; sau did/did not dùng nguyên mẫu, không chia quá khứ lần nữa."
+    },
+    {
+      "id": "grammar-past-build-2",
+      "topic_id": "past",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “She”.",
+      "choices": [],
+      "tokens": [
+        "She",
+        "did not",
+        "attend",
+        "the meeting."
+      ],
+      "answers": [
+        "She did not attend the meeting."
+      ],
+      "explanation_vi": "Sau did not dùng nguyên mẫu attend.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Sự việc đã kết thúc ở quá khứ dùng dạng quá khứ; sau did/did not dùng nguyên mẫu, không chia quá khứ lần nữa."
+    },
+    {
+      "id": "grammar-past-build-3",
+      "topic_id": "past",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “Did”.",
+      "choices": [],
+      "tokens": [
+        "Did",
+        "you",
+        "send",
+        "the invoice",
+        "yesterday?"
+      ],
+      "answers": [
+        "Did you send the invoice yesterday?"
+      ],
+      "explanation_vi": "Did nêu quá khứ nên send không đổi thành sent.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Sự việc đã kết thúc ở quá khứ dùng dạng quá khứ; sau did/did not dùng nguyên mẫu, không chia quá khứ lần nữa."
+    },
+    {
+      "id": "grammar-past-fix-1",
+      "topic_id": "past",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: I buy a ticket yesterday.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "I bought a ticket yesterday."
+      ],
+      "explanation_vi": "Yesterday cần quá khứ; buy có dạng bất quy tắc bought.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Sự việc đã kết thúc ở quá khứ dùng dạng quá khứ; sau did/did not dùng nguyên mẫu, không chia quá khứ lần nữa."
+    },
+    {
+      "id": "grammar-past-fix-2",
+      "topic_id": "past",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: He did not called me.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "He did not call me."
+      ],
+      "explanation_vi": "Sau did not dùng call nguyên mẫu.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Sự việc đã kết thúc ở quá khứ dùng dạng quá khứ; sau did/did not dùng nguyên mẫu, không chia quá khứ lần nữa."
+    },
+    {
+      "id": "grammar-past-fix-3",
+      "topic_id": "past",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: Did they arrived on time?",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "Did they arrive on time?"
+      ],
+      "explanation_vi": "Sau did dùng arrive.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Sự việc đã kết thúc ở quá khứ dùng dạng quá khứ; sau did/did not dùng nguyên mẫu, không chia quá khứ lần nữa."
+    },
+    {
+      "id": "grammar-continuous-choose-1",
+      "topic_id": "continuous",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "Please be quiet. Mai ___ right now.",
+      "choices": [
+        "is studying",
+        "study",
+        "studies now"
+      ],
+      "tokens": [],
+      "answers": [
+        "is studying"
+      ],
+      "explanation_vi": "Right now nêu hành động đang diễn ra, dùng is studying.",
+      "contrast_vi": "study thiếu chia ngôi; studies là hiện tại đơn, không mô tả tiến trình đang diễn ra theo yêu cầu.",
+      "tip_vi": "Tiếp diễn = be phù hợp với chủ ngữ/thời điểm + V-ing. Now dùng am/is/are; tại một mốc quá khứ dùng was/were."
+    },
+    {
+      "id": "grammar-continuous-choose-2",
+      "topic_id": "continuous",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "At eight yesterday, they ___ dinner.",
+      "choices": [
+        "were having",
+        "was having",
+        "having"
+      ],
+      "tokens": [],
+      "answers": [
+        "were having"
+      ],
+      "explanation_vi": "They số nhiều; mốc đang diễn ra ở quá khứ dùng were having.",
+      "contrast_vi": "was không hòa hợp với they; having thiếu trợ động từ.",
+      "tip_vi": "Tiếp diễn = be phù hợp với chủ ngữ/thời điểm + V-ing. Now dùng am/is/are; tại một mốc quá khứ dùng was/were."
+    },
+    {
+      "id": "grammar-continuous-choose-3",
+      "topic_id": "continuous",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "Look! The children ___ across the field.",
+      "choices": [
+        "are running",
+        "is running",
+        "are run"
+      ],
+      "tokens": [],
+      "answers": [
+        "are running"
+      ],
+      "explanation_vi": "Children số nhiều nên dùng are + running.",
+      "contrast_vi": "is sai hòa hợp; sau are ở tiếp diễn cần V-ing.",
+      "tip_vi": "Tiếp diễn = be phù hợp với chủ ngữ/thời điểm + V-ing. Now dùng am/is/are; tại một mốc quá khứ dùng was/were."
+    },
+    {
+      "id": "grammar-continuous-build-1",
+      "topic_id": "continuous",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “The engineer”.",
+      "choices": [],
+      "tokens": [
+        "The engineer",
+        "is checking",
+        "the equipment",
+        "now."
+      ],
+      "answers": [
+        "The engineer is checking the equipment now."
+      ],
+      "explanation_vi": "Now và ngữ cảnh đang kiểm tra dùng is checking.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Tiếp diễn = be phù hợp với chủ ngữ/thời điểm + V-ing. Now dùng am/is/are; tại một mốc quá khứ dùng was/were."
+    },
+    {
+      "id": "grammar-continuous-build-2",
+      "topic_id": "continuous",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “We”.",
+      "choices": [],
+      "tokens": [
+        "We",
+        "were waiting",
+        "when the bus arrived."
+      ],
+      "answers": [
+        "We were waiting when the bus arrived."
+      ],
+      "explanation_vi": "Hành động nền đang diễn ra dùng were waiting; sự việc xen vào dùng arrived.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Tiếp diễn = be phù hợp với chủ ngữ/thời điểm + V-ing. Now dùng am/is/are; tại một mốc quá khứ dùng was/were."
+    },
+    {
+      "id": "grammar-continuous-build-3",
+      "topic_id": "continuous",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “Are”.",
+      "choices": [],
+      "tokens": [
+        "Are",
+        "you",
+        "working",
+        "from home",
+        "today?"
+      ],
+      "answers": [
+        "Are you working from home today?"
+      ],
+      "explanation_vi": "Câu hỏi tiếp diễn đảo Are ra trước chủ ngữ.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Tiếp diễn = be phù hợp với chủ ngữ/thời điểm + V-ing. Now dùng am/is/are; tại một mốc quá khứ dùng was/were."
+    },
+    {
+      "id": "grammar-continuous-fix-1",
+      "topic_id": "continuous",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: She is write an email now.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "She is writing an email now."
+      ],
+      "explanation_vi": "Sau is trong tiếp diễn dùng writing.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Tiếp diễn = be phù hợp với chủ ngữ/thời điểm + V-ing. Now dùng am/is/are; tại một mốc quá khứ dùng was/were."
+    },
+    {
+      "id": "grammar-continuous-fix-2",
+      "topic_id": "continuous",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: They was studying at nine last night.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "They were studying at nine last night."
+      ],
+      "explanation_vi": "They đi với were trong quá khứ tiếp diễn.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Tiếp diễn = be phù hợp với chủ ngữ/thời điểm + V-ing. Now dùng am/is/are; tại một mốc quá khứ dùng was/were."
+    },
+    {
+      "id": "grammar-continuous-fix-3",
+      "topic_id": "continuous",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: I am wait for the train.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "I am waiting for the train."
+      ],
+      "explanation_vi": "Am + waiting, không dùng wait nguyên mẫu.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Tiếp diễn = be phù hợp với chủ ngữ/thời điểm + V-ing. Now dùng am/is/are; tại một mốc quá khứ dùng was/were."
+    },
+    {
+      "id": "grammar-perfect-choose-1",
+      "topic_id": "perfect",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "She ___ worked here since 2022.",
+      "choices": [
+        "has",
+        "have",
+        "is"
+      ],
+      "tokens": [],
+      "answers": [
+        "has"
+      ],
+      "explanation_vi": "She đi với has; has worked là hiện tại hoàn thành.",
+      "contrast_vi": "have không hòa hợp; is worked không diễn đạt ý thời gian kéo dài ở đây.",
+      "tip_vi": "Hiện tại hoàn thành = have/has + past participle. Since nêu mốc bắt đầu; for nêu khoảng thời gian. Quá khứ có mốc đã kết thúc thường dùng quá khứ đơn."
+    },
+    {
+      "id": "grammar-perfect-choose-2",
+      "topic_id": "perfect",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "We have lived here ___ five years.",
+      "choices": [
+        "for",
+        "since",
+        "during of"
+      ],
+      "tokens": [],
+      "answers": [
+        "for"
+      ],
+      "explanation_vi": "Five years là khoảng thời gian, dùng for.",
+      "contrast_vi": "since đi với mốc bắt đầu như 2021; during of không phải cụm đúng.",
+      "tip_vi": "Hiện tại hoàn thành = have/has + past participle. Since nêu mốc bắt đầu; for nêu khoảng thời gian. Quá khứ có mốc đã kết thúc thường dùng quá khứ đơn."
+    },
+    {
+      "id": "grammar-perfect-choose-3",
+      "topic_id": "perfect",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "Have you ever ___ to Singapore?",
+      "choices": [
+        "been",
+        "went",
+        "go"
+      ],
+      "tokens": [],
+      "answers": [
+        "been"
+      ],
+      "explanation_vi": "Have + been là dạng phân từ quá khứ phù hợp.",
+      "contrast_vi": "went là quá khứ đơn; go là nguyên mẫu, không theo sau have trong cấu trúc này.",
+      "tip_vi": "Hiện tại hoàn thành = have/has + past participle. Since nêu mốc bắt đầu; for nêu khoảng thời gian. Quá khứ có mốc đã kết thúc thường dùng quá khứ đơn."
+    },
+    {
+      "id": "grammar-perfect-build-1",
+      "topic_id": "perfect",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “I”.",
+      "choices": [],
+      "tokens": [
+        "I",
+        "have already",
+        "sent",
+        "the report."
+      ],
+      "answers": [
+        "I have already sent the report."
+      ],
+      "explanation_vi": "Have + sent; already nhấn mạnh việc đã hoàn thành trước thời điểm nói.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Hiện tại hoàn thành = have/has + past participle. Since nêu mốc bắt đầu; for nêu khoảng thời gian. Quá khứ có mốc đã kết thúc thường dùng quá khứ đơn."
+    },
+    {
+      "id": "grammar-perfect-build-2",
+      "topic_id": "perfect",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “She”.",
+      "choices": [],
+      "tokens": [
+        "She",
+        "has lived",
+        "here",
+        "since 2020."
+      ],
+      "answers": [
+        "She has lived here since 2020."
+      ],
+      "explanation_vi": "Has lived nêu tình trạng kéo dài từ mốc 2020 đến hiện tại.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Hiện tại hoàn thành = have/has + past participle. Since nêu mốc bắt đầu; for nêu khoảng thời gian. Quá khứ có mốc đã kết thúc thường dùng quá khứ đơn."
+    },
+    {
+      "id": "grammar-perfect-build-3",
+      "topic_id": "perfect",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “Have”.",
+      "choices": [],
+      "tokens": [
+        "Have",
+        "they",
+        "finished",
+        "the task",
+        "yet?"
+      ],
+      "answers": [
+        "Have they finished the task yet?"
+      ],
+      "explanation_vi": "Câu hỏi hoàn thành dùng Have + chủ ngữ + phân từ.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Hiện tại hoàn thành = have/has + past participle. Since nêu mốc bắt đầu; for nêu khoảng thời gian. Quá khứ có mốc đã kết thúc thường dùng quá khứ đơn."
+    },
+    {
+      "id": "grammar-perfect-fix-1",
+      "topic_id": "perfect",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: He have finished his homework.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "He has finished his homework."
+      ],
+      "explanation_vi": "He đi với has.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Hiện tại hoàn thành = have/has + past participle. Since nêu mốc bắt đầu; for nêu khoảng thời gian. Quá khứ có mốc đã kết thúc thường dùng quá khứ đơn."
+    },
+    {
+      "id": "grammar-perfect-fix-2",
+      "topic_id": "perfect",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: I have saw that film.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "I have seen that film."
+      ],
+      "explanation_vi": "Sau have dùng phân từ seen, không dùng saw.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Hiện tại hoàn thành = have/has + past participle. Since nêu mốc bắt đầu; for nêu khoảng thời gian. Quá khứ có mốc đã kết thúc thường dùng quá khứ đơn."
+    },
+    {
+      "id": "grammar-perfect-fix-3",
+      "topic_id": "perfect",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: She has worked here since three years.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "She has worked here for three years."
+      ],
+      "explanation_vi": "Three years là khoảng thời gian: dùng for.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Hiện tại hoàn thành = have/has + past participle. Since nêu mốc bắt đầu; for nêu khoảng thời gian. Quá khứ có mốc đã kết thúc thường dùng quá khứ đơn."
+    },
+    {
+      "id": "grammar-future-choose-1",
+      "topic_id": "future",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "They ___ going to move next month.",
+      "choices": [
+        "are",
+        "is",
+        "be"
+      ],
+      "tokens": [],
+      "answers": [
+        "are"
+      ],
+      "explanation_vi": "They đi với are trong are going to.",
+      "contrast_vi": "is sai hòa hợp; be cần được chia.",
+      "tip_vi": "Sau will dùng nguyên mẫu. Be going to cần be hòa hợp. Mệnh đề thời gian bắt đầu bằng when dùng hiện tại đơn khi nói về tương lai."
+    },
+    {
+      "id": "grammar-future-choose-2",
+      "topic_id": "future",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "I will ___ you tomorrow.",
+      "choices": [
+        "call",
+        "called",
+        "calling"
+      ],
+      "tokens": [],
+      "answers": [
+        "call"
+      ],
+      "explanation_vi": "Will + động từ nguyên mẫu call.",
+      "contrast_vi": "Không dùng called hoặc calling trực tiếp sau will.",
+      "tip_vi": "Sau will dùng nguyên mẫu. Be going to cần be hòa hợp. Mệnh đề thời gian bắt đầu bằng when dùng hiện tại đơn khi nói về tương lai."
+    },
+    {
+      "id": "grammar-future-choose-3",
+      "topic_id": "future",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "I will phone you when I ___ home.",
+      "choices": [
+        "get",
+        "will get",
+        "getting"
+      ],
+      "tokens": [],
+      "answers": [
+        "get"
+      ],
+      "explanation_vi": "Mệnh đề when nói về tương lai dùng hiện tại đơn get.",
+      "contrast_vi": "Không lặp will trong mệnh đề thời gian này; getting thiếu động từ hữu hạn.",
+      "tip_vi": "Sau will dùng nguyên mẫu. Be going to cần be hòa hợp. Mệnh đề thời gian bắt đầu bằng when dùng hiện tại đơn khi nói về tương lai."
+    },
+    {
+      "id": "grammar-future-build-1",
+      "topic_id": "future",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “We”.",
+      "choices": [],
+      "tokens": [
+        "We",
+        "are going to",
+        "visit",
+        "the museum",
+        "tomorrow."
+      ],
+      "answers": [
+        "We are going to visit the museum tomorrow."
+      ],
+      "explanation_vi": "We cần are going to + visit.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Sau will dùng nguyên mẫu. Be going to cần be hòa hợp. Mệnh đề thời gian bắt đầu bằng when dùng hiện tại đơn khi nói về tương lai."
+    },
+    {
+      "id": "grammar-future-build-2",
+      "topic_id": "future",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “I”.",
+      "choices": [],
+      "tokens": [
+        "I",
+        "will send",
+        "the file",
+        "after lunch."
+      ],
+      "answers": [
+        "I will send the file after lunch."
+      ],
+      "explanation_vi": "Will đi với nguyên mẫu send.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Sau will dùng nguyên mẫu. Be going to cần be hòa hợp. Mệnh đề thời gian bắt đầu bằng when dùng hiện tại đơn khi nói về tương lai."
+    },
+    {
+      "id": "grammar-future-build-3",
+      "topic_id": "future",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “She”.",
+      "choices": [],
+      "tokens": [
+        "She",
+        "will call",
+        "when she arrives."
+      ],
+      "answers": [
+        "She will call when she arrives."
+      ],
+      "explanation_vi": "Mệnh đề when dùng arrives dù cả câu nói về tương lai.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Sau will dùng nguyên mẫu. Be going to cần be hòa hợp. Mệnh đề thời gian bắt đầu bằng when dùng hiện tại đơn khi nói về tương lai."
+    },
+    {
+      "id": "grammar-future-fix-1",
+      "topic_id": "future",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: He will sends the email tomorrow.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "He will send the email tomorrow."
+      ],
+      "explanation_vi": "Sau will dùng send, không thêm -s.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Sau will dùng nguyên mẫu. Be going to cần be hòa hợp. Mệnh đề thời gian bắt đầu bằng when dùng hiện tại đơn khi nói về tương lai."
+    },
+    {
+      "id": "grammar-future-fix-2",
+      "topic_id": "future",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: They is going to study tonight.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "They are going to study tonight."
+      ],
+      "explanation_vi": "They cần are.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Sau will dùng nguyên mẫu. Be going to cần be hòa hợp. Mệnh đề thời gian bắt đầu bằng when dùng hiện tại đơn khi nói về tương lai."
+    },
+    {
+      "id": "grammar-future-fix-3",
+      "topic_id": "future",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: I will wait until she will arrive.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "I will wait until she arrives."
+      ],
+      "explanation_vi": "Sau until ở mệnh đề thời gian tương lai dùng hiện tại đơn arrives.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Sau will dùng nguyên mẫu. Be going to cần be hòa hợp. Mệnh đề thời gian bắt đầu bằng when dùng hiện tại đơn khi nói về tương lai."
+    },
+    {
+      "id": "grammar-articles-choose-1",
+      "topic_id": "articles",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "She bought ___ umbrella.",
+      "choices": [
+        "an",
+        "a",
+        "some an"
+      ],
+      "tokens": [],
+      "answers": [
+        "an"
+      ],
+      "explanation_vi": "Umbrella bắt đầu bằng âm nguyên âm nên dùng an.",
+      "contrast_vi": "a không hợp âm đầu; some an không kết hợp như vậy.",
+      "tip_vi": "A/an đi với danh từ đếm được số ít chưa xác định. Chọn a/an theo âm đầu, không chỉ chữ cái. The chỉ đối tượng đã xác định."
+    },
+    {
+      "id": "grammar-articles-choose-2",
+      "topic_id": "articles",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "He works at ___ university.",
+      "choices": [
+        "a",
+        "an",
+        "a an"
+      ],
+      "tokens": [],
+      "answers": [
+        "a"
+      ],
+      "explanation_vi": "University bắt đầu bằng âm /j/ như you nên dùng a.",
+      "contrast_vi": "Không chọn an chỉ vì từ bắt đầu bằng chữ u.",
+      "tip_vi": "A/an đi với danh từ đếm được số ít chưa xác định. Chọn a/an theo âm đầu, không chỉ chữ cái. The chỉ đối tượng đã xác định."
+    },
+    {
+      "id": "grammar-articles-choose-3",
+      "topic_id": "articles",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "I saw a dog. ___ dog was very small.",
+      "choices": [
+        "The",
+        "A an",
+        "An"
+      ],
+      "tokens": [],
+      "answers": [
+        "The"
+      ],
+      "explanation_vi": "Dog ở câu sau đã được giới thiệu, dùng The.",
+      "contrast_vi": "An không đi trước âm /d/; A an sai cấu trúc.",
+      "tip_vi": "A/an đi với danh từ đếm được số ít chưa xác định. Chọn a/an theo âm đầu, không chỉ chữ cái. The chỉ đối tượng đã xác định."
+    },
+    {
+      "id": "grammar-articles-build-1",
+      "topic_id": "articles",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “She”.",
+      "choices": [],
+      "tokens": [
+        "She",
+        "is",
+        "an engineer."
+      ],
+      "answers": [
+        "She is an engineer."
+      ],
+      "explanation_vi": "Engineer là nghề nghiệp với danh từ đếm được số ít, có âm đầu nguyên âm.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "A/an đi với danh từ đếm được số ít chưa xác định. Chọn a/an theo âm đầu, không chỉ chữ cái. The chỉ đối tượng đã xác định."
+    },
+    {
+      "id": "grammar-articles-build-2",
+      "topic_id": "articles",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “We”.",
+      "choices": [],
+      "tokens": [
+        "We",
+        "waited",
+        "for an hour."
+      ],
+      "answers": [
+        "We waited for an hour."
+      ],
+      "explanation_vi": "Hour có h câm, bắt đầu bằng âm nguyên âm nên dùng an.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "A/an đi với danh từ đếm được số ít chưa xác định. Chọn a/an theo âm đầu, không chỉ chữ cái. The chỉ đối tượng đã xác định."
+    },
+    {
+      "id": "grammar-articles-build-3",
+      "topic_id": "articles",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “Please”.",
+      "choices": [],
+      "tokens": [
+        "Please",
+        "close",
+        "the door",
+        "beside you."
+      ],
+      "answers": [
+        "Please close the door beside you."
+      ],
+      "explanation_vi": "Cụm beside you xác định rõ cánh cửa đang được nói tới.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "A/an đi với danh từ đếm được số ít chưa xác định. Chọn a/an theo âm đầu, không chỉ chữ cái. The chỉ đối tượng đã xác định."
+    },
+    {
+      "id": "grammar-articles-fix-1",
+      "topic_id": "articles",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: She is a honest person.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "She is an honest person."
+      ],
+      "explanation_vi": "Honest có h câm nên dùng an.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "A/an đi với danh từ đếm được số ít chưa xác định. Chọn a/an theo âm đầu, không chỉ chữ cái. The chỉ đối tượng đã xác định."
+    },
+    {
+      "id": "grammar-articles-fix-2",
+      "topic_id": "articles",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: He bought an new laptop.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "He bought a new laptop."
+      ],
+      "explanation_vi": "New bắt đầu bằng phụ âm /n/, dùng a.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "A/an đi với danh từ đếm được số ít chưa xác định. Chọn a/an theo âm đầu, không chỉ chữ cái. The chỉ đối tượng đã xác định."
+    },
+    {
+      "id": "grammar-articles-fix-3",
+      "topic_id": "articles",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: I need a information about the course.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "I need information about the course.",
+        "I need a piece of information about the course."
+      ],
+      "explanation_vi": "Information không đếm được, không dùng a trực tiếp.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "A/an đi với danh từ đếm được số ít chưa xác định. Chọn a/an theo âm đầu, không chỉ chữ cái. The chỉ đối tượng đã xác định."
+    },
+    {
+      "id": "grammar-quantity-choose-1",
+      "topic_id": "quantity",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "How ___ water do we need?",
+      "choices": [
+        "much",
+        "many",
+        "a few"
+      ],
+      "tokens": [],
+      "answers": [
+        "much"
+      ],
+      "explanation_vi": "Water không đếm được, dùng much.",
+      "contrast_vi": "Many/a few cần danh từ đếm được số nhiều.",
+      "tip_vi": "Many/few/fewer đi với danh từ đếm được số nhiều; much/little đi với danh từ không đếm được. Advice/information/equipment thường không có -s."
+    },
+    {
+      "id": "grammar-quantity-choose-2",
+      "topic_id": "quantity",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "There are ___ chairs than people.",
+      "choices": [
+        "fewer",
+        "less",
+        "much"
+      ],
+      "tokens": [],
+      "answers": [
+        "fewer"
+      ],
+      "explanation_vi": "Chairs đếm được số nhiều; so sánh số lượng dùng fewer.",
+      "contrast_vi": "Less thường dùng với lượng không đếm được; much không tạo so sánh này.",
+      "tip_vi": "Many/few/fewer đi với danh từ đếm được số nhiều; much/little đi với danh từ không đếm được. Advice/information/equipment thường không có -s."
+    },
+    {
+      "id": "grammar-quantity-choose-3",
+      "topic_id": "quantity",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "Could you give me some ___?",
+      "choices": [
+        "advice",
+        "advices",
+        "an advice"
+      ],
+      "tokens": [],
+      "answers": [
+        "advice"
+      ],
+      "explanation_vi": "Advice không đếm được, some advice là phù hợp.",
+      "contrast_vi": "Không thêm -s hay a/an trực tiếp vào advice trong nghĩa này.",
+      "tip_vi": "Many/few/fewer đi với danh từ đếm được số nhiều; much/little đi với danh từ không đếm được. Advice/information/equipment thường không có -s."
+    },
+    {
+      "id": "grammar-quantity-build-1",
+      "topic_id": "quantity",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “We”.",
+      "choices": [],
+      "tokens": [
+        "We",
+        "do not have",
+        "much time."
+      ],
+      "answers": [
+        "We do not have much time."
+      ],
+      "explanation_vi": "Time mang nghĩa thời gian nói chung là không đếm được.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Many/few/fewer đi với danh từ đếm được số nhiều; much/little đi với danh từ không đếm được. Advice/information/equipment thường không có -s."
+    },
+    {
+      "id": "grammar-quantity-build-2",
+      "topic_id": "quantity",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “There”.",
+      "choices": [],
+      "tokens": [
+        "There",
+        "are",
+        "a few seats",
+        "available."
+      ],
+      "answers": [
+        "There are a few seats available."
+      ],
+      "explanation_vi": "Seats đếm được số nhiều nên dùng a few và are.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Many/few/fewer đi với danh từ đếm được số nhiều; much/little đi với danh từ không đếm được. Advice/information/equipment thường không có -s."
+    },
+    {
+      "id": "grammar-quantity-build-3",
+      "topic_id": "quantity",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “The office”.",
+      "choices": [],
+      "tokens": [
+        "The office",
+        "needs",
+        "some new equipment."
+      ],
+      "answers": [
+        "The office needs some new equipment."
+      ],
+      "explanation_vi": "Equipment không có dạng equipments trong nghĩa thiết bị nói chung.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Many/few/fewer đi với danh từ đếm được số nhiều; much/little đi với danh từ không đếm được. Advice/information/equipment thường không có -s."
+    },
+    {
+      "id": "grammar-quantity-fix-1",
+      "topic_id": "quantity",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: She gave me two useful advices.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "She gave me two useful pieces of advice."
+      ],
+      "explanation_vi": "Đếm đơn vị lời khuyên bằng pieces of advice.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Many/few/fewer đi với danh từ đếm được số nhiều; much/little đi với danh từ không đếm được. Advice/information/equipment thường không có -s."
+    },
+    {
+      "id": "grammar-quantity-fix-2",
+      "topic_id": "quantity",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: How many money do you need?",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "How much money do you need?"
+      ],
+      "explanation_vi": "Money không đếm được: How much.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Many/few/fewer đi với danh từ đếm được số nhiều; much/little đi với danh từ không đếm được. Advice/information/equipment thường không có -s."
+    },
+    {
+      "id": "grammar-quantity-fix-3",
+      "topic_id": "quantity",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: There is fewer traffic today.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "There is less traffic today."
+      ],
+      "explanation_vi": "Traffic là lượng không đếm được: less traffic.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Many/few/fewer đi với danh từ đếm được số nhiều; much/little đi với danh từ không đếm được. Advice/information/equipment thường không có -s."
+    },
+    {
+      "id": "grammar-prepositions-choose-1",
+      "topic_id": "prepositions",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "The meeting starts ___ nine o’clock.",
+      "choices": [
+        "at",
+        "on",
+        "in"
+      ],
+      "tokens": [],
+      "answers": [
+        "at"
+      ],
+      "explanation_vi": "Giờ cụ thể nine o’clock đi với at.",
+      "contrast_vi": "On dùng cho ngày/thứ; in thường dùng cho tháng/năm hay khoảng dài.",
+      "tip_vi": "At cho giờ cụ thể, on cho ngày/thứ, in cho tháng/năm. Học cả cụm như interested in, arrive at a station, depend on."
+    },
+    {
+      "id": "grammar-prepositions-choose-2",
+      "topic_id": "prepositions",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "The workshop is ___ Monday.",
+      "choices": [
+        "on",
+        "at",
+        "in"
+      ],
+      "tokens": [],
+      "answers": [
+        "on"
+      ],
+      "explanation_vi": "Thứ trong tuần đi với on.",
+      "contrast_vi": "At nine nhưng on Monday; không dùng in Monday.",
+      "tip_vi": "At cho giờ cụ thể, on cho ngày/thứ, in cho tháng/năm. Học cả cụm như interested in, arrive at a station, depend on."
+    },
+    {
+      "id": "grammar-prepositions-choose-3",
+      "topic_id": "prepositions",
+      "kind": "choose",
+      "level": 1,
+      "prompt": "She is interested ___ science.",
+      "choices": [
+        "in",
+        "on",
+        "at"
+      ],
+      "tokens": [],
+      "answers": [
+        "in"
+      ],
+      "explanation_vi": "Cụm cố định interested in.",
+      "contrast_vi": "Học cả cụm, không dịch từng giới từ từ tiếng Việt.",
+      "tip_vi": "At cho giờ cụ thể, on cho ngày/thứ, in cho tháng/năm. Học cả cụm như interested in, arrive at a station, depend on."
+    },
+    {
+      "id": "grammar-prepositions-build-1",
+      "topic_id": "prepositions",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “The course”.",
+      "choices": [],
+      "tokens": [
+        "The course",
+        "begins",
+        "in September."
+      ],
+      "answers": [
+        "The course begins in September."
+      ],
+      "explanation_vi": "In đi với tháng September.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "At cho giờ cụ thể, on cho ngày/thứ, in cho tháng/năm. Học cả cụm như interested in, arrive at a station, depend on."
+    },
+    {
+      "id": "grammar-prepositions-build-2",
+      "topic_id": "prepositions",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “Please”.",
+      "choices": [],
+      "tokens": [
+        "Please",
+        "arrive",
+        "at the station",
+        "by eight."
+      ],
+      "answers": [
+        "Please arrive at the station by eight."
+      ],
+      "explanation_vi": "Arrive at một địa điểm cụ thể; by eight nghĩa là không muộn hơn tám giờ.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "At cho giờ cụ thể, on cho ngày/thứ, in cho tháng/năm. Học cả cụm như interested in, arrive at a station, depend on."
+    },
+    {
+      "id": "grammar-prepositions-build-3",
+      "topic_id": "prepositions",
+      "kind": "build",
+      "level": 1,
+      "prompt": "Xếp câu bắt đầu bằng “Our plan”.",
+      "choices": [],
+      "tokens": [
+        "Our plan",
+        "depends on",
+        "the weather."
+      ],
+      "answers": [
+        "Our plan depends on the weather."
+      ],
+      "explanation_vi": "Cụm động từ depend on đi liền nhau.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "At cho giờ cụ thể, on cho ngày/thứ, in cho tháng/năm. Học cả cụm như interested in, arrive at a station, depend on."
+    },
+    {
+      "id": "grammar-prepositions-fix-1",
+      "topic_id": "prepositions",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: We have a meeting in Friday.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "We have a meeting on Friday."
+      ],
+      "explanation_vi": "Thứ Friday dùng on.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "At cho giờ cụ thể, on cho ngày/thứ, in cho tháng/năm. Học cả cụm như interested in, arrive at a station, depend on."
+    },
+    {
+      "id": "grammar-prepositions-fix-2",
+      "topic_id": "prepositions",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: The train leaves on six o’clock.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "The train leaves at six o’clock."
+      ],
+      "explanation_vi": "Giờ cụ thể six o’clock dùng at.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "At cho giờ cụ thể, on cho ngày/thứ, in cho tháng/năm. Học cả cụm như interested in, arrive at a station, depend on."
+    },
+    {
+      "id": "grammar-prepositions-fix-3",
+      "topic_id": "prepositions",
+      "kind": "fix",
+      "level": 1,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: She is good in mathematics.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "She is good at mathematics."
+      ],
+      "explanation_vi": "Cụm chỉ năng lực: good at.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "At cho giờ cụ thể, on cho ngày/thứ, in cho tháng/năm. Học cả cụm như interested in, arrive at a station, depend on."
+    },
+    {
+      "id": "grammar-comparisons-choose-1",
+      "topic_id": "comparisons",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "This route is ___ than the old one.",
+      "choices": [
+        "shorter",
+        "more shorter",
+        "shortest"
+      ],
+      "tokens": [],
+      "answers": [
+        "shorter"
+      ],
+      "explanation_vi": "Có than nên dùng so sánh hơn shorter.",
+      "contrast_vi": "More shorter đánh dấu so sánh hai lần; shortest là so sánh nhất.",
+      "tip_vi": "Tính từ ngắn thường thêm -er/-est; tính từ dài dùng more/most. Không dùng cả more và -er cho cùng một tính từ. As ... as dùng dạng gốc."
+    },
+    {
+      "id": "grammar-comparisons-choose-2",
+      "topic_id": "comparisons",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "This is the ___ room in the building.",
+      "choices": [
+        "largest",
+        "larger",
+        "more large"
+      ],
+      "tokens": [],
+      "answers": [
+        "largest"
+      ],
+      "explanation_vi": "The ... in the building nêu so sánh nhất: largest.",
+      "contrast_vi": "Larger so sánh hai đối tượng; more large không phải dạng thông thường của large.",
+      "tip_vi": "Tính từ ngắn thường thêm -er/-est; tính từ dài dùng more/most. Không dùng cả more và -er cho cùng một tính từ. As ... as dùng dạng gốc."
+    },
+    {
+      "id": "grammar-comparisons-choose-3",
+      "topic_id": "comparisons",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "Her explanation is as ___ as yours.",
+      "choices": [
+        "clear",
+        "clearer",
+        "clearest"
+      ],
+      "tokens": [],
+      "answers": [
+        "clear"
+      ],
+      "explanation_vi": "Giữa as ... as dùng tính từ gốc clear.",
+      "contrast_vi": "Không dùng dạng hơn/nhất trong cấu trúc bằng nhau này.",
+      "tip_vi": "Tính từ ngắn thường thêm -er/-est; tính từ dài dùng more/most. Không dùng cả more và -er cho cùng một tính từ. As ... as dùng dạng gốc."
+    },
+    {
+      "id": "grammar-comparisons-build-1",
+      "topic_id": "comparisons",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “This task”.",
+      "choices": [],
+      "tokens": [
+        "This task",
+        "is",
+        "more difficult",
+        "than the last one."
+      ],
+      "answers": [
+        "This task is more difficult than the last one."
+      ],
+      "explanation_vi": "Difficult thường dùng more ... than.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Tính từ ngắn thường thêm -er/-est; tính từ dài dùng more/most. Không dùng cả more và -er cho cùng một tính từ. As ... as dùng dạng gốc."
+    },
+    {
+      "id": "grammar-comparisons-build-2",
+      "topic_id": "comparisons",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “She”.",
+      "choices": [],
+      "tokens": [
+        "She",
+        "is",
+        "the youngest member",
+        "of the team."
+      ],
+      "answers": [
+        "She is the youngest member of the team."
+      ],
+      "explanation_vi": "Youngest là so sánh nhất trong một nhóm.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Tính từ ngắn thường thêm -er/-est; tính từ dài dùng more/most. Không dùng cả more và -er cho cùng một tính từ. As ... as dùng dạng gốc."
+    },
+    {
+      "id": "grammar-comparisons-build-3",
+      "topic_id": "comparisons",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “My bag”.",
+      "choices": [],
+      "tokens": [
+        "My bag",
+        "is",
+        "as heavy as",
+        "yours."
+      ],
+      "answers": [
+        "My bag is as heavy as yours."
+      ],
+      "explanation_vi": "As heavy as là cấu trúc so sánh bằng.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Tính từ ngắn thường thêm -er/-est; tính từ dài dùng more/most. Không dùng cả more và -er cho cùng một tính từ. As ... as dùng dạng gốc."
+    },
+    {
+      "id": "grammar-comparisons-fix-1",
+      "topic_id": "comparisons",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: This phone is more cheaper.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "This phone is cheaper."
+      ],
+      "explanation_vi": "Cheaper đã là so sánh hơn, bỏ more.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Tính từ ngắn thường thêm -er/-est; tính từ dài dùng more/most. Không dùng cả more và -er cho cùng một tính từ. As ... as dùng dạng gốc."
+    },
+    {
+      "id": "grammar-comparisons-fix-2",
+      "topic_id": "comparisons",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: He is the most tallest student.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "He is the tallest student."
+      ],
+      "explanation_vi": "Tallest đã mang nghĩa so sánh nhất, bỏ most.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Tính từ ngắn thường thêm -er/-est; tính từ dài dùng more/most. Không dùng cả more và -er cho cùng một tính từ. As ... as dùng dạng gốc."
+    },
+    {
+      "id": "grammar-comparisons-fix-3",
+      "topic_id": "comparisons",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: The room is as bigger as mine.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "The room is as big as mine."
+      ],
+      "explanation_vi": "As ... as cần tính từ gốc big.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Tính từ ngắn thường thêm -er/-est; tính từ dài dùng more/most. Không dùng cả more và -er cho cùng một tính từ. As ... as dùng dạng gốc."
+    },
+    {
+      "id": "grammar-modals-choose-1",
+      "topic_id": "modals",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "You should ___ the instructions first.",
+      "choices": [
+        "read",
+        "to read",
+        "reading"
+      ],
+      "tokens": [],
+      "answers": [
+        "read"
+      ],
+      "explanation_vi": "Should + read nguyên mẫu không to.",
+      "contrast_vi": "Không thêm to hoặc -ing ngay sau should.",
+      "tip_vi": "Can/could/should/must + nguyên mẫu không to. Must not diễn tả cấm; do not have to diễn tả không bắt buộc, không đồng nghĩa với cấm."
+    },
+    {
+      "id": "grammar-modals-choose-2",
+      "topic_id": "modals",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "She can ___ three languages.",
+      "choices": [
+        "speak",
+        "speaks",
+        "to speak"
+      ],
+      "tokens": [],
+      "answers": [
+        "speak"
+      ],
+      "explanation_vi": "Can không đổi theo ngôi và đi với speak nguyên mẫu.",
+      "contrast_vi": "Không thêm -s hay to sau can.",
+      "tip_vi": "Can/could/should/must + nguyên mẫu không to. Must not diễn tả cấm; do not have to diễn tả không bắt buộc, không đồng nghĩa với cấm."
+    },
+    {
+      "id": "grammar-modals-choose-3",
+      "topic_id": "modals",
+      "kind": "choose",
+      "level": 2,
+      "prompt": "It is optional. You ___ attend.",
+      "choices": [
+        "do not have to",
+        "must not",
+        "cannot to"
+      ],
+      "tokens": [],
+      "answers": [
+        "do not have to"
+      ],
+      "explanation_vi": "Optional nghĩa là không bắt buộc: do not have to.",
+      "contrast_vi": "Must not nghĩa là bị cấm, mạnh và khác nghĩa; cannot to sai cấu trúc.",
+      "tip_vi": "Can/could/should/must + nguyên mẫu không to. Must not diễn tả cấm; do not have to diễn tả không bắt buộc, không đồng nghĩa với cấm."
+    },
+    {
+      "id": "grammar-modals-build-1",
+      "topic_id": "modals",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “You”.",
+      "choices": [],
+      "tokens": [
+        "You",
+        "must not",
+        "park",
+        "here."
+      ],
+      "answers": [
+        "You must not park here."
+      ],
+      "explanation_vi": "Must not park nêu điều bị cấm.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Can/could/should/must + nguyên mẫu không to. Must not diễn tả cấm; do not have to diễn tả không bắt buộc, không đồng nghĩa với cấm."
+    },
+    {
+      "id": "grammar-modals-build-2",
+      "topic_id": "modals",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “We”.",
+      "choices": [],
+      "tokens": [
+        "We",
+        "could",
+        "ask for help."
+      ],
+      "answers": [
+        "We could ask for help."
+      ],
+      "explanation_vi": "Could + ask, không thêm to.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Can/could/should/must + nguyên mẫu không to. Must not diễn tả cấm; do not have to diễn tả không bắt buộc, không đồng nghĩa với cấm."
+    },
+    {
+      "id": "grammar-modals-build-3",
+      "topic_id": "modals",
+      "kind": "build",
+      "level": 2,
+      "prompt": "Xếp câu bắt đầu bằng “She”.",
+      "choices": [],
+      "tokens": [
+        "She",
+        "does not have to",
+        "work",
+        "on Sunday."
+      ],
+      "answers": [
+        "She does not have to work on Sunday."
+      ],
+      "explanation_vi": "Does not have to nêu việc không bắt buộc.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Can/could/should/must + nguyên mẫu không to. Must not diễn tả cấm; do not have to diễn tả không bắt buộc, không đồng nghĩa với cấm."
+    },
+    {
+      "id": "grammar-modals-fix-1",
+      "topic_id": "modals",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: He can speaks English.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "He can speak English."
+      ],
+      "explanation_vi": "Sau can dùng speak không -s.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Can/could/should/must + nguyên mẫu không to. Must not diễn tả cấm; do not have to diễn tả không bắt buộc, không đồng nghĩa với cấm."
+    },
+    {
+      "id": "grammar-modals-fix-2",
+      "topic_id": "modals",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: You should to check the address.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "You should check the address."
+      ],
+      "explanation_vi": "Should + check, bỏ to.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Can/could/should/must + nguyên mẫu không to. Must not diễn tả cấm; do not have to diễn tả không bắt buộc, không đồng nghĩa với cấm."
+    },
+    {
+      "id": "grammar-modals-fix-3",
+      "topic_id": "modals",
+      "kind": "fix",
+      "level": 2,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: She musts finish the report.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "She must finish the report."
+      ],
+      "explanation_vi": "Must không thêm -s theo ngôi.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Can/could/should/must + nguyên mẫu không to. Must not diễn tả cấm; do not have to diễn tả không bắt buộc, không đồng nghĩa với cấm."
+    },
+    {
+      "id": "grammar-conditionals-choose-1",
+      "topic_id": "conditionals",
+      "kind": "choose",
+      "level": 3,
+      "prompt": "If it rains tomorrow, we ___ indoors.",
+      "choices": [
+        "will stay",
+        "would stayed",
+        "staying"
+      ],
+      "tokens": [],
+      "answers": [
+        "will stay"
+      ],
+      "explanation_vi": "Điều kiện có thể xảy ra ở tương lai: will stay.",
+      "contrast_vi": "Would stayed sai dạng; staying thiếu trợ động từ hữu hạn.",
+      "tip_vi": "Loại 1: if + hiện tại đơn, will + nguyên mẫu. Loại 2: if + quá khứ đơn, would + nguyên mẫu, diễn tả giả định khó có thật ở hiện tại."
+    },
+    {
+      "id": "grammar-conditionals-choose-2",
+      "topic_id": "conditionals",
+      "kind": "choose",
+      "level": 3,
+      "prompt": "If I had more time, I ___ another language.",
+      "choices": [
+        "would learn",
+        "will learned",
+        "would learning"
+      ],
+      "tokens": [],
+      "answers": [
+        "would learn"
+      ],
+      "explanation_vi": "If I had... giả định hiện tại, dùng would learn.",
+      "contrast_vi": "Sau would cần nguyên mẫu, không dùng learning.",
+      "tip_vi": "Loại 1: if + hiện tại đơn, will + nguyên mẫu. Loại 2: if + quá khứ đơn, would + nguyên mẫu, diễn tả giả định khó có thật ở hiện tại."
+    },
+    {
+      "id": "grammar-conditionals-choose-3",
+      "topic_id": "conditionals",
+      "kind": "choose",
+      "level": 3,
+      "prompt": "If she ___ early, she will catch the bus.",
+      "choices": [
+        "leaves",
+        "will leaves",
+        "leaving"
+      ],
+      "tokens": [],
+      "answers": [
+        "leaves"
+      ],
+      "explanation_vi": "Mệnh đề if loại 1 dùng hiện tại đơn leaves.",
+      "contrast_vi": "Không dùng will leaves; leaving chưa tạo mệnh đề hoàn chỉnh.",
+      "tip_vi": "Loại 1: if + hiện tại đơn, will + nguyên mẫu. Loại 2: if + quá khứ đơn, would + nguyên mẫu, diễn tả giả định khó có thật ở hiện tại."
+    },
+    {
+      "id": "grammar-conditionals-build-1",
+      "topic_id": "conditionals",
+      "kind": "build",
+      "level": 3,
+      "prompt": "Xếp câu bắt đầu bằng “If you practise regularly,”.",
+      "choices": [],
+      "tokens": [
+        "If you practise regularly,",
+        "you",
+        "will improve."
+      ],
+      "answers": [
+        "If you practise regularly, you will improve."
+      ],
+      "explanation_vi": "If + hiện tại đơn, kết quả tương lai will improve.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Loại 1: if + hiện tại đơn, will + nguyên mẫu. Loại 2: if + quá khứ đơn, would + nguyên mẫu, diễn tả giả định khó có thật ở hiện tại."
+    },
+    {
+      "id": "grammar-conditionals-build-2",
+      "topic_id": "conditionals",
+      "kind": "build",
+      "level": 3,
+      "prompt": "Xếp câu bắt đầu bằng “If I had a car,”.",
+      "choices": [],
+      "tokens": [
+        "If I had a car,",
+        "I",
+        "would drive",
+        "to work."
+      ],
+      "answers": [
+        "If I had a car, I would drive to work."
+      ],
+      "explanation_vi": "Giả định hiện tại dùng had và would drive.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Loại 1: if + hiện tại đơn, will + nguyên mẫu. Loại 2: if + quá khứ đơn, would + nguyên mẫu, diễn tả giả định khó có thật ở hiện tại."
+    },
+    {
+      "id": "grammar-conditionals-build-3",
+      "topic_id": "conditionals",
+      "kind": "build",
+      "level": 3,
+      "prompt": "Xếp câu bắt đầu bằng “We”.",
+      "choices": [],
+      "tokens": [
+        "We",
+        "will start",
+        "if everyone is ready."
+      ],
+      "answers": [
+        "We will start if everyone is ready."
+      ],
+      "explanation_vi": "Mệnh đề if có is, không dùng will be cho mẫu loại 1 này.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Loại 1: if + hiện tại đơn, will + nguyên mẫu. Loại 2: if + quá khứ đơn, would + nguyên mẫu, diễn tả giả định khó có thật ở hiện tại."
+    },
+    {
+      "id": "grammar-conditionals-fix-1",
+      "topic_id": "conditionals",
+      "kind": "fix",
+      "level": 3,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: If he will study, he will pass.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "If he studies, he will pass."
+      ],
+      "explanation_vi": "Mệnh đề if loại 1 dùng studies, không dùng will study.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Loại 1: if + hiện tại đơn, will + nguyên mẫu. Loại 2: if + quá khứ đơn, would + nguyên mẫu, diễn tả giả định khó có thật ở hiện tại."
+    },
+    {
+      "id": "grammar-conditionals-fix-2",
+      "topic_id": "conditionals",
+      "kind": "fix",
+      "level": 3,
+      "prompt": "Giữ nguyên mệnh đề giả định “If I knew the answer” và sửa phần còn lại: If I knew the answer, I will tell you.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "If I knew the answer, I would tell you."
+      ],
+      "explanation_vi": "If knew nêu giả định hiện tại; kết quả dùng would tell.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Loại 1: if + hiện tại đơn, will + nguyên mẫu. Loại 2: if + quá khứ đơn, would + nguyên mẫu, diễn tả giả định khó có thật ở hiện tại."
+    },
+    {
+      "id": "grammar-conditionals-fix-3",
+      "topic_id": "conditionals",
+      "kind": "fix",
+      "level": 3,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: If she arrives early, she will gets a seat.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "If she arrives early, she will get a seat."
+      ],
+      "explanation_vi": "Sau will dùng get nguyên mẫu.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Loại 1: if + hiện tại đơn, will + nguyên mẫu. Loại 2: if + quá khứ đơn, would + nguyên mẫu, diễn tả giả định khó có thật ở hiện tại."
+    },
+    {
+      "id": "grammar-relatives-choose-1",
+      "topic_id": "relatives",
+      "kind": "choose",
+      "level": 3,
+      "prompt": "The woman ___ called you is my teacher.",
+      "choices": [
+        "who",
+        "which",
+        "whose"
+      ],
+      "tokens": [],
+      "answers": [
+        "who"
+      ],
+      "explanation_vi": "Who thay cho the woman và làm chủ ngữ của called.",
+      "contrast_vi": "Which thường chỉ vật; whose cần đi với danh từ sở hữu phía sau.",
+      "tip_vi": "Who chỉ người; which chỉ vật; whose chỉ sở hữu. Mệnh đề quan hệ bổ nghĩa cho danh từ và cần động từ phù hợp với đối tượng được thay thế."
+    },
+    {
+      "id": "grammar-relatives-choose-2",
+      "topic_id": "relatives",
+      "kind": "choose",
+      "level": 3,
+      "prompt": "This is the book ___ I recommended.",
+      "choices": [
+        "which",
+        "who",
+        "whose"
+      ],
+      "tokens": [],
+      "answers": [
+        "which"
+      ],
+      "explanation_vi": "Which chỉ the book.",
+      "contrast_vi": "Who chỉ người; whose nêu sở hữu, không khớp cấu trúc ở đây.",
+      "tip_vi": "Who chỉ người; which chỉ vật; whose chỉ sở hữu. Mệnh đề quan hệ bổ nghĩa cho danh từ và cần động từ phù hợp với đối tượng được thay thế."
+    },
+    {
+      "id": "grammar-relatives-choose-3",
+      "topic_id": "relatives",
+      "kind": "choose",
+      "level": 3,
+      "prompt": "The student ___ laptop was stolen reported it.",
+      "choices": [
+        "whose",
+        "who",
+        "which"
+      ],
+      "tokens": [],
+      "answers": [
+        "whose"
+      ],
+      "explanation_vi": "Whose laptop nghĩa là chiếc laptop của người học đó.",
+      "contrast_vi": "Who/which không biểu đạt quan hệ sở hữu trước laptop.",
+      "tip_vi": "Who chỉ người; which chỉ vật; whose chỉ sở hữu. Mệnh đề quan hệ bổ nghĩa cho danh từ và cần động từ phù hợp với đối tượng được thay thế."
+    },
+    {
+      "id": "grammar-relatives-build-1",
+      "topic_id": "relatives",
+      "kind": "build",
+      "level": 3,
+      "prompt": "Xếp câu bắt đầu bằng “The engineer”.",
+      "choices": [],
+      "tokens": [
+        "The engineer",
+        "who works here",
+        "is",
+        "very helpful."
+      ],
+      "answers": [
+        "The engineer who works here is very helpful."
+      ],
+      "explanation_vi": "Who works here bổ nghĩa cho engineer số ít.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Who chỉ người; which chỉ vật; whose chỉ sở hữu. Mệnh đề quan hệ bổ nghĩa cho danh từ và cần động từ phù hợp với đối tượng được thay thế."
+    },
+    {
+      "id": "grammar-relatives-build-2",
+      "topic_id": "relatives",
+      "kind": "build",
+      "level": 3,
+      "prompt": "Xếp câu bắt đầu bằng “I”.",
+      "choices": [],
+      "tokens": [
+        "I",
+        "found",
+        "the file",
+        "which you sent."
+      ],
+      "answers": [
+        "I found the file which you sent."
+      ],
+      "explanation_vi": "Which you sent bổ nghĩa cho file.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Who chỉ người; which chỉ vật; whose chỉ sở hữu. Mệnh đề quan hệ bổ nghĩa cho danh từ và cần động từ phù hợp với đối tượng được thay thế."
+    },
+    {
+      "id": "grammar-relatives-build-3",
+      "topic_id": "relatives",
+      "kind": "build",
+      "level": 3,
+      "prompt": "Xếp câu bắt đầu bằng “The woman”.",
+      "choices": [],
+      "tokens": [
+        "The woman",
+        "whose bag is missing",
+        "is",
+        "at reception."
+      ],
+      "answers": [
+        "The woman whose bag is missing is at reception."
+      ],
+      "explanation_vi": "Whose bag diễn tả quan hệ sở hữu với the woman.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Who chỉ người; which chỉ vật; whose chỉ sở hữu. Mệnh đề quan hệ bổ nghĩa cho danh từ và cần động từ phù hợp với đối tượng được thay thế."
+    },
+    {
+      "id": "grammar-relatives-fix-1",
+      "topic_id": "relatives",
+      "kind": "fix",
+      "level": 3,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: The man which lives next door is a doctor.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "The man who lives next door is a doctor."
+      ],
+      "explanation_vi": "Dùng who cho người trong mệnh đề quan hệ này.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Who chỉ người; which chỉ vật; whose chỉ sở hữu. Mệnh đề quan hệ bổ nghĩa cho danh từ và cần động từ phù hợp với đối tượng được thay thế."
+    },
+    {
+      "id": "grammar-relatives-fix-2",
+      "topic_id": "relatives",
+      "kind": "fix",
+      "level": 3,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: The people who works here are friendly.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "The people who work here are friendly."
+      ],
+      "explanation_vi": "Who thay people số nhiều nên dùng work.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Who chỉ người; which chỉ vật; whose chỉ sở hữu. Mệnh đề quan hệ bổ nghĩa cho danh từ và cần động từ phù hợp với đối tượng được thay thế."
+    },
+    {
+      "id": "grammar-relatives-fix-3",
+      "topic_id": "relatives",
+      "kind": "fix",
+      "level": 3,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: The girl who bicycle is red is my sister.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "The girl whose bicycle is red is my sister."
+      ],
+      "explanation_vi": "Quan hệ sở hữu cần whose bicycle.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Who chỉ người; which chỉ vật; whose chỉ sở hữu. Mệnh đề quan hệ bổ nghĩa cho danh từ và cần động từ phù hợp với đối tượng được thay thế."
+    },
+    {
+      "id": "grammar-connectors-choose-1",
+      "topic_id": "connectors",
+      "kind": "choose",
+      "level": 3,
+      "prompt": "We stayed inside because ___ raining.",
+      "choices": [
+        "it was",
+        "of it was",
+        "the rain was it"
+      ],
+      "tokens": [],
+      "answers": [
+        "it was"
+      ],
+      "explanation_vi": "Because cần mệnh đề có chủ ngữ và động từ: it was raining.",
+      "contrast_vi": "Because of cần cụm danh từ; các lựa chọn còn lại không tạo cấu trúc đúng.",
+      "tip_vi": "Because + mệnh đề; because of/despite + danh từ hoặc V-ing. Although và but không cùng nối một cặp mệnh đề trong mẫu đang luyện."
+    },
+    {
+      "id": "grammar-connectors-choose-2",
+      "topic_id": "connectors",
+      "kind": "choose",
+      "level": 3,
+      "prompt": "___ the heavy rain, the match continued.",
+      "choices": [
+        "Despite",
+        "Although",
+        "Because"
+      ],
+      "tokens": [],
+      "answers": [
+        "Despite"
+      ],
+      "explanation_vi": "Despite đi với cụm danh từ the heavy rain và diễn tả tương phản.",
+      "contrast_vi": "Although cần mệnh đề; Because cũng cần mệnh đề và không diễn tả tương phản này.",
+      "tip_vi": "Because + mệnh đề; because of/despite + danh từ hoặc V-ing. Although và but không cùng nối một cặp mệnh đề trong mẫu đang luyện."
+    },
+    {
+      "id": "grammar-connectors-choose-3",
+      "topic_id": "connectors",
+      "kind": "choose",
+      "level": 3,
+      "prompt": "She was tired, ___ she finished the task.",
+      "choices": [
+        "but",
+        "because of",
+        "although but"
+      ],
+      "tokens": [],
+      "answers": [
+        "but"
+      ],
+      "explanation_vi": "But nối hai mệnh đề tương phản.",
+      "contrast_vi": "Because of cần cụm danh từ; although but đánh dấu tương phản hai lần.",
+      "tip_vi": "Because + mệnh đề; because of/despite + danh từ hoặc V-ing. Although và but không cùng nối một cặp mệnh đề trong mẫu đang luyện."
+    },
+    {
+      "id": "grammar-connectors-build-1",
+      "topic_id": "connectors",
+      "kind": "build",
+      "level": 3,
+      "prompt": "Xếp câu bắt đầu bằng “Although it was late,”.",
+      "choices": [],
+      "tokens": [
+        "Although it was late,",
+        "we",
+        "continued",
+        "working."
+      ],
+      "answers": [
+        "Although it was late, we continued working."
+      ],
+      "explanation_vi": "Although nối mệnh đề nhượng bộ, không cần thêm but.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Because + mệnh đề; because of/despite + danh từ hoặc V-ing. Although và but không cùng nối một cặp mệnh đề trong mẫu đang luyện."
+    },
+    {
+      "id": "grammar-connectors-build-2",
+      "topic_id": "connectors",
+      "kind": "build",
+      "level": 3,
+      "prompt": "Xếp câu bắt đầu bằng “The flight”.",
+      "choices": [],
+      "tokens": [
+        "The flight",
+        "was delayed",
+        "because of the fog."
+      ],
+      "answers": [
+        "The flight was delayed because of the fog."
+      ],
+      "explanation_vi": "Because of đi với cụm danh từ the fog.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Because + mệnh đề; because of/despite + danh từ hoặc V-ing. Although và but không cùng nối một cặp mệnh đề trong mẫu đang luyện."
+    },
+    {
+      "id": "grammar-connectors-build-3",
+      "topic_id": "connectors",
+      "kind": "build",
+      "level": 3,
+      "prompt": "Xếp câu bắt đầu bằng “She”.",
+      "choices": [],
+      "tokens": [
+        "She",
+        "finished the report",
+        "before she left."
+      ],
+      "answers": [
+        "She finished the report before she left."
+      ],
+      "explanation_vi": "Before nối mệnh đề thời gian có chủ ngữ và động từ.",
+      "contrast_vi": "Đọc cả câu sau khi xếp: kiểm tra chủ ngữ, dạng động từ và vị trí cụm bổ nghĩa.",
+      "tip_vi": "Because + mệnh đề; because of/despite + danh từ hoặc V-ing. Although và but không cùng nối một cặp mệnh đề trong mẫu đang luyện."
+    },
+    {
+      "id": "grammar-connectors-fix-1",
+      "topic_id": "connectors",
+      "kind": "fix",
+      "level": 3,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: Although it was raining, but we went out.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "Although it was raining, we went out.",
+        "It was raining, but we went out."
+      ],
+      "explanation_vi": "Đã dùng although thì bỏ but trong mẫu câu này.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Because + mệnh đề; because of/despite + danh từ hoặc V-ing. Although và but không cùng nối một cặp mệnh đề trong mẫu đang luyện."
+    },
+    {
+      "id": "grammar-connectors-fix-2",
+      "topic_id": "connectors",
+      "kind": "fix",
+      "level": 3,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: We were late because of the bus broke down.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "We were late because the bus broke down."
+      ],
+      "explanation_vi": "Sau because là mệnh đề; bỏ of.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Because + mệnh đề; because of/despite + danh từ hoặc V-ing. Although và but không cùng nối một cặp mệnh đề trong mẫu đang luyện."
+    },
+    {
+      "id": "grammar-connectors-fix-3",
+      "topic_id": "connectors",
+      "kind": "fix",
+      "level": 3,
+      "prompt": "Sửa lỗi thuộc chủ điểm đang luyện và viết lại cả câu: Despite she was tired, she kept working.",
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "Although she was tired, she kept working.",
+        "Despite being tired, she kept working."
+      ],
+      "explanation_vi": "She was tired là mệnh đề, dùng Although; Despite cần danh từ/V-ing.",
+      "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
+      "tip_vi": "Because + mệnh đề; because of/despite + danh từ hoặc V-ing. Although và but không cùng nối một cặp mệnh đề trong mẫu đang luyện."
+    }
+  ],
+  "_provenance": {
+    "type": "original_authored",
+    "date": "2026-12-22",
+    "notes_vi": "14 chủ điểm, mỗi chủ điểm 3 câu chọn, 3 câu xếp và 3 câu sửa. Phản hồi tương phản, luyện lại lỗi, lịch ôn. Không quy đổi điểm thi."
+  }
+}

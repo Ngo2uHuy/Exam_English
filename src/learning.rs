@@ -170,7 +170,7 @@ async fn errors(
     CurrentUser(u): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
-    let mut st=c.prepare("SELECT item_id,question_id,stage,due_at,wrong_count FROM error_log WHERE user_id=?1 AND resolved=0 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam=(SELECT exam FROM profiles WHERE user_id=?1)) ORDER BY due_at LIMIT 100")?;
+    let mut st=c.prepare("SELECT item_id,question_id,stage,due_at,wrong_count FROM error_log WHERE user_id=?1 AND resolved=0 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND (exam=(SELECT exam FROM profiles WHERE user_id=?1) OR exam='foundation')) ORDER BY due_at LIMIT 100")?;
     let rows=st.query_map([u],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"question_id":r.get::<_,String>(1)?,"stage":r.get::<_,i64>(2)?,"due_at":r.get::<_,String>(3)?,"wrong_count":r.get::<_,i64>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
     Ok(Json(
         json!({"errors":rows.into_iter().map(|mut v|{v["item"]=s.library.item(v["item_id"].as_str().unwrap_or("")).map(content::item_public).unwrap_or(Value::Null);v["due"]=json!(v["due_at"].as_str().unwrap_or("")<=db::today().as_str());v}).collect::<Vec<_>>()}),
@@ -536,7 +536,7 @@ async fn dashboard(
         })
         .count();
     let errors: i64 = c.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam=(SELECT exam FROM profiles WHERE user_id=?1))",
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND (exam=(SELECT exam FROM profiles WHERE user_id=?1) OR exam='foundation'))",
         params![u, db::today()],
         |r| r.get(0),
     )?;
@@ -573,8 +573,13 @@ async fn dashboard(
         .collect::<Result<Vec<_>, _>>()?;
     let mut st = c.prepare("SELECT item_id,mode,seconds,words,finished_at FROM study_sessions WHERE user_id=?1 AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 20")?;
     let study = st.query_map([u],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"mode":r.get::<_,String>(1)?,"seconds":r.get::<_,i64>(2)?,"words":r.get::<_,i64>(3)?,"finished_at":r.get::<_,String>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
+    let courses = c.query_row(
+        "SELECT COUNT(*),COALESCE(SUM(due_at<=?2),0) FROM course_cards WHERE user_id=?1",
+        params![u, chrono::Utc::now().timestamp()],
+        |r| Ok(json!({"learned":r.get::<_,i64>(0)?,"due":r.get::<_,i64>(1)?})),
+    )?;
     Ok(Json(
-        json!({"profile":profile,"overall_estimate":overall,"estimate_scales":{"listening":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","reading":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","writing":"0–9 text proxy; không phải TOEIC0–200 hoặc band giám khảo","speaking":"0–9 text proxy; thiếu đo phát âm, không phải band Speaking đầy đủ"},"overall_note_vi":"IELTS overall tham khảo kết hợp L/R và hai text proxy W/S; chưa đo phát âm, không thay thế chấm thi.","estimated":true,"streak":streak,"activity":activity,"weak_tags":weak,"srs_due":srs,"errors_due":errors,"plan":plan,"reflections":reflections,"error_profile":error_profile,"dictation_errors":dictation_errors,"study":study}),
+        json!({"profile":profile,"overall_estimate":overall,"estimate_scales":{"listening":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","reading":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","writing":"0–9 text proxy; không phải TOEIC0–200 hoặc band giám khảo","speaking":"0–9 text proxy; thiếu đo phát âm, không phải band Speaking đầy đủ"},"overall_note_vi":"IELTS overall tham khảo kết hợp L/R và hai text proxy W/S; chưa đo phát âm, không thay thế chấm thi.","estimated":true,"streak":streak,"activity":activity,"weak_tags":weak,"srs_due":srs,"errors_due":errors,"plan":plan,"reflections":reflections,"error_profile":error_profile,"dictation_errors":dictation_errors,"study":study,"courses":courses}),
     ))
 }
 #[derive(Deserialize)]
@@ -624,7 +629,8 @@ async fn study_materials(
         .items
         .iter()
         .filter(|it| {
-            (it.exam == q.exam || it.id.starts_with("extensive-"))
+            !it.foundation
+                && (it.exam == q.exam || it.id.starts_with("extensive-"))
                 && it.skill == q.skill
                 && q.level.is_none_or(|level| it.level <= level)
                 && (!it.passages.is_empty() || !it.audio_script.is_empty())

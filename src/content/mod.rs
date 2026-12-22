@@ -15,10 +15,19 @@ pub struct Library {
     pub words: Vec<Word>,
     pub lessons: Vec<Lesson>,
     pub resources: Vec<Resource>,
+    pub courses: Vec<crate::courses::Course>,
+    pub course_lessons: Vec<crate::courses::CourseLesson>,
+    pub course_words: Vec<crate::courses::CourseWord>,
+    pub topic_domains: Vec<crate::topics::Domain>,
+    pub topics: Vec<crate::topics::Topic>,
+    pub topic_links: Vec<crate::topics::Link>,
+    pub grammar_topics: Vec<crate::grammar::Topic>,
+    pub grammar_exercises: Vec<crate::grammar::Exercise>,
     item_idx: HashMap<String, usize>,
     task_idx: HashMap<String, usize>,
     word_idx: HashMap<String, usize>,
     lesson_idx: HashMap<String, usize>,
+    course_word_idx: HashMap<String, usize>,
 }
 
 #[derive(Default, Debug)]
@@ -40,6 +49,9 @@ impl Library {
             .get(&word.to_lowercase())
             .map(|&i| &self.words[i])
     }
+    pub fn course_word(&self, id: &str) -> Option<&crate::courses::CourseWord> {
+        self.course_word_idx.get(id).map(|&i| &self.course_words[i])
+    }
 
     pub fn items_in(
         &self,
@@ -48,7 +60,8 @@ impl Library {
         section: Option<&str>,
     ) -> impl Iterator<Item = &Item> {
         self.items.iter().filter(move |it| {
-            it.exam == exam
+            !it.foundation
+                && it.exam == exam
                 && skill.is_none_or(|s| it.skill == s)
                 && section.is_none_or(|s| it.section == s)
         })
@@ -105,7 +118,21 @@ impl Library {
                 continue;
             };
             let mut matched = false;
-            for key in ["items", "tasks", "words", "lessons", "resources"] {
+            for key in [
+                "items",
+                "tasks",
+                "words",
+                "lessons",
+                "resources",
+                "courses",
+                "course_lessons",
+                "course_words",
+                "topic_domains",
+                "topics",
+                "topic_links",
+                "grammar_topics",
+                "grammar_exercises",
+            ] {
                 if let Some(value) = obj.get(key) {
                     matched = true;
                     if !value.is_array() {
@@ -132,12 +159,45 @@ impl Library {
                 matched = true;
                 parse_each(&name, arr, &mut lib.lessons, &mut rep);
             }
+            if let Some(arr) = obj.get("courses").and_then(Value::as_array) {
+                parse_each(&name, arr, &mut lib.courses, &mut rep);
+            }
+            if let Some(arr) = obj.get("course_lessons").and_then(Value::as_array) {
+                parse_each(&name, arr, &mut lib.course_lessons, &mut rep);
+            }
+            if let Some(arr) = obj.get("course_words").and_then(Value::as_array) {
+                parse_each(&name, arr, &mut lib.course_words, &mut rep);
+            }
+            if let Some(arr) = obj.get("topic_domains").and_then(Value::as_array) {
+                parse_each(&name, arr, &mut lib.topic_domains, &mut rep);
+            }
+            if let Some(arr) = obj.get("topics").and_then(Value::as_array) {
+                parse_each(&name, arr, &mut lib.topics, &mut rep);
+            }
+            if let Some(arr) = obj.get("topic_links").and_then(Value::as_array) {
+                parse_each(&name, arr, &mut lib.topic_links, &mut rep);
+            }
+            if let Some(arr) = obj.get("grammar_topics").and_then(Value::as_array) {
+                parse_each(&name, arr, &mut lib.grammar_topics, &mut rep);
+            }
+            if let Some(arr) = obj.get("grammar_exercises").and_then(Value::as_array) {
+                parse_each(&name, arr, &mut lib.grammar_exercises, &mut rep);
+            }
             if !matched {
                 rep.errors
                     .push(format!("{name}: cần khoá items/tasks/words/lessons"));
             }
         }
         lib.validate_and_index(&mut rep);
+        crate::courses::validate(&lib, &mut rep.errors);
+        lib.course_word_idx = lib
+            .course_words
+            .iter()
+            .enumerate()
+            .map(|(i, w)| (w.id.clone(), i))
+            .collect();
+        crate::topics::validate(&lib, &mut rep.errors);
+        crate::grammar::validate(&lib, &mut rep.errors);
         for (id, image) in lib
             .items
             .iter()
@@ -184,7 +244,7 @@ impl Library {
                 || !ids.insert(r.id.clone())
                 || !urls.insert(r.url.trim_end_matches('/').to_string())
                 || !["practice", "mock", "lesson", "reference", "reader"].contains(&r.kind.as_str())
-                || !["free", "free_registration"].contains(&r.access.as_str())
+                || !["free", "free_registration", "free_limited"].contains(&r.access.as_str())
                 || r.verified_at
                     .as_ref()
                     .is_some_and(|d| chrono::NaiveDate::parse_from_str(d, "%Y-%m-%d").is_err())
@@ -221,7 +281,12 @@ impl Library {
             if !(1..=5).contains(&t.level) {
                 errs.push("level phải 1..5".to_string());
             }
-            if section_info(t.exam, t.skill, &t.section).is_none() {
+            if t.foundation && t.section != "topic" {
+                errs.push("task nền tảng phải dùng section topic".into());
+            }
+            if section_info(t.exam, t.skill, &t.section).is_none()
+                && !(t.foundation && t.section == "topic")
+            {
                 errs.push(format!("section '{}' không hợp lệ", t.section));
             }
             if t.prompt.trim().is_empty() {
@@ -359,13 +424,18 @@ fn squash(s: &str) -> String {
 /// Hard errors make the item unusable; soft issues go to warnings.
 fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
     let mut e = Vec::new();
+    if it.foundation && (it.section != "topic" || it.test_id.is_some()) {
+        e.push("item nền tảng phải dùng section topic, không có test_id".into());
+    }
     if it.id.trim().is_empty() {
         e.push("id rỗng".into());
     }
     if !(1..=5).contains(&it.level) {
         e.push("level phải 1..5".into());
     }
-    if section_info(it.exam, it.skill, &it.section).is_none() {
+    if section_info(it.exam, it.skill, &it.section).is_none()
+        && !(it.foundation && it.section == "topic" && it.test_id.is_none())
+    {
         e.push(format!(
             "section '{}' không hợp lệ cho {}/{}",
             it.section,
@@ -375,6 +445,18 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
     }
     if it.questions.is_empty() {
         e.push("không có câu hỏi".into());
+    }
+    if let Some(name) = &it.audio_file
+        && (name.len() > 120
+            || name.starts_with('.')
+            || !name.ends_with(".mp3")
+            || !name
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"-_.".contains(&b)))
+    {
+        e.push(
+            "audio_file phải là basename MP3, tối đa 120 ký tự ASCII, không chứa đường dẫn".into(),
+        );
     }
     match it.skill {
         Skill::Listening => {
@@ -685,6 +767,33 @@ mod tests {
         let mut report = LoadReport::default();
         assert!(validate_item(&item, &mut report).is_empty());
         assert!(!report.warnings.iter().any(|w| w.contains("evidence")));
+    }
+
+    #[test]
+    fn optional_audio_metadata_accepts_old_content_and_rejects_paths() {
+        let value: Value =
+            serde_json::from_str(include_str!("../../tests/fixtures/library/reading.json"))
+                .unwrap();
+        let mut item: Item = serde_json::from_value(value["items"][0].clone()).unwrap();
+        assert!(item.audio_file.is_none());
+        item.audio_file = Some("lesson-01_en-US.mp3".into());
+        assert!(validate_item(&item, &mut LoadReport::default()).is_empty());
+        for invalid in [
+            "../lesson.mp3",
+            "C:\\lesson.mp3",
+            "https://example.com/a.mp3",
+            ".hidden.mp3",
+            "lesson.wav",
+            "",
+        ] {
+            item.audio_file = Some(invalid.into());
+            assert!(
+                validate_item(&item, &mut LoadReport::default())
+                    .iter()
+                    .any(|e| e.contains("audio_file")),
+                "{invalid}"
+            );
+        }
     }
 
     #[test]

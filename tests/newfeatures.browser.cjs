@@ -31,6 +31,48 @@ async function screenshot(page,name) {
 }
 async function checkSelfReview(page) { for (const box of await page.locator('form input[type=checkbox]').all()) await box.check(); }
 
+test('website library filters the forty resources and opens source links safely',async () => {
+  const s=await session(),p=s.page;
+  try {
+    await p.getByRole('button',{name:'Tài liệu web',exact:true}).click();
+    await p.getByText('40 mục · 10 website',{exact:true}).waitFor();
+    await p.getByLabel('Nguồn tài liệu',{exact:true}).selectOption('IELTS Liz');
+    await p.getByLabel('Kỹ năng tài liệu',{exact:true}).selectOption('writing');
+    await p.getByText('2 tài liệu phù hợp',{exact:true}).waitFor();
+    await p.getByLabel('Tìm tài liệu',{exact:true}).fill('Task 2');
+    await p.getByText('1 tài liệu phù hợp',{exact:true}).waitFor();
+    const link=p.getByRole('link',{name:'Mở nguồn ↗',exact:true});
+    assert.equal(await link.getAttribute('href'),'https://ieltsliz.com/ielts-writing-task-2/');
+    assert.equal(await link.getAttribute('target'),'_blank');
+    assert.match(await link.getAttribute('rel'),/noreferrer/);
+    await p.getByText('Quyền sử dụng',{exact:true}).click();
+    await p.getByText(/Bài học, bài mẫu thuộc IELTS Liz/).waitFor();
+    await screenshot(p,'website-materials');
+  } finally { await s.close(); }
+});
+
+test('real picture and Task1 chart images load and Task1 keeps its source data',async () => {
+  const s=await session(),p=s.page;
+  try {
+    await p.getByRole('button',{name:'Luyện Viết',exact:true}).click();
+    await p.locator('section.card').filter({has:p.locator('small').filter({hasText:/^w_picture$/})}).first().getByRole('button',{name:'Mở đề'}).click();
+    const image=p.locator('img.task-image');
+    await image.waitFor();
+    await p.waitForFunction(()=>document.querySelector('img.task-image')?.naturalWidth>0);
+    assert.match(await image.getAttribute('src'),/^\/api\/assets\/toeic-p1-/);
+    await api.request('/profile','PUT',{exam:'ielts',target:7,daily_minutes:45});
+    await p.reload();
+    await p.getByRole('button',{name:'Luyện Viết',exact:true}).click();
+    await p.locator('section.card').filter({has:p.locator('small').filter({hasText:/^task1_academic$/})}).first().getByRole('button',{name:'Mở đề'}).click();
+    await p.waitForFunction(()=>document.querySelector('img.task-image')?.naturalWidth>0);
+    await p.locator('pre').filter({hasText:'Norland'}).waitFor();
+    await screenshot(p,'ielts-task1-chart');
+  } finally {
+    await api.request('/profile','PUT',{exam:'toeic',target:750,daily_minutes:45});
+    await s.close();
+  }
+});
+
 test('reading study saves real time, custom phrase persists, dashboard renders progress and reflection advice',async () => {
   const s=await session(),p=s.page;
   try {
@@ -72,6 +114,8 @@ test('writing model and scaffold feed an independent draft, then revision compar
     await p.getByRole('button',{name:'Học theo mẫu trước khi viết'}).click();
     await p.locator('summary').filter({hasText:'Phân tích bài mẫu'}).first().click();
     await p.locator('.model-part').first().waitFor();
+    const questions = p.locator('.model-part').filter({has:p.locator('p').filter({hasText:/First, how long/})}).first();
+    assert.equal(await questions.locator('strong').textContent(),'Câu hỏi cần làm rõ');
     await p.getByText('Điền khung trước khi viết độc lập',{exact:true}).click();
     await p.getByLabel('Lời chào và mục đích',{exact:true}).fill('Dear team, thank you for contacting me.');
     await p.getByRole('button',{name:'Chuyển khung thành dàn ý'}).click();
@@ -98,6 +142,7 @@ test('speaking manual transcript preserves self-review and repeated-topic fluenc
   try {
     await p.getByRole('button',{name:'Luyện Nói',exact:true}).click();
     const card=p.locator('section.card').filter({has:p.locator('small').filter({hasText:/^s_read_aloud$/})}).first();
+    const title=await card.getByRole('heading').textContent();
     await card.getByRole('button',{name:'Mở đề'}).click();
     const text='Our office will open at nine tomorrow. Please bring the completed report and meet your colleagues in the main conference room.';
     await p.getByLabel('Transcript có thể chỉnh sửa',{exact:true}).fill(text);
@@ -113,7 +158,7 @@ test('speaking manual transcript preserves self-review and repeated-topic fluenc
     await p.getByRole('button',{name:'Nộp & nhận phản hồi offline'}).click();
     await p.getByRole('heading',{name:'Phản hồi bài làm',exact:true}).waitFor();
     await p.getByRole('button',{name:'Luyện Nói',exact:true}).click();
-    await p.getByRole('heading',{name:/Cùng chủ đề .* · tốc độ/}).waitFor();
+    await p.getByRole('heading',{name:`Cùng chủ đề ${title} · tốc độ`,exact:true}).waitFor();
     await p.getByRole('heading',{name:'Từ đệm trong các lượt (không đo khoảng dừng)'}).waitFor();
     await screenshot(p,'speaking-progress');
   } finally { await s.close(); }

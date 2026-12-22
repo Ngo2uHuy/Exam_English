@@ -1,0 +1,212 @@
+{
+  "courses": [
+    {
+      "id": "cmvj5wlpz0000cpycv68ckhqr",
+      "slug": "tu-vung-nen-tang",
+      "title": "Từ vựng nền tảng",
+      "goal": "Củng cố nền tảng tiếng Anh",
+      "description": "Từ vựng thiết yếu hằng ngày",
+      "order": 0
+    },
+    {
+      "id": "mochi-course-1",
+      "slug": "mochi-1",
+      "title": "1000 TỪ CƠ BẢN",
+      "goal": "Củng cố nền tảng tiếng Anh",
+      "description": "Từ vựng nền tảng",
+      "order": 0
+    },
+    {
+      "id": "cmvj5wlrq0019cpyc4wm2e35z",
+      "slug": "ielts-khoi-dong",
+      "title": "IELTS khởi động",
+      "goal": "Làm quen từ vựng học thuật",
+      "description": "Từ vựng chủ đề IELTS",
+      "order": 1
+    },
+    {
+      "id": "mochi-course-6",
+      "slug": "mochi-6",
+      "title": "IELTS CƠ BẢN",
+      "goal": "Ôn IELTS 6.5 Reading & Listening",
+      "description": "Hơn 1200 từ IELTS",
+      "order": 1
+    },
+    {
+      "id": "cmvj5wltb002icpycg6k7f5lz",
+      "slug": "cum-tu-thong-dung",
+      "title": "Cụm từ thông dụng",
+      "goal": "Nói tự nhiên hơn",
+      "description": "Collocations & phrasal verbs",
+      "order": 2
+    },
+    {
+      "id": "mochi-course-12",
+      "slug": "mochi-12",
+      "title": "CỤM TỪ IELTS CƠ BẢN",
+      "goal": "Ôn IELTS 6.5 Writing & Speaking",
+      "description": "400 cụm từ thông dụng",
+      "order": 2
+    },
+    {
+      "id": "mochi-course-13",
+      "slug": "mochi-13",
+      "title": "IELTS NÂNG CAO",
+      "goal": "Ôn IELTS 7.5 các kĩ năng",
+      "description": "Hơn 500 từ IELTS",
+      "order": 3
+    },
+    {
+      "id": "mochi-course-10",
+      "slug": "mochi-10",
+      "title": "NEW TOEIC",
+      "goal": "Ôn TOEIC 750 Reading & Listening",
+      "description": "Hơn 1000 từ TOEIC",
+      "order": 4
+    },
+    {
+      "id": "mochi-course-15",
+      "slug": "mochi-15",
+      "title": "PHRASAL VERB & IDIOM",
+      "goal": "Tăng khả năng vận dụng tiếng Anh",
+      "description": "1400 Phrasal Verbs & Idioms thông dụng theo chủ đề",
+      "order": 5
+    },
+    {
+      "id": "mochi-course-22",
+      "slug": "mochi-22",
+      "title": "CỤM TỪ ÔN THI THPT QG",
+      "goal": "Nắm vững các cụm từ tiếng Anh cho kì thi THPT QG",
+      "description": "200 cụm từ ôn thi THPT QG",
+      "order": 6
+    },
+    {
+      "id": "mochi-course-11",
+      "slug": "mochi-11",
+      "title": "TIẾNG ANH 12 MỚI",
+      "goal": "Nắm từ vựng tiếng Anh 12",
+      "description": "Gần 300 từ theo SGK Tiếng Anh thí điểm 12",
+      "order": 7
+    },
+    {
+      "id": "mochi-course-14",
+      "slug": "mochi-14",
+      "title": "TIẾNG ANH 11 MỚI",
+      "goal": "Nắm từ vựng tiếng Anh 11",
+      "description": "Hơn 300 từ theo SGK Tiếng Anh thí điểm 11",
+      "order": 8
+    },
+    {
+      "id": "mochi-course-16",
+      "slug": "mochi-16",
+      "title": "TIẾNG ANH 10 MỚI",
+      "goal": "Nắm từ vựng tiếng Anh 10",
+      "description": "Hơn 300 từ theo SGK Tiếng Anh thí điểm 10",
+      "order": 9
+    },
+    {
+      "id": "mochi-course-7",
+      "slug": "mochi-7",
+      "title": "TIẾNG ANH LỚP 12",
+      "goal": "Nắm từ vựng tiếng Anh 12",
+      "description": "Hơn 200 từ theo SGK Tiếng Anh 12",
+      "order": 10
+    },
+    {
+      "id": "mochi-course-8",
+      "slug": "mochi-8",
+      "title": "TIẾNG ANH LỚP 11",
+      "goal": "Nắm từ vựng tiếng Anh 11",
+      "description": "Gần 300 từ theo SGK Tiếng Anh 11",
+      "order": 11
+    },
+    {
+      "id": "mochi-course-17",
+      "slug": "mochi-17",
+      "title": "TIẾNG ANH LỚP 10",
+      "goal": "Nắm từ vựng tiếng Anh 10",
+      "description": "Hơn 400 từ theo SGK Tiếng Anh 10",
+      "order": 12
+    },
+    {
+      "id": "mochi-course-21",
+      "slug": "mochi-21",
+      "title": "TIẾNG ANH LỚP 9",
+      "goal": "Nắm từ vựng tiếng Anh 9",
+      "description": "Hơn 300 từ theo SGK Tiếng Anh thí điểm 9",
+      "order": 13
+    },
+    {
+      "id": "mochi-course-20",
+      "slug": "mochi-20",
+      "title": "TIẾNG ANH LỚP 8",
+      "goal": "Nắm từ vựng tiếng Anh 8",
+      "description": "Hơn 300 từ theo SGK Tiếng Anh thí điểm 8",
+      "order": 14
+    },
+    {
+      "id": "mochi-course-19",
+      "slug": "mochi-19",
+      "title": "TIẾNG ANH LỚP 7",
+      "goal": "Nắm từ vựng tiếng Anh 7",
+      "description": "Hơn 300 từ theo SGK Tiếng Anh thí điểm 7",
+      "order": 15
+    },
+    {
+      "id": "mochi-course-18",
+      "slug": "mochi-18",
+      "title": "TIẾNG ANH LỚP 6",
+      "goal": "Nắm từ vựng tiếng Anh 6",
+      "description": "Hơn 300 từ theo SGK Tiếng Anh thí điểm 6",
+      "order": 16
+    },
+    {
+      "id": "mochi-course-4",
+      "slug": "mochi-4",
+      "title": "TIẾNG ANH CÔNG SỞ",
+      "goal": "Giao tiếp môi trường công sở",
+      "description": "Từ vựng môi trường công sở",
+      "order": 17
+    },
+    {
+      "id": "mochi-course-3",
+      "slug": "mochi-3",
+      "title": "TIẾNG ANH DU LỊCH",
+      "goal": "Giao tiếp chủ đề du lịch",
+      "description": "Từ vựng khi đi du lịch",
+      "order": 18
+    },
+    {
+      "id": "mochi-course-5",
+      "slug": "mochi-5",
+      "title": "TIẾNG ANH CNTT",
+      "goal": "Giao tiếp chủ đề công nghệ",
+      "description": "Từ vựng về công nghệ",
+      "order": 19
+    },
+    {
+      "id": "mochi-course-25",
+      "slug": "mochi-25",
+      "title": "TIẾNG ANH ÔN THI VÀO 10",
+      "goal": "Nắm chắc từ vựng tiếng Anh trọng tâm cho kì thi vào lớp 10",
+      "description": "Hệ thống chủ đề trọng tâm giúp học nhanh và ôn đúng hướng",
+      "order": 20
+    },
+    {
+      "id": "mochi-course-26",
+      "slug": "mochi-26",
+      "title": "TỪ ĐỒNG NGHĨA TRÁI NGHĨA THPT QG",
+      "goal": "Tổng hợp từ đồng nghĩa và trái nghĩa tiếng Anh thường gặp trong đề thi THPTQG",
+      "description": "Hệ thống chủ đề trọng tâm giúp mở rộng vốn từ hiệu quả.",
+      "order": 23
+    },
+    {
+      "id": "mochi-collected",
+      "slug": "mochi-collected",
+      "title": "Từ vựng bổ sung",
+      "goal": "Mở rộng vốn từ",
+      "description": "Từ vựng đã thu thập, chưa xác định bài học gốc",
+      "order": 1000
+    }
+  ]
+}

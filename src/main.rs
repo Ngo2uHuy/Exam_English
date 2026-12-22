@@ -3,13 +3,17 @@ mod api;
 mod auth;
 mod config;
 mod content;
+mod courses;
 mod db;
+mod grammar;
 mod learning;
 mod production;
 #[cfg(test)]
 mod regression;
 mod scoring;
+mod speech;
 mod tests_api;
+mod topics;
 
 use std::{process::ExitCode, sync::Arc};
 
@@ -62,6 +66,25 @@ async fn run() -> anyhow::Result<()> {
         report.warnings.len()
     );
     if command != "serve" {
+        println!(
+            "Game ngữ pháp: {} chủ điểm; {} câu",
+            library.grammar_topics.len(),
+            library.grammar_exercises.len()
+        );
+        println!(
+            "Kho từ vựng (EnglishMoMo + tự soạn): {} khóa; {} bài; {} mục từ",
+            library.courses.len(),
+            library.course_lessons.len(),
+            library.course_words.len()
+        );
+        println!(
+            "Chủ đề: {} lĩnh vực; {} chủ đề; {} liên kết; {} bài Nghe/Đọc và {} task Viết/Nói nền tảng",
+            library.topic_domains.len(),
+            library.topics.len(),
+            library.topic_links.len(),
+            library.items.iter().filter(|i| i.foundation).count(),
+            library.tasks.iter().filter(|t| t.foundation).count()
+        );
         for (section, count, questions) in library.stats() {
             println!("{section:<28} {count:>4} bài/từ   {questions:>4} câu");
         }

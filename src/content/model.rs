@@ -80,6 +80,9 @@ impl Skill {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Item {
+    /// Shared language practice; excluded from exam selection and score estimates.
+    #[serde(default)]
+    pub foundation: bool,
     pub id: String,
     pub exam: Exam,
     pub skill: Skill,
@@ -100,6 +103,9 @@ pub struct Item {
     pub graphic: Option<String>,
     #[serde(default)]
     pub audio_script: Vec<AudioLine>,
+    /// Optional future recording metadata; playback currently uses TTS.
+    #[serde(default)]
+    pub audio_file: Option<String>,
     #[serde(default)]
     pub options_audio_only: bool,
     #[serde(default)]
@@ -254,6 +260,8 @@ pub fn normalize_answer(s: &str) -> String {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Task {
+    #[serde(default)]
+    pub foundation: bool,
     #[serde(default)]
     pub image: Option<String>,
     pub id: String,

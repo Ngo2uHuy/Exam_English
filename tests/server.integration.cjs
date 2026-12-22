@@ -10,10 +10,44 @@ before(async () => {
 });
 after(async () => { await server?.stop(); });
 
-test('migration 002 to 003 preserves existing users and review schedules',async () => {
+test('website resources are authenticated and filter correctly across the ten providers',async () => {
+  await anon.request('/resources?exam=toeic','GET',undefined,401);
+  const toeic=await a.request('/resources?exam=toeic');
+  const ielts=await a.request('/resources?exam=ielts');
+  assert.equal(toeic.total,19);assert.equal(ielts.total,21);
+  assert.equal(new Set([...toeic.resources,...ielts.resources].map(r=>r.provider)).size,10);
+  const liz=await a.request('/resources?exam=ielts&skill=writing&kind=lesson&q=Liz');
+  assert.equal(liz.total,2);
+  assert.ok(liz.resources.every(r=>r.provider==='IELTS Liz'&&r.skill==='writing'));
+  const training=await a.request('/resources?exam=toeic&q=TOEIC%20Training');
+  assert.equal(training.total,3);
+  assert.ok(training.resources.every(r=>new URL(r.url).hostname==='www.toeic-training.com'));
+});
+
+test('real picture assets require a session and picture descriptions stay hidden',async () => {
+  await a.request('/profile','PUT',{exam:'toeic',target:750,daily_minutes:45});
+  const practice=await a.request('/practice','POST',{exam:'toeic',skill:'listening',section:'part1'});
+  assert.match(practice.item.image,/^toeic-p1-.*\.png$/);
+  assert.equal(practice.item.image_description ?? null,null);
+  const url=server.base+'/api/assets/'+practice.item.image;
+  assert.equal((await fetch(url)).status,401);
+  const photo=await fetch(url,{headers:{Cookie:a.cookie}});
+  assert.equal(photo.status,200);
+  assert.equal(photo.headers.get('content-type'),'image/png');
+  assert.equal(Buffer.from(await photo.arrayBuffer()).subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  for(const name of ['..%5csecret.png','.hidden.png','missing.png','not-an-image.txt']){
+    assert.equal((await fetch(server.base+'/api/assets/'+name,{headers:{Cookie:a.cookie}})).status,404);
+  }
+  const picture=await a.request('/tasks/toeic-w-pic-001');
+  assert.ok(picture.image); assert.equal(picture.data ?? null,null); assert.equal(picture.samples,undefined);
+  const chart=await a.request('/tasks/ielts-w1-001');
+  assert.equal(chart.image,'ielts-w1-001.png'); assert.match(chart.data,/94/);
+});
+
+test('migration 002 to 005 preserves existing users and review schedules',async () => {
   const old=await startServer({legacyDatabase:true});
   try {
-    assert.equal(old.db.prepare('PRAGMA user_version').get().user_version,3);
+    assert.equal(old.db.prepare('PRAGMA user_version').get().user_version,5);
     assert.equal(old.db.prepare('SELECT display_name FROM users').get().display_name,'Existing learner');
     const card=old.db.prepare('SELECT context,due_at,entry_json,exam FROM review_cards').get();
     assert.equal(card.context,'existing context'); assert.equal(card.due_at,'2026-01-01');
@@ -30,7 +64,7 @@ test('real sessions, CSRF header, login/logout and migrated SQLite schema',async
   assert.equal((await anon.request('/me')).display_name,'Learner');
   await anon.request('/auth/logout','POST',{},204);
   await anon.request('/me','GET',undefined,401);
-  assert.equal(server.db.prepare('PRAGMA user_version').get().user_version,3);
+  assert.equal(server.db.prepare('PRAGMA user_version').get().user_version,5);
   assert.equal(server.db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');
   assert.deepEqual(server.db.prepare('PRAGMA foreign_key_check').all(),[]);
   const session = server.db.prepare('SELECT token_hash FROM sessions LIMIT 1').get();
@@ -142,6 +176,17 @@ test('Part 1 options-only and Part 2 response lines support dictation/shadowing'
     assert.ok(lines.length>item.audio_script.length);
     const result=await a.request('/dictation','POST',{item_id:item.id,line_index:lines.length-1,text:lines.at(-1)});
     assert.equal(result.accuracy,1);
+  }
+});
+
+test('selected listening/reading diagnostics allow 30 minutes; combined is a short 30-minute screening',async () => {
+  for (const exam of ['toeic','ielts']) {
+    await a.request('/profile','PUT',{exam,target:exam==='toeic'?750:7,daily_minutes:45});
+    for (const skill of ['listening','reading','general']) {
+      const diagnostic=await a.request('/tests','POST',{exam,skill,mode:'diagnostic'});
+      assert.equal(diagnostic.duration_sec,1800);
+      assert.ok(diagnostic.deadline-diagnostic.server_now>=1799 && diagnostic.deadline-diagnostic.server_now<=1800);
+    }
   }
 });
 

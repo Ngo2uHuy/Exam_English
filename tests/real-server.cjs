@@ -6,7 +6,7 @@ const net = require('node:net');
 const {spawn} = require('node:child_process');
 const {DatabaseSync} = require('node:sqlite');
 
-async function startServer({legacyDatabase=false}={}) {
+async function startServer({legacyDatabase=false,localTts=false}={}) {
   const root = path.resolve(__dirname,'..');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),'exam-english-integration-'));
   const probe = net.createServer();
@@ -23,7 +23,7 @@ async function startServer({legacyDatabase=false}={}) {
   const sourceExecutable = process.env.EXAM_ENGLISH_BINARY || path.join(root,'target','debug',process.platform === 'win32' ? 'exam_english.exe' : 'exam_english');
   const executable = path.join(dir,path.basename(sourceExecutable));
   fs.copyFileSync(sourceExecutable,executable);
-  const env = {...process.env,PORT:String(port),DB_PATH:dbPath,CONTENT_DIR:path.join(root,'content'),ANTHROPIC_API_KEY:'',COOKIE_SECURE:'0'};
+  const env = {...process.env,PORT:String(port),DB_PATH:dbPath,CONTENT_DIR:path.join(root,'content'),ANTHROPIC_API_KEY:'',COOKIE_SECURE:'0',LOCAL_TTS:localTts?'1':'0',TTS_CACHE_DIR:path.join(dir,'tts')};
   // AI is never called by these tests, including machines authenticated by the CLI.
   const child = spawn(executable,[],{cwd:root,env,windowsHide:true,stdio:['ignore','pipe','pipe']});
   let log = '', failed;

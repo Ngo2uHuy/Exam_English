@@ -1,6 +1,6 @@
-// Vietnamese translations of original example sentences.
+// Vietnamese examples of the authored vocabulary. Offline data; no network calls.
 module.exports = {
-  "itinerary": "Hướng dẫn viên đã gửi lịch trình đã chỉnh sửa qua email trước khi khởi hành.",
+  "itinerary": "Hướng dẫn viên đã gửi lịch trình điều chỉnh của chúng tôi qua email trước khi khởi hành.",
   "departure": "Bảng khởi hành cho thấy sự chậm trễ hai mươi phút.",
   "arrival": "Vui lòng nhắn tin cho tôi sau khi bạn đến Hà Nội.",
   "boarding": "Việc lên máy bay sẽ bắt đầu tại cổng số 12 sau mười phút nữa.",

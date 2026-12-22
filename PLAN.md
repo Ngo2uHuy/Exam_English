@@ -1,7 +1,7 @@
 # Plan: Phần mềm luyện thi TOEIC & IELTS (Rust) cho người Việt
 
 ## Context
-Thư mục `d:\Project\Exam_English` đang trống (chưa git). Mục tiêu: một phần mềm luyện thi TOEIC & IELTS đủ 4 kỹ năng. Người học chọn kỳ thi và điểm mục tiêu, hệ thống làm bài chẩn đoán, lập lộ trình theo điểm mục tiêu và ngày thi, cho luyện theo từng phần thi, kèm giải thích tiếng Việt, chấm điểm và thi thử có quy đổi điểm. Phương pháp học dựa trên các nguyên lý đã được kiểm chứng.
+Mục tiêu: một phần mềm luyện thi TOEIC & IELTS đủ 4 kỹ năng trong `d:\Project\Exam_English`. Người học chọn kỳ thi và điểm mục tiêu, hệ thống làm bài chẩn đoán, lập lộ trình theo điểm mục tiêu và ngày thi, cho luyện theo từng phần thi, kèm giải thích tiếng Việt, chấm điểm và thi thử có quy đổi điểm. Các bảng dưới là yêu cầu thiết kế; trạng thái triển khai và giới hạn hiện tại ở mục Tiến độ.
 
 Các quyết định đã chốt:
 - **Web app**: server Rust (Axum) chạy bằng 1 file exe, giao diện web tiếng Việt.
@@ -16,21 +16,27 @@ Cargo.toml
 src/main.rs            CLI: `serve` | `validate` | `stats`
 src/config.rs          env: PORT, DB_PATH, CONTENT_DIR, ANTHROPIC_API_KEY, AI_MODEL, AI_DAILY_LIMIT
 src/content/           kiểu dữ liệu (Item, Question, Task, Word, Lesson), nạp *.json đệ quy, validate, index theo exam/skill/section/level
-src/db.rs + migrations/001_init.sql   SQLite (rusqlite bundled)
+src/db.rs + migrations/001..005       SQLite (rusqlite bundled), nâng cấp schema có transaction
 src/auth.rs            đăng ký/đăng nhập, mật khẩu argon2, session token trong cookie HttpOnly, extractor `CurrentUser`
-src/scoring/           toeic.rs, ielts.rs (quy đổi raw → điểm), writing.rs, speaking.rs (heuristic)
-src/learning/          diagnostic.rs, plan.rs (lộ trình), adaptive.rs (chọn bài), srs.rs (SM-2)
+src/scoring.rs         quy đổi TOEIC/IELTS
+src/production.rs      Writing/Speaking, heuristic, bài mẫu, chuỗi bản sửa
+src/learning.rs        lộ trình, SRS, ôn lỗi, dictation, tự đánh giá, học mở rộng
+src/courses.rs         khóa từ vựng EnglishMoMo, quiz nhóm 5, FSRS-6, sổ tay, xếp hạng
+src/topics.rs          taxonomy, tìm Việt/Anh, mapping, độ phủ và tiến độ theo tài khoản
+src/grammar.rs         game chọn/xếp/sửa câu, lượt chơi và lịch ôn theo tài khoản
+src/speech.rs          Supertonic-3 từ SuperMOOO, runtime/cache WAV riêng và auth
 src/ai.rs              chấm bằng Claude (structured output)
-src/api/               practice, tests, writing, speaking, vocab, lessons, progress, profile
+src/api.rs + tests_api.rs  profile/practice/progress/content, chọn bài adaptive, mock/diagnostic
 static/                index.html, app.js, style.css: SPA vanilla JS, nhúng vào binary bằng include_str!
-content/               toeic/{listening,reading,writing,speaking}, ielts/..., vocab/, lessons/
+static/experience.js    nhân vật SVG, Web Audio, tùy chọn theo tài khoản và điều phối âm thanh
+content/               toeic/{listening,reading,writing,speaking}, ielts/..., vocab/, lessons/, englishmomo/, topics/
 ```
-Dependency (dự án mới, cần anh duyệt): axum, tokio, serde, serde_json, rusqlite (bundled), argon2, rand, pulldown-cmark (render bài học markdown), chrono, tracing, **anthropic** (SDK Rust chính thức, feature `schemars`) và schemars.
+Dependency hiện có gồm axum, tokio, serde, serde_json, rusqlite (bundled), argon2, rand, pulldown-cmark (render bài học Markdown đã lọc), chrono, tracing, fsrs (dùng tham số FSRS-6), **anthropic** (SDK Rust chính thức, feature `schemars`) và schemars; xem `Cargo.toml` để có danh sách đầy đủ.
 
 ### Bảng DB
-users, sessions, profiles (exam, target_score, exam_date, daily_minutes, level ước tính), attempts (mode: practice/drill/mock/diagnostic), answers (item, question, response, correct, skill_tag, time_ms), test_results (điểm từng section, điểm quy đổi), submissions (Writing/Speaking: text/transcript, metrics, điểm heuristic, JSON điểm AI), srs_cards (ef, interval, reps, due), mastery (user × section × skill_tag: rating kiểu Elo), plan_days (task list, trạng thái).
+Các bảng đang dùng: users, sessions, profiles, attempts, answers, submissions, review_cards, mastery, error_log, plan_tasks, activity, dictation_logs, reflections, error_profile, audio_claims, ai_usage, study_sessions, course_cards, course_sessions, course_reviews. Điểm/nháp/window deadline nằm trong attempts; bản sửa dùng submissions.parent_id; review_cards hỗ trợ entry_json cho cụm tự thêm. Bảng srs_cards ban đầu được giữ trong schema cũ; lịch FSRS theo word_id tách khỏi review_cards.
 
-## Nội dung (schema đã soạn sẵn ở `scratchpad/content_schema.md`, sẽ chuyển thành kiểu Rust trong `src/content/`)
+## Nội dung (schema và validator đã triển khai trong `src/content/`)
 | Bộ | Khối lượng |
 |---|---|
 | TOEIC Listening | P1 12, P2 40, P3 13 hội thoại (có graphic, 3 người nói), P4 10 bài nói |
@@ -42,19 +48,75 @@ users, sessions, profiles (exam, target_score, exam_date, daily_minutes, level �
 | Từ vựng | ~750 từ (TOEIC, IELTS và chung), có IPA, nghĩa Việt, ví dụ, collocation, lưu ý phát âm |
 | Bài học chiến lược | ~40 bài tiếng Việt (phương pháp học, từng Part, từng dạng câu, band descriptor, lỗi phát âm của người Việt) |
 
-Mỗi câu hỏi có giải thích tiếng Việt (vì sao đúng, vì sao từng phương án nhiễu sai), câu trích dẫn bằng chứng, skill_tag và bẫy thường gặp. Phần soạn đề giao cho **10 agent `implementer` chạy song song**, mỗi agent phụ trách một bộ. Validator Rust là cổng chặn chất lượng.
+Mỗi câu hỏi có giải thích tiếng Việt, câu trích dẫn bằng chứng, skill_tag và bẫy thường gặp. Validator Rust kiểm tra schema và tính nhất quán dữ liệu; chất lượng diễn đạt, mức độ khó và phân tích phương án nhiễu vẫn cần thẩm định nội dung. Phân công agent tuân thủ chính sách hiện hành của phiên, không dùng số lượng/model trong kế hoạch cũ làm mặc định.
+
+## Mở rộng chủ đề và lĩnh vực
+
+Yêu cầu bổ sung của người dùng ngày 2026-12-22: mở rộng thành **32 lĩnh vực, 160 chủ đề con** theo bảng dưới. Đã triển khai taxonomy, tìm/lọc, SRS, tiến độ và **160 gói nền tảng hoàn chỉnh**: 1.120 entry từ/cụm, 320 bài Nghe/Đọc ngắn và 320 task Viết/Nói. Giữ ID/ngữ cảnh của 71 liên kết tài liệu gốc; không tính liên kết thành bài mới. Đây là gói ngắn level 2–3, không phải 160 bộ đề thi chuẩn hóa hay năm phiên bản độ khó cho từng chủ đề. Xem độ phủ từng chủ đề và provenance tại `TOPICS.md`.
+
+| # | Lĩnh vực | 5 chủ đề con |
+|---|---|---|
+| 1 | Gia đình và các mối quan hệ | Thành viên gia đình; Bạn bè; Chăm sóc trẻ em; Quan hệ giữa các thế hệ; Hỗ trợ người thân |
+| 2 | Thói quen và đời sống cá nhân | Lịch sinh hoạt; Việc nhà; Quản lý thời gian; Chi tiêu cá nhân; Cân bằng cuộc sống |
+| 3 | Ăn uống và dinh dưỡng | Mua thực phẩm; Nấu ăn; Ăn tại nhà hàng; Chế độ ăn; An toàn thực phẩm |
+| 4 | Nhà ở và đô thị | Thuê nhà; Mua và chuyển nhà; Tiện ích sinh hoạt; Khu dân cư; Không gian sống xanh |
+| 5 | Mua sắm và dịch vụ | Cửa hàng bán lẻ; Mua sắm trực tuyến; Đổi trả và bảo hành; Chăm sóc khách hàng; Thanh toán và ưu đãi |
+| 6 | Du lịch và trải nghiệm văn hóa | Lập hành trình; Đặt phòng; Tham quan; An toàn khi đi xa; Du lịch có trách nhiệm |
+| 7 | Giao thông và logistics | Đi lại hằng ngày; Phương tiện công cộng; An toàn giao thông; Vận chuyển hàng hóa; Chuỗi cung ứng |
+| 8 | Học tập và phương pháp học | Trường học; Thói quen học; Thư viện và tài nguyên; Chuẩn bị kỳ thi; Học suốt đời |
+| 9 | Đại học và nghiên cứu | Tuyển sinh; Đời sống sinh viên; Phòng thí nghiệm; Phương pháp nghiên cứu; Trung thực học thuật |
+| 10 | Công việc và nghề nghiệp | Tìm việc; CV và thư ứng tuyển; Phỏng vấn; Hội nhập công việc mới; Phát triển nghề nghiệp |
+| 11 | Văn phòng và nhân sự | Email công việc; Lịch họp; Làm việc từ xa; Làm việc nhóm; Quản lý và phản hồi |
+| 12 | Kinh doanh và khởi nghiệp | Mô hình kinh doanh; Nghiên cứu thị trường; Khởi sự doanh nghiệp; Hợp tác kinh doanh; Chiến lược tăng trưởng |
+| 13 | Marketing và bán hàng | Thương hiệu; Quảng cáo; Chiến dịch truyền thông; Tư vấn bán hàng; Đàm phán thương mại |
+| 14 | Tài chính và ngân hàng | Tài khoản ngân hàng; Tiết kiệm và lãi suất; Vay và tín dụng; Kiến thức đầu tư cơ bản; Thanh toán số |
+| 15 | Kinh tế và thương mại quốc tế | Cung cầu; Lạm phát; Chỉ số kinh tế; Xuất nhập khẩu; Thương mại công bằng |
+| 16 | Pháp luật và hành chính | Quyền và nghĩa vụ; Hợp đồng cơ bản; Quyền lợi người tiêu dùng; Dịch vụ công; Quyền riêng tư |
+| 17 | Y tế và sức khỏe | Cơ thể và triệu chứng; Đặt lịch khám; Chăm sóc sức khỏe; Phòng bệnh; Hệ thống y tế |
+| 18 | Tâm lý và đời sống tinh thần | Cảm xúc; Căng thẳng; Động lực; Thói quen chăm sóc tinh thần; Tìm kiếm hỗ trợ |
+| 19 | Thể thao và vận động | Các môn thể thao; Tập luyện; Thi đấu; An toàn khi vận động; Phục hồi thể lực |
+| 20 | Công nghệ và phần mềm | Thiết bị số; Phát triển phần mềm; Dữ liệu; AI trong đời sống; An toàn số |
+| 21 | Báo chí và truyền thông số | Tin tức; Kiểm chứng thông tin; Mạng xã hội; Sáng tạo nội dung; Ứng xử trực tuyến |
+| 22 | Khoa học tự nhiên | Vật lý đời sống; Hóa học cơ bản; Sinh học; Khoa học Trái Đất; Tư duy khoa học |
+| 23 | Môi trường và khí hậu | Ô nhiễm; Đa dạng sinh học; Biến đổi khí hậu; Quản lý tài nguyên; Tái chế |
+| 24 | Năng lượng và phát triển bền vững | Năng lượng tái tạo; Sử dụng điện; Hiệu quả năng lượng; Công trình xanh; Kinh tế tuần hoàn |
+| 25 | Nông nghiệp và sản xuất thực phẩm | Trồng trọt; Chăn nuôi; Nuôi trồng thủy sản; Công nghệ nông nghiệp; Phát triển nông thôn |
+| 26 | Công nghiệp và kỹ thuật | Sản xuất; Tự động hóa; Bảo trì thiết bị; Quản lý chất lượng; An toàn lao động |
+| 27 | Kiến trúc và xây dựng | Thiết kế công trình; Vật liệu xây dựng; Quản lý dự án; Sửa chữa và cải tạo; Bảo tồn kiến trúc |
+| 28 | Nghệ thuật và giải trí | Âm nhạc; Điện ảnh; Mỹ thuật; Nghệ thuật biểu diễn; Trò chơi và giải trí số |
+| 29 | Lịch sử và di sản | Sự kiện lịch sử; Bảo tàng; Khảo cổ; Truyền thống địa phương; Bảo tồn di sản |
+| 30 | Xã hội và cộng đồng | Dân số; Đa văn hóa; Hoạt động tình nguyện; Bình đẳng cơ hội; Phát triển cộng đồng |
+| 31 | Vũ trụ và tương lai | Thiên văn; Khám phá không gian; Vệ tinh; Công nghệ tương lai; Đạo đức đổi mới |
+| 32 | Giao tiếp và hợp tác quốc tế | Giao tiếp liên văn hóa; Phép lịch sự; Thuyết trình; Thảo luận học thuật; Hợp tác quốc tế |
+
+### Đơn vị học theo chủ đề
+- Mỗi chủ đề con hoàn chỉnh gồm 15–25 mục từ/collocation có nghĩa Việt, từ loại, ví dụ và phát âm TTS; một bài đọc và một bài nghe có câu hỏi/bằng chứng/giải thích; một đề Viết và một đề Nói với khung hoặc ngôn ngữ gợi ý. Tái dùng nội dung hiện có khi thực sự phù hợp, không tính một bài gắn nhiều tag thành nhiều bài mới.
+- Chia độ khó theo level 1–5 hiện tại: từ tình huống quen thuộc đến lập luận và văn bản chuyên sâu. Thuật ngữ chuyên ngành phải có giải thích dễ hiểu; nội dung học ngôn ngữ không được trình bày như tư vấn chuyên môn.
+- Gắn mục đích TOEIC, IELTS hoặc nền tảng dùng chung; giữ format/thời lượng thi cho nội dung luyện thi, còn bài mở rộng có nhãn riêng. Không tự quy đổi vốn từ/chủ đề đã học thành điểm thi.
+- Kết nối SRS, sổ lỗi, bài mẫu và vòng học Nghe/Đọc/Viết/Nói sẵn có. Một từ có nhiều nghĩa/ngữ cảnh giữ các entry gốc; một entry được liên kết nhiều chủ đề không làm nhân đôi hoặc reset tiến độ.
+
+### Danh mục, tìm kiếm và dữ liệu
+- Thêm trang **Chủ đề & lĩnh vực**: duyệt nhóm, tìm Việt/Anh có hoặc không dấu, lọc kỳ thi/level/kỹ năng, mở nội dung liên quan và xem tiến độ cá nhân theo chủ đề.
+- Có taxonomy trung tâm với `domain_id`, `topic_id`, tên Việt/Anh và từ khóa. Metadata chủ đề là tùy chọn hoặc nằm trong bảng mapping riêng; JSON hiện có vẫn nạp được, không đổi id hoặc ghi đè dữ liệu/tiến độ cũ. Không tự gán topic chỉ dựa vào một từ trùng ngẫu nhiên.
+- Ghi rõ nội dung nguồn đã được rà soát và nội dung mới soạn. Ưu tiên kho đã chuyển và nội dung tự soạn; tài liệu ngoài chỉ liên kết hoặc dùng theo quyền cho phép, kèm provenance.
+
+### Lộ trình bổ sung và tiêu chí kiểm chứng
+1. Lập đủ taxonomy 32/160 và báo cáo độ phủ thực tế; phân loại tài liệu sẵn có, ghi phần thiếu, không gắn nhãn đã đủ khi chỉ có metadata.
+2. Hoàn thiện tối thiểu một chủ đề đại diện cho mỗi lĩnh vực, rồi mở rộng đủ năm chủ đề/lĩnh vực. Ưu tiên nhóm 1–12, tiếp đến 13–24 và 25–32; mỗi đợt có danh sách entry/bài/task thực tế đã kiểm.
+3. Kiểm số lượng và tính duy nhất của id, liên kết chủ đề/bài/từ hợp lệ, giới hạn level, quota kỹ năng và tránh nội dung lặp. Rà soát nghĩa/collocation, bằng chứng, phương án nhiễu và độ khó bằng mẫu ở từng lĩnh vực.
+4. Test lọc/tìm có-không dấu, mở bài từ chủ đề, SRS dùng lại entry gốc, tiến độ tách tài khoản, desktop/mobile và tương thích kho cũ. Số mục trong taxonomy phải tách khỏi số chủ đề đã có nội dung hoàn chỉnh.
 
 ## Phương pháp sư phạm → tính năng
 | Nguyên lý | Tính năng |
 |---|---|
 | Chẩn đoán đầu vào | Bài test ngắn (~25–30 phút) cho từng kỹ năng → điểm ước tính và bản đồ điểm yếu theo skill_tag |
-| Deliberate practice | `adaptive.rs` chọn bài theo mastery của skill_tag yếu nhất, giữ tỷ lệ đúng dự kiến 70–85% (desirable difficulty), bám level của điểm mục tiêu |
+| Deliberate practice | `src/api.rs::practice_start` chọn bài theo mastery của skill_tag yếu nhất, giữ tỷ lệ đúng dự kiến 70–85% (desirable difficulty), bám level của điểm mục tiêu |
 | Retrieval practice + spaced repetition | Flashcard từ vựng SM-2; **sổ lỗi sai** tự đưa câu sai quay lại sau 1, 3, 7 ngày |
 | Interleaving | Bộ "luyện hỗn hợp" trộn nhiều dạng câu sau khi đã luyện từng dạng riêng |
 | Comprehensible input, shadowing, dictation | Listening: chế độ nghe chép từng câu (so khớp, tô màu chỗ sai) và shadowing (nghe → ghi âm → so sánh) |
 | Feedback loop / output | Writing/Speaking: chấm ngay theo tiêu chí, có bản sửa lỗi, bản nâng cấp và bài tập kế tiếp |
 | Mô phỏng điều kiện thi | Thi thử có giờ, audio chỉ phát 1 lần, không xem đáp án, quy đổi điểm, phân tích sau thi |
-| Lộ trình theo mục tiêu | `plan.rs`: khoảng cách (mục tiêu − hiện tại) × số tuần còn lại → 3 giai đoạn (Nền tảng → Kỹ năng → Luyện đề), kế hoạch hằng ngày theo số phút người học chọn |
+| Lộ trình theo mục tiêu | `src/learning.rs::make_plan`: khoảng cách (mục tiêu − hiện tại) × số tuần còn lại → 3 giai đoạn (Nền tảng → Kỹ năng → Luyện đề), kế hoạch hằng ngày theo số phút người học chọn |
 | Đặc thù người Việt | Kiểm tra âm cuối (-s/-ed) ở Read Aloud, bắt lỗi viết hay gặp ("informations", "in the other hand", câu nối bằng dấu phẩy...), mẹo/bẫy viết bằng tiếng Việt |
 | Metacognition (tự điều chỉnh) | Sau mỗi phiên học: 1 câu tự đánh giá (sai vì không nghe ra / không hiểu từ / hết giờ / bẫy). Hệ thống thống kê nguyên gốc lỗi để chọn phương pháp chữa |
 
@@ -109,61 +171,104 @@ Người Việt thường biết từ nhưng không nghe ra từ khi nói liền
 ### Bổ sung nội dung và kỹ thuật do phần này
 - Nội dung thêm: bài luyện connected speech và minimal pairs (khoảng 30 bài), kho đọc/nghe mở rộng theo level (khoảng 30 bài ngắn), bài mẫu đã tô màu cấu trúc cho từng dạng bài viết, checklist tự đánh giá, bài tập ở cấp câu.
 - DB thêm: `submissions.parent_id` (chuỗi phiên bản bài viết sửa lại), `dictation_logs` (lỗi theo loại âm), `reflections` (nguyên nhân sai do người học tự ghi), `error_profile` (nhóm lỗi viết/nói theo từng user).
-- `plan.rs` phân bổ thời gian trong ngày theo vòng học của từng kỹ năng (ví dụ ngày nghe = 1 bài đề + chép chính tả câu sai + 5 phút shadowing), không chỉ "làm N câu".
+- `src/learning.rs::make_plan` phân bổ thời gian trong ngày theo vòng học của từng kỹ năng (ví dụ ngày nghe = 1 bài đề + chép chính tả câu sai + 5 phút shadowing), không chỉ "làm N câu".
 
 ## Chấm điểm
 - **TOEIC LR**: bảng quy đổi raw → 5–495 cho mỗi phần (ETS không công bố bảng cố định nên dùng bảng ước tính, giao diện ghi rõ "ước tính"). Bài mini mock quy đổi theo tỷ lệ.
 - **IELTS L/R**: bảng quy đổi 40 câu → band phổ biến (Academic). Điểm overall = trung bình 4 kỹ năng, làm tròn theo luật .25 / .75.
-- **Writing heuristic** (`scoring/writing.rs`): số từ so với yêu cầu, số đoạn, độ dài câu và độ đa dạng câu, độ đa dạng từ vựng (MTLD), tỷ lệ từ học thuật (đối chiếu kho từ vựng), từ nối, cấu trúc phức, có overview hay không (Task 1), danh sách lỗi hay gặp → **khoảng band ước tính** cho từng tiêu chí.
+- **Writing heuristic** (`src/production.rs::grade`): số từ so với yêu cầu, số đoạn, độ dài câu và độ đa dạng câu, độ đa dạng từ vựng (MTLD), tỷ lệ từ học thuật (đối chiếu kho từ vựng), từ nối, cấu trúc phức, có overview hay không (Task 1), danh sách lỗi hay gặp → **khoảng band ước tính** cho từng tiêu chí.
 - **Speaking heuristic**: lấy transcript bằng Web Speech API (Chrome/Edge; trình duyệt khác thì người học tự nhập hoặc sửa transcript) → WPM, từ đệm, độ đa dạng từ vựng, độ dài câu trả lời; riêng Read Aloud tính độ chính xác từng từ và tìm từ mất âm cuối.
 - **AI (tuỳ chọn)**, `src/ai.rs`: dùng crate `anthropic` chính thức, `Client::from_env()` (`ANTHROPIC_API_KEY` hoặc `ant auth login`), mặc định model `claude-opus-5-5` (đổi qua `AI_MODEL`), đặt effort rõ ràng, `messages().parse::<GradeResult>()` để nhận structured output gồm: điểm từng tiêu chí và lý do, danh sách lỗi (câu gốc → câu sửa → giải thích tiếng Việt), bản viết nâng cấp, 3 bài tập đề xuất. System prompt chứa band descriptor (diễn đạt lại) và bật prompt caching. Bật server-side `fallbacks` khi bị refusal; kiểm tra `stop_reason` trước khi đọc kết quả. Giới hạn số lượt mỗi user/ngày để kiểm soát chi phí. Không có key thì ẩn nút chấm AI.
 
 ## Giao diện (SPA tiếng Việt)
 Đăng nhập/đăng ký → Onboarding (chọn kỳ thi, điểm mục tiêu: TOEIC 450–990 / IELTS 5.0–8.5, ngày thi, số phút/ngày) → Chẩn đoán → **Dashboard** (điểm hiện tại/mục tiêu theo kỹ năng, nhiệm vụ hôm nay, streak, số thẻ đến hạn, top điểm yếu) → Luyện tập (kỹ năng → phần → chế độ luyện/thi) → Thi thử → Writing (đồng hồ, đếm từ, bài mẫu xem sau khi nộp) → Speaking (đếm ngược chuẩn bị, ghi âm MediaRecorder, transcript) → Từ vựng SRS (đọc bằng TTS) → Thư viện bài học → Sổ lỗi sai → Lịch sử và biểu đồ tiến bộ.
-Audio Listening phát bằng `speechSynthesis` của trình duyệt, chọn giọng theo accent (US/GB/AU/CA). Hạn chế: giọng hơi máy và phụ thuộc giọng cài trên OS. Thiết kế sẵn trường để sau này thay bằng file MP3 thu sẵn.
+Audio Listening ưu tiên Supertonic-3 local từ kho SuperMOOO, có cache WAV và giọng nam/nữ; không bảo đảm tái tạo accent US/GB/AU/CA theo metadata. Khi chưa cài model hoặc LOCAL_TTS=0, dùng speechSynthesis của trình duyệt. Trường audio_file MP3 vẫn dành cho bản thu sẵn về sau.
+
+### Bổ sung: nhân vật đồng hành, âm thanh nền và hiệu ứng
+Yêu cầu bổ sung của người dùng ngày 2026-12-22. Đã triển khai Pip bằng SVG/CSS và âm thanh local qua Web Audio trong `static/experience.js`; các luồng đã được kiểm tự động. Phần kiểm âm thanh/micro vật lý vẫn còn mở.
+
+| Hạng mục | Phạm vi triển khai | Tiêu chí hoàn thành |
+|---|---|---|
+| Nhân vật đồng hành | Linh vật thiết kế riêng, phù hợp bảng màu hiện có; trạng thái chào, hướng dẫn, suy nghĩ, khích lệ và hoàn thành. Xuất hiện ở onboarding, Dashboard, lượt học từ và kết quả; có tùy chọn ẩn. | Hiển thị tốt trên desktop/mobile, không che đề hoặc điều khiển; thông tin có chữ đi kèm, không chỉ truyền đạt bằng biểu cảm/hình ảnh. Chế độ thi giữ giao diện tập trung. |
+| Âm thanh nền | Nhạc/ambient nhẹ, lặp mượt, âm lượng thấp; bật/tắt và chỉnh âm lượng. Mặc định tắt, chỉ phát sau thao tác người dùng; lưu lựa chọn theo tài khoản trên thiết bị. | Tạm dừng khi phát bài nghe/TTS, ghi âm, làm bài thi hoặc ẩn tab; chỉ khôi phục nếu người dùng vẫn đang bật. Không phát chồng khi chuyển trang, không bị thu lẫn vào Speaking. |
+| Hiệu ứng âm thanh | Âm báo ngắn cho trả lời đúng, cần thử lại, hoàn thành lượt học và đạt mục tiêu; nút bật/tắt riêng với âm nền. | Không đọc/lộ đáp án lúc thi, không chen vào bài nghe hoặc bản ghi, không phát lặp khi gửi lại request. Tắt âm vẫn dùng đầy đủ chức năng. |
+| Hiệu ứng hình ảnh | Chuyển trạng thái nhân vật, phản hồi đúng/sai, tiến độ, lật thẻ và chúc mừng hoàn thành bằng CSS/JS nhẹ. | Có chế độ giảm/tắt chuyển động, tôn trọng `prefers-reduced-motion`; không nhấp nháy hoặc gây dịch chuyển bố cục; giữ focus bàn phím và nội dung screen reader. |
+| Tài nguyên và kỹ thuật | Ưu tiên SVG/CSS và Web Audio API hoặc file âm thanh local, tái sử dụng vanilla JS hiện có; không cần dịch vụ nền. Tài nguyên tự tạo hoặc có quyền dùng, ghi provenance trong `content/assets/README.md`. | Không phụ thuộc CDN, không thêm dependency khi chưa cần; lỗi/không hỗ trợ audio có fallback im lặng rõ ràng. Kiểm tra license, kích thước và dọn timer/audio khi rời trang. |
+
+Thứ tự: thiết kế nhân vật và trạng thái → điều khiển/lưu tùy chọn âm thanh, chuyển động → phối hợp âm nền với TTS/ghi âm/thi thử → gắn hiệu ứng vào sự kiện học → kiểm thử desktop/mobile, bàn phím và thiết bị thật. Không dùng nhạc nền/hiệu ứng thay cho âm thanh nội dung bài học.
 
 ## Thứ tự thực hiện
-### Tiến độ triển khai 2026-12-21
+### Tiến độ triển khai 2026-12-22
 - [x] CLI `serve` / `validate` / `stats`; nối loader, validator và SQLite migrations vào ứng dụng.
 - [x] Auth Argon2id, session cookie, giới hạn auth và kiểm tra quyền theo user.
 - [x] API hồ sơ mục tiêu, catalog, luyện Nghe/Đọc, nộp bài idempotent, lịch sử; ghi mastery và câu sai.
 - [x] SPA ban đầu: đăng ký/đăng nhập, mục tiêu, dashboard, luyện Nghe/Đọc với TTS, xem lời giải, bài học, từ vựng.
-- [x] Sửa 10 trường mảng `null` trong dữ liệu IELTS đã có; không thay đổi nội dung đề.
+- [x] Schema/content validation, định dạng mảng và bằng chứng Part 5 không lộ đáp án trước khi làm.
 - [x] Quy đổi IELTS L/R Academic và làm tròn overall; backend hiện có bảng mốc TOEIC tham khảo riêng Listening/Reading.
-- [ ] Bổ sung nội dung còn thiếu theo số lượng bên trên; chưa có đủ đề thi TOEIC/IELTS theo plan.
+- [x] Nội dung văn bản đạt 221 item Nghe/Đọc, 145 task Viết/Nói, 750 từ có trường học tập và 40 bài học. Bao gồm 30 item extensive và 30 task phát âm chung; ghép được TOEIC full và hai bộ IELTS L/R.
 - [x] Nối SPA vào learning engine hiện có: dashboard/lộ trình, hoàn thành nhiệm vụ, SRS hai chiều, ôn lỗi theo lịch và chọn bài adaptive/drill/mixed.
 - [x] Nối API thi thử/chẩn đoán vào SPA: đồng hồ theo server, lưu nháp tuần tự, thử lại khi lỗi, mở lại theo mã, audio một lượt và xem kết quả sau nộp.
 - [x] Giao diện Writing/Speaking heuristic: dàn ý, đồng hồ, checklist, phản hồi theo tiêu chí, bài mẫu sau nộp, chuỗi sửa bài và so sánh.
 - [x] Ghi âm, nghe lại/tải về, transcript tùy chọn, luyện nói 120/90/60 giây, dictation/shadowing và tự đánh giá nguyên nhân sai.
 - [x] Nút chấm AI có thao tác gửi bài rõ ràng và hạn mức; không tự gọi API tính phí.
-- [ ] Kiểm thử tích hợp lại toàn bộ với server Rust/SQLite thật; nghe TTS, micro và nhận dạng giọng nói thật trên thiết bị.
-- [ ] Hoàn thiện nội dung, ảnh/audio thật, biểu đồ tiến bộ và các vòng học chuyên sâu còn thiếu theo mục tiêu tổng thể.
+- [x] Bắt buộc evidence phía server; mixed luân phiên section; SRS cụm tự thêm, tra từ trong bài; study extensive/skim/scan lưu thời gian idempotent và WPM ước tính.
+- [x] Full mock Nghe + Đọc khóa cửa sổ từng phần theo server, bảo toàn nháp phần cũ và không reset sau reload; mini/chẩn đoán dùng tổng thời gian.
+- [x] Học mẫu/điền khung trước khi viết, chuỗi bản sửa; tự ghi nhận khi nghe lại Speaking; biểu đồ thời gian, độ chính xác, WPM, từ đệm và thống kê nguyên nhân sai kèm cách khắc phục.
+- [x] Review và sửa ngày hẹn local, due counts theo exam, ownership, migration, Markdown; Part 1/2 có dictation/shadowing cả các lựa chọn nghe.
+- [x] Kiểm thử server Rust/SQLite thật và browser nối server thật, dùng DB tạm riêng; migration 002→003 giữ dữ liệu cũ.
+- [x] 19 asset hình: 12 ảnh TOEIC Part 1 và 7 biểu đồ/bản đồ IELTS Task 1; đồng bộ 15 Writing/8 Speaking picture với ảnh. Đã kiểm tra hình, dữ liệu, ảnh hiển thị và quyền truy cập API.
+- [x] Gợi ý paraphrase tự động từ kho cặp biên soạn, yêu cầu xác nhận ngữ cảnh trước SRS; chẩn đoán riêng Nghe/Đọc có 30 phút mỗi kỹ năng.
+- [x] Rubric AI có descriptor diễn đạt lại cho Band 4–9; metadata MP3 tùy chọn cho tương thích về sau. TTS vẫn là cách phát hiện tại.
+- [x] Heuristic Writing bổ sung tín hiệu từ vựng/cấu trúc tổng quát, không trừ điểm vì tín hiệu comma splice chưa chắc; regression 21/21 cặp bài mẫu theo chỉ số liên tục, không tra cứu bài nộp trong mẫu. Câu picture ngắn được kiểm từ khóa/dạng từ.
+- [x] Theo yêu cầu bổ sung: thu thập 40 liên kết từ 10 website, gồm 6 PDF chính thức; kiểm tra 40/40 liên kết, ghi điều kiện truy cập/quyền sử dụng và thêm trang Tài liệu web có bộ lọc. Xem `MATERIALS.md`.
+- [x] Sửa CSS dropdown/input/button và khoảng cách các trường, kiểm bàn phím, desktop/mobile; sửa tên tài khoản thử tiếng Việt, giữ DB khi cập nhật localhost.
+- [x] Chuyển EnglishMoMo: 26 khóa, 1.062 bài, 9.790 mục từ, 3.251 ảnh local; giữ source, payload và 4 SQLite backup. Tích hợp nhóm 5 từ, quiz thích nghi, hỏi lại từ sai, FSRS-6, sổ tay, xếp hạng và hoạt động Tổng quan. Đối chiếu trực tiếp nguồn và checksum pass. Xem `ENGLISHMOMO_MIGRATION.md` (1 ảnh bìa đã 404 ở nguồn).
+- [x] Hoàn thiện transcript: đánh dấu câu khớp bằng chứng/đáp án và cụm trùng phương án nhiễu; giữ các nhãn khi tô câu đang phát, có regression test.
+- [x] Thiết kế và tích hợp nhân vật đồng hành Pip cùng các trạng thái hướng dẫn/phản hồi, có tùy chọn ẩn; đã xem hình desktop/mobile.
+- [x] Thêm âm thanh nền, điều khiển âm lượng/bật tắt và lưu tùy chọn theo tài khoản; phối hợp với TTS, ghi âm, nghe lại, thi thử và trạng thái tab.
+- [x] Thêm hiệu ứng âm thanh và hình ảnh cho sự kiện học; hỗ trợ tắt âm, giảm chuyển động, focus bàn phím và chống phát lặp theo event id.
+- [x] Kiểm thử tự động nhân vật/âm nền/hiệu ứng: desktop/mobile, tách tài khoản, không autoplay, ưu tiên TTS/micro/thi thử, cleanup và provenance. Web Audio offline sinh tín hiệu thật, ưu tiên ghi âm tạo buffer im lặng; chưa suy ra kết quả phần cứng.
+- [x] Taxonomy 32 lĩnh vực/160 chủ đề có tên Việt/Anh, keywords, mapping 30 bài EnglishMoMo + 23 entry gốc + 18 bài/task hiện có; báo cáo `TOPICS.md` và API coverage tính từ library thật.
+- [x] Trang Chủ đề & lĩnh vực: tìm Việt/Anh có-không dấu và keywords, lọc lĩnh vực/exam/level/kỹ năng, mở đúng bài theo ID, học/ôn nhóm từ, xem lại bài đã nộp và tiến độ cá nhân. Giữ nguyên lịch FSRS gốc; entry dùng chung giữa các chủ đề không tạo lịch riêng.
+- [x] Đủ 160 gói trong ba đợt 1–12, 13–24, 25–32: mỗi gói ≥15 từ/cụm, 1 Reading + 1 Listening có 2 câu/bài, evidence/giải thích/nhiễu, 1 Writing + 1 Speaking có scaffold/useful language/bài mẫu. 320 từ nền dùng lại cùng ID, 800 cụm riêng có ví dụ trong bài. Đã rà soát câu bằng chứng và mẫu đại diện cả 32 lĩnh vực; level 2–3 là độ khó biên tập, chưa được chuẩn hóa bên ngoài.
+- [x] Bài nền tảng dùng chung hai kỳ thi, có nhãn riêng; không vào pool đề thi/thích nghi, không tạo điểm thi, không cập nhật mastery/chẩn đoán và không gọi AI chấm điểm thi. Vẫn kết nối sổ lỗi, transcript/dictation, bài mẫu, bản sửa và SRS hiện có.
+- [x] Kiểm thử taxonomy/FK/duplicate/orphan/level, coverage không đếm trùng nghĩa, tìm có-không dấu/keywords, mở bài đúng ID, ownership/progress, SRS giữ ID/lịch giữa chủ đề và nguồn, browser desktop/mobile.
+- [x] Lịch sử thi thử truy vấn theo tài khoản từ server, lọc kỳ thi và phân trang; tiếp tục bài trên trình duyệt mới khi localStorage trống. Giữ API nhập mã và nháp cũ.
+- [x] Theo yêu cầu tiếp: dùng model Supertonic-3/runtime có sẵn của SuperMOOO để đọc tiếng Anh. Phát WAV qua API có auth, cache theo user, hủy phát khi dừng/điều hướng, giữ ưu tiên âm thanh. Runtime/cổng/config riêng; Job Object trên Windows dọn đúng tiến trình con khi app thoát, không đụng server SuperMOOO. Đã sinh WAV thật, kiểm tín hiệu không im lặng/cache/ownership và browser phát/hủy audio.
+- [x] Game ngữ pháp hiệu quả: 14 chủ điểm/126 câu tự soạn, 3 kiểu chọn/xếp/sửa + mixed/review. Phản hồi quy tắc/nhiễu tiếng Việt, lỗi quay lại tối đa hai lần, lần thử đầu tách retry, lịch ôn 1–3–7–14–30 ngày không tăng nhiều nấc trong ngày. Lưu/resume/progress theo user, không tạo điểm thi. Kiểm browser desktop/mobile/bàn phím, sửa câu có phương án tương đương, replay/ownership và migration 005.
+- [ ] **ĐỂ SAU theo yêu cầu người dùng**: nghe TTS/âm nền/hiệu ứng, ghi âm micro, nghe lại và nhận dạng trên thiết bị thật; xác nhận âm nền/hiệu ứng không lọt vào bản ghi Speaking. Chưa xác minh và không tự đánh dấu đạt.
 
-Hợp đồng API và cách chạy hiện tại: xem `README.md`. Các bước gốc dưới đây vẫn là mục tiêu tổng thể; chưa đánh dấu hoàn tất toàn hệ thống.
+Hợp đồng API và cách chạy: xem `README.md` và `BACKEND_API.md`; độ phủ/provenance: `TOPICS.md`. Các mục triển khai và kiểm thử tự động đã hoàn thành. Kiểm thiết bị được người dùng yêu cầu để sau, giữ nguyên trạng thái chưa xác minh. Audio bài học hiện dùng TTS theo thiết kế, chưa có bản thu sẵn; bản thu là hướng nâng cấp, không được ghi nhận đã có.
 
-Kiểm chứng mốc backend ban đầu (ghi nhận từ lần triển khai trước, chưa chạy lại trên máy hiện tại):
-- `cargo build`, `cargo test --all-targets`: pass, 11 test; gồm auth/session, cách ly user, nộp bài lặp/rollback, validator và quy đổi điểm.
-- `validate` / `stats`: 30 file, 147 item, 283 câu hỏi, 60 task, 166 từ, 23 bài học; 0 lỗi, 0 cảnh báo nội dung.
-- Smoke HTTP server thật với SQLite tạm: 18 check pass, gồm auth → hồ sơ → TOEIC Reading → nộp/lịch sử → IELTS Listening và static assets.
-- `node --check static/app.js`, `cargo fmt --check`, `cargo clippy --all-targets`: pass; Clippy còn warning về thành phần scaffold chưa sử dụng và style có sẵn.
-- Chưa kiểm tra thao tác giao diện/phát âm thực tế: runtime Computer Use không kết nối native pipe và không có browser khả dụng.
+Giới hạn sư phạm của bản hiện tại:
+- So khớp dictation/shadowing và Read Aloud dựa trên transcript; nhãn lỗi âm cuối/đồng âm là gợi ý văn bản, không phân tích âm vị. Biểu đồ Speaking đếm từ đệm, không đo khoảng dừng thực tế.
+- WPM study ước tính từ số từ toàn bài và thời gian; không xác nhận người học đã đọc hết hay đã biết 98% vốn từ.
+- Cặp paraphrase được gợi ý tự động trong phạm vi kho biên soạn; người học vẫn phải xác nhận nghĩa/ngữ cảnh trước SRS. Đây không phải suy luận ngữ nghĩa cho mọi câu tự do.
+- Nhãn cấu trúc bài mẫu là gợi ý theo đoạn, không phải phân tích ngôn ngữ hoàn chỉnh. Checklist và focused feedback dùng quy tắc; điểm W/S chỉ là khoảng tham khảo từ văn bản.
+- Không gọi AI thật trong kiểm thử; SDK đã được kiểm bằng mock. Chỉ người học bấm thao tác gửi có phí mới gọi dịch vụ.
 
-Mốc tiếp nối giao diện:
-- `node --check static/app.js`; `node --test tests/frontend.test.cjs`: 5 kiểm tra logic lưu nháp, lỗi mạng, chờ lưu trước nộp, đồng hồ và hủy chuỗi TTS.
-- `node --test tests/frontend.browser.cjs`: 8 kịch bản Chromium với API fixture: dashboard/Đọc/bằng chứng/SRS/ôn lỗi; Viết/AI thao tác rõ ràng/bản sửa; ghi âm và giải phóng micro; lưu/khôi phục/nộp nháp; chặn chuyển trang khi lưu lỗi; tự nộp hết giờ/màn hình nhỏ; transcript/dictation/shadowing; audio thi thử một lượt.
-- Kiểm tra JSON bằng Node: 39 file, 191 item, 452 câu hỏi, 115 task, 166 từ, 23 bài học. Đây là đếm/kiểm tra parse và kiểu mảng, chưa thay thế validator Rust.
-- Máy hiện tại không có `cargo` trong PATH hoặc các vị trí toolchain thông thường; chưa chạy lại build/test/validate Rust. Browser test dùng API và thiết bị giả lập, chưa xác minh tích hợp backend, âm thanh thật hay gọi AI thật.
+Kiểm chứng hiện tại:
+- `cargo build`, `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`: pass; toolchain có tại `C:\Users\Admin\.cargo\bin`.
+- `cargo test --all-targets`: 40/40 pass, gồm auth/session, ownership, idempotence, learning/SRS, FSRS-6 và đối chiếu ts-fsrs, full mock, heuristic/correction viết hoa, Markdown, MP3 metadata, SDK AI mock, tìm tiếng Việt, validator/coverage chủ đề và luật game ngữ pháp.
+- `node --test tests/frontend.test.cjs`: 11/11; `tests/frontend.browser.cjs`: 10/10 với HTTP/device fixture, gồm paraphrase, xác nhận trước SRS và nhãn bằng chứng/nhiễu trong transcript.
+- `node --test tests/server.integration.cjs`: 16/16 với Rust/SQLite thật; migration, auth, CSRF, ownership, local dates, SRS/study, bản sửa, mock, diagnostic, ảnh và nguồn tài liệu.
+- `node --test tests/newfeatures.browser.cjs`: 7/7 Chromium nối server thật; các vòng học, ảnh Task 1, bộ lọc tài liệu, full mock và P1 dictation/shadowing.
+- `tests/assets.test.cjs` và `tests/resources.test.cjs`: 2/2; kiểm tra 19 ảnh gắn 42 nhiệm vụ/câu, quota và 40 URL từ đúng 10 nguồn.
+- `tests/courses.integration.cjs` và `tests/courses.browser.cjs`: 9/9; đối chiếu từng trường, hash source/ảnh, FSRS, ownership/replay, nhóm 5 từ, retry/known, notebook/ranking, Unicode, CSS và responsive. Ca tìm sổ tay chờ đúng response và DOM thay cho load-state của SPA; đã chạy lại file browser 2/2 sau khi sửa đồng bộ test.
+- `tests/experience.test.cjs`: 6/6; `tests/experience.browser.cjs`: 7/7. Kiểm opt-in âm thanh, chặn lồng nhau TTS/micro/playback, tab ẩn/thi/điều hướng, tùy chọn từng tài khoản, reduced motion, trạng thái Pip, focus và lỗi quyền micro. `OfflineAudioContext` thật xác nhận tín hiệu không clipping và buffer im lặng khi ghi âm được ưu tiên.
+- `tests/topics.integration.cjs`: 7/7; `tests/topics.browser.cjs`: 4/4. Kiểm 160 gói/32 lĩnh vực, tái tạo authoring, coverage, filter/keywords, bài nền tảng không tạo điểm/đề thi, exact item launch, bài mẫu/bản sửa, sổ lỗi, shared SRS, dữ liệu từng tài khoản và history server-backed.
+- `tests/grammar.integration.cjs`: 4/4; `tests/grammar.browser.cjs`: 3/3; `tests/speech.integration.cjs`: 2/2; `tests/speech.browser.cjs`: 1/1, chạy với `RUN_LOCAL_TTS=1`. Model thực tạo WAV PCM không im lặng, cache/ownership và dọn runtime riêng pass; Chrome thực phát audio model và hủy audio trễ khi điều hướng. Game kiểm cả quy tắc giữ nghĩa câu điều kiện, phương án sửa tương đương, retry, lịch ôn và responsive. Đây không phải kiểm loa/micro vật lý.
+- **Lần chạy tổng cuối: 89/89 ca Node/Chromium pass**, 0 fail/skip; log `local/all-tests-tts-grammar.log`. Build/fmt/Clippy pass. Evidence và hash: `local/verification/plan-audit.json`.
+- `validate`: 51 JSON, 541 item/1.122 câu, 465 task, 750 từ luyện thi, 40 bài học, 40 liên kết ngoài; tổng kho từ vựng 27 khóa/1.254 bài/10.910 entry, trong đó EnglishMoMo giữ nguyên 26/1.062/9.790 và tự soạn 1/192/1.120; 0 lỗi, 0 cảnh báo. Kho cũ 221 item/482 câu và 145 task không bị thay thế. 40/40 URL được kiểm tra thành công ngày 2026-12-22.
+- Screenshot các flow chính đã được tạo và xem. Không suy từ các test này ra việc micro/TTS/nhận dạng hoặc điểm AI thật đã hoạt động.
+- Probe Chrome trước khi bổ sung bộ điều phối âm thanh, không mock speech: có 3 giọng tiếng Anh; nút “Nghe phát âm” trong Từ vựng phát bằng local voice, nhận `start` và `end` sau 1.842 ms, không lỗi. Có MediaRecorder/recognition và thấy 1 input/1 output; quyền micro ở `prompt`, không đổi quyền hoặc bắt đầu ghi âm/nhận dạng. Đây là bằng chứng lịch sử của đường TTS, chưa chứng minh phần cứng hoặc bản phối âm mới. Lưu tại `local/verification/audio-probe.json`.
 
-1. **Scaffold**: `cargo new`, deps, kiểu content và validator (`cargo run -- validate`), migrations. Tôi tự làm.
-2. **Nội dung**: 10 agent `implementer` song song (chi tiết từng bộ đã soạn), chạy cùng lúc với bước 3–5.
-3. **Backend**: auth, API practice/mock, scoring, learning engine, ai.rs. Tôi viết hợp đồng API; giao `implementer` các module độc lập.
-4. **Frontend SPA**: `implementer`, theo hợp đồng API.
-5. **Tích hợp**: chạy validate trên toàn bộ nội dung và sửa lỗi dữ liệu.
-6. **Review** bảo mật (auth/session) và chất lượng: `deep-worker`.
+Phần để sau duy nhất theo yêu cầu người dùng: kiểm phần cứng âm thanh. Giữ trạng thái chưa xác minh, không tự đánh dấu đạt và không tiếp tục hỏi lại. Không có commit/push; thư mục `D:\Project\EnglishMoMo` chưa bị sửa hoặc xóa.
 
 ## Kiểm chứng
 - `cargo build` và `cargo test`: unit test cho bảng quy đổi TOEIC/IELTS và luật làm tròn overall, SM-2, so khớp đáp án gap (không phân biệt hoa thường, biến thể), heuristic writing trên bài mẫu (band 8 phải cao hơn band 6.5), validator bắt được JSON lỗi.
 - `cargo run -- validate`: 0 lỗi, in số item/câu theo từng section.
 - `cargo run -- serve` rồi smoke test bằng curl: đăng ký → đăng nhập → onboarding → lấy bài → nộp đáp án → thi thử → nhận điểm quy đổi.
 - Thao tác tay trên Chrome: nghe (TTS), ghi âm và transcript Speaking, nộp Writing, ôn flashcard.
+- Trải nghiệm bổ sung: kiểm tra nhân vật và các trạng thái, âm nền/hiệu ứng mặc định tắt, lưu tùy chọn theo tài khoản, ưu tiên TTS/micro/thi thử, không phát chồng khi điều hướng/ẩn tab; kiểm reduced motion, bàn phím và mobile. Kiểm thực tế tiếng nền không lọt vào bản ghi Speaking.
 - AI: test bằng mock client của SDK (`test-util`); nếu có key thì chấm thật 1 bài.

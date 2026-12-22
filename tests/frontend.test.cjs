@@ -19,6 +19,28 @@ function deferred() {
   return {promise,resolve,reject};
 }
 
+test('model speech chunks preserve text and bound long strings without spaces',()=>{
+  const {speechChunks:chunks}=app(),sentence='Please review this sentence before the meeting. '.repeat(30).trim();
+  const pieces=Array.from(chunks(sentence));assert.ok(pieces.every(s=>s.length<=400));assert.equal(pieces.join(' '),sentence);
+  const unbroken='x'.repeat(1201),parts=Array.from(chunks(unbroken));assert.equal(parts.length,4);assert.equal(parts.join(''),unbroken);
+});
+
+test('paraphrase suggestions match curated phrases in both directions with word boundaries',() => {
+  const {paraphraseCandidates:candidates}=app();
+  assert.equal(candidates('Can employees buy tickets?','Staff members can purchase tickets here.').length,2);
+  assert.equal(candidates('Is admission at no cost?','Entry is free of charge.')[0].equivalent,'free of charge');
+  assert.equal(candidates('When can visitors reserve a room?','They can book a room online.')[0].meaning_vi,'đặt phòng');
+  assert.equal(candidates('When can visitors reserve a room?','The book is in a room upstairs.').length,0);
+  assert.equal(candidates('Which employees are available?','The understaff members met here.').length,0);
+});
+
+test('paraphrase suggestions reject missing counterpart, negated and conditional contexts',() => {
+  const {paraphraseCandidates:candidates}=app();
+  assert.equal(candidates('Can employees buy tickets?','The event begins at nine.').length,0);
+  for (const evidence of ['Entry is not free of charge.','Entry is no longer free of charge.','Entry is free of charge if a sponsor pays.']) assert.equal(candidates('Is entry at no cost?',evidence).length,0);
+  assert.equal(candidates("Why can't staff members attend?",'Employees attend every year.').length,0);
+});
+
 test('draft writes are serialized and coalesce into the latest immutable answers',async () => {
   const context = app(), calls = [], first = deferred();
   const saver = context.draftSaver(async data => { calls.push(data); if (calls.length === 1) await first.promise; });
@@ -75,4 +97,32 @@ test('navigation invalidates a queued TTS continuation',() => {
   assert.equal(utterances[0].text,'First');
   context.stopAudio(); utterances[0].onend();
   assert.equal(utterances.length,1);
+});
+
+test('transcript identifies evidence and spoken distractors on word boundaries',() => {
+  const {transcriptAnnotations:annotate}=app();
+  const item={questions:[{id:'q',labels:['A','B'],options:['nine','ten']}]};
+  const result={feedback:[{id:'q',answer:'A',evidence:'The office opens at nine.'}]};
+  const lines=['The office opens at NINE.','At ten, the maintenance crew arrives.','Often, maintenance starts early.'].map(text=>({text}));
+  assert.deepEqual(JSON.parse(JSON.stringify(annotate(item,result,lines))),[
+    {evidence:[1],distractors:[]},{evidence:[],distractors:[1]},{evidence:[],distractors:[]},
+  ]);
+});
+
+test('transcript retains both self-correction cues and evidence spanning multiple sentences',() => {
+  const {transcriptAnnotations:annotate}=app();
+  const item={questions:[{id:'price',labels:['A','B'],options:['fifty pounds','fifteen pounds']},{id:'booking',labels:[],options:[]}]};
+  const result={feedback:[{id:'price',answer:'A',evidence:'The new price is fifty pounds.'},{id:'booking',answer:'Friday',evidence:'It costs fifty pounds. Please book before Friday.'}]};
+  const lines=[{text:'Fifteen pounds. Sorry, the new price is fifty pounds.'},{text:'Please book before Friday.'}];
+  assert.deepEqual(JSON.parse(JSON.stringify(annotate(item,result,lines))),[
+    {evidence:[1],distractors:[1]},{evidence:[2],distractors:[]},
+  ]);
+});
+
+test('transcript reveals nothing before grading and accepts alternative correct labels',() => {
+  const {transcriptAnnotations:annotate}=app();
+  const item={questions:[{id:'q',labels:['A','B'],options:['At nine.','At ten.']}]},lines=[{text:'At nine.'},{text:'At ten.'}];
+  assert.ok(annotate(item,null,lines).every(a=>!a.evidence.length&&!a.distractors.length));
+  assert.ok(annotate(item,{feedback:[{id:'q',answer:'A / B'}]},lines).every(a=>a.evidence.length===1&&!a.distractors.length));
+  assert.ok(annotate(item,{feedback:[{id:'q',answer:'unknown'}]},lines).every(a=>!a.evidence.length&&!a.distractors.length));
 });

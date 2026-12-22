@@ -28,6 +28,7 @@ use crate::{
 
 #[derive(Clone)]
 pub struct AppState {
+    pub speech: Arc<crate::speech::Speech>,
     pub db: Db,
     pub library: Arc<Library>,
     pub config: Config,
@@ -41,6 +42,7 @@ impl AppState {
         let dummy_hash = auth::hash_password("unused-login-timing-placeholder")
             .map_err(|e| anyhow::anyhow!(e.1))?;
         Ok(Self {
+            speech: Arc::new(crate::speech::Speech::from_env()?),
             db,
             library,
             config,
@@ -106,6 +108,15 @@ pub fn router(state: AppState) -> Router {
             }),
         )
         .route(
+            "/experience.js",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+                    include_str!("../static/experience.js"),
+                )
+            }),
+        )
+        .route(
             "/style.css",
             get(|| async {
                 (
@@ -126,6 +137,10 @@ pub fn router(state: AppState) -> Router {
         .route("/api/progress", get(progress))
         .route("/api/lessons", get(lessons))
         .route("/api/vocab", get(vocab))
+        .merge(crate::courses::routes())
+        .merge(crate::topics::routes())
+        .merge(crate::speech::routes())
+        .merge(crate::grammar::routes())
         .merge(crate::learning::routes())
         .merge(crate::production::routes())
         .merge(crate::tests_api::routes())
@@ -147,6 +162,8 @@ async fn asset(
         "image/jpeg"
     } else if filename.ends_with(".webp") {
         "image/webp"
+    } else if filename.ends_with(".gif") {
+        "image/gif"
     } else {
         return Err(ApiError::not_found());
     };
@@ -319,6 +336,8 @@ struct PracticeInput {
     section: String,
     #[serde(default)]
     mode: Option<String>,
+    #[serde(default)]
+    item_id: Option<String>,
 }
 
 async fn practice_start(
@@ -328,7 +347,8 @@ async fn practice_start(
 ) -> Result<Json<Value>, ApiError> {
     if !matches!(input.skill, Skill::Listening | Skill::Reading)
         || (input.mode.as_deref() != Some("mixed")
-            && content::section_info(input.exam, input.skill, &input.section).is_none())
+            && content::section_info(input.exam, input.skill, &input.section).is_none()
+            && !(input.section == "topic" && input.item_id.is_some()))
     {
         return Err(ApiError::bad_request("Chọn section Nghe/Đọc hợp lệ"));
     }
@@ -344,6 +364,23 @@ async fn practice_start(
     if profile.exam != input.exam {
         return Err(ApiError::bad_request("Kỳ thi khác hồ sơ hiện tại"));
     }
+    let exact = input
+        .item_id
+        .as_ref()
+        .map(|id| {
+            let item = state.library.item(id).ok_or_else(ApiError::not_found)?;
+            if input.mode.as_deref() == Some("mixed")
+                || item.skill != input.skill
+                || item.section != input.section
+                || (!item.foundation && item.exam != input.exam)
+            {
+                return Err(ApiError::bad_request(
+                    "Bài không khớp kỳ thi/kỹ năng/section hoặc mode",
+                ));
+            }
+            Ok(item)
+        })
+        .transpose()?;
     // Prefer unseen items, then items practised least recently. Randomise ties.
     let mut candidates: Vec<_> = state
         .library
@@ -357,6 +394,9 @@ async fn practice_start(
             },
         )
         .collect();
+    if let Some(item) = exact {
+        candidates = vec![item];
+    }
     candidates.shuffle(&mut rand::rng());
     let conn = state.db.conn();
     let mut statement =
@@ -424,7 +464,7 @@ async fn practice_start(
         .first()
         .ok_or_else(|| ApiError(StatusCode::CONFLICT, "Section này chưa có nội dung".into()))?;
     conn.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,items_json) VALUES(?1,'practice',?2,?3,?4,?5)",
-        params![user_id,input.exam.as_str(),input.skill.as_str(),item.section,serde_json::to_string(&[&item.id])?])?;
+        params![user_id,if item.foundation {"foundation"} else {input.exam.as_str()},input.skill.as_str(),item.section,serde_json::to_string(&[&item.id])?])?;
     Ok(Json(
         json!({"attempt_id":conn.last_insert_rowid(),"item":content::item_public(item)}),
     ))
@@ -521,19 +561,21 @@ async fn practice_submit(
         let ok = question.is_correct(response);
         correct += usize::from(ok);
         tx.execute("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
-            params![id,user_id,item.id,question.id,item.exam.as_str(),item.section,question.skill_tag,item.level,response,ok])?;
+            params![id,user_id,item.id,question.id,if item.foundation {"foundation"} else {item.exam.as_str()},item.section,question.skill_tag,item.level,response,ok])?;
         if !ok {
             tx.execute("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,?5)
                 ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,stage=0,resolved=0,wrong_count=wrong_count+1,due_at=excluded.due_at,updated_at=datetime('now')",
                 params![user_id,item.id,question.id,response,db::after_days(1)])?;
         }
-        let rating: f64 = tx.query_row("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4",
+        if !item.foundation {
+            let rating: f64 = tx.query_row("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4",
             params![user_id,item.exam.as_str(),item.section,question.skill_tag],|r| r.get(0)).optional()?.unwrap_or(2.5);
-        let expected = 1.0 / (1.0 + (f64::from(item.level) - rating).exp());
-        let next_rating = (rating + 0.4 * (f64::from(ok) - expected)).clamp(0.0, 5.0);
-        tx.execute("INSERT INTO mastery(user_id,exam,section,skill_tag,rating,n,correct) VALUES(?1,?2,?3,?4,?5,1,?6)
+            let expected = 1.0 / (1.0 + (f64::from(item.level) - rating).exp());
+            let next_rating = (rating + 0.4 * (f64::from(ok) - expected)).clamp(0.0, 5.0);
+            tx.execute("INSERT INTO mastery(user_id,exam,section,skill_tag,rating,n,correct) VALUES(?1,?2,?3,?4,?5,1,?6)
             ON CONFLICT(user_id,exam,section,skill_tag) DO UPDATE SET n=n+1,correct=mastery.correct+excluded.correct,rating=excluded.rating",
             params![user_id,item.exam.as_str(),item.section,question.skill_tag,next_rating,ok])?;
+        }
         let selected = input.evidence.as_ref().and_then(|e| e.get(&question.id));
         let evidence_match = selected.map(|e| {
             let e = content::normalize_answer(e);
@@ -565,7 +607,17 @@ async fn practice_submit(
             * 60.0
             / seconds as f64
     });
-    let result = json!({"attempt_id":id,"correct":correct,"total":item.questions.len(),"score":scoring::estimate(item.exam,item.skill,correct,item.questions.len()),"feedback":feedback,"reading_wpm":reading_wpm});
+    let score = if item.foundation {
+        json!({"value":null,"note_vi":"Bài nền tảng theo chủ đề; không quy đổi thành điểm thi."})
+    } else {
+        serde_json::to_value(scoring::estimate(
+            item.exam,
+            item.skill,
+            correct,
+            item.questions.len(),
+        ))?
+    };
+    let result = json!({"attempt_id":id,"correct":correct,"total":item.questions.len(),"score":score,"feedback":feedback,"reading_wpm":reading_wpm});
     tx.execute("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3 WHERE id=?4 AND user_id=?5", params![item.questions.len() as i64,correct as i64,serde_json::to_string(&result)?,id,user_id])?;
     tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![user_id,db::today(),seconds.min(3600)])?;
     tx.commit()?;
@@ -581,7 +633,7 @@ async fn progress(
     let mut stmt = conn.prepare("SELECT id,exam,skill,section,total,correct,finished_at FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 20")?;
     let history = stmt.query_map([user_id],|r| Ok(json!({"id":r.get::<_,i64>(0)?,"exam":r.get::<_,String>(1)?,"skill":r.get::<_,String>(2)?,"section":r.get::<_,String>(3)?,"total":r.get::<_,i64>(4)?,"correct":r.get::<_,i64>(5)?,"finished_at":r.get::<_,String>(6)?})))?.collect::<Result<Vec<_>,_>>()?;
     let due: i64 = conn.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam=(SELECT exam FROM profiles WHERE user_id=?1))",
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND (exam=(SELECT exam FROM profiles WHERE user_id=?1) OR exam='foundation'))",
         params![user_id, db::today()],
         |r| r.get(0),
     )?;

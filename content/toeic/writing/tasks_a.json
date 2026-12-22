@@ -1,326 +1,854 @@
 {
   "tasks": [
     {
-      "id": "toeic-w-pic-001", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 1,
-      "title": "Man carrying boxes", "topic": "workplace",
+      "id": "toeic-w-pic-001",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 1,
+      "title": "Working in a cafe · sentence 1",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "A man in a blue work jacket and a yellow safety helmet is walking along an aisle in a large warehouse. He is holding a stack of three cardboard boxes in both arms. Tall metal shelves filled with more boxes stand on both sides of the aisle.",
-      "keywords": ["man", "carry"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "Chọn một hành động rõ nhất trong tranh. Dùng thì hiện tại tiếp diễn (is carrying). Có thể đổi dạng từ (carry -> carrying/carries). Câu phải ĐÚNG ngữ pháp, đủ chủ ngữ - động từ, và liên quan đến tranh; thêm một chi tiết (địa điểm, vật) để đạt điểm cao.",
-      "outline_vi": "Chủ ngữ (the man) + động từ chia đúng (is carrying) + tân ngữ (boxes) + cụm chỉ nơi chốn (down the warehouse aisle).",
-      "useful_language": ["is carrying", "down the aisle", "a stack of", "wearing a helmet", "in a warehouse", "both arms"],
-      "samples": [
-        { "score": "Score 3", "text": "The man is carrying a stack of boxes down the warehouse aisle.", "comment_vi": "Dùng đủ 2 từ, thì đúng, có thêm chi tiết nơi chốn. Câu đơn giản nhưng chính xác nên đạt điểm tối đa." },
-        { "score": "Score 3", "text": "A man in a yellow helmet carries three boxes between the tall shelves.", "comment_vi": "Đổi dạng từ carry -> carries hợp lệ; thêm mô tả helmet và vị trí làm câu giàu thông tin hơn." }
+      "data": "A man is typing on a laptop at a wooden cafe table. A cup of coffee and a wooden tray are on the table. Large windows and green plants are behind him.",
+      "keywords": [
+        "man",
+        "use"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "A man is using a laptop at a cafe table.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "The man uses a laptop beside a cup of coffee.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-cafe.png"
     },
     {
-      "id": "toeic-w-pic-002", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 2,
-      "title": "Umbrellas in the rain", "topic": "weather",
+      "id": "toeic-w-pic-002",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 2,
+      "title": "Loading a delivery van · sentence 2",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "Several pedestrians are walking on a wet city sidewalk on a rainy day. Most of them are holding open umbrellas. A woman in a red coat at the front of the picture is just opening her umbrella. Cars with their headlights on are driving along the shiny street.",
-      "keywords": ["because", "umbrella"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "'because' là liên từ: phải nối hai mệnh đề, mỗi mệnh đề có chủ ngữ + động từ. Không viết 'Because the rain.' (thiếu động từ). Câu phức đúng ngữ pháp được điểm cao hơn câu đơn rời rạc.",
-      "outline_vi": "Mệnh đề chính (woman opens her umbrella) + because + mệnh đề lý do (it is raining). Hoặc đảo: Because it is raining, ..., (có dấu phẩy).",
-      "useful_language": ["because it is raining", "open an umbrella", "pedestrians", "on the sidewalk", "wet street", "heavy rain"],
-      "samples": [
-        { "score": "Score 3", "text": "Because it is raining, most of the pedestrians are holding umbrellas.", "comment_vi": "Dùng because đúng cấu trúc, mệnh đề đầy đủ, nội dung khớp tranh." },
-        { "score": "Score 3", "text": "The woman in the red coat is opening her umbrella because the rain has just started to fall heavily.", "comment_vi": "Câu dài nhưng chính xác; dùng hiện tại tiếp diễn và hiện tại hoàn thành tự nhiên." }
+      "data": "Two workers wearing reflective vests are beside the open back doors of a delivery van. One worker is loading a cardboard box while the other holds a clipboard. More boxes are on the pavement.",
+      "keywords": [
+        "while",
+        "carry"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "One worker is carrying a box while the other holds a clipboard.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "While one worker holds a clipboard, the other is carrying a box into the van.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-delivery.png"
     },
     {
-      "id": "toeic-w-pic-003", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 2,
-      "title": "Customer paying at a cafe", "topic": "shopping",
+      "id": "toeic-w-pic-003",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 2,
+      "title": "Choosing fruit at a market · sentence 3",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "A customer in a gray sweater stands at the counter of a small coffee shop and holds a credit card toward a card reader. A cashier wearing a green apron is smiling and handing over a paper cup. A display case with pastries is next to the register.",
-      "keywords": ["customer", "pay"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "Chú ý giới từ: pay for the coffee, pay with a credit card. Có thể dùng 'is going to pay' hoặc 'is paying'. Đừng quên mạo từ trước danh từ đếm được (the customer).",
-      "outline_vi": "The customer + is paying + for/with ... + at the counter.",
-      "useful_language": ["pay for", "pay with a credit card", "at the counter", "cashier", "card reader", "paper cup"],
-      "samples": [
-        { "score": "Score 3", "text": "The customer is paying for his coffee with a credit card.", "comment_vi": "Giới từ for/with đúng, đủ 2 từ khóa, thì phù hợp." },
-        { "score": "Score 3", "text": "At the counter, a customer pays with a card while the cashier hands him a cup.", "comment_vi": "Thêm mệnh đề với while, vẫn chính xác; không dùng từ khóa 'while' vì không bắt buộc nên không bị trừ." }
+      "data": "Fruit is displayed in wooden crates beneath a red-and-white striped awning. A vendor is arranging the fruit while a customer in front of the stall examines an apple.",
+      "keywords": [
+        "customer",
+        "choose"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "A customer is choosing an apple at a fruit stall.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "The customer is choosing fruit displayed under a striped awning.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-market.png"
     },
     {
-      "id": "toeic-w-pic-004", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 3,
-      "title": "Colleagues talking", "topic": "workplace",
+      "id": "toeic-w-pic-004",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 3,
+      "title": "At the pharmacy counter · sentence 4",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "Two colleagues, a man and a woman, are standing next to a desk in a bright open-plan office. The woman is holding a tablet computer and pointing at the screen. The man is looking at it and talking. Computers and papers cover the desk.",
-      "keywords": ["while", "talk"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "'while' + mệnh đề (S + V) hoặc 'while + V-ing' khi cùng chủ ngữ. Hai hành động xảy ra đồng thời: dùng hiện tại tiếp diễn cho cả hai.",
-      "outline_vi": "The man is talking while the woman points at the tablet. / The woman holds a tablet while talking to her colleague.",
-      "useful_language": ["while", "talk to/with", "hold a tablet", "point at the screen", "colleague", "open-plan office"],
-      "samples": [
-        { "score": "Score 3", "text": "The two colleagues are talking while they look at the screen of a tablet.", "comment_vi": "While nối hai hành động đồng thời; ngữ pháp và từ khóa đều đúng." },
-        { "score": "Score 3", "text": "While the man is talking, the woman is pointing at something on her tablet.", "comment_vi": "Đảo vế với dấu phẩy đúng; mô tả chi tiết sát tranh." }
+      "data": "A pharmacist in a white coat is handing a small bottle to a man across the counter. He is reaching out to receive it. Shelves of medicine are behind the pharmacist.",
+      "keywords": [
+        "while",
+        "hand"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "The pharmacist is handing a bottle to a customer while he reaches towards her.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "While the customer holds out his hand, the pharmacist is giving him a bottle.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-pharmacy.png"
     },
     {
-      "id": "toeic-w-pic-005", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 1,
-      "title": "Worker on a ladder", "topic": "workplace",
+      "id": "toeic-w-pic-005",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 1,
+      "title": "Painting a room · sentence 5",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "A worker in overalls is climbing a metal ladder inside a hallway. In one hand he carries a new light bulb. Another worker stands at the bottom and holds the ladder steady. The ceiling light above them is missing its cover.",
-      "keywords": ["ladder", "climb"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "climb a ladder (không cần giới từ). Chú ý thì: is climbing. Có thể thêm mục đích: to change a light bulb.",
-      "outline_vi": "The worker + is climbing + a ladder + to + V (mục đích).",
-      "useful_language": ["climb a ladder", "hold the ladder", "light bulb", "to replace", "overalls", "ceiling"],
-      "samples": [
-        { "score": "Score 3", "text": "The worker is climbing a ladder to change the light bulb.", "comment_vi": "Ngắn gọn, đúng, có mục đích với to + V." },
-        { "score": "Score 3", "text": "One man climbs the ladder while his coworker holds it steady at the bottom.", "comment_vi": "Mô tả cả hai người; cấu trúc song song rõ ràng." }
+      "data": "A man in overalls is standing on a stepladder and painting a wall with a roller. A paint tray and a container are on the covered floor. The room is unfurnished and a window is open.",
+      "keywords": [
+        "ladder",
+        "paint"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "A man on a ladder is painting a wall.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "The man is painting the wall while standing on a ladder.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-painting.png"
     },
     {
-      "id": "toeic-w-pic-006", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 4,
-      "title": "Leaving a meeting", "topic": "office",
+      "id": "toeic-w-pic-006",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 4,
+      "title": "An empty meeting room · sentence 6",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "Five business people are walking out of a glass-walled conference room into a corridor. They carry notebooks and laptops. The whiteboard inside the room is covered with charts. Two of the people are smiling and talking to each other.",
-      "keywords": ["after", "meeting"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "'after' có thể là giới từ (after the meeting) hoặc liên từ (after the meeting ended). Dùng thì quá khứ hoặc hiện tại tiếp diễn nhất quán. Đừng viết 'after meeting' thiếu mạo từ.",
-      "outline_vi": "After the meeting, the participants are leaving the conference room with their laptops.",
-      "useful_language": ["after the meeting", "leave the conference room", "participants", "carry laptops", "corridor", "whiteboard"],
-      "samples": [
-        { "score": "Score 3", "text": "After the meeting ended, the participants left the conference room carrying their notebooks and laptops.", "comment_vi": "Dùng after như liên từ, thì quá khứ nhất quán, có cụm V-ing bổ sung. Rất tự nhiên." },
-        { "score": "Score 3", "text": "The employees are walking into the corridor after a long meeting.", "comment_vi": "After + cụm danh từ đúng; câu đơn giản nhưng chính xác." }
+      "data": "An empty meeting room contains a long table with chairs arranged around it. A whiteboard and a raised projection screen are on the wall. Bottles stand on the table, and daylight enters through the windows.",
+      "keywords": [
+        "although",
+        "meeting"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Although the meeting room has a table and chairs, no one is using it.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "Although chairs are arranged for a meeting, the room is empty.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-meeting-room.png"
     },
     {
-      "id": "toeic-w-pic-007", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 2,
-      "title": "Browsing bookshelves", "topic": "education",
+      "id": "toeic-w-pic-007",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 2,
+      "title": "Bicycles beside a canal · sentence 7",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "A young woman with long dark hair stands in front of a tall bookshelf in a quiet library. She is pulling a book off a middle shelf while holding two other books under her arm. Behind her, a few students are studying at long wooden tables.",
-      "keywords": ["shelf", "browse"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "browse through/along the shelves; chú ý số ít/số nhiều (shelf/shelves). Có thể dùng browsing như phân từ: 'a woman browsing the shelves'.",
-      "outline_vi": "The woman is browsing + the shelves / taking a book from the shelf + in the library.",
-      "useful_language": ["browse the shelves", "take a book from", "in the library", "under her arm", "bookshelf", "wooden tables"],
-      "samples": [
-        { "score": "Score 3", "text": "The woman is browsing the shelves of the library to find a book.", "comment_vi": "Đổi shelf thành shelves đúng; mục đích bằng to + V." },
-        { "score": "Score 3", "text": "She is taking a book from the middle shelf after browsing for a few minutes.", "comment_vi": "Dạng danh từ số ít shelf và browsing dạng V-ing sau after; chính xác." }
+      "data": "A row of bicycles is parked along a metal railing beside a canal. Trees line the path. Boats are moored on the opposite bank and a small bridge is visible in the distance.",
+      "keywords": [
+        "bicycle",
+        "park"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Bicycles are parked along a railing beside a canal.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "Several bicycles have been parked on the path by the water.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-bicycles.png"
     },
     {
-      "id": "toeic-w-pic-008", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 3,
-      "title": "Crowded platform", "topic": "transportation",
+      "id": "toeic-w-pic-008",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 3,
+      "title": "Waiting for luggage · sentence 8",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "A train platform during rush hour. Dozens of commuters in coats stand close together near the edge of the platform, waiting for the train that is just arriving. Some people check their phones and others look down the tracks.",
-      "keywords": ["crowded", "so"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "'so' nối kết quả: The platform is crowded, so ... (có dấu phẩy). Hoặc so + adj + that. Đừng dùng 'so' như 'because'.",
-      "outline_vi": "The platform is crowded, so commuters are standing close together. / It is so crowded that ...",
-      "useful_language": ["crowded", "rush hour", "commuters", "so that", "edge of the platform", "arrive"],
-      "samples": [
-        { "score": "Score 3", "text": "The platform is crowded, so many commuters are standing close to the edge.", "comment_vi": "So chỉ kết quả đúng logic, dấu phẩy đúng." },
-        { "score": "Score 3", "text": "The station is so crowded during rush hour that people can hardly move.", "comment_vi": "Cấu trúc so...that chính xác, thêm thông tin thời gian (rush hour)." }
+      "data": "Passengers are standing around an airport baggage carousel. A man in a grey coat is reaching for a black suitcase on the belt while other passengers wait with luggage. An arrivals sign is overhead.",
+      "keywords": [
+        "passenger",
+        "while"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Passengers are waiting while a man reaches for his suitcase.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "While one passenger reaches for a black case, others wait beside the carousel.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-baggage.png"
     },
     {
-      "id": "toeic-w-pic-009", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 1,
-      "title": "Watering plants", "topic": "office",
+      "id": "toeic-w-pic-009",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 1,
+      "title": "Using the copy machine · sentence 9",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "A woman in a white blouse is watering green plants in pots on a windowsill in an office. She holds a small yellow watering can. Sunlight is coming through the large window, and desks are visible in the background.",
-      "keywords": ["water", "plant"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "water là động từ ở đây (water the plants). Cẩn thận: có thể dùng water làm danh từ nhưng câu phải hợp lý. Plants số nhiều khi có nhiều chậu.",
-      "outline_vi": "The woman is watering the plants + on the windowsill / with a watering can.",
-      "useful_language": ["water the plants", "watering can", "windowsill", "in pots", "sunlight", "office"],
-      "samples": [
-        { "score": "Score 3", "text": "The woman is watering the plants on the windowsill.", "comment_vi": "Đủ hai từ, đúng nghĩa động từ water, đơn giản và chính xác." },
-        { "score": "Score 3", "text": "A woman uses a small watering can to water the plants in her office.", "comment_vi": "Câu giàu chi tiết, dùng mục đích to + V; vẫn đúng ngữ pháp." }
+      "data": "A woman wearing a blue blouse is pressing a button on a copy machine while pages come out of the machine. Another woman is sitting at a nearby desk and reading a document.",
+      "keywords": [
+        "woman",
+        "operate"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "A woman is operating a copy machine.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "The woman operates the copier while another woman reads a document.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-copier.png"
     },
     {
-      "id": "toeic-w-pic-010", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 4,
-      "title": "Outdoor cafe in cold weather", "topic": "leisure",
+      "id": "toeic-w-pic-010",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 4,
+      "title": "Greeting outside an office · sentence 10",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "Several people sit at small round tables outside a cafe on a clear day. The sky is blue and the sun is shining, but everyone is wearing heavy coats, scarves, and hats. They are drinking hot drinks from white cups.",
-      "keywords": ["although", "sunny"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "Although + mệnh đề (không dùng although + but). Cần hai mệnh đề đầy đủ và có sự đối lập. Dấu phẩy khi although ở đầu câu.",
-      "outline_vi": "Although it is sunny, the customers are wearing heavy coats and drinking hot drinks.",
-      "useful_language": ["although", "it is sunny", "wear heavy coats", "scarf", "outside the cafe", "hot drinks"],
-      "samples": [
-        { "score": "Score 3", "text": "Although it is sunny, the customers outside the cafe are wearing heavy coats and scarves.", "comment_vi": "Although đúng, hai vế đối lập rõ, khớp chi tiết tranh." },
-        { "score": "Score 3", "text": "The people are sitting at outdoor tables drinking hot coffee, although the day is bright and sunny.", "comment_vi": "Although đặt giữa câu, không cần dấu phẩy bắt buộc; dùng phân từ drinking tự nhiên." }
+      "data": "A man and a woman wearing business suits are shaking hands on the steps outside a glass office building. The woman is holding a folder. Trees and parked cars can be seen along the street.",
+      "keywords": [
+        "outside",
+        "shake"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Two businesspeople are shaking hands outside an office building.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "Standing outside the building, a man and a woman shake hands.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-handshake.png"
     },
     {
-      "id": "toeic-w-pic-011", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 3,
-      "title": "Chef in the kitchen", "topic": "food",
+      "id": "toeic-w-pic-011",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 3,
+      "title": "Preparing a restaurant table · sentence 11",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "A chef in a tall white hat and a white jacket is standing at a stainless steel counter in a busy restaurant kitchen. He is chopping vegetables with a large knife. Pots are steaming on the stove behind him, and another cook is working at the stove.",
-      "keywords": ["chef", "prepare"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "prepare + tân ngữ (a meal/ingredients/food). Dùng 'is preparing'. Có thể mở rộng với 'for the dinner guests' hoặc 'while another cook...'.",
-      "outline_vi": "The chef is preparing + vegetables/a meal + in the kitchen + (while ...).",
-      "useful_language": ["prepare a meal", "chop vegetables", "stainless steel counter", "stove", "restaurant kitchen", "tall white hat"],
-      "samples": [
-        { "score": "Score 3", "text": "The chef is preparing a meal by chopping vegetables on the counter.", "comment_vi": "Dùng by + V-ing nối hai ý tự nhiên; thì hợp lý." },
-        { "score": "Score 3", "text": "In the busy kitchen, a chef prepares the ingredients while another cook watches the pots.", "comment_vi": "Chi tiết phong phú, while dùng đúng; vẫn chỉ một câu." }
+      "data": "A server wearing a black apron is pouring water from a glass pitcher into a glass. Several glasses and folded napkins are on a table covered with a white cloth. No diners are seated at the table.",
+      "keywords": [
+        "pour",
+        "glass"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "A server is pouring water into a glass on the table.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "Water is being poured from a pitcher into one of the glasses.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-water.png"
     },
     {
-      "id": "toeic-w-pic-012", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 2,
-      "title": "Boarding at the airport", "topic": "travel",
+      "id": "toeic-w-pic-012",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 2,
+      "title": "Examining a building plan · sentence 12",
+      "topic": "construction",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "A line of passengers with suitcases and backpacks stands at an airport gate. A gate agent in a dark uniform is scanning the boarding pass of the first person in line. Through the large window behind them, a white airplane is parked at the gate.",
-      "keywords": ["before", "board"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "board the plane (không cần giới từ). 'before' + mệnh đề hoặc before + V-ing: before boarding the plane. Chú ý thì: hiện tại tiếp diễn hoặc tương lai gần.",
-      "outline_vi": "Before boarding the plane, the passengers are showing their boarding passes to the gate agent.",
-      "useful_language": ["before boarding", "board the plane", "boarding pass", "gate agent", "line up", "luggage"],
-      "samples": [
-        { "score": "Score 3", "text": "Before they board the plane, the passengers are showing their boarding passes to the gate agent.", "comment_vi": "Before + mệnh đề chính xác; từ vựng sát chủ đề sân bay." },
-        { "score": "Score 3", "text": "The passengers are lining up at the gate before boarding the flight.", "comment_vi": "Before + V-ing đúng; ngắn gọn, chính xác." }
+      "data": "Two construction workers wearing hard hats and reflective vests are examining a large plan. They are holding the sheet open in front of an unfinished building. One worker wears a white helmet and the other wears a yellow helmet.",
+      "keywords": [
+        "worker",
+        "plan"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Two workers are examining a large plan.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "The workers are holding a plan open at a construction site.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-blueprints.png"
     },
     {
-      "id": "toeic-w-pic-013", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 4,
-      "title": "Signing a contract", "topic": "business",
+      "id": "toeic-w-pic-013",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 4,
+      "title": "Working in a cafe · sentence 13",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "Two business people in dark suits are sitting across from each other at a polished wooden table. The woman is signing a document with a pen while the man waits, holding another copy of the papers. A laptop and two cups of coffee are on the table.",
-      "keywords": ["document", "sign"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "sign a document (tân ngữ trực tiếp). Từ 'document' đếm được: a/the document. Có thể dùng 'be about to sign' hoặc dạng bị động 'The document is being signed'.",
-      "outline_vi": "The woman is signing the document while her partner waits across the table.",
-      "useful_language": ["sign a document", "business partner", "across the table", "polished table", "wait for", "be about to"],
-      "samples": [
-        { "score": "Score 3", "text": "The woman is signing the document while the man waits across the table.", "comment_vi": "Chính xác và khớp tranh; while nối hai hành động đồng thời." },
-        { "score": "Score 3", "text": "After the document has been signed, both business partners will keep a copy.", "comment_vi": "Dùng bị động và tương lai; vẫn hợp lệ vì liên quan chủ đề tranh, nhưng nên ưu tiên mô tả điều thấy được." }
+      "data": "A man is typing on a laptop at a wooden cafe table. A cup of coffee and a wooden tray are on the table. Large windows and green plants are behind him.",
+      "keywords": [
+        "rather than",
+        "stand"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Rather than standing, the man is sitting at a cafe table and using a laptop.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "The man is working at the table rather than standing by the window.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-cafe.png"
     },
     {
-      "id": "toeic-w-pic-014", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 1,
-      "title": "Parked bicycles", "topic": "transportation",
+      "id": "toeic-w-pic-014",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 1,
+      "title": "An empty meeting room · sentence 14",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "A row of about ten bicycles is parked in a metal rack in front of a glass office building. Some bicycles have baskets on the front. A few trees line the sidewalk next to the rack, and there are no people in the picture.",
-      "keywords": ["bicycle", "park"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "Không có người: dùng bị động hoặc 'be parked'. 'Many bicycles are parked...'. Chú ý bicycles số nhiều và is/are đúng.",
-      "outline_vi": "Many bicycles are parked + in a rack / in front of the building.",
-      "useful_language": ["are parked", "in a row", "in front of", "bicycle rack", "glass building", "line the sidewalk"],
-      "samples": [
-        { "score": "Score 3", "text": "Many bicycles are parked in a row in front of the office building.", "comment_vi": "Bị động đúng vì không có người; cụm in a row và in front of làm câu rõ ràng." },
-        { "score": "Score 3", "text": "Employees have parked their bicycles in the metal rack beside the sidewalk.", "comment_vi": "Hiện tại hoàn thành hợp lý với trạng thái hiện tại; vẫn chính xác." }
+      "data": "An empty meeting room contains a long table with chairs arranged around it. A whiteboard and a raised projection screen are on the wall. Bottles stand on the table, and daylight enters through the windows.",
+      "keywords": [
+        "chair",
+        "arrange"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Chairs are arranged around a long table.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "The room contains chairs arranged along both sides of the table.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-meeting-room.png"
     },
     {
-      "id": "toeic-w-pic-015", "exam": "toeic", "skill": "writing", "section": "w_picture", "level": 5,
-      "title": "Stairs instead of the elevator", "topic": "office",
+      "id": "toeic-w-pic-015",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_picture",
+      "level": 5,
+      "title": "Choosing fruit at a market · sentence 15",
+      "topic": "daily_life",
       "prompt": "Write ONE sentence based on the picture. Use the TWO words or phrases under the picture. You may change the forms of the words and use them in any order.",
-      "data": "In the lobby of an office building, a sign reading 'Out of Order' hangs on the closed elevator doors. Several employees are walking up a wide staircase next to the elevator. One man carrying a briefcase is looking at his watch as he climbs the steps.",
-      "keywords": ["instead of", "stairs"], "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 8, "min_words": 0,
-      "tips_vi": "'instead of' là giới từ kép, theo sau là danh từ hoặc V-ing, KHÔNG phải mệnh đề: instead of the elevator / instead of waiting. 'stairs' luôn số nhiều (the stairs). Đây là từ khóa khó, cần cẩn thận ngữ pháp.",
-      "outline_vi": "Because the elevator is out of order, employees are using the stairs instead of waiting.",
-      "useful_language": ["instead of", "take the stairs", "out of order", "lobby", "briefcase", "look at his watch"],
-      "samples": [
-        { "score": "Score 3", "text": "Instead of using the elevator, which is out of order, the employees are taking the stairs.", "comment_vi": "Instead of + V-ing đúng; mệnh đề quan hệ which is out of order bám sát tranh." },
-        { "score": "Score 3", "text": "The man with the briefcase is hurrying up the stairs instead of waiting for the broken elevator.", "comment_vi": "Instead of + V-ing, stairs số nhiều; câu hoàn chỉnh, thông tin phong phú." }
+      "data": "Fruit is displayed in wooden crates beneath a red-and-white striped awning. A vendor is arranging the fruit while a customer in front of the stall examines an apple.",
+      "keywords": [
+        "while",
+        "arrange"
       ],
-      "related": null
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 8,
+      "min_words": 0,
+      "tips_vi": "Viết đúng một câu miêu tả điều nhìn thấy. Dùng đủ hai từ khóa; có thể thay đổi dạng từ. Không thêm chi tiết không có trong ảnh.",
+      "outline_vi": "Xác định chủ thể → chọn hành động/trạng thái → thêm vị trí. Với hai mệnh đề, kiểm tra chủ ngữ và liên từ.",
+      "useful_language": [
+        "is / are + V-ing",
+        "in the foreground",
+        "next to / beside",
+        "while + subject + verb"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "A customer is examining an apple while the vendor arranges the fruit.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        },
+        {
+          "score": "Score 3",
+          "text": "While the vendor arranges fruit beneath the awning, a customer inspects an apple.",
+          "comment_vi": "Dùng đủ hai từ khóa, miêu tả đúng ảnh và tạo thành một câu hoàn chỉnh. Đây là bài mẫu, không phải thang chấm heuristic chính thức."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-market.png"
     },
     {
-      "id": "toeic-w-email-001", "exam": "toeic", "skill": "writing", "section": "w_email", "level": 2,
-      "title": "Delayed training session", "topic": "office",
+      "id": "toeic-w-email-001",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_email",
+      "level": 2,
+      "title": "Delayed training session",
+      "topic": "office",
       "prompt": "Directions: Read the e-mail below.\n\nFrom: Daniel Ortiz, Training Coordinator\nTo: All New Employees\nSubject: Orientation schedule change\nSent: Monday, 9:12 A.M.\n\nDear new team members,\n\nDue to a scheduling conflict, the product orientation planned for Thursday at 10:00 A.M. has been moved to Friday at 2:00 P.M. in Room 4B. Please bring your laptop and your employee ID. Lunch will not be provided on Friday. If you cannot attend, please let me know as soon as possible.\n\nBest regards,\nDaniel Ortiz\n\nRespond to the e-mail as if you are one of the new employees. In your e-mail, ask TWO questions and make ONE request.",
-      "data": null, "keywords": null, "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 10, "min_words": 0,
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 10,
+      "min_words": 0,
       "tips_vi": "Đọc kỹ để đáp ứng ĐỦ yêu cầu: 2 câu hỏi + 1 yêu cầu. Mở bằng lời chào và lý do viết thư, sau đó mới hỏi. Dùng ngữ điệu lịch sự (Could you..., I would appreciate it if...). Dành 1 phút kiểm tra chính tả, dấu câu.",
       "outline_vi": "Chào + nêu lý do viết (xác nhận tham dự) -> Câu hỏi 1 (ví dụ: nơi gửi xe/có tài liệu trước không) -> Câu hỏi 2 (kéo dài bao lâu/có cần chuẩn bị gì) -> Yêu cầu (gửi lịch trình) -> Cảm ơn + kết thư.",
-      "useful_language": ["I am writing in response to ...", "Could you please let me know ...?", "I would also like to know ...", "I would appreciate it if you could ...", "Would it be possible to ...?", "Thank you for your help.", "I look forward to ...", "Please let me know if ..."],
+      "useful_language": [
+        "I am writing in response to ...",
+        "Could you please let me know ...?",
+        "I would also like to know ...",
+        "I would appreciate it if you could ...",
+        "Would it be possible to ...?",
+        "Thank you for your help.",
+        "I look forward to ...",
+        "Please let me know if ..."
+      ],
       "samples": [
-        { "score": "Score 4", "text": "Dear Mr. Ortiz,\n\nThank you for informing us about the change. I am writing to confirm that I will attend the orientation on Friday at 2:00 P.M.\n\nI have two questions. First, how long will the session last? I have a meeting with my team later that afternoon. Second, is there a parking area near the building that new employees can use?\n\nI would also appreciate it if you could send me the agenda before Friday so that I can prepare.\n\nThank you for your help.\n\nSincerely,\nLinda Park", "comment_vi": "Đủ 2 câu hỏi (how long..., is there a parking area...) và 1 yêu cầu (send me the agenda). Mở đầu, kết thư lịch sự; ngữ pháp chính xác; mạch lạc, dùng First/Second rõ ràng." }
+        {
+          "score": "Score 4",
+          "text": "Dear Mr. Ortiz,\n\nThank you for informing us about the change. I am writing to confirm that I will attend the orientation on Friday at 2:00 P.M.\n\nI have two questions. First, how long will the session last? I have a meeting with my team later that afternoon. Second, is there a parking area near the building that new employees can use?\n\nI would also appreciate it if you could send me the agenda before Friday so that I can prepare.\n\nThank you for your help.\n\nSincerely,\nLinda Park",
+          "comment_vi": "Đủ 2 câu hỏi (how long..., is there a parking area...) và 1 yêu cầu (send me the agenda). Mở đầu, kết thư lịch sự; ngữ pháp chính xác; mạch lạc, dùng First/Second rõ ràng."
+        }
       ],
       "related": null
     },
     {
-      "id": "toeic-w-email-002", "exam": "toeic", "skill": "writing", "section": "w_email", "level": 3,
-      "title": "Hotel booking inquiry", "topic": "travel",
+      "id": "toeic-w-email-002",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_email",
+      "level": 3,
+      "title": "Hotel booking inquiry",
+      "topic": "travel",
       "prompt": "Directions: Read the e-mail below.\n\nFrom: Seaview Hotel Reservations\nTo: Michael Tran\nSubject: Your booking request\nSent: Wednesday, 4:35 P.M.\n\nDear Mr. Tran,\n\nThank you for your interest in the Seaview Hotel. We can offer you a double room from June 14 to June 17 at a rate of $120 per night. A deposit of 20 percent is required to secure the reservation. Please reply by Friday to confirm.\n\nKind regards,\nSeaview Hotel Reservations\n\nRespond to the e-mail as if you are Michael Tran. In your e-mail, ask TWO questions and make ONE request.",
-      "data": null, "keywords": null, "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 10, "min_words": 0,
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 10,
+      "min_words": 0,
       "tips_vi": "Giữ đúng vai (Michael Tran). Không cần chép lại toàn bộ thông tin trong e-mail gốc; nhắc ngắn gọn rồi hỏi chi tiết. Câu hỏi phải liên quan nội dung thư (giá, phòng, tiện ích). Nên có 1 câu yêu cầu rõ ràng bắt đầu bằng 'Could you ...' hoặc 'Please ...'.",
       "outline_vi": "Cảm ơn + xác nhận quan tâm -> Hỏi: bữa sáng có bao gồm không? có xe đưa đón sân bay không? -> Yêu cầu: gửi hóa đơn/xác nhận bằng văn bản hoặc phòng tầng cao nhìn ra biển -> Kết thư.",
-      "useful_language": ["Thank you for your prompt reply.", "Is breakfast included in the rate?", "Do you offer ...?", "I would like to request ...", "Could you please send me ...?", "I would prefer a room with ...", "I plan to confirm by ...", "Best regards,"],
+      "useful_language": [
+        "Thank you for your prompt reply.",
+        "Is breakfast included in the rate?",
+        "Do you offer ...?",
+        "I would like to request ...",
+        "Could you please send me ...?",
+        "I would prefer a room with ...",
+        "I plan to confirm by ...",
+        "Best regards,"
+      ],
       "samples": [
-        { "score": "Score 4", "text": "Dear Seaview Hotel Reservations,\n\nThank you for your quick reply. The double room at $120 per night sounds suitable for my stay from June 14 to June 17.\n\nBefore I send the deposit, I have two questions. Is breakfast included in the room rate? Also, does the hotel offer a shuttle service from the airport?\n\nIn addition, could you please send me a written confirmation of the booking and the payment instructions? I would also like a room on a higher floor with a view of the sea if one is available.\n\nI will reply by Friday.\n\nBest regards,\nMichael Tran", "comment_vi": "Hai câu hỏi rõ ràng (breakfast, shuttle) và yêu cầu (written confirmation); thêm đề nghị phụ vẫn hợp lệ. Ngữ pháp, cấu trúc đoạn tốt, giọng điệu phù hợp thư thương mại." }
+        {
+          "score": "Score 4",
+          "text": "Dear Seaview Hotel Reservations,\n\nThank you for your quick reply. The double room at $120 per night sounds suitable for my stay from June 14 to June 17.\n\nBefore I send the deposit, I have two questions. Is breakfast included in the room rate? Also, does the hotel offer a shuttle service from the airport?\n\nIn addition, could you please send me a written confirmation of the booking and the payment instructions? I would also like a room on a higher floor with a view of the sea if one is available.\n\nI will reply by Friday.\n\nBest regards,\nMichael Tran",
+          "comment_vi": "Hai câu hỏi rõ ràng (breakfast, shuttle) và yêu cầu (written confirmation); thêm đề nghị phụ vẫn hợp lệ. Ngữ pháp, cấu trúc đoạn tốt, giọng điệu phù hợp thư thương mại."
+        }
       ],
       "related": null
     },
     {
-      "id": "toeic-w-email-003", "exam": "toeic", "skill": "writing", "section": "w_email", "level": 4,
-      "title": "Damaged product complaint", "topic": "shopping",
+      "id": "toeic-w-email-003",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_email",
+      "level": 4,
+      "title": "Damaged product complaint",
+      "topic": "shopping",
       "prompt": "Directions: Read the e-mail below.\n\nFrom: Customer Care, BrightHome Appliances\nTo: Sofia Alvarez\nSubject: Re: Order #48213\nSent: Tuesday, 11:05 A.M.\n\nDear Ms. Alvarez,\n\nWe are sorry to hear that you were not satisfied with your new blender. To help us resolve the issue, please describe the problem in detail. We can offer either a replacement or a refund, but we need your reply within five business days.\n\nSincerely,\nCustomer Care Team\n\nRespond to the e-mail as if you are Sofia Alvarez. In your e-mail, give TWO pieces of information and make ONE request.",
-      "data": null, "keywords": null, "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 10, "min_words": 0,
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 10,
+      "min_words": 0,
       "tips_vi": "Đề yêu cầu 'give TWO pieces of information' (cung cấp 2 thông tin) và 1 yêu cầu: kiểm tra kỹ dạng yêu cầu, mỗi đề có thể khác nhau. Mô tả vấn đề cụ thể: ngày mua, lỗi gì. Giọng lịch sự nhưng rõ ràng.",
       "outline_vi": "Mở thư: nêu mã đơn hàng -> Thông tin 1: lỗi (lưỡi dao bị nứt khi mở hộp) -> Thông tin 2: mua ngày nào, đã dùng bao lần -> Yêu cầu: gửi sản phẩm thay thế (hoặc hoàn tiền) và cho biết cách gửi trả -> Kết thư.",
-      "useful_language": ["I am writing regarding order number ...", "I received the item on ...", "When I opened the box, I found that ...", "I would like to request a replacement.", "Please let me know how to return ...", "I would appreciate a prompt response.", "Unfortunately, ...", "I look forward to hearing from you."],
+      "useful_language": [
+        "I am writing regarding order number ...",
+        "I received the item on ...",
+        "When I opened the box, I found that ...",
+        "I would like to request a replacement.",
+        "Please let me know how to return ...",
+        "I would appreciate a prompt response.",
+        "Unfortunately, ...",
+        "I look forward to hearing from you."
+      ],
       "samples": [
-        { "score": "Score 4", "text": "Dear Customer Care Team,\n\nI am writing regarding order #48213. I received the blender on March 3, and when I used it for the first time, the blade cracked and the motor started to smoke.\n\nI have used it only once, and I still have the original box and receipt.\n\nI would like to request a replacement. Could you also tell me how I should send the damaged blender back to you?\n\nI would appreciate a prompt response.\n\nSincerely,\nSofia Alvarez", "comment_vi": "Cung cấp 2 thông tin (lỗi, thời gian mua/dùng) và 1 yêu cầu (replacement); thêm câu hỏi phụ hợp lý. Có số đơn hàng, giọng lịch sự, mạch lạc." }
+        {
+          "score": "Score 4",
+          "text": "Dear Customer Care Team,\n\nI am writing regarding order #48213. I received the blender on March 3, and when I used it for the first time, the blade cracked and the motor started to smoke.\n\nI have used it only once, and I still have the original box and receipt.\n\nI would like to request a replacement. Could you also tell me how I should send the damaged blender back to you?\n\nI would appreciate a prompt response.\n\nSincerely,\nSofia Alvarez",
+          "comment_vi": "Cung cấp 2 thông tin (lỗi, thời gian mua/dùng) và 1 yêu cầu (replacement); thêm câu hỏi phụ hợp lý. Có số đơn hàng, giọng lịch sự, mạch lạc."
+        }
       ],
       "related": null
     },
     {
-      "id": "toeic-w-email-004", "exam": "toeic", "skill": "writing", "section": "w_email", "level": 3,
-      "title": "Volunteer event", "topic": "community",
+      "id": "toeic-w-email-004",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_email",
+      "level": 3,
+      "title": "Volunteer event",
+      "topic": "community",
       "prompt": "Directions: Read the e-mail below.\n\nFrom: Karen Wu, Community Center\nTo: Local Residents\nSubject: Volunteers needed for Clean-Up Day\nSent: Thursday, 8:50 A.M.\n\nDear neighbors,\n\nOur annual Clean-Up Day will take place on Saturday, April 12, from 9:00 A.M. to noon at Greenfield Park. We are looking for volunteers to pick up trash, plant flowers, and help with registration. Gloves and bags will be provided. If you would like to join, please reply to this e-mail.\n\nThank you,\nKaren Wu\n\nRespond to the e-mail as if you are a local resident who would like to volunteer. In your e-mail, ask TWO questions and make ONE request.",
-      "data": null, "keywords": null, "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 10, "min_words": 0,
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 10,
+      "min_words": 0,
       "tips_vi": "Bày tỏ sẵn lòng tham gia trước, sau đó mới hỏi. Câu hỏi thực tế: có nên mang gì? có thể đưa người nhà đi cùng không? Yêu cầu: cho tôi làm việc đăng ký/ghi tên. Tránh bịa quá nhiều chi tiết không liên quan.",
       "outline_vi": "Chào + muốn tham gia -> Hỏi 1: có cần mặc/mang gì (giày, nước)? -> Hỏi 2: có thể đưa con đến không? -> Yêu cầu: xếp tôi vào nhóm đăng ký -> Cảm ơn.",
-      "useful_language": ["I would be glad to volunteer.", "Do I need to bring ...?", "Is it possible to bring ...?", "I would prefer to help with ...", "Please add my name to the list.", "Could you let me know where to meet?", "I am looking forward to ...", "Thank you for organizing this event."],
+      "useful_language": [
+        "I would be glad to volunteer.",
+        "Do I need to bring ...?",
+        "Is it possible to bring ...?",
+        "I would prefer to help with ...",
+        "Please add my name to the list.",
+        "Could you let me know where to meet?",
+        "I am looking forward to ...",
+        "Thank you for organizing this event."
+      ],
       "samples": [
-        { "score": "Score 4", "text": "Dear Ms. Wu,\n\nI saw your message about Clean-Up Day, and I would be glad to volunteer on April 12.\n\nI have two questions. Do I need to bring anything besides comfortable shoes and water? Also, is it possible to bring my twelve-year-old son to help?\n\nI would prefer to work at the registration table, so could you please add my name to that group?\n\nThank you for organizing this event. I am looking forward to meeting everyone.\n\nSincerely,\nPeter Nguyen", "comment_vi": "Đủ 2 câu hỏi + 1 yêu cầu; nội dung sát thư gốc; ngữ pháp tốt, mở và kết thư tự nhiên." }
+        {
+          "score": "Score 4",
+          "text": "Dear Ms. Wu,\n\nI saw your message about Clean-Up Day, and I would be glad to volunteer on April 12.\n\nI have two questions. Do I need to bring anything besides comfortable shoes and water? Also, is it possible to bring my twelve-year-old son to help?\n\nI would prefer to work at the registration table, so could you please add my name to that group?\n\nThank you for organizing this event. I am looking forward to meeting everyone.\n\nSincerely,\nPeter Nguyen",
+          "comment_vi": "Đủ 2 câu hỏi + 1 yêu cầu; nội dung sát thư gốc; ngữ pháp tốt, mở và kết thư tự nhiên."
+        }
       ],
       "related": null
     },
     {
-      "id": "toeic-w-email-005", "exam": "toeic", "skill": "writing", "section": "w_email", "level": 5,
-      "title": "Supplier price increase", "topic": "business",
+      "id": "toeic-w-email-005",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_email",
+      "level": 5,
+      "title": "Supplier price increase",
+      "topic": "business",
       "prompt": "Directions: Read the e-mail below.\n\nFrom: Hiroshi Tanaka, Sales Manager, Delta Packaging\nTo: Rachel Morgan, Purchasing Manager\nSubject: Price adjustment\nSent: Friday, 3:20 P.M.\n\nDear Ms. Morgan,\n\nI regret to inform you that, owing to rising material costs, we must increase the price of our standard shipping boxes by 8 percent beginning next month. We value your long-term business and would be happy to discuss a volume discount if you place a larger order. Please let me know your thoughts.\n\nRegards,\nHiroshi Tanaka\n\nRespond to the e-mail as if you are Rachel Morgan. In your e-mail, ask TWO questions and make ONE request.",
-      "data": null, "keywords": null, "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 10, "min_words": 0,
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 10,
+      "min_words": 0,
       "tips_vi": "Đây là e-mail thương mại: dùng ngôn ngữ trang trọng, tránh viết tắt (don't -> do not). Thể hiện sự cân nhắc nhưng chưa chấp nhận ngay. Có thể hỏi về mức chiết khấu cụ thể và đơn tối thiểu; yêu cầu báo giá bằng văn bản.",
       "outline_vi": "Cảm ơn đã thông báo -> Hỏi 1: đơn tối thiểu để được chiết khấu là bao nhiêu? -> Hỏi 2: giá mới có áp dụng cho đơn đang xử lý không? -> Yêu cầu: gửi báo giá chi tiết bằng văn bản trước ngày ... -> Kết thư.",
-      "useful_language": ["Thank you for letting me know in advance.", "I understand that ...", "What is the minimum order quantity for ...?", "Would the new price apply to ...?", "Could you provide a written quotation ...?", "so that we can review our options", "We would like to continue our partnership.", "Sincerely,"],
+      "useful_language": [
+        "Thank you for letting me know in advance.",
+        "I understand that ...",
+        "What is the minimum order quantity for ...?",
+        "Would the new price apply to ...?",
+        "Could you provide a written quotation ...?",
+        "so that we can review our options",
+        "We would like to continue our partnership.",
+        "Sincerely,"
+      ],
       "samples": [
-        { "score": "Score 4", "text": "Dear Mr. Tanaka,\n\nThank you for informing me about the price adjustment in advance. I understand that material costs are rising, but an 8 percent increase is significant for our budget.\n\nI would like to ask two questions. What is the minimum order quantity required to qualify for the volume discount? And would the new price also apply to orders that we have already placed?\n\nCould you please send me a detailed written quotation by next Wednesday so that we can review our options?\n\nWe would like to continue our partnership and hope to find a solution.\n\nSincerely,\nRachel Morgan", "comment_vi": "Giọng điệu chuyên nghiệp, hai câu hỏi cụ thể và một yêu cầu rõ; dùng liên từ, cấu trúc phức đúng. Thể hiện được mối quan hệ kinh doanh." }
+        {
+          "score": "Score 4",
+          "text": "Dear Mr. Tanaka,\n\nThank you for informing me about the price adjustment in advance. I understand that material costs are rising, but an 8 percent increase is significant for our budget.\n\nI would like to ask two questions. What is the minimum order quantity required to qualify for the volume discount? And would the new price also apply to orders that we have already placed?\n\nCould you please send me a detailed written quotation by next Wednesday so that we can review our options?\n\nWe would like to continue our partnership and hope to find a solution.\n\nSincerely,\nRachel Morgan",
+          "comment_vi": "Giọng điệu chuyên nghiệp, hai câu hỏi cụ thể và một yêu cầu rõ; dùng liên từ, cấu trúc phức đúng. Thể hiện được mối quan hệ kinh doanh."
+        }
       ],
       "related": null
     },
     {
-      "id": "toeic-w-email-006", "exam": "toeic", "skill": "writing", "section": "w_email", "level": 1,
-      "title": "Lost wallet at the gym", "topic": "daily life",
+      "id": "toeic-w-email-006",
+      "exam": "toeic",
+      "skill": "writing",
+      "section": "w_email",
+      "level": 1,
+      "title": "Lost wallet at the gym",
+      "topic": "daily life",
       "prompt": "Directions: Read the e-mail below.\n\nFrom: FitLife Gym Front Desk\nTo: Amy Chen\nSubject: Found item\nSent: Sunday, 7:40 P.M.\n\nDear Ms. Chen,\n\nA staff member found a brown wallet in the locker room today. Our records show that you were the last member to use that locker. If the wallet belongs to you, please come to the front desk and bring a photo ID. The front desk is open from 6:00 A.M. to 10:00 P.M.\n\nThank you,\nFitLife Gym\n\nRespond to the e-mail as if you are Amy Chen. In your e-mail, ask TWO questions and make ONE request.",
-      "data": null, "keywords": null, "questions": null, "prep_seconds": null, "response_seconds": null,
-      "time_minutes": 10, "min_words": 0,
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": null,
+      "response_seconds": null,
+      "time_minutes": 10,
+      "min_words": 0,
       "tips_vi": "Viết câu ngắn, rõ, đúng ngữ pháp - thư đơn giản vẫn đạt điểm cao nếu đủ yêu cầu. Tránh lặp lại nguyên văn câu của đề. Dùng 'Could you' cho yêu cầu và 'Is/Does/Can' cho câu hỏi.",
       "outline_vi": "Cảm ơn + xác nhận là ví của tôi -> Hỏi 1: có thể đến lấy vào ngày mai không? -> Hỏi 2: có cần mang gì ngoài ID? -> Yêu cầu: giữ ví an toàn giúp tôi -> Cảm ơn.",
-      "useful_language": ["Thank you for finding my wallet.", "I think it is mine.", "Can I pick it up tomorrow morning?", "Do I need to bring anything else?", "Could you please keep it in a safe place?", "I will arrive before ...", "I really appreciate your help.", "Best wishes,"],
+      "useful_language": [
+        "Thank you for finding my wallet.",
+        "I think it is mine.",
+        "Can I pick it up tomorrow morning?",
+        "Do I need to bring anything else?",
+        "Could you please keep it in a safe place?",
+        "I will arrive before ...",
+        "I really appreciate your help.",
+        "Best wishes,"
+      ],
       "samples": [
-        { "score": "Score 4", "text": "Dear FitLife Gym,\n\nThank you very much for finding my wallet. I believe it is mine because I used locker 24 yesterday.\n\nI have two questions. Can I pick it up tomorrow morning at around 7:00? Also, do I need to bring anything besides my photo ID?\n\nCould you please keep the wallet in a safe place until I arrive?\n\nI really appreciate your help.\n\nBest wishes,\nAmy Chen", "comment_vi": "Câu đơn giản nhưng đủ và chính xác; có 2 câu hỏi + 1 yêu cầu; chi tiết (locker 24) tăng tính chân thực." }
+        {
+          "score": "Score 4",
+          "text": "Dear FitLife Gym,\n\nThank you very much for finding my wallet. I believe it is mine because I used locker 24 yesterday.\n\nI have two questions. Can I pick it up tomorrow morning at around 7:00? Also, do I need to bring anything besides my photo ID?\n\nCould you please keep the wallet in a safe place until I arrive?\n\nI really appreciate your help.\n\nBest wishes,\nAmy Chen",
+          "comment_vi": "Câu đơn giản nhưng đủ và chính xác; có 2 câu hỏi + 1 yêu cầu; chi tiết (locker 24) tăng tính chân thực."
+        }
       ],
       "related": null
     }

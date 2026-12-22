@@ -32,7 +32,7 @@ before(async () => {
   server = http.createServer(async (req,res) => {
     const url = new URL(req.url,'http://localhost');
     if (!url.pathname.startsWith('/api/')) {
-      const name = {'/':'index.html','/app.js':'app.js','/style.css':'style.css'}[url.pathname];
+      const name = {'/':'index.html','/experience.js':'experience.js','/app.js':'app.js','/style.css':'style.css'}[url.pathname];
       if (!name) { res.writeHead(404).end(); return; }
       res.setHeader('Content-Type',name.endsWith('.js') ? 'text/javascript' : name.endsWith('.css') ? 'text/css' : 'text/html');
       res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
@@ -74,6 +74,7 @@ before(async () => {
     if (url.pathname === '/api/reflections') return send({ok:true});
     if (url.pathname === '/api/dictation') return send({accuracy:.8,diff:[{expected:'opens',actual:'open',category:'ending_spelling'}],note_vi:'So khớp văn bản.'});
     if (url.pathname === '/api/tests') {
+      if (method === 'GET') return send({attempts:[...attempts.values()].reverse().map(a=>({id:a.attempt_id,kind:'mock_mini',skill:a.skill,started_at:'2026-12-22',finished_at:a.result?'2026-12-22':null,total:1,correct:a.result?1:0})),total:attempts.size});
       const attempt = {attempt_id:++nextId,exam:'toeic',skill:input.skill,mode:input.mode,deadline:Math.floor(Date.now()/1000) + deadlineSeconds,result:null,answers:{}};
       attempts.set(attempt.attempt_id,attempt); return send(testView(attempt));
     }
@@ -130,6 +131,32 @@ async function page() {
   return {page,async close() { await context.close(); assert.deepEqual(errors,[]); }};
 }
 
+test('curated paraphrase suggestion requires context confirmation before saving source to SRS',async () => {
+  const session=await page(),p=session.page;
+  try {
+    const before=requests.filter(r=>r.url==='/api/srs' && r.method==='POST').length;
+    await p.evaluate(item => {
+      item.questions[0].prompt='Where can visitors buy tickets?';
+      item.passages=[{text:'Visitors can purchase tickets at the office.'}];
+      renderAttempt({attempt_id:1,item,result:{correct:1,total:1,score:{value:495,note_vi:'Ước tính'},feedback:[{id:'q1',response:'A',answer:'A',correct:true,explanation_vi:'Mua vé tại văn phòng.',evidence:'Visitors can purchase tickets at the office.'}]}});
+    },item);
+    await p.getByText('Gợi ý: buy tickets ↔ purchase tickets',{exact:true}).click();
+    const suggestion=p.locator('details').filter({has:p.locator('summary').filter({hasText:'Gợi ý: buy tickets ↔ purchase tickets'})});
+    const save=suggestion.getByRole('button',{name:'Xác nhận & lưu hai chiều vào SRS'});
+    assert.equal(await save.isDisabled(),true);
+    assert.equal(requests.filter(r=>r.url==='/api/srs' && r.method==='POST').length,before);
+    const confirmation=suggestion.getByLabel('Tôi đã đối chiếu ngữ cảnh và xác nhận hai cách diễn đạt tương đương');
+    await confirmation.check();
+    await suggestion.getByLabel('Nghĩa tiếng Việt hoặc cách diễn đạt tương đương').fill('mua vé ↔ purchase tickets');
+    assert.equal(await save.isDisabled(),true);
+    await confirmation.check(); await save.click();
+    await suggestion.getByText('Đã lưu hai chiều.',{exact:false}).waitFor();
+    const saved=requests.filter(r=>r.url==='/api/srs' && r.method==='POST').at(-1).input;
+    assert.equal(saved.word,'buy tickets'); assert.equal(saved.source_item,'read-1');
+    assert.match(saved.context,/Where can visitors buy tickets/); assert.match(saved.context,/purchase tickets at the office/);
+  } finally { await session.close(); }
+});
+
 test('dashboard, reading evidence, contextual SRS and error review',async () => {
   const session = await page(), p = session.page;
   try {
@@ -165,7 +192,7 @@ test('writing feedback, explicit AI, and revision comparison',async () => {
     await p.getByRole('button',{name:'Mở đề',exact:true}).click();
     assert.equal(await p.getByText('Sample reply.',{exact:true}).count(),0);
     await p.getByLabel('Bài làm',{exact:true}).fill('Thank you for your email. I can help with your office reservation. Please send the date and time you prefer.');
-    for (const check of await p.locator('input[type=checkbox]').all()) await check.check();
+    for (const check of await p.locator('form input[type=checkbox][required]').all()) await check.check();
     await p.getByRole('button',{name:'Nộp & nhận phản hồi offline'}).click();
     await p.getByRole('heading',{name:'Phản hồi bài làm'}).waitFor();
     await p.getByRole('button',{name:'Gửi bài & chấm AI (có phí)'}).waitFor();
@@ -174,7 +201,7 @@ test('writing feedback, explicit AI, and revision comparison',async () => {
     await p.getByRole('heading',{name:'Phản hồi AI (tham khảo)'}).waitFor();
     await p.getByRole('button',{name:'Sửa bài & nộp phiên bản tiếp theo'}).click();
     await p.getByLabel('Bài làm',{exact:true}).fill('Thank you for your email. Here is my revised reply.');
-    for (const check of await p.locator('input[type=checkbox]').all()) await check.check();
+    for (const check of await p.locator('form input[type=checkbox][required]').all()) await check.check();
     await p.getByRole('button',{name:'Nộp & nhận phản hồi offline'}).click();
     await p.getByRole('heading',{name:'So sánh trước → sau'}).waitFor();
     assert.equal(requests.filter(r => r.url === '/api/submissions' && r.method === 'POST').at(-1).input.parent_id,1);
@@ -216,7 +243,7 @@ test('mock drafts persist across reload and manual submit waits for save',async 
     await p.getByText('Đã lưu nháp trên server',{exact:true}).waitFor();
     await p.reload(); await p.getByRole('heading',{name:'Chào Learner!'}).waitFor();
     await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();
-    await p.getByRole('button',{name:`Tiếp tục / xem bài #${nextId}`,exact:true}).click();
+    await p.getByRole('button',{name:new RegExp(`^#${nextId} ·`)}).click();
     assert.equal(await p.getByLabel('A. At nine.',{exact:true}).isChecked(),true);
     await p.getByLabel('B. At ten.',{exact:true}).check();
     await p.getByRole('button',{name:'Nộp bài',exact:true}).click();
@@ -282,6 +309,24 @@ test('listening reveals transcript after practice and supports dictation and sha
   } finally { await session.close(); }
 });
 
+test('transcript evidence and distractor labels survive the active speech highlight',async () => {
+  const session=await page(),p=session.page;
+  try {
+    await p.getByRole('button',{name:'Luyện tập',exact:true}).click();
+    await p.locator('.card').filter({has:p.getByRole('heading',{name:'Part 2',exact:true})}).getByRole('button',{name:'Luyện phần này →'}).click();
+    assert.equal(await p.locator('.transcript-evidence,.transcript-distractor').count(),0);
+    await p.getByRole('button',{name:'Nộp bài & xem lời giải'}).click();
+    await p.getByText('Transcript',{exact:true}).click();
+    assert.equal(await p.locator('.transcript-evidence').count(),1);
+    assert.equal(await p.locator('.transcript-distractor').count(),1);
+    await p.getByRole('button',{name:'▶ Nghe kèm transcript'}).click();
+    await p.waitForFunction(()=>document.querySelector('.transcript-distractor.transcript-active'));
+    assert.equal(await p.locator('.transcript-evidence').count(),1);
+    await p.getByText('Bằng chứng/đáp án · Câu 1',{exact:true}).waitFor();
+    await p.getByText('Trùng phương án nhiễu · Câu 1',{exact:true}).waitFor();
+  } finally {await session.close();}
+});
+
 test('mock audio claims once and includes the audio-only choices in speech',async () => {
   deadlineSeconds = 60;
   const session = await page(), p = session.page;
@@ -296,7 +341,7 @@ test('mock audio claims once and includes the audio-only choices in speech',asyn
     const id = nextId;
     await p.getByRole('button',{name:'Tổng quan',exact:true}).click();
     await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();
-    await p.getByRole('button',{name:`Tiếp tục / xem bài #${id}`,exact:true}).click();
+    await p.getByRole('button',{name:new RegExp(`^#${id} ·`)}).click();
     assert.equal(await p.getByRole('button',{name:'Đã cấp audio · không phát lại'}).isDisabled(),true);
     assert.equal(requests.filter(r => r.url === `/api/tests/${id}/audio`).length,1);
   } finally { await session.close(); }

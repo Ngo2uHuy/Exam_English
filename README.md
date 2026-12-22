@@ -28,26 +28,48 @@ Biến môi trường đang dùng:
 | `AI_MODEL` | `claude-opus-5-5` | Model chấm AI, theo cấu hình hiện có trong source |
 | `AI_DAILY_LIMIT` | `20` | Hạn mức gọi AI mỗi user/ngày; `0` để tắt |
 | `AI_EFFORT` | `medium` | `low`, `medium`, `high`, `xhigh` |
+| `LOCAL_TTS` | tự phát hiện | `0` dùng giọng trình duyệt; có model Supertonic-3 thì ưu tiên đọc local |
+| `SUPERMOOO_ROOT` | repo `SuperMOOO` cạnh repo này | Nơi có `tools/audiocpp_v0.9.8_cpu/audiocpp_server.exe` |
+| `SUPERMOOO_MODELS` | đọc con trỏ workspace SuperMOOO | Thư mục `Models`, chứa `native_tts/Supertonic3/supertonic-3-q8_0.gguf` |
+| `LOCAL_TTS_RUNTIME` | tự tìm trong Tools/tools | Ghi đè đường dẫn runtime đã cài, không tải model tự động |
+| `TTS_CACHE_DIR` | `local/tts` | Cấu hình, log và cache WAV riêng theo user của Exam_English |
 
 Đường dẫn tương đối tính từ thư mục chạy command. `validate` và `stats` không tạo database. Thư mục không tồn tại, không có JSON hoặc nội dung lỗi đều trả exit code khác 0; `serve` cũng từ chối khởi động nếu nội dung lỗi.
 
 ## Đã sử dụng được
 
+- **Game ngữ pháp**: 14 chủ điểm/126 câu tự soạn, gồm chọn dạng đúng, xếp câu, sửa lỗi, lượt trộn và ôn lỗi/câu đến hạn. Giải thích tương phản bằng tiếng Việt, sai quay lại cuối lượt tối đa hai lần; tỷ lệ đúng chỉ đếm lần thử đầu. Lịch ôn 1–3–7–14–30 ngày tăng tối đa một nấc/ngày, không tạo điểm thi; lượt chơi và tiến độ riêng theo tài khoản.
+- **Giọng model local Supertonic-3** dùng runtime/model có sẵn của SuperMOOO. Tạo WAV khi bấm đọc, cache theo tài khoản; chạy runtime riêng trên cổng ngẫu nhiên, không sửa cấu hình hay đụng server 18089–18091 của SuperMOOO. Chuyển trang/Dừng hủy audio đang chờ và nhường âm cho ghi âm/thi thử; model lỗi thì báo lỗi, không tự đổi giọng giữa lượt.
+- **Chủ đề & lĩnh vực**: 32 lĩnh vực/160 gói học có ≥15 từ/cụm, Nghe–Đọc–Viết–Nói, giải thích/bằng chứng/bài mẫu. Tìm Việt/Anh không dấu và keywords, lọc kỳ thi/level/kỹ năng, mở đúng bài và theo dõi tiến độ riêng. Học/ôn nhóm 5 từ dùng lại lịch FSRS và ID gốc giữa các chủ đề. Xem [độ phủ và provenance](TOPICS.md).
 - Đăng ký, đăng nhập, đăng xuất; Argon2id cho mật khẩu, session 7 ngày với cookie `HttpOnly`/`SameSite=Strict`, chỉ lưu SHA-256 của token trong DB. Giới hạn 20 lượt đăng ký/đăng nhập mỗi IP trong 5 phút và tối đa 4 tác vụ Argon2 đồng thời.
 - Lưu kỳ thi, điểm mục tiêu, ngày thi và thời gian học. Chuyển kỳ thi giữ lịch sử, xoá ước tính đầu vào của kỳ thi cũ.
-- Luyện Nghe/Đọc theo điểm yếu, theo phần hoặc trộn dạng. Phần Đọc ngoài Part 5 có ô chọn/nhập bằng chứng. TTS phát cả câu hỏi và lựa chọn của TOEIC Part 1/2. Part 1 hiện dùng mô tả tranh bằng chữ; chưa có ảnh.
+- Luyện Nghe/Đọc theo điểm yếu, theo phần hoặc trộn dạng; `mixed` luân phiên các section rồi chọn bài theo mastery trong section. Bắt buộc chọn/nhập bằng chứng trước khi nộp bài Đọc có evidence, trừ Part 5. TTS phát cả câu hỏi và lựa chọn của TOEIC Part 1/2. Part 1 có ảnh gốc; đề Viết/Nói mô tả tranh đã đồng bộ với ảnh.
 - Nộp bài, chấm đáp án, xem giải thích/bằng chứng/bẫy; lưu lịch sử, mastery và câu sai. Nộp lại cùng attempt trả kết quả đã lưu, không ghi trùng. Token, attempt và lịch sử được kiểm tra theo user.
 - Quy đổi điểm tham khảo TOEIC/IELTS. TOEIC có bảng mốc ước tính riêng Listening/Reading; không phải bảng điểm chính thức.
-- Đọc bài học, tra từ vựng và phát âm. Bài học hiện hiển thị Markdown dạng văn bản để nội dung nhập vào không thực thi HTML.
-- Dashboard hiển thị nhiệm vụ hôm nay, giai đoạn học, chuỗi ngày học, thẻ/câu sai đến hạn, điểm yếu và ước tính đầu vào. Có thể đánh dấu nhiệm vụ đã hoàn thành.
-- Thêm từ trong từ điển/bài luyện vào SRS hai chiều Anh–Việt, Việt–Anh; lật thẻ rồi tự chấm để cập nhật SM-2. Sổ lỗi cho ôn lại theo lịch 1 ngày, thêm 3 ngày, thêm 7 ngày; sai lại bắt đầu vòng mới.
-- Thi thử mini/full và chẩn đoán Nghe/Đọc: đếm ngược theo thời hạn server, lưu nháp tuần tự khi đổi đáp án, tự nộp khi hết giờ. Giữ mã bài trên thiết bị; có thể nhập mã để mở lại trên thiết bị khác. Sau khi tải lại trang, vào **Thi thử & chẩn đoán** để tiếp tục. Nếu lưu nháp lỗi, giữ trang mở để thử lại; giao diện chặn chuyển mục cho đến khi lưu được.
-- Viết: dàn ý, đồng hồ, đếm từ, checklist, chấm offline, bài mẫu sau nộp và chuỗi bản sửa có so sánh. Nói: đồng hồ chuẩn bị, ghi âm/nghe lại/tải về, transcript chỉnh sửa được, thời lượng, WPM và từ đệm; hỗ trợ giới hạn ghi 120/90/60 giây để lặp chủ đề. Nộp từng lượt làm bản sửa để so sánh.
-- Sau luyện Nghe có transcript tô sáng theo câu, chép chính tả với so khớp từng từ và ghi âm shadowing ở tốc độ 0.8×/1.0×/1.1×. Sau nộp bài có biểu mẫu tự ghi nguyên nhân sai.
-- Chẩn đoán bốn kỹ năng: làm chẩn đoán Nghe/Đọc, sau đó một bài Viết và Nói với tùy chọn cập nhật đầu vào. Khoảng điểm Viết/Nói chỉ dựa trên văn bản, không đo phát âm và không quy đổi sang TOEIC S/W chính thức.
+- Đọc bài học Markdown đã lọc nội dung chủ động, tra từ vựng theo từ khóa và phát âm.
+- Dashboard hiển thị nhiệm vụ hôm nay, giai đoạn học, chuỗi ngày học, thẻ/câu sai đến hạn của kỳ thi hiện tại, điểm yếu và ước tính đầu vào. Có biểu đồ thời gian, độ chính xác, tốc độ tự luyện; thống kê nguyên nhân sai kèm cách luyện khắc phục, lỗi viết/nói và lỗi đối chiếu transcript.
+- SRS hai chiều Anh–Việt, Việt–Anh cho từ trong kho và cụm tự thêm có nghĩa/ngữ cảnh; dùng SM-2, chống nộp lặp phiên ôn. Tự gợi ý cặp paraphrase đã biên soạn khi tìm thấy trong câu hỏi và bằng chứng; người học xác nhận ngữ cảnh trước khi lưu. Sổ lỗi cho ôn lại sau 1 ngày, thêm 3 ngày, thêm 7 ngày; sai lại bắt đầu vòng mới. Ngày hẹn dùng múi giờ máy chủ.
+- Đọc/nghe mở rộng theo level, không chấm điểm; tra từ trong bài tự thêm từ có trong kho vào SRS. Skimming 60 giây, scanning 30 giây; lưu thời gian có giới hạn từ đồng hồ server và WPM ước tính, không cộng lại khi gửi trùng phiên.
+- Thi thử mini/full và chẩn đoán Nghe/Đọc: đồng hồ server, lưu nháp tuần tự, tự nộp khi hết giờ. Lịch sử lưu theo tài khoản, phân trang/lọc kỳ thi; mở lại trên trình duyệt khác ngay cả khi localStorage trống. Vẫn hỗ trợ nhập mã bài. Nếu lưu nháp lỗi, giữ trang mở để thử lại; giao diện chặn chuyển mục cho đến khi lưu được.
+- Viết: học bài mẫu theo đoạn và khung thể loại, chuyển khung thành dàn ý rồi viết độc lập; đồng hồ, đếm từ, checklist, phản hồi offline tập trung tối đa 3 nhóm lỗi và chuỗi bản sửa có so sánh. Chế độ chẩn đoán không hiện nút học mẫu trước nộp.
+- Nói: đồng hồ chuẩn bị, ghi âm/nghe lại/tải về, transcript chỉnh sửa được, ghi chú tự nghe, thời lượng, WPM và từ đệm; giới hạn ghi 120/90/60 giây để lặp chủ đề. Nộp từng lượt thành bản sửa và xem biểu đồ cùng chủ đề. Có bài phát âm chung cho cả hai kỳ thi; bài này không cập nhật điểm chẩn đoán.
+- Sau luyện Nghe có transcript tô sáng theo câu, chép chính tả với so khớp từng từ và ghi âm shadowing ở tốc độ 0.8×/1.0×/1.1×; bao gồm lựa chọn nghe của Part 1/2. Sau nộp bài có biểu mẫu tự ghi nguyên nhân sai.
+- Chẩn đoán bốn kỹ năng: Nghe/Đọc riêng có 30 phút mỗi kỹ năng; bản kết hợp là sàng lọc ngắn chung 30 phút. Làm thêm một bài Viết và Nói với tùy chọn cập nhật đầu vào. Khoảng điểm Viết/Nói chỉ dựa trên văn bản, không đo phát âm và không quy đổi sang TOEIC S/W chính thức.
 - AI tùy chọn: backend tự đọc thông tin xác thực từ môi trường SDK; không đưa key vào browser. Nút **Gửi bài & chấm AI (có phí)** chỉ hiện khi dịch vụ bật. Chỉ bấm nút này mới gửi bài tới API; lời gọi lỗi vẫn tính một lượt hạn mức.
 
-Ứng dụng hiện dành cho chạy local. Bản ghi âm, dàn ý riêng và bài Viết/Nói chưa nộp chỉ giữ trong phiên trang: tải bản ghi và nộp bài trước khi rời mục. Nhận dạng giọng nói là lựa chọn riêng, mặc định tắt; trình duyệt có thể gửi âm thanh đến dịch vụ nhận dạng của nó. Có thể tự nhập transcript mà không bật nhận dạng. Audio TTS cấp một lượt trong thi thử, phụ thuộc giọng trên thiết bị; chưa bảo đảm phát lại sau khi đóng trang. Thi Nghe + Đọc dùng tổng thời gian, chưa ép giờ chuyển từng phần. Ngân hàng nội dung chưa đủ toàn bộ số lượng trong plan; bài full được backend từ chối khi không ghép đủ đề.
+Đề full Nghe + Đọc khóa từng phần theo thời hạn server, kể cả sau tải lại: TOEIC Nghe 45 phút rồi Đọc 75 phút; IELTS Nghe 40 phút rồi Đọc 60 phút. Nháp gửi muộn không ghi đè phần đã khóa. Bài mini/chẩn đoán dùng tổng thời gian; đề thiếu nội dung trả lỗi thay vì cắt một item.
+
+Kho hiện có **221 item Nghe/Đọc, 145 task Viết/Nói, 750 từ và 40 bài học**, gồm 30 bài đọc/nghe mở rộng và 30 bài phát âm chung. Đã đủ nội dung để ghép đề TOEIC full và hai bộ IELTS L/R. Có 19 ảnh: 12 tranh gốc dùng cho Part 1 và các nhiệm vụ mô tả tranh, 7 biểu đồ/bản đồ IELTS Task 1 dựng theo dữ liệu. Xem [nguồn ảnh và cách dựng lại](content/assets/README.md). Số lượng và validator không thay thế thẩm định chuyên môn về độ khó hoặc chất lượng đề.
+
+Mục **Tài liệu web** có **40 liên kết từ 10 website** do người dùng yêu cầu, gồm 6 PDF chính thức. Có bộ lọc kỳ thi, nguồn, kỹ năng và từ khóa; mỗi mục ghi điều kiện truy cập, ngày kiểm tra và quyền sử dụng. Xem [MATERIALS.md](MATERIALS.md) hoặc [metadata JSON](content/resources/websites.json). Tài liệu bên ngoài được mở tại nguồn, không nhập vào ngân hàng đề tự soạn. Kiểm tra lại bằng `node scripts/resources_catalog.cjs --check-links` khi cần.
+
+Mục **Khóa từ vựng** tích hợp EnglishMoMo: **26 khóa, 1.062 bài, 9.790 mục từ và 3.251 ảnh local**. Có học nhóm 5 từ, nghe/chọn/gõ, hỏi lại từ sai, FSRS-6, sổ tay và bảng xếp hạng; số từ đến hạn xuất hiện ở Tổng quan. Chạy độc lập project cũ. Xem [báo cáo chuyển và vị trí backup riêng](ENGLISHMOMO_MIGRATION.md).
+
+Mở **Trải nghiệm học** để hiện/ẩn nhân vật đồng hành Pip, bật nhạc nền/hiệu ứng, chỉnh âm lượng và giảm chuyển động. Âm thanh mặc định tắt; tùy chọn lưu theo tài khoản trên thiết bị. Âm nền/hiệu ứng tự nhường cho TTS, ghi âm, nghe lại, thi thử và tab đang ẩn. Chế độ thi ẩn nhân vật; hiệu ứng vẫn có phản hồi bằng chữ khi tắt âm/chuyển động. Pip dùng SVG riêng, âm thanh sinh local bằng Web Audio API, không tải media từ ngoài; xem [provenance](content/assets/README.md).
+
+Transcript sau luyện Nghe đánh dấu câu khớp bằng chứng/đáp án và cụm trùng phương án nhiễu, kèm số câu; các nhãn được giữ khi tô câu đang phát. Đây là đối chiếu cụm văn bản với dữ liệu lời giải, không suy luận mọi bẫy/paraphrase tự do.
+
+Ứng dụng hiện dành cho chạy local. Bản ghi âm, dàn ý riêng và bài Viết/Nói chưa nộp chỉ giữ trong phiên trang: tải bản ghi và nộp bài trước khi rời mục. Nhận dạng giọng nói là lựa chọn riêng, mặc định tắt; trình duyệt có thể gửi âm thanh đến dịch vụ nhận dạng của nó. Có thể tự nhập transcript mà không bật nhận dạng. Audio TTS cấp một lượt trong thi thử; ưu tiên Supertonic-3 local, thiếu model thì dùng giọng trình duyệt. Không bảo đảm nghe lại sau khi đóng trang. Chưa kiểm chứng micro, âm thanh TTS và nhận dạng giọng nói trên thiết bị thật; không có audio thu sẵn. So khớp transcript không đo âm vị, trọng âm, ngữ điệu hay khoảng dừng thực tế.
 
 ## Kiểm tra giao diện
 
@@ -64,7 +86,27 @@ Kiểm tra trình duyệt cần module `playwright` hoặc `playwright-core` và
 node --test tests/frontend.browser.cjs
 ```
 
-Các kiểm tra browser chạy HTTP fixture tại localhost, dùng API giả lập theo contract và giả lập micro/TTS. Chúng kiểm tra thao tác giao diện, không chạy backend Rust, không gọi AI và không kiểm chứng chất lượng âm thanh thật. Vẫn cần `cargo test --all-targets`, `cargo run -- validate` và smoke test server thật khi có Rust toolchain.
+`frontend.browser.cjs` có 10 kịch bản dùng HTTP fixture và micro/TTS giả lập. Kiểm tra server Rust + SQLite thật và browser nối server thật cần **Node.js 24+**, binary đã build, cùng module/browser ở trên:
+
+```powershell
+cargo build
+node --test tests/server.integration.cjs
+node --test tests/newfeatures.browser.cjs
+node --test tests/assets.test.cjs tests/resources.test.cjs
+node --test tests/courses.integration.cjs tests/courses.browser.cjs
+node --test tests/experience.test.cjs tests/experience.browser.cjs
+node --test tests/topics.integration.cjs tests/topics.browser.cjs
+node --test tests/grammar.integration.cjs tests/grammar.browser.cjs
+# Kiểm model đã cài thực tế (có tạo audio, không cần loa/micro):
+$env:RUN_LOCAL_TTS='1'
+node --test tests/speech.integration.cjs tests/speech.browser.cjs
+```
+
+Harness sao chép binary sang thư mục tạm, dùng database riêng, cổng localhost ngẫu nhiên và xóa dữ liệu test khi kết thúc; không dùng database của người học. Có thể đặt `EXAM_ENGLISH_BINARY` để chọn binary, `EXAM_ENGLISH_SCREENSHOT_DIR` để lưu screenshot. 16 test HTTP/SQLite bao gồm migration 002→005, auth/ownership, SRS, evidence, ngày ôn local, phiên học, bản sửa, mini/full, ảnh và tài liệu web. 7 kịch bản Chromium nối backend thật kiểm tra các vòng học, khóa phần thi, ảnh/biểu đồ và lọc nguồn tài liệu. Bộ course bổ sung 7 test tích hợp và 2 kịch bản browser cho chuyển dữ liệu, FSRS, quiz, Unicode và CSS desktop/mobile. Không suite nào gọi AI tính phí hoặc xác minh âm thanh/micro vật lý.
+
+Mốc 2026-12-22: build, formatter, Clippy `-D warnings`, **40 Rust test và lần chạy tổng 89/89 ca Node/Chromium pass**, 0 fail/skip. Bộ topics thêm 7 test tích hợp và 4 browser test cho taxonomy/coverage, tìm có-không dấu/keywords, shared SRS/ownership, bài nền tảng không tạo điểm thi và history khôi phục khi localStorage trống. Bộ experience kiểm cả Web Audio offline sinh tín hiệu thật và im lặng khi ưu tiên ghi âm. Validator: 51 JSON, 0 lỗi/cảnh báo. 40/40 liên kết tài liệu đã kiểm truy cập. EnglishMoMo được đối chiếu nguồn, SQLite và checksum ảnh; FSRS khớp bản cũ khi tắt fuzz. Writing xếp đúng 21 cặp mẫu theo chỉ số liên tục; không bảo đảm độ chính xác của giám khảo. Evidence/hash: `local/verification/plan-audit.json`; log tổng: `local/all-tests-tts-grammar.log`. Kiểm loa/micro/nhận dạng trên thiết bị thật **để sau theo yêu cầu người dùng**, chưa xác minh.
+
+Kho hiện tại: 541 item/1.122 câu và 465 task (gồm 320 item + 320 task nền tảng mới); 750 từ luyện thi, 40 bài chiến lược, 40 liên kết web. EnglishMoMo giữ nguyên 26 khóa/1.062 bài/9.790 entry; kho tự soạn thêm 1 khóa/192 bài/1.120 entry. Mỗi gói chủ đề có 10 từ nền dùng chung trong lĩnh vực + 5 cụm riêng, một số gói có tài liệu gốc bổ trợ. Gói ngắn level 2–3 dùng chung hai kỳ thi, không vào đề thi thử, không tạo band/điểm thi hoặc cập nhật chẩn đoán.
 
 ## Hợp đồng API hiện tại
 
@@ -80,10 +122,11 @@ Các endpoint `/api/*` trừ đăng ký/đăng nhập cần cookie session. Mọ
 | GET | `/api/catalog?exam=toeic` | Sections và số bài/câu/task |
 | POST | `/api/practice` | `{exam,skill,section,mode?}` → `{attempt_id,item}`; mode `adaptive`/`drill`/`mixed` |
 | GET | `/api/practice/{id}` | Bài đã giao và kết quả nếu đã nộp |
-| POST | `/api/practice/{id}/submit` | `{answers:{q1:"A",q2:"text"},evidence?:{q1:"câu trích dẫn"}}`; câu thiếu tính sai |
+| POST | `/api/practice/{id}/submit` | `{answers:{q1:"A",q2:"text"},evidence?:{q1:"câu trích dẫn"}}`; bắt buộc evidence cho câu Đọc có bằng chứng, trừ Part 5; câu thiếu đáp án tính sai |
 | GET | `/api/progress` | Tổng số bài/câu, câu đúng, 20 bài gần nhất |
 | GET | `/api/lessons?exam=toeic` | Bài học |
-| GET | `/api/vocab?exam=toeic&offset=0` | 30 từ/trang |
+| GET | `/api/vocab?exam=toeic&offset=0&q=office` | 30 từ/trang, `q` tùy chọn |
+| GET | `/api/assets/{filename}` | Ảnh PNG/JPEG/WebP trong `content/assets`, cần session |
 
 API dashboard, lộ trình, SRS, ôn lỗi, thi thử, chấm Viết/Nói và AI: xem [BACKEND_API.md](BACKEND_API.md).
 
