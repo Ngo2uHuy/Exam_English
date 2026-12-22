@@ -202,11 +202,11 @@
         {
           "id": "q10",
           "type": "matching",
-          "prompt": "Which paragraph mentions a problem caused by a lack of information about stored samples?",
+          "prompt": "Which paragraph mentions a problem caused by stored samples having no record of their origin?",
           "options": ["A", "B", "C", "D", "E", "F", "G"],
           "option_labels": null,
           "answer": "C",
-          "explanation_vi": "Đáp án C. Đoạn C: nhiều ngân hàng thiếu phương tiện mô tả mẫu, và mẫu \"with no record of its origin or characteristics was of limited use to a breeder\" = vấn đề do thiếu thông tin. Đoạn E nói về mẫu không được kiểm tra (chưa biết còn sống không), không phải thiếu hồ sơ nguồn gốc.",
+          "explanation_vi": "Đáp án C. Đoạn C: nhiều ngân hàng thiếu phương tiện mô tả mẫu, và mẫu \"with no record of its origin or characteristics was of limited use to a breeder\" = vấn đề do mẫu không có hồ sơ nguồn gốc. Đoạn E nói về mẫu không được kiểm tra (chưa biết còn sống không), không phải thiếu hồ sơ nguồn gốc.",
           "evidence": "a sample with no record of its origin or characteristics was of limited use to a breeder",
           "skill_tag": "matching_information",
           "trap_vi": "Đoạn E nhắc 'nobody could say with certainty' – thiếu thông tin về độ sống, dễ nhầm; câu hỏi nói về thông tin mô tả mẫu."
@@ -231,7 +231,7 @@
           "explanation_vi": "Đáp án: recalcitrant. Đoạn D: \"produce seeds described as recalcitrant that die when dried or frozen\". cannot survive = die.",
           "evidence": "that die when dried or frozen",
           "skill_tag": "summary_completion",
-          "trap_vi": "Từ khó viết; chú ý chính tả (c-a-l-c-i-t-r-a-n-t). Sai chính tả sẽ mất điểm."
+          "trap_vi": "Từ khó viết; chú ý chính tả (r-e-c-a-l-c-i-t-r-a-n-t). Sai chính tả sẽ mất điểm."
         },
         {
           "id": "q13",

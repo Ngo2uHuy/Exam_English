@@ -1,0 +1,290 @@
+'use strict';
+// Statistics & reports page. Charts are hand-drawn SVG (no library); every chart has a text/table alternative.
+// Colours come from CSS classes/design tokens (the CSP forbids inline style attributes), never from data.
+const RP_NS = 'http://www.w3.org/2000/svg';
+const RP_RANGES = [['7d','7 ngày'],['30d','30 ngày'],['90d','90 ngày'],['all','Tất cả']];
+const RP_SKILLS = {listening:'Nghe',reading:'Đọc',writing:'Viết',speaking:'Nói',vocabulary:'Từ vựng',grammar:'Ngữ pháp',youtube:'YouTube'};
+const RP_MARKERS = ['circle','square','triangle','diamond','cross','circle'];
+let rpRange = '30d';
+
+function rpSvg(tag, attrs = {}, text) {
+  const node = document.createElementNS(RP_NS,tag);
+  for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,String(value));
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+const rpDay = iso => { const [y,m,d] = String(iso).split('-'); return `${d}/${m}/${y}`; };
+const rpShort = iso => { const [,m,d] = String(iso).split('-'); return `${d}/${m}`; };
+const rpNum = value => value == null ? '—' : String(Math.round(value * 10) / 10);
+
+function rpMonday(date) { const d = new Date(date.getFullYear(),date.getMonth(),date.getDate()); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; }
+function rpIsoWeek(date) {
+  const t = new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())), day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const year = t.getUTCFullYear(), week = Math.ceil(((t - Date.UTC(year,0,1)) / 864e5 + 1) / 7);
+  return `${year}-W${String(week).padStart(2,'0')}`;
+}
+const rpIso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+function rpDelta(value, unit, good = 'up') {
+  const node = el('span',undefined,'delta');
+  if (value == null) { node.textContent = 'Chưa có kỳ trước để so sánh'; node.classList.add('flat','neutral'); return node; }
+  const v = Math.round(value * 10) / 10, dir = v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
+  node.classList.add(dir,dir === 'flat' ? 'neutral' : dir === good ? 'good' : 'bad');
+  node.textContent = dir === 'flat' ? `■ Không đổi so với kỳ trước` : `${dir === 'up' ? '▲' : '▼'} ${v > 0 ? '+' : ''}${v} ${unit} so với kỳ trước`;
+  return node;
+}
+
+// Plain-HTML table that doubles as the screen-reader alternative of a chart.
+function rpTable(caption, head, rows) {
+  const box = el('details',undefined,'chart-table'), wrap = el('div',undefined,'scroll-x'), table = el('table');
+  box.append(el('summary','Xem dạng bảng'));
+  table.append(el('caption',caption));
+  const thead = el('thead'), headRow = el('tr');
+  for (const label of head) { const th = el('th',label); th.scope = 'col'; headRow.append(th); }
+  thead.append(headRow); const tbody = el('tbody');
+  for (const row of rows) { const tr = el('tr'); row.forEach((cell,index) => tr.append(index === 0 ? Object.assign(el('th',String(cell)),{scope:'row'}) : el('td',String(cell)))); tbody.append(tr); }
+  table.append(thead,tbody); wrap.append(table); box.append(wrap); return box;
+}
+
+function rpCard(title, ...children) { const card = el('section',undefined,'card report-card'); card.append(el('h2',title),...children); return card; }
+
+function rpMarker(shape, x, y, cls) {
+  const r = 4.5;
+  if (shape === 'square') return rpSvg('rect',{x:x - r,y:y - r,width:r * 2,height:r * 2,class:cls});
+  if (shape === 'triangle') return rpSvg('polygon',{points:`${x},${y - r - 1} ${x + r + 1},${y + r} ${x - r - 1},${y + r}`,class:cls});
+  if (shape === 'diamond') return rpSvg('polygon',{points:`${x},${y - r - 1} ${x + r + 1},${y} ${x},${y + r + 1} ${x - r - 1},${y}`,class:cls});
+  if (shape === 'cross') return rpSvg('path',{d:`M${x - r},${y - r}L${x + r},${y + r}M${x + r},${y - r}L${x - r},${y + r}`,class:`${cls} cross`});
+  return rpSvg('circle',{cx:x,cy:y,r,class:cls});
+}
+
+// ---------------------------------------------------------------- charts
+function rpHeatmap(heat) {
+  const cell = 14, gap = 3, left = 26, top = 18, days = heat.days, cols = Math.ceil(days.length / 7);
+  const width = left + cols * (cell + gap), height = top + 7 * (cell + gap);
+  const chart = rpSvg('svg',{viewBox:`0 0 ${width} ${height}`,class:'rp-svg heatmap',role:'group','aria-label':`Lịch học ${cols} tuần gần nhất, mỗi ô là một ngày`});
+  ['T2','','T4','','T6','','CN'].forEach((label,row) => { if (label) chart.append(rpSvg('text',{x:0,y:top + row * (cell + gap) + cell - 3,class:'rp-label'},label)); });
+  let lastMonth = -1;
+  days.forEach((day,index) => {
+    const col = Math.floor(index / 7), row = index % 7, x = left + col * (cell + gap), y = top + row * (cell + gap);
+    if (row === 0) { const month = Number(day.date.slice(5,7)); if (month !== lastMonth) { chart.append(rpSvg('text',{x,y:11,class:'rp-label'},`Th${month}`)); lastMonth = month; } }
+    const rect = rpSvg('rect',{x,y,width:cell,height:cell,rx:3,class:`hm hm-l${day.level}`,role:'img','aria-label':`${rpDay(day.date)}: ${day.minutes} phút`});
+    rect.append(rpSvg('title',{},`${rpDay(day.date)}: ${day.minutes} phút`)); chart.append(rect);
+  });
+  const legend = el('div',undefined,'hm-legend'); legend.append(el('small','Ít','muted'));
+  for (let level = 0; level <= 4; level++) { const sw = rpSvg('svg',{viewBox:'0 0 14 14',class:'hm-swatch','aria-hidden':'true'}); sw.append(rpSvg('rect',{width:14,height:14,rx:3,class:`hm hm-l${level}`})); legend.append(sw); }
+  legend.append(el('small','Nhiều','muted'));
+  const weeks = [];
+  for (let i = 0; i < days.length; i += 7) { const chunk = days.slice(i,i + 7); weeks.push([`${rpDay(chunk[0].date)}`,chunk.reduce((sum,d) => sum + d.minutes,0),chunk.filter(d => d.minutes > 0).length]); }
+  const scroller = el('div',undefined,'scroll-x'); scroller.append(chart);
+  return rpCard(`Lịch học ${cols} tuần`,scroller,legend,rpTable('Tổng phút học theo tuần',['Tuần bắt đầu','Phút','Ngày có học'],weeks));
+}
+
+function rpMinutes(time) {
+  let rows = time.daily.map(d => ({label:d.date,value:d.minutes,title:`${rpDay(d.date)}: ${d.minutes} phút`})), goal = time.goal_minutes, unit = 'ngày';
+  if (rows.length > 62) {
+    const grouped = [];
+    for (let i = 0; i < rows.length; i += 7) { const chunk = rows.slice(i,i + 7), sum = chunk.reduce((s,r) => s + r.value,0); grouped.push({label:chunk[0].label,value:sum,title:`Tuần từ ${rpDay(chunk[0].label)}: ${sum} phút`}); }
+    rows = grouped; goal *= 7; unit = 'tuần';
+  }
+  const barW = rows.length <= 31 ? 14 : 8, step = barW + 4, left = 36, top = 14, plot = 120, width = Math.max(420,left + rows.length * step + 6), height = top + plot + 22;
+  const max = Math.max(goal,...rows.map(r => r.value),10);
+  const chart = rpSvg('svg',{viewBox:`0 0 ${width} ${height}`,class:'rp-svg bars',role:'img','aria-label':`Biểu đồ phút học theo ${unit}: tổng ${time.total_minutes} phút, trung bình ${time.avg_minutes_per_day} phút mỗi ngày, mục tiêu ${time.goal_minutes} phút mỗi ngày.`});
+  for (const frac of [0,.5,1]) {
+    const y = top + plot - plot * frac;
+    chart.append(rpSvg('line',{x1:left,x2:width,y1:y,y2:y,class:'rp-grid'}),rpSvg('text',{x:left - 5,y:y + 4,class:'rp-label end'},Math.round(max * frac)));
+  }
+  rows.forEach((row,index) => {
+    const h = Math.max(row.value > 0 ? 2 : 0,row.value / max * plot);
+    const bar = rpSvg('rect',{x:left + 4 + index * step,y:top + plot - h,width:barW,height:h,rx:2,class:`rp-bar${row.value >= goal ? ' met' : ''}`}); bar.append(rpSvg('title',{},row.title)); chart.append(bar);
+  });
+  const goalY = top + plot - goal / max * plot;
+  chart.append(rpSvg('line',{x1:left,x2:width,y1:goalY,y2:goalY,class:'rp-goal'}),rpSvg('text',{x:width - 2,y:goalY - 4,class:'rp-label end'},`Mục tiêu ${goal}'`));
+  [0,Math.floor((rows.length - 1) / 2),rows.length - 1].filter((v,i,a) => a.indexOf(v) === i && rows[v]).forEach((index,i,list) => {
+    chart.append(rpSvg('text',{x:left + 4 + index * step + barW / 2,y:height - 5,class:`rp-label ${i === 0 ? 'start' : i === list.length - 1 ? 'end' : 'mid'}`},rpShort(rows[index].label)));
+  });
+  if (width > 480) chart.style.minWidth = `${width}px`;
+  const scroller = el('div',undefined,'scroll-x'); scroller.append(chart);
+  return rpCard('Phút học theo ngày',el('p',`Tổng ${time.total_minutes} phút · ${time.active_days}/${time.days} ngày có học · trung bình ${time.avg_minutes_per_active_day} phút mỗi ngày học. Cột đậm là ngày đạt mục tiêu.`,'muted'),scroller,rpTable('Phút học',[unit === 'tuần' ? 'Tuần bắt đầu' : 'Ngày','Phút'],rows.map(r => [rpDay(r.label),r.value])));
+}
+
+function rpTrend(skills) {
+  const series = skills.filter(s => s.trend?.some(t => t.accuracy != null));
+  if (!series.length) return rpCard('Độ chính xác theo tuần',el('p','Chưa đủ bài làm để vẽ xu hướng theo tuần. Làm vài bài luyện tập để thấy biểu đồ này.','empty'));
+  const weeks = [...new Set(series.flatMap(s => s.trend.map(t => t.week)))].sort();
+  const left = 34, top = 12, plot = 140, count = Math.max(weeks.length,2), width = Math.max(420,left + count * 48), step = (width - left) / count, height = top + plot + 24;
+  const chart = rpSvg('svg',{viewBox:`0 0 ${width} ${height}`,class:'rp-svg lines',role:'img','aria-label':`Xu hướng độ chính xác theo tuần của ${series.map(s => RP_SKILLS[s.skill] || s.skill).join(', ')}`});
+  for (const value of [0,50,100]) { const y = top + plot - plot * value / 100; chart.append(rpSvg('line',{x1:left,x2:width,y1:y,y2:y,class:'rp-grid'}),rpSvg('text',{x:left - 5,y:y + 4,class:'rp-label end'},`${value}%`)); }
+  const xOf = week => left + step / 2 + weeks.indexOf(week) * step, yOf = value => top + plot - plot * value / 100;
+  weeks.forEach(week => chart.append(rpSvg('text',{x:xOf(week),y:height - 6,class:'rp-label mid'},week.slice(5))));
+  series.forEach((s,index) => {
+    const pts = s.trend.filter(t => t.accuracy != null);
+    if (pts.length > 1) chart.append(rpSvg('polyline',{points:pts.map(t => `${xOf(t.week)},${yOf(t.accuracy)}`).join(' '),class:`rp-line series-${index}`}));
+    for (const t of pts) { const mark = rpMarker(RP_MARKERS[index],xOf(t.week),yOf(t.accuracy),`rp-mark series-${index}`); mark.append(rpSvg('title',{},`${RP_SKILLS[s.skill] || s.skill} ${t.week}: ${t.accuracy}% (${t.questions} câu)`)); chart.append(mark); }
+  });
+  if (width > 480) chart.style.minWidth = `${width}px`;
+  const legend = el('ul',undefined,'rp-legend');
+  series.forEach((s,index) => { const item = el('li'), swatch = rpSvg('svg',{viewBox:'0 0 14 14',class:'lg-swatch','aria-hidden':'true'}); swatch.append(rpMarker(RP_MARKERS[index],7,7,`rp-mark series-${index}`)); item.append(swatch,el('span',RP_SKILLS[s.skill] || s.skill)); legend.append(item); });
+  const scroller = el('div',undefined,'scroll-x'); scroller.append(chart);
+  const rows = weeks.map(week => [week,...series.map(s => { const t = s.trend.find(x => x.week === week); return t?.accuracy == null ? '—' : `${t.accuracy}% (${t.questions} câu)`; })]);
+  return rpCard('Độ chính xác theo tuần',scroller,legend,rpTable('Độ chính xác theo tuần',['Tuần',...series.map(s => RP_SKILLS[s.skill] || s.skill)],rows));
+}
+
+const RP_KIND = {diagnostic:'Chẩn đoán',mock_full:'Đề đầy đủ',mock_mini:'Thi thử ngắn'};
+function rpMocks(data) {
+  const list = data.mock_timeline || [];
+  if (!list.length) return rpCard('Điểm thi thử & chẩn đoán',el('p','Chưa có bài thi thử hoặc chẩn đoán nào. Làm một bài chẩn đoán để biết điểm xuất phát.','empty'),button('Làm chẩn đoán đầu vào',() => navigate('tests'),true));
+  const useScore = list.every(m => m.score != null), toeic = profile.exam === 'toeic';
+  const [lo,hi] = useScore ? (toeic ? [0,990] : [0,9]) : [0,100], value = m => useScore ? m.score : m.accuracy, target = useScore ? data.prediction?.target ?? profile.target : null;
+  const left = 40, top = 14, plot = 140, count = Math.max(list.length,2), width = Math.max(420,left + count * 56), step = (width - left) / count, height = top + plot + 24;
+  const yOf = v => top + plot - plot * (v - lo) / (hi - lo), xOf = i => left + step / 2 + i * step;
+  const chart = rpSvg('svg',{viewBox:`0 0 ${width} ${height}`,class:'rp-svg lines',role:'img','aria-label':`Điểm ${list.length} bài thi thử/chẩn đoán theo thời gian${target != null ? `, mục tiêu ${target}` : ''}`});
+  for (const frac of [0,.5,1]) { const v = lo + (hi - lo) * frac; chart.append(rpSvg('line',{x1:left,x2:width,y1:yOf(v),y2:yOf(v),class:'rp-grid'}),rpSvg('text',{x:left - 5,y:yOf(v) + 4,class:'rp-label end'},useScore ? rpNum(v) : `${v}%`)); }
+  if (target != null) chart.append(rpSvg('line',{x1:left,x2:width,y1:yOf(target),y2:yOf(target),class:'rp-goal'}),rpSvg('text',{x:width - 2,y:yOf(target) - 4,class:'rp-label end'},`Mục tiêu ${target}`));
+  if (list.length > 1) chart.append(rpSvg('polyline',{points:list.map((m,i) => `${xOf(i)},${yOf(value(m))}`).join(' '),class:'rp-line series-0'}));
+  list.forEach((m,i) => {
+    const mark = rpMarker(m.kind === 'diagnostic' ? 'diamond' : 'circle',xOf(i),yOf(value(m)),'rp-mark series-0'); mark.append(rpSvg('title',{},`${rpDay(m.date)} · ${RP_KIND[m.kind] || m.kind}: ${useScore ? m.score : `${m.accuracy}%`}`)); chart.append(mark);
+    chart.append(rpSvg('text',{x:xOf(i),y:height - 6,class:'rp-label mid'},rpShort(m.date)));
+  });
+  if (width > 480) chart.style.minWidth = `${width}px`;
+  const scroller = el('div',undefined,'scroll-x'); scroller.append(chart);
+  const rows = list.map(m => [rpDay(m.date),RP_KIND[m.kind] || m.kind,skillNames[m.skill] || 'Nghe + Đọc',`${m.correct}/${m.total}`,`${rpNum(m.accuracy)}%`,rpNum(m.score)]);
+  return rpCard('Điểm thi thử & chẩn đoán',el('p',useScore ? 'Đường nét đứt là điểm mục tiêu. Hình thoi là bài chẩn đoán.' : 'Chưa có điểm quy đổi cho các bài này nên biểu đồ hiện tỉ lệ đúng.','muted'),scroller,rpTable('Bài thi thử và chẩn đoán',['Ngày','Loại','Kỹ năng','Đúng/Tổng','Chính xác','Điểm quy đổi'],rows));
+}
+
+function rpSkillTable(skills) {
+  const wrap = el('div',undefined,'scroll-x'), table = el('table'), head = el('tr');
+  for (const label of ['Kỹ năng','Bài','Câu','Chính xác','Ước lượng','Mục tiêu','Khoảng cách','Tiến độ tới mục tiêu']) { const th = el('th',label); th.scope = 'col'; head.append(th); }
+  const thead = el('thead'); thead.append(head); table.append(el('caption','Bảng kỹ năng'),thead);
+  const body = el('tbody');
+  for (const s of skills) {
+    const tr = el('tr'), name = el('th',RP_SKILLS[s.skill] || s.skill); name.scope = 'row';
+    const est = s.estimate, accuracy = el('td',s.accuracy == null ? (s.avg_band != null ? `band ${s.avg_band}` : '—') : `${s.accuracy}%`);
+    if (s.delta?.accuracy != null && s.delta.accuracy !== 0) accuracy.append(el('small',` ${s.delta.accuracy > 0 ? '▲' : '▼'}${Math.abs(s.delta.accuracy)}`,s.delta.accuracy > 0 ? 'delta good' : 'delta bad'));
+    const progress = el('td');
+    if (est?.value != null && est.target) { const bar = el('progress',undefined,'goal-bar'); bar.max = est.target; bar.value = Math.min(est.value,est.target); bar.setAttribute('aria-label',`${RP_SKILLS[s.skill]}: ${est.value}/${est.target}`); progress.append(bar); } else progress.textContent = '—';
+    tr.append(name,el('td',String(s.exercises)),el('td',String(s.questions)),accuracy,el('td',est ? rpNum(est.value) : '—'),el('td',est ? rpNum(est.target) : '—'),el('td',est?.gap == null ? '—' : est.gap > 0 ? `Còn thiếu ${rpNum(est.gap)}` : 'Đã đạt'),progress);
+    body.append(tr);
+  }
+  table.append(body); wrap.append(table);
+  return rpCard('Theo từng kỹ năng',wrap,el('small','Ước lượng Nghe/Đọc lấy từ 60 câu gần nhất; Viết/Nói là band tham khảo từ dấu hiệu văn bản, chưa đo phát âm.','muted'));
+}
+
+function rpWeakness(weak) {
+  const box = rpCard('Điểm yếu cần luyện');
+  const none = !weak.question_types?.length && !weak.grammar?.length && !weak.words?.length && !weak.errors_due && !weak.actions?.length;
+  if (none) { box.append(el('p','Chưa phát hiện điểm yếu rõ ràng. Hãy làm thêm bài luyện để hệ thống nhận ra dạng câu bạn hay sai.','empty')); return box; }
+  const group = (title, rows) => {
+    if (!rows.length) return;
+    const section = el('div'); section.append(el('h3',title));
+    for (const [text,action,label] of rows) { const row = el('div',undefined,'row'), actions = el('div',undefined,'actions'); const run = button(label,() => runAction(action),true); run.setAttribute('aria-label',`${label}: ${text}`); actions.append(run); row.append(el('span',text),actions); section.append(row); }
+    box.append(section);
+  };
+  group('Gợi ý hành động',(weak.actions || []).map(a => [`${a.title_vi} — ${a.reason_vi}`,{page:a.page,params:a.params},'Bắt đầu']));
+  group('Dạng câu hay sai',(weak.question_types || []).map(t => [`${t.section_vi} · ${t.skill_tag}: đúng ${t.accuracy == null ? '—' : `${Math.round(t.accuracy)}%`} (sai ${t.wrong}/${t.questions} câu)`,t.action,'Luyện dạng này']));
+  group('Lỗi ngữ pháp thường gặp',(weak.grammar || []).map(g => [`${g.label_vi}: ${g.count} lần`,g.action,'Ôn ngữ pháp']));
+  group('Từ hay quên',(weak.words || []).map(w => [`${w.word} — ${w.meaning_vi} (quên ${w.lapses} lần)`,w.action,'Ôn từ']));
+  if (weak.errors_due) group('Sổ lỗi sai',[[`${weak.errors_due} câu sai đã đến hạn ôn lại`,{page:'errors',params:{}},'Mở sổ lỗi']]);
+  return box;
+}
+
+function rpEmpty() {
+  const box = el('section',undefined,'card report-empty');
+  box.append(el('h2','Chưa có dữ liệu để thống kê'),el('p','Báo cáo sẽ xuất hiện sau khi bạn học vài phiên. Bắt đầu bằng bài chẩn đoán để biết điểm xuất phát, hoặc làm bài luyện đầu tiên.'));
+  const actions = el('div',undefined,'actions'); actions.append(button('Làm chẩn đoán đầu vào',() => navigate('tests')),button('Làm bài luyện đầu tiên',() => navigate('practice'),true),button('Lập lộ trình học',() => navigate('roadmap'),true));
+  box.append(actions); return box;
+}
+
+// ---------------------------------------------------------------- page
+async function renderReports(tab = 'overview', week = null) {
+  page = 'reports';
+  const chosenWeek = /^\d{4}-W\d{2}$/.test(week || '') ? week : rpIsoWeek(new Date());
+  go(tab === 'week' ? `#/reports/week/${chosenWeek}` : '#/reports');
+  const view = shell('Thống kê & báo cáo','Theo dõi thời gian học, độ chính xác và điểm dự đoán; xem báo cáo từng tuần và in ra để lưu.');
+  const tabs = el('div',undefined,'tabs no-print'), body = el('div');
+  tabs.setAttribute('role','tablist'); tabs.setAttribute('aria-label','Loại báo cáo');
+  const nodes = [['overview','Tổng quan'],['week','Báo cáo tuần']].map(([key,label]) => {
+    const node = el('button',label,'tab'); node.type = 'button'; node.setAttribute('role','tab'); node.addEventListener('click',() => { void renderReports(key,key === 'week' ? chosenWeek : null).catch(showError); }); tabs.append(node); return [key,node];
+  });
+  for (const [key,node] of nodes) { node.setAttribute('aria-selected',String(key === tab)); node.tabIndex = key === tab ? 0 : -1; }
+  view.append(tabs,body);
+  try { await (tab === 'week' ? rpWeek(body,chosenWeek) : rpOverview(body)); }
+  catch (error) { if (body.isConnected) body.replaceChildren(rdNote(error.message || 'Không tải được báo cáo.'),button('Thử lại',() => renderReports(tab,week),true)); }
+}
+
+async function rpOverview(body) {
+  body.replaceChildren(el('p','Đang tính báo cáo…','muted'));
+  const data = await api(`/reports/summary?range=${rpRange}`);
+  if (!body.isConnected) return;
+  const out = [], chips = el('div',undefined,'chips no-print'); chips.setAttribute('role','group'); chips.setAttribute('aria-label','Khoảng thời gian');
+  for (const [key,label] of RP_RANGES) { const chip = el('button',label,'chip'); chip.type = 'button'; chip.setAttribute('aria-pressed',String(key === rpRange)); chip.addEventListener('click',() => { rpRange = key; void rpOverview(body).catch(showError); }); chips.append(chip); }
+  out.push(chips);
+  const t = data.time, cmp = data.comparison, prev = cmp.previous, cur = cmp.current, pred = data.prediction;
+  const hasData = t.total_minutes > 0 || data.skills.some(s => s.questions > 0 || s.exercises > 0) || data.mock_timeline.length > 0;
+  if (!hasData) { out.push(rpEmpty()); body.replaceChildren(...out); return; }
+  const kpis = el('div',undefined,'grid kpis');
+  const kpi = (label, value, sub, delta) => { const card = el('div',undefined,'card kpi'); card.append(el('small',label,'muted'),el('strong',value)); if (sub) card.append(el('small',sub,'muted')); if (delta) card.append(delta); kpis.append(card); return card; };
+  kpi('Tổng thời gian học',`${t.total_minutes} phút`,`${t.active_days}/${t.days} ngày có học`,rpDelta(cmp.delta?.minutes,'phút'));
+  const prevPct = prev && prev.days ? prev.goal_met_days * 100 / prev.days : null;
+  kpi('Ngày đạt mục tiêu',`${rpNum(t.goal_met_pct)}%`,`${t.goal_met_days}/${t.days} ngày · mục tiêu ${t.goal_minutes} phút/ngày`,rpDelta(prevPct == null ? null : t.goal_met_pct - prevPct,'điểm %'));
+  kpi('Chuỗi ngày học',`${t.streak_current} ngày`,`Dài nhất ${t.streak_longest} ngày`);
+  kpi('Độ chính xác Nghe/Đọc',cur.accuracy == null ? '—' : `${rpNum(cur.accuracy)}%`,`${cur.questions} câu trong ${cur.exercises} bài`,rpDelta(cmp.delta?.accuracy,'điểm %'));
+  const card = kpi('Điểm dự đoán',pred.value == null ? 'Chưa đủ dữ liệu' : rpNum(pred.value),pred.value == null ? pred.note_vi : `Mục tiêu ${rpNum(pred.target)}${pred.gap > 0 ? ` · còn thiếu ${rpNum(pred.gap)}` : ' · đã đạt'}`);
+  card.append(el('span',`Độ tin cậy ${pred.confidence_vi?.toLowerCase() || ''} · ${typeof pred.samples === 'object' ? Object.values(pred.samples).reduce((sum,n) => sum + n,0) : pred.samples} mẫu`,`badge confidence ${pred.confidence || ''}`));
+  if (pred.missing?.length) card.append(el('small',`Thiếu dữ liệu: ${pred.missing.map(s => RP_SKILLS[s] || s).join(', ')}`,'muted'));
+  out.push(kpis,el('p',pred.note_vi || '','muted'),rpHeatmap(data.heatmap),rpMinutes(t),rpTrend(data.skills),rpMocks(data),rpSkillTable(data.skills),rpWeakness(data.weaknesses));
+  body.replaceChildren(...out);
+}
+
+async function rpWeek(body, week) {
+  body.replaceChildren(el('p','Đang tính báo cáo tuần…','muted'));
+  const options = [], today = new Date(), thisMonday = rpMonday(today);
+  for (let i = 0; i < 26; i++) { const monday = new Date(thisMonday); monday.setDate(monday.getDate() - i * 7); const sunday = new Date(monday); sunday.setDate(sunday.getDate() + 6); options.push([rpIsoWeek(monday),`${rpIsoWeek(monday)} · ${rpShort(rpIso(monday))}–${rpShort(rpIso(sunday))}`]); }
+  if (!options.some(([key]) => key === week)) options.push([week,week]);
+  const picker = select(options); picker.value = week; picker.setAttribute('aria-label','Chọn tuần');
+  picker.addEventListener('change',() => { void renderReports('week',picker.value).catch(showError); });
+  let data;
+  try { data = await api(`/reports/weekly?week=${encodeURIComponent(week)}`); }
+  catch (error) { if (!body.isConnected) return; if (error.status === 400 && week !== rpIsoWeek(today)) { showError(error); await renderReports('week',rpIsoWeek(today)); return; } throw error; }
+  if (!body.isConnected) return;
+  const bar = el('div',undefined,'actions no-print'), index = options.findIndex(([key]) => key === week);
+  const newer = button('Tuần sau →',() => renderReports('week',options[index - 1][0]),true), older = button('← Tuần trước',() => renderReports('week',options[index + 1][0]),true);
+  newer.disabled = index <= 0; older.disabled = index < 0 || index >= options.length - 1; newer.dataset.keepDisabled = String(newer.disabled); older.dataset.keepDisabled = String(older.disabled);
+  bar.append(older,field('Tuần',picker),newer,button('In / lưu PDF',() => { window.print(); },true));
+  const out = [bar];
+  const head = el('section',undefined,'card report-week-head');
+  head.append(el('h2',`Báo cáo ${data.week}`),el('p',`${rpDay(data.from)} – ${rpDay(data.to)}${data.complete ? '' : ' · tuần đang diễn ra'}`,'muted'),el('p',data.summary_vi,'lead'));
+  const kpis = el('div',undefined,'grid kpis'), totals = data.totals, delta = data.delta || {};
+  const kpi = (label, value, sub, d) => { const card = el('div',undefined,'card kpi'); card.append(el('small',label,'muted'),el('strong',value)); if (sub) card.append(el('small',sub,'muted')); if (d) card.append(d); kpis.append(card); };
+  kpi('Thời gian học',`${totals.minutes} phút`,`${totals.active_days}/7 ngày có học`,rpDelta(delta.minutes,'phút'));
+  kpi('Câu Nghe/Đọc',String(totals.questions),totals.accuracy == null ? 'Chưa có độ chính xác' : `Đúng ${rpNum(totals.accuracy)}%`,rpDelta(delta.questions,'câu'));
+  kpi('Bài Viết/Nói',String(totals.submissions),totals.avg_band != null ? `Band tham khảo ${rpNum(totals.avg_band)}` : '',rpDelta(delta.submissions,'bài'));
+  kpi('Chuỗi ngày học',`${data.streak} ngày`);
+  out.push(head,kpis);
+  const ach = rpCard('Thành tích trong tuần');
+  if (data.achievements.length) { const list = el('ul'); for (const text of data.achievements) list.append(el('li',text)); ach.append(list); }
+  else ach.append(el('p','Tuần này chưa có thành tích nổi bật. Học đều đặn vài ngày là có ngay!','empty'));
+  out.push(ach);
+  const skills = rpCard('Kỹ năng trong tuần'), wrap = el('div',undefined,'scroll-x'), table = el('table'), headRow = el('tr');
+  for (const label of ['Kỹ năng','Bài','Câu','Chính xác','Thay đổi']) { const th = el('th',label); th.scope = 'col'; headRow.append(th); }
+  const thead = el('thead'); thead.append(headRow); const tbody = el('tbody');
+  for (const s of data.skills) { const tr = el('tr'), name = el('th',s.label_vi || RP_SKILLS[s.skill] || s.skill); name.scope = 'row'; tr.append(name,el('td',String(s.exercises)),el('td',String(s.questions)),el('td',s.accuracy != null ? `${rpNum(s.accuracy)}%` : s.avg_band != null ? `band ${rpNum(s.avg_band)}` : '—'),el('td',s.accuracy_delta == null ? '—' : `${s.accuracy_delta > 0 ? '▲ +' : s.accuracy_delta < 0 ? '▼ ' : '■ '}${rpNum(s.accuracy_delta)} điểm %`)); tbody.append(tr); }
+  table.append(el('caption','Kỹ năng trong tuần'),thead,tbody); wrap.append(table); skills.append(wrap); out.push(skills);
+  if (data.mocks.length) { const mocks = rpCard('Thi thử & chẩn đoán trong tuần'); for (const m of data.mocks) mocks.append(el('p',`${rpDay(m.date)} · ${RP_KIND[m.kind] || m.kind} · ${m.correct}/${m.total} câu (${rpNum(m.accuracy)}%)${m.score != null ? ` · điểm ${rpNum(m.score)}` : ''}`)); out.push(mocks); }
+  if (data.roadmap) {
+    const rm = rpCard('Lộ trình trong tuần'), bar2 = el('progress',undefined,'goal-bar'); bar2.max = Math.max(1,data.roadmap.sessions_total); bar2.value = data.roadmap.sessions_done; bar2.setAttribute('aria-label','Buổi học đã hoàn thành trong tuần');
+    rm.append(el('p',`${data.roadmap.sessions_done}/${data.roadmap.sessions_total} buổi học đã hoàn thành (${rpNum(data.roadmap.completion_pct)}%)`),bar2);
+    for (const w of data.roadmap.weeks || []) { rm.append(el('h3',`Tuần ${w.index} · ${w.phase_vi || ''}`)); for (const g of w.goals || []) rm.append(el('p',`${g.done ? '✓' : '○'} ${g.label_vi}${g.progress != null ? ` — ${g.progress}/${g.count}` : ''}`)); }
+    out.push(rm);
+  }
+  const next = rpCard('Chỉ tiêu tuần sau'), goals = data.next_week?.goals || [];
+  if (!goals.length) next.append(el('p','Chưa có chỉ tiêu cho tuần sau. Lập lộ trình để hệ thống đặt chỉ tiêu theo từng tuần.','empty'),button('Lập lộ trình',() => navigate('roadmap'),true));
+  else {
+    next.append(el('p',data.next_week.source === 'roadmap' ? `Theo lộ trình${data.next_week.phase_vi ? ` · ${data.next_week.phase_vi}` : ''}` : 'Gợi ý từ điểm yếu của tuần này','muted'));
+    for (const g of goals) { const row = el('div',undefined,'row'), actions = el('div',undefined,'actions'); row.append(el('span',g.label_vi)); if (g.action) { const run = button('Bắt đầu',() => runAction(g.action),true); run.setAttribute('aria-label',`Bắt đầu: ${g.label_vi}`); actions.classList.add('no-print'); actions.append(run); row.append(actions); } next.append(row); }
+  }
+  out.push(next);
+  if (data.weaknesses) out.push(rpWeakness(data.weaknesses));
+  out.push(el('small',data.time_note_vi || '','muted'));
+  body.replaceChildren(...out);
+}

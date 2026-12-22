@@ -422,7 +422,7 @@
     },
     {
       "word": "upgrade",
-      "ipa": "/əpˈɡɹeɪd/",
+      "ipa": "/ˈʌpˌɡɹeɪd/",
       "pos": "noun",
       "meaning_vi": "nâng hạng",
       "example": "The airline offered an upgrade to business class.",
@@ -756,7 +756,7 @@
       "pos": "adjective",
       "meaning_vi": "không có bậc thang",
       "example": "Use the south entrance for step-free access.",
-      "example_vi": "Sử dụng lối vào phía nam để vào không cần bước.",
+      "example_vi": "Sử dụng lối vào phía nam để đi vào không có bậc thang.",
       "collocations": [
         "step-free access"
       ],
@@ -947,7 +947,7 @@
     },
     {
       "word": "immunity",
-      "ipa": "/ˌɪˈmjunəti/",
+      "ipa": "/ɪˈmjunəti/",
       "pos": "noun",
       "meaning_vi": "khả năng miễn dịch",
       "example": "Immunity may change over time.",
@@ -962,7 +962,7 @@
     },
     {
       "word": "infection",
-      "ipa": "/ˌɪnˈfɛkʃən/",
+      "ipa": "/ɪnˈfɛkʃən/",
       "pos": "noun",
       "meaning_vi": "sự nhiễm trùng",
       "example": "Staff cleaned the wound to reduce infection risk.",
@@ -1112,7 +1112,7 @@
     },
     {
       "word": "endurance",
-      "ipa": "/ˈɛndɚəns/",
+      "ipa": "/ɛnˈdʊɹəns/",
       "pos": "noun",
       "meaning_vi": "sức bền",
       "example": "Swimming twice a week improved his endurance.",
@@ -1172,11 +1172,11 @@
     },
     {
       "word": "ingredient",
-      "ipa": "/ˌɪnˈɡɹidiənt/",
+      "ipa": "/ɪnˈɡɹidiənt/",
       "pos": "noun",
       "meaning_vi": "thành phần",
       "example": "Check the ingredient list for peanuts.",
-      "example_vi": "Kiểm tra danh sách thành phần của đậu phộng.",
+      "example_vi": "Kiểm tra danh sách thành phần xem có đậu phộng không.",
       "collocations": [
         "ingredient list"
       ],
@@ -1202,7 +1202,7 @@
     },
     {
       "word": "intolerance",
-      "ipa": "/ˌɪnˈtɑlɚəns/",
+      "ipa": "/ɪnˈtɑlɚəns/",
       "pos": "noun",
       "meaning_vi": "sự không dung nạp",
       "example": "Milk intolerance is different from an allergy.",
@@ -2042,7 +2042,7 @@
     },
     {
       "word": "wind turbine",
-      "ipa": "/ˈwaɪnd ˈtɝbaɪn/",
+      "ipa": "/ˈwɪnd ˈtɝbaɪn/",
       "pos": "noun",
       "meaning_vi": "tuabin gió",
       "example": "The wind turbine operates best on exposed hills.",
@@ -2432,7 +2432,7 @@
     },
     {
       "word": "invasive",
-      "ipa": "/ˌɪnˈveɪsɪv/",
+      "ipa": "/ɪnˈveɪsɪv/",
       "pos": "adjective",
       "meaning_vi": "xâm lấn",
       "example": "An invasive plant crowded out local flowers.",
@@ -2522,7 +2522,7 @@
     },
     {
       "word": "sewage",
-      "ipa": "/ˈsuədʒ/",
+      "ipa": "/ˈsuɪdʒ/",
       "pos": "noun",
       "meaning_vi": "nước thải sinh hoạt",
       "example": "The city repaired its sewage treatment plant.",
@@ -2837,11 +2837,11 @@
     },
     {
       "word": "causation",
-      "ipa": "/ˌkɔˈzeɪʃən/",
+      "ipa": "/kɔˈzeɪʃən/",
       "pos": "noun",
       "meaning_vi": "quan hệ nhân quả",
       "example": "The study could not establish causation.",
-      "example_vi": "Nghiên cứu không thể thiết lập được nguyên nhân.",
+      "example_vi": "Nghiên cứu không thể xác lập quan hệ nhân quả.",
       "collocations": [
         "establish causation"
       ],
@@ -3274,7 +3274,7 @@
       "word": "support",
       "ipa": "/səˈpɔɹt/",
       "pos": "verb",
-      "meaning_vi": "ủng hộ bằng chứng",
+      "meaning_vi": "ủng hộ, củng cố (luận điểm)",
       "example": "The data support a cautious conclusion.",
       "example_vi": "Các dữ liệu hỗ trợ một kết luận thận trọng.",
       "collocations": [
@@ -3347,7 +3347,7 @@
     },
     {
       "word": "interpret",
-      "ipa": "/ˌɪnˈtɝpɹət/",
+      "ipa": "/ɪnˈtɝpɹət/",
       "pos": "verb",
       "meaning_vi": "diễn giải",
       "example": "Readers may interpret the same chart differently.",
@@ -3362,7 +3362,7 @@
     },
     {
       "word": "infer",
-      "ipa": "/ˌɪnˈfɝ/",
+      "ipa": "/ɪnˈfɝ/",
       "pos": "verb",
       "meaning_vi": "suy ra",
       "example": "We cannot infer motive from attendance alone.",
@@ -3771,7 +3771,7 @@
       "pos": "noun",
       "meaning_vi": "lỗi phần mềm",
       "example": "A bug caused the form to submit twice.",
-      "example_vi": "Một lỗi đã khiến biểu mẫu phải gửi hai lần.",
+      "example_vi": "Một lỗi đã khiến biểu mẫu bị gửi hai lần.",
       "collocations": [
         "software bug"
       ],
@@ -3827,7 +3827,7 @@
     },
     {
       "word": "compatibility",
-      "ipa": "/kəmˌpætəˈbɪləˌti/",
+      "ipa": "/kəmˌpætəˈbɪləti/",
       "pos": "noun",
       "meaning_vi": "khả năng tương thích",
       "example": "Check compatibility before installing the tool.",
@@ -3887,7 +3887,7 @@
     },
     {
       "word": "transcription",
-      "ipa": "/ˌtɹænˈskɹɪpʃən/",
+      "ipa": "/tɹænˈskɹɪpʃən/",
       "pos": "noun",
       "meaning_vi": "bản chép lời âm thanh",
       "example": "A transcription is available below the video.",
@@ -4056,7 +4056,7 @@
       "pos": "noun",
       "meaning_vi": "định dạng",
       "example": "Please submit the image in a common format.",
-      "example_vi": "Vui lòng gửi hình ảnh ở định dạng chung.",
+      "example_vi": "Vui lòng gửi hình ảnh ở một định dạng phổ biến.",
       "collocations": [
         "file format"
       ],
@@ -4247,7 +4247,7 @@
     },
     {
       "word": "QR code",
-      "ipa": "/ˌkjuːˈɑɹ koʊd/",
+      "ipa": "/ˌkjuˈɑɹ koʊd/",
       "pos": "noun",
       "meaning_vi": "mã QR",
       "example": "Scan the QR code at the museum entrance.",
@@ -4652,7 +4652,7 @@
     },
     {
       "word": "diploma",
-      "ipa": "/dɪˈploʊmɑ/",
+      "ipa": "/dɪˈploʊmə/",
       "pos": "noun",
       "meaning_vi": "bằng tốt nghiệp",
       "example": "She completed a diploma in graphic design.",
@@ -4712,7 +4712,7 @@
     },
     {
       "word": "apprenticeship",
-      "ipa": "/əˈpɹɛntəˌsʃɪp/",
+      "ipa": "/əˈpɹɛntəsˌʃɪp/",
       "pos": "noun",
       "meaning_vi": "chương trình học nghề",
       "example": "The apprenticeship combines paid work and classes.",
@@ -5087,7 +5087,7 @@
     },
     {
       "word": "inclusive",
-      "ipa": "/ˌɪnˈklusɪv/",
+      "ipa": "/ɪnˈklusɪv/",
       "pos": "adjective",
       "meaning_vi": "bao trùm",
       "example": "An inclusive classroom supports different learning needs.",
@@ -5417,7 +5417,7 @@
     },
     {
       "word": "permit",
-      "ipa": "/pɚˈmɪt/",
+      "ipa": "/ˈpɝˌmɪt/",
       "pos": "noun",
       "meaning_vi": "giấy phép",
       "example": "The café needs a permit for outdoor tables.",
@@ -5432,7 +5432,7 @@
     },
     {
       "word": "inspection",
-      "ipa": "/ˌɪnˈspɛkʃən/",
+      "ipa": "/ɪnˈspɛkʃən/",
       "pos": "noun",
       "meaning_vi": "đợt kiểm tra",
       "example": "The inspection found a fault in the lift.",
@@ -5582,7 +5582,7 @@
     },
     {
       "word": "engineer",
-      "ipa": "/ˈɛndʒəˈnɪɹ/",
+      "ipa": "/ˌɛndʒəˈnɪɹ/",
       "pos": "noun",
       "meaning_vi": "kỹ sư",
       "example": "An engineer checked the bridge after the flood.",
@@ -6227,7 +6227,7 @@
     },
     {
       "word": "investment",
-      "ipa": "/ˌɪnˈvɛstmənt/",
+      "ipa": "/ɪnˈvɛstmənt/",
       "pos": "noun",
       "meaning_vi": "khoản đầu tư",
       "example": "Investment in rail lines can reduce congestion.",
@@ -6272,7 +6272,7 @@
     },
     {
       "word": "inflation",
-      "ipa": "/ˌɪnˈfleɪʃən/",
+      "ipa": "/ɪnˈfleɪʃən/",
       "pos": "noun",
       "meaning_vi": "lạm phát",
       "example": "Inflation made everyday goods more expensive.",
@@ -6396,7 +6396,7 @@
       "pos": "noun",
       "meaning_vi": "chương trình hỗ trợ",
       "example": "The council launched a home insulation scheme.",
-      "example_vi": "Hội đồng đã đưa ra một kế hoạch cách nhiệt cho ngôi nhà.",
+      "example_vi": "Hội đồng đã đưa ra một chương trình hỗ trợ cách nhiệt nhà ở.",
       "collocations": [
         "support scheme"
       ],
@@ -6737,7 +6737,7 @@
     },
     {
       "word": "import",
-      "ipa": "/ˌɪmˈpɔɹt/",
+      "ipa": "/ˈɪmˌpɔɹt/",
       "pos": "noun",
       "meaning_vi": "hàng nhập khẩu",
       "example": "The port handles imports of medical equipment.",
@@ -6801,7 +6801,7 @@
       "pos": "noun",
       "meaning_vi": "doanh nghiệp",
       "example": "The town supports small enterprises with training.",
-      "example_vi": "Thị trấn hỗ trợ các doanh nghiệp nhỏ đào tạo.",
+      "example_vi": "Thị trấn hỗ trợ đào tạo cho các doanh nghiệp nhỏ.",
       "collocations": [
         "small enterprise"
       ],
@@ -7127,7 +7127,7 @@
     },
     {
       "word": "local produce",
-      "ipa": "/ˈloʊkəl pɹəˈdus/",
+      "ipa": "/ˈloʊkəl ˈpɹoʊdus/",
       "pos": "noun",
       "meaning_vi": "nông sản địa phương",
       "example": "The market specialises in local produce.",
@@ -7247,7 +7247,7 @@
     },
     {
       "word": "expiry date",
-      "ipa": "/ˌɛkˈspaɪɹi ˈdeɪt/",
+      "ipa": "/ɪkˈspaɪɹi ˈdeɪt/",
       "pos": "noun",
       "meaning_vi": "hạn sử dụng",
       "example": "Check the expiry date before opening the carton.",
@@ -7532,7 +7532,7 @@
     },
     {
       "word": "vegan",
-      "ipa": "/ˈvɛɡən/",
+      "ipa": "/ˈviɡən/",
       "pos": "noun",
       "meaning_vi": "người ăn thuần chay",
       "example": "The vegan soup contains no dairy products.",
@@ -8256,7 +8256,7 @@
       "pos": "noun",
       "meaning_vi": "bài đánh giá",
       "example": "The review praised the actors but criticised the ending.",
-      "example_vi": "Review khen diễn viên nhưng chê cái kết.",
+      "example_vi": "Bài đánh giá khen diễn viên nhưng chê phần kết.",
       "collocations": [
         "film review"
       ],

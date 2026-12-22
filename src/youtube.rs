@@ -148,7 +148,7 @@ fn panel_time(token: &str) -> Option<f64> {
     if ok { parse_time(token) } else { None }
 }
 
-fn strip_tags(text: &str) -> String {
+pub(crate) fn strip_tags(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut in_tag = false;
     for c in text.chars() {
@@ -726,7 +726,7 @@ fn write_result(
 
 // ---------------------------------------------------------------- search and caption import
 
-const UA: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
+pub(crate) const UA: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 const SEARCH_FAILED: &str = "YouTube đổi giao diện hoặc chặn truy cập; dán link trực tiếp";
 const NO_CAPTIONS: &str = "Không tự tải được phụ đề của video này; hãy dán phụ đề thủ công";
 
@@ -766,7 +766,7 @@ fn valid_video_id(id: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
 }
 
-fn throttle(u: i64, kind: &'static str) -> Result<(), ApiError> {
+pub(crate) fn throttle(u: i64, kind: &'static str) -> Result<(), ApiError> {
     type Hits = Mutex<HashMap<(i64, &'static str), (Instant, u32)>>;
     static HITS: OnceLock<Hits> = OnceLock::new();
     let mut hits = HITS
@@ -818,7 +818,7 @@ fn cache_put(key: String, results: Vec<Value>) {
     cache.insert(key, (now, results));
 }
 
-fn clip(text: &str, max: usize) -> String {
+pub(crate) fn clip(text: &str, max: usize) -> String {
     text.split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
@@ -882,6 +882,154 @@ fn parse_search(html: &str) -> Option<Vec<Value>> {
     Some(out)
 }
 
+/// "PT1H2M3S" -> "1:02:03", "PT4M12S" -> "4:12"; `None` for live streams ("P0D") or garbage.
+fn iso_duration(raw: &str) -> Option<String> {
+    let rest = raw.strip_prefix("PT")?;
+    let (mut h, mut m, mut sec, mut num) = (0u64, 0u64, 0u64, String::new());
+    for c in rest.chars() {
+        match c {
+            '0'..='9' => num.push(c),
+            'H' | 'M' | 'S' => {
+                let n = num.parse::<u64>().ok()?;
+                num.clear();
+                match c {
+                    'H' => h = n,
+                    'M' => m = n,
+                    _ => sec = n,
+                }
+            }
+            _ => return None,
+        }
+    }
+    let total = h * 3600 + m * 60 + sec;
+    if total == 0 || !num.is_empty() {
+        return None;
+    }
+    let (h, m, sec) = (total / 3600, total % 3600 / 60, total % 60);
+    Some(if h > 0 {
+        format!("{h}:{m:02}:{sec:02}")
+    } else {
+        format!("{m}:{sec:02}")
+    })
+}
+
+fn group_thousands(n: u64) -> String {
+    let digits = n.to_string();
+    let mut out = String::new();
+    for (i, c) in digits.chars().enumerate() {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    out
+}
+
+/// Merges `search.list` items with `videos.list` details into the same shape the scraper returns.
+fn parse_api_results(search: &Value, details: &Value) -> Vec<Value> {
+    let mut by_id: HashMap<&str, &Value> = HashMap::new();
+    for item in details["items"].as_array().into_iter().flatten() {
+        if let Some(id) = item["id"].as_str() {
+            by_id.insert(id, item);
+        }
+    }
+    let mut seen = HashSet::new();
+    let mut out = vec![];
+    for item in search["items"].as_array().into_iter().flatten() {
+        let Some(id) = item["id"]["videoId"]
+            .as_str()
+            .filter(|i| valid_video_id(i) && seen.insert(i.to_string()))
+        else {
+            continue;
+        };
+        let snippet = &item["snippet"];
+        let live = snippet["liveBroadcastContent"]
+            .as_str()
+            .is_some_and(|l| l != "none");
+        let detail = by_id.get(id);
+        let duration = detail.and_then(|d| iso_duration(d["contentDetails"]["duration"].as_str()?));
+        let title = clip(&unescape(snippet["title"].as_str().unwrap_or("")), 200);
+        let (Some(duration), false, false) = (duration, live, title.is_empty()) else {
+            continue;
+        };
+        let views = detail
+            .and_then(|d| d["statistics"]["viewCount"].as_str()?.parse::<u64>().ok())
+            .map(|n| format!("{} views", group_thousands(n)))
+            .unwrap_or_default();
+        let published = clip(
+            snippet["publishedAt"]
+                .as_str()
+                .unwrap_or("")
+                .split('T')
+                .next()
+                .unwrap_or(""),
+            20,
+        );
+        out.push(json!({"video_id":id,"title":title,
+            "channel":clip(&unescape(snippet["channelTitle"].as_str().unwrap_or("")), 80),
+            "duration":duration,"views":views,"published":published,
+            "thumbnail":format!("https://i.ytimg.com/vi/{id}/mqdefault.jpg")}));
+        if out.len() >= MAX_RESULTS {
+            break;
+        }
+    }
+    out
+}
+
+/// The key goes only to the configured API origin (googleapis.com, or loopback for tests).
+fn api_url(base: &str, path: &str) -> Option<reqwest::Url> {
+    let url = reqwest::Url::parse(&format!("{base}/youtube/v3/{path}")).ok()?;
+    let host = url.host_str()?;
+    let ok = (url.scheme() == "https"
+        && (host == "googleapis.com" || host.ends_with(".googleapis.com")))
+        || (url.scheme() == "http" && (host == "127.0.0.1" || host == "localhost"));
+    ok.then_some(url)
+}
+
+async fn api_get(s: &AppState, mut url: reqwest::Url, key: &str) -> Option<Value> {
+    url.query_pairs_mut().append_pair("key", key);
+    // Errors are never logged with their URL: reqwest embeds it, and it carries the key.
+    let Ok(response) = s.youtube.get(url).send().await else {
+        tracing::warn!("youtube data api request failed");
+        return None;
+    };
+    let status = response.status();
+    let Some(body) = read_body(response).await else {
+        tracing::warn!(%status, "youtube data api unusable (quota or key problem?)");
+        return None;
+    };
+    serde_json::from_slice(&body).ok()
+}
+
+/// Official path; `None` (no key, quota exhausted, any failure) lets the caller fall back to scraping.
+async fn api_search(s: &AppState, query: &str) -> Option<Vec<Value>> {
+    let key = s.config.youtube_api_key.as_ref()?.expose();
+    let mut url = api_url(&s.config.youtube_api_base, "search")?;
+    url.query_pairs_mut()
+        .append_pair("part", "snippet")
+        .append_pair("type", "video")
+        .append_pair("videoCaption", "closedCaption")
+        .append_pair("q", query)
+        .append_pair("maxResults", &MAX_RESULTS.to_string())
+        .append_pair("relevanceLanguage", "en");
+    let search = api_get(s, url, key).await?;
+    let ids: Vec<&str> = search["items"]
+        .as_array()?
+        .iter()
+        .filter_map(|i| i["id"]["videoId"].as_str())
+        .filter(|i| valid_video_id(i))
+        .collect();
+    if ids.is_empty() {
+        return Some(vec![]);
+    }
+    let mut url = api_url(&s.config.youtube_api_base, "videos")?;
+    url.query_pairs_mut()
+        .append_pair("part", "contentDetails,statistics")
+        .append_pair("id", &ids.join(","));
+    let details = api_get(s, url, key).await?;
+    Some(parse_api_results(&search, &details))
+}
+
 #[derive(Deserialize)]
 struct SearchQuery {
     q: String,
@@ -903,6 +1051,10 @@ async fn search(
     {
         return Ok(Json(json!({"results":results})));
     }
+    if let Some(results) = api_search(&s, &query).await {
+        cache_put(key, results.clone());
+        return Ok(Json(json!({"results":results})));
+    }
     let fail = || ApiError(StatusCode::BAD_GATEWAY, SEARCH_FAILED.into());
     let mut url =
         reqwest::Url::parse(&format!("{}/results", s.config.youtube_base)).map_err(|_| fail())?;
@@ -918,6 +1070,10 @@ async fn search(
         tracing::warn!("youtube search page could not be fetched or parsed");
         return Err(fail());
     };
+    // HTTP 200 with a recognised page but no videos usually means the renderer names changed.
+    if results.is_empty() && query.chars().count() >= 3 {
+        tracing::warn!("youtube search returned 0 results; parser có thể lỗi thời");
+    }
     cache_put(key, results.clone());
     Ok(Json(json!({"results":results})))
 }
@@ -974,7 +1130,7 @@ fn allowed_caption(raw: &str, base: &str) -> Option<reqwest::Url> {
     (same_origin || youtube).then_some(url)
 }
 
-fn unescape(text: &str) -> String {
+pub(crate) fn unescape(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
     while let Some(i) = rest.find('&') {
@@ -1134,10 +1290,22 @@ async fn fetch_track(s: &AppState, track: &Track) -> Option<Vec<Cue>> {
     Some(parse_captions(&fetch_text(s, url).await?))
 }
 
-/// Title, English lines (with Vietnamese attached when available); `Err` carries a learner-facing reason.
-async fn fetch_captions(s: &AppState, video_id: &str) -> Result<(String, Vec<Line>), String> {
+/// Player clients tried in order. YouTube rotates which client may still return caption URLs without
+/// a PO token, so one failing (no tracks, unusable track URL) is retried with the next before giving up.
+fn player_clients() -> [Value; 2] {
+    [
+        json!({"clientName":"ANDROID","clientVersion":"20.10.38","androidSdkVersion":30,"hl":"en"}),
+        json!({"clientName":"IOS","clientVersion":"20.10.4","deviceModel":"iPhone16,2","osVersion":"18.3.2.22D82","hl":"en"}),
+    ]
+}
+
+async fn captions_with_client(
+    s: &AppState,
+    video_id: &str,
+    client: &Value,
+) -> Result<(String, Vec<Line>), String> {
     let fail = |m: &str| m.to_string();
-    let request = json!({"videoId":video_id,"context":{"client":{"clientName":"ANDROID","clientVersion":"20.10.38","androidSdkVersion":30,"hl":"en"}}});
+    let request = json!({"videoId":video_id,"context":{"client":client}});
     let response = s
         .youtube
         .post(format!("{}/youtubei/v1/player", s.config.youtube_base))
@@ -1166,6 +1334,18 @@ async fn fetch_captions(s: &AppState, video_id: &str) -> Result<(String, Vec<Lin
         attach_translation(&mut lines, &vi_lines);
     }
     Ok((title, lines))
+}
+
+/// Title, English lines (with Vietnamese attached when available); `Err` carries a learner-facing reason.
+async fn fetch_captions(s: &AppState, video_id: &str) -> Result<(String, Vec<Line>), String> {
+    let mut reason = NO_CAPTIONS.to_string();
+    for client in player_clients() {
+        match captions_with_client(s, video_id, &client).await {
+            Ok(found) => return Ok(found),
+            Err(e) => reason = e,
+        }
+    }
+    Err(reason)
 }
 
 #[derive(Deserialize)]
@@ -1805,6 +1985,42 @@ mod tests {
         assert_eq!(hits[1]["video_id"], "abcdefghijk");
         assert!(parse_search("<html>consent page</html>").is_none());
         assert!(parse_search("var ytInitialData = {broken").is_none());
+    }
+
+    #[test]
+    fn data_api_json_and_iso_durations() {
+        assert_eq!(iso_duration("PT4M12S").as_deref(), Some("4:12"));
+        assert_eq!(iso_duration("PT1H2M3S").as_deref(), Some("1:02:03"));
+        assert_eq!(iso_duration("PT45S").as_deref(), Some("0:45"));
+        assert_eq!(iso_duration("PT2H").as_deref(), Some("2:00:00"));
+        assert_eq!(iso_duration("P0D"), None);
+        assert_eq!(iso_duration("PT"), None);
+        assert_eq!(iso_duration("PT5"), None);
+        assert_eq!(group_thousands(1234567), "1,234,567");
+        let search = json!({"items":[
+            {"id":{"kind":"youtube#video","videoId":"dQw4w9WgXcQ"},"snippet":{"title":"Budget &amp; talk","channelTitle":"TED-Ed","publishedAt":"2024-03-05T10:00:00Z","liveBroadcastContent":"none"}},
+            {"id":{"videoId":"liveliveliv"},"snippet":{"title":"Live","liveBroadcastContent":"live"}},
+            {"id":{"videoId":"abcdefghijk"},"snippet":{"title":"No details","liveBroadcastContent":"none"}},
+            {"id":{"videoId":"dQw4w9WgXcQ"},"snippet":{"title":"Dup","liveBroadcastContent":"none"}},
+            {"id":{"videoId":"bad id!"},"snippet":{"title":"Bad"}}]});
+        let details = json!({"items":[
+            {"id":"dQw4w9WgXcQ","contentDetails":{"duration":"PT4M12S"},"statistics":{"viewCount":"1234567"}},
+            {"id":"liveliveliv","contentDetails":{"duration":"P0D"}}]});
+        let hits = parse_api_results(&search, &details);
+        assert_eq!(hits.len(), 1);
+        assert_eq!(hits[0]["title"], "Budget & talk");
+        assert_eq!(hits[0]["channel"], "TED-Ed");
+        assert_eq!(hits[0]["duration"], "4:12");
+        assert_eq!(hits[0]["views"], "1,234,567 views");
+        assert_eq!(hits[0]["published"], "2024-03-05");
+        assert_eq!(
+            hits[0]["thumbnail"],
+            "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg"
+        );
+        assert!(api_url("https://www.googleapis.com", "search").is_some());
+        assert!(api_url("http://127.0.0.1:9", "search").is_some());
+        assert!(api_url("https://evil.example", "search").is_none());
+        assert!(api_url("http://www.googleapis.com", "search").is_none());
     }
 
     #[test]

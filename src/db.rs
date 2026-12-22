@@ -13,6 +13,10 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/007_youtube.sql"),
     include_str!("../migrations/008_youtube_write.sql"),
     include_str!("../migrations/009_study_time.sql"),
+    include_str!("../migrations/010_reading.sql"),
+    include_str!("../migrations/011_roadmap.sql"),
+    include_str!("../migrations/012_idempotency.sql"),
+    include_str!("../migrations/013_reading_raw.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.

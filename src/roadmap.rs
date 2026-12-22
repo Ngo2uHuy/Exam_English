@@ -1,0 +1,2763 @@
+use std::{
+    cmp::Reverse,
+    collections::{BTreeMap, HashMap, HashSet},
+};
+
+use axum::{
+    Json, Router,
+    extract::{Path, Query, State},
+    http::{StatusCode, header},
+    response::{IntoResponse, Response},
+    routing::{get, patch, post},
+};
+use chrono::{Datelike, Duration, NaiveDate, NaiveDateTime, NaiveTime};
+use rusqlite::{Connection, OptionalExtension, params};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+
+use crate::{
+    api::{ApiError, AppState},
+    auth::CurrentUser,
+    content::{self, Exam, Library},
+    reports::{self, Prof, skill_vi, today, unix_at, utc_at},
+};
+
+pub fn routes() -> Router<AppState> {
+    Router::new()
+        .route("/api/roadmap", get(get_roadmap).post(create))
+        .route("/api/roadmap/calendar", get(calendar))
+        .route("/api/roadmap/sessions/{id}", patch(patch_session))
+        .route("/api/roadmap/rebalance", post(rebalance))
+        .route("/api/roadmap/ics", get(ics))
+}
+
+const WEEKDAYS: [&str; 7] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+/// Missed sessions may push a day to this share of its planned minutes, in percent.
+const OVERLOAD_PCT: u32 = 130;
+const MOVE_HORIZON_DAYS: i64 = 7;
+const CARDS_PER_MINUTE: f64 = 5.0;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Phase {
+    Diagnostic,
+    Foundation,
+    Skills,
+    Timed,
+    Taper,
+}
+
+const PHASES: [Phase; 5] = [
+    Phase::Diagnostic,
+    Phase::Foundation,
+    Phase::Skills,
+    Phase::Timed,
+    Phase::Taper,
+];
+
+impl Phase {
+    pub fn key(self) -> &'static str {
+        match self {
+            Phase::Diagnostic => "diagnostic",
+            Phase::Foundation => "foundation",
+            Phase::Skills => "skills",
+            Phase::Timed => "timed",
+            Phase::Taper => "taper",
+        }
+    }
+    fn parse(s: &str) -> Option<Phase> {
+        PHASES.into_iter().find(|p| p.key() == s)
+    }
+    pub fn name_vi(self) -> &'static str {
+        match self {
+            Phase::Diagnostic => "Chẩn đoán",
+            Phase::Foundation => "Nền tảng",
+            Phase::Skills => "Xây kỹ năng",
+            Phase::Timed => "Luyện đề có giờ",
+            Phase::Taper => "Tổng ôn & giảm tải",
+        }
+    }
+    fn note_vi(self) -> &'static str {
+        match self {
+            Phase::Diagnostic => {
+                "Làm bài chẩn đoán có giờ để biết điểm xuất phát và dạng câu yếu; kết quả quyết định trọng số kỹ năng cho các tuần sau."
+            }
+            Phase::Foundation => {
+                "Củng cố từ vựng, ngữ pháp và luyện adaptive ở độ khó vừa sức; ôn thẻ từ mỗi ngày theo lặp lại ngắt quãng (spaced repetition)."
+            }
+            Phase::Skills => {
+                "Luyện có chủ đích (deliberate practice) vào dạng câu yếu nhất, giữ tỷ lệ đúng khoảng 70–85%; nửa sau giai đoạn xen kẽ (interleaving) nhiều dạng trong một bài."
+            }
+            Phase::Timed => {
+                "Làm đề có giờ để quen áp lực và phân bổ thời gian; sau mỗi đề ôn lại sổ lỗi sai thay vì chỉ xem điểm."
+            }
+            Phase::Taper => {
+                "Một đề full đầu tuần rồi giảm khối lượng: ôn từ, sổ lỗi sai và chiến lược; 2 ngày cuối chỉ học nhẹ để giữ sức."
+            }
+        }
+    }
+}
+
+/// Week-by-week phases. Short plans drop the foundation block and keep at least one timed week.
+pub(crate) fn phase_plan(weeks: u32, diagnostic_done: bool) -> Vec<Phase> {
+    let w = weeks.max(1) as usize;
+    if w == 1 {
+        return vec![Phase::Timed];
+    }
+    let diag = usize::from(w >= 4 && !diagnostic_done);
+    let rest = w - diag - 1;
+    let foundation = if w >= 8 {
+        (rest as f64 * 0.3).round() as usize
+    } else {
+        0
+    };
+    let mut timed = ((rest as f64 * 0.3).round() as usize).clamp(1, rest);
+    let mut skills = rest - foundation - timed;
+    if skills == 0 && timed > 1 {
+        timed -= 1;
+        skills = 1;
+    }
+    let mut out = vec![Phase::Diagnostic; diag];
+    out.extend(std::iter::repeat_n(Phase::Foundation, foundation));
+    out.extend(std::iter::repeat_n(Phase::Skills, skills));
+    out.extend(std::iter::repeat_n(Phase::Timed, timed));
+    out.push(Phase::Taper);
+    out
+}
+
+pub(crate) fn main_skills(exam: Exam) -> &'static [&'static str] {
+    match exam {
+        Exam::Toeic => &["listening", "reading"],
+        Exam::Ielts => &reports::MAIN_SKILLS,
+    }
+}
+
+/// Larger gap to target and low recent accuracy get more main sessions; `adjust` carries weekly review.
+pub(crate) fn compute_weights(
+    exam: Exam,
+    status: &[reports::SkillStatus],
+    adjust: &BTreeMap<String, f64>,
+) -> BTreeMap<String, f64> {
+    main_skills(exam)
+        .iter()
+        .map(|skill| {
+            let s = status.iter().find(|s| s.skill == *skill);
+            let mut w = match s.and_then(|s| s.gap_norm) {
+                Some(g) if g <= 0.0 => 0.6,
+                Some(g) => 1.0 + 1.5 * g.min(2.0),
+                None => 1.0,
+            };
+            if s.and_then(|s| s.accuracy).is_some_and(|a| a < 0.6) {
+                w += 0.3;
+            }
+            w += adjust.get(*skill).copied().unwrap_or(0.0);
+            (
+                skill.to_string(),
+                (w.clamp(0.5, 4.0) * 100.0).round() / 100.0,
+            )
+        })
+        .collect()
+}
+
+fn days(from: NaiveDate, to: NaiveDate) -> impl Iterator<Item = NaiveDate> {
+    std::iter::successors(Some(from), |d| Some(*d + Duration::days(1)))
+        .take_while(move |d| *d <= to)
+}
+
+fn round5(v: f64) -> u32 {
+    ((v / 5.0).round() * 5.0).max(0.0) as u32
+}
+
+fn sections(exam: Exam, skill: &str) -> Vec<&'static str> {
+    content::SECTIONS
+        .iter()
+        .filter(|s| s.exam == exam && s.skill.as_str() == skill)
+        .map(|s| s.code)
+        .collect()
+}
+
+fn activity_vi(activity: &str) -> &'static str {
+    match activity {
+        "adaptive" => "Luyện adaptive",
+        "drill" => "Drill dạng yếu",
+        "mixed" => "Luyện hỗn hợp (xen kẽ)",
+        "mock_mini" => "Thi thử mini có giờ",
+        "mock_full" => "Thi thử full có giờ",
+        "diagnostic" => "Chẩn đoán đầu vào",
+        "writing_task" => "Bài Viết",
+        "speaking_task" => "Bài Nói",
+        "flashcards" => "Ôn thẻ từ (lặp lại ngắt quãng)",
+        "grammar" => "Game ngữ pháp",
+        "youtube" => "Nghe qua YouTube",
+        "extensive" => "Đọc/nghe mở rộng",
+        "error_review" => "Ôn sổ lỗi sai",
+        _ => "Buổi học",
+    }
+}
+
+fn action(exam: Exam, skill: &str, activity: &str, section: Option<&str>, extra: &Value) -> Value {
+    let e = exam.as_str();
+    match activity {
+        "adaptive" | "drill" => {
+            json!({"page":"practice","params":{"exam":e,"skill":skill,"section":section,"mode":activity}})
+        }
+        "mixed" => {
+            json!({"page":"practice","params":{"exam":e,"skill":skill,"section":"mixed","mode":"mixed"}})
+        }
+        "mock_mini" => json!({"page":"tests","params":{"exam":e,"skill":skill,"mode":"mini"}}),
+        "mock_full" => json!({"page":"tests","params":{"exam":e,"skill":"general","mode":"full"}}),
+        "diagnostic" => {
+            json!({"page":"tests","params":{"exam":e,"skill":"general","mode":"diagnostic"}})
+        }
+        "writing_task" | "speaking_task" => {
+            json!({"page":skill,"params":{"exam":e,"section":section,
+            "diagnostic":extra["diagnostic"].as_bool().unwrap_or(false),"timed":extra["timed"].as_bool().unwrap_or(false)}})
+        }
+        "flashcards" => json!({"page":"courses","params":{}}),
+        "grammar" => json!({"page":"grammar","params":{}}),
+        "youtube" => json!({"page":"youtube","params":{}}),
+        "extensive" => json!({"page":"study","params":{"exam":e,"skill":skill}}),
+        _ => json!({"page":"errors","params":{}}),
+    }
+}
+
+pub(crate) struct Plan {
+    pub exam: Exam,
+    pub target: f64,
+    pub start: NaiveDate,
+    pub exam_date: NaiveDate,
+    pub days: [u32; 7],
+    pub rest: HashSet<NaiveDate>,
+    pub phases: Vec<Phase>,
+    pub weights: BTreeMap<String, f64>,
+    pub diagnostic_done: bool,
+    pub sections: HashMap<String, String>,
+    /// TOEIC only: also schedule Speaking/Writing practice (separate from the L&R score).
+    pub sw: bool,
+}
+
+/// Share of an average Listening/Reading weight given to each of Speaking and Writing in a TOEIC S&W plan.
+const SW_WEIGHT_RATIO: f64 = 0.4;
+
+fn cap_of(
+    days: &[u32; 7],
+    rest: &HashSet<NaiveDate>,
+    start: NaiveDate,
+    exam_date: NaiveDate,
+    d: NaiveDate,
+) -> u32 {
+    if d < start || d >= exam_date || rest.contains(&d) {
+        0
+    } else {
+        days[d.weekday().num_days_from_monday() as usize]
+    }
+}
+
+impl Plan {
+    fn cap(&self, d: NaiveDate) -> u32 {
+        cap_of(&self.days, &self.rest, self.start, self.exam_date, d)
+    }
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct Gen {
+    pub week: usize,
+    pub day: NaiveDate,
+    pub skill: &'static str,
+    pub activity: &'static str,
+    pub minutes: u32,
+    pub priority: u8,
+    pub title: String,
+    pub payload: Value,
+}
+
+/// Smooth weighted round robin: proportional to weights and naturally interleaved.
+struct Wrr(Vec<(&'static str, f64, f64)>);
+
+impl Wrr {
+    fn next(&mut self) -> &'static str {
+        let total: f64 = self.0.iter().map(|x| x.1).sum();
+        for x in &mut self.0 {
+            x.2 += x.1;
+        }
+        let best = (0..self.0.len()).fold(0, |b, i| if self.0[i].2 > self.0[b].2 { i } else { b });
+        self.0[best].2 -= total;
+        self.0[best].0
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn make(
+    plan: &Plan,
+    week: usize,
+    day: NaiveDate,
+    phase: Phase,
+    skill: &'static str,
+    activity: &'static str,
+    minutes: u32,
+    priority: u8,
+    section: Option<&str>,
+    extra: Value,
+) -> Gen {
+    let section_vi = section
+        .and_then(|code| reports::section_of(plan.exam, code))
+        .map(|s| s.name_vi);
+    let title = match section_vi {
+        Some(name)
+            if matches!(
+                activity,
+                "drill" | "adaptive" | "writing_task" | "speaking_task"
+            ) =>
+        {
+            format!("{} · {} · {}", skill_vi(skill), activity_vi(activity), name)
+        }
+        _ => format!("{} · {}", skill_vi(skill), activity_vi(activity)),
+    };
+    let mut payload = json!({"action":action(plan.exam, skill, activity, section, &extra),"phase":phase.key(),"section":section});
+    if let (Some(o), Some(e)) = (payload.as_object_mut(), extra.as_object()) {
+        for (k, v) in e {
+            o.insert(k.clone(), v.clone());
+        }
+    }
+    Gen {
+        week,
+        day,
+        skill,
+        activity,
+        minutes,
+        priority,
+        title,
+        payload,
+    }
+}
+
+/// Sessions for every available day from `from` on. Priority: 3 test, 2 main skill, 1 support.
+pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<usize>) -> Vec<Gen> {
+    let toeic = plan.exam == Exam::Toeic;
+    let skills = main_skills(plan.exam);
+    let mut wrr = Wrr(skills
+        .iter()
+        .map(|s| {
+            (
+                *s,
+                plan.weights.get(*s).copied().unwrap_or(1.0).max(0.1),
+                0.0,
+            )
+        })
+        .collect());
+    if plan.sw && toeic {
+        let mean = wrr.0.iter().map(|x| x.1).sum::<f64>() / wrr.0.len().max(1) as f64;
+        let w = (mean * SW_WEIGHT_RATIO).max(0.2);
+        wrr.0.push(("writing", w, 0.0));
+        wrr.0.push(("speaking", w, 0.0));
+    }
+    let mut counters: HashMap<&'static str, usize> = HashMap::new();
+    let mut study_n = 0usize;
+    let weeks = plan.phases.len();
+    let last = plan.exam_date - Duration::days(1);
+    let skill_weeks: Vec<usize> = (0..weeks)
+        .filter(|w| plan.phases[*w] == Phase::Skills)
+        .collect();
+    let skills_mid = skill_weeks
+        .first()
+        .map(|f| f + skill_weeks.len() / 2)
+        .unwrap_or(usize::MAX);
+    // Each diagnostic part needs a day long enough to sit it (30/40/15 minutes).
+    let mut diag_days: Vec<NaiveDate> = Vec::new();
+    if !plan.diagnostic_done && weeks >= 2 {
+        let needs: &[u32] = if toeic { &[30] } else { &[30, 40, 15] };
+        let mut candidates = days(plan.start, last).filter(|d| plan.cap(*d) > 0);
+        for need in needs {
+            if let Some(d) = candidates.find(|d| plan.cap(*d) * OVERLOAD_PCT / 100 >= *need) {
+                diag_days.push(d);
+            }
+        }
+    }
+    let mut out = Vec::new();
+    for (w, phase) in plan.phases.iter().copied().enumerate() {
+        let week_start = plan.start + Duration::days(7 * w as i64);
+        let week_end = (week_start + Duration::days(6)).min(last);
+        let is_last = w + 1 == weeks;
+        let study: Vec<NaiveDate> = days(week_start, week_end)
+            .filter(|d| plan.cap(*d) > 0)
+            .collect();
+        let wants_mock = is_last || (matches!(phase, Phase::Skills | Phase::Timed) && w % 2 == 1);
+        let mock_day = if wants_mock && !skip_mock_weeks.contains(&w) {
+            study
+                .iter()
+                .copied()
+                .filter(|d| (plan.exam_date - *d).num_days() >= 3 && !diag_days.contains(d))
+                .max_by_key(|d| (plan.cap(*d), Reverse(*d)))
+        } else {
+            None
+        };
+        for d in study {
+            if d < from {
+                continue;
+            }
+            let cap = plan.cap(d);
+            let mut add = |skill: &'static str,
+                           activity: &'static str,
+                           minutes: u32,
+                           priority: u8,
+                           section: Option<&str>,
+                           extra: Value| {
+                if minutes >= 5 {
+                    out.push(make(
+                        plan, w, d, phase, skill, activity, minutes, priority, section, extra,
+                    ));
+                }
+            };
+            if (plan.exam_date - d).num_days() <= 2 {
+                let budget = round5(f64::from(cap) / 2.0).max(10);
+                if budget >= 20 {
+                    let half = round5(f64::from(budget) / 2.0);
+                    add("vocabulary", "flashcards", half, 1, None, json!({}));
+                    add("general", "error_review", budget - half, 2, None, json!({}));
+                } else {
+                    add("vocabulary", "flashcards", budget, 1, None, json!({}));
+                }
+                continue;
+            }
+            let special = if let Some(i) = diag_days.iter().position(|x| *x == d) {
+                let (skill, activity, minutes, section) = match i {
+                    0 => ("general", "diagnostic", 30, None),
+                    1 => ("writing", "writing_task", 40, Some("task2")),
+                    _ => ("speaking", "speaking_task", 15, Some("part1")),
+                };
+                add(
+                    skill,
+                    activity,
+                    minutes,
+                    3,
+                    section,
+                    json!({"diagnostic":true}),
+                );
+                Some(minutes)
+            } else if let Some((activity, minutes)) = mock_day
+                .filter(|m| *m == d)
+                .map(|_| if toeic { 120 } else { 100 })
+                .and_then(|full| {
+                    let limit = cap * OVERLOAD_PCT / 100;
+                    if limit >= full {
+                        Some(("mock_full", full))
+                    } else {
+                        (limit >= 40).then_some(("mock_mini", 40))
+                    }
+                })
+            {
+                add("general", activity, minutes, 3, None, json!({"timed":true}));
+                Some(minutes)
+            } else {
+                None
+            };
+            if let Some(m) = special {
+                let rem = cap.saturating_sub(m);
+                if rem >= 10 {
+                    add("vocabulary", "flashcards", rem.min(20), 1, None, json!({}));
+                }
+                continue;
+            }
+            study_n += 1;
+            if cap < 30 && study_n.is_multiple_of(3) {
+                add("vocabulary", "flashcards", cap, 1, None, json!({}));
+                continue;
+            }
+            let (vocab, mut main_m, mut follow_m) = if cap < 30 {
+                (0, cap, 0)
+            } else {
+                let vocab = round5(f64::from(cap) * 0.2).clamp(10, 30);
+                let rest = cap - vocab;
+                let (m, f) = if rest >= 40 {
+                    let m = round5(f64::from(rest) * 0.65);
+                    (m, rest - m)
+                } else {
+                    (rest, 0)
+                };
+                if f < 10 {
+                    (vocab, m + f, 0)
+                } else {
+                    (vocab, m, f)
+                }
+            };
+            let skill = wrr.next();
+            let n = {
+                let k = counters.entry(skill).or_default();
+                *k += 1;
+                *k - 1
+            };
+            let production = matches!(skill, "writing" | "speaking");
+            let activity: &'static str = if production {
+                if skill == "writing" {
+                    "writing_task"
+                } else {
+                    "speaking_task"
+                }
+            } else {
+                match phase {
+                    Phase::Diagnostic | Phase::Foundation => "adaptive",
+                    Phase::Skills if w >= skills_mid && n % 3 == 2 => "mixed",
+                    Phase::Skills if n % 2 == 0 => "drill",
+                    Phase::Skills => "adaptive",
+                    Phase::Timed if n % 2 == 0 && main_m >= 20 => "mock_mini",
+                    Phase::Timed | Phase::Taper => "mixed",
+                }
+            };
+            if activity == "mock_mini" {
+                follow_m += main_m - 20;
+                main_m = 20;
+            }
+            let section: Option<String> = if production {
+                let list = sections(plan.exam, skill);
+                list.get(n % list.len().max(1)).map(|s| s.to_string())
+            } else {
+                plan.sections
+                    .get(skill)
+                    .cloned()
+                    .or_else(|| sections(plan.exam, skill).first().map(|s| s.to_string()))
+            };
+            let timed = production && matches!(phase, Phase::Timed | Phase::Taper);
+            if vocab > 0 {
+                add("vocabulary", "flashcards", vocab, 1, None, json!({}));
+            }
+            add(
+                skill,
+                activity,
+                main_m,
+                2,
+                section.as_deref(),
+                json!({"timed":timed}),
+            );
+            if follow_m > 0 {
+                let follow = match phase {
+                    Phase::Diagnostic | Phase::Foundation => {
+                        if study_n.is_multiple_of(2) {
+                            "grammar"
+                        } else {
+                            match skill {
+                                "reading" => "extensive",
+                                "writing" => "grammar",
+                                _ => "youtube",
+                            }
+                        }
+                    }
+                    Phase::Skills if production => "grammar",
+                    _ => "error_review",
+                };
+                let follow_skill = match follow {
+                    "grammar" => "grammar",
+                    "youtube" => "listening",
+                    "extensive" => "reading",
+                    _ => skill,
+                };
+                add(follow_skill, follow, follow_m, 1, None, json!({}));
+            }
+        }
+    }
+    out
+}
+
+/// Measurable weekly goals derived from the week's sessions.
+pub(crate) fn goals_for<'a>(
+    exam: Exam,
+    target: f64,
+    phase: Phase,
+    rows: impl IntoIterator<Item = (&'a str, &'a str, u32)>,
+) -> Vec<Value> {
+    let mut counts: BTreeMap<(u8, &'static str, String), i64> = BTreeMap::new();
+    let (mut minutes, mut card_minutes) = (0u32, 0u32);
+    for (skill, activity, m) in rows {
+        minutes += m;
+        let (order, kind, skill) = match activity {
+            "adaptive" | "drill" | "mixed" => (0, "practice", skill),
+            "mock_mini" => (1, "mock_mini", skill),
+            "mock_full" => (2, "mock_full", "general"),
+            "diagnostic" => (3, "diagnostic", "general"),
+            "writing_task" | "speaking_task" => (4, "production", skill),
+            "flashcards" => {
+                card_minutes += m;
+                continue;
+            }
+            "grammar" => (6, "grammar", "grammar"),
+            "error_review" => (7, "errors", "general"),
+            "youtube" => (8, "youtube", "listening"),
+            "extensive" => (9, "extensive", "reading"),
+            _ => continue,
+        };
+        *counts.entry((order, kind, skill.to_string())).or_default() += 1;
+    }
+    let accuracy = if matches!(phase, Phase::Timed | Phase::Taper) {
+        75
+    } else {
+        70
+    };
+    let band = (exam == Exam::Ielts).then(|| {
+        let minus = match phase {
+            Phase::Diagnostic | Phase::Foundation => 1.5,
+            Phase::Skills => 1.0,
+            _ => 0.5,
+        };
+        (((target - minus) * 2.0).floor() / 2.0).max(4.0)
+    });
+    let both = "Nghe + Đọc";
+    let mut goals: Vec<Value> = counts
+        .into_iter()
+        .map(|((_, kind, skill), n)| {
+            let sv = if skill == "general" { both } else { skill_vi(&skill) };
+            match kind {
+                "practice" => json!({"kind":"practice","skill":skill,"count":n,"min_accuracy":accuracy,
+                    "label_vi":format!("{n} bài luyện {sv} đạt ≥ {accuracy}%")}),
+                "mock_mini" => json!({"kind":"mock","mode":"mini","skill":skill,"count":n,"label_vi":format!("{n} đề mini {sv} có giờ")}),
+                "mock_full" => json!({"kind":"mock","mode":"full","skill":"general","count":n,"label_vi":format!("{n} đề full {both} có giờ")}),
+                "diagnostic" => json!({"kind":"diagnostic","skill":"general","count":n,"label_vi":"Hoàn thành bài chẩn đoán Nghe + Đọc"}),
+                "production" => json!({"kind":"production","skill":skill,"count":n,"min_band":band,
+                    "label_vi":match band {Some(b) => format!("{n} bài {sv} đạt band tham khảo ≥ {b}"), None if exam == Exam::Toeic => format!("{n} bài {sv} (luyện S&W riêng, không tính vào điểm L&R)"), None => format!("{n} bài {sv}")}}),
+                "grammar" => json!({"kind":"grammar","skill":"grammar","count":n,"label_vi":format!("{n} lượt game ngữ pháp (≥ 5 câu/lượt)")}),
+                "errors" => json!({"kind":"errors","skill":"general","count":n * 5,"label_vi":format!("Ôn lại {} câu trong sổ lỗi sai", n * 5)}),
+                "youtube" => json!({"kind":"youtube","skill":"listening","count":n,"label_vi":format!("{n} ngày luyện nghe YouTube")}),
+                _ => json!({"kind":"extensive","skill":"reading","count":n,"label_vi":format!("{n} bài đọc/nghe mở rộng")}),
+            }
+        })
+        .collect();
+    if card_minutes > 0 {
+        let n = ((f64::from(card_minutes) * CARDS_PER_MINUTE / 10.0).round() * 10.0) as i64;
+        goals.push(json!({"kind":"reviews","skill":"vocabulary","count":n,"label_vi":format!("Ôn {n} thẻ từ vựng")}));
+    }
+    if minutes > 0 {
+        goals.push(json!({"kind":"minutes","skill":"general","count":minutes,"label_vi":format!("Học đủ {minutes} phút trong tuần")}));
+    }
+    for g in &mut goals {
+        g["id"] = json!(format!(
+            "{}:{}:{}",
+            g["kind"].as_str().unwrap_or(""),
+            g["mode"].as_str().unwrap_or(""),
+            g["skill"].as_str().unwrap_or("")
+        ));
+    }
+    goals
+}
+
+fn count(c: &Connection, sql: &str, p: impl rusqlite::Params) -> rusqlite::Result<i64> {
+    c.prepare_cached(sql)?.query_row(p, |r| r.get(0))
+}
+
+fn goal_progress(
+    c: &Connection,
+    u: i64,
+    exam: Exam,
+    goal: &Value,
+    from: NaiveDate,
+    to: NaiveDate,
+) -> rusqlite::Result<i64> {
+    let end = to + Duration::days(1);
+    let (fu, tu) = (utc_at(from), utc_at(end));
+    let (fx, tx) = (unix_at(from), unix_at(end));
+    let e = exam.as_str();
+    let skill = goal["skill"].as_str().unwrap_or("general");
+    match goal["kind"].as_str().unwrap_or("") {
+        "practice" => count(
+            c,
+            "SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND kind='practice' AND skill=?2 AND exam IN (?3,'foundation') AND started_at>=?4 AND started_at<?5 AND finished_at IS NOT NULL AND total>0 AND correct*100.0>=total*?6",
+            params![
+                u,
+                skill,
+                e,
+                fu,
+                tu,
+                goal["min_accuracy"].as_f64().unwrap_or(70.0)
+            ],
+        ),
+        "mock" | "diagnostic" => {
+            let kind = match goal["mode"].as_str() {
+                Some("mini") => "mock_mini",
+                Some("full") => "mock_full",
+                _ => "diagnostic",
+            };
+            count(
+                c,
+                "SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND kind=?2 AND exam=?3 AND started_at>=?4 AND started_at<?5 AND finished_at IS NOT NULL AND (?6='general' OR skill=?6 OR skill='general')",
+                params![u, kind, e, fu, tu, skill],
+            )
+        }
+        "production" => count(
+            c,
+            "SELECT COUNT(*) FROM submissions WHERE user_id=?1 AND exam=?2 AND skill=?3 AND created_at>=?4 AND created_at<?5 AND COALESCE(json_extract(heuristic_json,'$.point_estimate'),0)>=?6",
+            params![
+                u,
+                e,
+                skill,
+                fu,
+                tu,
+                goal["min_band"].as_f64().unwrap_or(0.0)
+            ],
+        ),
+        "reviews" => count(
+            c,
+            "SELECT COUNT(*) FROM course_reviews WHERE user_id=?1 AND reviewed_at>=?2 AND reviewed_at<?3",
+            params![u, fx, tx],
+        ),
+        "grammar" => count(
+            c,
+            "SELECT COUNT(*) FROM grammar_sessions WHERE user_id=?1 AND started_at>=?2 AND started_at<?3 AND json_array_length(state_json,'$.seen')>=5",
+            params![u, fx, tx],
+        ),
+        "errors" => count(
+            c,
+            "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1)",
+            params![u, fu, tu],
+        ),
+        "youtube" => count(
+            c,
+            "SELECT COUNT(DISTINCT date(created_at,'localtime')) FROM youtube_attempts WHERE user_id=?1 AND created_at>=?2 AND created_at<?3",
+            params![u, fu, tu],
+        ),
+        "extensive" => count(
+            c,
+            "SELECT (SELECT COUNT(*) FROM study_sessions WHERE user_id=?1 AND finished_at>=?2 AND finished_at<?3)+(SELECT COUNT(*) FROM reading_sessions WHERE user_id=?1 AND finished_at>=?2 AND finished_at<?3)",
+            params![u, fu, tu],
+        ),
+        "minutes" => Ok(reports::day_seconds(c, u, from, to)?.values().sum::<i64>() / 60),
+        _ => Ok(0),
+    }
+}
+
+fn with_progress(
+    c: &Connection,
+    u: i64,
+    exam: Exam,
+    goals: &Value,
+    from: NaiveDate,
+    to: NaiveDate,
+) -> rusqlite::Result<Vec<Value>> {
+    let mut out = Vec::new();
+    for g in goals.as_array().into_iter().flatten() {
+        let progress = goal_progress(c, u, exam, g, from, to)?;
+        let mut g = g.clone();
+        g["done"] = json!(progress >= g["count"].as_i64().unwrap_or(0));
+        g["progress"] = json!(progress);
+        out.push(g);
+    }
+    Ok(out)
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub(crate) struct Availability {
+    pub days: [u32; 7],
+    pub start_time: String,
+    #[serde(default)]
+    pub rest_dates: Vec<String>,
+    #[serde(default)]
+    pub include_speaking_writing: bool,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, Default)]
+pub(crate) struct Weights {
+    pub weights: BTreeMap<String, f64>,
+    #[serde(default)]
+    pub adjust: BTreeMap<String, f64>,
+}
+
+pub(crate) struct Roadmap {
+    pub id: i64,
+    pub exam: Exam,
+    pub start: NaiveDate,
+    pub exam_date: NaiveDate,
+    pub target: f64,
+    pub avail: Availability,
+    pub rest: HashSet<NaiveDate>,
+    pub weights: Weights,
+    pub version: i64,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
+impl Roadmap {
+    fn cap(&self, d: NaiveDate) -> u32 {
+        cap_of(&self.avail.days, &self.rest, self.start, self.exam_date, d)
+    }
+    fn week_of(&self, d: NaiveDate) -> i64 {
+        (d - self.start).num_days().div_euclid(7)
+    }
+}
+
+fn day(s: &str) -> Result<NaiveDate, ApiError> {
+    NaiveDate::parse_from_str(s, "%Y-%m-%d").map_err(|_| ApiError::internal("invalid stored date"))
+}
+
+const ROADMAP_SQL: &str = "SELECT id,exam,start_date,exam_date,target,availability_json,weights_json,version,created_at,updated_at FROM roadmaps";
+
+fn roadmap_row(
+    c: &Connection,
+    filter: &str,
+    p: impl rusqlite::Params,
+) -> Result<Option<Roadmap>, ApiError> {
+    type Row = (
+        i64,
+        String,
+        String,
+        String,
+        f64,
+        String,
+        String,
+        i64,
+        String,
+        String,
+    );
+    let row: Option<Row> = c
+        .query_row(&format!("{ROADMAP_SQL} WHERE {filter}"), p, |r| {
+            Ok((
+                r.get(0)?,
+                r.get(1)?,
+                r.get(2)?,
+                r.get(3)?,
+                r.get(4)?,
+                r.get(5)?,
+                r.get(6)?,
+                r.get(7)?,
+                r.get(8)?,
+                r.get(9)?,
+            ))
+        })
+        .optional()?;
+    let Some((id, exam, start, exam_date, target, avail, weights, version, created_at, updated_at)) =
+        row
+    else {
+        return Ok(None);
+    };
+    let avail: Availability = serde_json::from_str(&avail)?;
+    let rest = avail
+        .rest_dates
+        .iter()
+        .filter_map(|d| NaiveDate::parse_from_str(d, "%Y-%m-%d").ok())
+        .collect();
+    Ok(Some(Roadmap {
+        id,
+        exam: Exam::parse(&exam).ok_or_else(|| ApiError::internal("invalid stored exam"))?,
+        start: day(&start)?,
+        exam_date: day(&exam_date)?,
+        target,
+        avail,
+        rest,
+        weights: serde_json::from_str(&weights)?,
+        version,
+        created_at,
+        updated_at,
+    }))
+}
+
+pub(crate) fn load(c: &Connection, u: i64, exam: Exam) -> Result<Option<Roadmap>, ApiError> {
+    roadmap_row(c, "user_id=?1 AND exam=?2", params![u, exam.as_str()])
+}
+
+fn no_roadmap() -> ApiError {
+    ApiError(
+        StatusCode::NOT_FOUND,
+        "Chưa có lộ trình cho kỳ thi hiện tại".into(),
+    )
+}
+
+fn weak_sections(c: &Connection, u: i64, exam: Exam) -> rusqlite::Result<HashMap<String, String>> {
+    let mut st = c.prepare_cached(
+        "SELECT section FROM mastery WHERE user_id=?1 AND exam=?2 AND n>=3 GROUP BY section ORDER BY MIN(rating)",
+    )?;
+    let mut out = HashMap::new();
+    for row in st.query_map(params![u, exam.as_str()], |r| r.get::<_, String>(0))? {
+        let section = row?;
+        if let Some(info) = reports::section_of(exam, &section) {
+            out.entry(info.skill.as_str().to_string())
+                .or_insert(section);
+        }
+    }
+    Ok(out)
+}
+
+fn plan_of(c: &Connection, u: i64, rm: &Roadmap, p: &Prof) -> Result<Plan, ApiError> {
+    let mut st = c.prepare_cached(
+        "SELECT phase FROM roadmap_weeks WHERE roadmap_id=?1 ORDER BY week_index",
+    )?;
+    let phases = st
+        .query_map([rm.id], |r| r.get::<_, String>(0))?
+        .map(|p| {
+            p.map_err(ApiError::from)
+                .and_then(|p| Phase::parse(&p).ok_or_else(|| ApiError::internal("invalid phase")))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(Plan {
+        exam: rm.exam,
+        target: rm.target,
+        start: rm.start,
+        exam_date: rm.exam_date,
+        days: rm.avail.days,
+        rest: rm.rest.clone(),
+        phases,
+        weights: rm.weights.weights.clone(),
+        diagnostic_done: p.diagnostic_done,
+        sections: weak_sections(c, u, rm.exam)?,
+        sw: rm.avail.include_speaking_writing && rm.exam == Exam::Toeic,
+    })
+}
+
+fn insert_gens(c: &Connection, u: i64, rm_id: i64, gens: &[Gen]) -> Result<(), ApiError> {
+    let weeks: HashMap<i64, i64> = c
+        .prepare_cached("SELECT week_index,id FROM roadmap_weeks WHERE roadmap_id=?1")?
+        .query_map([rm_id], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<Result<_, _>>()?;
+    let mut st = c.prepare_cached("INSERT INTO roadmap_sessions(roadmap_id,week_id,user_id,day,skill,activity,title,payload_json,minutes,priority) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)")?;
+    for g in gens {
+        let week = weeks
+            .get(&(g.week as i64))
+            .ok_or_else(|| ApiError::internal("missing roadmap week"))?;
+        st.execute(params![
+            rm_id,
+            week,
+            u,
+            g.day.to_string(),
+            g.skill,
+            g.activity,
+            g.title,
+            g.payload.to_string(),
+            g.minutes,
+            g.priority
+        ])?;
+    }
+    Ok(())
+}
+
+/// Weekly goals follow the sessions that are still meant to happen in that week.
+fn refresh_goals(c: &Connection, plan: &Plan, rm_id: i64, from: NaiveDate) -> Result<(), ApiError> {
+    let weeks: Vec<(i64, String)> = c
+        .prepare_cached(
+            "SELECT id,phase FROM roadmap_weeks WHERE roadmap_id=?1 AND end_date>=?2 AND status!='done'",
+        )?
+        .query_map(params![rm_id, from.to_string()], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<Result<_, _>>()?;
+    for (week, phase) in weeks {
+        let rows: Vec<(String, String, u32)> = c
+            .prepare_cached("SELECT skill,activity,minutes FROM roadmap_sessions WHERE week_id=?1 AND status NOT IN ('missed','skipped')")?
+            .query_map([week], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
+            .collect::<Result<_, _>>()?;
+        let goals = goals_for(
+            plan.exam,
+            plan.target,
+            Phase::parse(&phase).unwrap_or(Phase::Skills),
+            rows.iter().map(|(s, a, m)| (s.as_str(), a.as_str(), *m)),
+        );
+        c.execute(
+            "UPDATE roadmap_weeks SET goals_json=?1 WHERE id=?2",
+            params![Value::from(goals).to_string(), week],
+        )?;
+    }
+    Ok(())
+}
+
+#[derive(Deserialize, Default)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct CreateInput {
+    pub exam_date: Option<String>,
+    pub weeks: Option<u32>,
+    pub availability: Option<BTreeMap<String, u32>>,
+    pub start_time: Option<String>,
+    pub rest_dates: Option<Vec<String>>,
+    pub include_speaking_writing: Option<bool>,
+}
+
+fn parse_input_day(s: &str) -> Result<NaiveDate, ApiError> {
+    NaiveDate::parse_from_str(s, "%Y-%m-%d")
+        .map_err(|_| ApiError::bad_request("Ngày cần có dạng YYYY-MM-DD"))
+}
+
+fn resolve(
+    p: &Prof,
+    i: &CreateInput,
+    today: NaiveDate,
+) -> Result<(NaiveDate, Availability), ApiError> {
+    let exam_date = match (&i.exam_date, i.weeks) {
+        (Some(_), Some(_)) => {
+            return Err(ApiError::bad_request(
+                "Chọn ngày thi hoặc số tuần, không chọn cả hai",
+            ));
+        }
+        (Some(d), None) => parse_input_day(d)?,
+        (None, Some(w)) => {
+            if !(1..=52).contains(&w) {
+                return Err(ApiError::bad_request("Số tuần phải từ 1 đến 52"));
+            }
+            today + Duration::days(7 * i64::from(w))
+        }
+        (None, None) => p
+            .exam_date
+            .as_deref()
+            .and_then(|d| NaiveDate::parse_from_str(d, "%Y-%m-%d").ok())
+            .filter(|d| *d > today)
+            .unwrap_or(today + Duration::days(84)),
+    };
+    if exam_date <= today {
+        return Err(ApiError::bad_request("Ngày thi phải sau hôm nay"));
+    }
+    if (exam_date - today).num_days() > 364 {
+        return Err(ApiError::bad_request(
+            "Lộ trình tối đa 52 tuần; chọn số tuần hoặc ngày thi gần hơn",
+        ));
+    }
+    let mut days = [0u32; 7];
+    match &i.availability {
+        Some(map) => {
+            for (k, v) in map {
+                let idx = WEEKDAYS
+                    .iter()
+                    .position(|d| d == k)
+                    .ok_or_else(|| ApiError::bad_request("availability dùng khóa mon..sun"))?;
+                if *v != 0 && !(10..=240).contains(v) {
+                    return Err(ApiError::bad_request("Mỗi ngày học 10–240 phút (0 = nghỉ)"));
+                }
+                days[idx] = *v;
+            }
+        }
+        None => days = [p.daily_minutes.clamp(10, 240) as u32; 7],
+    }
+    if days.iter().all(|d| *d == 0) {
+        return Err(ApiError::bad_request(
+            "Chọn ít nhất một ngày học trong tuần",
+        ));
+    }
+    let start_time = i.start_time.clone().unwrap_or_else(|| "19:00".into());
+    if start_time.len() != 5 || NaiveTime::parse_from_str(&start_time, "%H:%M").is_err() {
+        return Err(ApiError::bad_request("Giờ học dạng HH:MM, ví dụ 19:00"));
+    }
+    let rest_dates = i.rest_dates.clone().unwrap_or_default();
+    if rest_dates.len() > 60 {
+        return Err(ApiError::bad_request("Tối đa 60 ngày nghỉ"));
+    }
+    let mut rest = Vec::new();
+    for d in &rest_dates {
+        let d = parse_input_day(d)?;
+        if d < today || d >= exam_date {
+            return Err(ApiError::bad_request("Ngày nghỉ phải nằm trong lộ trình"));
+        }
+        rest.push(d.to_string());
+    }
+    rest.sort();
+    rest.dedup();
+    let avail = Availability {
+        days,
+        start_time,
+        rest_dates: rest,
+        include_speaking_writing: p.exam == Exam::Toeic
+            && i.include_speaking_writing.unwrap_or(false),
+    };
+    let rest_set: HashSet<NaiveDate> = avail
+        .rest_dates
+        .iter()
+        .filter_map(|d| NaiveDate::parse_from_str(d, "%Y-%m-%d").ok())
+        .collect();
+    if !days_any(&avail.days, &rest_set, today, exam_date) {
+        return Err(ApiError::bad_request(
+            "Không còn ngày học nào trước ngày thi",
+        ));
+    }
+    Ok((exam_date, avail))
+}
+
+fn days_any(d: &[u32; 7], rest: &HashSet<NaiveDate>, start: NaiveDate, end: NaiveDate) -> bool {
+    days(start, end - Duration::days(1)).any(|x| cap_of(d, rest, start, end, x) > 0)
+}
+
+pub(crate) fn create_roadmap(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    p: &Prof,
+    i: &CreateInput,
+    today: NaiveDate,
+) -> Result<i64, ApiError> {
+    let (exam_date, avail) = resolve(p, i, today)?;
+    let weeks = ((exam_date - today).num_days() + 6) / 7;
+    let status = reports::skill_status(c, lib, u, p)?;
+    let weights = Weights {
+        weights: compute_weights(p.exam, &status, &BTreeMap::new()),
+        adjust: BTreeMap::new(),
+    };
+    let old: Option<i64> = c
+        .query_row(
+            "SELECT version FROM roadmaps WHERE user_id=?1 AND exam=?2",
+            params![u, p.exam.as_str()],
+            |r| r.get(0),
+        )
+        .optional()?;
+    c.execute(
+        "DELETE FROM roadmaps WHERE user_id=?1 AND exam=?2",
+        params![u, p.exam.as_str()],
+    )?;
+    c.execute("INSERT INTO roadmaps(user_id,exam,start_date,exam_date,target,availability_json,weights_json,version) VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
+        params![u,p.exam.as_str(),today.to_string(),exam_date.to_string(),p.target,serde_json::to_string(&avail)?,serde_json::to_string(&weights)?,old.map_or(1,|v| v+1)])?;
+    let id = c.last_insert_rowid();
+    let phases = phase_plan(weeks as u32, p.diagnostic_done);
+    for (w, phase) in phases.iter().enumerate() {
+        let start = today + Duration::days(7 * w as i64);
+        let end = (start + Duration::days(6)).min(exam_date - Duration::days(1));
+        c.execute("INSERT INTO roadmap_weeks(roadmap_id,user_id,week_index,start_date,end_date,phase,status) VALUES(?1,?2,?3,?4,?5,?6,?7)",
+            params![id,u,w as i64,start.to_string(),end.to_string(),phase.key(),if w==0 {"active"} else {"upcoming"}])?;
+    }
+    let rm = load(c, u, p.exam)?.ok_or_else(|| ApiError::internal("roadmap vanished"))?;
+    let plan = plan_of(c, u, &rm, p)?;
+    insert_gens(c, u, id, &generate(&plan, today, &HashSet::new()))?;
+    refresh_goals(c, &plan, id, today)?;
+    Ok(id)
+}
+
+fn evidence_class(activity: &str) -> &'static str {
+    match activity {
+        "adaptive" | "drill" | "mixed" => "practice",
+        "writing_task" | "speaking_task" => "production",
+        "mock_mini" => "mock_mini",
+        "mock_full" => "mock_full",
+        "diagnostic" => "diagnostic",
+        "flashcards" => "flashcards",
+        "grammar" => "grammar",
+        "youtube" => "youtube",
+        "extensive" => "extensive",
+        _ => "error_review",
+    }
+}
+
+/// How many sessions of this class a day's real activity can complete.
+fn evidence(
+    c: &Connection,
+    u: i64,
+    exam: Exam,
+    d: NaiveDate,
+    class: &str,
+    skill: &str,
+) -> rusqlite::Result<i64> {
+    let next = d + Duration::days(1);
+    let (f, t, before) = (utc_at(d), utc_at(next), utc_at(d - Duration::days(1)));
+    let (fx, tx) = (unix_at(d), unix_at(next));
+    let e = exam.as_str();
+    let at_least = |n: i64, min: i64| i64::from(n >= min);
+    Ok(match class {
+        "practice" => count(
+            c,
+            "SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND kind='practice' AND skill=?2 AND exam IN (?3,'foundation') AND started_at>=?4 AND finished_at>=?5 AND finished_at<?6",
+            params![u, skill, e, before, f, t],
+        )?,
+        "mock_mini" | "mock_full" | "diagnostic" => count(
+            c,
+            "SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND kind=?2 AND exam=?3 AND started_at>=?4 AND finished_at>=?5 AND finished_at<?6 AND (?7='general' OR skill=?7 OR skill='general')",
+            params![u, class, e, before, f, t, skill],
+        )?,
+        "production" => count(
+            c,
+            "SELECT COUNT(*) FROM submissions WHERE user_id=?1 AND skill=?2 AND exam=?3 AND created_at>=?4 AND created_at<?5",
+            params![u, skill, e, f, t],
+        )?,
+        "flashcards" => at_least(
+            count(
+                c,
+                "SELECT COUNT(*) FROM course_reviews WHERE user_id=?1 AND reviewed_at>=?2 AND reviewed_at<?3",
+                params![u, fx, tx],
+            )?,
+            10,
+        ),
+        "grammar" => count(
+            c,
+            "SELECT COUNT(*) FROM grammar_sessions WHERE user_id=?1 AND started_at>=?2 AND started_at<?3 AND json_array_length(state_json,'$.seen')>=5",
+            params![u, fx, tx],
+        )?,
+        "youtube" => at_least(
+            count(
+                c,
+                "SELECT COUNT(*) FROM youtube_attempts WHERE user_id=?1 AND created_at>=?2 AND created_at<?3",
+                params![u, f, t],
+            )?,
+            5,
+        ),
+        "extensive" => count(
+            c,
+            "SELECT (SELECT COUNT(*) FROM study_sessions WHERE user_id=?1 AND finished_at>=?2 AND finished_at<?3)+(SELECT COUNT(*) FROM reading_sessions WHERE user_id=?1 AND finished_at>=?2 AND finished_at<?3)",
+            params![u, f, t],
+        )?,
+        _ => at_least(
+            count(
+                c,
+                "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1)",
+                params![u, f, t],
+            )?,
+            3,
+        ),
+    })
+}
+
+fn auto_complete(
+    c: &Connection,
+    u: i64,
+    rm: &Roadmap,
+    today: NaiveDate,
+) -> Result<usize, ApiError> {
+    let rows: Vec<(i64, String, String, String, String)> = c
+        .prepare_cached("SELECT id,day,skill,activity,status FROM roadmap_sessions WHERE roadmap_id=?1 AND user_id=?2 AND status IN ('planned','moved','done') AND day>=?3 AND day<=?4 ORDER BY day,id")?
+        .query_map(params![rm.id, u, rm.start.to_string(), today.to_string()], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
+        })?
+        .collect::<Result<_, _>>()?;
+    // Sessions of one class share the day's evidence, so one attempt completes one session.
+    let mut groups: BTreeMap<(String, &'static str, String), (i64, Vec<i64>)> = BTreeMap::new();
+    for (id, d, skill, activity, status) in rows {
+        let class = evidence_class(&activity);
+        let skill = if matches!(class, "practice" | "production" | "mock_mini") {
+            skill
+        } else {
+            String::new()
+        };
+        let g = groups.entry((d, class, skill)).or_default();
+        if status == "done" {
+            g.0 += 1;
+        } else {
+            g.1.push(id);
+        }
+    }
+    let mut done = 0;
+    for ((d, class, skill), (already, pending)) in groups {
+        if pending.is_empty() {
+            continue;
+        }
+        let skill = if skill.is_empty() {
+            "general"
+        } else {
+            skill.as_str()
+        };
+        let available = evidence(c, u, rm.exam, day(&d)?, class, skill)? - already;
+        for id in pending.into_iter().take(available.max(0) as usize) {
+            done += c.execute("UPDATE roadmap_sessions SET status='done',done_source='auto',done_at=datetime('now') WHERE id=?1 AND user_id=?2", params![id, u])?;
+        }
+    }
+    Ok(done)
+}
+
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Slot {
+    pub id: i64,
+    pub day: NaiveDate,
+    pub minutes: u32,
+    pub priority: u8,
+}
+
+#[derive(Debug, Default, PartialEq)]
+pub(crate) struct Outcome {
+    pub moves: Vec<(i64, NaiveDate)>,
+    pub dropped: Vec<i64>,
+    pub bumped: Vec<i64>,
+}
+
+/// Move missed sessions to the next free days within a week without passing OVERLOAD_PCT of a
+/// day's minutes; higher-priority sessions may displace lower-priority planned ones.
+pub(crate) fn reschedule(
+    missed: &[Slot],
+    planned: &[Slot],
+    cap: impl Fn(NaiveDate) -> u32,
+    today: NaiveDate,
+    last: NaiveDate,
+) -> Outcome {
+    let mut used: HashMap<NaiveDate, u32> = HashMap::new();
+    let mut by_day: HashMap<NaiveDate, Vec<Slot>> = HashMap::new();
+    for s in planned {
+        *used.entry(s.day).or_default() += s.minutes;
+        by_day.entry(s.day).or_default().push(*s);
+    }
+    let horizon: Vec<NaiveDate> = (0..MOVE_HORIZON_DAYS)
+        .map(|i| today + Duration::days(i))
+        .filter(|d| *d <= last && cap(*d) > 0)
+        .collect();
+    let limit = |d: NaiveDate| cap(d) * OVERLOAD_PCT / 100;
+    let mut order = missed.to_vec();
+    order.sort_by_key(|s| (Reverse(s.priority), s.day, s.id));
+    let mut out = Outcome::default();
+    for s in order {
+        let free = horizon
+            .iter()
+            .copied()
+            .find(|d| used.get(d).copied().unwrap_or(0) + s.minutes <= limit(*d));
+        let target = free.or_else(|| {
+            horizon.iter().copied().find(|d| {
+                let removable: u32 = by_day
+                    .get(d)
+                    .into_iter()
+                    .flatten()
+                    .filter(|x| x.priority < s.priority)
+                    .map(|x| x.minutes)
+                    .sum();
+                used.get(d).copied().unwrap_or(0) - removable + s.minutes <= limit(*d)
+            })
+        });
+        let Some(d) = target else {
+            out.dropped.push(s.id);
+            continue;
+        };
+        if free.is_none() {
+            let list = by_day.entry(d).or_default();
+            let mut lower: Vec<Slot> = list
+                .iter()
+                .copied()
+                .filter(|x| x.priority < s.priority)
+                .collect();
+            lower.sort_by_key(|x| (x.priority, Reverse(x.minutes), Reverse(x.id)));
+            let used_d = used.entry(d).or_default();
+            for x in lower {
+                if *used_d + s.minutes <= limit(d) {
+                    break;
+                }
+                *used_d -= x.minutes;
+                list.retain(|y| y.id != x.id);
+                out.bumped.push(x.id);
+            }
+        }
+        *used.entry(d).or_default() += s.minutes;
+        by_day.entry(d).or_default().push(Slot { day: d, ..s });
+        out.moves.push((s.id, d));
+    }
+    out
+}
+
+fn move_missed(
+    c: &Connection,
+    u: i64,
+    rm: &Roadmap,
+    today: NaiveDate,
+) -> Result<(usize, usize), ApiError> {
+    let slots = |sql: &str| -> Result<Vec<Slot>, ApiError> {
+        let rows: Vec<(i64, String, u32, u8)> = c
+            .prepare_cached(sql)?
+            .query_map(params![rm.id, today.to_string()], |r| {
+                Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))
+            })?
+            .collect::<Result<_, _>>()?;
+        rows.into_iter()
+            .map(|(id, d, minutes, priority)| {
+                Ok(Slot {
+                    id,
+                    day: day(&d)?,
+                    minutes,
+                    priority,
+                })
+            })
+            .collect()
+    };
+    let missed = slots(
+        "SELECT id,day,minutes,priority FROM roadmap_sessions WHERE roadmap_id=?1 AND status IN ('planned','moved') AND day<?2",
+    )?;
+    if missed.is_empty() {
+        return Ok((0, 0));
+    }
+    let planned = slots(
+        "SELECT id,day,minutes,priority FROM roadmap_sessions WHERE roadmap_id=?1 AND status IN ('planned','moved') AND day>=?2",
+    )?;
+    let outcome = reschedule(
+        &missed,
+        &planned,
+        |d| rm.cap(d),
+        today,
+        rm.exam_date - Duration::days(1),
+    );
+    let weeks: HashMap<i64, i64> = c
+        .prepare_cached("SELECT week_index,id FROM roadmap_weeks WHERE roadmap_id=?1")?
+        .query_map([rm.id], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<Result<_, _>>()?;
+    for (id, d) in &outcome.moves {
+        let week = weeks
+            .get(&rm.week_of(*d))
+            .ok_or_else(|| ApiError::internal("missing roadmap week"))?;
+        c.execute("UPDATE roadmap_sessions SET status='moved',original_day=COALESCE(original_day,day),day=?1,week_id=?2 WHERE id=?3 AND user_id=?4", params![d.to_string(), week, id, u])?;
+    }
+    for id in outcome.dropped.iter().chain(&outcome.bumped) {
+        c.execute(
+            "UPDATE roadmap_sessions SET status='missed' WHERE id=?1 AND user_id=?2",
+            params![id, u],
+        )?;
+    }
+    Ok((
+        outcome.moves.len(),
+        outcome.dropped.len() + outcome.bumped.len(),
+    ))
+}
+
+/// Closes finished weeks; skills that missed their goals get more weight next weeks.
+fn review_weeks(c: &Connection, u: i64, rm: &Roadmap, today: NaiveDate) -> Result<bool, ApiError> {
+    let weeks: Vec<(i64, String, String, String)> = c
+        .prepare_cached("SELECT id,start_date,end_date,goals_json FROM roadmap_weeks WHERE roadmap_id=?1 AND status!='done' AND end_date<?2 ORDER BY week_index")?
+        .query_map(params![rm.id, today.to_string()], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))
+        })?
+        .collect::<Result<_, _>>()?;
+    if weeks.is_empty() {
+        return Ok(false);
+    }
+    let mut adjust = rm.weights.adjust.clone();
+    for (id, start, end, goals) in weeks {
+        let goals = with_progress(
+            c,
+            u,
+            rm.exam,
+            &serde_json::from_str(&goals)?,
+            day(&start)?,
+            day(&end)?,
+        )?;
+        let (total, done, minutes): (i64, i64, i64) = c.query_row(
+            "SELECT COUNT(*),COALESCE(SUM(status='done'),0),COALESCE(SUM(CASE WHEN status='done' THEN minutes ELSE 0 END),0) FROM roadmap_sessions WHERE week_id=?1",
+            [id],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )?;
+        let behind: HashSet<String> = goals
+            .iter()
+            .filter(|g| {
+                matches!(g["kind"].as_str(), Some("practice" | "production")) && g["done"] == false
+            })
+            .filter_map(|g| g["skill"].as_str().map(str::to_string))
+            .collect();
+        for skill in main_skills(rm.exam) {
+            let a = adjust.entry(skill.to_string()).or_default();
+            *a = if behind.contains(*skill) {
+                (*a + 0.2).min(0.6)
+            } else {
+                (*a - 0.1).max(0.0)
+            };
+            *a = (*a * 100.0).round() / 100.0;
+        }
+        let goals_done = goals.iter().filter(|g| g["done"] == true).count();
+        let review = json!({
+            "goals": goals,
+            "goals_done": goals_done,
+            "goals_total": goals.len(),
+            "sessions_done": done,
+            "sessions_total": total,
+            "minutes_done": minutes,
+            "completion_pct": if total > 0 { (done * 1000 / total) as f64 / 10.0 } else { 0.0 },
+            "needs_more": behind,
+            "note_vi": if behind.is_empty() { "Đạt các chỉ tiêu kỹ năng; giữ nhịp tuần sau.".to_string() } else { format!("Chưa đạt chỉ tiêu {}; tuần sau tăng tỉ trọng các kỹ năng này.", behind.iter().map(|s| skill_vi(s)).collect::<Vec<_>>().join(", ")) },
+        });
+        c.execute(
+            "UPDATE roadmap_weeks SET status='done',review_json=?1 WHERE id=?2",
+            params![review.to_string(), id],
+        )?;
+    }
+    let weights = Weights {
+        weights: rm.weights.weights.clone(),
+        adjust,
+    };
+    c.execute(
+        "UPDATE roadmaps SET weights_json=?1,updated_at=datetime('now') WHERE id=?2",
+        params![serde_json::to_string(&weights)?, rm.id],
+    )?;
+    Ok(true)
+}
+
+/// Rebuilds sessions from `from` on with fresh weights; done, moved and past sessions stay.
+fn regenerate(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    p: &Prof,
+    rm: &Roadmap,
+    from: NaiveDate,
+) -> Result<(), ApiError> {
+    if from >= rm.exam_date {
+        return Ok(());
+    }
+    let status = reports::skill_status(c, lib, u, p)?;
+    let weights = Weights {
+        weights: compute_weights(rm.exam, &status, &rm.weights.adjust),
+        adjust: rm.weights.adjust.clone(),
+    };
+    c.execute("DELETE FROM roadmap_sessions WHERE roadmap_id=?1 AND user_id=?2 AND day>=?3 AND status='planned' AND original_day IS NULL", params![rm.id, u, from.to_string()])?;
+    let skip: HashSet<usize> = c
+        .prepare_cached("SELECT DISTINCT w.week_index FROM roadmap_sessions s JOIN roadmap_weeks w ON w.id=s.week_id WHERE s.roadmap_id=?1 AND (s.activity='mock_full' OR (s.activity='mock_mini' AND s.skill='general')) AND s.status IN ('planned','moved','done')")?
+        .query_map([rm.id], |r| r.get::<_, i64>(0))?
+        .map(|w| w.map(|w| w as usize))
+        .collect::<Result<_, _>>()?;
+    let mut plan = plan_of(c, u, rm, p)?;
+    plan.weights = weights.weights.clone();
+    insert_gens(c, u, rm.id, &generate(&plan, from, &skip))?;
+    refresh_goals(c, &plan, rm.id, from)?;
+    c.execute("UPDATE roadmaps SET weights_json=?1,version=version+1,updated_at=datetime('now') WHERE id=?2", params![serde_json::to_string(&weights)?, rm.id])?;
+    Ok(())
+}
+
+/// Brings a roadmap up to date: auto-complete, weekly review, missed-session moves.
+pub(crate) fn sync(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    p: &Prof,
+    rm: &Roadmap,
+    today: NaiveDate,
+    force: bool,
+) -> Result<Value, ApiError> {
+    let auto_done = auto_complete(c, u, rm, today)?;
+    let rolled = review_weeks(c, u, rm, today)?;
+    if rolled || force {
+        let fresh = load(c, u, rm.exam)?.ok_or_else(no_roadmap)?;
+        regenerate(c, lib, u, p, &fresh, today + Duration::days(1))?;
+    }
+    let (moved, dropped) = move_missed(c, u, rm, today)?;
+    c.execute("UPDATE roadmap_weeks SET status='active' WHERE roadmap_id=?1 AND status='upcoming' AND start_date<=?2", params![rm.id, today.to_string()])?;
+    Ok(
+        json!({"auto_done":auto_done,"weeks_reviewed":rolled,"regenerated":rolled || force,"moved":moved,"dropped":dropped}),
+    )
+}
+
+const SESSION_SQL: &str = "SELECT s.id,s.day,s.original_day,s.skill,s.activity,s.title,s.minutes,s.priority,s.status,s.done_source,s.done_at,s.payload_json,w.week_index,w.phase FROM roadmap_sessions s JOIN roadmap_weeks w ON w.id=s.week_id";
+
+fn session_row(r: &rusqlite::Row) -> rusqlite::Result<Value> {
+    let skill: String = r.get(3)?;
+    let activity: String = r.get(4)?;
+    let payload: Value = serde_json::from_str(&r.get::<_, String>(11)?).unwrap_or(Value::Null);
+    let phase: String = r.get(13)?;
+    Ok(json!({
+        "id": r.get::<_, i64>(0)?,
+        "day": r.get::<_, String>(1)?,
+        "original_day": r.get::<_, Option<String>>(2)?,
+        "skill": skill,
+        "skill_vi": skill_vi(&skill),
+        "activity": activity,
+        "activity_vi": activity_vi(&activity),
+        "title": r.get::<_, String>(5)?,
+        "minutes": r.get::<_, i64>(6)?,
+        "priority": r.get::<_, i64>(7)?,
+        "status": r.get::<_, String>(8)?,
+        "done_source": r.get::<_, Option<String>>(9)?,
+        "done_at": r.get::<_, Option<String>>(10)?,
+        "action": payload["action"],
+        "timed": payload["timed"].as_bool().unwrap_or(false),
+        "diagnostic": payload["diagnostic"].as_bool().unwrap_or(false),
+        "week_index": r.get::<_, i64>(12)? + 1,
+        "phase": phase,
+        "phase_vi": Phase::parse(&phase).map(Phase::name_vi),
+    }))
+}
+
+fn sessions(
+    c: &Connection,
+    filter: &str,
+    p: impl rusqlite::Params,
+) -> Result<Vec<Value>, ApiError> {
+    Ok(c.prepare_cached(&format!(
+        "{SESSION_SQL} WHERE {filter} ORDER BY s.day,s.priority DESC,s.id"
+    ))?
+    .query_map(p, session_row)?
+    .collect::<Result<_, _>>()?)
+}
+
+/// Writing/Speaking sessions open one concrete task: never done by this user first, otherwise the one done longest ago.
+fn attach_tasks(c: &Connection, lib: &Library, u: i64, list: &mut [Value]) -> Result<(), ApiError> {
+    if !list
+        .iter()
+        .any(|s| matches!(s["action"]["page"].as_str(), Some("writing" | "speaking")))
+    {
+        return Ok(());
+    }
+    let last: HashMap<String, String> = c
+        .prepare_cached(
+            "SELECT task_id,MAX(created_at) FROM submissions WHERE user_id=?1 GROUP BY task_id",
+        )?
+        .query_map([u], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<Result<_, _>>()?;
+    let viewed: HashSet<String> = c
+        .prepare_cached("SELECT task_id FROM model_views WHERE user_id=?1")?
+        .query_map([u], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
+    for s in list {
+        let (Some(page), Some(exam)) = (
+            s["action"]["page"]
+                .as_str()
+                .filter(|p| matches!(*p, "writing" | "speaking")),
+            s["action"]["params"]["exam"].as_str().and_then(Exam::parse),
+        ) else {
+            continue;
+        };
+        let section = s["action"]["params"]["section"].as_str();
+        let diagnostic = s["action"]["params"]["diagnostic"]
+            .as_bool()
+            .unwrap_or(false);
+        let mut pool: Vec<&content::Task> = lib
+            .tasks
+            .iter()
+            .filter(|t| {
+                t.exam == exam
+                    && t.skill.as_str() == page
+                    && !t.foundation
+                    && !t.id.starts_with("pronunciation-")
+                    && !(diagnostic && viewed.contains(&t.id))
+            })
+            .collect();
+        if let Some(code) = section
+            && pool.iter().any(|t| t.section == code)
+        {
+            pool.retain(|t| t.section == code);
+        }
+        let pick = pool.into_iter().min_by_key(|t| {
+            (
+                last.get(&t.id).map(String::as_str).unwrap_or(""),
+                t.level,
+                t.id.clone(),
+            )
+        });
+        if let Some(t) = pick {
+            s["action"]["params"]["task_id"] = json!(t.id);
+        }
+    }
+    Ok(())
+}
+
+fn availability_json(a: &Availability) -> Value {
+    let days: serde_json::Map<String, Value> = WEEKDAYS
+        .iter()
+        .zip(a.days)
+        .map(|(k, v)| (k.to_string(), json!(v)))
+        .collect();
+    json!({"days":days,"start_time":a.start_time,"rest_dates":a.rest_dates,"include_speaking_writing":a.include_speaking_writing})
+}
+
+const METHOD_NOTES: [&str; 7] = [
+    "Giai đoạn theo khung ôn thi: chẩn đoán → nền tảng → xây kỹ năng → luyện đề có giờ → tổng ôn & giảm tải. Phần giữa chia khoảng 30% nền tảng, 40% kỹ năng, 30% luyện đề; lộ trình dưới 8 tuần bỏ nền tảng, dưới 4 tuần chẩn đoán thành một buổi.",
+    "Mỗi ngày mở đầu bằng ôn thẻ từ (lặp lại ngắt quãng), tiếp theo một kỹ năng chính và một phần ôn lỗi/ngữ pháp/đọc nghe mở rộng.",
+    "Kỹ năng chính xoay vòng theo trọng số: khoảng cách tới mục tiêu và độ chính xác gần đây càng thấp thì càng nhiều buổi; các kỹ năng được xen kẽ (interleaving) thay vì học dồn một kỹ năng.",
+    "Thi thử full 2 tuần/lần ở giai đoạn kỹ năng và luyện đề; tuần cuối làm một đề full rồi giảm tải, 2 ngày trước ngày thi chỉ học nhẹ.",
+    "Buổi bị lỡ được dời sang ngày học gần nhất trong 7 ngày, không vượt 130% số phút của ngày đó; mục ưu tiên thấp bị bỏ khi không đủ chỗ.",
+    "Buổi tự đánh dấu hoàn thành khi có bài làm khớp trong ngày (bài luyện, thi thử, bài Viết/Nói, lượt ôn thẻ, game ngữ pháp…); vẫn có thể đánh dấu tay.",
+    "Tỷ lệ đúng mục tiêu 70–85% theo nguyên tắc độ khó vừa sức trong PLAN.md; band chỉ tiêu Viết/Nói là band tham khảo từ dấu hiệu văn bản; quy đổi 5 thẻ/phút là giả định của ứng dụng, không phải số liệu nghiên cứu.",
+];
+
+fn defaults(p: &Prof, today: NaiveDate) -> Value {
+    let exam_date = p
+        .exam_date
+        .as_deref()
+        .and_then(|d| NaiveDate::parse_from_str(d, "%Y-%m-%d").ok())
+        .filter(|d| *d > today && (*d - today).num_days() <= 364);
+    let weeks = exam_date.map_or(12, |d| ((d - today).num_days() + 6) / 7);
+    let m = p.daily_minutes.clamp(10, 240);
+    json!({"exam_date":exam_date.map(|d| d.to_string()),"weeks":weeks,"availability":{"days":WEEKDAYS.iter().map(|d| (d.to_string(), json!(m))).collect::<serde_json::Map<_,_>>(),"start_time":"19:00","rest_dates":[],"include_speaking_writing":false},
+        "phases":phase_plan(weeks as u32, p.diagnostic_done).iter().map(|p| p.key()).collect::<Vec<_>>()})
+}
+
+pub(crate) fn overview(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    p: &Prof,
+    today: NaiveDate,
+    force: bool,
+) -> Result<Value, ApiError> {
+    let Some(rm) = load(c, u, p.exam)? else {
+        return Ok(json!({"roadmap":null,"defaults":defaults(p, today)}));
+    };
+    let changes = sync(c, lib, u, p, &rm, today, force)?;
+    let rm = load(c, u, p.exam)?.ok_or_else(no_roadmap)?;
+    type WeekRow = (
+        i64,
+        i64,
+        String,
+        String,
+        String,
+        String,
+        String,
+        Option<String>,
+    );
+    let weeks: Vec<WeekRow> = c
+        .prepare_cached("SELECT id,week_index,start_date,end_date,phase,goals_json,status,review_json FROM roadmap_weeks WHERE roadmap_id=?1 ORDER BY week_index")?
+        .query_map([rm.id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?, r.get(7)?)))?
+        .collect::<Result<_, _>>()?;
+    let stats: HashMap<i64, [i64; 7]> = c
+        .prepare_cached("SELECT week_id,COUNT(*),SUM(status='done'),SUM(minutes),SUM(CASE WHEN status='done' THEN minutes ELSE 0 END),SUM(status='missed'),SUM(status='skipped'),COALESCE(SUM(done_source='auto'),0) FROM roadmap_sessions WHERE roadmap_id=?1 GROUP BY week_id")?
+        .query_map([rm.id], |r| Ok((r.get(0)?, [r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?, r.get(7)?])))?
+        .collect::<Result<_, _>>()?;
+    let mut total = [0i64; 7];
+    let mut current = None;
+    let mut out_weeks = Vec::new();
+    let mut phases: Vec<Value> = Vec::new();
+    for (id, index, start, end, phase, goals, status, review) in &weeks {
+        let s = stats.get(id).copied().unwrap_or_default();
+        for (t, v) in total.iter_mut().zip(s) {
+            *t += v;
+        }
+        let (ds, de) = (day(start)?, day(end)?);
+        let is_current = ds <= today && today <= de;
+        if is_current {
+            current = Some(index + 1);
+        }
+        let review: Option<Value> = review.as_deref().map(serde_json::from_str).transpose()?;
+        let goals: Value = serde_json::from_str(goals)?;
+        let goals = if let Some(r) = review.as_ref().filter(|_| status == "done") {
+            r["goals"].clone()
+        } else if ds <= today {
+            json!(with_progress(c, u, rm.exam, &goals, ds, de)?)
+        } else {
+            goals
+        };
+        let ph = Phase::parse(phase).unwrap_or(Phase::Skills);
+        match phases.last_mut() {
+            Some(last) if last["key"] == ph.key() => {
+                last["end_week"] = json!(index + 1);
+                last["end_date"] = json!(end);
+                last["weeks"] = json!(last["weeks"].as_i64().unwrap_or(0) + 1);
+            }
+            _ => phases.push(json!({"key":ph.key(),"name_vi":ph.name_vi(),"note_vi":ph.note_vi(),"start_week":index + 1,"end_week":index + 1,"start_date":start,"end_date":end,"weeks":1})),
+        }
+        out_weeks.push(json!({
+            "id": id, "index": index + 1, "start_date": start, "end_date": end,
+            "phase": ph.key(), "phase_vi": ph.name_vi(), "status": status, "current": is_current,
+            "goals": goals, "review": review,
+            "sessions_total": s[0], "sessions_done": s[1], "minutes_planned": s[2], "minutes_done": s[3],
+        }));
+    }
+    let mut today_list = sessions(
+        c,
+        "s.roadmap_id=?1 AND s.day=?2",
+        params![rm.id, today.to_string()],
+    )?;
+    attach_tasks(c, lib, u, &mut today_list)?;
+    Ok(json!({
+        "roadmap": {
+            "id": rm.id, "exam": rm.exam.as_str(), "start_date": rm.start.to_string(), "exam_date": rm.exam_date.to_string(),
+            "target": rm.target, "weeks_total": weeks.len(), "days_remaining": (rm.exam_date - today).num_days().max(0),
+            "availability": availability_json(&rm.avail), "weights": rm.weights.weights, "weight_adjust": rm.weights.adjust,
+            "version": rm.version, "created_at": rm.created_at, "updated_at": rm.updated_at,
+        },
+        "phases": phases,
+        "weeks": out_weeks,
+        "current_week": current,
+        "today": today_list,
+        "stats": {
+            "sessions_total": total[0], "sessions_done": total[1], "minutes_planned": total[2], "minutes_done": total[3],
+            "sessions_missed": total[4], "sessions_skipped": total[5], "auto_done": total[6], "manual_done": total[1] - total[6],
+            "completion_pct": if total[0] > 0 { (total[1] * 1000 / total[0]) as f64 / 10.0 } else { 0.0 },
+        },
+        "sync": changes,
+        "method_note_vi": METHOD_NOTES,
+    }))
+}
+
+async fn get_roadmap(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+) -> Result<Json<Value>, ApiError> {
+    let mut c = s.db.conn();
+    let tx = c.transaction()?;
+    let p = reports::require_profile(&tx, u)?;
+    let out = overview(&tx, &s.library, u, &p, today(), false)?;
+    tx.commit()?;
+    Ok(Json(out))
+}
+
+async fn create(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+    Json(i): Json<CreateInput>,
+) -> Result<Json<Value>, ApiError> {
+    let mut c = s.db.conn();
+    let tx = c.transaction()?;
+    let p = reports::require_profile(&tx, u)?;
+    let today = today();
+    create_roadmap(&tx, &s.library, u, &p, &i, today)?;
+    let out = overview(&tx, &s.library, u, &p, today, false)?;
+    tx.commit()?;
+    Ok(Json(out))
+}
+
+async fn rebalance(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+) -> Result<Json<Value>, ApiError> {
+    let mut c = s.db.conn();
+    let tx = c.transaction()?;
+    let p = reports::require_profile(&tx, u)?;
+    load(&tx, u, p.exam)?.ok_or_else(no_roadmap)?;
+    let out = overview(&tx, &s.library, u, &p, today(), true)?;
+    tx.commit()?;
+    Ok(Json(out))
+}
+
+#[derive(Deserialize)]
+struct RangeQuery {
+    from: Option<String>,
+    to: Option<String>,
+}
+
+pub(crate) fn calendar_json(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    p: &Prof,
+    from: Option<&str>,
+    to: Option<&str>,
+    today: NaiveDate,
+) -> Result<Value, ApiError> {
+    let from = from.map(parse_input_day).transpose()?.unwrap_or(today);
+    let to = to
+        .map(parse_input_day)
+        .transpose()?
+        .unwrap_or(from + Duration::days(13));
+    if to < from || (to - from).num_days() > 61 {
+        return Err(ApiError::bad_request(
+            "Khoảng ngày from–to tối đa 62 ngày và to ≥ from",
+        ));
+    }
+    let rm = load(c, u, p.exam)?.ok_or_else(no_roadmap)?;
+    sync(c, lib, u, p, &rm, today, false)?;
+    let phases: HashMap<i64, String> = c
+        .prepare_cached("SELECT week_index,phase FROM roadmap_weeks WHERE roadmap_id=?1")?
+        .query_map([rm.id], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<Result<_, _>>()?;
+    let mut by_day: BTreeMap<String, Vec<Value>> = BTreeMap::new();
+    let mut listed = sessions(
+        c,
+        "s.roadmap_id=?1 AND s.day>=?2 AND s.day<=?3",
+        params![rm.id, from.to_string(), to.to_string()],
+    )?;
+    attach_tasks(c, lib, u, &mut listed)?;
+    for s in listed {
+        by_day
+            .entry(s["day"].as_str().unwrap_or("").to_string())
+            .or_default()
+            .push(s);
+    }
+    let out: Vec<Value> = days(from, to)
+        .map(|d| {
+            let list = by_day.remove(&d.to_string()).unwrap_or_default();
+            let planned: i64 = list
+                .iter()
+                .filter(|s| !matches!(s["status"].as_str(), Some("missed" | "skipped")))
+                .map(|s| s["minutes"].as_i64().unwrap_or(0))
+                .sum();
+            let week = rm.week_of(d);
+            let in_plan = d >= rm.start && d < rm.exam_date;
+            let phase = phases.get(&week).filter(|_| in_plan);
+            json!({
+                "date": d.to_string(),
+                "weekday": d.weekday().number_from_monday(),
+                "available_minutes": rm.cap(d),
+                "rest": rm.rest.contains(&d),
+                "is_exam_day": d == rm.exam_date,
+                "planned_minutes": planned,
+                "week_index": in_plan.then_some(week + 1),
+                "phase": phase,
+                "phase_vi": phase.and_then(|p| Phase::parse(p)).map(Phase::name_vi),
+                "sessions": list,
+            })
+        })
+        .collect();
+    Ok(
+        json!({"from":from.to_string(),"to":to.to_string(),"start_date":rm.start.to_string(),"exam_date":rm.exam_date.to_string(),"days":out}),
+    )
+}
+
+async fn calendar(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+    Query(q): Query<RangeQuery>,
+) -> Result<Json<Value>, ApiError> {
+    let mut c = s.db.conn();
+    let tx = c.transaction()?;
+    let p = reports::require_profile(&tx, u)?;
+    let out = calendar_json(
+        &tx,
+        &s.library,
+        u,
+        &p,
+        q.from.as_deref(),
+        q.to.as_deref(),
+        today(),
+    )?;
+    tx.commit()?;
+    Ok(Json(out))
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct PatchInput {
+    pub action: String,
+    pub day: Option<String>,
+}
+
+pub(crate) fn patch_db(
+    c: &Connection,
+    u: i64,
+    id: i64,
+    i: &PatchInput,
+    today: NaiveDate,
+) -> Result<Value, ApiError> {
+    let row: Option<(i64, String, i64)> = c
+        .query_row(
+            "SELECT roadmap_id,status,minutes FROM roadmap_sessions WHERE id=?1 AND user_id=?2",
+            params![id, u],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )
+        .optional()?;
+    let (rm_id, status, minutes) = row.ok_or_else(ApiError::not_found)?;
+    let rm = roadmap_row(c, "id=?1 AND user_id=?2", params![rm_id, u])?
+        .ok_or_else(ApiError::not_found)?;
+    let mut warning = None;
+    match i.action.as_str() {
+        "done" => {
+            c.execute("UPDATE roadmap_sessions SET status='done',done_source='manual',done_at=datetime('now') WHERE id=?1 AND user_id=?2 AND status!='done'", params![id, u])?;
+        }
+        "skip" | "move" if status == "done" => {
+            return Err(ApiError::bad_request(
+                "Buổi đã hoàn thành; hoàn tác (undo) trước",
+            ));
+        }
+        "skip" => {
+            c.execute("UPDATE roadmap_sessions SET status='skipped',done_source=NULL,done_at=NULL WHERE id=?1 AND user_id=?2", params![id, u])?;
+        }
+        "undo" => {
+            c.execute("UPDATE roadmap_sessions SET status=CASE WHEN original_day IS NULL THEN 'planned' ELSE 'moved' END,done_source=NULL,done_at=NULL WHERE id=?1 AND user_id=?2", params![id, u])?;
+        }
+        "move" => {
+            let d = parse_input_day(
+                i.day
+                    .as_deref()
+                    .ok_or_else(|| ApiError::bad_request("Thiếu ngày cần dời tới"))?,
+            )?;
+            if d < today || d < rm.start || d >= rm.exam_date {
+                return Err(ApiError::bad_request(
+                    "Chỉ dời tới ngày từ hôm nay đến trước ngày thi",
+                ));
+            }
+            let week: i64 = c
+                .query_row(
+                    "SELECT id FROM roadmap_weeks WHERE roadmap_id=?1 AND week_index=?2",
+                    params![rm.id, rm.week_of(d)],
+                    |r| r.get(0),
+                )
+                .optional()?
+                .ok_or_else(|| ApiError::bad_request("Ngày nằm ngoài lộ trình"))?;
+            let used: i64 = c.query_row("SELECT COALESCE(SUM(minutes),0) FROM roadmap_sessions WHERE roadmap_id=?1 AND day=?2 AND id!=?3 AND status IN ('planned','moved','done')", params![rm.id, d.to_string(), id], |r| r.get(0))?;
+            let limit = i64::from(rm.cap(d) * OVERLOAD_PCT / 100);
+            if used + minutes > limit {
+                warning = Some(format!(
+                    "Ngày {d} sẽ có {} phút, vượt {}% thời gian rảnh ({} phút).",
+                    used + minutes,
+                    OVERLOAD_PCT,
+                    rm.cap(d)
+                ));
+            }
+            c.execute("UPDATE roadmap_sessions SET status='moved',original_day=COALESCE(original_day,day),day=?1,week_id=?2,done_source=NULL,done_at=NULL WHERE id=?3 AND user_id=?4", params![d.to_string(), week, id, u])?;
+        }
+        _ => {
+            return Err(ApiError::bad_request(
+                "action là done, skip, move hoặc undo",
+            ));
+        }
+    }
+    c.execute("UPDATE roadmaps SET version=version+1,updated_at=datetime('now') WHERE id=?1 AND user_id=?2", params![rm.id, u])?;
+    let session = sessions(c, "s.id=?1 AND s.user_id=?2", params![id, u])?
+        .pop()
+        .ok_or_else(ApiError::not_found)?;
+    Ok(json!({"session":session,"warning_vi":warning}))
+}
+
+async fn patch_session(
+    State(s): State<AppState>,
+    CurrentUser(u): CurrentUser,
+    Path(id): Path<i64>,
+    Json(i): Json<PatchInput>,
+) -> Result<Json<Value>, ApiError> {
+    let mut c = s.db.conn();
+    let tx = c.transaction()?;
+    let mut out = patch_db(&tx, u, id, &i, today())?;
+    attach_tasks(
+        &tx,
+        &s.library,
+        u,
+        std::slice::from_mut(&mut out["session"]),
+    )?;
+    tx.commit()?;
+    Ok(Json(out))
+}
+
+/// RFC 5545 TEXT escaping.
+pub(crate) fn ics_escape(s: &str) -> String {
+    let mut o = String::with_capacity(s.len());
+    for ch in s.chars() {
+        match ch {
+            '\\' => o.push_str("\\\\"),
+            ';' => o.push_str("\\;"),
+            ',' => o.push_str("\\,"),
+            '\n' => o.push_str("\\n"),
+            '\r' => {}
+            c => o.push(c),
+        }
+    }
+    o
+}
+
+/// Folds a content line at 75 octets without splitting a UTF-8 character.
+pub(crate) fn ics_fold(line: &str) -> String {
+    let mut out = String::with_capacity(line.len() + line.len() / 70 * 3);
+    let mut len = 0;
+    for ch in line.chars() {
+        let n = ch.len_utf8();
+        if len + n > 75 {
+            out.push_str("\r\n ");
+            len = 1;
+        }
+        out.push(ch);
+        len += n;
+    }
+    out
+}
+
+pub(crate) struct IcsEvent {
+    pub uid: String,
+    pub start: NaiveDateTime,
+    pub end: NaiveDateTime,
+    pub all_day: bool,
+    pub summary: String,
+    pub description: String,
+}
+
+pub(crate) fn build_ics(
+    name: &str,
+    events: &[IcsEvent],
+    stamp: NaiveDateTime,
+    sequence: i64,
+) -> String {
+    let mut lines = vec![
+        "BEGIN:VCALENDAR".to_string(),
+        "VERSION:2.0".into(),
+        "PRODID:-//Exam English//Roadmap//VI".into(),
+        "CALSCALE:GREGORIAN".into(),
+        "METHOD:PUBLISH".into(),
+        format!("X-WR-CALNAME:{}", ics_escape(name)),
+    ];
+    let stamp = stamp.format("%Y%m%dT%H%M%SZ");
+    for e in events {
+        lines.push("BEGIN:VEVENT".into());
+        lines.push(format!("UID:{}", e.uid));
+        lines.push(format!("DTSTAMP:{stamp}"));
+        lines.push(format!("SEQUENCE:{sequence}"));
+        if e.all_day {
+            lines.push(format!("DTSTART;VALUE=DATE:{}", e.start.format("%Y%m%d")));
+            lines.push(format!("DTEND;VALUE=DATE:{}", e.end.format("%Y%m%d")));
+        } else {
+            // Floating local time: the learner's calendar shows the hour they chose.
+            lines.push(format!("DTSTART:{}", e.start.format("%Y%m%dT%H%M%S")));
+            lines.push(format!("DTEND:{}", e.end.format("%Y%m%dT%H%M%S")));
+        }
+        lines.push(format!("SUMMARY:{}", ics_escape(&e.summary)));
+        lines.push(format!("DESCRIPTION:{}", ics_escape(&e.description)));
+        lines.push("END:VEVENT".into());
+    }
+    lines.push("END:VCALENDAR".into());
+    let mut out = String::new();
+    for l in lines {
+        out.push_str(&ics_fold(&l));
+        out.push_str("\r\n");
+    }
+    out
+}
+
+pub(crate) fn ics_body(c: &Connection, u: i64, rm: &Roadmap) -> Result<String, ApiError> {
+    let start = NaiveTime::parse_from_str(&rm.avail.start_time, "%H:%M")
+        .unwrap_or_else(|_| NaiveTime::from_hms_opt(19, 0, 0).unwrap_or_default());
+    let list = sessions(
+        c,
+        "s.roadmap_id=?1 AND s.user_id=?2 AND s.status IN ('planned','moved','done')",
+        params![rm.id, u],
+    )?;
+    let mut events = Vec::new();
+    let mut cursor: Option<(String, NaiveDateTime)> = None;
+    for s in &list {
+        let d = day(s["day"].as_str().unwrap_or(""))?;
+        let begin = match &cursor {
+            Some((prev, t)) if prev == s["day"].as_str().unwrap_or("") => *t,
+            _ => d.and_time(start),
+        };
+        let end = begin + Duration::minutes(s["minutes"].as_i64().unwrap_or(30));
+        cursor = Some((d.to_string(), end));
+        let page = s["action"]["page"].as_str().unwrap_or("dashboard");
+        events.push(IcsEvent {
+            uid: format!("roadmap-{}-session-{}@exam-english", rm.id, s["id"]),
+            start: begin,
+            end,
+            all_day: false,
+            summary: format!(
+                "{} ({} phút)",
+                s["title"].as_str().unwrap_or(""),
+                s["minutes"]
+            ),
+            description: format!(
+                "{} – {}\nGiai đoạn: {}\nMở trong ứng dụng: trang {page}\nTrạng thái: {}",
+                s["skill_vi"].as_str().unwrap_or(""),
+                s["activity_vi"].as_str().unwrap_or(""),
+                s["phase_vi"].as_str().unwrap_or(""),
+                s["status"].as_str().unwrap_or("")
+            ),
+        });
+    }
+    let exam_day = rm.exam_date.and_time(NaiveTime::MIN);
+    events.push(IcsEvent {
+        uid: format!("roadmap-{}-exam@exam-english", rm.id),
+        start: exam_day,
+        end: exam_day + Duration::days(1),
+        all_day: true,
+        summary: format!("Ngày thi {}", rm.exam.as_str().to_uppercase()),
+        description: format!("Mục tiêu: {}", rm.target),
+    });
+    Ok(build_ics(
+        &format!("Lộ trình {}", rm.exam.as_str().to_uppercase()),
+        &events,
+        chrono::Utc::now().naive_utc(),
+        rm.version,
+    ))
+}
+
+async fn ics(State(s): State<AppState>, CurrentUser(u): CurrentUser) -> Result<Response, ApiError> {
+    let mut c = s.db.conn();
+    let tx = c.transaction()?;
+    let p = reports::require_profile(&tx, u)?;
+    let rm = load(&tx, u, p.exam)?.ok_or_else(no_roadmap)?;
+    sync(&tx, &s.library, u, &p, &rm, today(), false)?;
+    let body = ics_body(&tx, u, &rm)?;
+    tx.commit()?;
+    Ok((
+        [
+            (
+                header::CONTENT_TYPE,
+                "text/calendar; charset=utf-8".to_string(),
+            ),
+            (
+                header::CONTENT_DISPOSITION,
+                format!("attachment; filename=\"lo-trinh-{}.ics\"", rm.exam.as_str()),
+            ),
+        ],
+        body,
+    )
+        .into_response())
+}
+
+/// Today's roadmap sessions for the dashboard plan; `None` without a roadmap for the current exam.
+pub(crate) fn plan_today(c: &Connection, lib: &Library, u: i64) -> Result<Option<Value>, ApiError> {
+    let Some(p) = reports::load_profile(c, u)? else {
+        return Ok(None);
+    };
+    let Some(rm) = load(c, u, p.exam)? else {
+        return Ok(None);
+    };
+    let today = today();
+    if today < rm.start || today >= rm.exam_date {
+        return Ok(None);
+    }
+    sync(c, lib, u, &p, &rm, today, false)?;
+    let list = sessions(
+        c,
+        "s.roadmap_id=?1 AND s.day=?2",
+        params![rm.id, today.to_string()],
+    )?;
+    let phase: Option<String> = c
+        .query_row(
+            "SELECT phase FROM roadmap_weeks WHERE roadmap_id=?1 AND week_index=?2",
+            params![rm.id, rm.week_of(today)],
+            |r| r.get(0),
+        )
+        .optional()?;
+    let main = list
+        .iter()
+        .find(|s| {
+            s["priority"] == 2 && reports::MAIN_SKILLS.contains(&s["skill"].as_str().unwrap_or(""))
+        })
+        .and_then(|s| s["skill"].as_str())
+        .map(str::to_string);
+    Ok(Some(json!({
+        "roadmap_id": rm.id,
+        "week_index": rm.week_of(today) + 1,
+        "phase": phase,
+        "phase_vi": phase.as_deref().and_then(Phase::parse).map(Phase::name_vi),
+        "main_skill": main,
+        "sessions": list,
+    })))
+}
+
+type WeekGoals = (i64, String, String, String, String);
+
+/// Roadmap goals around a report week (for the weekly report), without changing the roadmap.
+pub(crate) fn weekly_context(
+    c: &Connection,
+    u: i64,
+    p: &Prof,
+    monday: NaiveDate,
+    sunday: NaiveDate,
+) -> Result<Value, ApiError> {
+    let Some(rm) = load(c, u, p.exam)? else {
+        return Ok(json!({}));
+    };
+    let today = today();
+    let week_rows = |from: NaiveDate, to: NaiveDate| -> Result<Vec<WeekGoals>, ApiError> {
+        Ok(c.prepare_cached("SELECT week_index,start_date,end_date,phase,goals_json FROM roadmap_weeks WHERE roadmap_id=?1 AND start_date<=?3 AND end_date>=?2 ORDER BY week_index")?
+            .query_map(params![rm.id, from.to_string(), to.to_string()], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)))?
+            .collect::<Result<_, _>>()?)
+    };
+    let mut this = Vec::new();
+    for (index, start, end, phase, goals) in week_rows(monday, sunday)? {
+        let (ds, de) = (day(&start)?, day(&end)?);
+        let goals: Value = serde_json::from_str(&goals)?;
+        let goals = if ds <= today {
+            json!(with_progress(c, u, rm.exam, &goals, ds, de)?)
+        } else {
+            goals
+        };
+        this.push(json!({"index":index + 1,"start_date":start,"end_date":end,"phase":phase,"phase_vi":Phase::parse(&phase).map(Phase::name_vi),"goals":goals}));
+    }
+    let (total, done): (i64, i64) = c.query_row(
+        "SELECT COUNT(*),COALESCE(SUM(status='done'),0) FROM roadmap_sessions WHERE roadmap_id=?1 AND day>=?2 AND day<=?3 AND status!='skipped'",
+        params![rm.id, monday.to_string(), sunday.to_string()],
+        |r| Ok((r.get(0)?, r.get(1)?)),
+    )?;
+    let next_monday = monday + Duration::days(7);
+    let next = week_rows(next_monday, next_monday)?.into_iter().next().map(|(index, start, end, phase, goals)| {
+        json!({"source":"roadmap","index":index + 1,"start_date":start,"end_date":end,"phase":phase,"phase_vi":Phase::parse(&phase).map(Phase::name_vi),
+            "goals":serde_json::from_str::<Value>(&goals).unwrap_or(Value::Null)})
+    });
+    Ok(json!({
+        "this_week": {"weeks": this, "sessions_total": total, "sessions_done": done,
+            "completion_pct": if total > 0 { (done * 1000 / total) as f64 / 10.0 } else { 0.0 }},
+        "next_week": next,
+    }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::reports::tests::{fixture_library, user};
+
+    fn d(s: &str) -> NaiveDate {
+        NaiveDate::parse_from_str(s, "%Y-%m-%d").unwrap()
+    }
+
+    #[test]
+    fn phases_scale_with_total_weeks() {
+        use Phase::*;
+        assert_eq!(phase_plan(1, false), vec![Timed]);
+        assert_eq!(phase_plan(4, false), vec![Diagnostic, Skills, Timed, Taper]);
+        assert_eq!(phase_plan(4, true), vec![Skills, Skills, Timed, Taper]);
+        let p12 = phase_plan(12, false);
+        assert_eq!(p12.len(), 12);
+        assert_eq!(p12[0], Diagnostic);
+        let n = |p: &[Phase], x: Phase| p.iter().filter(|y| **y == x).count();
+        assert_eq!(
+            (n(&p12, Foundation), n(&p12, Skills), n(&p12, Timed)),
+            (3, 4, 3)
+        );
+        let p26 = phase_plan(26, false);
+        assert_eq!(p26.len(), 26);
+        assert_eq!(
+            (n(&p26, Foundation), n(&p26, Skills), n(&p26, Timed)),
+            (7, 10, 7)
+        );
+        assert_eq!(*p26.last().unwrap(), Taper);
+        for w in 1..=52 {
+            let p = phase_plan(w, false);
+            assert_eq!(p.len(), w as usize, "{w}");
+            // Phases never go backwards.
+            assert!(
+                p.windows(2).all(|x| PHASES.iter().position(|y| *y == x[0])
+                    <= PHASES.iter().position(|y| *y == x[1])),
+                "{w}"
+            );
+        }
+    }
+
+    fn plan(exam: Exam, weeks: u32, weights: &[(&str, f64)]) -> Plan {
+        let start = d("2027-01-04");
+        Plan {
+            exam,
+            target: if exam == Exam::Toeic { 800.0 } else { 7.0 },
+            start,
+            exam_date: start + Duration::days(7 * i64::from(weeks)),
+            days: [60, 60, 60, 60, 60, 100, 0],
+            rest: HashSet::new(),
+            phases: phase_plan(weeks, true),
+            weights: weights.iter().map(|(k, v)| (k.to_string(), *v)).collect(),
+            diagnostic_done: true,
+            sections: HashMap::new(),
+            sw: false,
+        }
+    }
+
+    #[test]
+    fn weak_skills_get_more_main_sessions_and_days_fit_availability() {
+        let p = plan(Exam::Toeic, 4, &[("listening", 4.0), ("reading", 0.6)]);
+        let gens = generate(&p, p.start, &HashSet::new());
+        let main = |s: &str| {
+            gens.iter()
+                .filter(|g| g.priority == 2 && g.skill == s)
+                .count()
+        };
+        assert!(
+            main("listening") > 3 * main("reading"),
+            "{} vs {}",
+            main("listening"),
+            main("reading")
+        );
+        assert!(main("reading") > 0);
+        assert!(gens.iter().all(|g| g.day.weekday() != chrono::Weekday::Sun));
+        let mut per_day: HashMap<NaiveDate, u32> = HashMap::new();
+        for g in &gens {
+            *per_day.entry(g.day).or_default() += g.minutes;
+        }
+        for (day, m) in per_day {
+            assert!(m <= p.cap(day) * OVERLOAD_PCT / 100, "{day}: {m}");
+        }
+        // Weeks 2 and 4 carry a general mock: full when the day fits 120 minutes, mini otherwise.
+        assert_eq!(
+            gens.iter()
+                .filter(|g| g.skill == "general" && g.activity.starts_with("mock"))
+                .count(),
+            2
+        );
+        assert_eq!(gens.iter().filter(|g| g.activity == "mock_full").count(), 1);
+        assert!(
+            gens.iter()
+                .filter(|g| g.activity.starts_with("mock") && g.skill == "general")
+                .all(|g| (p.exam_date - g.day).num_days() >= 3)
+        );
+        // The last two days before the exam are light.
+        let taper: u32 = gens
+            .iter()
+            .filter(|g| (p.exam_date - g.day).num_days() <= 2)
+            .map(|g| g.minutes)
+            .sum();
+        assert!(taper <= 60, "{taper}");
+        let goals = goals_for(
+            p.exam,
+            p.target,
+            Phase::Skills,
+            gens.iter()
+                .filter(|g| g.week == 1)
+                .map(|g| (g.skill, g.activity, g.minutes)),
+        );
+        assert!(goals.iter().any(|g| g["kind"] == "practice"
+            && g["skill"] == "listening"
+            && g["min_accuracy"] == 70));
+        assert!(
+            goals
+                .iter()
+                .any(|g| g["kind"] == "reviews" && g["count"].as_i64().unwrap() >= 100)
+        );
+        let ielts = plan(Exam::Ielts, 12, &[("writing", 3.0)]);
+        let gens = generate(&ielts, ielts.start, &HashSet::new());
+        let count = |s: &str| {
+            gens.iter()
+                .filter(|g| g.priority == 2 && g.skill == s)
+                .count()
+        };
+        assert!(count("writing") > count("speaking"));
+        let interleaved = gens.iter().filter(|g| g.priority == 2).collect::<Vec<_>>();
+        assert!(
+            interleaved
+                .windows(3)
+                .all(|w| !(w[0].skill == w[1].skill && w[1].skill == w[2].skill))
+        );
+        let weights = compute_weights(
+            Exam::Ielts,
+            &[reports::SkillStatus {
+                skill: "writing",
+                current: Some(5.0),
+                source: "heuristic_band",
+                samples: 3,
+                target: Some(7.0),
+                gap: Some(2.0),
+                gap_norm: Some(2.0),
+                accuracy: None,
+            }],
+            &BTreeMap::new(),
+        );
+        assert_eq!(weights["writing"], 4.0);
+        assert_eq!(weights["reading"], 1.0);
+    }
+
+    #[test]
+    fn missed_sessions_move_within_overload_limit_and_drop_low_priority() {
+        let today = d("2027-01-04");
+        let cap = |_d: NaiveDate| 60;
+        let slot = |id, day: NaiveDate, minutes, priority| Slot {
+            id,
+            day,
+            minutes,
+            priority,
+        };
+        let planned = vec![
+            slot(10, today, 40, 2),
+            slot(11, today, 20, 1),
+            slot(12, today + Duration::days(1), 60, 2),
+        ];
+        let yesterday = today - Duration::days(1);
+        let missed = vec![
+            slot(1, yesterday, 15, 2),
+            slot(2, yesterday, 20, 1),
+            slot(3, yesterday, 60, 3),
+        ];
+        let out = reschedule(&missed, &planned, cap, today, today + Duration::days(1));
+        // The mock (priority 3) displaces the low-priority planned session; 60×130% = 78 minutes/day.
+        assert_eq!(out.moves[0], (3, today));
+        assert!(out.bumped.contains(&11) && out.bumped.contains(&10));
+        // 60 + 15 still fits in 78 minutes; the low-priority one has no room and is dropped.
+        assert_eq!(out.moves[1], (1, today));
+        assert_eq!(out.dropped, vec![2]);
+        // Plenty of room: everything moves to the first day.
+        let out = reschedule(&missed[..1], &[], cap, today, today + Duration::days(6));
+        assert_eq!(
+            out,
+            Outcome {
+                moves: vec![(1, today)],
+                dropped: vec![],
+                bumped: vec![]
+            }
+        );
+        // Nothing beyond the exam.
+        let out = reschedule(&missed[..1], &[], cap, today, today - Duration::days(1));
+        assert_eq!(out.dropped, vec![1]);
+    }
+
+    #[test]
+    fn ics_escapes_folds_and_uses_crlf() {
+        let start = d("2027-01-04").and_hms_opt(19, 0, 0).unwrap();
+        let long =
+            "Luyện nghe Part 3 – hội thoại; dự đoán, trả lời\\đối chiếu transcript ".repeat(4);
+        let body = build_ics(
+            "Lộ trình, TOEIC",
+            &[IcsEvent {
+                uid: "roadmap-1-session-2@exam-english".into(),
+                start,
+                end: start + Duration::minutes(45),
+                all_day: false,
+                summary: "Nghe; Part 3, drill".into(),
+                description: format!("{long}\ndòng 2"),
+            }],
+            start,
+            3,
+        );
+        assert!(body.ends_with("END:VCALENDAR\r\n"));
+        assert!(!body.replace("\r\n", "").contains('\n'), "bare LF");
+        assert!(body.split("\r\n").all(|l| l.len() <= 75));
+        assert!(body.contains("SUMMARY:Nghe\\; Part 3\\, drill\r\n"));
+        assert!(body.contains("X-WR-CALNAME:Lộ trình\\, TOEIC"));
+        assert!(body.contains("DTSTART:20270104T190000\r\nDTEND:20270104T194500"));
+        assert!(body.contains("SEQUENCE:3"));
+        let unfolded = body.replace("\r\n ", "");
+        let desc = unfolded
+            .lines()
+            .find(|l| l.starts_with("DESCRIPTION:"))
+            .unwrap();
+        assert_eq!(
+            desc,
+            format!(
+                "DESCRIPTION:{}\\ndòng 2",
+                long.replace('\\', "\\\\")
+                    .replace(';', "\\;")
+                    .replace(',', "\\,")
+            )
+        );
+        assert!(body.split("\r\n").filter(|l| l.starts_with(' ')).count() >= 3);
+    }
+
+    #[test]
+    fn roadmap_is_private_auto_completes_and_feeds_plan() {
+        let db = crate::db::Db::open_in_memory().unwrap();
+        let lib = fixture_library();
+        let mut conn = db.conn();
+        let c = conn.transaction().unwrap();
+        let a = user(&c, "a", "toeic", 800.0);
+        let b = user(&c, "b", "toeic", 800.0);
+        c.execute(
+            "UPDATE profiles SET diagnostic_done=1 WHERE user_id=?1",
+            [a],
+        )
+        .unwrap();
+        let today = today();
+        let p = reports::require_profile(&c, a).unwrap();
+        let bad = |i: CreateInput| create_roadmap(&c, &lib, a, &p, &i, today).unwrap_err().0;
+        assert_eq!(
+            bad(CreateInput {
+                weeks: Some(53),
+                ..Default::default()
+            }),
+            StatusCode::BAD_REQUEST
+        );
+        assert_eq!(
+            bad(CreateInput {
+                exam_date: Some(today.to_string()),
+                ..Default::default()
+            }),
+            StatusCode::BAD_REQUEST
+        );
+        assert_eq!(
+            bad(CreateInput {
+                availability: Some([("mon".to_string(), 5)].into()),
+                ..Default::default()
+            }),
+            StatusCode::BAD_REQUEST
+        );
+        assert_eq!(
+            bad(CreateInput {
+                availability: Some([("mon".to_string(), 0)].into()),
+                ..Default::default()
+            }),
+            StatusCode::BAD_REQUEST
+        );
+        assert_eq!(
+            bad(CreateInput {
+                start_time: Some("25:00".into()),
+                ..Default::default()
+            }),
+            StatusCode::BAD_REQUEST
+        );
+        let input = CreateInput {
+            weeks: Some(12),
+            availability: Some(WEEKDAYS.iter().map(|d| (d.to_string(), 60)).collect()),
+            ..Default::default()
+        };
+        create_roadmap(&c, &lib, a, &p, &input, today).unwrap();
+        let o = overview(&c, &lib, a, &p, today, false).unwrap();
+        assert_eq!(o["roadmap"]["weeks_total"], 12);
+        assert_eq!(o["phases"][0]["key"], "foundation");
+        assert_eq!(o["weeks"][0]["status"], "active");
+        let main = o["today"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|s| s["priority"] == 2)
+            .unwrap()
+            .clone();
+        assert_eq!(main["skill"], "listening");
+        assert_eq!(main["activity"], "adaptive");
+        assert_eq!(main["status"], "planned");
+        c.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,started_at,finished_at,total,correct) VALUES(?1,'practice','toeic','listening','part2',datetime('now'),datetime('now'),5,4)", [a]).unwrap();
+        let cal = calendar_json(&c, &lib, a, &p, None, None, today).unwrap();
+        let s = cal["days"][0]["sessions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|s| s["id"] == main["id"])
+            .unwrap()
+            .clone();
+        assert_eq!(
+            (s["status"].as_str(), s["done_source"].as_str()),
+            (Some("done"), Some("auto"))
+        );
+        // The same attempt cannot complete a second session.
+        assert_eq!(
+            cal["days"][0]["sessions"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|s| s["status"] == "done")
+                .count(),
+            1
+        );
+        assert!(
+            calendar_json(
+                &c,
+                &lib,
+                a,
+                &p,
+                Some(&today.to_string()),
+                Some(&(today + Duration::days(62)).to_string()),
+                today
+            )
+            .is_err()
+        );
+        let other = reports::require_profile(&c, b).unwrap();
+        assert!(overview(&c, &lib, b, &other, today, false).unwrap()["roadmap"].is_null());
+        let id = main["id"].as_i64().unwrap();
+        let patch = |u, action: &str, day: Option<String>| {
+            patch_db(
+                &c,
+                u,
+                id,
+                &PatchInput {
+                    action: action.into(),
+                    day,
+                },
+                today,
+            )
+        };
+        assert_eq!(patch(b, "done", None).unwrap_err().0, StatusCode::NOT_FOUND);
+        assert_eq!(
+            patch(a, "move", Some((today + Duration::days(1)).to_string()))
+                .unwrap_err()
+                .0,
+            StatusCode::BAD_REQUEST
+        );
+        patch(a, "undo", None).unwrap();
+        let moved = patch(a, "move", Some((today + Duration::days(1)).to_string())).unwrap();
+        assert_eq!(moved["session"]["status"], "moved");
+        assert_eq!(moved["session"]["original_day"], today.to_string());
+        assert!(moved["warning_vi"].is_string());
+        assert_eq!(
+            patch(a, "move", Some((today - Duration::days(1)).to_string()))
+                .unwrap_err()
+                .0,
+            StatusCode::BAD_REQUEST
+        );
+        assert_eq!(
+            patch(a, "done", None).unwrap()["session"]["done_source"],
+            "manual"
+        );
+        assert_eq!(
+            patch(a, "fly", None).unwrap_err().0,
+            StatusCode::BAD_REQUEST
+        );
+        let plan = plan_today(&c, &lib, a).unwrap().unwrap();
+        assert_eq!(plan["phase"], "foundation");
+        assert!(plan_today(&c, &lib, b).unwrap().is_none());
+        let rm = load(&c, a, Exam::Toeic).unwrap().unwrap();
+        let body = ics_body(&c, a, &rm).unwrap();
+        assert!(body.contains(&format!("UID:roadmap-{}-session-", rm.id)));
+        assert!(body.contains("DTSTART;VALUE=DATE:"));
+        let rebalanced = overview(&c, &lib, a, &p, today, true).unwrap();
+        assert_eq!(rebalanced["sync"]["regenerated"], true);
+        assert!(
+            rebalanced["roadmap"]["version"].as_i64().unwrap()
+                > o["roadmap"]["version"].as_i64().unwrap()
+        );
+        // Recreating replaces the old plan; user deletion cascades.
+        create_roadmap(
+            &c,
+            &lib,
+            a,
+            &p,
+            &CreateInput {
+                weeks: Some(4),
+                ..Default::default()
+            },
+            today,
+        )
+        .unwrap();
+        assert_eq!(
+            c.query_row("SELECT COUNT(*) FROM roadmaps WHERE user_id=?1", [a], |r| r
+                .get::<_, i64>(0))
+                .unwrap(),
+            1
+        );
+        c.execute("DELETE FROM users WHERE id=?1", [a]).unwrap();
+        assert_eq!(
+            c.query_row("SELECT COUNT(*) FROM roadmap_sessions", [], |r| r
+                .get::<_, i64>(0))
+                .unwrap(),
+            0
+        );
+    }
+
+    #[test]
+    fn past_sessions_are_moved_and_weeks_reviewed() {
+        let db = crate::db::Db::open_in_memory().unwrap();
+        let lib = fixture_library();
+        let mut conn = db.conn();
+        let c = conn.transaction().unwrap();
+        let a = user(&c, "a", "toeic", 800.0);
+        let p = reports::require_profile(&c, a).unwrap();
+        let start = today() - Duration::days(9);
+        create_roadmap(
+            &c,
+            &lib,
+            a,
+            &p,
+            &CreateInput {
+                weeks: Some(6),
+                ..Default::default()
+            },
+            start,
+        )
+        .unwrap();
+        let rm = load(&c, a, Exam::Toeic).unwrap().unwrap();
+        let changes = sync(&c, &lib, a, &p, &rm, today(), false).unwrap();
+        assert_eq!(changes["weeks_reviewed"], true);
+        let review: String = c
+            .query_row(
+                "SELECT review_json FROM roadmap_weeks WHERE roadmap_id=?1 AND week_index=0",
+                [rm.id],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert!(review.contains("needs_more"));
+        let stale: i64 = c.query_row("SELECT COUNT(*) FROM roadmap_sessions WHERE roadmap_id=?1 AND status IN ('planned','moved') AND day<?2", params![rm.id, today().to_string()], |r| r.get(0)).unwrap();
+        assert_eq!(stale, 0);
+        let moved: i64 = c
+            .query_row(
+                "SELECT COUNT(*) FROM roadmap_sessions WHERE roadmap_id=?1 AND status='moved'",
+                [rm.id],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert!(moved > 0);
+        let over: i64 = c.query_row("SELECT COUNT(*) FROM (SELECT day,SUM(minutes) m FROM roadmap_sessions WHERE roadmap_id=?1 AND status IN ('planned','moved') GROUP BY day HAVING m>?2)", params![rm.id, p.daily_minutes * 13 / 10], |r| r.get(0)).unwrap();
+        assert_eq!(over, 0);
+    }
+
+    #[test]
+    fn toeic_speaking_writing_is_opt_in_and_separate_from_lr() {
+        let mut p = plan(Exam::Toeic, 6, &[("listening", 2.0), ("reading", 2.0)]);
+        let count = |gens: &[Gen], s: &str| {
+            gens.iter()
+                .filter(|g| g.skill == s && g.priority == 2)
+                .count()
+        };
+        let off = generate(&p, p.start, &HashSet::new());
+        assert_eq!(count(&off, "writing") + count(&off, "speaking"), 0);
+        p.sw = true;
+        let on = generate(&p, p.start, &HashSet::new());
+        let (w, s_, l) = (
+            count(&on, "writing"),
+            count(&on, "speaking"),
+            count(&on, "listening"),
+        );
+        assert!(w > 0 && s_ > 0 && l > w, "{w} {s_} {l}");
+        assert!(
+            on.iter().any(|g| g.activity == "writing_task"
+                && g.payload["action"]["params"]["exam"] == "toeic")
+        );
+        let goals = goals_for(
+            Exam::Toeic,
+            800.0,
+            Phase::Skills,
+            [("writing", "writing_task", 30)],
+        );
+        assert!(
+            goals[0]["label_vi"]
+                .as_str()
+                .unwrap()
+                .contains("không tính vào điểm L&R")
+        );
+    }
+
+    #[test]
+    fn speaking_writing_flag_is_stored_and_ielts_ignores_it() {
+        let db = crate::db::Db::open_in_memory().unwrap();
+        let lib = fixture_library();
+        let mut conn = db.conn();
+        let c = conn.transaction().unwrap();
+        let (a, b) = (user(&c, "a", "toeic", 800.0), user(&c, "b", "ielts", 7.0));
+        let input = CreateInput {
+            weeks: Some(6),
+            include_speaking_writing: Some(true),
+            ..Default::default()
+        };
+        let pa = reports::require_profile(&c, a).unwrap();
+        create_roadmap(&c, &lib, a, &pa, &input, today()).unwrap();
+        assert!(
+            load(&c, a, Exam::Toeic)
+                .unwrap()
+                .unwrap()
+                .avail
+                .include_speaking_writing
+        );
+        let n: i64 = c.query_row("SELECT COUNT(*) FROM roadmap_sessions WHERE user_id=?1 AND activity IN ('writing_task','speaking_task')", [a], |r| r.get(0)).unwrap();
+        assert!(n > 0);
+        let pb = reports::require_profile(&c, b).unwrap();
+        create_roadmap(&c, &lib, b, &pb, &input, today()).unwrap();
+        assert!(
+            !load(&c, b, Exam::Ielts)
+                .unwrap()
+                .unwrap()
+                .avail
+                .include_speaking_writing
+        );
+    }
+}

@@ -245,7 +245,8 @@
           "type": "gap",
           "prompt": "Room type: ____",
           "answer": [
-            "quiet"
+            "quiet",
+            "quiet room"
           ],
           "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
           "explanation_vi": "Đáp án: quiet. That chỉ quiet room trong câu trước, vì người gọi cần học buổi tối.",
@@ -288,7 +289,9 @@
           "answer": [
             "42",
             "forty-two",
-            "forty two"
+            "forty two",
+            "bus 42",
+            "bus forty-two"
           ],
           "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
           "explanation_vi": "Đáp án: 42. Bus 14 đi trung tâm thể thao, không đến trường.",
@@ -342,27 +345,21 @@
           "text": "Welcome to Greystone Nature Reserve. Before we set off, I will explain the facilities and a few rules that keep both visitors and wildlife safe. The reserve began as farmland, and the old stone barn you passed at the entrance is now our education center. The visitor center is the newer wooden building beyond it."
         },
         {
-          "speaker": "Guide",
+          "speaker": "Ranger",
           "voice": "en-GB",
-          "gender": "male",
+          "gender": "female",
           "text": "The site is open through most of the year, but the character of each visit changes with the seasons. Spring brings flowers along the lower path, while in late summer the open grassland is usually drier underfoot. Before choosing a route, think about your walking pace and the weather. You can return by the same path if you become tired; there is no need to complete a full circuit."
         },
         {
           "speaker": "Ranger",
           "voice": "en-GB",
           "gender": "female",
-          "text": "The wetland is especially important for migrating birds. A new bird hide will open in October, after the nesting season. We had originally hoped to finish it in August, but construction would have disturbed the birds. In the meantime, the older hide beside the reeds remains open."
+          "text": "There are three marked routes. The short woodland loop takes about forty minutes. The lake path takes roughly an hour. The ridge route is steeper, and we recommend it only to experienced walkers wearing sturdy shoes. If you are visiting with young children, the woodland loop is easiest."
         },
         {
           "speaker": "Ranger",
           "voice": "en-GB",
           "gender": "female",
-          "text": "There are three marked routes. The short woodland loop takes about forty minutes. The lake path is 3.6 kilometers long and takes roughly an hour. The ridge route is steeper, and we recommend it only to experienced walkers wearing sturdy shoes. If you are visiting with young children, the woodland loop is easiest."
-        },
-        {
-          "speaker": "Guide",
-          "voice": "en-GB",
-          "gender": "male",
           "text": "All three routes have coloured signs at junctions. If you follow the shorter one, look for the green markers. The longer path crosses an exposed stretch beside the water, where wind can feel stronger than it does here at the visitor centre. The ridge path offers wide views, but its uneven stones can be slippery after rain. We keep a daily notice of path conditions near the entrance."
         },
         {
@@ -375,12 +372,18 @@
           "speaker": "Ranger",
           "voice": "en-GB",
           "gender": "female",
+          "text": "The wetland is especially important for migrating birds. A new bird hide will open in October, after the nesting season. We had originally hoped to finish it in August, but construction would have disturbed the birds. In the meantime, the older hide beside the reeds remains open. By the way, the lake path is 3.6 kilometers long, so allow plenty of time if you plan to walk all of it."
+        },
+        {
+          "speaker": "Ranger",
+          "voice": "en-GB",
+          "gender": "female",
           "text": "If you would like a closer view of the birds, you can borrow binoculars at the information desk. There is no hire charge; just leave a photo ID while you use them. Please return them before the visitor center closes at five. The old boardwalk across the marsh became slippery in winter. Its replacement uses recycled plastic, which is more durable than untreated timber and does not require chemical coating. Work should finish in September."
         },
         {
-          "speaker": "Guide",
+          "speaker": "Ranger",
           "voice": "en-GB",
-          "gender": "male",
+          "gender": "female",
           "text": "Please watch birds from a distance and speak quietly near the reed beds. Some species feed along the waterline and may leave if a group approaches too quickly. Photography is welcome, but drones are not allowed because their noise disturbs wildlife. Volunteers lead short family activities on selected weekends; ask at the desk if you would like a timetable. These activities are separate from the guided walks mentioned later."
         },
         {
@@ -544,25 +547,27 @@
       "audio_script": [
         {
           "speaker": "Tutor",
-          "voice": "en-GB",
-          "text": "So, Maya and Ben, tell me how your urban heat project has changed since our last meeting."
+          "voice": "en-AU",
+          "text": "So, Maya and Ben, tell me how your urban heat project has changed since our last meeting.",
+          "gender": "female"
         },
         {
           "speaker": "Maya",
           "voice": "en-GB",
           "gender": "female",
-          "text": "Initially we planned to compare two city parks, but both have almost the same tree cover. We would learn more by comparing streets with trees against streets without them."
+          "text": "Initially we planned to compare two city parks, but both have almost the same tree cover. So we decided to study streets instead."
         },
         {
           "speaker": "Ben",
           "voice": "en-GB",
           "gender": "male",
-          "text": "We have selected four residential streets, two of each type. We also considered the shopping district, but traffic there would make comparisons difficult."
+          "text": "We have selected four residential streets, two with trees and two without. We also considered the shopping district, but traffic there would make comparisons difficult."
         },
         {
           "speaker": "Tutor",
-          "voice": "en-GB",
-          "text": "That comparison gives you a clearer question. Are the chosen streets otherwise similar enough for the differences to be meaningful? A shaded lane with almost no buildings would not be a fair match for a narrow street surrounded by tall blocks."
+          "voice": "en-AU",
+          "text": "That gives you a clearer question. Are the chosen streets otherwise similar enough for the differences to be meaningful? A shaded lane with almost no buildings would not be a fair match for a narrow street surrounded by tall blocks.",
+          "gender": "female"
         },
         {
           "speaker": "Maya",
@@ -572,8 +577,9 @@
         },
         {
           "speaker": "Tutor",
-          "voice": "en-GB",
-          "text": "That is sensible. What are you measuring?"
+          "voice": "en-AU",
+          "text": "That is sensible. What are you measuring?",
+          "gender": "female"
         },
         {
           "speaker": "Maya",
@@ -583,41 +589,9 @@
         },
         {
           "speaker": "Tutor",
-          "voice": "en-GB",
-          "text": "Have you decided when to take readings?"
-        },
-        {
-          "speaker": "Ben",
-          "voice": "en-GB",
-          "gender": "male",
-          "text": "We thought of noon, when it is hottest, and a morning reading. But the professor said we should include the late afternoon to see whether shaded streets cool at a different rate. So we will measure in the morning and late afternoon."
-        },
-        {
-          "speaker": "Ben",
-          "voice": "en-GB",
-          "gender": "male",
-          "text": "We also considered putting a sensor at each site for a whole week. That would give us more readings, but we cannot borrow enough equipment. Taking measurements ourselves on the same days seems more realistic."
-        },
-        {
-          "speaker": "Tutor",
-          "voice": "en-GB",
-          "text": "Then write down the exact procedure. If one student holds the thermometer in direct sunlight and another stands in shade, the comparison will be unreliable even if the streets were chosen carefully."
-        },
-        {
-          "speaker": "Tutor",
-          "voice": "en-GB",
-          "text": "How will you keep the locations consistent?"
-        },
-        {
-          "speaker": "Maya",
-          "voice": "en-GB",
-          "gender": "female",
-          "text": "We will photograph each spot and mark it on a digital map. We almost used a paper map, but it would be hard to share updates. We will record the temperatures in a spreadsheet, with one row per location and time."
-        },
-        {
-          "speaker": "Tutor",
-          "voice": "en-GB",
-          "text": "I have read your first literature review. You cite the 2015 report on roof color, but that study was about buildings, not streets. Replace it with the recent article about pavement materials."
+          "voice": "en-AU",
+          "text": "I have read your first literature review. You cite the 2015 report on roof color, but that study was about buildings, not streets. Replace it with the recent article about pavement materials.",
+          "gender": "female"
         },
         {
           "speaker": "Ben",
@@ -633,13 +607,15 @@
         },
         {
           "speaker": "Tutor",
-          "voice": "en-GB",
-          "text": "Agreed. A photograph of the measuring spot can support your notes, but privacy still matters. Store the images in the university folder and remove any accidental identifying details before the presentation."
+          "voice": "en-AU",
+          "text": "Agreed. A photograph of the measuring spot can support your notes, but privacy still matters. Store the images in the university folder and remove any accidental identifying details before the presentation.",
+          "gender": "female"
         },
         {
           "speaker": "Tutor",
-          "voice": "en-GB",
-          "text": "What about interviewing residents?"
+          "voice": "en-AU",
+          "text": "What about interviewing residents?",
+          "gender": "female"
         },
         {
           "speaker": "Maya",
@@ -649,8 +625,9 @@
         },
         {
           "speaker": "Tutor",
-          "voice": "en-GB",
-          "text": "That is an appropriate decision. For the final presentation, you have twelve minutes, followed by three minutes of questions. Do not spend all twelve minutes describing your method; show one clear graph of the findings."
+          "voice": "en-AU",
+          "text": "That is an appropriate decision. For the final presentation, show one clear graph of the findings. Do not spend all your time describing your method.",
+          "gender": "female"
         },
         {
           "speaker": "Ben",
@@ -660,8 +637,63 @@
         },
         {
           "speaker": "Tutor",
+          "voice": "en-AU",
+          "text": "Yes, as long as it identifies the four streets without showing anyone’s home address. Send your draft slides by next Tuesday, and we can discuss the graph before you present.",
+          "gender": "female"
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-AU",
+          "text": "Before you finish, remind me exactly what your main comparison is.",
+          "gender": "female"
+        },
+        {
+          "speaker": "Maya",
           "voice": "en-GB",
-          "text": "Yes, as long as it identifies the four streets without showing anyone’s home address. Send your draft slides by next Tuesday, and we can discuss the graph before you present."
+          "gender": "female",
+          "text": "As I said, we would learn more by comparing streets with trees against streets without them."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-AU",
+          "text": "Have you decided when to take readings?",
+          "gender": "female"
+        },
+        {
+          "speaker": "Ben",
+          "voice": "en-GB",
+          "gender": "male",
+          "text": "We thought of noon, when it is hottest, and a morning reading. But the professor said we should include the late afternoon to see whether shaded streets cool at a different rate. So we will measure in the morning and late afternoon."
+        },
+        {
+          "speaker": "Ben",
+          "voice": "en-GB",
+          "gender": "male",
+          "text": "We also considered putting a sensor at each site for a whole week. That would give us more readings, but we cannot borrow enough equipment. Taking measurements ourselves on the same days seems more realistic."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-AU",
+          "text": "Then write down the exact procedure. If one student holds the thermometer in direct sunlight and another stands in shade, the comparison will be unreliable even if the streets were chosen carefully.",
+          "gender": "female"
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-AU",
+          "text": "How will you keep the locations consistent?",
+          "gender": "female"
+        },
+        {
+          "speaker": "Maya",
+          "voice": "en-GB",
+          "gender": "female",
+          "text": "We will photograph each spot and mark it on a digital map. We almost used a paper map, but it would be hard to share updates. We will record the temperatures in a spreadsheet, with one row per location and time."
+        },
+        {
+          "speaker": "Tutor",
+          "voice": "en-AU",
+          "text": "Remember, you have twelve minutes, followed by three minutes of questions. Do not spend all twelve minutes describing your method.",
+          "gender": "female"
         },
         {
           "speaker": "Ben",
@@ -671,8 +703,9 @@
         },
         {
           "speaker": "Tutor",
-          "voice": "en-GB",
-          "text": "Exactly. A modest conclusion based on your actual measurements will be stronger than a dramatic claim. Keep the detailed table for questions after the talk, where it can support your explanation if someone asks."
+          "voice": "en-AU",
+          "text": "Exactly. A modest conclusion based on your actual measurements will be stronger than a dramatic claim. Keep the detailed table for questions after the talk, where it can support your explanation if someone asks.",
+          "gender": "female"
         }
       ],
       "questions": [
@@ -832,47 +865,56 @@
         {
           "speaker": "Lecturer",
           "voice": "en-GB",
-          "text": "Today I will describe the restoration of coastal salt marshes. These wetlands are shaped by tides: seawater enters, deposits fine sediment, and supports plants that tolerate salt. For coastal communities, one practical benefit is that marsh vegetation reduces the force of waves before they reach a road or a building. This does not replace a sea wall everywhere, but it can complement engineered protection."
+          "text": "Today I will describe the restoration of coastal salt marshes. These wetlands are shaped by tides: seawater enters, deposits fine sediment, and supports plants that tolerate salt. For coastal communities, one practical benefit is that marsh vegetation reduces the force of waves before they reach a road or a building. This does not replace a sea wall everywhere, but it can complement engineered protection.",
+          "gender": "female"
         },
         {
           "speaker": "Lecturer",
           "voice": "en-GB",
-          "text": "To understand why a marsh matters, imagine a low, open edge between land and sea rather than a solid wall. Water spreads across the surface, loses speed and leaves behind particles. The process takes time and depends on the tide, the shape of the coast and the plants that establish there. I will first describe what happened to the site, then the practical steps of restoration and finally the evidence we collect."
+          "text": "To understand why a marsh matters, imagine a low, open edge between land and sea rather than a solid wall. Water spreads across the surface, loses speed and leaves behind particles. The process takes time and depends on the tide, the shape of the coast and the plants that establish there. I will first describe what happened to the site, then the practical steps of restoration and finally the evidence we collect.",
+          "gender": "female"
         },
         {
           "speaker": "Lecturer",
           "voice": "en-GB",
-          "text": "In the nineteenth and twentieth centuries, many marshes were drained to create farmland. Farmers built low embankments and channels to keep tidal water out. Some fields remained productive for decades, but others gradually lost their soil quality. Modern restoration projects have to work with that history. In some locations, the first step is removing old embankments so water can reach the land again. Elsewhere, the embankments protect houses and cannot simply be taken away."
+          "text": "In the nineteenth and twentieth centuries, many marshes were drained to create farmland. Farmers built low embankments and channels to keep tidal water out. Some fields remained productive for decades, but others gradually lost their soil quality. Modern restoration projects have to work with that history. In some locations, the first step is removing old embankments so water can reach the land again. Elsewhere, the embankments protect houses and cannot simply be taken away.",
+          "gender": "female"
         },
         {
           "speaker": "Lecturer",
           "voice": "en-GB",
-          "text": "At our study site, we opened a narrow channel through one embankment. The channel allows seawater to flow in twice a day. We did not flood the entire field at once; water levels were increased gradually to reduce stress on nearby land. Engineers measured the ground level before opening the channel, because a few centimeters can determine which plants survive."
+          "text": "At our study site, we opened a narrow channel through one embankment. The channel allows seawater to flow in twice a day. We did not flood the entire field at once; water levels were increased gradually to reduce stress on nearby land. Engineers measured the ground level before opening the channel, because a few centimeters can determine which plants survive.",
+          "gender": "female"
         },
         {
           "speaker": "Lecturer",
           "voice": "en-GB",
-          "text": "Planting is not always necessary. Seeds may arrive naturally with the tide. However, where erosion was strong, volunteers planted young salt-tolerant grasses. They placed temporary mesh around each planting patch to protect the shoots from grazing geese. The mesh was removed once the plants had established roots. It would have been easier to install a permanent fence, but that could have blocked other wildlife."
+          "text": "Planting is not always necessary. Seeds may arrive naturally with the tide. However, where erosion was strong, volunteers planted young salt-tolerant grasses. They placed temporary mesh around each planting patch to protect the shoots from grazing geese. The mesh was removed once the plants had established roots. It would have been easier to install a permanent fence, but that could have blocked other wildlife.",
+          "gender": "female"
         },
         {
           "speaker": "Lecturer",
           "voice": "en-GB",
-          "text": "How do we know whether restoration is working? We measure soil salinity every month, since an overly salty surface can prevent seedlings from growing. We also record the number and height of plants along fixed lines. Bird counts are carried out in winter, when many migrating species use the marsh to feed. A single count would tell us very little; repeating the same method each year is essential."
+          "text": "How do we know whether restoration is working? We measure soil salinity every month, since an overly salty surface can prevent seedlings from growing. We also record the number and height of plants along fixed lines. Bird counts are carried out in winter, when many migrating species use the marsh to feed. A single count would tell us very little; repeating the same method each year is essential.",
+          "gender": "female"
         },
         {
           "speaker": "Lecturer",
           "voice": "en-GB",
-          "text": "The first clear changes in vegetation appeared after three years, later than some funders expected. By year five, the new grasses had trapped enough sediment to raise parts of the marsh surface. This result matters because rising sea levels may otherwise leave low marshes underwater for too long. We cannot assume every site will respond at the same pace, though."
+          "text": "The first clear changes in vegetation appeared after three years, later than some funders expected. By year five, the new grasses had trapped enough sediment to raise parts of the marsh surface. This result matters because rising sea levels may otherwise leave low marshes underwater for too long. We cannot assume every site will respond at the same pace, though.",
+          "gender": "female"
         },
         {
           "speaker": "Lecturer",
           "voice": "en-GB",
-          "text": "These results should be interpreted with care. A new patch of grass is encouraging, but a healthy marsh also needs suitable water movement and a range of animals. That is why the team keeps observations in the same places each year, even when a season looks uneventful. A single visit after a storm might create a misleading impression of long-term change."
+          "text": "These results should be interpreted with care. A new patch of grass is encouraging, but a healthy marsh also needs suitable water movement and a range of animals. That is why the team keeps observations in the same places each year, even when a season looks uneventful. A single visit after a storm might create a misleading impression of long-term change.",
+          "gender": "female"
         },
         {
           "speaker": "Lecturer",
           "voice": "en-GB",
-          "text": "The project also involves the community. Residents helped build a raised footpath along the edge of the study area, allowing visitors to see the wetland without walking on delicate plants. Local schools now use that path for field lessons. Maintaining it, checking the channel, and continuing annual surveys all require a long-term budget. Restoration is a continuing responsibility, not a one-day construction project."
+          "text": "The project also involves the community. Residents helped build a raised footpath along the edge of the study area, allowing visitors to see the wetland without walking on delicate plants. Local schools now use that path for field lessons. Maintaining it, checking the channel, and continuing annual surveys all require a long-term budget. Restoration is a continuing responsibility, not a one-day construction project.",
+          "gender": "female"
         }
       ],
       "questions": [
@@ -929,7 +971,8 @@
           "type": "gap",
           "prompt": "Young plants are protected from ____",
           "answer": [
-            "grazing geese"
+            "grazing geese",
+            "geese"
           ],
           "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
           "explanation_vi": "Đáp án: grazing geese. Mesh là vật dùng bảo vệ, geese mới là tác nhân cần tránh.",
@@ -978,7 +1021,8 @@
           "type": "gap",
           "prompt": "Local residents helped build a ____",
           "answer": [
-            "raised footpath"
+            "raised footpath",
+            "footpath"
           ],
           "word_limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
           "explanation_vi": "Đáp án: raised footpath. Footpath dành cho người tham quan, khác với channel do kỹ sư mở.",

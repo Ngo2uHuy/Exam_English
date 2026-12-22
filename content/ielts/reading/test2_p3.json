@@ -136,7 +136,7 @@
           "explanation_vi": "Đáp án A. Đoạn 4: 'studies reporting the largest effects were disproportionately those with the smallest samples' - 'came mostly from studies with small samples'. Các phần còn lại không được đề cập hoặc sai ngữ pháp với câu dẫn.",
           "evidence": "studies reporting the largest effects were disproportionately those with the smallest samples",
           "skill_tag": "sentence_completion",
-          "trap_vi": "Kiểm tra ngữ pháp: câu dẫn có chủ ngữ số nhiều 'the largest effects' nên đáp án C, D (động từ số ít 'is/should') không khớp."
+          "trap_vi": "Kiểm tra ngữ pháp: câu dẫn có chủ ngữ số nhiều 'the largest effects' nên đáp án C (động từ số ít 'is') không khớp ngữ pháp; D khớp ngữ pháp nhưng sai nội dung."
         },
         {
           "id": "q10",

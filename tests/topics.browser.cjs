@@ -90,7 +90,7 @@ test('mock history survives empty localStorage in a new browser context and resu
   const draft=await api.request('/tests','POST',{exam:'toeic',skill:'reading',mode:'mini'});
   const s=await session(),p=s.page;
   try{
-    assert.equal(await p.evaluate(()=>localStorage.length),0);
+    assert.equal(await p.evaluate(()=>Object.keys(localStorage).filter(k=>!/^ep:(session|recent:)/.test(k)).length),0);
     await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();
     await p.getByRole('button',{name:new RegExp(`^#${draft.attempt_id} ·`)}).click();
     await p.getByRole('button',{name:'Nộp bài',exact:true}).waitFor();

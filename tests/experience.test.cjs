@@ -1,13 +1,16 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {defaults,preferences,readPreferences,createSound}=require('../static/experience.js');
+const {defaults,preferences,readPreferences,createSound,createMascot,brownNoise}=require('../static/experience.js');
 
 function harness(prefs={}) {
   const contexts=[],intervals=new Map(),warnings=[],statuses=[];let id=0;
   const parameter=()=>({value:0,setValueAtTime(v){this.value=v;},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){},cancelScheduledValues(){}});
   class Context {
-    constructor(){this.currentTime=0;this.state='suspended';this.destination={};this.gains=[];contexts.push(this);}
+    constructor(){this.currentTime=0;this.sampleRate=8000;this.state='suspended';this.destination={};this.gains=[];contexts.push(this);}
     createGain(){const node={gain:parameter(),connect(){},disconnect(){}};this.gains.push(node);return node;}
+    createBuffer(channels,length,rate){const data=new Float32Array(length);return {getChannelData:()=>data,length};}
+    createBufferSource(){const owner=this;return {connect(){},disconnect(){},start(){},stop(at){if(at<=owner.currentTime)this.onended?.();}};}
+    createBiquadFilter(){return {frequency:parameter(),connect(){},disconnect(){}};}
     createOscillator(){const owner=this;return {frequency:parameter(),connect(){},disconnect(){},start(){},stop(at){if(at<=owner.currentTime)this.onended?.();}};}
     async resume(){this.state='running';}
     async close(){this.state='closed';}
@@ -80,4 +83,50 @@ test('sound failures show a silent fallback and disposal cannot restart an old l
   sound.dispose();assert.equal(await sound.unlock(),false);
   const h=harness({music:true});await h.sound.unlock();const release=h.sound.hold('recording');h.sound.dispose();release();
   assert.equal(h.intervals.size,0);assert.equal(h.sound.state().musicNodes,0);assert.equal(await h.sound.unlock(),false);
+});
+
+test('new effect kinds: ui sounds are light, combo rises and grading sounds still replace each other',async()=>{
+  const h=harness({sfx:true});await h.sound.unlock();
+  assert.equal(h.sound.effect('correct','a'),true);assert.equal(h.sound.effect('click'),true);assert.equal(h.sound.state().effectNodes,3,'ui sound must not cancel the grading sound');
+  assert.equal(h.sound.effect('combo','b',{level:6}),true);assert.equal(h.sound.state().effectNodes,3,'combo replaces the previous effects with its own 3 notes');
+  for(const kind of ['select','flip','tick','levelup'])assert.equal(h.sound.effect(kind),true,kind);
+  for(let i=0;i<30;i++)h.sound.effect('click');assert.ok(h.sound.state().effectNodes<=14,'ui sounds are capped');
+  h.sound.setBlocked('exam',true);for(const kind of ['click','combo','tick'])assert.equal(h.sound.effect(kind),false);assert.equal(h.sound.state().effectNodes,0);
+  h.sound.dispose();
+});
+
+test('brown noise is low-frequency heavy and loops without a click',()=>{
+  const n=44100,out=brownNoise(n,4410),mean=out.reduce((a,b)=>a+b,0)/n;
+  let energy=0,diff=0,peak=0;for(let i=0;i<n;i++){energy+=(out[i]-mean)**2;if(i)diff+=(out[i]-out[i-1])**2;peak=Math.max(peak,Math.abs(out[i]));}
+  assert.ok(peak<=.9001&&peak>.5);assert.ok(diff/energy<.05,'first-difference energy must be tiny: spectrum falls with frequency');
+  const step=Math.sqrt(diff/(n-1));assert.ok(Math.abs(out[0]-out[n-1])<5*step,'loop seam must be as smooth as neighbouring samples');
+  const white=Float32Array.from({length:n},()=>Math.random()*2-1);let wd=0,we=0;for(let i=1;i<n;i++){wd+=(white[i]-white[i-1])**2;we+=white[i]**2;}assert.ok(diff/energy<wd/we/10);
+});
+
+test('focus noise fades in on start, yields to holds and exam, and honours preferences',async()=>{
+  const h=harness({focus:true,focusVolume:.2});assert.equal(h.contexts.length,0);
+  await h.sound.unlock();assert.equal(h.sound.state().focusPlaying,true);assert.equal(h.contexts[0].gains[2].gain.value,.2);
+  const release=h.sound.hold('speech');assert.equal(h.sound.state().focusPlaying,false);
+  release();assert.equal(h.sound.state().focusPlaying,true);
+  h.sound.setBlocked('exam',true);assert.equal(h.sound.state().focusPlaying,false);h.sound.setBlocked('exam',false);
+  h.sound.setBlocked('hidden',true);assert.equal(h.sound.state().focusPlaying,false);h.sound.setBlocked('hidden',false);
+  h.sound.configure({focus:true,music:true});assert.equal(h.sound.state().musicPlaying,false,'noise takes priority over melodic music');
+  h.sound.configure({focus:false,music:true});assert.equal(h.sound.state().focusPlaying,false);assert.equal(h.sound.state().musicPlaying,true);
+  h.sound.dispose();assert.deepEqual(h.warnings,[]);
+});
+
+test('mascot state machine moves between moods, replays gestures, sleeps and wakes',()=>{
+  const timers=[],events=[];let id=0;
+  const fake={setTimeout(fn,ms){timers.push({id:++id,fn,ms});return id;},clearTimeout(handle){const i=timers.findIndex(t=>t.id===handle);if(i>=0)timers.splice(i,1);}};
+  const mascot=createMascot({timers:fake,sleepMs:1000,onChange:e=>events.push({...e})});
+  assert.equal(mascot.state().state,'idle');
+  assert.equal(mascot.send('greet'),'hello');assert.equal(mascot.state().act,'wave');
+  assert.equal(mascot.send('correct'),'cheer');assert.equal(mascot.state().act,'hop');
+  const act=timers.find(t=>t.ms===700);timers.splice(timers.indexOf(act),1);act.fn();assert.equal(mascot.state().act,'');assert.equal(mascot.state().state,'cheer');
+  assert.equal(mascot.send('wrong'),'encourage');assert.equal(mascot.send('think'),'thinking');assert.equal(mascot.send('goal'),'complete');
+  assert.equal(mascot.send('nonsense'),'complete');assert.equal(mascot.send('thinking'),'thinking','direct mood names are accepted');
+  const sleep=timers.find(t=>t.ms===1000);timers.splice(timers.indexOf(sleep),1);sleep.fn();assert.equal(mascot.state().state,'sleepy');
+  assert.equal(mascot.send('interact'),'thinking','waking restores the previous mood');
+  assert.equal(timers.filter(t=>t.ms===1000).length,1,'only one sleep timer stays armed');
+  mascot.dispose();assert.equal(timers.length,0);assert.equal(mascot.send('correct'),'thinking');
 });

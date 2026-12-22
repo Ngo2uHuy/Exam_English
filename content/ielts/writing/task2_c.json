@@ -8,18 +8,24 @@
       "level": 3,
       "title": "Public transport fares and congestion",
       "topic": "transport",
-      "prompt": "Some people argue that cities should make public transport free to reduce traffic congestion. Others believe that improving the quality of buses and trains is more important than removing fares. Discuss both views and give your own opinion.",
+      "prompt": "Some people argue that cities should make public transport free to reduce traffic congestion. Others believe that improving the quality of buses and trains is more important than removing fares. Discuss both views and give your own opinion.\n\nWrite at least 250 words.",
       "time_minutes": 40,
       "min_words": 250,
-      "tips_vi": "Phân biệt tác động của giá vé với độ tin cậy, tần suất và phạm vi phục vụ. Không khẳng định miễn phí chắc chắn xóa ùn tắc.",
-      "outline_vi": "Mở bài nêu hai cách; thân 1: miễn vé có lợi cho người thu nhập thấp nhưng tốn ngân sách; thân 2: chất lượng quyết định người đi ô tô có chuyển phương tiện; kết: ưu tiên dịch vụ, trợ giá có mục tiêu.",
+      "tips_vi": "Dạng 'discuss both views and give your opinion': bàn công bằng cả hai quan điểm và nêu ý kiến riêng rõ ràng ở mở bài và kết bài. Phân biệt tác động của giá vé với độ tin cậy, tần suất và phạm vi phục vụ; không khẳng định miễn phí chắc chắn xóa ùn tắc. Lỗi thường gặp: (1) chỉ bàn một phía; (2) viết 'free public transport will solve congestion' như một sự thật tuyệt đối; (3) nhầm 'fare' (giá vé) với 'fee' hay 'price'; (4) dùng 'people' chung chung thay vì phân biệt 'drivers' và 'existing passengers'; (5) ví dụ mơ hồ, nên nêu một thành phố hoặc tuyến cụ thể. Dành 5 phút lập dàn ý và 3 phút soát lỗi.",
+      "outline_vi": "Mở bài: paraphrase hai cách và nêu ý kiến (ưu tiên chất lượng dịch vụ, kết hợp trợ giá có mục tiêu). Thân bài 1: ủng hộ miễn vé (giúp người thu nhập thấp, lên xe nhanh hơn) nhưng tốn ngân sách, dễ gây quá tải và giảm bảo trì. Thân bài 2: chất lượng dịch vụ (tần suất, đúng giờ, tuyến nối khu dân cư với nơi làm việc, thông tin thời gian thực) mới khiến người đi ô tô chuyển phương tiện. Kết bài: ưu tiên cải thiện dịch vụ, giảm giá cho nhóm cần hỗ trợ.",
       "useful_language": [
         "fare-free services",
         "service frequency",
         "reliable connections",
         "targeted subsidies",
         "shift away from private cars",
-        "operating costs"
+        "operating costs",
+        "a persuasive equity argument",
+        "lost fare revenue",
+        "a credible alternative to driving",
+        "dedicated bus lanes",
+        "the practical cost of time",
+        "a universal free ticket will not, by itself, ..."
       ],
       "samples": [
         {
@@ -42,18 +48,24 @@
       "level": 3,
       "title": "Assessing students in digital courses",
       "topic": "education",
-      "prompt": "Online courses allow students to learn at their own pace. Some people think final examinations should be replaced by continuous assessment in such courses. To what extent do you agree or disagree?",
+      "prompt": "Online courses allow students to learn at their own pace. Some people think final examinations should be replaced by continuous assessment in such courses. To what extent do you agree or disagree?\n\nWrite at least 250 words.",
       "time_minutes": 40,
       "min_words": 250,
-      "tips_vi": "Làm rõ continuous assessment có thể gồm dự án, bài kiểm tra ngắn và phản hồi; xét cả gian lận, công bằng, áp lực.",
-      "outline_vi": "Mở bài đồng ý phần lớn; thân 1: phản hồi định kỳ và quá trình; thân 2: rủi ro thiếu chuẩn so sánh và xác thực; kết: kết hợp đánh giá liên tục với bài cuối khóa ngắn.",
+      "tips_vi": "Dạng 'To what extent': nêu rõ mức độ đồng ý ngay ở mở bài và giữ nhất quán. Làm rõ continuous assessment gồm dự án, bài kiểm tra ngắn và phản hồi; xét cả gian lận, công bằng, áp lực. Lỗi thường gặp: (1) đồng ý hoàn toàn mà bỏ qua rủi ro; (2) lẫn 'exam' (kỳ thi) với 'assessment' (đánh giá nói chung); (3) dùng 'cheat' quá thân mật thay vì 'academic dishonesty'; (4) ví dụ chung chung kiểu 'online courses are good'; (5) kết luận mâu thuẫn với mở bài. Nên có ví dụ về một loại môn học cụ thể (lập trình, viết báo cáo).",
+      "outline_vi": "Mở bài: paraphrase + ý kiến (đồng ý phần lớn, giữ bài cuối khóa ngắn). Thân bài 1: lợi ích của đánh giá liên tục (phản hồi sớm, đo quá trình, ít áp lực một lần). Thân bài 2: rủi ro (khó xác thực tác giả, thiếu chuẩn so sánh, học đối phó) và cách xử lý (bài kiểm tra có giám sát, tiêu chí chấm rõ). Kết bài: kết hợp đánh giá liên tục với bài cuối khóa ngắn.",
       "useful_language": [
         "continuous assessment",
         "formative feedback",
         "academic integrity",
         "a common benchmark",
         "self-paced learning",
-        "demonstrate mastery"
+        "demonstrate mastery",
+        "ongoing feedback",
+        "verify authorship",
+        "a high-stakes examination",
+        "supervised assessment",
+        "test anxiety",
+        "clear marking criteria"
       ],
       "samples": [
         {
@@ -76,28 +88,34 @@
       "level": 3,
       "title": "Tourism and historic neighborhoods",
       "topic": "culture",
-      "prompt": "Tourism can bring income to historic neighborhoods, but large numbers of visitors may damage local life and heritage. What problems can this cause, and what measures could address them?",
+      "prompt": "Tourism can bring income to historic neighborhoods, but large numbers of visitors may damage local life and heritage. What problems can this cause, and what measures could address them?\n\nWrite at least 250 words.",
       "time_minutes": 40,
       "min_words": 250,
-      "tips_vi": "Nêu vấn đề cụ thể (giá thuê, quá tải, hao mòn di tích) rồi ghép mỗi giải pháp với một vấn đề; tránh cấm du lịch toàn bộ.",
-      "outline_vi": "Mở bài; thân 1: quá tải hạ tầng và nhà ở, di sản; thân 2: giới hạn nhóm, quản lý lưu trú ngắn hạn, tái đầu tư nguồn thu; kết.",
+      "tips_vi": "Dạng 'problems and solutions': nêu vấn đề cụ thể (giá thuê, quá tải, hao mòn di tích) rồi ghép mỗi giải pháp với một vấn đề; tránh đề xuất cấm du lịch toàn bộ. Lỗi thường gặp: (1) liệt kê vấn đề mà giải pháp không tương ứng; (2) nhầm 'tourist' (người) với 'tourism' (ngành); (3) giải pháp chung chung 'the government should do something'; (4) quên tiếng nói của người dân địa phương; (5) lẫn 'heritage' (di sản) với 'inheritance' (tài sản thừa kế). Có thể lấy ví dụ phố cổ Hà Nội hoặc Hội An.",
+      "outline_vi": "Mở bài: paraphrase + nêu hai nhóm vấn đề và giải pháp. Thân bài 1 (vấn đề): giá thuê tăng vì cho thuê ngắn hạn khiến người dân phải rời đi; quá tải hạ tầng và giao thông; hao mòn di tích. Thân bài 2 (giải pháp): giới hạn và cấp phép cho thuê ngắn hạn, vé theo khung giờ, nhóm đi nhỏ, phí bảo tồn minh bạch, người dân tham gia quyết định. Kết bài: du lịch được quản lý sẽ bảo vệ cả đời sống địa phương lẫn di sản.",
       "useful_language": [
         "short-term rentals",
         "resident displacement",
         "visitor caps",
         "conservation levy",
         "local businesses",
-        "heritage maintenance"
+        "heritage maintenance",
+        "overtourism",
+        "strain on local infrastructure",
+        "timed ticketing",
+        "wear and tear",
+        "licensing and capping",
+        "a transparent conservation levy"
       ],
       "samples": [
         {
           "score": "Band 6.0-6.5",
-          "text": "Tourism provides jobs and money for old neighborhoods, but too many visitors can make these places difficult for residents. It can also harm the buildings that attract tourists. Cities should manage visitor numbers and use some tourism income to protect local life.\n\nOne problem is pressure on housing. Owners may prefer to rent apartments to visitors for a few nights instead of offering them to local families for a year. As a result, rents can rise and long-term residents may leave. Streets can also become crowded with tour buses and groups. This makes it harder for people to travel to work or use local shops. Another problem is damage to historic sites. Thousands of people walking through a small building every day can wear down floors and create more rubbish.\n\nLocal governments can respond in several ways. They could limit the number of short-term rental properties and check that owners follow the rules. This would protect some housing for residents. At very busy attractions, visitors could book a time slot instead of arriving all at once. The city could also charge a small conservation fee and spend it on repairs, cleaning and public toilets. Finally, tour companies should use smaller groups in narrow streets, where large buses cause the most disruption.\n\nIn conclusion, tourism does not have to disappear from historic neighborhoods. With housing rules, timed entry and careful spending of visitor income, cities can keep the economic benefits while reducing damage to residents and heritage. Such measures need regular review with local residents.",
+          "text": "Tourism provides jobs and money for old neighborhoods, but too many visitors can make these places difficult for residents. It can also harm the buildings that attract tourists. Cities should manage visitor numbers and use some tourism income to protect local life.\n\nOne problem is pressure on housing. Owners may prefer to rent apartments to visitors for a few nights instead of offering them to local families for a year. As a result, rents can rise and long-term residents may leave. Streets can also become crowded with tour buses and groups. This makes it harder for people to travel to work or use local shops. Another problem is damage to historic sites. Thousands of people walking through a small building every day can wear down floors and create more trash.\n\nLocal governments can respond in several ways. They could limit the number of short-term rental properties and check that owners follow the rules. This would protect some housing for residents. At very busy attractions, visitors could book a time slot instead of arriving all at once. The city could also charge a small conservation fee and spend it on repairs, cleaning and public toilets. Finally, tour companies should use smaller groups in narrow streets, where large buses cause the most disruption.\n\nIn conclusion, tourism does not have to disappear from historic neighborhoods. With housing rules, timed entry and careful spending of visitor income, cities can keep the economic benefits while reducing damage to residents and heritage. Such measures need regular review with local residents.",
           "comment_vi": "Bài trả lời đủ hai phần, giải pháp khớp vấn đề. Từ vựng và câu còn tương đối đơn giản; có thể nêu cách giám sát nguồn thu để tăng sức thuyết phục."
         },
         {
           "score": "Band 8.0",
-          "text": "Historic districts can gain employment and investment from tourism, yet unmanaged demand may erode the residential and cultural qualities visitors came to see. The main risks are displacement, pressure on shared spaces and physical wear; each requires a different policy response.\n\nWhen short-term holiday lets yield more than ordinary leases, landlords have an incentive to remove homes from the local rental market. Rising rents can push out residents and the shops that serve them, leaving a district that functions more like a display than a neighborhood. Concentrated visitor flows also crowd pavements and public transport, while frequent entry into fragile buildings accelerates wear. Revenue alone does not guarantee conservation if it is captured by outside operators or spent far from the sites bearing the costs.\n\nA city can protect housing by licensing and capping short-term rentals, with inspections that make the rules enforceable. Timed tickets at vulnerable monuments and smaller walking groups can distribute demand across the day without excluding visitors entirely. A transparent conservation levy should fund repairs, sanitation and transport improvements in the affected area. Local residents and businesses ought to help decide those priorities, since they experience disruption throughout the year rather than during a brief visit. Tour operators can also promote less crowded routes, provided this does not simply transfer the burden to another residential street.\n\nIn short, the question is not whether tourism brings money but whether its costs are controlled and its benefits retained locally. Housing protection, managed access and accountable reinvestment would allow historic neighborhoods to remain places to live as well as places to visit.",
+          "text": "Historic districts can gain employment and investment from tourism, yet unmanaged demand may erode the residential and cultural qualities visitors came to see. The main risks are displacement, pressure on shared spaces and physical wear; each requires a different policy response.\n\nWhen short-term vacation rentals yield more than ordinary leases, landlords have an incentive to remove homes from the local rental market. Rising rents can push out residents and the shops that serve them, leaving a district that functions more like a display than a neighborhood. Concentrated visitor flows also crowd sidewalks and public transport, while frequent entry into fragile buildings accelerates wear. Revenue alone does not guarantee conservation if it is captured by outside operators or spent far from the sites bearing the costs.\n\nA city can protect housing by licensing and capping short-term rentals, with inspections that make the rules enforceable. Timed tickets at vulnerable monuments and smaller walking groups can distribute demand across the day without excluding visitors entirely. A transparent conservation levy should fund repairs, sanitation and transport improvements in the affected area. Local residents and businesses ought to help decide those priorities, since they experience disruption throughout the year rather than during a brief visit. Tour operators can also promote less crowded routes, provided this does not simply transfer the burden to another residential street.\n\nIn short, the question is not whether tourism brings money but whether its costs are controlled and its benefits retained locally. Housing protection, managed access and accountable reinvestment would allow historic neighborhoods to remain places to live as well as places to visit.",
           "comment_vi": "Bài phân tích chuỗi tác động kinh tế-xã hội và rủi ro chuyển tải vấn đề sang phố khác. Giải pháp có cơ chế thực thi và giám sát; từ vựng chọn lọc, cấu trúc linh hoạt."
         }
       ]
@@ -110,18 +128,24 @@
       "level": 3,
       "title": "Remote work and city centers",
       "topic": "work",
-      "prompt": "More employees now work from home for part of the week. Some people say this change will make city centers less important. Others believe city centers will remain essential. Discuss both views and give your opinion.",
+      "prompt": "More employees now work from home for part of the week. Some people say this change will make city centers less important. Others believe city centers will remain essential. Discuss both views and give your opinion.\n\nWrite at least 250 words.",
       "time_minutes": 40,
       "min_words": 250,
-      "tips_vi": "Xem xét công việc văn phòng, dịch vụ, gặp gỡ trực tiếp, và thay đổi sử dụng không gian. Tránh suy luận mọi ngành đều làm từ xa.",
-      "outline_vi": "Mở bài; thân 1: giảm người đi lại và doanh thu ở khu văn phòng; thân 2: văn hóa, hành chính, hợp tác trực tiếp vẫn thu hút; kết: chức năng chuyển đổi.",
+      "tips_vi": "Dạng 'discuss both views and give your opinion': xét công việc văn phòng, dịch vụ, gặp gỡ trực tiếp và thay đổi sử dụng không gian; tránh suy luận mọi ngành đều làm từ xa. Lỗi thường gặp: (1) chỉ nói 'remote work' mà quên mô hình hybrid; (2) khẳng định chắc chắn trung tâm sẽ 'biến mất' hoặc 'không đổi'; (3) nhầm 'city center' (trung tâm thành phố) với 'business district' (khu văn phòng); (4) quên các chức năng ngoài văn phòng như văn hóa và dịch vụ công; (5) ví dụ mơ hồ. Nên chọn ý kiến theo hướng 'chức năng thay đổi'.",
+      "outline_vi": "Mở bài: paraphrase hai quan điểm + ý kiến (trung tâm vẫn quan trọng nếu thích nghi). Thân bài 1: ủng hộ 'kém quan trọng' (ít người đi lại, quán xá mất khách, văn phòng bỏ trống, vòng xoáy giảm lượng người). Thân bài 2: vẫn thiết yếu (bệnh viện, văn hóa, dịch vụ công, họp trực tiếp) và cải tạo văn phòng thành nhà ở, không gian dùng chung. Kết bài: chức năng chuyển đổi chứ không biến mất.",
       "useful_language": [
         "hybrid work",
         "commuter spending",
         "face-to-face collaboration",
         "repurpose office space",
         "cultural venues",
-        "mixed-use district"
+        "mixed-use district",
+        "reduced footfall",
+        "central business districts",
+        "convert offices into housing",
+        "civic services",
+        "spontaneous discussion",
+        "a shift in function"
       ],
       "samples": [
         {

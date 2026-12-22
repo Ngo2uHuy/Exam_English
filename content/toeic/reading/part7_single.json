@@ -21,12 +21,12 @@
           "prompt": "Why does the bakery recommend an early collection?",
           "options": [
             "The shop closes at noon",
-            "Roads may close for a festival",
             "The tarts need refrigeration",
+            "Roads may close for a festival",
             "Staff leave at 11:15"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “nearby roads may close early”. A sai: cửa hàng không nói đóng lúc trưa C sai: không nói bảo quản lạnh D sai: 11:15 là thời điểm khuyến nghị, không phải giờ nhân viên về",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “nearby roads may close early”. A sai: cửa hàng không nói đóng lúc trưa B sai: không nói bảo quản lạnh D sai: 11:15 là thời điểm khuyến nghị, không phải giờ nhân viên về",
           "evidence": "nearby roads may close early",
           "skill_tag": "purpose"
         },
@@ -37,11 +37,11 @@
           "options": [
             "Email the baker on Saturday",
             "Visit the River Street branch today",
-            "Call by Friday afternoon",
-            "Pay an additional fee"
+            "Pay an additional fee",
+            "Call by Friday afternoon"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “telephone us by 4 p.m. on Friday”. A sai: email không phải kênh yêu cầu B sai: không bắt buộc đến cửa hàng D sai: không nói phí đổi giờ",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “telephone us by 4 p.m. on Friday”. A sai: email không phải kênh yêu cầu B sai: không bắt buộc đến cửa hàng C sai: không nói phí đổi giờ",
           "evidence": "telephone us by 4 p.m. on Friday",
           "skill_tag": "detail"
         },
@@ -50,13 +50,13 @@
           "type": "mcq",
           "prompt": "Which ingredient is listed as an allergen?",
           "options": [
-            "Walnuts",
             "Almonds",
+            "Walnuts",
             "Peanuts",
             "Sesame"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “The tarts contain almonds”. A sai: walnuts không được nhắc C sai: peanuts không được nhắc D sai: sesame không được nhắc",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “The tarts contain almonds”. B sai: walnuts không được nhắc C sai: peanuts không được nhắc D sai: sesame không được nhắc",
           "evidence": "The tarts contain almonds",
           "skill_tag": "detail"
         }
@@ -82,13 +82,13 @@
           "type": "mcq",
           "prompt": "Who may request a specific inspection window?",
           "options": [
-            "Residents who contact the office by Monday noon",
             "Only residents on the ground floor",
+            "Residents who contact the office by Monday noon",
             "Technicians with spare keys",
             "Emergency responders"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “To request a specific time window, contact the office by Monday noon.”. B sai: thông báo dành cho tầng 201–410, không riêng tầng trệt C sai: technicians thực hiện kiểm tra D sai: người ứng cứu không đặt lịch",
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “To request a specific time window, contact the office by Monday noon.”. A sai: thông báo dành cho tầng 201–410, không riêng tầng trệt C sai: technicians thực hiện kiểm tra D sai: người ứng cứu không đặt lịch",
           "evidence": "To request a specific time window, contact the office by Monday noon.",
           "skill_tag": "detail"
         },
@@ -98,12 +98,12 @@
           "prompt": "What should residents expect during the inspection?",
           "options": [
             "The stairwells will close",
-            "An alarm may sound briefly",
             "All residents must be home",
+            "An alarm may sound briefly",
             "The emergency number will change"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “The alarms may sound briefly during the test.”. A sai: cầu thang vẫn mở C sai: có chìa dự phòng thì không cần ở nhà D sai: không nói đổi số khẩn cấp",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “The alarms may sound briefly during the test.”. A sai: cầu thang vẫn mở B sai: có chìa dự phòng thì không cần ở nhà D sai: không nói đổi số khẩn cấp",
           "evidence": "The alarms may sound briefly during the test.",
           "skill_tag": "detail"
         }
@@ -144,13 +144,13 @@
           "type": "mcq",
           "prompt": "What must visitors bring to enter the center?",
           "options": [
-            "A portfolio",
-            "A parking permit",
             "A photo ID",
+            "A parking permit",
+            "A portfolio",
             "A printed application"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “all visitors need one to enter the building”. A sai: không yêu cầu hồ sơ năng lực B sai: không yêu cầu giấy đỗ xe D sai: không yêu cầu in đơn",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “all visitors need one to enter the building”. B sai: không yêu cầu giấy đỗ xe C sai: không yêu cầu hồ sơ năng lực D sai: không yêu cầu in đơn",
           "evidence": "all visitors need one to enter the building",
           "skill_tag": "detail"
         }
@@ -177,12 +177,12 @@
           "prompt": "When might a customer have to pay?",
           "options": [
             "For the initial inspection",
-            "If misuse caused the damage",
+            "To obtain a claim slip",
             "To receive a cost estimate",
-            "To obtain a claim slip"
+            "If misuse caused the damage"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “a repair fee may apply if damage resulted from misuse”. A sai: kiểm tra miễn phí C sai: báo giá trước khi sửa không nói tính tiền D sai: không nói phí giấy hẹn",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “a repair fee may apply if damage resulted from misuse”. A sai: kiểm tra miễn phí B sai: không nói phí giấy hẹn C sai: báo giá trước khi sửa không nói tính tiền",
           "evidence": "a repair fee may apply if damage resulted from misuse",
           "skill_tag": "detail"
         },
@@ -191,13 +191,13 @@
           "type": "mcq",
           "prompt": "What can customers do after receiving an estimate?",
           "options": [
-            "Decline the repair",
-            "Ask staff to discard the item",
             "Extend the warranty automatically",
+            "Ask staff to discard the item",
+            "Decline the repair",
             "Collect a free replacement"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “may decline the repair”. B sai: quầy không được vứt sản phẩm C sai: không nói gia hạn bảo hành D sai: không hứa thay mới miễn phí",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “may decline the repair”. A sai: không nói gia hạn bảo hành B sai: quầy không được vứt sản phẩm D sai: không hứa thay mới miễn phí",
           "evidence": "may decline the repair",
           "skill_tag": "detail"
         }
@@ -223,13 +223,13 @@
           "type": "mcq",
           "prompt": "Which class includes clay in the price?",
           "options": [
-            "Watercolor Landscapes",
             "Beginner Pottery",
+            "Watercolor Landscapes",
             "Portrait Drawing",
             "Family Printmaking"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “Beginner Pottery, Workshop Room, $42; clay included.”. A sai: watercolor yêu cầu mang cọ, không nhắc đất sét C sai: portrait drawing không dùng đất sét D sai: printmaking không nói đất sét",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “Beginner Pottery, Workshop Room, $42; clay included.”. B sai: watercolor yêu cầu mang cọ, không nhắc đất sét C sai: portrait drawing không dùng đất sét D sai: printmaking không nói đất sét",
           "evidence": "Beginner Pottery, Workshop Room, $42; clay included.",
           "skill_tag": "detail"
         },
@@ -240,11 +240,11 @@
           "options": [
             "Clay",
             "Protective glasses",
-            "Brushes",
-            "A printed ticket"
+            "A printed ticket",
+            "Brushes"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “Watercolor students should bring their own brushes”. A sai: đất sét dùng cho pottery B sai: không yêu cầu kính bảo hộ D sai: không nói cần vé in",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “Watercolor students should bring their own brushes”. A sai: đất sét dùng cho pottery B sai: không yêu cầu kính bảo hộ C sai: không nói cần vé in",
           "evidence": "Watercolor students should bring their own brushes",
           "skill_tag": "detail"
         }
@@ -317,13 +317,13 @@
           "type": "mcq",
           "prompt": "Why is there no seafood stall this winter?",
           "options": [
-            "Its supplier cannot currently deliver fresh fish",
+            "All vendors moved to another city",
             "Market entry fees are too high",
             "The depot bans seafood",
-            "All vendors moved to another city"
+            "Its supplier cannot currently deliver fresh fish"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “its supplier can again deliver fresh fish”. B sai: entry miễn phí C sai: không nói depot cấm hải sản D sai: 22 gian hàng vẫn có mặt",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “its supplier can again deliver fresh fish”. A sai: 22 gian hàng vẫn có mặt B sai: entry miễn phí C sai: không nói depot cấm hải sản",
           "evidence": "its supplier can again deliver fresh fish",
           "skill_tag": "inference"
         },
@@ -332,13 +332,13 @@
           "type": "mcq",
           "prompt": "Where can shoppers see which stalls give discounts?",
           "options": [
-            "On bus route 12",
             "Near the depot entrance",
+            "On bus route 12",
             "At the old field",
             "In a March newsletter"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “A list of those stalls is posted near the depot entrance.”. A sai: xe buýt chỉ là phương tiện đi lại C sai: bãi cũ không dùng trong mùa đông D sai: thông báo danh sách hiện tại, không phải tháng Ba",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “A list of those stalls is posted near the depot entrance.”. B sai: xe buýt chỉ là phương tiện đi lại C sai: bãi cũ không dùng trong mùa đông D sai: thông báo danh sách hiện tại, không phải tháng Ba",
           "evidence": "A list of those stalls is posted near the depot entrance.",
           "skill_tag": "detail"
         }
@@ -426,13 +426,13 @@
           "type": "mcq",
           "prompt": "When can people who miss the lecture watch it?",
           "options": [
-            "At 5:45 p.m.",
-            "On Thursday morning",
             "Next week",
+            "On Thursday morning",
+            "At 5:45 p.m.",
             "At the end of the talk"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “A recording will be posted on the university website next week”. A sai: 5:45 là giờ mở cửa B sai: bài nói diễn ra tối thứ Năm D sai: phần hỏi đáp cuối buổi không phải bản ghi",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “A recording will be posted on the university website next week”. B sai: bài nói diễn ra tối thứ Năm C sai: 5:45 là giờ mở cửa D sai: phần hỏi đáp cuối buổi không phải bản ghi",
           "evidence": "A recording will be posted on the university website next week",
           "skill_tag": "detail"
         }
@@ -459,12 +459,12 @@
           "prompt": "Who does not need a visitor permit for a brief stop?",
           "options": [
             "A guest staying four hours",
-            "A delivery vehicle in the loading zone",
+            "A tenant creating a new account",
             "A visitor with two cars",
-            "A tenant creating a new account"
+            "A delivery vehicle in the loading zone"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “Delivery vehicles may use the loading zone without a permit for up to thirty minutes.”. A sai: khách ở bốn giờ cần permit C sai: mỗi permit chỉ cho một xe D sai: tạo tài khoản không phải ngoại lệ",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “Delivery vehicles may use the loading zone without a permit for up to thirty minutes.”. A sai: khách ở bốn giờ cần permit B sai: tạo tài khoản không phải ngoại lệ C sai: mỗi permit chỉ cho một xe",
           "evidence": "Delivery vehicles may use the loading zone without a permit for up to thirty minutes.",
           "skill_tag": "detail"
         },
@@ -474,12 +474,12 @@
           "prompt": "How may tenants get help with the portal?",
           "options": [
             "Call reception for a phone permit",
-            "Ask the reception desk for assistance",
             "Use a paper form in the loading zone",
+            "Ask the reception desk for assistance",
             "Wait until the day after the visit"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “The reception desk can help tenants who have difficulty using the portal”. A sai: reception không cấp phép qua điện thoại C sai: không có mẫu giấy ở khu giao hàng D sai: permit phải tạo trước hoặc trong ngày ghé, không phải hôm sau",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “The reception desk can help tenants who have difficulty using the portal”. A sai: reception không cấp phép qua điện thoại B sai: không có mẫu giấy ở khu giao hàng D sai: permit phải tạo trước hoặc trong ngày ghé, không phải hôm sau",
           "evidence": "The reception desk can help tenants who have difficulty using the portal",
           "skill_tag": "detail"
         }
@@ -522,11 +522,11 @@
           "options": [
             "Friday afternoon",
             "Friday evening",
-            "Saturday",
-            "Next Thursday"
+            "Next Thursday",
+            "Saturday"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “The Saturday and Sunday performances are unchanged.”. A sai: Friday đã đổi giờ B sai: Friday tối không còn lịch 7 p.m. D sai: không nhắc buổi diễn thứ Năm sau",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “The Saturday and Sunday performances are unchanged.”. A sai: Friday đã đổi giờ B sai: Friday tối không còn lịch 7 p.m. C sai: không nhắc buổi diễn thứ Năm sau",
           "evidence": "The Saturday and Sunday performances are unchanged.",
           "skill_tag": "detail"
         }
@@ -599,13 +599,13 @@
           "type": "mcq",
           "prompt": "What should guests do to get a takeaway breakfast bag?",
           "options": [
-            "Request it the previous evening",
+            "Pay the host on arrival",
             "Order it from room service at dawn",
             "Collect it at the Harbor Room",
-            "Pay the host on arrival"
+            "Request it the previous evening"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “requested before 8 p.m. the previous evening”. B sai: room service là menu riêng C sai: túi nhận ở reception D sai: host phụ trách bữa tại phòng ăn",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “requested before 8 p.m. the previous evening”. A sai: host phụ trách bữa tại phòng ăn B sai: room service là menu riêng C sai: túi nhận ở reception",
           "evidence": "requested before 8 p.m. the previous evening",
           "skill_tag": "detail"
         },
@@ -614,13 +614,13 @@
           "type": "mcq",
           "prompt": "What information is requested when ordering a bag?",
           "options": [
-            "A passport number",
             "Any food allergies",
+            "A passport number",
             "A breakfast package code",
             "The guest’s departure gate"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “please tell reception about allergies when ordering”. A sai: không hỏi hộ chiếu C sai: không nói mã gói ăn D sai: không liên quan cửa lên máy bay",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “please tell reception about allergies when ordering”. B sai: không hỏi hộ chiếu C sai: không nói mã gói ăn D sai: không liên quan cửa lên máy bay",
           "evidence": "please tell reception about allergies when ordering",
           "skill_tag": "detail"
         }
@@ -647,12 +647,12 @@
           "prompt": "What are volunteers asked to bring?",
           "options": [
             "Collection bags",
-            "Gloves",
             "Drinking water",
+            "Gloves",
             "Safety vests"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “bring drinking water”. A sai: túi được cung cấp B sai: găng được cung cấp D sai: không nói cần áo phản quang",
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “bring drinking water”. A sai: túi được cung cấp C sai: găng được cung cấp D sai: không nói cần áo phản quang",
           "evidence": "bring drinking water",
           "skill_tag": "detail"
         },

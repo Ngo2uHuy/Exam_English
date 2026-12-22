@@ -32,7 +32,7 @@ before(async () => {
   server = http.createServer(async (req,res) => {
     const url = new URL(req.url,'http://localhost');
     if (!url.pathname.startsWith('/api/')) {
-      const name = {'/':'index.html','/experience.js':'experience.js','/app.js':'app.js','/style.css':'style.css'}[url.pathname];
+      const name = {'/':'index.html','/experience.js':'experience.js','/reading.js':'reading.js','/reports.js':'reports.js','/roadmap.js':'roadmap.js','/app.js':'app.js','/style.css':'style.css'}[url.pathname];
       if (!name) { res.writeHead(404).end(); return; }
       res.setHeader('Content-Type',name.endsWith('.js') ? 'text/javascript' : name.endsWith('.css') ? 'text/css' : 'text/html');
       res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
@@ -241,7 +241,7 @@ test('mock drafts persist across reload and manual submit waits for save',async 
     await p.getByRole('button',{name:'Bắt đầu bài mới'}).click();
     await p.getByLabel('A. At nine.',{exact:true}).check();
     await p.getByText('Đã lưu nháp trên server',{exact:true}).waitFor();
-    await p.reload(); await p.getByRole('heading',{name:'Chào Learner!'}).waitFor();
+    await p.reload(); await p.locator('main h1').waitFor(); await p.evaluate(() => { location.hash = '#/dashboard'; }); await p.getByRole('heading',{name:'Chào Learner!'}).waitFor();
     await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();
     await p.getByRole('button',{name:new RegExp(`^#${nextId} ·`)}).click();
     assert.equal(await p.getByLabel('A. At nine.',{exact:true}).isChecked(),true);

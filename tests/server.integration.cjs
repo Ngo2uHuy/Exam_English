@@ -44,10 +44,10 @@ test('real picture assets require a session and picture descriptions stay hidden
   assert.equal(chart.image,'ielts-w1-001.png'); assert.match(chart.data,/94/);
 });
 
-test('migration 002 to 009 preserves existing users and review schedules',async () => {
+test('migration 002 to 013 preserves existing users and review schedules',async () => {
   const old=await startServer({legacyDatabase:true});
   try {
-    assert.equal(old.db.prepare('PRAGMA user_version').get().user_version,9);
+    assert.equal(old.db.prepare('PRAGMA user_version').get().user_version,13);
     assert.equal(old.db.prepare('SELECT display_name FROM users').get().display_name,'Existing learner');
     const card=old.db.prepare('SELECT context,due_at,entry_json,exam FROM review_cards').get();
     assert.equal(card.context,'existing context'); assert.equal(card.due_at,'2026-01-01');
@@ -64,7 +64,7 @@ test('real sessions, CSRF header, login/logout and migrated SQLite schema',async
   assert.equal((await anon.request('/me')).display_name,'Learner');
   await anon.request('/auth/logout','POST',{},204);
   await anon.request('/me','GET',undefined,401);
-  assert.equal(server.db.prepare('PRAGMA user_version').get().user_version,9);
+  assert.equal(server.db.prepare('PRAGMA user_version').get().user_version,13);
   assert.equal(server.db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');
   assert.deepEqual(server.db.prepare('PRAGMA foreign_key_check').all(),[]);
   const session = server.db.prepare('SELECT token_hash FROM sessions LIMIT 1').get();
@@ -120,6 +120,29 @@ test('study clock is server bounded, persisted once, and private',async () => {
   assert.deepEqual(await a.request(`/study/${study.id}/finish`,'POST',{seconds:1}),result);
   assert.equal(server.db.prepare('SELECT SUM(seconds) AS n FROM activity WHERE user_id=1').get().n,activity);
   assert.ok((await a.request('/dashboard')).study.some(s=>s.item_id===item.id));
+});
+
+test('submission client_id makes resends idempotent per user',async () => {
+  const task = (await a.request('/tasks?exam=toeic&skill=writing')).tasks.find(t=>t.section==='w_email');
+  const input = {task_id:task.id,text:'Thank you for your message. I will reply with the details tomorrow morning.',duration_sec:30,client_id:'11111111-aaaa-bbbb-cccc-123456789012'};
+  const count = () => server.db.prepare('SELECT COUNT(*) n FROM submissions WHERE user_id=1').get().n;
+  const activity = () => server.db.prepare('SELECT COALESCE(SUM(seconds),0) n FROM activity WHERE user_id=1').get().n;
+  const before = count();
+  const first = await a.request('/submissions','POST',input);
+  const seconds = activity();
+  const [second,third] = await Promise.all([a.request('/submissions','POST',input),a.request('/submissions','POST',input)]);
+  assert.equal(count(),before + 1);
+  assert.equal(activity(),seconds,'no second activity credit');
+  for (const again of [second,third]) { assert.equal(again.id,first.id); assert.deepEqual(again.heuristic,first.heuristic); assert.equal(again.duplicate,true); }
+  await a.request('/submissions','POST',{...input,client_id:'bad id!'},400);
+  await a.request('/submissions','POST',{...input,client_id:'short'},400);
+  const c = client(server.base);
+  await c.request('/auth/register','POST',{username:'integration_idem',password:'test-password-123'},201);
+  await c.request('/profile','PUT',{exam:'toeic',target:750,daily_minutes:45});
+  const theirs = await c.request('/submissions','POST',input);
+  assert.notEqual(theirs.id,first.id,'another user is not affected by the same key');
+  assert.equal(theirs.duplicate,undefined);
+  assert.equal(count(),before + 1);
 });
 
 test('writing models, revisions, speaking self-review and private feedback',async () => {

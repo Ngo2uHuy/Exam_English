@@ -124,12 +124,32 @@ async fn add_card(
         i.context
     };
     let mut c = s.db.conn();
+    save_cards(
+        &mut c,
+        u,
+        w.map(|w| w.word.as_str()).unwrap_or(i.word.trim()),
+        &context,
+        i.source_item.as_deref(),
+        custom.as_deref(),
+        i.exam,
+    )?;
+    Ok(Json(json!({"ok":true})))
+}
+/// Both directions of a card; shared with the reading lookup so every source schedules cards alike.
+pub fn save_cards(
+    c: &mut rusqlite::Connection,
+    u: i64,
+    word: &str,
+    context: &str,
+    source_item: Option<&str>,
+    custom: Option<&str>,
+    exam: Option<Exam>,
+) -> Result<(), rusqlite::Error> {
     let tx = c.transaction()?;
     for direction in ["en_vi", "vi_en"] {
-        tx.execute("INSERT INTO review_cards(user_id,word,direction,context,source_item,due_at,entry_json,exam) VALUES(?1,?2,?3,?4,?5,?6,?7,?8) ON CONFLICT(user_id,word,direction) DO UPDATE SET context=excluded.context,source_item=excluded.source_item,entry_json=excluded.entry_json,exam=excluded.exam",params![u,w.map(|w| w.word.as_str()).unwrap_or(i.word.trim()),direction,context,i.source_item,db::today(),custom,i.exam.map(|e|e.as_str())])?;
+        tx.execute("INSERT INTO review_cards(user_id,word,direction,context,source_item,due_at,entry_json,exam) VALUES(?1,?2,?3,?4,?5,?6,?7,?8) ON CONFLICT(user_id,word,direction) DO UPDATE SET context=excluded.context,source_item=excluded.source_item,entry_json=excluded.entry_json,exam=excluded.exam",params![u,word,direction,context,source_item,db::today(),custom,exam.map(|e|e.as_str())])?;
     }
-    tx.commit()?;
-    Ok(Json(json!({"ok":true})))
+    tx.commit()
 }
 #[derive(Deserialize)]
 struct CardReview {
@@ -417,8 +437,11 @@ fn make_plan(s: &AppState, u: i64) -> Result<Value, ApiError> {
     .min_by(|a, b| a.1.total_cmp(&b.1))
     .map(|(skill, _)| skill)
     .unwrap_or(rotation);
+    // With a training roadmap, today's main skill comes from its schedule.
+    let roadmap = crate::roadmap::plan_today(&tx, &s.library, u)?;
     let skill = existing_skill
         .as_deref()
+        .or(roadmap.as_ref().and_then(|r| r["main_skill"].as_str()))
         .unwrap_or(if day.ordinal0().is_multiple_of(3) {
             rotation
         } else {
@@ -457,7 +480,7 @@ fn make_plan(s: &AppState, u: i64) -> Result<Value, ApiError> {
     };
     tx.commit()?;
     Ok(
-        json!({"day":day.to_string(),"phase":phase,"days_remaining":days,"gap_estimate":gap,"tasks":tasks}),
+        json!({"day":day.to_string(),"phase":roadmap.as_ref().and_then(|r| r["phase_vi"].as_str()).unwrap_or(phase),"days_remaining":days,"gap_estimate":gap,"tasks":tasks,"roadmap":roadmap}),
     )
 }
 async fn plan(

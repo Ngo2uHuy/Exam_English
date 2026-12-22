@@ -25,12 +25,12 @@
           "prompt": "What has Sofia already reserved?",
           "options": [
             "A parking space",
-            "The materials workshop",
+            "A morning tour",
             "A hotel room",
-            "A morning tour"
+            "The materials workshop"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “booked the afternoon workshop”. A sai: không nhắc đặt chỗ xe C sai: không nhắc khách sạn D sai: chương trình sáng là talks, không có tour",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “booked the afternoon workshop”. A sai: không nhắc đặt chỗ xe B sai: chương trình sáng là talks, không có tour C sai: không nhắc khách sạn",
           "evidence": "booked the afternoon workshop",
           "skill_tag": "cross_reference"
         },
@@ -54,13 +54,13 @@
           "type": "mcq",
           "prompt": "Which issue should Amir raise in addition to the ticket price?",
           "options": [
-            "The lunch selection is missing",
+            "The north entrance is closed",
             "The bus route is canceled",
             "The workshop has no seats",
-            "The north entrance is closed"
+            "The lunch selection is missing"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “I also selected a vegetarian lunch, but I do not see that on the receipt.”. B sai: route 8 vẫn được liệt kê C sai: Sofia đã đặt workshop D sai: không nói đóng cửa bắc",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “I also selected a vegetarian lunch, but I do not see that on the receipt.”. A sai: không nói đóng cửa bắc B sai: route 8 vẫn được liệt kê C sai: Sofia đã đặt workshop",
           "evidence": "I also selected a vegetarian lunch, but I do not see that on the receipt.",
           "skill_tag": "cross_reference"
         },
@@ -84,13 +84,13 @@
           "type": "mcq",
           "prompt": "Which bus does Sofia plan to take?",
           "options": [
-            "Route 5",
             "Route 8",
+            "Route 5",
             "Route 14",
             "A private shuttle"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “I will arrive by route 8 around 8:30.”. A sai: route 5 cũng phục vụ địa điểm nhưng Sofia chọn 8 C sai: route 14 không nêu D sai: không nói xe riêng",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “I will arrive by route 8 around 8:30.”. B sai: route 5 cũng phục vụ địa điểm nhưng Sofia chọn 8 C sai: route 14 không nêu D sai: không nói xe riêng",
           "evidence": "I will arrive by route 8 around 8:30.",
           "skill_tag": "cross_reference"
         }
@@ -125,12 +125,12 @@
           "prompt": "Why is the invoice delivery charge zero?",
           "options": [
             "The school has a discount",
-            "The school will collect equipment",
+            "The event is outside the city",
             "The order was placed early",
-            "The event is outside the city"
+            "The school will collect equipment"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “Pickup: warehouse, 21 April at 3 p.m.”. A sai: không nói giảm giá riêng C sai: đặt sớm không miễn giao D sai: không có giao ngoài thành phố",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “Pickup: warehouse, 21 April at 3 p.m.”. A sai: không nói giảm giá riêng B sai: không có giao ngoài thành phố C sai: đặt sớm không miễn giao",
           "evidence": "Pickup: warehouse, 21 April at 3 p.m.",
           "skill_tag": "cross_reference"
         },
@@ -220,13 +220,13 @@
           "type": "mcq",
           "prompt": "How much admission should Daniel’s daughter pay?",
           "options": [
-            "Nothing",
+            "$16",
             "$8",
             "$12",
-            "$16"
+            "Nothing"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “free for children under 12”. B sai: $8 là giá người lớn C sai: không có vé $12 D sai: không có vé $16",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “free for children under 12”. A sai: không có vé $16 B sai: $8 là giá người lớn C sai: không có vé $12",
           "evidence": "free for children under 12",
           "skill_tag": "cross_reference"
         },
@@ -237,11 +237,11 @@
           "options": [
             "The cookbook demonstration",
             "The poetry reading",
-            "Children’s storytelling",
-            "The local-history talk"
+            "The local-history talk",
+            "Children’s storytelling"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “10:30 children’s storytelling, Tent A”. A sai: cookbook lúc 1:00 B sai: poetry lúc 2:30 D sai: history lúc 11:45",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “10:30 children’s storytelling, Tent A”. A sai: cookbook lúc 1:00 B sai: poetry lúc 2:30 C sai: history lúc 11:45",
           "evidence": "10:30 children’s storytelling, Tent A",
           "skill_tag": "detail"
         },
@@ -250,13 +250,13 @@
           "type": "mcq",
           "prompt": "Why does Daniel want to go to the ticket desk promptly?",
           "options": [
-            "To buy a child ticket",
             "To collect a seat token",
+            "To buy a child ticket",
             "To return a book",
             "To change an online ticket"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “collect a free seat token from the ticket desk”. A sai: trẻ dưới 12 miễn phí C sai: không nhắc trả sách D sai: vé người lớn đã mua trực tuyến",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “collect a free seat token from the ticket desk”. B sai: trẻ dưới 12 miễn phí C sai: không nhắc trả sách D sai: vé người lớn đã mua trực tuyến",
           "evidence": "collect a free seat token from the ticket desk",
           "skill_tag": "cross_reference"
         },
@@ -265,13 +265,13 @@
           "type": "mcq",
           "prompt": "Where is the children’s session held?",
           "options": [
-            "Tent A",
-            "Hall 2",
             "Kitchen Stage",
+            "Hall 2",
+            "Tent A",
             "Ticket desk"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “10:30 children’s storytelling, Tent A”. B sai: Hall 2 dành history và poetry C sai: Kitchen Stage dành cookbook D sai: ticket desk phát token",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “10:30 children’s storytelling, Tent A”. A sai: Kitchen Stage dành cookbook B sai: Hall 2 dành history và poetry D sai: ticket desk phát token",
           "evidence": "10:30 children’s storytelling, Tent A",
           "skill_tag": "cross_reference"
         },
@@ -321,12 +321,12 @@
           "prompt": "What can Priya do at 11 a.m. if the room is not ready?",
           "options": [
             "Use the family room",
-            "Leave luggage at reception",
+            "Cancel without contacting staff",
             "Receive free breakfast",
-            "Cancel without contacting staff"
+            "Leave luggage at reception"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “Guests may leave luggage at reception earlier.”. A sai: đặt Garden room, không phải Family C sai: breakfast đã trả phí D sai: không nói tự hủy",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “Guests may leave luggage at reception earlier.”. A sai: đặt Garden room, không phải Family B sai: không nói tự hủy C sai: breakfast đã trả phí",
           "evidence": "Guests may leave luggage at reception earlier.",
           "skill_tag": "cross_reference"
         },
@@ -336,12 +336,12 @@
           "prompt": "Why did Priya choose the Garden room?",
           "options": [
             "It has two beds",
-            "It is the cheapest option",
             "It offers a quieter outlook",
+            "It is the cheapest option",
             "It includes breakfast"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “I chose the Garden room because I need somewhere quiet to work in the evening.”. A sai: Family room mới có hai giường B sai: Standard rẻ hơn D sai: breakfast là phụ phí riêng",
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “I chose the Garden room because I need somewhere quiet to work in the evening.”. A sai: Family room mới có hai giường C sai: Standard rẻ hơn D sai: breakfast là phụ phí riêng",
           "evidence": "I chose the Garden room because I need somewhere quiet to work in the evening.",
           "skill_tag": "cross_reference"
         },
@@ -381,12 +381,12 @@
           "prompt": "Which package was booked?",
           "options": [
             "Standard room with one breakfast",
-            "Garden room with two breakfasts",
             "Family room without breakfast",
+            "Garden room with two breakfasts",
             "Family room with one breakfast"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “Garden room, 18–20 August, two nights, one guest. Breakfast added for both mornings.”. A sai: phòng không phải Standard và ăn hai bữa C sai: phòng không phải Family D sai: phòng không phải Family và ăn hai bữa",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “Garden room, 18–20 August, two nights, one guest. Breakfast added for both mornings.”. A sai: phòng không phải Standard và ăn hai bữa B sai: phòng không phải Family D sai: phòng không phải Family và ăn hai bữa",
           "evidence": "Garden room, 18–20 August, two nights, one guest. Breakfast added for both mornings.",
           "skill_tag": "cross_reference"
         }
@@ -420,13 +420,13 @@
           "type": "mcq",
           "prompt": "Which class does Elena now plan to attend?",
           "options": [
-            "Gardening",
-            "Bicycle repair",
             "Photo editing",
+            "Bicycle repair",
+            "Gardening",
             "First aid"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “Could I transfer to the photo editing class?”. A sai: gardening không được chọn B sai: bicycle repair là đăng ký cũ D sai: không có lớp first aid",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “Could I transfer to the photo editing class?”. B sai: bicycle repair là đăng ký cũ C sai: gardening không được chọn D sai: không có lớp first aid",
           "evidence": "Could I transfer to the photo editing class?",
           "skill_tag": "cross_reference"
         },
@@ -451,12 +451,12 @@
           "prompt": "What must Elena do by 13 March?",
           "options": [
             "Bring a bicycle",
-            "Pay the remaining balance",
+            "Buy basic tools",
             "Attend the first class",
-            "Buy basic tools"
+            "Pay the remaining balance"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “Please do this by 13 March, when registration closes.”. A sai: đã chuyển khỏi lớp bicycle C sai: lớp đầu 18 March D sai: tools do trung tâm cung cấp",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “Please do this by 13 March, when registration closes.”. A sai: đã chuyển khỏi lớp bicycle B sai: tools do trung tâm cung cấp C sai: lớp đầu 18 March",
           "evidence": "Please do this by 13 March, when registration closes.",
           "skill_tag": "cross_reference"
         },
@@ -480,13 +480,13 @@
           "type": "mcq",
           "prompt": "What must photo editing participants bring?",
           "options": [
-            "A laptop",
-            "A bicycle",
             "Gardening gloves",
+            "A bicycle",
+            "A laptop",
             "Their own basic tools"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “bring a laptop.”. B sai: bicycle dành lớp sửa xe C sai: không nhắc găng làm vườn D sai: basic tools được cấp ở lớp sửa xe",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “bring a laptop.”. A sai: không nhắc găng làm vườn B sai: bicycle dành lớp sửa xe D sai: basic tools được cấp ở lớp sửa xe",
           "evidence": "bring a laptop.",
           "skill_tag": "cross_reference"
         }
@@ -520,13 +520,13 @@
           "type": "mcq",
           "prompt": "What has the museum already reserved?",
           "options": [
-            "A 11 a.m. tour",
             "Twelve places on a 2 p.m. tour",
+            "A 11 a.m. tour",
             "A private bus",
             "Free adult admission"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “reserved twelve places on the 2 p.m. tour”. A sai: 11 a.m. là lựa chọn khác C sai: xe buýt do nhóm tự đi D sai: người lớn phải trả $14",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “reserved twelve places on the 2 p.m. tour”. B sai: 11 a.m. là lựa chọn khác C sai: xe buýt do nhóm tự đi D sai: người lớn phải trả $14",
           "evidence": "reserved twelve places on the 2 p.m. tour",
           "skill_tag": "cross_reference"
         },
@@ -551,12 +551,12 @@
           "prompt": "What should students do before meeting the guide?",
           "options": [
             "Pay online",
-            "Leave large bags in the cloakroom",
+            "Call the accessibility office",
             "Move to the west gallery",
-            "Call the accessibility office"
+            "Leave large bags in the cloakroom"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “leave all large bags in the cloakroom before meeting the guide”. A sai: trả tại quầy khi đến C sai: east gallery là nơi tham quan D sai: không yêu cầu gọi văn phòng hỗ trợ",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “leave all large bags in the cloakroom before meeting the guide”. A sai: trả tại quầy khi đến B sai: không yêu cầu gọi văn phòng hỗ trợ C sai: east gallery là nơi tham quan",
           "evidence": "leave all large bags in the cloakroom before meeting the guide",
           "skill_tag": "cross_reference"
         },

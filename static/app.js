@@ -9,7 +9,8 @@ let speechEpoch = 0;
 let speechConfig = null, speechController = null, speechAudio = null, speechCancel = null;
 let fieldId = 0;
 let experience = null, experienceUserId = null, speechRelease = null;
-const navGroups = [['Học hôm nay',[['dashboard','Tổng quan'],['profile','Mục tiêu của tôi']]],['Luyện Nghe - Đọc',[['practice','Luyện tập'],['study','Đọc/nghe mở rộng'],['topics','Chủ đề & lĩnh vực']]],['Viết - Nói',[['writing','Luyện Viết'],['speaking','Luyện Nói']]],['Thi thử',[['tests','Thi thử & chẩn đoán'],['errors','Sổ lỗi sai']]],['Từ vựng & Ngữ pháp',[['srs','Ôn flashcard'],['courses','Khóa từ vựng'],['vocab','Từ vựng'],['grammar','Game ngữ pháp']]],['YouTube',[['youtube','YouTube']]],['Tài liệu',[['lessons','Bài học'],['resources','Tài liệu web']]]];
+const platform = globalThis.EnglishPathPlatform;
+const navGroups = [['Học hôm nay',[['dashboard','Tổng quan'],['roadmap','Lộ trình'],['profile','Mục tiêu của tôi']]],['Luyện Nghe - Đọc',[['practice','Luyện tập'],['study','Đọc/nghe mở rộng'],['reading','Tin tức & sách'],['topics','Chủ đề & lĩnh vực']]],['Viết - Nói',[['writing','Luyện Viết'],['speaking','Luyện Nói']]],['Thi thử',[['tests','Thi thử & chẩn đoán'],['errors','Sổ lỗi sai']]],['Tiến độ',[['reports','Thống kê & báo cáo']]],['Từ vựng & Ngữ pháp',[['srs','Ôn flashcard'],['courses','Khóa từ vựng'],['vocab','Từ vựng'],['grammar','Game ngữ pháp']]],['YouTube',[['youtube','YouTube']]],['Tài liệu',[['lessons','Bài học'],['resources','Tài liệu web']]]];
 const skillNames = {listening:'Nghe',reading:'Đọc',writing:'Viết',speaking:'Nói',general:'Nghe + Đọc'};
 
 // Study stopwatch: counts only while the tab is visible and the learner is active; all spans use Date.now deltas.
@@ -40,7 +41,8 @@ const studyTimer = (() => {
   }
   async function send(keepalive = false) {
     const seconds = Math.floor(unsent / 1000);
-    if (!user || seconds < 1) return;
+    // Heartbeats are never queued: skipped time stays in `unsent` and is sent once the network is back.
+    if (!user || seconds < 1 || platform?.connectivity.isOffline()) return;
     unsent -= seconds * 1000;
     try {
       const response = await fetch('/api/timer/heartbeat', {method:'POST',credentials:'same-origin',keepalive,headers:{'Content-Type':'application/json','X-Exam-Request':'1'},body:JSON.stringify({seconds})});
@@ -69,7 +71,7 @@ const studyTimer = (() => {
     bind(node) {
       widget = node;
       const toggle = button('Tạm dừng học',() => { step(); paused = !paused; last = Date.now(); draw(); },true);
-      toggle.classList.add('ghost','small'); toggle.disabled = false; node.append(toggle); draw();
+      toggle.classList.add('ghost','small'); toggle.title = 'Tạm dừng / tiếp tục đồng hồ học'; toggle.disabled = false; node.append(toggle); draw();
     },
     async flush() { step(); await send(); },
     watch(fn) { listeners.add(fn); fn(total()); return () => listeners.delete(fn); },
@@ -80,8 +82,42 @@ const studyTimer = (() => {
 function cleanupView() {
   experience?.beginNavigation();
   for (const cleanup of cleanups.splice(0)) cleanup();
+  delete document.body.dataset.kbMode;
   stopAudio();
 }
+
+// Each page is addressable as #/page[/id]; go() records it without re-rendering, popstate re-renders it.
+function go(path) { if (location.hash !== path) history.pushState(null,'',path); }
+const slug = id => encodeURIComponent(id);
+async function applyRoute() {
+  if (!location.hash) history.replaceState(null,'','#/dashboard');
+  const parts = location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent), [head = 'dashboard',id] = parts;
+  const pages = navGroups.flatMap(([,items]) => items.map(([key]) => key));
+  try {
+    if (id === undefined) return await navigate(pages.includes(head) ? head : 'dashboard');
+    if (!profile) return await navigate('profile');
+    if (head === 'reading' && id === 'doc' && /^\d+$/.test(parts[2] || '')) { const chapter = /^\d+$/.test(parts[3] || '') ? Number(parts[3]) : undefined; return await openReadingDoc(Number(parts[2]),chapter); }
+    if (head === 'reports') return await (id === 'week' ? renderReports('week',parts[2]) : renderReports());
+    if (head === 'practice') { page = 'practice'; return await openAttempt(Number(id)); }
+    if (head === 'tests') { page = 'tests'; return await openTest(Number(id)); }
+    if (head === 'task') { return renderTaskEditor(await api(`/tasks/${slug(id)}`).catch(error => { const kept = error.offline && platform?.recent.get('task',id); if (!kept) throw error; return kept; })); }
+    if (head === 'submission') return await openSubmission(Number(id));
+    if (head === 'topics') { page = 'topics'; return await openTopic(id); }
+    if (head === 'lesson') { page = 'courses'; return await openCourseLesson(id); }
+    if (head === 'grammar') { page = 'grammar'; return await openGrammarSession(Number(id)); }
+    if (head === 'youtube') { page = 'youtube'; return await openYoutube(id); }
+    if (head === 'courses') { page = 'courses'; return await (id === 'notebook' ? renderCourseNotebook() : id === 'ranking' ? renderCourseRanking() : openCourse(id)); }
+    if (head === 'study') {
+      page = 'study';
+      for (const skill of ['reading','listening']) {
+        const found = (await api(`/study?exam=${profile.exam}&skill=${skill}&level=5`)).items.find(item => item.id === id);
+        if (found) return openStudy(found);
+      }
+    }
+    return await navigate('dashboard');
+  } catch (error) { showError(error); if (error.offline !== true) await navigate('dashboard'); }
+}
+window.addEventListener('popstate',() => { if (user) void (async () => { if (pendingSave) await pendingSave().catch(() => {}); await applyRoute(); })(); });
 
 function clock(seconds) {
   const n = Math.max(0, Math.ceil(seconds));
@@ -118,12 +154,23 @@ function showError(error) {
 }
 
 async function api(path, method = 'GET', body, options = {}) {
-  const response = await fetch(`/api${path}`, {
-    method, credentials: 'same-origin',
-    ...(options.signal ? {signal:options.signal} : {}),
-    headers: { 'Content-Type': 'application/json', 'X-Exam-Request': '1' },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  let response;
+  try {
+    response = await fetch(`/api${path}`, {
+      method, credentials: 'same-origin',
+      ...(options.signal ? {signal:options.signal} : {}),
+      headers: { 'Content-Type': 'application/json', 'X-Exam-Request': '1' },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+  } catch (cause) {
+    if (cause?.name === 'AbortError') throw cause;
+    // fetch only rejects without a response when the network is gone; callers may queue the write.
+    platform?.connectivity.failed();
+    const error = new Error('Đang offline. Kiểm tra kết nối; dữ liệu đã nhập được giữ trên máy.');
+    error.offline = true;
+    throw error;
+  }
+  platform?.connectivity.ok();
   if (response.status === 204) return null;
   const type = response.headers.get('content-type') || '';
   const data = type.includes('application/json') ? await response.json() : null;
@@ -214,28 +261,42 @@ function shell(title, subtitle) {
     if (pendingSave) await pendingSave();
     await studyTimer.flush();
     await api('/auth/logout', 'POST', {});
-    user = null; profile = null; renderAuth();
+    // The service worker holds this user's API cache; drop it before another account can sign in.
+    await platform?.sw.clear(); platform?.clearUser();
+    user = null; profile = null; platform?.session.clear(); history.replaceState(null,'','#/');
+    renderAuth();
   },true);
-  logout.classList.add('ghost'); root.querySelector('.topbar-end').append(logout);
+  logout.classList.add('ghost'); logout.title = 'Đăng xuất'; root.querySelector('.topbar-end').append(logout);
   studyTimer.bind(root.querySelector('.study-timer'));
   const view = root.querySelector('#view'), experienceRoot = el('div'); experienceRoot.id = 'experience'; view.before(experienceRoot);
   ensureExperience(); experience?.mount(experienceRoot,{page,exam:page === 'tests'});
+  platform?.keys.mountSetting(experienceRoot.querySelector('.experience-options'));
+  cleanups.push(platform?.keys.register(appKeys) || (() => {}));
   return view;
 }
 
 async function loadUser() {
-  user = await api('/me');
-  profile = await api('/profile');
+  // Without network the last known identity is reused; the session cookie is still validated by the first online call.
+  try { user = await api('/me'); profile = await api('/profile'); platform?.session.save(user,profile); }
+  catch (error) {
+    const saved = error.offline && platform?.session.load();
+    if (!saved) throw error;
+    ({user,profile} = saved);
+  }
   // Local speech is optional; its failure must not keep a signed-in learner on the login form.
   speechConfig = await api('/speech/status').catch(() => null);
   studyTimer.start();
-  await navigate(profile ? 'dashboard' : 'profile');
+  platform?.setUser(user.id); void platform?.sw.setUser(user.id);
+  platform?.queue.setRunner(runQueued);
+  if (!profile) return navigate('profile');
+  await applyRoute();
 }
 
 async function navigate(next) {
   if (pendingSave) await pendingSave();
   page = next;
   if (!profile && page !== 'profile') page = 'profile';
+  go(`#/${page}`);
   if (page === 'profile') return renderProfile();
   if (page === 'practice') return renderPracticeList();
   if (page === 'lessons') return renderLessons();
@@ -249,8 +310,31 @@ async function navigate(next) {
   if (page === 'tests') return renderTests();
   if (page === 'study') return renderStudy();
   if (page === 'youtube') return renderYoutube();
+  if (page === 'reading') return renderReading();
+  if (page === 'reports') return renderReports();
+  if (page === 'roadmap') return renderRoadmap();
   if (page === 'writing' || page === 'speaking') return renderTasks(page);
   return renderDashboard();
+}
+
+// Opens what a report/roadmap `action` ({page, params}) points at; falls back to the page itself when params are not enough.
+async function runAction(action) {
+  const target = action?.page || 'dashboard', params = action?.params || {};
+  if (target === 'practice' && ['listening','reading'].includes(params.skill)) {
+    let section = params.section;
+    if (!section) section = (await api(`/catalog?exam=${profile.exam}`)).sections.find(s => s.skill === params.skill && s.items > 0)?.section;
+    if (section) { const attempt = await api('/practice','POST',{exam:profile.exam,skill:params.skill,section,mode:params.mode || 'adaptive'}); page = 'practice'; return renderAttempt(attempt); }
+  }
+  if ((target === 'writing' || target === 'speaking') && params.task_id) {
+    const task = await api(`/tasks/${slug(params.task_id)}`);
+    return renderTaskEditor(task,null,!!params.diagnostic && !task.shared);
+  }
+  if (target === 'tests' && params.mode) {
+    const data = await api('/tests','POST',{exam:profile.exam,skill:params.skill || 'general',mode:params.mode});
+    page = 'tests'; testIds(ids => [...new Set([...ids,data.attempt_id])]); return renderTest(data);
+  }
+  const pages = navGroups.flatMap(([,items]) => items.map(([key]) => key));
+  return navigate(pages.includes(target) ? target : 'dashboard');
 }
 
 function renderProfile() {
@@ -290,20 +374,21 @@ async function renderDashboard() {
   if (!view.isConnected) return;
   const hero = el('section', undefined, 'card hero');
   hero.append(el('p','Sẵn sàng cho hôm nay?','eyebrow'),el('h2',`${profile.daily_minutes} phút cho mục tiêu ${profile.target}`),el('p','Bắt đầu bằng một bài Nghe hoặc Đọc. Xem lại lời giải và ghi nhớ cách tìm đáp án.','lead'),button('Bắt đầu luyện tập →',() => navigate('practice')));
-  view.append(hero);
+  view.append(hero,roadmapDashboardCard(dashboard.plan.roadmap));
   const study = el('section',undefined,'card study-goal'), goalMinutes = profile.daily_minutes, goalBar = el('progress',undefined,'goal-bar'), goalText = el('p',undefined,'goal-text');
   goalBar.max = goalMinutes * 60; goalBar.setAttribute('aria-label','Tiến độ học hôm nay');
   study.append(el('h2','Thời gian học hôm nay'),goalText,goalBar,el('small','Đồng hồ chỉ tính khi bạn đang hoạt động trong tab này.','muted'));
   view.append(study);
   api('/timer/today').then(data => { studyTimer.today = data.seconds; }).catch(() => {});
-  cleanups.push(studyTimer.watch(seconds => { goalBar.value = Math.min(seconds,goalBar.max); goalText.textContent = `Hôm nay đã học ${Math.floor(seconds / 60)}/${goalMinutes} phút`; }));
+  cleanups.push(studyTimer.watch(seconds => { goalBar.value = Math.min(seconds,goalBar.max); goalText.textContent = `Hôm nay đã học ${Math.floor(seconds / 60)}/${goalMinutes} phút`; if (seconds >= goalBar.max) experience?.milestone('minutes','Bạn đã đạt mục tiêu phút học hôm nay!',{big:true}); }));
+  if (dashboard.streak >= 2) experience?.milestone('streak',`Bạn đã học ${dashboard.streak} ngày liên tiếp. Giữ nhịp nhé!`);
   if (dashboard.courses) {
     const courses = el('section',undefined,'card');
     courses.append(el('h2','Khóa từ vựng'),el('p',`Đã học ${dashboard.courses.learned} mục từ · ${dashboard.courses.due} từ đến hạn FSRS`),button('Học / ôn từ theo khóa',() => navigate('courses'),true));view.append(courses);
   }
   const metrics = el('div', undefined, 'grid metrics');
   for (const [value,label] of [[data.attempts,'Bài đã hoàn thành'],[data.total,'Câu đã luyện'],[data.total ? `${Math.round(data.correct/data.total*100)}%` : '—','Tỷ lệ trả lời đúng']]) {
-    const card = el('div',undefined,'card metric'); card.append(el('strong',String(value)),el('span',label)); metrics.append(card);
+    const card = el('div',undefined,'card metric'); const figure = el('strong'); experience?.countUp(figure,value); card.append(figure,el('span',label)); metrics.append(card);
   }
   view.append(metrics,el('h2','Bài luyện gần đây'));
   const today = el('section',undefined,'card');
@@ -417,6 +502,7 @@ function addPhraseCard(view, phrase = '', meaning = '', sourceItem, title = 'Lư
 }
 
 async function renderStudy() {
+  go('#/study');
   const view = shell('Đọc/nghe mở rộng','Chọn bài dễ hiểu; nếu phải tra quá nhiều từ, giảm level. Skim lấy ý chính, scan tìm thông tin; không tính điểm thi.');
   const skill = select([['reading','Đọc'],['listening','Nghe']]), level = select([['1','Level 1'],['2','Level 2'],['3','Level 3'],['4','Level 4'],['5','Level 5']]);
   level.value = '3'; const list = el('div',undefined,'grid');
@@ -435,6 +521,7 @@ async function renderStudy() {
 }
 
 function openStudy(item) {
+  go(`#/study/${slug(item.id)}`);
   const view = shell(item.title,'Đọc/nghe để hiểu ý chính. Bắt đầu phiên, hoàn thành bài rồi ghi nhận thời gian.');
   const mode = select(item.skill === 'reading' ? [['extensive','Đọc mở rộng'],['skim','Skimming · 60 giây'],['scan','Scanning · 30 giây']] : [['extensive','Nghe mở rộng']]);
   const status = el('p'), body = el('div'); body.hidden = true;
@@ -462,7 +549,8 @@ function openStudy(item) {
     body.append(text);
   }
   if (item.audio_script?.length) body.append(button('Nghe bài',() => speak(item.audio_script),true),details('Transcript để đối chiếu',item.audio_script.map(l => l.text).join('\n')));
-  const response = el('textarea'); response.rows = 3; response.placeholder = 'Một câu tóm tắt ý chính, hoặc thông tin bạn tìm được…'; body.append(field('Ghi nhớ sau khi đọc/nghe',response));
+  const response = el('textarea'); response.rows = 3; response.placeholder = 'Một câu tóm tắt ý chính, hoặc thông tin bạn tìm được…'; const responseField = field('Ghi nhớ sau khi đọc/nghe',response); body.append(responseField);
+  keepDraft(responseField,`study:${item.id}`);
   const finish = button('Hoàn thành và lưu thời gian',async () => {
     if (!session) return;
     const result = await api(`/study/${session.id}/finish`,'POST',{seconds:Math.floor((performance.now()-started)/1000)});
@@ -622,6 +710,7 @@ function transcriptAnnotations(item, result, lines) {
 function renderAttempt(attempt) {
   stopAudio();
   page = attempt.topic_id ? 'topics' : 'practice';
+  go(`#/practice/${attempt.attempt_id}`);
   const {item,result} = attempt;
   const audioLines = [...(item.audio_script || [])];
   if (item.options_audio_only) audioLines.splice(0,audioLines.length,...practiceAudio(item));
@@ -636,7 +725,7 @@ function renderAttempt(attempt) {
   if (item.graphic) view.append(el('pre',item.graphic,'passage'));
   if (audioLines.length) {
     const audio = el('div',undefined,'audio');
-    audio.append(el('p','Nghe đoạn hội thoại / bài nói'),button('▶ Phát bài nghe',() => speak(audioLines)),document.createTextNode(' '),button('Dừng',stopAudio,true),el('p','Giọng đọc tổng hợp phụ thuộc thiết bị; transcript mở sau khi nộp.','footnote'));
+    audio.append(el('p','Nghe đoạn hội thoại / bài nói'),kbMark(button('▶ Phát bài nghe',() => speak(audioLines)),'play'),document.createTextNode(' '),button('Dừng',stopAudio,true),el('p','Giọng đọc tổng hợp phụ thuộc thiết bị; transcript mở sau khi nộp.','footnote'));
     view.append(audio);
   }
   for (const passage of item.passages || []) {
@@ -692,6 +781,7 @@ function renderAttempt(attempt) {
     }
     form.append(field);
   }
+  let draft = null, queued = false;
   if (!result) {
     const submit = el('button','Nộp bài & xem lời giải','btn'); submit.type = 'submit'; form.append(submit);
     form.append(el('p','Câu bỏ trống được tính là chưa đúng.','footnote'));
@@ -701,14 +791,16 @@ function renderAttempt(attempt) {
       try {
         const answers = Object.fromEntries([...inputs].map(([id,name]) => [id,data.get(name) || '']));
         const evidence = evidenceInputs.size ? Object.fromEntries([...evidenceInputs].map(([id,input]) => [id,input.value.trim()])) : undefined;
-        const graded = await api(`/practice/${attempt.attempt_id}/submit`,'POST',{answers,evidence});
+        const graded = await submitOrQueue('practice_submit',`/practice/${attempt.attempt_id}/submit`,{answers,evidence},`Bài luyện tập #${attempt.attempt_id}`);
+        if (!graded) { queued = true; return; }
+        draft?.clear();
       if (view.isConnected) {
         renderAttempt({...attempt,result:graded});
         experience?.feedback('complete','Đã hoàn thành bài luyện. Cùng xem bằng chứng và chữa những câu còn vướng nhé.',`practice:${attempt.attempt_id}`);
         window.scrollTo({top:0,behavior:experience?.state().reducedMotion ? 'auto' : 'smooth'});
       }
       } catch (error) { showError(error); }
-      finally { submit.disabled = false; }
+      finally { submit.disabled = queued; }
     });
   }
   if (result) {
@@ -719,6 +811,7 @@ function renderAttempt(attempt) {
     view.append(summary);
   }
   view.append(form);
+  if (!result) draft = keepDraft(form,`practice:${attempt.attempt_id}`);
   if (result && audioLines.length) {
     const transcript = el('details',undefined,'card'); transcript.append(el('summary','Transcript'));
     const annotations = transcriptAnnotations(item,result,audioLines);
@@ -939,7 +1032,8 @@ function addListeningReview(view, item) {
   const speed = select([['0.8','0.8×'],['1','1.0×'],['1.1','1.1×']]);
   const text = el('textarea'); text.rows = 3; text.maxLength = 4000;
   const result = el('div');
-  box.append(field('Chọn câu',line),field('Tốc độ',speed),button('▶ Nghe câu này',() => speak([lines[Number(line.value)]],Number(speed.value))),field('Chép lại câu bạn nghe được',text),button('Đối chiếu',async () => {
+  line.dataset.kb = 'line'; speed.dataset.kb = 'speed';
+  box.append(field('Chọn câu',line),field('Tốc độ',speed),kbMark(button('▶ Nghe câu này',() => speak([lines[Number(line.value)]],Number(speed.value))),'play'),field('Chép lại câu bạn nghe được',text),button('Đối chiếu',async () => {
     const data = await api('/dictation','POST',{item_id:item.id,line_index:Number(line.value),text:text.value});
     if (box.isConnected) result.replaceChildren(renderDiff(data));
   }),result);
@@ -976,7 +1070,7 @@ async function renderCards() {
     for (const [quality,label] of [[0,'Quên'],[2,'Cần gợi ý'],[3,'Khó'],[4,'Nhớ'],[5,'Rất dễ']]) grades.append(button(label,async () => {
       const buttons = [...grades.querySelectorAll('button')]; buttons.forEach(node => { node.disabled = true; });
       try {
-        await api('/srs/review','POST',{word:card.word,direction:card.direction,version:card.version,quality}); index++; next();
+        await submitOrQueue('srs_review','/srs/review',{word:card.word,direction:card.direction,version:card.version,quality},'Thẻ ôn tập',false,true); index++; next();
         experience?.feedback(quality < 3 ? 'retry' : 'correct',quality < 3 ? 'Gặp lại thêm một lần sẽ giúp nhớ lâu hơn.' : 'Bạn đã tự nhớ lại được rồi!',`srs:${card.word}:${card.direction}:${card.version}`);
       }
       catch (error) { if (error.status === 409 && view.isConnected) await renderCards(); throw error; }
@@ -1151,6 +1245,7 @@ function remainingTime(deadline, serverNow, startedAt, now = performance.now()) 
 
 function renderTest(data) {
   page = 'tests';
+  go(`#/tests/${data.attempt_id}`);
   const view = shell(`Bài thi #${data.attempt_id}`,`${data.exam.toUpperCase()} · ${skillNames[data.skill]} · ${data.mode} · ${clock(data.duration_sec)}`);
   const result = data.result, answers = structuredClone(data.answers || {});
   const form = el('form'), bar = el('div',undefined,'test-bar card');
@@ -1164,6 +1259,7 @@ function renderTest(data) {
   const flush = async () => { if (!closed) await saver.flush(); };
   if (!result) {
     pendingSave = flush;
+    document.body.dataset.kbMode = 'exam';
     window.addEventListener('beforeunload',leave);
     cleanups.push(() => { closed = true; if (pendingSave === flush) pendingSave = null; window.removeEventListener('beforeunload',leave); });
   }
@@ -1185,6 +1281,13 @@ function renderTest(data) {
       closed = true;
       if (pendingSave === flush) pendingSave = null;
     } catch (error) {
+      if (error.offline) {
+        // The deadline passed or the learner submitted offline: keep the answers and let the queue deliver them once.
+        platform?.queue.add({kind:'test_submit',path:`/tests/${data.attempt_id}/submit`,body:{answers:expired ? {} : answers},label:`Bài thi #${data.attempt_id}`,attempt:data.attempt_id});
+        closed = true; if (pendingSave === flush) pendingSave = null; disableAnswers(true);
+        if (view.isConnected) { showError(new Error('Đang offline — bài thi đã lưu trong hàng đợi và sẽ tự nộp khi có mạng.')); status.textContent = 'Bài đã vào hàng đợi, sẽ tự nộp khi có mạng.'; }
+        return;
+      }
       retryAfter = performance.now() + 5000;
       if (view.isConnected) { showError(error); status.textContent = expired ? 'Hết giờ. Chưa tải được kết quả; sẽ thử lại.' : 'Chưa nộp được. Hãy kiểm tra kết nối rồi nộp lại.'; }
       if (!expired) disableAnswers(false);
@@ -1274,7 +1377,7 @@ function renderTest(data) {
 }
 
 async function renderTasks(skill, diagnostic = false) {
-  page = skill;
+  page = skill; go(`#/${skill}`);
   const view = shell(`${diagnostic ? 'Chẩn đoán' : 'Luyện'} ${skillNames[skill]}`,'Chọn đề, thực hành, tự kiểm tra và sửa lại theo phản hồi. Khi chẩn đoán, bài mẫu chỉ mở sau khi nộp.');
   const [data,history] = await Promise.all([api(`/tasks?exam=${profile.exam}&skill=${skill}`),api('/submissions')]);
   if (!view.isConnected) return;
@@ -1337,6 +1440,7 @@ function structuredModel(task, sample) {
 
 function renderTaskEditor(task, parent = null, diagnostic = false) {
   page = task.topic_id ? 'topics' : task.skill;
+  go(`#/task/${slug(task.id)}`); platform?.recent.set('task',task.id,task);
   const view = shell(task.title,`${task.foundation ? 'Nền tảng dùng chung' : task.exam.toUpperCase()} · ${skillNames[task.skill]} · ${parent ? 'Sửa bài đã nộp' : diagnostic ? 'Chẩn đoán đầu vào' : 'Thực hành'}`);
   if (diagnostic) experience?.setExam(true);
   view.append(button(task.topic_id ? '← Về chủ đề' : '← Chọn đề',() => task.topic_id ? openTopic(task.topic_id) : renderTasks(task.skill,diagnostic),true),el('div',task.prompt,'passage'));
@@ -1386,21 +1490,28 @@ function renderTaskEditor(task, parent = null, diagnostic = false) {
     const row = el('label',undefined,'option'); row.append(check,el('span',label)); form.append(row);
   }
   const submit = el('button','Nộp & nhận phản hồi offline','btn'); submit.type = 'submit'; form.append(submit);
+  const pending = {};
   form.addEventListener('submit',async event => {
     event.preventDefault();
     if (capture?.isRecording()) { showError(new Error('Dừng ghi và nghe lại bản ghi trước khi nộp.')); return; }
     if (new TextEncoder().encode(text.value).length > 30000) { showError(new Error('Bài làm vượt giới hạn 30000 byte.')); return; }
-    submit.disabled = true;
+    submit.disabled = true; let queued = false;
     try {
-      const result = await api('/submissions','POST',{task_id:task.id,text:text.value,duration_sec:duration.value ? Number(duration.value) : undefined,parent_id:parent?.id,diagnostic,self_review:selfReview.value});
+      // The server dedupes by client_id, so a resend (lost response, offline queue) can never create a second copy; same content keeps the same id.
+      const signature = JSON.stringify([text.value,duration.value,selfReview.value]);
+      if (pending.signature !== signature) Object.assign(pending,{signature,id:crypto.randomUUID()});
+      const result = await submitOrQueue('submission','/submissions',{task_id:task.id,text:text.value,duration_sec:duration.value ? Number(duration.value) : undefined,parent_id:parent?.id,diagnostic,self_review:selfReview.value,client_id:pending.id},`Bài ${skillNames[task.skill]} «${task.title}»`);
+      if (!result) { queued = true; return; }
+      draft?.clear();
       if (view.isConnected) {
         if (task.topic_id) result.task.topic_id = task.topic_id;
         await renderSubmission(result);
         experience?.feedback('complete','Bạn đã hoàn thành một lượt thực hành. Đọc phản hồi rồi chọn một điểm để cải thiện nhé.',`submission:${result.id}`);
       }
-    } catch (error) { showError(error); } finally { submit.disabled = false; }
+    } catch (error) { showError(error); } finally { submit.disabled = queued; }
   });
   view.append(form);
+  const draft = keepDraft(form,`task:${task.id}:${parent?.id || 0}`);
   const leave = event => { if (text.value.trim() !== (parent?.text || '').trim()) { event.preventDefault(); event.returnValue = ''; } };
   window.addEventListener('beforeunload',leave); cleanups.push(() => window.removeEventListener('beforeunload',leave));
 }
@@ -1433,7 +1544,7 @@ function addCountdown(view, seconds, title, options = {}) {
     if (running()) { remaining = left(); halt(); startButton.textContent = 'Tiếp tục đếm giờ'; draw(); return; }
     if (expired || remaining <= 0) reset();
     end = Date.now() + remaining; note.hidden = true; startButton.textContent = 'Tạm dừng đếm giờ';
-    interval = setInterval(() => { if (!box.isConnected) halt(); else if (Date.now() >= end) finish(); else draw(); },250);
+    interval = setInterval(() => { if (!box.isConnected) halt(); else if (Date.now() >= end) finish(); else { draw(); experience?.tick(left() / 1000); } },250);
   },true);
   startButton.disabled = false;
   const resetButton = button('Đặt lại giờ',() => reset(),true);
@@ -1453,6 +1564,7 @@ function rangeText(range) { return range ? `${range.low}–${range.high}` : 'Ch�
 
 async function renderSubmission(data) {
   page = data.task.topic_id ? 'topics' : data.task.skill;
+  go(`#/submission/${data.id}`);
   const view = shell('Phản hồi bài làm',`${data.task.title} · Bài #${data.id}${data.parent_id ? ` · Sửa từ #${data.parent_id}` : ''}`);
   const heuristic = data.heuristic, metrics = data.metrics;
   const hero = el('section',undefined,'card hero');
@@ -1538,7 +1650,7 @@ function courseWord(w) {
 }
 
 async function renderCourses() {
-  page = 'courses';
+  page = 'courses'; go('#/courses');
   const view = shell('Khóa từ vựng','Học theo nhóm 5 từ: xem thẻ → tự nhớ lại → nghe/chọn/gõ → ôn khi đến hạn.');
   const data = await api('/courses'); if (!view.isConnected) return;
   const actions = el('div',undefined,'actions');
@@ -1562,7 +1674,7 @@ async function renderCourses() {
 const topicFilters = {q:'',domain:'',exam:'',level:'',skill:''};
 let grammarTopic = '';
 async function renderGrammar() {
-  page='grammar';const view=shell('Game ngữ pháp','Nhớ quy tắc → thử trong câu → hiểu vì sao → gặp lại sau. Không đua tốc độ, không quy đổi thành điểm thi.');
+  page='grammar';go('#/grammar');const view=shell('Game ngữ pháp','Nhớ quy tắc → thử trong câu → hiểu vì sao → gặp lại sau. Không đua tốc độ, không quy đổi thành điểm thi.');
   const data=await api('/grammar');if(!view.isConnected)return;
   const topic=select([['','Trộn các chủ điểm'],...data.topics.map(r=>[r.topic.id,`${r.topic.name_vi} · level ${r.topic.level}`])]);topic.value=grammarTopic;
   topic.addEventListener('change',()=>{grammarTopic=topic.value;});view.append(field('Chủ điểm ngữ pháp',topic));
@@ -1582,7 +1694,7 @@ async function renderGrammar() {
 }
 async function openGrammarSession(id){const previous=root.firstElementChild,state=await api(`/grammar/sessions/${id}`);if(previous?.isConnected)renderGrammarSession(state);}
 function renderGrammarSession(state){
-  page='grammar';const view=shell(state.complete?'Hoàn thành lượt ngữ pháp':'Phòng luyện ngữ pháp','Đọc ngữ cảnh, tự thử trước khi mở gợi ý. Lượt đang làm được lưu theo tài khoản.');
+  page='grammar';if(!state.complete)go(`#/grammar/${state.id}`);const view=shell(state.complete?'Hoàn thành lượt ngữ pháp':'Phòng luyện ngữ pháp','Đọc ngữ cảnh, tự thử trước khi mở gợi ý. Lượt đang làm được lưu theo tài khoản.');
   view.append(button('← Game ngữ pháp',renderGrammar,true));
   if(state.complete){const box=el('section',undefined,'card hero stack');box.append(el('h2',`Đúng lần đầu ${state.first_correct}/${state.total} câu`),el('p','Các câu cần ôn đã được lưu. Đừng chỉ học thuộc đáp án: hãy nói một câu mới dùng cùng quy tắc.'),button('Chọn lượt tiếp theo',renderGrammar));view.append(box);return;}
   const q=state.question,header=el('div',undefined,'grammar-score'),progress=el('progress',undefined,'grammar-progress');progress.max=state.total;progress.value=state.answered_first;progress.setAttribute('aria-label','Số câu đã thử lần đầu');
@@ -1591,7 +1703,7 @@ function renderGrammarSession(state){
   const prompt=el('h2',q.prompt);prompt.tabIndex=-1;card.append(el('p',({choose:'Chọn dạng đúng',build:'Xếp câu đúng',fix:'Thám tử sửa lỗi'})[q.kind],'eyebrow'),prompt,details('Gợi ý quy tắc',q.tip_vi));
   let answer=()=>'',ordered=[];const controls=[];
   if(q.kind==='choose'){
-    const choices=el('div',undefined,'stack');for(const text of q.choices){const option=el('label',undefined,'option'),radio=el('input');radio.type='radio';radio.name='choice';radio.value=text;radio.required=true;controls.push(radio);option.append(radio,el('span',text));choices.append(option);}answer=()=>form.querySelector('input[name=choice]:checked')?.value||'';form.append(choices);
+    const choices=el('div',undefined,'stack');choices.dataset.kbChoices='';for(const text of q.choices){const option=el('label',undefined,'option'),radio=el('input');radio.type='radio';radio.name='choice';radio.value=text;radio.required=true;controls.push(radio);option.append(radio,el('span',text));choices.append(option);}answer=()=>form.querySelector('input[name=choice]:checked')?.value||'';form.append(choices);
   }else if(q.kind==='fix'){
     const input=el('textarea');input.rows=3;input.required=true;input.maxLength=1000;input.autocomplete='off';input.spellcheck=false;answer=()=>input.value;controls.push(input);form.append(field('Câu đã sửa',input),el('small','Viết lại cả câu. Không chấm viết hoa và dấu chấm/phẩy; hãy giữ nghĩa và tập trung quy tắc đang luyện.'));
   }else{
@@ -1611,7 +1723,7 @@ function renderGrammarSession(state){
       feedback.append(heading,el('p',`Mẫu đúng: ${data.answer}`),el('p',data.explanation_vi,'grammar-rule'),el('p',data.contrast_vi,'muted'),el('small',data.repeated?'Câu này sẽ quay lại cuối lượt để bạn thử nhớ lại.':data.first_attempt?'Đã ghi nhận lần thử đầu.':'Đây là lần củng cố; không cộng lại vào tỷ lệ đúng lần đầu.'));
       const say=q.kind==='choose'?q.prompt.replace('___',()=>data.answer):data.answer;
       feedback.append(button('Nghe câu đúng',()=>speak([{text:say,voice:'en-US'}]),true),button(data.next.complete?'Xem kết quả lượt chơi':'Câu tiếp theo',()=>renderGrammarSession(data.next)));view.append(feedback);heading.focus();
-      experience?.feedback(data.next.complete?'complete':data.correct?'correct':'retry',data.correct?'Đúng rồi. Thử đặt một câu khác cùng quy tắc nhé.':'Đọc lý do rồi thử tự nhớ khi câu quay lại.',`grammar:${state.id}:${state.turn}`);experience?.animate(feedback);
+      experience?.feedback(data.next.complete?'complete':data.correct?'correct':'retry',data.correct?'Đúng rồi. Thử đặt một câu khác cùng quy tắc nhé.':'Đọc lý do rồi thử tự nhớ khi câu quay lại.',`grammar:${state.id}:${state.turn}`);experience?.animate(feedback,data.correct ? 'correct' : 'wrong');
     }catch(error){showError(error);submit.disabled=false;for(const node of controls)node.disabled=node.dataset.keepDisabled==='true';}
   });
 }
@@ -1620,7 +1732,7 @@ function topicCoverage(row) {
   return `${c.vocabulary} từ/cụm · Nghe ${c.listening} · Đọc ${c.reading} · Viết ${c.writing} · Nói ${c.speaking} · Đã làm ${p.completed_exercises}/${p.total_exercises} bài · Đã học ${p.learned_vocabulary}/${p.total_vocabulary} từ`;
 }
 async function renderTopics() {
-  page = 'topics';
+  page = 'topics'; go('#/topics');
   const view = shell('Chủ đề & lĩnh vực','Học từ trong ngữ cảnh rồi luyện Nghe → Đọc → Viết → Nói. Tiến độ dùng lại bài và thẻ gốc.');
   const initial = await api('/topics'); if (!view.isConnected) return;
   const form = el('form',undefined,'card topic-filters'), search = el('input'); search.type = 'search'; search.value = topicFilters.q; search.maxLength = 150;
@@ -1657,7 +1769,7 @@ async function renderTopics() {
   if (Object.values(topicFilters).some(Boolean)) await filter(); else draw(initial);
 }
 async function openTopic(id) {
-  page = 'topics'; const view = shell('Gói học theo chủ đề','Bài nền tảng luyện ngôn ngữ, không thay thế đề thi hoặc tư vấn chuyên môn.');
+  page = 'topics'; go(`#/topics/${slug(id)}`); const view = shell('Gói học theo chủ đề','Bài nền tảng luyện ngôn ngữ, không thay thế đề thi hoặc tư vấn chuyên môn.');
   const data = await api(`/topics/${encodeURIComponent(id)}`); if (!view.isConnected) return;
   root.querySelector('main h1').textContent = data.summary.topic.title_vi;
   view.append(button('← Chủ đề & lĩnh vực',renderTopics,true),el('p',data.summary.topic.title_en,'lead'),el('p',topicCoverage(data.summary),'card'));
@@ -1704,7 +1816,7 @@ async function openTopic(id) {
 }
 
 async function openCourse(id) {
-  page = 'courses'; const view = shell('Bài học theo khóa','Mỗi nghĩa và ví dụ được giữ trong bài gốc, kể cả khi một từ xuất hiện ở nhiều khóa.');
+  page = 'courses'; go(`#/courses/${slug(id)}`); const view = shell('Bài học theo khóa','Mỗi nghĩa và ví dụ được giữ trong bài gốc, kể cả khi một từ xuất hiện ở nhiều khóa.');
   const data = await api(`/courses/${encodeURIComponent(id)}`); if (!view.isConnected) return;
   root.querySelector('main h1').textContent = data.course.title;
   view.append(el('p',data.course.description),button('Về khóa từ vựng',renderCourses,true));
@@ -1723,7 +1835,7 @@ async function openCourse(id) {
 }
 
 async function renderCourseRanking() {
-  page = 'courses';const view = shell('Xếp hạng từ vựng','20 học viên có nhiều mục từ đã học nhất trong hệ thống. Tên hiển thị xuất hiện ở bảng này.');
+  page = 'courses'; go('#/courses/ranking');const view = shell('Xếp hạng từ vựng','20 học viên có nhiều mục từ đã học nhất trong hệ thống. Tên hiển thị xuất hiện ở bảng này.');
   const data = await api('/courses/ranking');if (!view.isConnected) return;
   view.append(button('Về khóa từ vựng',renderCourses,true));
   const list = el('ol',undefined,'stack');
@@ -1732,7 +1844,7 @@ async function renderCourseRanking() {
 }
 
 async function openCourseLesson(id) {
-  page = 'courses'; const view = shell('Từ vựng trong bài','Đọc ví dụ, nghe và tự đặt câu trước khi bắt đầu lượt học.');
+  page = 'courses'; go(`#/lesson/${slug(id)}`); const view = shell('Từ vựng trong bài','Đọc ví dụ, nghe và tự đặt câu trước khi bắt đầu lượt học.');
   const data = await api(`/course-lessons/${encodeURIComponent(id)}`); if (!view.isConnected) return;
   root.querySelector('main h1').textContent = data.lesson.title;
   const actions = el('div',undefined,'actions');
@@ -1743,7 +1855,7 @@ async function openCourseLesson(id) {
 }
 
 async function renderCourseNotebook(offset = 0, query = '', selectedLevel = '') {
-  page = 'courses'; const view = shell('Sổ tay từ đã học','Tìm lại nghĩa, câu ví dụ và cấp độ ghi nhớ theo từng bài.');
+  page = 'courses'; go('#/courses/notebook'); const view = shell('Sổ tay từ đã học','Tìm lại nghĩa, câu ví dụ và cấp độ ghi nhớ theo từng bài.');
   const data = await api(`/courses/notebook?offset=${offset}&q=${encodeURIComponent(query)}${selectedLevel ? `&level=${selectedLevel}` : ''}`); if (!view.isConnected) return;
   const search = el('input'); search.type = 'search'; search.value = query;
   const lv = select([['','Tất cả cấp'],...[1,2,3,4,5].map(n => [String(n),`Cấp ${n}`])]); lv.value = selectedLevel;
@@ -1794,14 +1906,14 @@ async function runCourseQuiz(id,view,box,mode,lessonId,topicId) {
   const q = state.question, card = el('section',undefined,'card stack');
   card.append(el('p',q.kind === 'en2vi' ? 'Chọn nghĩa tiếng Việt' : q.kind === 'listen' ? 'Nghe và chọn từ đúng' : 'Gõ từ tiếng Anh','eyebrow'),el('h2',q.prompt));
   if (q.audio_text) card.append(button('Nghe lại',() => speak([{text:q.audio_text}]),true));
-  const controls = el('div',undefined,'stack'),feedback = el('div',undefined,'stack');
+  const controls = el('div',undefined,'stack'),feedback = el('div',undefined,'stack'); controls.dataset.kbChoices = '';
   async function submit(answer) {
     const data = await api(`/course-sessions/${id}/answer`,'POST',{turn:state.turn,answer}); if (!view.isConnected) return;
     controls.replaceChildren();stopAudio();
     const next = button('Tiếp tục',() => runCourseQuiz(id,view,box,mode,lessonId,topicId));
     feedback.replaceChildren(el('h3',data.correct ? 'Chính xác' : 'Chưa đúng — từ này sẽ quay lại'),courseWord(data.entry),next);
     experience?.feedback(data.done ? 'complete' : data.correct ? 'correct' : 'retry',data.done ? 'Hoàn thành lượt học! Hẹn gặp lại những từ này ở lịch ôn nhé.' : data.correct ? 'Chính xác! Thử dùng từ này trong một câu của bạn nhé.' : 'Không sao, từ này sẽ quay lại để bạn thử thêm lần nữa.',`course:${id}:${state.turn}`);
-    experience?.animate(feedback);
+    experience?.animate(feedback,data.correct ? 'correct' : 'wrong');
     next.focus();
   }
   if (q.kind === 'vi2en') {
@@ -1849,7 +1961,7 @@ function ytCard(video, onOpen, onDelete) {
 }
 
 async function renderYoutube() {
-  page = 'youtube';
+  page = 'youtube'; go('#/youtube');
   const view = shell('Học qua YouTube','Tìm video có phụ đề, chọn kỹ năng Nghe, Nói, Đọc, Viết hoặc Dịch rồi bắt đầu.');
   const form = el('form',undefined,'yt-search'); form.setAttribute('role','search');
   const query = el('input'); query.type = 'search'; query.maxLength = 100; query.value = ytSearch.q; query.placeholder = 'Tìm video tiếng Anh: TED-Ed, IELTS speaking…';
@@ -1944,25 +2056,53 @@ async function renderYoutube() {
 const YT_SKILLS = [['listen','Nghe','Nghe từng đoạn rồi gõ lại đúng câu.'],['speak','Nói','Nói theo từng câu và đối chiếu bằng văn bản.'],['read','Đọc','Điền từ còn thiếu và tra từ trong bản chép lời.'],['write','Viết','Tóm tắt hoặc nêu ý kiến về video.'],['translate','Dịch','Dịch từng câu sang tiếng Việt.']];
 
 async function openYoutube(id) {
-  page = 'youtube';
+  page = 'youtube'; go(`#/youtube/${slug(id)}`);
   const video = await api(`/youtube/videos/${id}`);
   const view = shell(video.title,'Chọn một kỹ năng rồi bấm Bắt đầu.');
   if (!view.isConnected) return;
   const lines = video.lines;
-  let current = 0, tab = 'listen', stopTimer;
+  let current = 0, tab = 'listen', stopTimer, tabDraft, playing = false, rate = 1;
+  cleanups.push(() => tabDraft?.dispose());
   const frame = el('iframe',undefined,'yt-player');
   frame.title = 'Video YouTube';
   frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
   frame.setAttribute('allow','encrypted-media; picture-in-picture');
   frame.allowFullscreen = true;
   frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.video_id)}?enablejsapi=1&rel=0`;
-  const command = (func,args = []) => { try { frame.contentWindow?.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube-nocookie.com'); } catch { /* player not ready */ } };
+  const post = message => { try { frame.contentWindow?.postMessage(JSON.stringify(message),'https://www.youtube-nocookie.com'); } catch { /* player not ready */ } };
+  const command = (func,args = []) => post(func === 'listening' ? {event:'listening',id:1,channel:'widget'} : {event:'command',func,args});
+  // The embed only reports currentTime/playerState after a "listening" handshake; the stop timer is
+  // re-anchored to the real position once playback starts, so seek/buffer delay and playback rate do not skew it.
+  let activeLine, awaitStart = false, ytSeen = false;
+  const stopAfter = seconds => { clearTimeout(stopTimer); stopTimer = setTimeout(() => { playing = false; awaitStart = false; command('pauseVideo'); },Math.max(.3,seconds) * 1000); };
   function playLine(index = current) {
-    const line = lines[index]; clearTimeout(stopTimer);
+    const line = lines[index]; activeLine = line;
     command('seekTo',[line.start,true]); command('playVideo');
-    stopTimer = setTimeout(() => command('pauseVideo'),Math.max(1,line.end - line.start) * 1000);
+    playing = true; awaitStart = true;
+    stopAfter(Math.max(1,line.end - line.start) / rate);
   }
-  cleanups.push(() => clearTimeout(stopTimer));
+  const onYtMessage = event => {
+    if (event.source !== frame.contentWindow || event.origin !== 'https://www.youtube-nocookie.com') return;
+    let data; try { data = JSON.parse(event.data); } catch { return; }
+    ytSeen = true;
+    const info = data?.info;
+    if (awaitStart && activeLine && info?.playerState === 1 && typeof info.currentTime === 'number') {
+      awaitStart = false; stopAfter((activeLine.end - info.currentTime) / rate);
+    }
+  };
+  window.addEventListener('message',onYtMessage);
+  const listenTimer = setInterval(() => { if (ytSeen) clearInterval(listenTimer); else command('listening'); },500);
+  cleanups.push(() => { clearTimeout(stopTimer); clearInterval(listenTimer); window.removeEventListener('message',onYtMessage); });
+  const RATES = [.5,.75,1,1.25,1.5];
+  const setRate = step => { rate = RATES[Math.min(RATES.length - 1,Math.max(0,RATES.indexOf(rate) + step))]; command('setPlaybackRate',[rate]); platform?.say(`Tốc độ ${rate}×`); };
+  cleanups.push(platform?.keys.register([
+    {keys:['Space'],help:['Video','Space','Phát / dừng video'],run:() => { clearTimeout(stopTimer); awaitStart = false; command(playing ? 'pauseVideo' : 'playVideo'); playing = !playing; }},
+    {keys:['r'],help:['Video','R','Nghe lại đoạn'],run:() => playLine()},
+    {keys:[','],help:['Video',',','Đoạn trước'],run:() => { goLine(current - 1); }},
+    {keys:['.'],help:['Video','.','Đoạn sau'],run:() => { goLine(current + 1); }},
+    {keys:['['],help:['Video','[','Chậm hơn'],run:() => setRate(-1)},
+    {keys:[']'],help:['Video',']','Nhanh hơn'],run:() => setRate(1)},
+  ]) || (() => {}));
   const picker = select(lines.map((line,index) => [String(index),`Câu ${index + 1} · ${ytTime(line.start)}`]));
   const panel = el('div',undefined,'card stack'), tabs = el('div',undefined,'actions yt-tabs');
   tabs.setAttribute('role','tablist');
@@ -1978,7 +2118,8 @@ async function openYoutube(id) {
   async function check(mode,input) { return api(`/youtube/videos/${id}/check`,'POST',{line_index:current,mode,input}); }
   function showTab() {
     for (const [key,node] of Object.entries(tabButtons)) { node.className = `btn${key === tab ? '' : ' secondary'}`; node.setAttribute('aria-selected',String(key === tab)); }
-    nav.hidden = tab === 'write'; panel.replaceChildren(); ({listen:buildListen,speak:buildSpeak,translate:buildTranslate,read:buildRead,write:buildWrite})[tab]();
+    nav.hidden = tab === 'write'; tabDraft?.dispose(); panel.replaceChildren(); ({listen:buildListen,speak:buildSpeak,translate:buildTranslate,read:buildRead,write:buildWrite})[tab]();
+    tabDraft = platform?.drafts.bind(panel,`yt:${id}:${tab}:${tab === 'write' ? 0 : current}`);
   }
   function buildListen() {
     const text = el('textarea'); text.rows = 3; text.maxLength = 2000; const result = el('div');
@@ -2103,6 +2244,131 @@ async function openYoutube(id) {
   const watch = el('div',undefined,'yt-watch'); watch.append(frame,skills);
   view.append(back,watch,practice);
 }
+
+// ---------------------------------------------------------------- Drafts, offline queue, keyboard
+function keepDraft(container, key) {
+  const draft = platform?.drafts.bind(container,key);
+  if (draft) cleanups.push(() => draft.dispose());
+  return draft;
+}
+function kbMark(node, name) { node.dataset.kb = name; return node; }
+
+async function submitOrQueue(kind, path, body, label, confirm = false, quiet = false) {
+  try { return await api(path,'POST',body); }
+  catch (error) {
+    if (!error.offline || !platform) throw error;
+    platform.queue.add({kind,path,body,label,confirm});
+    if (!quiet) showError(new Error(confirm ? `Đang offline — ${label} đã lưu trên máy. Bấm "Gửi bài đã lưu" khi có mạng.` : `Đang offline — ${label} đã lưu trong hàng đợi và sẽ tự gửi khi có mạng.`));
+    return null;
+  }
+}
+
+// Replays one queued write. 'keep' stops the loop (still offline / signed out); anything else removes the item.
+async function runQueued(item) {
+  try {
+    const base = item.path.replace(/\/submit$/,'');
+    if (item.kind === 'practice_submit' || item.kind === 'test_submit') {
+      // Re-check server state first so a request that actually landed before the connection dropped is never repeated.
+      if ((await api(base)).result) { platform.say(`${item.label} đã được nộp trước đó.`); return 'skip'; }
+      await api(item.path,'POST',item.body);
+    } else if (item.kind === 'submission') {
+      // Items queued before client_id existed get one now; from here every retry carries the same key.
+      if (!item.body.client_id) { item.body.client_id = crypto.randomUUID(); platform.queue.update(item.id,{body:item.body}); }
+      await api(item.path,'POST',item.body);
+    } else await api(item.path,'POST',item.body);
+    if (item.kind === 'submission') platform.drafts.discard(`task:${item.body.task_id}:${item.body.parent_id || 0}`);
+    if (item.kind === 'practice_submit') platform.drafts.discard(`practice:${item.path.split('/')[2]}`);
+    if (item.kind !== 'srs_review') platform.say(`Đã gửi ${item.label}.`);
+    if (item.kind === 'practice_submit' || item.kind === 'test_submit') { if (location.hash.startsWith(`#/${item.kind === 'test_submit' ? 'tests' : 'practice'}/${item.path.split('/')[2]}`)) void applyRoute(); }
+    return 'sent';
+  } catch (error) {
+    if (error.offline || error.status === 401) return 'keep';
+    showError(error); return 'skip';
+  }
+}
+
+const KB_PRIMARY = ['Kiểm tra câu','Kiểm tra','Câu tiếp theo','Xem kết quả lượt chơi','Tiếp tục','Thẻ tiếp','Bắt đầu kiểm tra','Nộp bài & xem lời giải'];
+const kbVisible = node => node.offsetParent !== null && !node.closest('[hidden]');
+const kbButton = (...labels) => [...document.querySelectorAll('#view button, .study-timer button')].find(node => kbVisible(node) && !node.disabled && labels.includes(node.textContent.trim()));
+const kbClick = node => { if (!node) return false; node.click(); return true; };
+const kbGroups = () => [...document.querySelectorAll('#view .question, #view [data-kb-choices]')].filter(kbVisible);
+const kbChoices = group => { const radios = [...group.querySelectorAll('input[type=radio]')].filter(node => !node.disabled); return radios.length ? radios : [...group.querySelectorAll(':scope > button')].filter(node => !node.disabled); };
+function kbCurrent(groups) {
+  const focused = groups.find(group => group.contains(document.activeElement)) || groups.find(group => group.classList.contains('kb-current'));
+  return focused || groups.find(group => !kbChoices(group).some(node => node.checked)) || groups[0];
+}
+function kbMarkGroup(group) {
+  document.querySelectorAll('.kb-current').forEach(node => node.classList.remove('kb-current'));
+  group.classList.add('kb-current'); group.scrollIntoView({block:'nearest'});
+}
+function kbPick(index) {
+  const groups = kbGroups(); if (!groups.length) return false;
+  const group = kbCurrent(groups), choice = kbChoices(group)[index];
+  if (!choice) return false;
+  kbMarkGroup(group); choice.click();
+  if (choice.tagName === 'INPUT') choice.focus({preventScroll:true});
+  return true;
+}
+function kbMove(step) {
+  const groups = kbGroups().filter(group => group.classList.contains('question'));
+  if (groups.length < 2) return false;
+  const index = groups.indexOf(kbCurrent(groups)), target = groups[Math.min(groups.length - 1,Math.max(0,index + step))];
+  kbMarkGroup(target); (kbChoices(target).find(node => node.checked) || kbChoices(target)[0])?.focus({preventScroll:true});
+  return true;
+}
+const kbPlay = () => [...document.querySelectorAll('#view [data-kb=play]')].filter(kbVisible).pop();
+function kbStep(select, step) {
+  const node = document.querySelector(`#view select[data-kb=${select}]`); if (!node) return false;
+  const next = Math.min(node.options.length - 1,Math.max(0,node.selectedIndex + step));
+  node.selectedIndex = next; node.dispatchEvent(new Event('change',{bubbles:true})); return true;
+}
+const kbGrades = () => [...document.querySelectorAll('#view .flashcard .actions button')].filter(node => kbVisible(node) && !node.disabled);
+const answerKeys = ['1','2','3','4'], letterKeys = ['a','b','c','d'];
+const appKeys = [
+  ...[...answerKeys,...letterKeys].map(key => ({keys:[key],exam:true,help:key === '1' ? ['Làm bài','1–4 hoặc A–D','Chọn đáp án'] : undefined,run: () => kbPick((answerKeys.includes(key) ? answerKeys : letterKeys).indexOf(key))})),
+  {keys:['1','2','3','4','5'],help:['Flashcard','1–5','Chấm mức nhớ'],run: event => { const grades = kbGrades(); return grades.length === 5 ? kbClick(grades[Number(event.key) - 1]) : false; }},
+  {keys:['ArrowRight'],exam:true,help:['Làm bài','← →','Chuyển câu'],run: () => kbMove(1)},
+  {keys:['ArrowLeft'],exam:true,run: () => kbMove(-1)},
+  {keys:['Enter'],exam:true,help:['Làm bài','Enter','Kiểm tra / câu tiếp theo'],run: () => {
+    const groups = kbGroups().filter(group => group.classList.contains('question'));
+    if (document.body.dataset.kbMode === 'exam') return kbMove(1);
+    if (groups.length > 1 && groups.indexOf(kbCurrent(groups)) < groups.length - 1) return kbMove(1);
+    return kbClick(kbButton(...KB_PRIMARY));
+  }},
+  {keys:['Space'],help:['Nghe & thẻ','Space','Phát / dừng · lật thẻ'],run: () => {
+    if (kbButton('Lật thẻ')) return kbClick(kbButton('Lật thẻ'));
+    const audio = [...document.querySelectorAll('#view audio')].find(kbVisible);
+    if (audio) { if (audio.paused) void audio.play(); else audio.pause(); return true; }
+    if (window.speechSynthesis?.speaking || (speechAudio && !speechAudio.paused)) { stopAudio(); return true; }
+    return kbClick(kbPlay());
+  }},
+  {keys:['r'],help:['Nghe & thẻ','R','Nghe lại'],run: () => kbClick(kbPlay())},
+  {keys:[','],help:['Nghe & thẻ',', .','Câu trước / sau'],run: () => kbStep('line',-1)},
+  {keys:['.'],run: () => kbStep('line',1)},
+  {keys:['['],help:['Nghe & thẻ','[ ]','Chậm / nhanh'],run: () => kbStep('speed',-1)},
+  {keys:[']'],run: () => kbStep('speed',1)},
+  {keys:['m'],help:['Viết & Nói','M','Bật / tắt ghi âm'],run: () => kbClick(kbButton('Dừng ghi') || kbButton('● Ghi âm'))},
+  {keys:['Enter'],ctrl:true,help:['Viết & Nói','Ctrl+Enter','Nộp bài'],run: () => {
+    const form = document.activeElement?.closest?.('#view form');
+    if (form) { form.requestSubmit(); return true; }
+    return kbClick(kbButton('Đối chiếu','Chấm offline','Kiểm tra offline','Nộp & nhận phản hồi offline'));
+  }},
+  {keys:['s'],ctrl:true,help:['Viết & Nói','Ctrl+S','Lưu nháp ngay'],run: () => platform?.drafts.saveNow() || false},
+  {keys:['t'],help:['Chung','T','Tạm dừng / tiếp tục đồng hồ'],run: () => {
+    const study = document.querySelector('.study-timer button'), count = document.querySelector('#view .countdown .actions button');
+    kbClick(study); kbClick(count); return !!(study || count);
+  }},
+];
+platform?.keys.onNavigate(id => { if (profile) void navigate(id).catch(showError); });
+
+const KB_HINTS = {'Lật thẻ':'Space','Kiểm tra câu':'Enter','Câu tiếp theo':'Enter','Tiếp tục':'Enter','Thẻ tiếp':'Enter','Nộp bài & xem lời giải':'Enter','Nộp & nhận phản hồi offline':'Ctrl+Enter','● Ghi âm':'M','Dừng ghi':'M','Tạm dừng học':'T','Tiếp tục học':'T','▶ Phát bài nghe':'Space','▶ Nghe câu này':'Space','▶ Phát đoạn':'R','← Câu trước':',','Câu sau →':'.'};
+let hintFrame = 0;
+function annotateKeys() {
+  hintFrame = 0;
+  for (const node of root.querySelectorAll('button')) { const hint = KB_HINTS[node.textContent.trim()]; if (hint) platform.keys.tag(node,hint); }
+  kbGrades().forEach((node,index,list) => { if (list.length === 5) platform.keys.tag(node,String(index + 1)); });
+}
+if (platform) new MutationObserver(() => { if (!hintFrame) hintFrame = requestAnimationFrame(annotateKeys); }).observe(root,{childList:true,subtree:true});
 
 (async () => {
   try { await loadUser(); }

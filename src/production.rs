@@ -454,6 +454,7 @@ struct SubmissionInput {
     diagnostic: bool,
     #[serde(default)]
     self_review: String,
+    client_id: Option<String>,
 }
 async fn submit(
     State(s): State<AppState>,
@@ -468,6 +469,13 @@ async fn submit(
     {
         return Err(ApiError::bad_request(
             "Bài cần nội dung, tối đa 30000 byte; thời lượng tối đa 4 giờ",
+        ));
+    }
+    if i.client_id.as_deref().is_some_and(|id| {
+        !(8..=64).contains(&id.len()) || !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
+    }) {
+        return Err(ApiError::bad_request(
+            "client_id gồm 8–64 ký tự chữ, số hoặc dấu gạch ngang",
         ));
     }
     if task.skill == Skill::Speaking && i.duration_sec.unwrap_or(0) == 0 {
@@ -486,6 +494,20 @@ async fn submit(
     }
     let mut c = s.db.conn();
     let tx = c.transaction()?;
+    // Same transaction and single connection: a concurrent resend sees the first insert and returns it.
+    if let Some(cid) = &i.client_id
+        && let Some(id) = tx
+            .query_row(
+                "SELECT id FROM submissions WHERE user_id=?1 AND client_id=?2",
+                params![u, cid],
+                |r| r.get::<_, i64>(0),
+            )
+            .optional()?
+    {
+        drop(tx);
+        drop(c);
+        return replay(&s, u, id).map(Json);
+    }
     let profile: Option<String> = tx
         .query_row("SELECT exam FROM profiles WHERE user_id=?1", [u], |r| {
             r.get(0)
@@ -565,7 +587,7 @@ async fn submit(
         }).collect::<Vec<_>>());
     }
     result["error_profile"] = json!(profile_errors);
-    tx.execute("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,duration_sec,metrics_json,heuristic_json,parent_id,diagnostic) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)",params![u,task.id,submission_exam,task.skill.as_str(),task.section,i.text,i.duration_sec,result["metrics"].to_string(),result["heuristic"].to_string(),i.parent_id,i.diagnostic])?;
+    tx.execute("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,duration_sec,metrics_json,heuristic_json,parent_id,diagnostic,client_id) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)",params![u,task.id,submission_exam,task.skill.as_str(),task.section,i.text,i.duration_sec,result["metrics"].to_string(),result["heuristic"].to_string(),i.parent_id,i.diagnostic,i.client_id])?;
     let id = tx.last_insert_rowid();
     if i.diagnostic {
         let low = result["heuristic"]["band_range"]["low"]
@@ -599,6 +621,19 @@ async fn submit(
     result["parent_id"] = json!(i.parent_id);
     result["comparison"]=parent.map(|(metrics,heuristic)|json!({"before_metrics":serde_json::from_str::<Value>(&metrics).unwrap_or(Value::Null),"before_heuristic":serde_json::from_str::<Value>(&heuristic).unwrap_or(Value::Null),"after_metrics":result["metrics"],"after_heuristic":result["heuristic"]})).unwrap_or(Value::Null);
     Ok(Json(result))
+}
+/// Stored result of an earlier identical submission, shaped like a fresh response.
+fn replay(s: &AppState, u: i64, id: i64) -> Result<Value, ApiError> {
+    let mut out = submission(s, u, id)?;
+    out["duplicate"] = json!(true);
+    out["comparison"] = match out["parent_id"].as_i64() {
+        Some(parent) => {
+            let before = submission(s, u, parent)?;
+            json!({"before_metrics":before["metrics"],"before_heuristic":before["heuristic"],"after_metrics":out["metrics"],"after_heuristic":out["heuristic"]})
+        }
+        None => Value::Null,
+    };
+    Ok(out)
 }
 pub fn update_diagnostic(c: &rusqlite::Connection, u: i64) -> Result<(), rusqlite::Error> {
     c.execute("UPDATE profiles SET diagnostic_done=(est_listening IS NOT NULL AND est_reading IS NOT NULL AND est_writing IS NOT NULL AND est_speaking IS NOT NULL) WHERE user_id=?1",[u])?;
@@ -783,5 +818,26 @@ mod tests {
         let result = grade(task, text, 60, &library);
         assert_eq!(result["heuristic"]["corrected_text"], text);
         assert_eq!(result["heuristic"]["errors"], json!([]));
+    }
+
+    #[test]
+    fn client_id_is_unique_per_user_only() {
+        let db = crate::db::Db::open_in_memory().unwrap();
+        let c = db.conn();
+        for name in ["a", "b"] {
+            c.execute(
+                "INSERT INTO users(username,display_name,password_hash) VALUES(?1,?1,'x')",
+                [name],
+            )
+            .unwrap();
+        }
+        let add = |u: i64, cid: Option<&str>| {
+            c.execute("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,metrics_json,heuristic_json,client_id) VALUES(?1,'t','toeic','writing','w','x','{}','{}',?2)", params![u, cid])
+        };
+        add(1, Some("abcd-1234")).unwrap();
+        assert!(add(1, Some("abcd-1234")).is_err());
+        add(2, Some("abcd-1234")).unwrap();
+        add(1, None).unwrap();
+        add(1, None).unwrap();
     }
 }

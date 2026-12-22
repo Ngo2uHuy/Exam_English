@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="English Path">
+  <rect width="512" height="512" fill="#3343cc"/>
+  <path d="M96 150a46 46 0 0 1 46-46h228a46 46 0 0 1 46 46v138a46 46 0 0 1-46 46H236l-84 70v-70h-10a46 46 0 0 1-46-46z" fill="#fff"/>
+  <path d="M206 168h108v28h-76v28h64v28h-64v28h76v28H206z" fill="#3343cc"/>
+  <circle cx="378" cy="390" r="22" fill="#aab5ff"/>
+  <circle cx="420" cy="342" r="14" fill="#aab5ff" opacity=".7"/>
+</svg>

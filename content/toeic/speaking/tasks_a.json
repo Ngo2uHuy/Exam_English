@@ -53,7 +53,7 @@
       "response_seconds": 45,
       "time_minutes": null,
       "min_words": 0,
-      "tips_vi": "Quảng cáo cần giọng tự nhiên, nhiệt tình hơn: câu hỏi mở đầu 'Looking for a fresh start?' lên giọng ở cuối. Danh sách 4 mục (sofas, tables, bookshelves, lamps): lên - lên - lên - xuống. Cẩn thận /θ/ trong 'third' và 'months', âm cuối /s/ ở sofas, tables, lamps, bookshelves.",
+      "tips_vi": "Quảng cáo cần giọng tự nhiên, nhiệt tình hơn: câu hỏi mở đầu 'Looking for a fresh start?' lên giọng ở cuối. Danh sách 4 mục (sofas, tables, bookshelves, lamps): lên - lên - lên - xuống. Cẩn thận /θ/ trong 'third', âm cuối /s/ ở sofas, tables, lamps, bookshelves.",
       "outline_vi": "LOOKing for a fresh START? ↗ // VISit GREENway FURniture this WEEKend / and SAVE up to FIFty perCENT / on SOfas ↗, TAbles ↗, BOOKshelves ↗, and LAMPS ↘. // Our FRIENDly STAFF / is READy to HELP you / FIND the PERfect PIEces / for your HOME. // The SALE beGINS / on FRIday, / MARCH THIRD, / and ENDS SUNday / at SIX P.M. // Do NOT MISS it!",
       "useful_language": [
         "furniture /ˈfɜːnɪtʃə/ - không đọc 'fur-ni-ture' ba âm tiết rõ",
@@ -90,7 +90,7 @@
       "response_seconds": 45,
       "time_minutes": null,
       "min_words": 0,
-      "tips_vi": "Giọng trang trọng, chậm rãi hơn. Tên riêng: Elena Martinez /ˈmɑːtɪnez/, Brazil, Canada, Singapore - nhấn đúng âm tiết (braZIL, SINGapore). Danh sách quốc gia: lên, lên, xuống. Tránh bỏ âm /d/ cuối trong 'worked', 'introduced'.",
+      "tips_vi": "Giọng trang trọng, chậm rãi hơn. Tên riêng: Elena Martinez /ˈmɑːtɪnez/, Brazil, Canada, Singapore - nhấn đúng âm tiết (braZIL, SINGapore). Danh sách quốc gia: lên, lên, xuống. Tránh bỏ âm /t/ cuối trong 'worked'.",
       "outline_vi": "LAdies and GENtlemen, // it is my GREAT PLEAsure / to introDUCE / toDAY'S GUEST SPEAKer, / DOCtor eLEna marTInez. // DOCtor marTInez / has WORKED in PUBlic HEALTH / for TWENty YEARS, / in braZIL ↗, CANada ↗, and SINGaPORE ↘. // She is the AUthor / of THREE BOOKS, / inCLUding HEALthy CITies. // Please JOIN me / in WELcoming her / to the STAGE.",
       "useful_language": [
         "Martinez /mɑːˈtiːnez/ hoặc /ˈmɑːtɪnez/",
@@ -276,7 +276,7 @@
       "time_minutes": null,
       "min_words": 0,
       "tips_vi": "Văn bản có hai danh sách và một câu hỏi ngắn - dễ bị đọc phẳng. Danh sách 1 (badges, notebook, pen), danh sách 2 (coffee, tea, sandwiches): lên - lên - xuống. 'Questions?' lên giọng. Từ khó: annual /ˈænjuəl/, identification /aɪˌdentɪfɪˈkeɪʃn/ (nhấn âm 4), participants /pɑːˈtɪsɪpənts/, refreshments /rɪˈfreʃmənts/ (nhiều phụ âm cuối).",
-      "outline_vi": "atTENtion, emPLOYees. // The ANnual SAFEty TRAINing / will TAKE PLACE / next TUESday, / sepTEMber NINTH, / in the CONference HALL / on the THIRD FLOOR. // SESsions beGIN / at NINE A.M. / and ONE P.M. // parTICipants should BRING / their identifiCAtion BADGes ↗, a NOTEbook ↗, and a PEN ↘. // reFRESHments, / inCLUding COFfee ↗, TEA ↗, and SANDwiches ↘, / will be proVIDed. // QUEStions? ↗ // Please CONtact MISS JENkins.",
+      "outline_vi": "atTENtion, emPLOYees. // The ANnual SAFEty TRAINing / will TAKE PLACE / next TUESday, / sepTEMber NINTH, / in the CONference HALL / on the THIRD FLOOR. // SESsions beGIN / at NINE A.M. / and ONE P.M. // parTICipants should BRING / their identifiCAtion BADGes ↗, a NOTEbook ↗, and a PEN ↘. // reFRESHments, / inCLUding COFfee ↗, TEA ↗, and SANDwiches ↘, / will be proVIDed. // QUEStions? ↗ // Please CONtact MIZ JENkins.",
       "useful_language": [
         "annual /ˈænjuəl/",
         "identification /aɪˌdentɪfɪˈkeɪʃn/",
@@ -290,7 +290,7 @@
       "samples": [
         {
           "score": "Score 3",
-          "text": "atTENtion, emPLOYees. // The ANnual SAFEty TRAINing / will TAKE PLACE / next TUESday, / sepTEMber NINTH, / in the CONference HALL / on the THIRD FLOOR. // SESsions beGIN / at NINE A.M. / and ONE P.M. // parTICipants should BRING / their identifiCAtion BADGes, / a NOTEbook, / and a PEN. // reFRESHments, / inCLUding COFfee, / TEA, / and SANDwiches, / will be proVIDed. // QUEStions? // Please CONtact MISS JENkins.",
+          "text": "atTENtion, emPLOYees. // The ANnual SAFEty TRAINing / will TAKE PLACE / next TUESday, / sepTEMber NINTH, / in the CONference HALL / on the THIRD FLOOR. // SESsions beGIN / at NINE A.M. / and ONE P.M. // parTICipants should BRING / their identifiCAtion BADGes, / a NOTEbook, / and a PEN. // reFRESHments, / inCLUding COFfee, / TEA, / and SANDwiches, / will be proVIDed. // QUEStions? // Please CONtact MIZ JENkins.",
           "comment_vi": "Hai danh sách được phân nhịp rõ; câu hỏi lên giọng; từ dài nhiều âm tiết nhấn chính xác; phụ âm cuối đầy đủ."
         }
       ],

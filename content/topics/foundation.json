@@ -8555,9 +8555,9 @@
       "term": "reward system",
       "ipa": "",
       "part_of_speech": "noun / noun phrase",
-      "meaning_vi": "cơ chế tự thưởng",
+      "meaning_vi": "hệ thống phần thưởng",
       "example_en": "An studies drawing for intrinsic motivation rather than only a reward system.",
-      "example_vi": "Trong ví dụ này, “reward system” mang nghĩa “cơ chế tự thưởng”.",
+      "example_vi": "Trong ví dụ này, “reward system” mang nghĩa “hệ thống phần thưởng”.",
       "image_url": null
     },
     {
@@ -14149,7 +14149,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -14286,17 +14286,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for friends? My message says a call on Saturday morning."
+          "text": "Could we confirm the arrangements for friends? My notes show a call on Saturday morning."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to a call on Sunday evening, because An has a photography class on Saturday."
+          "text": "Those notes are out of date. We have switched to a call on Sunday evening, because An has a photography class on Saturday."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -14311,7 +14311,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “a call on Sunday evening”; “a call on Saturday morning” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to a call on Sunday evening, because An has a photography class on Saturday.",
+          "evidence": "Those notes are out of date. We have switched to a call on Sunday evening, because An has a photography class on Saturday.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -14326,7 +14326,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “An has a photography class on Saturday”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to a call on Sunday evening, because An has a photography class on Saturday.",
+          "evidence": "Those notes are out of date. We have switched to a call on Sunday evening, because An has a photography class on Saturday.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -14441,7 +14441,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record pickup at half past four. The reason is that the parent’s train is delayed. I will send a written confirmation after this call."
         }
       ],
@@ -14587,7 +14587,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -14733,7 +14733,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -14870,17 +14870,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for daily routines? My message says breakfast at the café."
+          "text": "Could we confirm the arrangements for daily routines? My notes show breakfast at the café."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to breakfast at home, because the café does not open before her shift."
+          "text": "Those notes are out of date. We have switched to breakfast at home, because the café does not open before her shift."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -14895,7 +14895,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “breakfast at home”; “breakfast at the café” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to breakfast at home, because the café does not open before her shift.",
+          "evidence": "Those notes are out of date. We have switched to breakfast at home, because the café does not open before her shift.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -14910,7 +14910,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “the café does not open before her shift”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to breakfast at home, because the café does not open before her shift.",
+          "evidence": "Those notes are out of date. We have switched to breakfast at home, because the café does not open before her shift.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -15025,7 +15025,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record cleaning on Saturday morning. The reason is that one flatmate works late on Friday. I will send a written confirmation after this call."
         }
       ],
@@ -15171,7 +15171,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -15317,7 +15317,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -15454,17 +15454,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for work-life balance? My message says a team call at seven in the evening."
+          "text": "Could we confirm the arrangements for work-life balance? My notes show a team call at seven in the evening."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to a team call during working hours, because the team agreed to protect personal time."
+          "text": "Those notes are out of date. We have switched to a team call during working hours, because the team agreed to protect personal time."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -15479,7 +15479,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “a team call during working hours”; “a team call at seven in the evening” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to a team call during working hours, because the team agreed to protect personal time.",
+          "evidence": "Those notes are out of date. We have switched to a team call during working hours, because the team agreed to protect personal time.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -15494,7 +15494,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “the team agreed to protect personal time”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to a team call during working hours, because the team agreed to protect personal time.",
+          "evidence": "Those notes are out of date. We have switched to a team call during working hours, because the team agreed to protect personal time.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -15609,7 +15609,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record buying one small pack. The reason is that the household will be away for several days. I will send a written confirmation after this call."
         }
       ],
@@ -15755,7 +15755,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -15845,12 +15845,12 @@
           "type": "mcq",
           "prompt": "Which statement is supported by the text?",
           "options": [
-            "Drinks are not included in the set-menu price.",
+            "Drinks are charged separately.",
             "The restaurant refuses every dietary request.",
             "The service charge is hidden until payment."
           ],
           "answer": "A",
-          "explanation_vi": "Ý được hỗ trợ: Drinks are not included in the set-menu price. Đối chiếu câu bằng chứng; hai lựa chọn còn lại thay đổi hoặc khái quát quá mức thông tin.",
+          "explanation_vi": "Ý được hỗ trợ: Drinks are charged separately. Đối chiếu câu bằng chứng; hai lựa chọn còn lại thay đổi hoặc khái quát quá mức thông tin.",
           "evidence": "At the end, Phuong checks the itemised bill before paying because drinks are charged separately.",
           "skill_tag": "detail",
           "trap_vi": "Phân biệt điều kiện, dự kiến và kết quả đã xác nhận; tránh lựa chọn tuyệt đối hóa."
@@ -15901,7 +15901,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -16038,17 +16038,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for diets and nutrition? My message says a talk about weight-loss products."
+          "text": "Could we confirm the arrangements for diets and nutrition? My notes show a talk about weight-loss products."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to a talk about reading food labels, because the organiser wants practical language practice without personal medical advice."
+          "text": "Those notes are out of date. We have switched to a talk about reading food labels, because the organiser wants practical language practice without personal medical advice."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -16063,7 +16063,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “a talk about reading food labels”; “a talk about weight-loss products” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to a talk about reading food labels, because the organiser wants practical language practice without personal medical advice.",
+          "evidence": "Those notes are out of date. We have switched to a talk about reading food labels, because the organiser wants practical language practice without personal medical advice.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -16078,7 +16078,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “the organiser wants practical language practice without personal medical advice”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to a talk about reading food labels, because the organiser wants practical language practice without personal medical advice.",
+          "evidence": "Those notes are out of date. We have switched to a talk about reading food labels, because the organiser wants practical language practice without personal medical advice.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -16193,7 +16193,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record a safety session in the classroom. The reason is that the training kitchen is temporarily closed. I will send a written confirmation after this call."
         }
       ],
@@ -16339,7 +16339,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -16485,7 +16485,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -16622,17 +16622,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for household utilities? My message says a technician visiting on Tuesday."
+          "text": "Could we confirm the arrangements for household utilities? My notes show a technician visiting on Tuesday."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to a technician visiting on Friday, because Duc is only at home on Friday."
+          "text": "Those notes are out of date. We have switched to a technician visiting on Friday, because Duc is only at home on Friday."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -16647,7 +16647,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “a technician visiting on Friday”; “a technician visiting on Tuesday” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to a technician visiting on Friday, because Duc is only at home on Friday.",
+          "evidence": "Those notes are out of date. We have switched to a technician visiting on Friday, because Duc is only at home on Friday.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -16662,7 +16662,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “Duc is only at home on Friday”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to a technician visiting on Friday, because Duc is only at home on Friday.",
+          "evidence": "Those notes are out of date. We have switched to a technician visiting on Friday, because Duc is only at home on Friday.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -16777,7 +16777,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record a meeting in the community hall. The reason is that heavy rain is forecast. I will send a written confirmation after this call."
         }
       ],
@@ -16923,7 +16923,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -17069,7 +17069,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -17206,17 +17206,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for online shopping? My message says delivery to the office."
+          "text": "Could we confirm the arrangements for online shopping? My notes show delivery to the office."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to delivery to a collection point, because the office will be closed that day."
+          "text": "Those notes are out of date. We have switched to delivery to a collection point, because the office will be closed that day."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -17231,7 +17231,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “delivery to a collection point”; “delivery to the office” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to delivery to a collection point, because the office will be closed that day.",
+          "evidence": "Those notes are out of date. We have switched to delivery to a collection point, because the office will be closed that day.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -17246,7 +17246,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “the office will be closed that day”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to delivery to a collection point, because the office will be closed that day.",
+          "evidence": "Those notes are out of date. We have switched to delivery to a collection point, because the office will be closed that day.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -17361,7 +17361,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record an inspection next Monday. The reason is that the technician is away until Monday. I will send a written confirmation after this call."
         }
       ],
@@ -17507,7 +17507,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -17653,7 +17653,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -17790,17 +17790,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for planning an itinerary? My message says the boat tour on Monday."
+          "text": "Could we confirm the arrangements for planning an itinerary? My notes show the boat tour on Monday."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to the boat tour on Tuesday, because the operator does not sail on Monday."
+          "text": "Those notes are out of date. We have switched to the boat tour on Tuesday, because the operator does not sail on Monday."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -17815,7 +17815,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “the boat tour on Tuesday”; “the boat tour on Monday” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to the boat tour on Tuesday, because the operator does not sail on Monday.",
+          "evidence": "Those notes are out of date. We have switched to the boat tour on Tuesday, because the operator does not sail on Monday.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -17830,7 +17830,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “the operator does not sail on Monday”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to the boat tour on Tuesday, because the operator does not sail on Monday.",
+          "evidence": "Those notes are out of date. We have switched to the boat tour on Tuesday, because the operator does not sail on Monday.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -17945,7 +17945,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record a twin room. The reason is that the travellers need separate beds. I will send a written confirmation after this call."
         }
       ],
@@ -18091,7 +18091,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -18237,7 +18237,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -18374,17 +18374,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for responsible tourism? My message says a group of twenty walkers."
+          "text": "Could we confirm the arrangements for responsible tourism? My notes show a group of twenty walkers."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to a group of twelve walkers, because the reserve lowered its visitor limit."
+          "text": "Those notes are out of date. We have switched to a group of twelve walkers, because the reserve lowered its visitor limit."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -18399,7 +18399,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “a group of twelve walkers”; “a group of twenty walkers” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to a group of twelve walkers, because the reserve lowered its visitor limit.",
+          "evidence": "Those notes are out of date. We have switched to a group of twelve walkers, because the reserve lowered its visitor limit.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -18414,7 +18414,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “the reserve lowered its visitor limit”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to a group of twelve walkers, because the reserve lowered its visitor limit.",
+          "evidence": "Those notes are out of date. We have switched to a group of twelve walkers, because the reserve lowered its visitor limit.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -18529,7 +18529,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record leaving at seven. The reason is that the earlier bus avoids the busiest traffic. I will send a written confirmation after this call."
         }
       ],
@@ -18675,7 +18675,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -18821,7 +18821,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -18958,17 +18958,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for freight transport? My message says dispatch at ten in the morning."
+          "text": "Could we confirm the arrangements for freight transport? My notes show dispatch at ten in the morning."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to dispatch at two in the afternoon, because customs clearance took longer than expected."
+          "text": "Those notes are out of date. We have switched to dispatch at two in the afternoon, because customs clearance took longer than expected."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -18983,7 +18983,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “dispatch at two in the afternoon”; “dispatch at ten in the morning” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to dispatch at two in the afternoon, because customs clearance took longer than expected.",
+          "evidence": "Those notes are out of date. We have switched to dispatch at two in the afternoon, because customs clearance took longer than expected.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -18998,7 +18998,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “customs clearance took longer than expected”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to dispatch at two in the afternoon, because customs clearance took longer than expected.",
+          "evidence": "Those notes are out of date. We have switched to dispatch at two in the afternoon, because customs clearance took longer than expected.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -19113,7 +19113,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record ordering this week. The reason is that the expected lead time has become longer. I will send a written confirmation after this call."
         }
       ],
@@ -19259,7 +19259,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -19405,7 +19405,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -19542,17 +19542,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for libraries and resources? My message says borrowing the printed guide."
+          "text": "Could we confirm the arrangements for libraries and resources? My notes show borrowing the printed guide."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to using the online guide, because all printed copies are currently on loan."
+          "text": "Those notes are out of date. We have switched to using the online guide, because all printed copies are currently on loan."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -19567,7 +19567,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “using the online guide”; “borrowing the printed guide” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to using the online guide, because all printed copies are currently on loan.",
+          "evidence": "Those notes are out of date. We have switched to using the online guide, because all printed copies are currently on loan.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -19582,7 +19582,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “all printed copies are currently on loan”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to using the online guide, because all printed copies are currently on loan.",
+          "evidence": "Those notes are out of date. We have switched to using the online guide, because all printed copies are currently on loan.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -19697,7 +19697,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record a targeted review tonight. The reason is that the last paper revealed a repeated question-type error. I will send a written confirmation after this call."
         }
       ],
@@ -19843,7 +19843,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -19989,7 +19989,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -20126,17 +20126,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for student life? My message says an information stall outdoors."
+          "text": "Could we confirm the arrangements for student life? My notes show an information stall outdoors."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to an information stall in the union building, because rain is expected during the welcome event."
+          "text": "Those notes are out of date. We have switched to an information stall in the union building, because rain is expected during the welcome event."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -20151,7 +20151,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “an information stall in the union building”; “an information stall outdoors” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to an information stall in the union building, because rain is expected during the welcome event.",
+          "evidence": "Those notes are out of date. We have switched to an information stall in the union building, because rain is expected during the welcome event.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -20166,7 +20166,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “rain is expected during the welcome event”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to an information stall in the union building, because rain is expected during the welcome event.",
+          "evidence": "Those notes are out of date. We have switched to an information stall in the union building, because rain is expected during the welcome event.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -20281,7 +20281,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record a supervised induction this afternoon. The reason is that the students have not completed their safety training. I will send a written confirmation after this call."
         }
       ],
@@ -20427,7 +20427,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -20573,7 +20573,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -20710,17 +20710,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for job hunting? My message says applying for the city-centre role."
+          "text": "Could we confirm the arrangements for job hunting? My notes show applying for the city-centre role."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to applying for the suburban role, because the city-centre vacancy has closed."
+          "text": "Those notes are out of date. We have switched to applying for the suburban role, because the city-centre vacancy has closed."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -20735,7 +20735,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “applying for the suburban role”; “applying for the city-centre role” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to applying for the suburban role, because the city-centre vacancy has closed.",
+          "evidence": "Those notes are out of date. We have switched to applying for the suburban role, because the city-centre vacancy has closed.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -20750,7 +20750,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “the city-centre vacancy has closed”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to applying for the suburban role, because the city-centre vacancy has closed.",
+          "evidence": "Those notes are out of date. We have switched to applying for the suburban role, because the city-centre vacancy has closed.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -20856,7 +20856,7 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "There is a change to our plan for cvs and applications. We originally discussed sending a general cover letter."
+          "text": "There is a change to our plan for CVs and applications. We originally discussed sending a general cover letter."
         },
         {
           "speaker": "Coordinator",
@@ -20865,7 +20865,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record sending a revised cover letter. The reason is that the vacancy emphasises customer-support experience. I will send a written confirmation after this call."
         }
       ],
@@ -21011,7 +21011,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -21157,7 +21157,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -21294,17 +21294,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for career development? My message says a course on advanced finance."
+          "text": "Could we confirm the arrangements for career development? My notes show a course on advanced finance."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to a course on project coordination, because coordination is the skill needed in Ha’s current role."
+          "text": "Those notes are out of date. We have switched to a course on project coordination, because coordination is the skill needed in Ha’s current role."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -21319,7 +21319,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “a course on project coordination”; “a course on advanced finance” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to a course on project coordination, because coordination is the skill needed in Ha’s current role.",
+          "evidence": "Those notes are out of date. We have switched to a course on project coordination, because coordination is the skill needed in Ha’s current role.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -21334,7 +21334,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “coordination is the skill needed in Ha’s current role”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to a course on project coordination, because coordination is the skill needed in Ha’s current role.",
+          "evidence": "Those notes are out of date. We have switched to a course on project coordination, because coordination is the skill needed in Ha’s current role.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -21449,8 +21449,8 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Please record sending it to the project team. The reason is that only that team needs the figures. I will send a written confirmation after this call."
+          "voice": "en-AU",
+          "text": "Please record sending the spreadsheet to the project team. The reason is that only that team needs the figures. I will send a written confirmation after this call."
         }
       ],
       "questions": [
@@ -21459,13 +21459,13 @@
           "type": "mcq",
           "prompt": "What is the final arrangement?",
           "options": [
-            "sending it to the project team",
+            "sending the spreadsheet to the project team",
             "sending the spreadsheet to the whole office",
             "No final arrangement is mentioned."
           ],
           "answer": "A",
-          "explanation_vi": "Kế hoạch cuối là “sending it to the project team”; “sending the spreadsheet to the whole office” là thông tin cũ đã được sửa.",
-          "evidence": "Please record sending it to the project team. The reason is that only that team needs the figures. I will send a written confirmation after this call.",
+          "explanation_vi": "Kế hoạch cuối là “sending the spreadsheet to the project team”; “sending the spreadsheet to the whole office” là thông tin cũ đã được sửa.",
+          "evidence": "Please record sending the spreadsheet to the project team. The reason is that only that team needs the figures. I will send a written confirmation after this call.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -21480,7 +21480,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “only that team needs the figures”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "Please record sending it to the project team. The reason is that only that team needs the figures. I will send a written confirmation after this call.",
+          "evidence": "Please record sending the spreadsheet to the project team. The reason is that only that team needs the figures. I will send a written confirmation after this call.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -21595,7 +21595,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -21741,7 +21741,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -21878,17 +21878,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for teamwork? My message says two people preparing the same chart."
+          "text": "Could we confirm the arrangements for teamwork? My notes show two people preparing the same chart."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to one person preparing the chart and one checking it, because the original allocation duplicated effort."
+          "text": "Those notes are out of date. We have switched to one person preparing the chart and one checking it, because the original allocation duplicated effort."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -21903,7 +21903,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “one person preparing the chart and one checking it”; “two people preparing the same chart” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to one person preparing the chart and one checking it, because the original allocation duplicated effort.",
+          "evidence": "Those notes are out of date. We have switched to one person preparing the chart and one checking it, because the original allocation duplicated effort.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -21918,7 +21918,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “the original allocation duplicated effort”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to one person preparing the chart and one checking it, because the original allocation duplicated effort.",
+          "evidence": "Those notes are out of date. We have switched to one person preparing the chart and one checking it, because the original allocation duplicated effort.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -22033,7 +22033,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record reviewing progress in a month. The reason is that the new task needs several weeks of practice. I will send a written confirmation after this call."
         }
       ],
@@ -22179,7 +22179,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -22325,7 +22325,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -22462,17 +22462,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for starting a business? My message says buying all equipment immediately."
+          "text": "Could we confirm the arrangements for starting a business? My notes show buying all equipment immediately."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to renting some equipment for the pilot, because the founders want to limit initial spending."
+          "text": "Those notes are out of date. We have switched to renting some equipment for the pilot, because the founders want to limit initial spending."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -22487,7 +22487,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “renting some equipment for the pilot”; “buying all equipment immediately” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to renting some equipment for the pilot, because the founders want to limit initial spending.",
+          "evidence": "Those notes are out of date. We have switched to renting some equipment for the pilot, because the founders want to limit initial spending.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -22502,7 +22502,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “the founders want to limit initial spending”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to renting some equipment for the pilot, because the founders want to limit initial spending.",
+          "evidence": "Those notes are out of date. We have switched to renting some equipment for the pilot, because the founders want to limit initial spending.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -22617,7 +22617,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record reviewing the draft next week. The reason is that the partners need clarification of the decision rule. I will send a written confirmation after this call."
         }
       ],
@@ -22763,7 +22763,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -22909,7 +22909,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -23046,17 +23046,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for advertising? My message says an unlabelled product review."
+          "text": "Could we confirm the arrangements for advertising? My notes show an unlabelled product review."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to a clearly labelled sponsored article, because readers should understand the commercial relationship."
+          "text": "Those notes are out of date. We have switched to a clearly labelled sponsored article, because readers should understand the commercial relationship."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -23071,7 +23071,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “a clearly labelled sponsored article”; “an unlabelled product review” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to a clearly labelled sponsored article, because readers should understand the commercial relationship.",
+          "evidence": "Those notes are out of date. We have switched to a clearly labelled sponsored article, because readers should understand the commercial relationship.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -23086,7 +23086,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “readers should understand the commercial relationship”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to a clearly labelled sponsored article, because readers should understand the commercial relationship.",
+          "evidence": "Those notes are out of date. We have switched to a clearly labelled sponsored article, because readers should understand the commercial relationship.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -23201,7 +23201,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record measuring registrations as well as views. The reason is that attendance is the campaign’s main objective. I will send a written confirmation after this call."
         }
       ],
@@ -23347,7 +23347,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -23493,7 +23493,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -23630,17 +23630,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for bank accounts? My message says opening the account by phone."
+          "text": "Could we confirm the arrangements for bank accounts? My notes show opening the account by phone."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to opening the account at a branch, because the bank needs to inspect an original identity document."
+          "text": "Those notes are out of date. We have switched to opening the account at a branch, because the bank needs to inspect an original identity document."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -23655,7 +23655,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “opening the account at a branch”; “opening the account by phone” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to opening the account at a branch, because the bank needs to inspect an original identity document.",
+          "evidence": "Those notes are out of date. We have switched to opening the account at a branch, because the bank needs to inspect an original identity document.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -23670,7 +23670,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “the bank needs to inspect an original identity document”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to opening the account at a branch, because the bank needs to inspect an original identity document.",
+          "evidence": "Those notes are out of date. We have switched to opening the account at a branch, because the bank needs to inspect an original identity document.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -23785,7 +23785,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record checking an account with immediate access. The reason is that the money may be needed before the notice period ends. I will send a written confirmation after this call."
         }
       ],
@@ -23931,7 +23931,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -24077,7 +24077,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -24214,17 +24214,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for digital payments? My message says following a link in a message."
+          "text": "Could we confirm the arrangements for digital payments? My notes show following a link in a message."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to opening the provider’s official app, because the message’s origin could not be verified."
+          "text": "Those notes are out of date. We have switched to opening the provider’s official app, because the message’s origin could not be verified."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -24239,7 +24239,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “opening the provider’s official app”; “following a link in a message” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to opening the provider’s official app, because the message’s origin could not be verified.",
+          "evidence": "Those notes are out of date. We have switched to opening the provider’s official app, because the message’s origin could not be verified.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -24254,7 +24254,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “the message’s origin could not be verified”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to opening the provider’s official app, because the message’s origin could not be verified.",
+          "evidence": "Those notes are out of date. We have switched to opening the provider’s official app, because the message’s origin could not be verified.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -24369,7 +24369,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record comparing several weeks of prices. The reason is that the class wants to distinguish a short disruption from a trend. I will send a written confirmation after this call."
         }
       ],
@@ -24515,7 +24515,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -24661,7 +24661,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -24798,17 +24798,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for imports and exports? My message says quoting a price before transport costs are known."
+          "text": "Could we confirm the arrangements for imports and exports? My notes show quoting a price before transport costs are known."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to revising the quote after transport costs are known, because the shipping estimate has changed."
+          "text": "Those notes are out of date. We have switched to revising the quote after transport costs are known, because the shipping estimate has changed."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -24823,7 +24823,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “revising the quote after transport costs are known”; “quoting a price before transport costs are known” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to revising the quote after transport costs are known, because the shipping estimate has changed.",
+          "evidence": "Those notes are out of date. We have switched to revising the quote after transport costs are known, because the shipping estimate has changed.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -24838,7 +24838,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “the shipping estimate has changed”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to revising the quote after transport costs are known, because the shipping estimate has changed.",
+          "evidence": "Those notes are out of date. We have switched to revising the quote after transport costs are known, because the shipping estimate has changed.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -24953,7 +24953,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record adding a note about the certification scope. The reason is that readers need to know what has actually been assessed. I will send a written confirmation after this call."
         }
       ],
@@ -25099,7 +25099,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -25245,7 +25245,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -25382,17 +25382,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for consumer rights? My message says promising a refund during the lesson."
+          "text": "Could we confirm the arrangements for consumer rights? My notes show promising a refund during the lesson."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to checking the official complaint guidance, because the available remedy depends on local rules."
+          "text": "Those notes are out of date. We have switched to checking the official complaint guidance, because the available remedy depends on local rules."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -25407,7 +25407,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “checking the official complaint guidance”; “promising a refund during the lesson” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to checking the official complaint guidance, because the available remedy depends on local rules.",
+          "evidence": "Those notes are out of date. We have switched to checking the official complaint guidance, because the available remedy depends on local rules.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -25422,7 +25422,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “the available remedy depends on local rules”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to checking the official complaint guidance, because the available remedy depends on local rules.",
+          "evidence": "Those notes are out of date. We have switched to checking the official complaint guidance, because the available remedy depends on local rules.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -25537,7 +25537,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record booking an assistance appointment. The reason is that the help desk now uses appointment slots. I will send a written confirmation after this call."
         }
       ],
@@ -25683,7 +25683,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -25829,7 +25829,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -25966,17 +25966,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for medical appointments? My message says requesting an interpreter on arrival."
+          "text": "Could we confirm the arrangements for medical appointments? My notes show requesting an interpreter on arrival."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to requesting an interpreter in advance, because the clinic needs time to check availability."
+          "text": "Those notes are out of date. We have switched to requesting an interpreter in advance, because the clinic needs time to check availability."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -25991,7 +25991,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “requesting an interpreter in advance”; “requesting an interpreter on arrival” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to requesting an interpreter in advance, because the clinic needs time to check availability.",
+          "evidence": "Those notes are out of date. We have switched to requesting an interpreter in advance, because the clinic needs time to check availability.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -26006,7 +26006,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “the clinic needs time to check availability”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to requesting an interpreter in advance, because the clinic needs time to check availability.",
+          "evidence": "Those notes are out of date. We have switched to requesting an interpreter in advance, because the clinic needs time to check availability.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -26121,7 +26121,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record writing questions before the visit. The reason is that the patient wants to discuss difficulties clearly. I will send a written confirmation after this call."
         }
       ],
@@ -26267,7 +26267,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -26413,7 +26413,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -26550,17 +26550,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for emotions? My message says asking everyone to share a personal story."
+          "text": "Could we confirm the arrangements for emotions? My notes show asking everyone to share a personal story."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to offering an optional fictional example, because participants should control what they disclose."
+          "text": "Those notes are out of date. We have switched to offering an optional fictional example, because participants should control what they disclose."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -26575,7 +26575,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “offering an optional fictional example”; “asking everyone to share a personal story” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to offering an optional fictional example, because participants should control what they disclose.",
+          "evidence": "Those notes are out of date. We have switched to offering an optional fictional example, because participants should control what they disclose.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -26590,7 +26590,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “participants should control what they disclose”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to offering an optional fictional example, because participants should control what they disclose.",
+          "evidence": "Those notes are out of date. We have switched to offering an optional fictional example, because participants should control what they disclose.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -26705,7 +26705,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record clarifying the existing priorities. The reason is that Kim’s main difficulty is unclear expectations. I will send a written confirmation after this call."
         }
       ],
@@ -26825,7 +26825,7 @@
         },
         {
           "word": "reward system",
-          "meaning_vi": "cơ chế tự thưởng"
+          "meaning_vi": "hệ thống phần thưởng"
         }
       ]
     },
@@ -26851,7 +26851,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -26906,7 +26906,7 @@
         },
         {
           "word": "reward system",
-          "meaning_vi": "cơ chế tự thưởng"
+          "meaning_vi": "hệ thống phần thưởng"
         }
       ]
     },
@@ -26997,7 +26997,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -27134,17 +27134,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for finding support? My message says a conversation in the busy foyer."
+          "text": "Could we confirm the arrangements for finding support? My notes show a conversation in the busy foyer."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to a conversation in a private room, because the visitor requested a quieter and more private setting."
+          "text": "Those notes are out of date. We have switched to a conversation in a private room, because the visitor requested a quieter and more private setting."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -27159,7 +27159,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “a conversation in a private room”; “a conversation in the busy foyer” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to a conversation in a private room, because the visitor requested a quieter and more private setting.",
+          "evidence": "Those notes are out of date. We have switched to a conversation in a private room, because the visitor requested a quieter and more private setting.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -27174,7 +27174,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “the visitor requested a quieter and more private setting”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to a conversation in a private room, because the visitor requested a quieter and more private setting.",
+          "evidence": "Those notes are out of date. We have switched to a conversation in a private room, because the visitor requested a quieter and more private setting.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -27289,7 +27289,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record trying basketball this week and tennis next week. The reason is that each beginner may reserve one introductory place per week. I will send a written confirmation after this call."
         }
       ],
@@ -27435,7 +27435,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -27581,7 +27581,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -27718,17 +27718,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for exercise safety? My message says starting the activity immediately."
+          "text": "Could we confirm the arrangements for exercise safety? My notes show starting the activity immediately."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to waiting for the equipment check, because the instructor has not yet checked the protective gear."
+          "text": "Those notes are out of date. We have switched to waiting for the equipment check, because the instructor has not yet checked the protective gear."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -27743,7 +27743,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “waiting for the equipment check”; “starting the activity immediately” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to waiting for the equipment check, because the instructor has not yet checked the protective gear.",
+          "evidence": "Those notes are out of date. We have switched to waiting for the equipment check, because the instructor has not yet checked the protective gear.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -27758,7 +27758,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “the instructor has not yet checked the protective gear”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to waiting for the equipment check, because the instructor has not yet checked the protective gear.",
+          "evidence": "Those notes are out of date. We have switched to waiting for the equipment check, because the instructor has not yet checked the protective gear.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -27873,7 +27873,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record seeking an assessment before deciding. The reason is that the player has not received advice about returning after injury. I will send a written confirmation after this call."
         }
       ],
@@ -28019,7 +28019,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -28165,7 +28165,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -28302,17 +28302,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for data? My message says filling all blank cells with zero."
+          "text": "Could we confirm the arrangements for data? My notes show filling all blank cells with zero."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to checking why the values are missing, because a blank may indicate that no response was collected."
+          "text": "Those notes are out of date. We have switched to checking why the values are missing, because a blank may indicate that no response was collected."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -28327,7 +28327,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “checking why the values are missing”; “filling all blank cells with zero” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to checking why the values are missing, because a blank may indicate that no response was collected.",
+          "evidence": "Those notes are out of date. We have switched to checking why the values are missing, because a blank may indicate that no response was collected.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -28342,7 +28342,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “a blank may indicate that no response was collected”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to checking why the values are missing, because a blank may indicate that no response was collected.",
+          "evidence": "Those notes are out of date. We have switched to checking why the values are missing, because a blank may indicate that no response was collected.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -28448,7 +28448,7 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "There is a change to our plan for ai in everyday life. We originally discussed publishing the generated draft immediately."
+          "text": "There is a change to our plan for AI in everyday life. We originally discussed publishing the generated draft immediately."
         },
         {
           "speaker": "Coordinator",
@@ -28457,7 +28457,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record checking the dates before publication. The reason is that the assistant used an outdated event date. I will send a written confirmation after this call."
         }
       ],
@@ -28603,7 +28603,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -28749,7 +28749,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -28886,17 +28886,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for fact-checking? My message says labelling the caption as confirmed."
+          "text": "Could we confirm the arrangements for fact-checking? My notes show labelling the caption as confirmed."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to labelling the caption as unverified, because the image date does not establish where the event occurred."
+          "text": "Those notes are out of date. We have switched to labelling the caption as unverified, because the image date does not establish where the event occurred."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -28911,7 +28911,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “labelling the caption as unverified”; “labelling the caption as confirmed” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to labelling the caption as unverified, because the image date does not establish where the event occurred.",
+          "evidence": "Those notes are out of date. We have switched to labelling the caption as unverified, because the image date does not establish where the event occurred.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -28926,7 +28926,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “the image date does not establish where the event occurred”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to labelling the caption as unverified, because the image date does not establish where the event occurred.",
+          "evidence": "Those notes are out of date. We have switched to labelling the caption as unverified, because the image date does not establish where the event occurred.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -29041,7 +29041,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record asking the people pictured first. The reason is that the club has not recorded sharing permission. I will send a written confirmation after this call."
         }
       ],
@@ -29187,7 +29187,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -29333,7 +29333,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -29470,17 +29470,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for everyday physics? My message says using a different block for each surface."
+          "text": "Could we confirm the arrangements for everyday physics? My notes show using a different block for each surface."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to using the same block on both surfaces, because the class wants a controlled comparison."
+          "text": "Those notes are out of date. We have switched to using the same block on both surfaces, because the class wants a controlled comparison."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -29495,7 +29495,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “using the same block on both surfaces”; “using a different block for each surface” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to using the same block on both surfaces, because the class wants a controlled comparison.",
+          "evidence": "Those notes are out of date. We have switched to using the same block on both surfaces, because the class wants a controlled comparison.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -29510,7 +29510,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “the class wants a controlled comparison”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to using the same block on both surfaces, because the class wants a controlled comparison.",
+          "evidence": "Those notes are out of date. We have switched to using the same block on both surfaces, because the class wants a controlled comparison.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -29625,7 +29625,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record watching the supervised demonstration. The reason is that the class has not completed laboratory induction. I will send a written confirmation after this call."
         }
       ],
@@ -29767,11 +29767,11 @@
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "Yes. Instead of labelling the diagram colours as natural, the agreed plan is labelling them as illustrative, because the colours were added to distinguish structures."
+          "text": "Yes. Instead of labelling the diagram colours as natural, the agreed plan is labelling the diagram colours as illustrative, because the colours were added to distinguish structures."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -29781,13 +29781,13 @@
           "type": "mcq",
           "prompt": "What is the final arrangement?",
           "options": [
-            "labelling them as illustrative",
+            "labelling the diagram colours as illustrative",
             "labelling the diagram colours as natural",
             "No final arrangement is mentioned."
           ],
           "answer": "A",
-          "explanation_vi": "Kế hoạch cuối là “labelling them as illustrative”; “labelling the diagram colours as natural” là thông tin cũ đã được sửa.",
-          "evidence": "Yes. Instead of labelling the diagram colours as natural, the agreed plan is labelling them as illustrative, because the colours were added to distinguish structures.",
+          "explanation_vi": "Kế hoạch cuối là “labelling the diagram colours as illustrative”; “labelling the diagram colours as natural” là thông tin cũ đã được sửa.",
+          "evidence": "Yes. Instead of labelling the diagram colours as natural, the agreed plan is labelling the diagram colours as illustrative, because the colours were added to distinguish structures.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -29802,7 +29802,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “the colours were added to distinguish structures”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "Yes. Instead of labelling the diagram colours as natural, the agreed plan is labelling them as illustrative, because the colours were added to distinguish structures.",
+          "evidence": "Yes. Instead of labelling the diagram colours as natural, the agreed plan is labelling the diagram colours as illustrative, because the colours were added to distinguish structures.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -29917,7 +29917,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -30054,17 +30054,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for scientific thinking? My message says announcing a universal conclusion."
+          "text": "Could we confirm the arrangements for scientific thinking? My notes show announcing a universal conclusion."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to reporting a provisional conclusion, because the sample is too limited to support the broader claim."
+          "text": "Those notes are out of date. We have switched to reporting a provisional conclusion, because the sample is too limited to support the broader claim."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -30079,7 +30079,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “reporting a provisional conclusion”; “announcing a universal conclusion” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to reporting a provisional conclusion, because the sample is too limited to support the broader claim.",
+          "evidence": "Those notes are out of date. We have switched to reporting a provisional conclusion, because the sample is too limited to support the broader claim.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -30094,7 +30094,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “the sample is too limited to support the broader claim”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to reporting a provisional conclusion, because the sample is too limited to support the broader claim.",
+          "evidence": "Those notes are out of date. We have switched to reporting a provisional conclusion, because the sample is too limited to support the broader claim.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -30209,7 +30209,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record checking repeated readings and weather records. The reason is that a single value cannot establish the source. I will send a written confirmation after this call."
         }
       ],
@@ -30355,7 +30355,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -30501,7 +30501,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -30638,17 +30638,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for resource management? My message says setting allocations without consultation."
+          "text": "Could we confirm the arrangements for resource management? My notes show setting allocations without consultation."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to holding a consultation before setting allocations, because residents and growers have different seasonal needs."
+          "text": "Those notes are out of date. We have switched to holding a consultation before setting allocations, because residents and growers have different seasonal needs."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -30663,7 +30663,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “holding a consultation before setting allocations”; “setting allocations without consultation” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to holding a consultation before setting allocations, because residents and growers have different seasonal needs.",
+          "evidence": "Those notes are out of date. We have switched to holding a consultation before setting allocations, because residents and growers have different seasonal needs.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -30678,7 +30678,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “residents and growers have different seasonal needs”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to holding a consultation before setting allocations, because residents and growers have different seasonal needs.",
+          "evidence": "Those notes are out of date. We have switched to holding a consultation before setting allocations, because residents and growers have different seasonal needs.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -30793,7 +30793,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record checking the local accepted-material list. The reason is that the facility cannot process every type of packaging. I will send a written confirmation after this call."
         }
       ],
@@ -30939,7 +30939,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -31085,7 +31085,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -31222,17 +31222,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for energy efficiency? My message says announcing guaranteed savings."
+          "text": "Could we confirm the arrangements for energy efficiency? My notes show announcing guaranteed savings."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to publishing assumptions alongside the estimate, because actual use and future prices are uncertain."
+          "text": "Those notes are out of date. We have switched to publishing assumptions alongside the estimate, because actual use and future prices are uncertain."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -31247,7 +31247,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “publishing assumptions alongside the estimate”; “announcing guaranteed savings” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to publishing assumptions alongside the estimate, because actual use and future prices are uncertain.",
+          "evidence": "Those notes are out of date. We have switched to publishing assumptions alongside the estimate, because actual use and future prices are uncertain.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -31262,7 +31262,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “actual use and future prices are uncertain”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to publishing assumptions alongside the estimate, because actual use and future prices are uncertain.",
+          "evidence": "Those notes are out of date. We have switched to publishing assumptions alongside the estimate, because actual use and future prices are uncertain.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -31377,7 +31377,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record reviewing the whole-life assessment. The reason is that the committee wants evidence about more than operational energy. I will send a written confirmation after this call."
         }
       ],
@@ -31523,7 +31523,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -31669,7 +31669,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -31806,17 +31806,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for livestock? My message says changing the feed after reading a worksheet."
+          "text": "Could we confirm the arrangements for livestock? My notes show changing the feed after reading a worksheet."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to asking the veterinarian about the concern, because the animal’s health needs professional assessment."
+          "text": "Those notes are out of date. We have switched to asking the veterinarian about the concern, because the animal’s health needs professional assessment."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -31831,7 +31831,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “asking the veterinarian about the concern”; “changing the feed after reading a worksheet” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to asking the veterinarian about the concern, because the animal’s health needs professional assessment.",
+          "evidence": "Those notes are out of date. We have switched to asking the veterinarian about the concern, because the animal’s health needs professional assessment.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -31846,7 +31846,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “the animal’s health needs professional assessment”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to asking the veterinarian about the concern, because the animal’s health needs professional assessment.",
+          "evidence": "Those notes are out of date. We have switched to asking the veterinarian about the concern, because the animal’s health needs professional assessment.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -31961,7 +31961,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record consulting the farm’s qualified adviser. The reason is that the actual water conditions have not been assessed. I will send a written confirmation after this call."
         }
       ],
@@ -32107,7 +32107,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -32253,7 +32253,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -32390,17 +32390,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for manufacturing? My message says dispatching the delayed batch immediately."
+          "text": "Could we confirm the arrangements for manufacturing? My notes show dispatching the delayed batch immediately."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to inspecting the batch before dispatch, because the required check is not yet complete."
+          "text": "Those notes are out of date. We have switched to inspecting the batch before dispatch, because the required check is not yet complete."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -32415,7 +32415,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “inspecting the batch before dispatch”; “dispatching the delayed batch immediately” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to inspecting the batch before dispatch, because the required check is not yet complete.",
+          "evidence": "Those notes are out of date. We have switched to inspecting the batch before dispatch, because the required check is not yet complete.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -32430,7 +32430,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “the required check is not yet complete”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to inspecting the batch before dispatch, because the required check is not yet complete.",
+          "evidence": "Those notes are out of date. We have switched to inspecting the batch before dispatch, because the required check is not yet complete.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -32545,8 +32545,8 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Please record sending them to the review station. The reason is that the system could not read their labels. I will send a written confirmation after this call."
+          "voice": "en-US",
+          "text": "Please record sending the unclassified items to the review station. The reason is that the system could not read their labels. I will send a written confirmation after this call."
         }
       ],
       "questions": [
@@ -32557,11 +32557,11 @@
           "options": [
             "accepting the unclassified items",
             "No final arrangement is mentioned.",
-            "sending them to the review station"
+            "sending the unclassified items to the review station"
           ],
           "answer": "C",
-          "explanation_vi": "Kế hoạch cuối là “sending them to the review station”; “accepting the unclassified items” là thông tin cũ đã được sửa.",
-          "evidence": "Please record sending them to the review station. The reason is that the system could not read their labels. I will send a written confirmation after this call.",
+          "explanation_vi": "Kế hoạch cuối là “sending the unclassified items to the review station”; “accepting the unclassified items” là thông tin cũ đã được sửa.",
+          "evidence": "Please record sending the unclassified items to the review station. The reason is that the system could not read their labels. I will send a written confirmation after this call.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -32576,7 +32576,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “the system could not read their labels”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "Please record sending them to the review station. The reason is that the system could not read their labels. I will send a written confirmation after this call.",
+          "evidence": "Please record sending the unclassified items to the review station. The reason is that the system could not read their labels. I will send a written confirmation after this call.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -32691,7 +32691,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -32837,7 +32837,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -32974,17 +32974,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for workplace safety? My message says recording only incidents with injuries."
+          "text": "Could we confirm the arrangements for workplace safety? My notes show recording only incidents with injuries."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to recording the near miss as well, because the team wants to review a potential hazard before harm occurs."
+          "text": "Those notes are out of date. We have switched to recording the near miss as well, because the team wants to review a potential hazard before harm occurs."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -32999,7 +32999,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “recording the near miss as well”; “recording only incidents with injuries” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to recording the near miss as well, because the team wants to review a potential hazard before harm occurs.",
+          "evidence": "Those notes are out of date. We have switched to recording the near miss as well, because the team wants to review a potential hazard before harm occurs.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -33014,7 +33014,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “the team wants to review a potential hazard before harm occurs”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to recording the near miss as well, because the team wants to review a potential hazard before harm occurs.",
+          "evidence": "Those notes are out of date. We have switched to recording the near miss as well, because the team wants to review a potential hazard before harm occurs.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -33129,7 +33129,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record revising the entrance layout. The reason is that users identified insufficient turning space. I will send a written confirmation after this call."
         }
       ],
@@ -33275,7 +33275,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -33421,7 +33421,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -33558,17 +33558,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for repairs and renovation? My message says choosing repairs from photographs alone."
+          "text": "Could we confirm the arrangements for repairs and renovation? My notes show choosing repairs from photographs alone."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to waiting for the specialist report, because the condition survey identified an issue needing assessment."
+          "text": "Those notes are out of date. We have switched to waiting for the specialist report, because the condition survey identified an issue needing assessment."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -33583,7 +33583,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “waiting for the specialist report”; “choosing repairs from photographs alone” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to waiting for the specialist report, because the condition survey identified an issue needing assessment.",
+          "evidence": "Those notes are out of date. We have switched to waiting for the specialist report, because the condition survey identified an issue needing assessment.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -33598,7 +33598,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “the condition survey identified an issue needing assessment”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to waiting for the specialist report, because the condition survey identified an issue needing assessment.",
+          "evidence": "Those notes are out of date. We have switched to waiting for the specialist report, because the condition survey identified an issue needing assessment.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -33713,7 +33713,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record reviewing a limited documented repair. The reason is that the plan aims to retain appropriate original fabric. I will send a written confirmation after this call."
         }
       ],
@@ -33859,7 +33859,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -34005,7 +34005,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -34142,17 +34142,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for visual arts? My message says reading only the label."
+          "text": "Could we confirm the arrangements for visual arts? My notes show reading only the label."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to looking at the work from two distances, because the activity compares overall composition with small details."
+          "text": "Those notes are out of date. We have switched to looking at the work from two distances, because the activity compares overall composition with small details."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -34167,7 +34167,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “looking at the work from two distances”; “reading only the label” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to looking at the work from two distances, because the activity compares overall composition with small details.",
+          "evidence": "Those notes are out of date. We have switched to looking at the work from two distances, because the activity compares overall composition with small details.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -34182,7 +34182,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “the activity compares overall composition with small details”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to looking at the work from two distances, because the activity compares overall composition with small details.",
+          "evidence": "Those notes are out of date. We have switched to looking at the work from two distances, because the activity compares overall composition with small details.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -34297,7 +34297,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record moving the stand away from the aisle. The reason is that the access review identified an obstruction. I will send a written confirmation after this call."
         }
       ],
@@ -34443,7 +34443,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -34589,7 +34589,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -34726,17 +34726,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for museums? My message says presenting the ownership history as complete."
+          "text": "Could we confirm the arrangements for museums? My notes show presenting the ownership history as complete."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to adding a note about the missing record, because part of the object’s history remains uncertain."
+          "text": "Those notes are out of date. We have switched to adding a note about the missing record, because part of the object’s history remains uncertain."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -34751,7 +34751,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “adding a note about the missing record”; “presenting the ownership history as complete” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to adding a note about the missing record, because part of the object’s history remains uncertain.",
+          "evidence": "Those notes are out of date. We have switched to adding a note about the missing record, because part of the object’s history remains uncertain.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -34766,7 +34766,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “part of the object’s history remains uncertain”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to adding a note about the missing record, because part of the object’s history remains uncertain.",
+          "evidence": "Those notes are out of date. We have switched to adding a note about the missing record, because part of the object’s history remains uncertain.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -34881,7 +34881,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record reporting its location to the site team. The reason is that moving it could destroy contextual evidence. I will send a written confirmation after this call."
         }
       ],
@@ -35027,7 +35027,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -35173,7 +35173,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -35310,17 +35310,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for population? My message says using the old count without comment."
+          "text": "Could we confirm the arrangements for population? My notes show using the old count without comment."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to adding a note about recent housing changes, because the neighbourhood has grown since the census."
+          "text": "Those notes are out of date. We have switched to adding a note about recent housing changes, because the neighbourhood has grown since the census."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -35335,7 +35335,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “adding a note about recent housing changes”; “using the old count without comment” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to adding a note about recent housing changes, because the neighbourhood has grown since the census.",
+          "evidence": "Those notes are out of date. We have switched to adding a note about recent housing changes, because the neighbourhood has grown since the census.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -35350,7 +35350,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “the neighbourhood has grown since the census”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to adding a note about recent housing changes, because the neighbourhood has grown since the census.",
+          "evidence": "Those notes are out of date. We have switched to adding a note about recent housing changes, because the neighbourhood has grown since the census.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -35465,7 +35465,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record asking participants how they want to contribute. The reason is that the organisers want to avoid cultural stereotypes. I will send a written confirmation after this call."
         }
       ],
@@ -35611,7 +35611,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -35757,7 +35757,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -35894,17 +35894,17 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for community development? My message says approving construction without a maintenance plan."
+          "text": "Could we confirm the arrangements for community development? My notes show approving construction without a maintenance plan."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-US",
-          "text": "That message is out of date. We have changed to agreeing who will maintain the facility first, because the proposal has not assigned long-term responsibility."
+          "text": "Those notes are out of date. We have switched to agreeing who will maintain the facility first, because the proposal has not assigned long-term responsibility."
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-AU",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -35919,7 +35919,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Kế hoạch cuối là “agreeing who will maintain the facility first”; “approving construction without a maintenance plan” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to agreeing who will maintain the facility first, because the proposal has not assigned long-term responsibility.",
+          "evidence": "Those notes are out of date. We have switched to agreeing who will maintain the facility first, because the proposal has not assigned long-term responsibility.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -35934,7 +35934,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Lý do được nêu trực tiếp: “the proposal has not assigned long-term responsibility”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to agreeing who will maintain the facility first, because the proposal has not assigned long-term responsibility.",
+          "evidence": "Those notes are out of date. We have switched to agreeing who will maintain the facility first, because the proposal has not assigned long-term responsibility.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -36049,7 +36049,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Please record holding an indoor introduction at nine. The reason is that clouds are expected during the observation window. I will send a written confirmation after this call."
         }
       ],
@@ -36195,7 +36195,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -36341,7 +36341,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -36478,17 +36478,17 @@
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for future technology? My message says announcing immediate large-scale deployment."
+          "text": "Could we confirm the arrangements for future technology? My notes show announcing immediate large-scale deployment."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-GB",
-          "text": "That message is out of date. We have changed to commissioning an independent evaluation, because the prototype has only been tested under limited conditions."
+          "text": "Those notes are out of date. We have switched to commissioning an independent evaluation, because the prototype has only been tested under limited conditions."
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-US",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -36503,7 +36503,7 @@
           ],
           "answer": "C",
           "explanation_vi": "Kế hoạch cuối là “commissioning an independent evaluation”; “announcing immediate large-scale deployment” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to commissioning an independent evaluation, because the prototype has only been tested under limited conditions.",
+          "evidence": "Those notes are out of date. We have switched to commissioning an independent evaluation, because the prototype has only been tested under limited conditions.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -36518,7 +36518,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Lý do được nêu trực tiếp: “the prototype has only been tested under limited conditions”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to commissioning an independent evaluation, because the prototype has only been tested under limited conditions.",
+          "evidence": "Those notes are out of date. We have switched to commissioning an independent evaluation, because the prototype has only been tested under limited conditions.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -36633,7 +36633,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
+          "voice": "en-GB",
           "text": "Please record including the public consultation findings. The reason is that the decision also concerns benefits, risks and accountability. I will send a written confirmation after this call."
         }
       ],
@@ -36779,7 +36779,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -36925,7 +36925,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thanks. I will put the revised plan in the written summary so everyone has the same information."
         }
       ],
@@ -37062,17 +37062,17 @@
         {
           "speaker": "Participant",
           "voice": "en-GB",
-          "text": "Could we confirm the arrangements for presentations? My message says adding five more slides."
+          "text": "Could we confirm the arrangements for presentations? My notes show adding five more slides."
         },
         {
           "speaker": "Coordinator",
           "voice": "en-AU",
-          "text": "That message is out of date. We have changed to removing two slides to leave question time, because the rehearsal used the entire time allowance."
+          "text": "Those notes are out of date. We have switched to removing two slides to leave question time, because the rehearsal used the entire time allowance."
         },
         {
           "speaker": "Participant",
-          "voice": "en-US",
-          "text": "Understood. I will tell the other participants about the change rather than forward the old message."
+          "voice": "en-GB",
+          "text": "Understood. I will tell the other participants about the change rather than rely on the old notes."
         }
       ],
       "questions": [
@@ -37087,7 +37087,7 @@
           ],
           "answer": "B",
           "explanation_vi": "Kế hoạch cuối là “removing two slides to leave question time”; “adding five more slides” là thông tin cũ đã được sửa.",
-          "evidence": "That message is out of date. We have changed to removing two slides to leave question time, because the rehearsal used the entire time allowance.",
+          "evidence": "Those notes are out of date. We have switched to removing two slides to leave question time, because the rehearsal used the entire time allowance.",
           "skill_tag": "detail",
           "trap_vi": "Thông tin nghe đầu tiên là phương án cũ. Nghe tín hiệu sửa trước khi chọn."
         },
@@ -37102,7 +37102,7 @@
           ],
           "answer": "A",
           "explanation_vi": "Lý do được nêu trực tiếp: “the rehearsal used the entire time allowance”. Câu bằng chứng chứa tín hiệu because hoặc the reason is that.",
-          "evidence": "That message is out of date. We have changed to removing two slides to leave question time, because the rehearsal used the entire time allowance.",
+          "evidence": "Those notes are out of date. We have switched to removing two slides to leave question time, because the rehearsal used the entire time allowance.",
           "skill_tag": "purpose",
           "trap_vi": "Có thay đổi được xác nhận; không chọn phương án phủ nhận lý do hoặc nói kế hoạch giữ nguyên."
         }
@@ -37217,7 +37217,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-GB",
+          "voice": "en-AU",
           "text": "Please record stating that the finding suggests a possible pattern. The reason is that the study has a limited sample. I will send a written confirmation after this call."
         }
       ],
@@ -37363,7 +37363,7 @@
         },
         {
           "speaker": "Participant",
-          "voice": "en-AU",
+          "voice": "en-US",
           "text": "Thank you for clarifying. I will use that information in the final summary."
         }
       ],
@@ -38340,7 +38340,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "Hi Alex,\n\nHere is a summary of our discussion about eating out. Drinks are not included in the set-menu price. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is a table on the ground floor, because one guest cannot use the stairs. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
+          "text": "Hi Alex,\n\nHere is a summary of our discussion about eating out. Drinks are charged separately. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is a table on the ground floor, because one guest cannot use the stairs. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
           "comment_vi": "Một cách diễn đạt tham khảo: nêu ý có căn cứ, giải thích thay đổi và hỏi xác nhận. Không có một đáp án duy nhất; đối chiếu lại nội dung và dùng lời của bạn."
         }
       ],
@@ -38380,7 +38380,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "I would explain the example by starting with this point: Drinks are not included in the set-menu price. The wording matters because a plan, a condition and a confirmed result are not always the same thing. For the updated arrangement, we should record a table on the ground floor, because one guest cannot use the stairs. I would check that the other participants have received the change before acting on the original message. My follow-up question would be whether the written confirmation is ready and who will share it.",
+          "text": "I would explain the example by starting with this point: Drinks are charged separately. The wording matters because a plan, a condition and a confirmed result are not always the same thing. For the updated arrangement, we should record a table on the ground floor, because one guest cannot use the stairs. I would check that the other participants have received the change before acting on the original message. My follow-up question would be whether the written confirmation is ready and who will share it.",
           "comment_vi": "Mẫu tổ chức ý cho nói lại bằng lời của mình. Hãy thêm câu hỏi riêng liên quan tình huống; không học thuộc toàn đoạn."
         }
       ],
@@ -40856,7 +40856,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "Hi Alex,\n\nHere is a summary of our discussion about cvs and applications. Thu adapts the examples while keeping the facts accurate. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is sending a revised cover letter, because the vacancy emphasises customer-support experience. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
+          "text": "Hi Alex,\n\nHere is a summary of our discussion about CVs and applications. Thu adapts the examples while keeping the facts accurate. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is sending a revised cover letter, because the vacancy emphasises customer-support experience. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
           "comment_vi": "Một cách diễn đạt tham khảo: nêu ý có căn cứ, giải thích thay đổi và hỏi xác nhận. Không có một đáp án duy nhất; đối chiếu lại nội dung và dùng lời của bạn."
         }
       ],
@@ -40873,7 +40873,7 @@
       "topic": "careers.cvs-and-applications",
       "prompt": "Topic: CVs and applications.\nBackground: In her cover letter, Thu links her work history to the advertised role. Each achievement statement includes relevant evidence rather than an unsupported claim. Her tailored application keeps the facts accurate while selecting examples that match the employer’s stated needs.\nUpdated arrangement: sending a revised cover letter. Reason: the vacancy emphasises customer-support experience.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
       "questions": [
-        "What distinction matters in this example of cvs and applications?",
+        "What distinction matters in this example of CVs and applications?",
         "What is the updated arrangement, and why did it change?",
         "What would you check next, and why?"
       ],
@@ -41133,7 +41133,7 @@
       "level": 2,
       "title": "Email công việc · Viết",
       "topic": "workplace.business-email",
-      "prompt": "Topic: Business email.\nBackground: A clear subject line identifies the purpose of an email. The writer puts the action point and reply deadline near the top, then performs an attachment check. The recipient list includes only people who need the information, reducing unnecessary copies without hiding a decision from those responsible.\nUpdated arrangement: sending it to the project team. Reason: only that team needs the figures.\nWrite an explanatory message to a classmate who missed the discussion. Summarise the important distinction in the background, explain the updated arrangement and its reason, and ask one relevant follow-up question. Use your own wording; do not copy the whole background.",
+      "prompt": "Topic: Business email.\nBackground: A clear subject line identifies the purpose of an email. The writer puts the action point and reply deadline near the top, then performs an attachment check. The recipient list includes only people who need the information, reducing unnecessary copies without hiding a decision from those responsible.\nUpdated arrangement: sending the spreadsheet to the project team. Reason: only that team needs the figures.\nWrite an explanatory message to a classmate who missed the discussion. Summarise the important distinction in the background, explain the updated arrangement and its reason, and ask one relevant follow-up question. Use your own wording; do not copy the whole background.",
       "time_minutes": 12,
       "min_words": 80,
       "tips_vi": "Viết tin nhắn giải thích 80–120 từ, không theo format một đề thi chính thức. Dùng ít nhất hai cụm từ đúng ngữ cảnh; tự kiểm tra ý nào là dữ kiện và ý nào là đề xuất.",
@@ -41152,7 +41152,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "Hi Alex,\n\nHere is a summary of our discussion about business email. Recipients are selected according to their need for the information. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is sending it to the project team, because only that team needs the figures. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
+          "text": "Hi Alex,\n\nHere is a summary of our discussion about business email. Recipients are selected according to their need for the information. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is sending the spreadsheet to the project team, because only that team needs the figures. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
           "comment_vi": "Một cách diễn đạt tham khảo: nêu ý có căn cứ, giải thích thay đổi và hỏi xác nhận. Không có một đáp án duy nhất; đối chiếu lại nội dung và dùng lời của bạn."
         }
       ],
@@ -41167,7 +41167,7 @@
       "level": 2,
       "title": "Email công việc · Nói",
       "topic": "workplace.business-email",
-      "prompt": "Topic: Business email.\nBackground: A clear subject line identifies the purpose of an email. The writer puts the action point and reply deadline near the top, then performs an attachment check. The recipient list includes only people who need the information, reducing unnecessary copies without hiding a decision from those responsible.\nUpdated arrangement: sending it to the project team. Reason: only that team needs the figures.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
+      "prompt": "Topic: Business email.\nBackground: A clear subject line identifies the purpose of an email. The writer puts the action point and reply deadline near the top, then performs an attachment check. The recipient list includes only people who need the information, reducing unnecessary copies without hiding a decision from those responsible.\nUpdated arrangement: sending the spreadsheet to the project team. Reason: only that team needs the figures.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
       "questions": [
         "What distinction matters in this example of business email?",
         "What is the updated arrangement, and why did it change?",
@@ -41192,7 +41192,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "I would explain the example by starting with this point: Recipients are selected according to their need for the information. The wording matters because a plan, a condition and a confirmed result are not always the same thing. For the updated arrangement, we should record sending it to the project team, because only that team needs the figures. I would check that the other participants have received the change before acting on the original message. My follow-up question would be whether the written confirmation is ready and who will share it.",
+          "text": "I would explain the example by starting with this point: Recipients are selected according to their need for the information. The wording matters because a plan, a condition and a confirmed result are not always the same thing. For the updated arrangement, we should record sending the spreadsheet to the project team, because only that team needs the figures. I would check that the other participants have received the change before acting on the original message. My follow-up question would be whether the written confirmation is ready and who will share it.",
           "comment_vi": "Mẫu tổ chức ý cho nói lại bằng lời của mình. Hãy thêm câu hỏi riêng liên quan tình huống; không học thuộc toàn đoạn."
         }
       ],
@@ -44704,7 +44704,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "Hi Alex,\n\nHere is a summary of our discussion about ai in everyday life. Staff remain responsible for checking and publishing the announcement. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is checking the dates before publication, because the assistant used an outdated event date. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
+          "text": "Hi Alex,\n\nHere is a summary of our discussion about AI in everyday life. Staff remain responsible for checking and publishing the announcement. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is checking the dates before publication, because the assistant used an outdated event date. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
           "comment_vi": "Một cách diễn đạt tham khảo: nêu ý có căn cứ, giải thích thay đổi và hỏi xác nhận. Không có một đáp án duy nhất; đối chiếu lại nội dung và dùng lời của bạn."
         }
       ],
@@ -44721,7 +44721,7 @@
       "topic": "technology.ai-in-everyday-life",
       "prompt": "Topic: AI in everyday life.\nBackground: An AI assistant drafts a public event announcement from approved details. Generated output still needs human review and a factual check of dates and names. Staff exclude sensitive information from the prompt and remain responsible for the announcement they publish.\nUpdated arrangement: checking the dates before publication. Reason: the assistant used an outdated event date.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
       "questions": [
-        "What distinction matters in this example of ai in everyday life?",
+        "What distinction matters in this example of AI in everyday life?",
         "What is the updated arrangement, and why did it change?",
         "What would you check next, and why?"
       ],
@@ -45351,7 +45351,7 @@
       "level": 3,
       "title": "Sinh học · Viết",
       "topic": "science.biology",
-      "prompt": "Topic: Biology.\nBackground: A lesson connects cell structure with biological function in a living organism. Students compare a diagram with a microscope image and discuss sample preparation. The teacher notes that colours in a diagram may be chosen for clarity, so they should not be assumed to show the natural appearance of every cell.\nUpdated arrangement: labelling them as illustrative. Reason: the colours were added to distinguish structures.\nWrite an explanatory message to a classmate who missed the discussion. Summarise the important distinction in the background, explain the updated arrangement and its reason, and ask one relevant follow-up question. Use your own wording; do not copy the whole background.",
+      "prompt": "Topic: Biology.\nBackground: A lesson connects cell structure with biological function in a living organism. Students compare a diagram with a microscope image and discuss sample preparation. The teacher notes that colours in a diagram may be chosen for clarity, so they should not be assumed to show the natural appearance of every cell.\nUpdated arrangement: labelling the diagram colours as illustrative. Reason: the colours were added to distinguish structures.\nWrite an explanatory message to a classmate who missed the discussion. Summarise the important distinction in the background, explain the updated arrangement and its reason, and ask one relevant follow-up question. Use your own wording; do not copy the whole background.",
       "time_minutes": 12,
       "min_words": 80,
       "tips_vi": "Viết tin nhắn giải thích 80–120 từ, không theo format một đề thi chính thức. Dùng ít nhất hai cụm từ đúng ngữ cảnh; tự kiểm tra ý nào là dữ kiện và ý nào là đề xuất.",
@@ -45370,7 +45370,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "Hi Alex,\n\nHere is a summary of our discussion about biology. Diagram colours may be chosen to make structures clearer. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is labelling them as illustrative, because the colours were added to distinguish structures. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
+          "text": "Hi Alex,\n\nHere is a summary of our discussion about biology. Diagram colours may be chosen to make structures clearer. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is labelling the diagram colours as illustrative, because the colours were added to distinguish structures. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
           "comment_vi": "Một cách diễn đạt tham khảo: nêu ý có căn cứ, giải thích thay đổi và hỏi xác nhận. Không có một đáp án duy nhất; đối chiếu lại nội dung và dùng lời của bạn."
         }
       ],
@@ -45385,7 +45385,7 @@
       "level": 3,
       "title": "Sinh học · Nói",
       "topic": "science.biology",
-      "prompt": "Topic: Biology.\nBackground: A lesson connects cell structure with biological function in a living organism. Students compare a diagram with a microscope image and discuss sample preparation. The teacher notes that colours in a diagram may be chosen for clarity, so they should not be assumed to show the natural appearance of every cell.\nUpdated arrangement: labelling them as illustrative. Reason: the colours were added to distinguish structures.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
+      "prompt": "Topic: Biology.\nBackground: A lesson connects cell structure with biological function in a living organism. Students compare a diagram with a microscope image and discuss sample preparation. The teacher notes that colours in a diagram may be chosen for clarity, so they should not be assumed to show the natural appearance of every cell.\nUpdated arrangement: labelling the diagram colours as illustrative. Reason: the colours were added to distinguish structures.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
       "questions": [
         "What distinction matters in this example of biology?",
         "What is the updated arrangement, and why did it change?",
@@ -45410,7 +45410,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "I would explain the example by starting with this point: Diagram colours may be chosen to make structures clearer. The wording matters because a plan, a condition and a confirmed result are not always the same thing. For the updated arrangement, we should record labelling them as illustrative, because the colours were added to distinguish structures. I would check that the other participants have received the change before acting on the original message. My follow-up question would be whether the written confirmation is ready and who will share it.",
+          "text": "I would explain the example by starting with this point: Diagram colours may be chosen to make structures clearer. The wording matters because a plan, a condition and a confirmed result are not always the same thing. For the updated arrangement, we should record labelling the diagram colours as illustrative, because the colours were added to distinguish structures. I would check that the other participants have received the change before acting on the original message. My follow-up question would be whether the written confirmation is ready and who will share it.",
           "comment_vi": "Mẫu tổ chức ý cho nói lại bằng lời của mình. Hãy thêm câu hỏi riêng liên quan tình huống; không học thuộc toàn đoạn."
         }
       ],
@@ -46757,7 +46757,7 @@
       "level": 3,
       "title": "Tự động hóa · Viết",
       "topic": "engineering.automation",
-      "prompt": "Topic: Automation.\nBackground: An automated process sorts labelled components using sensor input. Human oversight remains necessary because damaged labels can trigger exception handling. Items the system cannot classify go to manual review rather than being silently accepted as correct.\nUpdated arrangement: sending them to the review station. Reason: the system could not read their labels.\nWrite an explanatory message to a classmate who missed the discussion. Summarise the important distinction in the background, explain the updated arrangement and its reason, and ask one relevant follow-up question. Use your own wording; do not copy the whole background.",
+      "prompt": "Topic: Automation.\nBackground: An automated process sorts labelled components using sensor input. Human oversight remains necessary because damaged labels can trigger exception handling. Items the system cannot classify go to manual review rather than being silently accepted as correct.\nUpdated arrangement: sending the unclassified items to the review station. Reason: the system could not read their labels.\nWrite an explanatory message to a classmate who missed the discussion. Summarise the important distinction in the background, explain the updated arrangement and its reason, and ask one relevant follow-up question. Use your own wording; do not copy the whole background.",
       "time_minutes": 12,
       "min_words": 80,
       "tips_vi": "Viết tin nhắn giải thích 80–120 từ, không theo format một đề thi chính thức. Dùng ít nhất hai cụm từ đúng ngữ cảnh; tự kiểm tra ý nào là dữ kiện và ý nào là đề xuất.",
@@ -46776,7 +46776,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "Hi Alex,\n\nHere is a summary of our discussion about automation. Unclassified items are sent for manual review. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is sending them to the review station, because the system could not read their labels. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
+          "text": "Hi Alex,\n\nHere is a summary of our discussion about automation. Unclassified items are sent for manual review. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is sending the unclassified items to the review station, because the system could not read their labels. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
           "comment_vi": "Một cách diễn đạt tham khảo: nêu ý có căn cứ, giải thích thay đổi và hỏi xác nhận. Không có một đáp án duy nhất; đối chiếu lại nội dung và dùng lời của bạn."
         }
       ],
@@ -46791,7 +46791,7 @@
       "level": 3,
       "title": "Tự động hóa · Nói",
       "topic": "engineering.automation",
-      "prompt": "Topic: Automation.\nBackground: An automated process sorts labelled components using sensor input. Human oversight remains necessary because damaged labels can trigger exception handling. Items the system cannot classify go to manual review rather than being silently accepted as correct.\nUpdated arrangement: sending them to the review station. Reason: the system could not read their labels.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
+      "prompt": "Topic: Automation.\nBackground: An automated process sorts labelled components using sensor input. Human oversight remains necessary because damaged labels can trigger exception handling. Items the system cannot classify go to manual review rather than being silently accepted as correct.\nUpdated arrangement: sending the unclassified items to the review station. Reason: the system could not read their labels.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
       "questions": [
         "What distinction matters in this example of automation?",
         "What is the updated arrangement, and why did it change?",
@@ -46816,7 +46816,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "I would explain the example by starting with this point: Unclassified items are sent for manual review. The wording matters because a plan, a condition and a confirmed result are not always the same thing. For the updated arrangement, we should record sending them to the review station, because the system could not read their labels. I would check that the other participants have received the change before acting on the original message. My follow-up question would be whether the written confirmation is ready and who will share it.",
+          "text": "I would explain the example by starting with this point: Unclassified items are sent for manual review. The wording matters because a plan, a condition and a confirmed result are not always the same thing. For the updated arrangement, we should record sending the unclassified items to the review station, because the system could not read their labels. I would check that the other participants have received the change before acting on the original message. My follow-up question would be whether the written confirmation is ready and who will share it.",
           "comment_vi": "Mẫu tổ chức ý cho nói lại bằng lời của mình. Hãy thêm câu hỏi riêng liên quan tình huống; không học thuộc toàn đoạn."
         }
       ],

@@ -6,7 +6,7 @@ const {startServer,client}=require('./real-server.cjs');
 const {startStub}=require('./youtube-stub.cjs');
 let server,stub,browser,api;
 before(async()=>{
-  stub=await startStub();server=await startServer({env:{YOUTUBE_BASE_URL:stub.base}});api=client(server.base);
+  stub=await startStub();server=await startServer({env:{YOUTUBE_BASE_URL:stub.base,YOUTUBE_API_KEY:''}});api=client(server.base);
   await api.request('/auth/register','POST',{username:'yt_browser',password:'test-password-123',display_name:'Video Learner'},201);
   await api.request('/profile','PUT',{exam:'toeic',target:750,daily_minutes:45});
   browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});

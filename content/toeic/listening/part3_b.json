@@ -247,13 +247,13 @@
      "type": "mcq",
      "prompt": "What will the man do next?",
      "options": [
-      "Contact the IT team",
       "Move some files",
       "Reserve a conference room",
+      "Contact the IT team",
       "Order extra lights"
      ],
-     "answer": "A",
-     "explanation_vi": "Đáp án A. Ông nói \"I'll send them a message right away\" (nhắn nhóm IT). Phương án \"Move some files\" sai vì hồ sơ sẽ được chuyển bởi công ty khác vào thứ Sáu. Phương án \"Reserve a conference room\" sai vì phòng họp B đã trống buổi sáng, không cần đặt. Phương án \"Order extra lights\" sai vì phòng Facilities lo đèn.",
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Ông nói \"I'll send them a message right away\" (nhắn nhóm IT). Phương án \"Move some files\" sai vì hồ sơ sẽ được chuyển đến kho lưu trữ vào thứ Sáu. Phương án \"Reserve a conference room\" sai vì phòng họp B đã trống buổi sáng, không cần đặt. Phương án \"Order extra lights\" sai vì phòng Facilities lo đèn.",
      "evidence": "I'll send them a message right away.",
      "skill_tag": "detail"
     }
@@ -518,13 +518,13 @@
      "type": "mcq",
      "prompt": "What does the woman ask the man to do?",
      "options": [
-      "Fill out a form",
       "Show an ID card",
+      "Fill out a form",
       "Pay a monthly fee",
       "Choose a class time"
      ],
-     "answer": "A",
-     "explanation_vi": "Đáp án A. Bà nói \"I just need you to fill out this form\". Phương án \"Show an ID card\" sai vì không yêu cầu giấy tờ tùy thân. Phương án \"Pay a monthly fee\" sai vì tuần thử miễn phí nên chưa trả phí. Phương án \"Choose a class time\" sai vì ông đã chọn lớp spinning nhưng không bị yêu cầu chọn giờ.",
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bà nói \"I just need you to fill out this form\". Phương án \"Show an ID card\" sai vì không yêu cầu giấy tờ tùy thân. Phương án \"Pay a monthly fee\" sai vì tuần thử miễn phí nên chưa trả phí. Phương án \"Choose a class time\" sai vì ông đã chọn lớp spinning nhưng không bị yêu cầu chọn giờ.",
      "evidence": "I just need you to fill out this form",
      "skill_tag": "detail"
     }
@@ -696,7 +696,7 @@
      "speaker": "W",
      "voice": "en-CA",
      "gender": "female",
-     "text": "Thanks for coming in, Mr. Dunn. Your application for the docent program was impressive, especially your background in art history."
+     "text": "Thanks for coming in, Mr. Dunn. Your application for the volunteer docent program was impressive, especially your background in art history."
     },
     {
      "speaker": "M",
@@ -765,8 +765,8 @@
       "To review a research paper"
      ],
      "answer": "B",
-     "explanation_vi": "Đáp án B. Bà khen đơn xin chương trình \"docent\" và giải thích việc đào tạo, tức bàn về vị trí hướng dẫn tình nguyện. Phương án \"To plan an art exhibit\" sai vì triển lãm chỉ là lý do cần thêm người. Phương án \"To negotiate a salary\" sai vì không đề cập lương. Phương án \"To review a research paper\" sai vì không có bài nghiên cứu nào.",
-     "evidence": "Your application for the docent program was impressive",
+     "explanation_vi": "Đáp án B. Bà khen đơn xin chương trình \"volunteer docent\" và giải thích việc đào tạo, tức bàn về vị trí hướng dẫn tình nguyện. Phương án \"To plan an art exhibit\" sai vì triển lãm chỉ là lý do cần thêm người. Phương án \"To negotiate a salary\" sai vì không đề cập lương. Phương án \"To review a research paper\" sai vì không có bài nghiên cứu nào.",
+     "evidence": "Your application for the volunteer docent program was impressive",
      "skill_tag": "purpose"
     },
     {

@@ -28,6 +28,12 @@ Biến môi trường đang dùng:
 | `AI_MODEL` | `claude-opus-5-5` | Model chấm AI, theo cấu hình hiện có trong source |
 | `AI_DAILY_LIMIT` | `20` | Hạn mức gọi AI mỗi user/ngày; `0` để tắt |
 | `YOUTUBE_BASE_URL` | `https://www.youtube.com` | Origin để tìm kiếm/tải phụ đề YouTube; test trỏ vào stub local |
+| `YOUTUBE_API_KEY` | (trống) | Tuỳ chọn: khoá YouTube Data API v3. Có khoá thì tìm kiếm dùng `search.list` + `videos.list`; trống, hết quota hoặc API lỗi thì tự quay về scrape trang kết quả. Chỉ đọc từ env, không log, không gửi về client |
+| `YOUTUBE_API_BASE_URL` | `https://www.googleapis.com` | Origin Data API (chỉ nhận `*.googleapis.com` qua HTTPS, hoặc localhost cho test) |
+| `VOA_BASE_URL` | `https://learningenglish.voanews.com` | Origin RSS/bài VOA Learning English cho mục Đọc mở rộng; test trỏ vào stub local |
+| `GUTENDEX_BASE_URL` | `https://gutendex.com` | Origin API tìm sách Gutendex; test trỏ vào stub local |
+| `GUTENBERG_BASE_URL` | `https://www.gutenberg.org` | Origin tải văn bản Project Gutenberg; test trỏ vào stub local |
+| `BOOK_SEARCH_SOURCE` | `auto` | Nguồn tìm sách: `auto` (Gutendex chờ tối đa 5 giây, lỗi/timeout thì dùng feed OPDS `www.gutenberg.org/ebooks/search.opds/`), `gutendex` hoặc `opds` |
 | `AI_EFFORT` | `medium` | `low`, `medium`, `high`, `xhigh` |
 | `LOCAL_TTS` | tự phát hiện | `0` dùng giọng trình duyệt; có model Supertonic-3 thì ưu tiên đọc local |
 | `SUPERMOOO_ROOT` | repo `SuperMOOO` cạnh repo này | Nơi có `tools/audiocpp_v0.9.8_cpu/audiocpp_server.exe` |
@@ -103,7 +109,7 @@ $env:RUN_LOCAL_TTS='1'
 node --test tests/speech.integration.cjs tests/speech.browser.cjs
 ```
 
-Harness sao chép binary sang thư mục tạm, dùng database riêng, cổng localhost ngẫu nhiên và xóa dữ liệu test khi kết thúc; không dùng database của người học. Có thể đặt `EXAM_ENGLISH_BINARY` để chọn binary, `EXAM_ENGLISH_SCREENSHOT_DIR` để lưu screenshot. 16 test HTTP/SQLite bao gồm migration 002→009, auth/ownership, SRS, evidence, ngày ôn local, phiên học, bản sửa, mini/full, ảnh và tài liệu web. 7 kịch bản Chromium nối backend thật kiểm tra các vòng học, khóa phần thi, ảnh/biểu đồ và lọc nguồn tài liệu. Bộ course bổ sung 7 test tích hợp và 2 kịch bản browser cho chuyển dữ liệu, FSRS, quiz, Unicode và CSS desktop/mobile. Không suite nào gọi AI tính phí hoặc xác minh âm thanh/micro vật lý.
+Harness sao chép binary sang thư mục tạm, dùng database riêng, cổng localhost ngẫu nhiên và xóa dữ liệu test khi kết thúc; không dùng database của người học. Có thể đặt `EXAM_ENGLISH_BINARY` để chọn binary, `EXAM_ENGLISH_SCREENSHOT_DIR` để lưu screenshot. 16 test HTTP/SQLite bao gồm migration 002→013, auth/ownership, SRS, evidence, ngày ôn local, phiên học, bản sửa, mini/full, ảnh và tài liệu web. 7 kịch bản Chromium nối backend thật kiểm tra các vòng học, khóa phần thi, ảnh/biểu đồ và lọc nguồn tài liệu. Bộ course bổ sung 7 test tích hợp và 2 kịch bản browser cho chuyển dữ liệu, FSRS, quiz, Unicode và CSS desktop/mobile. Không suite nào gọi AI tính phí hoặc xác minh âm thanh/micro vật lý.
 
 Mốc 2026-12-22: build, formatter, Clippy `-D warnings`, **40 Rust test và lần chạy tổng 89/89 ca Node/Chromium pass**, 0 fail/skip. Bộ topics thêm 7 test tích hợp và 4 browser test cho taxonomy/coverage, tìm có-không dấu/keywords, shared SRS/ownership, bài nền tảng không tạo điểm thi và history khôi phục khi localStorage trống. Bộ experience kiểm cả Web Audio offline sinh tín hiệu thật và im lặng khi ưu tiên ghi âm. Validator: 51 JSON, 0 lỗi/cảnh báo. 40/40 liên kết tài liệu đã kiểm truy cập. EnglishMoMo được đối chiếu nguồn, SQLite và checksum ảnh; FSRS khớp bản cũ khi tắt fuzz. Writing xếp đúng 21 cặp mẫu theo chỉ số liên tục; không bảo đảm độ chính xác của giám khảo. Evidence/hash: `local/verification/plan-audit.json`; log tổng: `local/all-tests-tts-grammar.log`. Kiểm loa/micro/nhận dạng trên thiết bị thật **để sau theo yêu cầu người dùng**, chưa xác minh.
 

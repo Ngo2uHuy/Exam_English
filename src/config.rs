@@ -13,6 +13,34 @@ pub struct Config {
     pub cookie_secure: bool,
     /// YouTube origin for search and caption import; tests point it at a local stub.
     pub youtube_base: String,
+    /// Optional YouTube Data API v3 key; search falls back to scraping without it.
+    pub youtube_api_key: Option<Secret>,
+    /// Data API origin; tests point it at a local stub.
+    pub youtube_api_base: String,
+    /// VOA Learning English origin for news; tests point it at a local stub.
+    pub voa_base: String,
+    /// Gutendex API origin for book search.
+    pub gutendex_base: String,
+    /// Project Gutenberg origin for book texts.
+    pub gutenberg_base: String,
+    /// Nguồn tìm sách: `auto` (Gutendex, lỗi/timeout thì OPDS của Project Gutenberg), `gutendex` hoặc `opds`.
+    pub book_search: String,
+}
+
+/// Hides the value from `Debug` so a logged `Config` can never leak it.
+#[derive(Clone)]
+pub struct Secret(String);
+
+impl Secret {
+    pub fn expose(&self) -> &str {
+        &self.0
+    }
+}
+
+impl std::fmt::Debug for Secret {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Secret(***)")
+    }
 }
 
 fn env_or(key: &str, default: &str) -> String {
@@ -34,6 +62,27 @@ impl Config {
             youtube_base: env_or("YOUTUBE_BASE_URL", "https://www.youtube.com")
                 .trim_end_matches('/')
                 .to_string(),
+            youtube_api_key: std::env::var("YOUTUBE_API_KEY")
+                .ok()
+                .map(|k| k.trim().to_string())
+                .filter(|k| !k.is_empty())
+                .map(Secret),
+            youtube_api_base: env_or("YOUTUBE_API_BASE_URL", "https://www.googleapis.com")
+                .trim_end_matches('/')
+                .to_string(),
+            voa_base: env_or("VOA_BASE_URL", "https://learningenglish.voanews.com")
+                .trim_end_matches("/")
+                .to_string(),
+            gutendex_base: env_or("GUTENDEX_BASE_URL", "https://gutendex.com")
+                .trim_end_matches("/")
+                .to_string(),
+            gutenberg_base: env_or("GUTENBERG_BASE_URL", "https://www.gutenberg.org")
+                .trim_end_matches("/")
+                .to_string(),
+            book_search: match env_or("BOOK_SEARCH_SOURCE", "auto").to_lowercase().as_str() {
+                v @ ("gutendex" | "opds") => v.to_string(),
+                _ => "auto".to_string(),
+            },
         }
     }
 }

@@ -10,7 +10,7 @@
       "topic": "logistics",
       "passages": [
         {
-          "text": "To all warehouse staff: Our annual inventory count will begin on Monday at 7 a.m. Please place returned products on the marked shelves before the count begins. Items left near the loading doors may be [[q1]] from the report. Each team leader will receive a scanner and a printed location list. [[q2]] If a barcode is damaged, write the product number on the exception sheet rather than estimating the quantity. The count should be completed by Tuesday afternoon, [[q3]] the shipping department can resume normal operations on Wednesday. Thank you for your careful work. [[q4]]"
+          "text": "To all warehouse staff: Our annual inventory count will begin on Monday at 7 a.m. Please place returned products on the marked shelves before the count begins. Items left near the loading doors may be [[q1]] from the report. Each team leader will receive a scanner and a printed location list. [[q2]] If a barcode is damaged, write the product number on the exception sheet rather than estimating the quantity. The count should be completed by Tuesday afternoon, [[q3]] the shipping department can resume normal operations on Wednesday. Thank you for your careful work. Team leaders will [[q4]] the final list on Wednesday morning."
         }
       ],
       "questions": [
@@ -20,12 +20,12 @@
           "prompt": "Choose the word for q1.",
           "options": [
             "omit",
-            "omitted",
             "omitting",
+            "omitted",
             "omission"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “may be”. A sai: omit là động từ nguyên mẫu, sau be cần quá khứ phân từ C sai: omitting là hiện tại phân từ, không diễn đạt bị bỏ sót D sai: omission là danh từ, không theo sau may be trong cấu trúc này",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “may be”. A sai: omit là động từ nguyên mẫu, sau be cần quá khứ phân từ B sai: omitting là hiện tại phân từ, không diễn đạt bị bỏ sót D sai: omission là danh từ, không theo sau may be trong cấu trúc này",
           "evidence": "may be",
           "skill_tag": "grammar_verb_form"
         },
@@ -34,13 +34,13 @@
           "type": "mcq",
           "prompt": "Choose the sentence for q2.",
           "options": [
-            "Do not move products to another shelf once counting starts.",
-            "The sales brochure is available on our website.",
-            "Customers can collect orders at reception.",
-            "The office party has been postponed."
+            "Scanners should be returned to the supplier on Monday morning.",
+            "Team leaders may estimate quantities by eye when counting.",
+            "New stock will be delivered to the warehouse during the count.",
+            "Do not move products to another shelf once counting starts."
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “Each team leader will receive a scanner and a printed location list.”. B sai: brochure bán hàng không liên quan kiểm kê C sai: nhận hàng của khách không phải bước kiểm kê D sai: tiệc văn phòng lệch chủ đề",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “Each team leader will receive a scanner and a printed location list.”. A sai: scanner vừa được phát, chưa thể trả ngay trước khi kiểm kê B sai: mâu thuẫn với câu sau là không ước lượng số lượng C sai: hàng mới nhập trong lúc kiểm kê làm sai số liệu và trái với việc không di chuyển hàng",
           "evidence": "Each team leader will receive a scanner and a printed location list.",
           "skill_tag": "sentence_insertion"
         },
@@ -49,30 +49,30 @@
           "type": "mcq",
           "prompt": "Choose the connector for q3.",
           "options": [
-            "although",
-            "unless",
             "so that",
+            "unless",
+            "although",
             "despite"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “the shipping department can resume normal operations on Wednesday”. A sai: although tạo tương phản không có trong ý mục đích B sai: unless tạo điều kiện phủ định sai D sai: despite không nối trực tiếp hai mệnh đề hoàn chỉnh",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “the shipping department can resume normal operations on Wednesday”. B sai: unless tạo điều kiện phủ định sai C sai: although tạo tương phản không có trong ý mục đích D sai: despite không nối trực tiếp hai mệnh đề hoàn chỉnh",
           "evidence": "the shipping department can resume normal operations on Wednesday",
           "skill_tag": "grammar_conjunction"
         },
         {
           "id": "q4",
           "type": "mcq",
-          "prompt": "Choose the closing sentence for q4.",
+          "prompt": "Choose the word for q4.",
           "options": [
-            "Please sign the attendance sheet at the meeting.",
-            "Contact your team leader if any location is missing from your list.",
-            "The new catalog will be mailed next month.",
-            "We apologize for the weather this weekend."
+            "verified",
+            "verify",
+            "verifying",
+            "verification"
           ],
           "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “Thank you for your careful work.”. A sai: họp và điểm danh không được đề cập C sai: catalog không liên quan kiểm kê D sai: thời tiết không liên quan",
-          "evidence": "Thank you for your careful work.",
-          "skill_tag": "sentence_insertion"
+          "explanation_vi": "Đáp án B. Bằng chứng: “Team leaders will”. A sai: verified là quá khứ/phân từ, sau will cần động từ nguyên mẫu C sai: verifying là V-ing, không đi trực tiếp sau will D sai: verification là danh từ, không đứng sau will",
+          "evidence": "Team leaders will",
+          "skill_tag": "grammar_word_form"
         }
       ]
     },
@@ -86,7 +86,7 @@
       "topic": "hospitality",
       "passages": [
         {
-          "text": "The Fern Street Café will reopen on 5 June after a short renovation. We have added a covered terrace with seating for twenty guests. The kitchen team has also developed several [[q1]] dishes using produce from local farms. During the first week, anyone ordering lunch before noon will receive a complimentary drink. [[q2]] Reservations for groups of six or more are recommended because the terrace has limited space. Please use the booking form on our website, [[q3]] you may call us after 9 a.m. We look forward to welcoming our neighbors back. [[q4]]"
+          "text": "The Fern Street Café will reopen on 5 June after a short renovation. We have added a covered terrace with seating for twenty guests. The kitchen team has also developed several [[q1]] dishes using produce from local farms. During the first week, anyone ordering lunch before noon will receive a complimentary drink. [[q2]] Reservations for groups of six or more are recommended because the terrace has limited space. Please use the booking form on our website, [[q3]] you may call us after 9 a.m. We look forward to welcoming our neighbors back. The café will be open [[q4]] 8 a.m. and 6 p.m. every day."
         }
       ],
       "questions": [
@@ -96,12 +96,12 @@
           "prompt": "Choose the word for q1.",
           "options": [
             "season",
-            "seasonal",
             "seasonally",
+            "seasonal",
             "seasoning"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “dishes using produce from local farms”. A sai: season là danh từ và không bổ nghĩa tự nhiên cho dishes C sai: seasonally là trạng từ D sai: seasoning là gia vị, không phải tính từ mô tả món",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “dishes using produce from local farms”. A sai: season là danh từ và không bổ nghĩa tự nhiên cho dishes B sai: seasonally là trạng từ D sai: seasoning là gia vị, không phải tính từ mô tả món",
           "evidence": "dishes using produce from local farms",
           "skill_tag": "grammar_word_form"
         },
@@ -110,13 +110,13 @@
           "type": "mcq",
           "prompt": "Choose the sentence for q2.",
           "options": [
+            "The offer applies only to orders placed after noon.",
             "The offer applies to dine-in orders only.",
-            "Our farmers will work at the café each day.",
-            "The terrace was removed during construction.",
-            "Parking fees have risen at the airport."
+            "The complimentary drink must be collected at another café.",
+            "The offer ended before the café reopened."
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “anyone ordering lunch before noon will receive a complimentary drink”. B sai: nhà cung cấp không được mô tả làm việc tại quán C sai: terrace vừa được thêm, không bị dỡ D sai: phí đỗ xe sân bay lệch chủ đề",
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “anyone ordering lunch before noon will receive a complimentary drink”. A sai: trái với 'before noon' ở câu trước C sai: không hợp lý với ưu đãi tại quán vừa mở lại D sai: trái với 'During the first week'",
           "evidence": "anyone ordering lunch before noon will receive a complimentary drink",
           "skill_tag": "sentence_insertion"
         },
@@ -125,30 +125,30 @@
           "type": "mcq",
           "prompt": "Choose the connector for q3.",
           "options": [
-            "because",
             "or",
+            "because",
             "despite",
             "whereas"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “Please use the booking form on our website”. A sai: because sẽ biến cuộc gọi thành nguyên nhân của mẫu đặt chỗ C sai: despite không nối hai mệnh đề theo cách này D sai: whereas tạo đối lập không cần thiết",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “Please use the booking form on our website”. B sai: because sẽ biến cuộc gọi thành nguyên nhân của mẫu đặt chỗ C sai: despite không nối hai mệnh đề theo cách này D sai: whereas tạo đối lập không cần thiết",
           "evidence": "Please use the booking form on our website",
           "skill_tag": "grammar_conjunction"
         },
         {
           "id": "q4",
           "type": "mcq",
-          "prompt": "Choose the sentence for q4.",
+          "prompt": "Choose the preposition for q4.",
           "options": [
-            "Our first delivery leaves at midnight.",
-            "Thank you for supporting a local business.",
-            "The train platform has changed.",
-            "Please attach a résumé to your application."
+            "among",
+            "during",
+            "within",
+            "between"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “We look forward to welcoming our neighbors back.”. A sai: giao hàng lúc nửa đêm không liên quan C sai: sân ga lệch chủ đề D sai: đơn xin việc lệch chủ đề",
-          "evidence": "We look forward to welcoming our neighbors back.",
-          "skill_tag": "sentence_insertion"
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “The café will be open”. A sai: among dùng với ba đối tượng trở lên B sai: during đi với một danh từ chỉ khoảng thời gian, không đi với 'and' C sai: within đi với một khoảng thời gian, không nối hai mốc bằng 'and'",
+          "evidence": "The café will be open",
+          "skill_tag": "grammar_preposition"
         }
       ]
     },
@@ -162,7 +162,7 @@
       "topic": "office",
       "passages": [
         {
-          "text": "Dear colleagues, Thank you for attending yesterday’s customer-service workshop. Your feedback forms showed that the role-play exercise was especially [[q1]]. Several participants requested more time to practice handling difficult telephone calls. For that reason, we will offer a follow-up session next Thursday at 2 p.m. [[q2]] Please register by Tuesday so we can prepare enough workstations. If you have a specific example to discuss, send it to me [[q3]] the session. I will remove all customer names before sharing examples with the group. [[q4]] Best regards, Lina Cho, Training Coordinator."
+          "text": "Dear colleagues, Thank you for attending yesterday’s customer-service workshop. Your feedback forms showed that the role-play exercise was especially [[q1]]. Several participants requested more time to practice handling difficult telephone calls. For that reason, we will offer a follow-up session next Thursday at 2 p.m. [[q2]] Please register by Tuesday so we can prepare enough workstations. If you have a specific example to discuss, send it to me [[q3]] the session. I will remove all customer names before sharing examples with the group. Please bring [[q4]] notes from the first workshop. Best regards, Lina Cho, Training Coordinator."
         }
       ],
       "questions": [
@@ -172,12 +172,12 @@
           "prompt": "Choose the word for q1.",
           "options": [
             "help",
-            "helpful",
             "helpfully",
+            "helpful",
             "helpfulness"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “role-play exercise was especially”. A sai: help là danh từ/động từ, sau was especially cần tính từ C sai: helpfully là trạng từ D sai: helpfulness là danh từ trừu tượng",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “role-play exercise was especially”. A sai: help là danh từ/động từ, sau was especially cần tính từ B sai: helpfully là trạng từ D sai: helpfulness là danh từ trừu tượng",
           "evidence": "role-play exercise was especially",
           "skill_tag": "grammar_word_form"
         },
@@ -187,12 +187,12 @@
           "prompt": "Choose the sentence for q2.",
           "options": [
             "It will focus on telephone scenarios rather than the full workshop agenda.",
-            "The cafeteria now serves breakfast at seven.",
-            "The previous workshop has been canceled.",
-            "Customer records will be sold next week."
+            "It will repeat the full workshop agenda for all departments.",
+            "Participants who attended yesterday will not be admitted.",
+            "The session will take place at 9 a.m. instead."
           ],
           "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “a follow-up session next Thursday at 2 p.m.”. B sai: giờ phục vụ ăn sáng không liên quan C sai: workshop hôm qua đã diễn ra D sai: bán dữ liệu khách hàng trái với nội dung bảo mật",
+          "explanation_vi": "Đáp án A. Bằng chứng: “a follow-up session next Thursday at 2 p.m.”. B sai: mâu thuẫn với việc chỉ luyện thêm về điện thoại C sai: trái với việc mời người tham dự đăng ký D sai: trái với giờ 2 p.m. đã nêu",
           "evidence": "a follow-up session next Thursday at 2 p.m.",
           "skill_tag": "sentence_insertion"
         },
@@ -201,30 +201,30 @@
           "type": "mcq",
           "prompt": "Choose the preposition for q3.",
           "options": [
-            "before",
+            "since",
             "among",
             "during",
-            "since"
+            "before"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “send it to me”. B sai: among không chỉ thời điểm gửi trước buổi học C sai: during không giúp điều phối ví dụ trước buổi học D sai: since diễn tả từ một thời điểm, không phù hợp",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “send it to me”. A sai: since diễn tả từ một thời điểm, không phù hợp B sai: among không chỉ thời điểm gửi trước buổi học C sai: during không giúp điều phối ví dụ trước buổi học",
           "evidence": "send it to me",
           "skill_tag": "grammar_preposition"
         },
         {
           "id": "q4",
           "type": "mcq",
-          "prompt": "Choose the sentence for q4.",
+          "prompt": "Choose the word for q4.",
           "options": [
-            "I hope this extra practice will help you feel more confident on calls.",
-            "The building lease ends in December.",
-            "All participants must purchase new phones.",
-            "The garden will close for repairs."
+            "you",
+            "your",
+            "yours",
+            "yourself"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “I will remove all customer names before sharing examples with the group.”. B sai: hợp đồng thuê nhà không liên quan C sai: không yêu cầu mua điện thoại D sai: vườn không liên quan",
-          "evidence": "I will remove all customer names before sharing examples with the group.",
-          "skill_tag": "sentence_insertion"
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Please bring”. A sai: you là chủ ngữ/tân ngữ, không đứng trước danh từ C sai: yours là đại từ sở hữu độc lập, không đi kèm danh từ D sai: yourself là đại từ phản thân, không đứng trước danh từ",
+          "evidence": "Please bring",
+          "skill_tag": "grammar_pronoun"
         }
       ]
     },
@@ -238,7 +238,7 @@
       "topic": "transport",
       "passages": [
         {
-          "text": "The city bike-share program will add three stations next month: one beside the hospital, one at Lake Park, and one outside the central market. These locations were selected after a survey of current riders. More than half of respondents asked for stations closer to [[q1]] destinations. [[q2]] Existing annual members may use the new stations without changing their plans. The city will publish a revised route map online on 1 August, [[q3]] printed maps will be available at the library a week later. We encourage riders to check bicycle brakes before each trip. [[q4]]"
+          "text": "The city bike-share program will add three stations next month: one beside the hospital, one at Lake Park, and one outside the central market. These locations were selected after a survey of current riders. More than half of respondents asked for stations closer to [[q1]] destinations. [[q2]] Existing annual members may use the new stations without changing their plans. The city will publish a revised route map online on 1 August, [[q3]] printed maps will be available at the library a week later. We encourage riders to check bicycle brakes before each trip. Riders should check the app [[q4]] to see which stations have bicycles available."
         }
       ],
       "questions": [
@@ -248,12 +248,12 @@
           "prompt": "Choose the word for q1.",
           "options": [
             "they",
-            "their",
             "theirs",
+            "their",
             "them"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “destinations”. A sai: they là chủ ngữ, không đứng trước danh từ C sai: theirs là đại từ sở hữu độc lập D sai: them là tân ngữ",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “destinations”. A sai: they là chủ ngữ, không đứng trước danh từ B sai: theirs là đại từ sở hữu độc lập D sai: them là tân ngữ",
           "evidence": "destinations",
           "skill_tag": "grammar_pronoun"
         },
@@ -262,13 +262,13 @@
           "type": "mcq",
           "prompt": "Choose the sentence for q2.",
           "options": [
-            "Construction crews will install the stations over two weekends.",
-            "Hospital staff must buy bicycles this month.",
-            "The annual survey has been canceled.",
-            "The market will close indefinitely."
+            "Riders will need a new membership to use the hospital station.",
+            "Two of the stations have been moved to the airport.",
+            "The stations were completed last year.",
+            "Construction crews will install the stations over two weekends."
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “three stations next month”. B sai: không bắt nhân viên bệnh viện mua xe C sai: khảo sát đã hoàn thành D sai: chợ không đóng cửa",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “three stations next month”. A sai: trái với câu sau: hội viên hiện tại dùng được trạm mới B sai: mâu thuẫn với vị trí các trạm đã nêu C sai: trái với 'next month'",
           "evidence": "three stations next month",
           "skill_tag": "sentence_insertion"
         },
@@ -290,17 +290,17 @@
         {
           "id": "q4",
           "type": "mcq",
-          "prompt": "Choose the sentence for q4.",
+          "prompt": "Choose the word for q4.",
           "options": [
-            "Report damaged bicycles through the app so staff can repair them promptly.",
-            "All buses now accept cash payments.",
-            "The museum is hosting a lecture.",
-            "Please return library books by Friday."
+            "frequent",
+            "frequently",
+            "frequency",
+            "frequented"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “We encourage riders to check bicycle brakes before each trip.”. B sai: thanh toán xe buýt là dịch vụ khác C sai: bảo tàng lệch chủ đề D sai: trả sách không liên quan",
-          "evidence": "We encourage riders to check bicycle brakes before each trip.",
-          "skill_tag": "sentence_insertion"
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Riders should check the app”. A sai: frequent là tính từ, không bổ nghĩa cho động từ check C sai: frequency là danh từ D sai: frequented là quá khứ/phân từ của frequent, không hợp nghĩa",
+          "evidence": "Riders should check the app",
+          "skill_tag": "grammar_word_form"
         }
       ]
     },
@@ -314,7 +314,7 @@
       "topic": "events",
       "passages": [
         {
-          "text": "Dear attendees, Dr. Sofia Bell will deliver the opening address at the Sustainable Materials Conference on 18 September. Her presentation will examine how recycled glass can be used in public buildings. A revised agenda is now [[q1]] on the conference website. Because the first session begins at 8:30, registration desks will open at 7:45. [[q2]] Attendees who booked the optional factory tour should meet in the main lobby at 4 p.m. The tour bus has forty seats, [[q3]] registration is required even for conference pass holders. We appreciate your cooperation. [[q4]]"
+          "text": "Dear attendees, Dr. Sofia Bell will deliver the opening address at the Sustainable Materials Conference on 18 September. Her presentation will examine how recycled glass can be used in public buildings. A revised agenda is now [[q1]] on the conference website. Because the first session begins at 8:30, registration desks will open at 7:45. [[q2]] Attendees who booked the optional factory tour should meet in the main lobby at 4 p.m. The tour bus has forty seats, [[q3]] registration is required even for conference pass holders. We appreciate your cooperation. Lunch will be [[q4]] in the main lobby at noon."
         }
       ],
       "questions": [
@@ -324,12 +324,12 @@
           "prompt": "Choose the word for q1.",
           "options": [
             "availability",
-            "available",
             "availably",
+            "available",
             "avail"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “on the conference website”. A sai: availability là danh từ C sai: availably không phải dạng từ dùng ở đây D sai: avail là động từ, không đứng sau is để miêu tả agenda",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “on the conference website”. A sai: availability là danh từ B sai: availably không phải dạng từ dùng ở đây D sai: avail là động từ, không đứng sau is để miêu tả agenda",
           "evidence": "on the conference website",
           "skill_tag": "grammar_word_form"
         },
@@ -338,13 +338,13 @@
           "type": "mcq",
           "prompt": "Choose the sentence for q2.",
           "options": [
+            "Registration desks will close at 7:45 on the first day.",
             "Please have your confirmation email ready when you arrive.",
-            "The glass factory has moved to another country.",
-            "We have canceled the opening address.",
-            "The conference website is no longer accessible."
+            "Attendees must collect their badges at the factory.",
+            "The opening address has been moved to 4 p.m."
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “registration desks will open at 7:45”. B sai: không nói nhà máy di dời C sai: địa chỉ khai mạc vẫn diễn ra D sai: agenda đang trên website nên không phải website đóng",
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “registration desks will open at 7:45”. A sai: trái với việc quầy mở lúc 7:45 C sai: không khớp với việc đăng ký tại quầy hội nghị D sai: trái với phiên đầu bắt đầu 8:30",
           "evidence": "registration desks will open at 7:45",
           "skill_tag": "sentence_insertion"
         },
@@ -366,17 +366,17 @@
         {
           "id": "q4",
           "type": "mcq",
-          "prompt": "Choose the sentence for q4.",
+          "prompt": "Choose the word for q4.",
           "options": [
-            "We hope the program provides useful ideas for your projects.",
-            "Send your passport to the factory by post.",
-            "The city museum closes on Mondays.",
-            "Please cancel every hotel reservation."
+            "occupied",
+            "applied",
+            "attended",
+            "served"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “We appreciate your cooperation.”. B sai: không có yêu cầu gửi hộ chiếu C sai: bảo tàng không liên quan D sai: không yêu cầu hủy khách sạn",
-          "evidence": "We appreciate your cooperation.",
-          "skill_tag": "sentence_insertion"
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “Lunch will be”. A sai: occupied (bị chiếm chỗ) không đi với lunch B sai: applied (được áp dụng) không hợp nghĩa với lunch C sai: attended (được tham dự) không đi với bữa ăn",
+          "evidence": "Lunch will be",
+          "skill_tag": "vocabulary_in_context"
         }
       ]
     },
@@ -390,7 +390,7 @@
       "topic": "retail",
       "passages": [
         {
-          "text": "Page & Pine Bookshop is introducing a free loyalty card on 1 October. Customers earn one point for every ten dollars spent on books, magazines, or stationery. Once you collect twenty points, you may exchange them for a ten-dollar voucher. Points will be [[q1]] to your account after each purchase. [[q2]] Please keep your receipts until the balance appears in the mobile app. Gift cards do not earn points, [[q3]] purchases made with a gift card do. Ask a cashier to create your account during your next visit. [[q4]]"
+          "text": "Page & Pine Bookshop is introducing a free loyalty card on 1 October. Customers earn one point for every ten dollars spent on books, magazines, or stationery. Once you collect twenty points, you may exchange them for a ten-dollar voucher. Points will be [[q1]] to your account after each purchase. [[q2]] Please keep your receipts until the balance appears in the mobile app. Gift cards do not earn points, [[q3]] purchases made with a gift card do. Ask a cashier to create your account during your next visit. Points will expire [[q4]] twelve months if the account is not used."
         }
       ],
       "questions": [
@@ -400,12 +400,12 @@
           "prompt": "Choose the word for q1.",
           "options": [
             "add",
-            "added",
             "adding",
+            "added",
             "addition"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “to your account after each purchase”. A sai: add nguyên mẫu không tạo bị động sau will be C sai: adding là hiện tại phân từ không diễn đạt điểm được cộng D sai: addition là danh từ",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “to your account after each purchase”. A sai: add nguyên mẫu không tạo bị động sau will be B sai: adding là hiện tại phân từ không diễn đạt điểm được cộng D sai: addition là danh từ",
           "evidence": "to your account after each purchase",
           "skill_tag": "grammar_verb_form"
         },
@@ -415,12 +415,12 @@
           "prompt": "Choose the sentence for q2.",
           "options": [
             "This normally takes less than one hour.",
-            "The shop has stopped selling stationery.",
-            "All accounts expire tomorrow.",
-            "The app can print paper books."
+            "Points expire immediately after each purchase.",
+            "Points can be added only on the first day of each month.",
+            "Customers must wait twenty days before using points."
           ],
           "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “after each purchase”. B sai: cửa hàng vẫn bán stationery C sai: không nói tài khoản hết hạn D sai: app không in sách giấy",
+          "explanation_vi": "Đáp án A. Bằng chứng: “after each purchase”. B sai: trái với việc tích điểm để đổi voucher C sai: trái với 'after each purchase' D sai: không khớp với việc cộng điểm sau mỗi lần mua",
           "evidence": "after each purchase",
           "skill_tag": "sentence_insertion"
         },
@@ -430,29 +430,29 @@
           "prompt": "Choose the connector for q3.",
           "options": [
             "and",
-            "but",
+            "unless",
             "because",
-            "unless"
+            "but"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “purchases made with a gift card do”. A sai: and không nhấn mạnh sự khác nhau giữa mua gift card và dùng gift card C sai: because biến vế sau thành nguyên nhân D sai: unless tạo điều kiện phủ định không phù hợp",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “purchases made with a gift card do”. A sai: and không nhấn mạnh sự khác nhau giữa mua gift card và dùng gift card B sai: unless tạo điều kiện phủ định không phù hợp C sai: because biến vế sau thành nguyên nhân",
           "evidence": "purchases made with a gift card do",
           "skill_tag": "grammar_conjunction"
         },
         {
           "id": "q4",
           "type": "mcq",
-          "prompt": "Choose the sentence for q4.",
+          "prompt": "Choose the preposition for q4.",
           "options": [
-            "Registration takes about two minutes and does not require a purchase.",
-            "The voucher can be used to buy train tickets.",
-            "Magazines are no longer available.",
-            "The cashier will move to another branch."
+            "during",
+            "after",
+            "among",
+            "beside"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “Ask a cashier to create your account during your next visit.”. B sai: voucher chỉ dùng trong shop C sai: magazines vẫn thuộc hàng tích điểm D sai: không nói điều chuyển nhân viên",
-          "evidence": "Ask a cashier to create your account during your next visit.",
-          "skill_tag": "sentence_insertion"
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Points will expire”. A sai: during chỉ sự việc đang diễn ra, không nói hết hạn sau một khoảng C sai: among chỉ vị trí giữa nhiều đối tượng D sai: beside chỉ vị trí, không chỉ thời gian",
+          "evidence": "Points will expire",
+          "skill_tag": "grammar_preposition"
         }
       ]
     },
@@ -466,7 +466,7 @@
       "topic": "office",
       "passages": [
         {
-          "text": "The printer on the fourth floor will be replaced on Wednesday morning. The current machine often jams when printing double-sided documents, and the repair estimate is higher than the cost of a new unit. During installation, staff may use the printer beside the second-floor meeting room. Please send large jobs there [[q1]] 10 a.m., when the network connection to the old machine will be removed. [[q2]] The new machine supports color printing and can scan directly to a shared folder. IT will email setup instructions once installation is [[q3]]. Thank you for your patience. [[q4]]"
+          "text": "The printer on the fourth floor will be replaced on Wednesday morning. The current machine often jams when printing double-sided documents, and the repair estimate is higher than the cost of a new unit. During installation, staff may use the printer beside the second-floor meeting room. Please send large jobs there [[q1]] 10 a.m., when the network connection to the old machine will be removed. [[q2]] The new machine supports color printing and can scan directly to a shared folder. IT will email setup instructions once installation is [[q3]]. Thank you for your patience. IT staff will be [[q4]] on the fourth floor all day Wednesday."
         }
       ],
       "questions": [
@@ -475,13 +475,13 @@
           "type": "mcq",
           "prompt": "Choose the preposition for q1.",
           "options": [
-            "before",
-            "among",
             "across",
+            "among",
+            "before",
             "beside"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “10 a.m., when the network connection to the old machine will be removed”. B sai: among không chỉ thời gian C sai: across không chỉ hạn chót D sai: beside chỉ vị trí, không chỉ hạn chót",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “10 a.m., when the network connection to the old machine will be removed”. A sai: across không chỉ hạn chót B sai: among không chỉ thời gian D sai: beside chỉ vị trí, không chỉ hạn chót",
           "evidence": "10 a.m., when the network connection to the old machine will be removed",
           "skill_tag": "grammar_preposition"
         },
@@ -490,13 +490,13 @@
           "type": "mcq",
           "prompt": "Choose the sentence for q2.",
           "options": [
-            "Please collect any documents left in the old printer tray by Tuesday evening.",
-            "The meeting room is reserved for a wedding.",
-            "The network will be permanently shut down.",
-            "Color printing is prohibited in every office."
+            "Please keep sending large jobs to the old machine after 10 a.m.",
+            "The second-floor printer will be removed on Wednesday as well.",
+            "Staff should not print anything until next month.",
+            "Please collect any documents left in the old printer tray by Tuesday evening."
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “the old machine will be removed”. B sai: đám cưới không liên quan C sai: chỉ kết nối máy cũ bị gỡ D sai: máy mới hỗ trợ in màu",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “the old machine will be removed”. A sai: trái với việc mạng máy cũ bị gỡ lúc 10 a.m. B sai: trái với việc dùng máy tầng hai trong lúc lắp đặt C sai: trái với việc vẫn in được ở máy tầng hai",
           "evidence": "the old machine will be removed",
           "skill_tag": "sentence_insertion"
         },
@@ -518,17 +518,17 @@
         {
           "id": "q4",
           "type": "mcq",
-          "prompt": "Choose the sentence for q4.",
+          "prompt": "Choose the word for q4.",
           "options": [
-            "Contact the help desk if your computer cannot find the new printer.",
-            "The cafeteria menu changes in winter.",
-            "Please order replacement paper from a retailer.",
-            "The old printer can still be used next month."
+            "availability",
+            "available",
+            "avail",
+            "availably"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “IT will email setup instructions”. B sai: menu không liên quan C sai: không nói phải tự mua giấy D sai: máy cũ bị thay nên không dùng tháng sau",
-          "evidence": "IT will email setup instructions",
-          "skill_tag": "sentence_insertion"
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “IT staff will be”. A sai: availability là danh từ, không đứng sau will be C sai: avail là động từ D sai: availably không phải dạng từ dùng ở đây",
+          "evidence": "IT staff will be",
+          "skill_tag": "grammar_word_form"
         }
       ]
     },
@@ -542,7 +542,7 @@
       "topic": "wellness",
       "passages": [
         {
-          "text": "Dear members, Our autumn timetable starts next Monday. The beginner yoga class has moved from Tuesday morning to Wednesday evening to accommodate members who work during the day. The instructor, Priya Shah, will continue to lead it. [[q1]] The new room is larger, so registration will remain open until one hour before class. Participants should arrive ten minutes early to set up a mat. Mats are available to borrow, [[q2]] you may bring your own. The Friday cycling class remains [[q3]] at 6:30 p.m. Please check the app for holiday closures. [[q4]]"
+          "text": "Dear members, Our autumn timetable starts next Monday. The beginner yoga class has moved from Tuesday morning to Wednesday evening to accommodate members who work during the day. The instructor, Priya Shah, will continue to lead it. [[q1]] The new room is larger, so registration will remain open until one hour before class. Participants should arrive ten minutes early to set up a mat. Mats are available to borrow, [[q2]] you may bring your own. The Friday cycling class remains [[q3]] at 6:30 p.m. Please check the app for holiday closures. Members may [[q4]] a class up to two hours before it begins."
         }
       ],
       "questions": [
@@ -551,13 +551,13 @@
           "type": "mcq",
           "prompt": "Choose the sentence for q1.",
           "options": [
+            "The class has been moved to Thursday morning.",
+            "The yoga class will be replaced by a cycling class on Wednesday.",
             "It will also take place in Studio C instead of Studio A.",
-            "All instructors have resigned.",
-            "The cycling class now meets on Tuesday.",
-            "Membership fees are due in January."
+            "Studio A will remain the room for this class."
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “The instructor, Priya Shah, will continue to lead it.”. B sai: Priya vẫn dạy C sai: cycling vẫn thứ Sáu D sai: phí không liên quan đổi lịch",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “The instructor, Priya Shah, will continue to lead it.”. A sai: trái với việc chuyển sang Wednesday evening B sai: trái với việc Priya vẫn dạy lớp yoga D sai: trái với 'The new room is larger'",
           "evidence": "The instructor, Priya Shah, will continue to lead it.",
           "skill_tag": "sentence_insertion"
         },
@@ -566,13 +566,13 @@
           "type": "mcq",
           "prompt": "Choose the connector for q2.",
           "options": [
-            "or",
             "since",
+            "or",
             "unless",
             "although"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “Mats are available to borrow”. B sai: since không nối hai lựa chọn C sai: unless tạo điều kiện phủ định D sai: although tạo nhượng bộ không cần thiết",
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Mats are available to borrow”. A sai: since không nối hai lựa chọn C sai: unless tạo điều kiện phủ định D sai: although tạo nhượng bộ không cần thiết",
           "evidence": "Mats are available to borrow",
           "skill_tag": "grammar_conjunction"
         },
@@ -581,30 +581,30 @@
           "type": "mcq",
           "prompt": "Choose the word for q3.",
           "options": [
-            "schedule",
             "scheduled",
+            "schedule",
             "scheduling",
             "schedules"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “at 6:30 p.m.”. A sai: schedule dạng nguyên mẫu không làm tính từ vị ngữ C sai: scheduling không diễn đạt lịch cố định D sai: schedules là động từ chia sai cấu trúc",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “at 6:30 p.m.”. B sai: schedule dạng nguyên mẫu không làm tính từ vị ngữ C sai: scheduling không diễn đạt lịch cố định D sai: schedules là động từ chia sai cấu trúc",
           "evidence": "at 6:30 p.m.",
           "skill_tag": "grammar_word_form"
         },
         {
           "id": "q4",
           "type": "mcq",
-          "prompt": "Choose the sentence for q4.",
+          "prompt": "Choose the word for q4.",
           "options": [
-            "We hope the revised times make it easier for you to attend.",
-            "The swimming pool has been sold.",
-            "Please leave your bicycle in the studio.",
-            "Every class is canceled next month."
+            "cancels",
+            "canceling",
+            "cancelled",
+            "cancel"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “Please check the app for holiday closures.”. B sai: không nói bán bể bơi C sai: không yêu cầu mang xe vào studio D sai: thời khóa biểu mùa thu vẫn diễn ra",
-          "evidence": "Please check the app for holiday closures.",
-          "skill_tag": "sentence_insertion"
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “Members may”. A sai: cancels là động từ chia ngôi, sau may cần nguyên mẫu B sai: canceling là V-ing, không đi trực tiếp sau may C sai: cancelled là quá khứ/phân từ, không đi sau may",
+          "evidence": "Members may",
+          "skill_tag": "grammar_verb_form"
         }
       ]
     },
@@ -618,7 +618,7 @@
       "topic": "logistics",
       "passages": [
         {
-          "text": "Dear clients, Beginning in November, Northstar Supplies will ship glass components in reusable crates rather than single-use cartons. The crates reduce breakage and can be returned on your next delivery. A small deposit will appear on each invoice and will be [[q1]] once the empty crate is collected. [[q2]] Please store empty crates indoors to protect them from rain. Our drivers will record the number collected at each site, [[q3]] your accounts team can compare it with the invoice. If you need a separate collection, contact us at least three business days in advance. [[q4]]"
+          "text": "Dear clients, Beginning in November, Northstar Supplies will ship glass components in reusable crates rather than single-use cartons. The crates reduce breakage and can be returned on your next delivery. A small deposit will appear on each invoice and will be [[q1]] once the empty crate is collected. [[q2]] Please store empty crates indoors to protect them from rain. Our drivers will record the number collected at each site, [[q3]] your accounts team can compare it with the invoice. If you need a separate collection, contact us at least three business days in advance. Please contact us [[q4]] your driver does not arrive on the agreed day."
         }
       ],
       "questions": [
@@ -628,12 +628,12 @@
           "prompt": "Choose the word for q1.",
           "options": [
             "refund",
-            "refunded",
             "refunding",
-            "refundable"
+            "refunded",
+            "refunds"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “once the empty crate is collected”. A sai: refund nguyên mẫu thiếu cấu trúc bị động C sai: refunding không diễn đạt khoản tiền được hoàn D sai: refundable là tính từ nhưng sau will be cần hành động hoàn tiền ở thời điểm thu thùng",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “once the empty crate is collected”. A sai: refund nguyên mẫu thiếu cấu trúc bị động B sai: refunding không diễn đạt khoản tiền được hoàn D sai: refunds là danh từ số nhiều hoặc động từ chia ngôi, không đứng sau will be",
           "evidence": "once the empty crate is collected",
           "skill_tag": "grammar_verb_form"
         },
@@ -643,12 +643,12 @@
           "prompt": "Choose the sentence for q2.",
           "options": [
             "A deposit schedule is attached to this message.",
-            "The cartons will become more expensive next year.",
-            "The drivers will stop visiting your site.",
-            "The glass components are made of wood."
+            "The deposit will be added only after a crate is lost.",
+            "Cartons will remain available at no extra charge.",
+            "Crates must be returned within one hour of delivery."
           ],
           "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “A small deposit will appear on each invoice”. B sai: cartons sẽ bị thay, không nói giá mới C sai: tài xế vẫn giao và thu thùng D sai: linh kiện thủy tinh không làm bằng gỗ",
+          "explanation_vi": "Đáp án A. Bằng chứng: “A small deposit will appear on each invoice”. B sai: trái với việc tiền cọc xuất hiện trên mỗi hóa đơn C sai: trái với việc chuyển hẳn sang thùng tái sử dụng D sai: trái với việc trả thùng ở lần giao tiếp theo",
           "evidence": "A small deposit will appear on each invoice",
           "skill_tag": "sentence_insertion"
         },
@@ -657,30 +657,30 @@
           "type": "mcq",
           "prompt": "Choose the connector for q3.",
           "options": [
-            "so",
+            "whether",
             "even though",
             "until",
-            "whether"
+            "so"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “your accounts team can compare it with the invoice”. B sai: even though tạo nhượng bộ sai C sai: until chỉ thời gian, không nêu kết quả D sai: whether không nối hệ quả",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “your accounts team can compare it with the invoice”. A sai: whether không nối hệ quả B sai: even though tạo nhượng bộ sai C sai: until chỉ thời gian, không nêu kết quả",
           "evidence": "your accounts team can compare it with the invoice",
           "skill_tag": "grammar_conjunction"
         },
         {
           "id": "q4",
           "type": "mcq",
-          "prompt": "Choose the sentence for q4.",
+          "prompt": "Choose the word for q4.",
           "options": [
-            "We appreciate your help in making our deliveries less wasteful.",
-            "The new restaurant opens on Saturday.",
-            "Please dispose of all crates immediately.",
-            "Do not contact our office by telephone."
+            "unless",
+            "if",
+            "during",
+            "despite"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “If you need a separate collection, contact us at least three business days in advance.”. B sai: nhà hàng không liên quan C sai: thùng phải hoàn trả, không vứt bỏ D sai: văn bản cho phép liên hệ",
-          "evidence": "If you need a separate collection, contact us at least three business days in advance.",
-          "skill_tag": "sentence_insertion"
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Please contact us”. A sai: unless tạo điều kiện phủ định làm sai nghĩa C sai: during là giới từ, không nối mệnh đề D sai: despite là giới từ, không nối mệnh đề",
+          "evidence": "Please contact us",
+          "skill_tag": "grammar_conjunction"
         }
       ]
     },
@@ -694,7 +694,7 @@
       "topic": "hr",
       "passages": [
         {
-          "text": "Human Resources will send a short wellness survey to all employees on Friday. The survey asks about workspace comfort, break schedules, and access to mental-health information. Responses are anonymous; managers will see only a summary for teams with at least ten respondents. [[q1]] We encourage everyone to answer honestly so that next year’s support programs address actual needs. The form should take [[q2]] than eight minutes to complete. It will remain open until 20 November, [[q3]] late responses cannot be included in the report. Thank you for taking part. [[q4]]"
+          "text": "Human Resources will send a short wellness survey to all employees on Friday. The survey asks about workspace comfort, break schedules, and access to mental-health information. Responses are anonymous; managers will see only a summary for teams with at least ten respondents. [[q1]] We encourage everyone to answer honestly so that next year’s support programs address actual needs. The form should take [[q2]] than eight minutes to complete. It will remain open until 20 November, [[q3]] late responses cannot be included in the report. Thank you for taking part. Your [[q4]] will help shape the programs for next year."
         }
       ],
       "questions": [
@@ -703,13 +703,13 @@
           "type": "mcq",
           "prompt": "Choose the sentence for q1.",
           "options": [
+            "Managers will see every response from their own teams.",
+            "Responses will be sent to each employee's manager by e-mail.",
             "No individual response will be shared with a supervisor.",
-            "Every answer will appear beside the employee’s name.",
-            "The report will be published tomorrow.",
-            "Managers must submit responses for their teams."
+            "Teams with fewer than ten respondents will be reported separately."
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “Responses are anonymous”. B sai: ghi tên trái với ẩn danh C sai: khảo sát chưa phát nên không có báo cáo ngay D sai: nhân viên tự trả lời, quản lý không nộp hộ",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “Responses are anonymous”. A sai: trái với việc quản lý chỉ thấy bản tóm tắt B sai: trái với việc ẩn danh D sai: trái với quy tắc chỉ báo cáo nhóm từ mười người",
           "evidence": "Responses are anonymous",
           "skill_tag": "sentence_insertion"
         },
@@ -718,13 +718,13 @@
           "type": "mcq",
           "prompt": "Choose the word for q2.",
           "options": [
-            "less",
+            "few",
             "fewer",
             "least",
-            "few"
+            "less"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “than eight minutes to complete”. B sai: fewer thường đi với danh từ đếm được số nhiều, nhưng cấu trúc so sánh thời lượng dùng less than C sai: least là so sánh nhất, không đi với than D sai: few không phải dạng so sánh với than",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “than eight minutes to complete”. A sai: few không phải dạng so sánh với than B sai: fewer thường đi với danh từ đếm được số nhiều, nhưng cấu trúc so sánh thời lượng dùng less than C sai: least là so sánh nhất, không đi với than",
           "evidence": "than eight minutes to complete",
           "skill_tag": "grammar_comparison"
         },
@@ -746,17 +746,17 @@
         {
           "id": "q4",
           "type": "mcq",
-          "prompt": "Choose the sentence for q4.",
+          "prompt": "Choose the word for q4.",
           "options": [
-            "The results will guide the priorities of the employee support team.",
-            "We have stopped providing any support programs.",
-            "Please mail paper copies to each manager.",
-            "The office furniture sale begins tomorrow."
+            "honest",
+            "honesty",
+            "honestly",
+            "dishonest"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “We encourage everyone to answer honestly so that next year’s support programs address actual needs.”. B sai: câu trước hứa cải thiện, không dừng chương trình C sai: khảo sát là form, không nói gửi bản giấy D sai: bán nội thất không liên quan",
-          "evidence": "We encourage everyone to answer honestly so that next year’s support programs address actual needs.",
-          "skill_tag": "sentence_insertion"
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “will help shape the programs”. A sai: honest là tính từ, không đứng sau Your làm chủ ngữ. C sai: honestly là trạng từ. D sai: dishonest là tính từ và trái nghĩa.",
+          "evidence": "will help shape the programs",
+          "skill_tag": "grammar_word_form"
         }
       ]
     }

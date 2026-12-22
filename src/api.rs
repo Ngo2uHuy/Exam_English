@@ -33,6 +33,7 @@ pub struct AppState {
     pub library: Arc<Library>,
     pub config: Config,
     pub youtube: reqwest::Client,
+    pub reading: reqwest::Client,
     pub dummy_hash: Arc<String>,
     pub auth_slots: Arc<tokio::sync::Semaphore>,
     pub auth_attempts: Arc<Mutex<HashMap<IpAddr, (Instant, u32)>>>,
@@ -49,6 +50,7 @@ impl AppState {
             library,
             config,
             youtube: crate::youtube::client()?,
+            reading: crate::reading::client()?,
             dummy_hash: Arc::new(dummy_hash),
             auth_slots: Arc::new(tokio::sync::Semaphore::new(4)),
             auth_attempts: Arc::new(Mutex::new(HashMap::new())),
@@ -129,6 +131,56 @@ pub fn router(state: AppState) -> Router {
                 )
             }),
         )
+        .route(
+            "/platform.js",
+            get(|| async {
+                static_asset(
+                    "text/javascript; charset=utf-8",
+                    include_str!("../static/platform.js"),
+                )
+            }),
+        )
+        .route(
+            "/reading.js",
+            get(|| async {
+                static_asset(
+                    "text/javascript; charset=utf-8",
+                    include_str!("../static/reading.js"),
+                )
+            }),
+        )
+        .route(
+            "/reports.js",
+            get(|| async {
+                static_asset(
+                    "text/javascript; charset=utf-8",
+                    include_str!("../static/reports.js"),
+                )
+            }),
+        )
+        .route(
+            "/roadmap.js",
+            get(|| async {
+                static_asset(
+                    "text/javascript; charset=utf-8",
+                    include_str!("../static/roadmap.js"),
+                )
+            }),
+        )
+        .route("/sw.js", get(|| async { service_worker() }))
+        .route(
+            "/manifest.webmanifest",
+            get(|| async {
+                static_asset(
+                    "application/manifest+json",
+                    include_str!("../static/manifest.webmanifest"),
+                )
+            }),
+        )
+        .route(
+            "/icon.svg",
+            get(|| async { static_asset("image/svg+xml", include_str!("../static/icon.svg")) }),
+        )
         .route("/api/auth/register", post(auth::register))
         .route("/api/auth/login", post(auth::login))
         .route("/api/auth/logout", post(auth::logout))
@@ -150,6 +202,9 @@ pub fn router(state: AppState) -> Router {
         .merge(crate::tests_api::routes())
         .merge(crate::ai::routes())
         .merge(crate::youtube::routes())
+        .merge(crate::reading::routes())
+        .merge(crate::reports::routes())
+        .merge(crate::roadmap::routes())
         .merge(crate::timer::routes())
         .fallback(|| async { ApiError::not_found() })
         .layer(DefaultBodyLimit::max(64 * 1024))
@@ -203,6 +258,47 @@ async fn asset(
         .into_response())
 }
 
+fn static_asset(content_type: &'static str, body: &'static str) -> Response {
+    ([(header::CONTENT_TYPE, content_type)], body).into_response()
+}
+
+/// The worker's version is a hash of every embedded asset, so each build gets its own cache.
+fn service_worker() -> Response {
+    const ASSETS: [&str; 10] = [
+        include_str!("../static/index.html"),
+        include_str!("../static/app.js"),
+        include_str!("../static/experience.js"),
+        include_str!("../static/platform.js"),
+        include_str!("../static/reading.js"),
+        include_str!("../static/reports.js"),
+        include_str!("../static/roadmap.js"),
+        include_str!("../static/style.css"),
+        include_str!("../static/manifest.webmanifest"),
+        include_str!("../static/icon.svg"),
+    ];
+    let script = include_str!("../static/sw.js");
+    let hash = ASSETS
+        .iter()
+        .copied()
+        .chain([script])
+        .flat_map(str::bytes)
+        .fold(0xcbf2_9ce4_8422_2325_u64, |h, b| {
+            (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3)
+        });
+    (
+        [
+            (header::CONTENT_TYPE, "text/javascript; charset=utf-8"),
+            (header::CACHE_CONTROL, "no-cache"),
+            (
+                header::HeaderName::from_static("service-worker-allowed"),
+                "/",
+            ),
+        ],
+        script.replace("__VERSION__", &format!("{hash:016x}")),
+    )
+        .into_response()
+}
+
 async fn security(request: Request, next: Next) -> Response {
     let api = request.uri().path().starts_with("/api/");
     // Custom header requires a same-origin fetch; no CORS permissions are granted.
@@ -234,7 +330,7 @@ async fn security(request: Request, next: Next) -> Response {
         header::REFERRER_POLICY,
         HeaderValue::from_static("same-origin"),
     );
-    headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://i.ytimg.com; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
+    headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://i.ytimg.com; media-src 'self' blob: https://voa-audio.voanews.eu; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
     response
 }
 

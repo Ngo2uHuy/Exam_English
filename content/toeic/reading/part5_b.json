@@ -821,7 +821,7 @@
      "type": "mcq",
      "prompt": "The seminar on tax law will be held ------ Conference Room B.",
      "options": [
-      "at",
+      "to",
       "on",
       "in",
       "by"
@@ -829,10 +829,10 @@
      "option_labels": null,
      "answer": "C",
      "word_limit": null,
-     "explanation_vi": "Đáp án C (in). 'in + tên phòng' dùng khi nói về địa điểm là không gian bên trong một phòng (in Conference Room B). 'at' dùng cho điểm địa chỉ chung, 'on' dùng cho tầng/bề mặt, 'by' nghĩa 'gần'.",
+     "explanation_vi": "Đáp án C (in). 'in + tên phòng' dùng khi nói về địa điểm là không gian bên trong một phòng (in Conference Room B). 'to' chỉ hướng di chuyển (không dùng sau 'be held'), 'on' dùng cho tầng/bề mặt, 'by' nghĩa 'gần'.",
      "evidence": "The seminar on tax law will be held ------ Conference Room B.",
      "skill_tag": "grammar_preposition",
-     "trap_vi": "'at' cũng gặp nhiều (at the office), nhưng với tên phòng cụ thể thường dùng 'in'."
+     "trap_vi": "'on' hay bị chọn vì nhớ 'on the 3rd floor'; nhưng với tên phòng cụ thể dùng 'in'."
     }
    ],
    "vocab": [

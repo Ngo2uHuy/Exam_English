@@ -14,7 +14,7 @@
         "What is one advantage of that method?",
         "What change would make your journey easier?"
       ],
-      "prep_seconds": 0,
+      "prep_seconds": 3,
       "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; nêu phương tiện cụ thể; đưa lợi ích gắn với trải nghiệm; đề xuất cải thiện khả thi.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
@@ -26,8 +26,8 @@
       "samples": [
         {
           "score": "Score 3",
-          "text": "I usually take the bus because the stop is near my apartment. I can read during the trip instead of looking for parking. A more frequent evening service would make the journey easier when I work late.",
-          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+          "text": "I usually take the bus to work because the stop is only a five-minute walk from my apartment, and the route goes straight to my office. One advantage is that I can read or answer messages during the trip instead of looking for parking, so I arrive less tired. A more frequent evening service would make my journey much easier. At the moment the last direct bus leaves early, so when I work late I have to change twice or pay for a taxi. If buses ran every fifteen minutes until ten o'clock, I could stay at the office when necessary without worrying about getting home, and I would probably use public transport even more often.",
+          "comment_vi": "Mẫu trả lời ba câu theo thứ tự (Q5, Q6 khoảng 25–35 từ; Q7 khoảng 60–75 từ), có ví dụ đời thường và lý do rõ."
         }
       ]
     },
@@ -45,7 +45,7 @@
         "What do you consider when choosing a lunch place?",
         "Would you prefer a company cafeteria? Why or why not?"
       ],
-      "prep_seconds": 0,
+      "prep_seconds": 3,
       "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; trả lời tần suất có số; nêu hai tiêu chí; nêu quan điểm và lý do.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
@@ -57,8 +57,8 @@
       "samples": [
         {
           "score": "Score 3",
-          "text": "I buy lunch nearby twice a week. I look for quick service and fresh vegetables because my break is short. A company cafeteria would be convenient, but I would still like a few choices at different prices.",
-          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+          "text": "I buy lunch near my workplace about twice a week, usually when I forget to bring food from home or when colleagues invite me to join them. I look for quick service and fresh vegetables because my lunch break is only forty minutes, and I want something light that will not make me sleepy in the afternoon. I would prefer a company cafeteria, because it would save me the walk and the waiting time in long lines. However, a cafeteria would need to offer a few different choices at different prices, including a vegetarian meal. Otherwise people would get bored quickly and go back to the restaurants outside.",
+          "comment_vi": "Mẫu trả lời ba câu theo thứ tự (Q5, Q6 khoảng 25–35 từ; Q7 khoảng 60–75 từ), có ví dụ đời thường và lý do rõ."
         }
       ]
     },
@@ -76,7 +76,7 @@
         "Where did you learn it?",
         "Would you recommend online lessons for this skill? Why?"
       ],
-      "prep_seconds": 0,
+      "prep_seconds": 3,
       "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; đặt tên kỹ năng; nêu nguồn học; lý do cụ thể cho khuyến nghị.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
@@ -88,8 +88,8 @@
       "samples": [
         {
           "score": "Score 3",
-          "text": "I recently learned basic spreadsheet formulas. A colleague showed me the first steps, and I practiced with short online lessons. I would recommend online lessons because I can pause and repeat each example until I understand it.",
-          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+          "text": "Recently I learned basic spreadsheet formulas, such as adding up columns and calculating averages, because I need them to prepare monthly sales reports. I learned the first steps from a colleague at my office, and then I practiced at home with short online lessons in the evenings. I would recommend online lessons for this skill because you can pause the video and repeat each example until you understand it. You can also practice with your own files at the same time. The only problem is that you cannot ask questions immediately, so it helps to have a colleague who can answer them when you get stuck.",
+          "comment_vi": "Mẫu trả lời ba câu theo thứ tự (Q5, Q6 khoảng 25–35 từ; Q7 khoảng 60–75 từ), có ví dụ đời thường và lý do rõ."
         }
       ]
     },
@@ -107,7 +107,7 @@
         "How do you decide what to choose?",
         "Is it better to give a practical gift or an experience? Why?"
       ],
-      "prep_seconds": 0,
+      "prep_seconds": 3,
       "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; xác định địa điểm; mô tả quá trình chọn; so sánh và giới hạn quan điểm.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
@@ -119,8 +119,8 @@
       "samples": [
         {
           "score": "Score 3",
-          "text": "I usually buy gifts at local shops. I think about what the person uses every day, and I keep the receipt in case they need an exchange. I prefer an experience when I know their interests well because it gives us a memory to share.",
-          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+          "text": "I usually buy gifts at small local shops near my home, because the owners can recommend something suitable and wrap it nicely. To decide what to choose, I think about what the person uses every day and what they have recently mentioned, and I keep the receipt in case they need an exchange. I think an experience is often better than a practical gift when I know the person's interests well. For example, tickets to a concert or a cooking class give us a memory to share, while a practical item may be forgotten in a few weeks. For someone I do not know well, though, a useful gift is safer.",
+          "comment_vi": "Mẫu trả lời ba câu theo thứ tự (Q5, Q6 khoảng 25–35 từ; Q7 khoảng 60–75 từ), có ví dụ đời thường và lý do rõ."
         }
       ]
     },
@@ -138,7 +138,7 @@
         "When do you usually do it?",
         "What could encourage more people in your community to exercise?"
       ],
-      "prep_seconds": 0,
+      "prep_seconds": 3,
       "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; chọn hoạt động cụ thể; nêu thời điểm; giải pháp có liên hệ địa phương.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
@@ -150,8 +150,8 @@
       "samples": [
         {
           "score": "Score 3",
-          "text": "I enjoy walking in the park near my home. I normally go after dinner, when the paths are quieter. Better lighting and safe crossings would encourage more neighbors to use the park in the evening.",
-          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+          "text": "I enjoy walking in the park near my home because it is quiet and I can clear my mind after a long day at the office. I normally go after dinner, at about seven thirty, when the paths are less crowded and the air is cooler. Better lighting and safe crossings would encourage more people in my community to exercise. At the moment some paths are dark in the evening, and the road at the main entrance is dangerous. The city could also organize free group walks or simple fitness classes on weekends, so that beginners and older residents feel welcome and have a friendly reason to start.",
+          "comment_vi": "Mẫu trả lời ba câu theo thứ tự (Q5, Q6 khoảng 25–35 từ; Q7 khoảng 60–75 từ), có ví dụ đời thường và lý do rõ."
         }
       ]
     },
@@ -169,7 +169,7 @@
         "What do you use the library for?",
         "Which new service should your library offer? Why?"
       ],
-      "prep_seconds": 0,
+      "prep_seconds": 3,
       "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; nói tần suất tự nhiên; nêu hai công dụng; đề xuất dịch vụ và đối tượng hưởng lợi.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
@@ -181,8 +181,8 @@
       "samples": [
         {
           "score": "Score 3",
-          "text": "I visit the library about once a month to borrow books and use a quiet desk. It would be useful to offer short digital-skills workshops because many residents need help with online forms.",
-          "comment_vi": "Mẫu trả lời ba ý theo thứ tự câu hỏi, có ví dụ đời thường và lý do rõ."
+          "text": "I visit the library about once a month, usually on a weekend morning when I have time to look around the shelves and choose a few books. I use the library mainly to borrow novels and to work at a quiet desk, because it is much calmer than my apartment, and sometimes I also read the newspapers. I think our library should offer short digital-skills workshops. Many older residents need help with online forms, such as tax documents and medical appointments, and they feel nervous asking family members. A short weekly class with a patient teacher would make them more independent. Younger people could also volunteer as helpers, which would bring different generations together.",
+          "comment_vi": "Mẫu trả lời ba câu theo thứ tự (Q5, Q6 khoảng 25–35 từ; Q7 khoảng 60–75 từ), có ví dụ đời thường và lý do rõ."
         }
       ]
     },
@@ -368,7 +368,7 @@
       "samples": [
         {
           "score": "Score 4",
-          "text": "A four-day week could help employees manage appointments and family responsibilities, but I would not support simply fitting forty hours into four very long days. Fatigue may reduce the quality of work, especially in customer support. A better trial would shorten the week while measuring output and customer wait times. For example, teams could alternate their days off so service remains available.",
+          "text": "A four-day week could help employees manage appointments and family responsibilities, but I would not support simply fitting forty hours into four very long days. Fatigue may reduce the quality of work, especially in customer support. A better trial would shorten the week while measuring output and customer wait times. For example, teams could alternate their days off so service remains available. If the trial succeeds, employees would enjoy longer weekends and the company could keep the schedule permanently. If output falls, managers could return to five shorter days. In either case, the decision would rest on evidence rather than assumption.",
           "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
         }
       ]
@@ -395,7 +395,7 @@
       "samples": [
         {
           "score": "Score 4",
-          "text": "I would choose a public park. Downtown residents often have limited outdoor space, and a small park gives them a place to rest or exercise. More parking might attract additional cars to already crowded streets. The city could include trees for shade and benches that older residents can use. I understand that drivers need access, so I would also improve nearby bus connections.",
+          "text": "I would choose a public park. Downtown residents often have limited outdoor space, and a small park gives them a place to rest or exercise. More parking might attract additional cars to already crowded streets. The city could include trees for shade and benches that older residents can use. I understand that drivers need access, so I would also improve nearby bus connections. For example, a small park near my office is full at lunchtime, while the parking lot next to it is often half empty. A new park would also make the area more attractive for nearby shops and visitors. For these reasons, I believe green space is the better investment.",
           "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
         }
       ]
@@ -422,7 +422,7 @@
       "samples": [
         {
           "score": "Score 4",
-          "text": "I would first train current employees when the skills can be learned within a reasonable time. They already understand the company and its customers, so training can improve performance without a long adjustment period. For instance, a sales assistant may learn a new inventory system in a few weeks. For a highly specialized role, however, hiring an expert may be necessary while the team learns from that person.",
+          "text": "I would first train current employees when the skills can be learned within a reasonable time. They already understand the company and its customers, so training can improve performance without a long adjustment period. For instance, a sales assistant may learn a new inventory system in a few weeks. For a highly specialized role, however, hiring an expert may be necessary while the team learns from that person. For these reasons, I think a mixed approach works best: train existing staff first, and bring in outside experts only for roles that the team cannot fill internally. This also shows employees that the company values their growth, which helps them stay loyal.",
           "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
         }
       ]
@@ -449,7 +449,7 @@
       "samples": [
         {
           "score": "Score 4",
-          "text": "Digital receipts are useful because customers can find them later and stores use less paper. I would support offering them by default, provided shoppers can still request a printed copy. Some people do not have reliable internet access or do not want to give an email address for a small purchase. A simple choice at the register would protect privacy and make the new system practical for everyone.",
+          "text": "Digital receipts are useful because customers can find them later and stores use less paper. I would support offering them by default, provided shoppers can still request a printed copy. Some people do not have reliable internet access or do not want to give an email address for a small purchase. A simple choice at the register would protect privacy and make the new system practical for everyone. For example, a customer who shops online can keep every receipt in one email folder and find it easily when returning an item. Stores also save the cost of paper and ink. For these reasons, digital receipts should become the normal option.",
           "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
         }
       ]
@@ -476,7 +476,7 @@
       "samples": [
         {
           "score": "Score 4",
-          "text": "A staffed information center is more helpful for visitors who have just arrived. Staff can answer unusual questions, such as whether a route is accessible with a wheelchair, and can correct outdated online information. An app is convenient after the first conversation because it works at any hour. If the city must choose one main investment, I would fund trained staff and provide a small digital map as a supplement.",
+          "text": "A staffed information center is more helpful for visitors who have just arrived. Staff can answer unusual questions, such as whether a route is accessible with a wheelchair, and can correct outdated online information. An app is convenient after the first conversation because it works at any hour. If the city must choose one main investment, I would fund trained staff and provide a small digital map as a supplement. For example, a visitor who cannot find an address late in the evening can still use the app. However, in a new country the first hours are the most confusing, and a friendly person with local knowledge reduces stress. For these reasons, I favor staffed centers.",
           "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
         }
       ]
@@ -503,7 +503,7 @@
       "samples": [
         {
           "score": "Score 4",
-          "text": "I prefer written updates for routine progress. Colleagues in different time zones can read them when convenient, and the details remain available later. For example, a weekly note can list completed tasks, delays, and decisions. Meetings are still valuable when people need to solve a disagreement or make a complex choice together. Using each format for its strongest purpose would save time.",
+          "text": "I prefer written updates for routine progress. Colleagues in different time zones can read them when convenient, and the details remain available later. For example, a weekly note can list completed tasks, delays, and decisions. Meetings are still valuable when people need to solve a disagreement or make a complex choice together. Using each format for its strongest purpose would save time. For example, a short weekly meeting could review the written notes and answer questions. This keeps everyone informed without filling the calendar with long discussions. For these reasons, I choose written updates as the main method and meetings as a backup.",
           "comment_vi": "Quan điểm nhất quán, lý do cụ thể và có giới hạn hợp lý."
         }
       ]

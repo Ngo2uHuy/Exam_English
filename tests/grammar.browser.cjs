@@ -20,7 +20,7 @@ test('choice game explains an error, persists on reload and retries without addi
   const s=await session(),p=s.page;try{
     await start(p,'past','Chọn dạng đúng');let state=current(),e=data.grammar_exercises.find(e=>e.id===state.current.id),wrong=state.current.choices.find(v=>v!==e.answers[0]);
     await p.getByLabel(wrong,{exact:true}).check();await p.getByRole('button',{name:'Kiểm tra câu',exact:true}).click();await p.getByRole('heading',{name:'Cùng xem lại quy tắc',exact:true}).waitFor();await p.getByText('Câu này sẽ quay lại cuối lượt để bạn thử nhớ lại.',{exact:true}).waitFor();
-    await p.reload();await p.getByRole('heading',{name:'Chào Game Learner!',exact:true}).waitFor();await hub(p);await p.getByRole('button',{name:'Tiếp tục lượt đang chơi',exact:true}).click();
+    await p.reload();await p.locator('main h1').waitFor();await p.evaluate(()=>{location.hash='#/dashboard';});await p.getByRole('heading',{name:'Chào Game Learner!',exact:true}).waitFor();await hub(p);await p.getByRole('button',{name:'Tiếp tục lượt đang chơi',exact:true}).click();
     for(let n=0;n<5;n++){
       await p.getByRole('button',{name:'Kiểm tra câu',exact:true}).waitFor();state=current();e=data.grammar_exercises.find(e=>e.id===state.current.id);await p.getByLabel(e.answers[0],{exact:true}).check();await p.getByRole('button',{name:'Kiểm tra câu',exact:true}).click();
       await p.locator('.grammar-feedback').waitFor();const complete=p.getByRole('button',{name:'Xem kết quả lượt chơi',exact:true});if(await complete.count()){await complete.click();break;}await p.getByRole('button',{name:'Câu tiếp theo',exact:true}).click();

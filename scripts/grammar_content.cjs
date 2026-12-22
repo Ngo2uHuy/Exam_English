@@ -52,7 +52,7 @@ const topics=[
 ],[
 ['The engineer|is checking|the equipment|now.','Now và ngữ cảnh đang kiểm tra dùng is checking.'],
 ['We|were waiting|when the bus arrived.','Hành động nền đang diễn ra dùng were waiting; sự việc xen vào dùng arrived.'],
-['Are|you|working|from home|today?','Câu hỏi tiếp diễn đảo Are ra trước chủ ngữ.']
+['Are|you|working|from home today?','Câu hỏi tiếp diễn đảo Are ra trước chủ ngữ.']
 ],[
 ['She is write an email now.','She is writing an email now.','Sau is trong tiếp diễn dùng writing.'],
 ['They was studying at nine last night.','They were studying at nine last night.','They đi với were trong quá khứ tiếp diễn.'],
@@ -121,7 +121,7 @@ const topics=[
 ['She is interested ___ science.','in','on','at','Cụm cố định interested in.','Học cả cụm, không dịch từng giới từ từ tiếng Việt.']
 ],[
 ['The course|begins|in September.','In đi với tháng September.'],
-['Please|arrive|at the station|by eight.','Arrive at một địa điểm cụ thể; by eight nghĩa là không muộn hơn tám giờ.'],
+['Please|arrive at|the station|by eight.','Arrive at một địa điểm cụ thể; by eight nghĩa là không muộn hơn tám giờ.'],
 ['Our plan|depends on|the weather.','Cụm động từ depend on đi liền nhau.']
 ],[
 ['We have a meeting in Friday.','We have a meeting on Friday.','Thứ Friday dùng on.'],
@@ -208,7 +208,13 @@ topics.forEach(([id,name,level,rule,choose,build,fix],index)=>{
 });
 const extraAnswers={
 'grammar-connectors-fix-1':['It was raining, but we went out.'],
-'grammar-connectors-fix-3':['Despite being tired, she kept working.'],
+'grammar-connectors-fix-2':['We were late because of the bus breaking down.'],
+'grammar-relatives-fix-1':['The man that lives next door is a doctor.'],
+'grammar-relatives-fix-2':['The people that work here are friendly.'],
+'grammar-perfect-fix-2':['I saw that film.'],
+'grammar-future-fix-3':['I will wait until she has arrived.'],
+'grammar-quantity-fix-1':['She gave me two pieces of useful advice.'],
+'grammar-connectors-fix-3':['Despite being tired, she kept working.','Even though she was tired, she kept working.'],
 'grammar-articles-fix-3':['I need a piece of information about the course.']
 };
 for(const e of data.grammar_exercises)if(extraAnswers[e.id])e.answers.push(...extraAnswers[e.id]);

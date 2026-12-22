@@ -691,8 +691,7 @@
         "Are",
         "you",
         "working",
-        "from home",
-        "today?"
+        "from home today?"
       ],
       "answers": [
         "Are you working from home today?"
@@ -888,7 +887,8 @@
       "choices": [],
       "tokens": [],
       "answers": [
-        "I have seen that film."
+        "I have seen that film.",
+        "I saw that film."
       ],
       "explanation_vi": "Sau have dùng phân từ seen, không dùng saw.",
       "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
@@ -1065,7 +1065,8 @@
       "choices": [],
       "tokens": [],
       "answers": [
-        "I will wait until she arrives."
+        "I will wait until she arrives.",
+        "I will wait until she has arrived."
       ],
       "explanation_vi": "Sau until ở mệnh đề thời gian tương lai dùng hiện tại đơn arrives.",
       "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
@@ -1356,7 +1357,8 @@
       "choices": [],
       "tokens": [],
       "answers": [
-        "She gave me two useful pieces of advice."
+        "She gave me two useful pieces of advice.",
+        "She gave me two pieces of useful advice."
       ],
       "explanation_vi": "Đếm đơn vị lời khuyên bằng pieces of advice.",
       "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
@@ -1477,8 +1479,8 @@
       "choices": [],
       "tokens": [
         "Please",
-        "arrive",
-        "at the station",
+        "arrive at",
+        "the station",
         "by eight."
       ],
       "answers": [
@@ -2161,7 +2163,8 @@
       "choices": [],
       "tokens": [],
       "answers": [
-        "The man who lives next door is a doctor."
+        "The man who lives next door is a doctor.",
+        "The man that lives next door is a doctor."
       ],
       "explanation_vi": "Dùng who cho người trong mệnh đề quan hệ này.",
       "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
@@ -2176,7 +2179,8 @@
       "choices": [],
       "tokens": [],
       "answers": [
-        "The people who work here are friendly."
+        "The people who work here are friendly.",
+        "The people that work here are friendly."
       ],
       "explanation_vi": "Who thay people số nhiều nên dùng work.",
       "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
@@ -2337,7 +2341,8 @@
       "choices": [],
       "tokens": [],
       "answers": [
-        "We were late because the bus broke down."
+        "We were late because the bus broke down.",
+        "We were late because of the bus breaking down."
       ],
       "explanation_vi": "Sau because là mệnh đề; bỏ of.",
       "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",
@@ -2353,7 +2358,8 @@
       "tokens": [],
       "answers": [
         "Although she was tired, she kept working.",
-        "Despite being tired, she kept working."
+        "Despite being tired, she kept working.",
+        "Even though she was tired, she kept working."
       ],
       "explanation_vi": "She was tired là mệnh đề, dùng Although; Despite cần danh từ/V-ing.",
       "contrast_vi": "Bộ chấm so với các mẫu đã biên soạn; câu diễn đạt khác có thể vẫn đúng. Xem mẫu và đối chiếu quy tắc, không suy từ kết quả này thành đánh giá toàn bộ ngữ pháp.",

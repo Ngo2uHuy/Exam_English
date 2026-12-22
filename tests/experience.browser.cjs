@@ -22,8 +22,10 @@ async function pageFor(api=a,width=1280,reducedMotion='no-preference') {
     window.__contexts=[];window.__stoppedTracks=0;window.__pendingSpeech=[];
     const parameter=()=>({setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){},cancelScheduledValues(){}});
     window.AudioContext=class {
-      constructor(){this.currentTime=0;this.state='suspended';this.destination={};window.__contexts.push(this);}
+      constructor(){this.currentTime=0;this.sampleRate=8000;this.state='suspended';this.destination={};window.__contexts.push(this);}
       createGain(){return {gain:parameter(),connect(){},disconnect(){}};}
+      createBuffer(c,length){const data=new Float32Array(length);return {getChannelData:()=>data};}
+      createBufferSource(){return {connect(){},disconnect(){},start(){},stop(){}};}createBiquadFilter(){return {frequency:parameter(),connect(){},disconnect(){}};}
       createOscillator(){const owner=this;return {frequency:parameter(),connect(){},disconnect(){},start(){},stop(at){if(at<=owner.currentTime)this.onended?.();}};}
       async resume(){this.state='running';}async close(){this.state='closed';}
     };
@@ -170,5 +172,93 @@ test('a denied microphone request releases music and offers the transcript fallb
     assert.equal(await p.evaluate(()=>experience.state().blocked.includes('recording')),false);assert.equal(await p.evaluate(()=>experience.state().musicPlaying),true);
     assert.equal(await p.getByRole('button',{name:'● Ghi âm',exact:true}).isDisabled(),false);
     await p.getByLabel('Transcript có thể chỉnh sửa',{exact:true}).fill('I can still practise using text.');
+  }finally{await s.close();}
+});
+
+test('celebration: confetti is bounded, cleans itself up and the first-completion toast shows once',async()=>{
+  const s=await pageFor(),p=s.page;
+  try {
+    await p.evaluate(()=>experience.feedback('complete','Xong bài','practice:t1'));
+    const pieces=await p.evaluate(()=>experience.state().confettiPieces);assert.ok(pieces>0&&pieces<=40);
+    assert.equal(await p.locator('.confetti-layer').getAttribute('aria-hidden'),'true');
+    assert.match(await p.locator('.achievement-toast').textContent(),/Lần đầu hoàn thành bài luyện/);
+    assert.equal(await p.locator('.companion').getAttribute('data-state'),'complete');await screenshot(p,'experience-confetti');
+    await p.locator('.confetti-layer').waitFor({state:'detached',timeout:4000});assert.equal(await p.evaluate(()=>experience.state().confettiPieces),0);
+    await p.locator('.achievement-toast').waitFor({state:'detached',timeout:6000});
+    await p.evaluate(()=>experience.feedback('complete','Xong bài nữa','practice:t2'));await p.locator('.confetti-layer').waitFor();
+    assert.equal(await p.locator('.achievement-toast').count(),0,'the first-completion toast must not repeat');
+    await p.evaluate(()=>experience.beginNavigation());assert.equal(await p.locator('.confetti-layer').count(),0);assert.equal(await p.locator('.achievement-toast').count(),0);
+  }finally{await s.close();}
+});
+
+test('reduced motion and exam mode produce no confetti, toast or count-up animation',async()=>{
+  const s=await pageFor(a,1280,'reduce'),p=s.page;
+  try {
+    await p.evaluate(()=>{experience.feedback('goal','Mục tiêu','plan:r1');const box=document.createElement('strong');document.body.append(box);experience.countUp(box,'42%');window.__box=box;});
+    assert.equal(await p.locator('.confetti-layer').count(),0);assert.equal(await p.evaluate(()=>window.__box.textContent),'42%');
+    assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('#view')).animationName),'none');
+  }finally{await s.close();}
+  const e=await pageFor(),q=e.page;
+  try {
+    await q.evaluate(()=>{experience.setExam(true);experience.feedback('goal','Không hiện','plan:e1');experience.milestone('streak','Không hiện');});
+    assert.equal(await q.locator('.confetti-layer').count(),0);assert.equal(await q.locator('.achievement-toast').count(),0);
+    await q.evaluate(()=>experience.setExam(false));
+  }finally{await e.close();}
+});
+
+test('correct streaks build a combo toast, wrong answers reset it and the mascot reacts',async()=>{
+  const s=await pageFor(),p=s.page;
+  try {
+    await settings(p);await p.getByLabel('Hiệu ứng âm thanh',{exact:true}).check();await p.getByLabel('Rung nhẹ trên thiết bị',{exact:true}).check();
+    await p.evaluate(()=>{window.__vibes=[];navigator.vibrate=v=>{window.__vibes.push(v);return true;};});
+    await p.evaluate(()=>{for(let i=1;i<=3;i++)experience.feedback('correct','Đúng '+i,'combo:'+i);});
+    assert.equal(await p.evaluate(()=>experience.state().combo),3);assert.match(await p.locator('.achievement-toast').textContent(),/Combo ×3/);
+    assert.equal(await p.locator('.companion').getAttribute('data-state'),'cheer');assert.equal(await p.locator('.companion').getAttribute('data-act'),'hop');
+    assert.ok(await p.evaluate(()=>experience.state().effectNodes>=3));assert.equal(await p.evaluate(()=>window.__vibes.length),3);
+    await p.evaluate(()=>experience.feedback('retry','Không sao','combo:4'));
+    assert.equal(await p.evaluate(()=>experience.state().combo),0);assert.equal(await p.locator('.companion').getAttribute('data-state'),'encourage');
+    await p.evaluate(()=>{const release=experience.hold('recording');window.__release=release;experience.feedback('retry','Im lặng','combo:5');});
+    assert.equal(await p.evaluate(()=>window.__vibes.length),4,'no vibration while recording/audio holds are active');await p.evaluate(()=>window.__release());
+  }finally{await s.close();}
+});
+
+test('skill guides appear on matching pages, never on the dashboard, and do not overflow mobile',async()=>{
+  const s=await pageFor(a,375),p=s.page;
+  try {
+    assert.equal(await p.locator('.companion-guide').count(),0);
+    await p.getByRole('button',{name:'YouTube',exact:true}).click();await p.locator('.companion-guide').waitFor();
+    assert.match(await p.locator('.companion-guide').textContent(),/Thỏ Tai/);assert.equal(await p.locator('.companion-guide svg').getAttribute('aria-hidden'),'true');
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await screenshot(p,'experience-mobile-youtube');
+    await p.getByRole('button',{name:'Luyện Nói',exact:true}).click();await p.locator('.companion-guide').waitFor();assert.match(await p.locator('.companion-guide').textContent(),/Cáo Nói/);
+    await p.getByRole('button',{name:'Luyện Viết',exact:true}).click();await p.locator('.companion-guide').waitFor();assert.match(await p.locator('.companion-guide').textContent(),/Rùa Chữ/);
+    await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();await p.waitForFunction(()=>experience.state().blocked.includes('exam'));assert.equal(await p.locator('.companion-guide').isVisible().catch(()=>false),false);
+  }finally{await s.close();}
+});
+
+test('brown noise preferences persist per account and the signal renders low-frequency heavy but stays silent under holds',async()=>{
+  const s=await pageFor(),p=s.page;
+  try {
+    await settings(p);await p.getByLabel('Âm nền tập trung (brown noise)',{exact:true}).check();await p.waitForFunction(()=>experience.state().focusPlaying);
+    await p.getByLabel('Rung nhẹ trên thiết bị',{exact:true}).check();
+    const volume=p.getByLabel('Âm lượng brown noise',{exact:true});await volume.focus();await volume.press('Home');await volume.press('ArrowRight');
+    assert.equal(await p.evaluate(()=>experience.state().preferences.focusVolume),.01);
+    await p.reload();await p.locator('.experience-settings').waitFor();assert.equal(await p.evaluate(()=>window.__contexts.length),0,'no autoplay after reload');
+    await settings(p);assert.equal(await p.getByLabel('Âm nền tập trung (brown noise)',{exact:true}).isChecked(),true);assert.equal(await p.getByLabel('Rung nhẹ trên thiết bị',{exact:true}).isChecked(),true);
+    await s.context.addCookies([{name:'ee_session',value:b.cookie.split('=')[1],url:server.base}]);await p.reload();await p.locator('.experience-settings').waitFor();await settings(p);
+    assert.equal(await p.getByLabel('Âm nền tập trung (brown noise)',{exact:true}).isChecked(),false);
+    const r=await p.evaluate(async()=>{
+      async function render(prefs,block){
+        const offline=new OfflineAudioContext(1,88200,44100);
+        class Sink{constructor(){this.destination=offline.destination;this.closed=false;this.sampleRate=44100;}get state(){return this.closed?'closed':'running';}get currentTime(){return offline.currentTime;}
+          createGain(){return offline.createGain();}createOscillator(){return offline.createOscillator();}createBuffer(c,l,r){return offline.createBuffer(c,l,r);}createBufferSource(){return offline.createBufferSource();}createBiquadFilter(){return offline.createBiquadFilter();}async resume(){}async close(){this.closed=true;}}
+        const sound=EnglishPathExperience.createSound({AudioContext:Sink,preferences:prefs,timers:{setInterval(){return 1;},clearInterval(){}}});
+        if(block==='exam')sound.setBlocked('exam',true);if(block==='hold')sound.hold('recording');await sound.unlock();
+        const out=(await offline.startRendering()).getChannelData(0).slice(66150);let e=0,d=0,peak=0;for(let i=1;i<out.length;i++){e+=out[i]**2;d+=(out[i]-out[i-1])**2;peak=Math.max(peak,Math.abs(out[i]));}
+        sound.dispose();return {e,d,peak};
+      }
+      return {on:await render({focus:true,focusVolume:.3}),hold:await render({focus:true},'hold'),exam:await render({focus:true},'exam')};
+    });
+    assert.ok(r.on.e>.01&&r.on.peak<1);assert.ok(r.on.d/r.on.e<.05,'energy must be concentrated at low frequencies');
+    assert.equal(r.hold.e,0);assert.equal(r.exam.e,0);
   }finally{await s.close();}
 });

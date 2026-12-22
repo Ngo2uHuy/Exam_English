@@ -222,7 +222,7 @@
      "speaker": "S",
      "voice": "en-US",
      "gender": "female",
-     "text": "The projector in Room 5 isn't working again."
+     "text": "The projector in Room five isn't working again."
     }
    ],
    "options_audio_only": true,
@@ -242,8 +242,8 @@
       "He works in room service."
      ],
      "answer": "B",
-     "explanation_vi": "Đáp án B. Câu \"The projector in Room 5 isn't working again.\": \"I'll call the technician right away.\" hứa xử lý, phản hồi hợp lý cho lời phàn nàn. Phương án \"The project is due Friday.\" sai vì \"project\" gần âm \"projector\". Phương án \"He works in room service.\" sai vì lặp \"room\", \"works\" lặp \"working\".",
-     "evidence": "The projector in Room 5 isn't working again.",
+     "explanation_vi": "Đáp án B. Câu \"The projector in Room five isn't working again.\": \"I'll call the technician right away.\" hứa xử lý, phản hồi hợp lý cho lời phàn nàn. Phương án \"The project is due Friday.\" sai vì \"project\" gần âm \"projector\". Phương án \"He works in room service.\" sai vì lặp \"room\", \"works\" lặp \"working\".",
+     "evidence": "The projector in Room five isn't working again.",
      "skill_tag": "indirect_response",
      "trap_vi": "Đáp án đúng không nói thẳng \"Yes/No\" hay thông tin được hỏi; hãy hiểu ý ngầm."
     }

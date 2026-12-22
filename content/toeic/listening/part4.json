@@ -12,6 +12,7 @@
         {
           "speaker": "Announcer",
           "voice": "en-GB",
+          "gender": "female",
           "text": "Good evening, visitors. The Harbor Museum will remain open until nine o’clock tonight for our neighborhood history event. The photography gallery on the second floor is temporarily closed because technicians are installing new lights. However, the maritime collection and the café are both open. At seven, curator Elena Morris will give a short talk in the east auditorium about the city’s old ferry routes. The talk is included with admission, but seats are limited, so please collect a free ticket from the information desk near the main entrance. Before you leave, remember that the last bus to Central Station departs from outside the museum at nine fifteen."
         }
       ],
@@ -21,13 +22,13 @@
           "type": "mcq",
           "prompt": "Why is the museum open late?",
           "options": [
-            "For a photography competition",
             "For a neighborhood history event",
+            "For a photography competition",
             "For a private reception",
             "For a school tour"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “for our neighborhood history event”. A sai: cuộc thi ảnh không được thông báo C sai: không có buổi tiếp tân riêng D sai: không nhắc đoàn học sinh",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “for our neighborhood history event”. B sai: cuộc thi ảnh không được thông báo C sai: không có buổi tiếp tân riêng D sai: không nhắc đoàn học sinh",
           "evidence": "for our neighborhood history event",
           "skill_tag": "purpose"
         },
@@ -38,11 +39,11 @@
           "options": [
             "The café",
             "The east auditorium",
-            "The photography gallery",
-            "The maritime collection"
+            "The maritime collection",
+            "The photography gallery"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “The photography gallery on the second floor is temporarily closed”. A sai: café vẫn mở B sai: auditorium có buổi nói chuyện D sai: bộ sưu tập hàng hải vẫn mở",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “The photography gallery on the second floor is temporarily closed”. A sai: café vẫn mở B sai: auditorium có buổi nói chuyện C sai: bộ sưu tập hàng hải vẫn mở",
           "evidence": "The photography gallery on the second floor is temporarily closed",
           "skill_tag": "detail"
         },
@@ -52,12 +53,12 @@
           "prompt": "What should visitors do to attend the talk?",
           "options": [
             "Reserve online",
+            "Get a ticket at the information desk",
             "Pay an extra charge",
-            "Meet at the bus stop",
-            "Get a ticket at the information desk"
+            "Meet at the bus stop"
           ],
-          "answer": "D",
-          "explanation_vi": "Đáp án D. Bằng chứng: “collect a free ticket from the information desk”. A sai: không có đặt chỗ trực tuyến B sai: vé nói chuyện miễn phí C sai: trạm xe buýt chỉ liên quan chuyến về",
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “collect a free ticket from the information desk”. A sai: không có đặt chỗ trực tuyến C sai: vé nói chuyện miễn phí D sai: trạm xe buýt chỉ liên quan chuyến về",
           "evidence": "collect a free ticket from the information desk",
           "skill_tag": "detail"
         }
@@ -71,10 +72,12 @@
       "level": 2,
       "title": "Airport shuttle change",
       "topic": "travel",
+      "graphic": "Ridgefield Rail Station - Shuttle Stops\n| Stop | Location |\n| A | South exit |\n| B | Main entrance |\n| C | Taxi rank |\n| D | Public library |",
       "audio_script": [
         {
           "speaker": "Announcer",
           "voice": "en-US",
+          "gender": "male",
           "text": "Attention, passengers traveling to Ridgefield Airport. Due to roadworks on Milton Avenue, the airport shuttle will use Oak Street until Friday evening. The departure point has moved from the south exit of the rail station to the covered stop beside the public library. Buses will still leave every twenty minutes, and existing tickets remain valid. Please allow an extra ten minutes for the journey, especially during the morning rush. If you have large luggage, speak with the driver before boarding so it can be placed in the storage compartment. The first bus tomorrow will leave at five forty, as usual."
         }
       ],
@@ -97,30 +100,30 @@
         {
           "id": "q2",
           "type": "mcq",
-          "prompt": "Where should passengers board?",
+          "prompt": "Look at the graphic. Which stop should passengers use?",
           "options": [
-            "At the south exit",
-            "Beside the public library",
-            "Inside the airport terminal",
-            "Opposite the hotel"
+            "Stop A",
+            "Stop B",
+            "Stop C",
+            "Stop D"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “the covered stop beside the public library”. A sai: south exit là điểm cũ C sai: terminal không phải điểm đón tại ga D sai: không nhắc khách sạn",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “the covered stop beside the public library”. Theo bảng, Public library là Stop D. A sai: South exit là điểm đón cũ B sai: Main entrance không được nhắc C sai: Taxi rank không được nhắc",
           "evidence": "the covered stop beside the public library",
-          "skill_tag": "detail"
+          "skill_tag": "graphic"
         },
         {
           "id": "q3",
           "type": "mcq",
           "prompt": "What remains unchanged?",
           "options": [
+            "The ticket validity",
             "The journey time",
             "The route along Milton Avenue",
-            "The ticket validity",
             "The location of the stop"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “existing tickets remain valid”. A sai: hành trình cần thêm mười phút B sai: xe tránh Milton Avenue D sai: điểm đón đã chuyển",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “existing tickets remain valid”. B sai: hành trình cần thêm mười phút C sai: xe tránh Milton Avenue D sai: điểm đón đã chuyển",
           "evidence": "existing tickets remain valid",
           "skill_tag": "detail"
         }
@@ -134,11 +137,13 @@
       "level": 2,
       "title": "Quarterly sales briefing",
       "topic": "business",
+      "graphic": "Sales against forecast (units)\n| Product line | Forecast | Actual |\n| Desk lamps | 500 | 310 |\n| Compact desks | 800 | 950 |\n| Storage cabinets | 600 | 605 |\n| Office chairs | 700 | 720 |",
       "audio_script": [
         {
           "speaker": "Announcer",
           "voice": "en-CA",
-          "text": "Welcome to our quarterly sales briefing. Revenue from home office furniture rose by twelve percent, mainly because our compact desks sold well in smaller apartments. The new lamp range performed below forecast, so we will reduce its online advertising and focus on demonstrations in stores. Next month, the product team will test two desk colors with a small group of customers before approving a wider launch. Department managers should send their staffing requests to Maya by Thursday noon. I’ll circulate the full financial report after the meeting, once the final shipping figures have been confirmed."
+          "gender": "female",
+          "text": "Welcome to our quarterly sales briefing. Revenue from home office furniture rose by twelve percent, mainly because our compact desks sold well in smaller apartments. One product line performed far below forecast, so we will reduce its online advertising and focus on demonstrations in stores. Next month, the product team will test two desk colors with a small group of customers before approving a wider launch. Department managers should send their staffing requests to Maya by Thursday noon. I’ll circulate the full financial report after the meeting, once the final shipping figures have been confirmed."
         }
       ],
       "questions": [
@@ -147,30 +152,30 @@
           "type": "mcq",
           "prompt": "Which product sold particularly well?",
           "options": [
-            "Compact desks",
             "Desk lamps",
+            "Compact desks",
             "Office chairs",
             "Storage cabinets"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “our compact desks sold well in smaller apartments”. B sai: đèn bán dưới dự báo C sai: ghế không được nhắc D sai: tủ không được nhắc",
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “our compact desks sold well in smaller apartments”. A sai: đèn đạt thấp hơn dự báo trong bảng C sai: ghế không được nhắc D sai: tủ không được nhắc",
           "evidence": "our compact desks sold well in smaller apartments",
-          "skill_tag": "main_idea"
+          "skill_tag": "detail"
         },
         {
           "id": "q2",
           "type": "mcq",
-          "prompt": "What will happen to advertising for the lamps?",
+          "prompt": "Look at the graphic. Which product line will have less online advertising?",
           "options": [
-            "It will move to television",
-            "It will be reduced online",
-            "It will target students",
-            "It will begin next month"
+            "Desk lamps",
+            "Compact desks",
+            "Storage cabinets",
+            "Office chairs"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “reduce its online advertising”. A sai: không nói chuyển lên truyền hình C sai: không nhắc sinh viên D sai: tháng sau là thời điểm thử màu bàn",
-          "evidence": "reduce its online advertising",
-          "skill_tag": "detail"
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “performed far below forecast, so we will reduce its online advertising”. Theo bảng, chỉ Desk lamps đạt 310 so với dự báo 500. B sai: đạt 950 so với dự báo 800 C sai: đạt 605, trên dự báo D sai: đạt 720, trên dự báo",
+          "evidence": "One product line performed far below forecast, so we will reduce its online advertising",
+          "skill_tag": "graphic"
         },
         {
           "id": "q3",
@@ -201,7 +206,8 @@
         {
           "speaker": "Announcer",
           "voice": "en-AU",
-          "text": "This is a reminder for everyone registered for Saturday’s digital photography workshop at Westbrook Library. The session starts at ten thirty in Meeting Room B, not in the computer lab as originally printed on your confirmation email. Please bring a camera or a phone with a working camera, since the instructor will ask you to take pictures outdoors. If it rains, we will use the indoor plant display instead. You do not need editing software; library laptops will be available for the final activity. Because the group is full, please call the front desk today if you can no longer attend, so someone on the waiting list can take your place."
+          "gender": "female",
+          "text": "This is a reminder for everyone registered for Saturday’s digital photography workshop at Westbrook Library. The session starts at ten thirty in Meeting Room B, not in the computer lab as originally printed on your confirmation email. Please bring a camera or a phone with a working camera, since the instructor will ask you to take pictures outdoors. If it rains, we will use the indoor plant display instead. You do not need editing software; library laptops will be available for the final activity. Because the group is full, please call the front desk today if you can no longer attend. We have a long waiting list."
         }
       ],
       "questions": [
@@ -212,11 +218,11 @@
           "options": [
             "The workshop date",
             "The instructor’s name",
-            "The room location",
-            "The fee"
+            "The fee",
+            "The room location"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “Meeting Room B, not in the computer lab as originally printed”. A sai: ngày thứ Bảy không đổi B sai: không đề cập tên giảng viên trong email D sai: không nói phí",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “Meeting Room B, not in the computer lab as originally printed”. A sai: ngày thứ Bảy không đổi B sai: không đề cập tên giảng viên trong email C sai: không nói phí",
           "evidence": "Meeting Room B, not in the computer lab as originally printed",
           "skill_tag": "detail"
         },
@@ -225,30 +231,30 @@
           "type": "mcq",
           "prompt": "What should participants bring?",
           "options": [
-            "A camera or camera phone",
             "Editing software",
             "A laptop",
+            "A camera or camera phone",
             "Printed photographs"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “bring a camera or a phone with a working camera”. B sai: không cần phần mềm chỉnh sửa C sai: thư viện cấp laptop D sai: không yêu cầu ảnh in",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “bring a camera or a phone with a working camera”. A sai: không cần phần mềm chỉnh sửa B sai: thư viện cấp laptop D sai: không yêu cầu ảnh in",
           "evidence": "bring a camera or a phone with a working camera",
           "skill_tag": "detail"
         },
         {
           "id": "q3",
           "type": "mcq",
-          "prompt": "Why should absent participants call today?",
+          "prompt": "What does the speaker mean when she says, \"We have a long waiting list\"?",
           "options": [
-            "To request a refund",
-            "To receive an assignment",
-            "To change instructors",
-            "To free a place for someone else"
+            "The workshop fee will increase",
+            "Places in the workshop are in high demand",
+            "The session will be canceled",
+            "The room will be changed again"
           ],
-          "answer": "D",
-          "explanation_vi": "Đáp án D. Bằng chứng: “someone on the waiting list can take your place”. A sai: không nói hoàn tiền B sai: không có bài tập bù C sai: không nói đổi giảng viên",
-          "evidence": "someone on the waiting list can take your place",
-          "skill_tag": "detail"
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “We have a long waiting list.” Sau khi nói nhóm đã đầy và nhờ báo nếu không đến được, câu này ngụ ý còn nhiều người đang chờ một chỗ. A sai: không nhắc việc tăng phí C sai: không nói buổi học bị hủy D sai: không nhắc đổi phòng thêm lần nữa",
+          "evidence": "We have a long waiting list.",
+          "skill_tag": "speaker_implication"
         }
       ]
     },
@@ -264,6 +270,7 @@
         {
           "speaker": "Announcer",
           "voice": "en-GB",
+          "gender": "male",
           "text": "Good morning, guests. Routine maintenance of the hotel’s water system will take place tomorrow between one and three in the afternoon. During that period, the showers in rooms on floors six and seven may have reduced pressure. All other floors will have normal service. We have scheduled the work after the usual check-out time to limit disruption. Guests staying on the affected floors may use the fitness center showers on floor two. Please show your room key at the fitness desk. We apologize for the inconvenience and expect the system to return to full pressure by three thirty."
         }
       ],
@@ -274,12 +281,12 @@
           "prompt": "What is being maintained?",
           "options": [
             "The elevators",
-            "The water system",
             "The fitness equipment",
+            "The water system",
             "The room locks"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “maintenance of the hotel’s water system”. A sai: thang máy không được nhắc C sai: fitness center chỉ là nơi tắm thay thế D sai: khóa phòng chỉ dùng để xác nhận khách",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “maintenance of the hotel’s water system”. A sai: thang máy không được nhắc B sai: fitness center chỉ là nơi tắm thay thế D sai: khóa phòng chỉ dùng để xác nhận khách",
           "evidence": "maintenance of the hotel’s water system",
           "skill_tag": "main_idea"
         },
@@ -305,11 +312,11 @@
           "options": [
             "A booking email",
             "A maintenance notice",
-            "Their room key",
-            "A membership card"
+            "A membership card",
+            "Their room key"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “show your room key at the fitness desk”. A sai: không yêu cầu email B sai: thông báo không phải giấy tờ D sai: không cần thẻ hội viên",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “show your room key at the fitness desk”. A sai: không yêu cầu email B sai: thông báo không phải giấy tờ C sai: không cần thẻ hội viên",
           "evidence": "show your room key at the fitness desk",
           "skill_tag": "detail"
         }
@@ -327,7 +334,8 @@
         {
           "speaker": "Announcer",
           "voice": "en-US",
-          "text": "Thank you for signing up for the Riverside community garden volunteer day. We’ll meet at the north gate at eight forty-five on Sunday and begin planting at nine. The city has donated seedlings and hand tools, but please bring your own gloves and a refillable water bottle. Our main job is to prepare the new herb beds; painting the fence will wait until next month because the wood is still damp. Anyone with limited mobility can help label plants at the seated worktable. At noon we’ll share a picnic, and the organizers will provide sandwiches. Let us know by Friday if you need a vegetarian option."
+          "gender": "female",
+          "text": "Thank you for signing up for the Riverside community garden volunteer day. We’ll meet at the north gate at eight forty-five on Sunday and begin planting at nine. The city has donated seedlings and hand tools, but please bring your own gloves and a refillable water bottle. Our main job is to prepare the new herb beds; painting the fence will wait until next month because the wood is still damp. Honestly, the soil is very hard at this time of year. Anyone with limited mobility can help label plants at the seated worktable. At noon we’ll share a picnic, and the organizers will provide sandwiches. Let us know by Friday if you need a vegetarian option."
         }
       ],
       "questions": [
@@ -336,13 +344,13 @@
           "type": "mcq",
           "prompt": "What work is planned for Sunday?",
           "options": [
-            "Painting a fence",
             "Preparing herb beds",
+            "Painting a fence",
             "Repairing a gate",
             "Building a greenhouse"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “prepare the new herb beds”. A sai: sơn hàng rào dời sang tháng sau C sai: không nói sửa cổng D sai: không xây nhà kính",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “prepare the new herb beds”. B sai: sơn hàng rào dời sang tháng sau C sai: không nói sửa cổng D sai: không xây nhà kính",
           "evidence": "prepare the new herb beds",
           "skill_tag": "main_idea"
         },
@@ -352,29 +360,29 @@
           "prompt": "What should volunteers bring?",
           "options": [
             "Seedlings",
+            "Gloves",
             "Hand tools",
-            "Sandwiches",
-            "Gloves"
+            "Sandwiches"
           ],
-          "answer": "D",
-          "explanation_vi": "Đáp án D. Bằng chứng: “bring your own gloves”. A sai: thành phố đã cho cây giống B sai: thành phố đã cho dụng cụ C sai: ban tổ chức cung cấp sandwich",
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “bring your own gloves”. A sai: thành phố đã cho cây giống C sai: thành phố đã cho dụng cụ D sai: ban tổ chức cung cấp sandwich",
           "evidence": "bring your own gloves",
           "skill_tag": "detail"
         },
         {
           "id": "q3",
           "type": "mcq",
-          "prompt": "Why will fence painting be delayed?",
+          "prompt": "What does the speaker mean when she says, \"the soil is very hard at this time of year\"?",
           "options": [
-            "The wood is damp",
-            "The paint has not arrived",
-            "Too few people volunteered",
-            "The weather forecast is poor"
+            "The herb beds are already finished",
+            "The planting will be postponed",
+            "The city will provide machines",
+            "The digging will be tiring"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “the wood is still damp”. B sai: không nói thiếu sơn C sai: không nói thiếu người D sai: không nêu dự báo thời tiết",
-          "evidence": "the wood is still damp",
-          "skill_tag": "detail"
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “the soil is very hard at this time of year”. Nhắc đất rất cứng ngụ ý việc đào xới sẽ mệt. A sai: không nói luống rau thơm đã xong B sai: buổi trồng cây vẫn bắt đầu như dự kiến C sai: không nhắc máy móc do thành phố cấp",
+          "evidence": "the soil is very hard at this time of year",
+          "skill_tag": "speaker_implication"
         }
       ]
     },
@@ -390,6 +398,7 @@
         {
           "speaker": "Announcer",
           "voice": "en-CA",
+          "gender": "male",
           "text": "Hello, Ms. Tran. This is Daniel at Willow Restaurant, calling about your reservation for eight people next Wednesday. Our private room is available, but the table there seats only six. We can set up two adjacent tables in the main dining room for your full group. Alternatively, if two guests cannot attend, we can keep the private room for you. Please let us know your preference by Monday evening. You also asked about the set menu: it costs forty-eight dollars per person, and we can replace the fish course with a vegetarian dish if we receive notice at least a day before your visit. You can call me directly on the number shown in your confirmation."
         }
       ],
@@ -399,13 +408,13 @@
           "type": "mcq",
           "prompt": "Why is Daniel calling?",
           "options": [
-            "To confirm a menu payment",
             "To discuss seating arrangements",
+            "To confirm a menu payment",
             "To cancel the restaurant opening",
             "To change the visit date"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “the table there seats only six”. A sai: chưa nói thanh toán C sai: nhà hàng không hủy mở cửa D sai: ngày thăm không được đổi",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “the table there seats only six”. B sai: chưa nói thanh toán C sai: nhà hàng không hủy mở cửa D sai: ngày thăm không được đổi",
           "evidence": "the table there seats only six",
           "skill_tag": "purpose"
         },
@@ -453,6 +462,7 @@
         {
           "speaker": "Announcer",
           "voice": "en-AU",
+          "gender": "female",
           "text": "Starting next week, every team will use the new project dashboard. To help everyone make the transition, we are offering two training sessions on Tuesday: one at nine in the morning and another at four in the afternoon. Both cover the same material, including creating tasks and sharing progress reports. Please register for just one session through the staff portal by Friday. Bring your company laptop so you can follow the instructor’s steps. We will record a separate question-and-answer session on Wednesday for colleagues who cannot attend live. Your existing project files will be copied into the dashboard automatically over the weekend."
         }
       ],
@@ -462,13 +472,13 @@
           "type": "mcq",
           "prompt": "What is the main purpose of the announcement?",
           "options": [
-            "To introduce a training opportunity",
             "To announce a new hiring policy",
+            "To introduce a training opportunity",
             "To request project budgets",
             "To report a security incident"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “we are offering two training sessions on Tuesday”. B sai: không nói tuyển dụng C sai: không yêu cầu ngân sách D sai: không có sự cố bảo mật",
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “we are offering two training sessions on Tuesday”. A sai: không nói tuyển dụng C sai: không yêu cầu ngân sách D sai: không có sự cố bảo mật",
           "evidence": "we are offering two training sessions on Tuesday",
           "skill_tag": "purpose"
         },
@@ -490,17 +500,17 @@
         {
           "id": "q3",
           "type": "mcq",
-          "prompt": "What will happen to existing files?",
+          "prompt": "What does the speaker mean when she says, \"Both cover the same material\"?",
           "options": [
-            "They will be deleted",
-            "They will be copied automatically",
-            "Employees must upload them on Tuesday",
-            "They will be sent by email"
+            "The sessions are too long",
+            "The material is not new",
+            "Registration is optional",
+            "Employees can attend either session"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “existing project files will be copied into the dashboard automatically”. A sai: không xóa C sai: nhân viên không phải tự tải lên D sai: không nói gửi email",
-          "evidence": "existing project files will be copied into the dashboard automatically",
-          "skill_tag": "detail"
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “Both cover the same material”. Vì hai buổi giống nhau nên nhân viên chọn buổi nào cũng được. A sai: không nhắc độ dài buổi học B sai: không nói nội dung đã cũ C sai: vẫn phải đăng ký một buổi",
+          "evidence": "Both cover the same material",
+          "skill_tag": "speaker_implication"
         }
       ]
     },
@@ -516,6 +526,7 @@
         {
           "speaker": "Announcer",
           "voice": "en-GB",
+          "gender": "male",
           "text": "Passengers waiting for the six twenty service to Eastport, please note that the train will now leave from platform four at six forty-five. A signaling problem near Ashfield has delayed its arrival here. The six thirty local service to Brookdale is unaffected and will still depart from platform two. Travelers going only as far as Ashfield may use that local service with their existing tickets. However, passengers continuing to Eastport should remain on platform four; changing trains would make their journey longer. Refreshments are available from the kiosk opposite the ticket office."
         }
       ],
@@ -526,12 +537,12 @@
           "prompt": "What caused the delay?",
           "options": [
             "Heavy rain",
-            "A signaling problem",
             "A staff shortage",
+            "A signaling problem",
             "A broken ticket machine"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “A signaling problem near Ashfield”. A sai: không nói mưa C sai: không nói thiếu nhân viên D sai: không liên quan máy bán vé",
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Bằng chứng: “A signaling problem near Ashfield”. A sai: không nói mưa B sai: không nói thiếu nhân viên D sai: không liên quan máy bán vé",
           "evidence": "A signaling problem near Ashfield",
           "skill_tag": "detail"
         },
@@ -555,13 +566,13 @@
           "type": "mcq",
           "prompt": "Who may take the Brookdale local service?",
           "options": [
+            "Passengers going only to Ashfield",
             "All Eastport passengers",
             "Only passengers with new tickets",
-            "Passengers going only to Ashfield",
             "Passengers leaving after seven"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “Travelers going only as far as Ashfield may use that local service”. A sai: người đi tiếp Eastport nên đợi B sai: vé hiện có vẫn dùng được D sai: không có giới hạn sau bảy giờ",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “Travelers going only as far as Ashfield may use that local service”. B sai: người đi tiếp Eastport nên đợi C sai: vé hiện có vẫn dùng được D sai: không có giới hạn sau bảy giờ",
           "evidence": "Travelers going only as far as Ashfield may use that local service",
           "skill_tag": "detail"
         }
@@ -579,6 +590,7 @@
         {
           "speaker": "Announcer",
           "voice": "en-US",
+          "gender": "female",
           "text": "This is an automated reminder from Greenway Health Clinic. Your appointment with Dr. Patel is at eleven fifteen on Thursday morning, not at ten fifteen as stated in the first message we sent. Please arrive ten minutes early to update your contact details at reception. If you are coming by car, use the temporary parking area behind the pharmacy; the clinic’s front lot is being resurfaced. Bring a list of any medicines you currently take. To change your appointment, call the clinic before five o’clock tomorrow. Please do not reply to this recording, as this number cannot receive messages."
         }
       ],
@@ -589,12 +601,12 @@
           "prompt": "What information has changed?",
           "options": [
             "The doctor",
-            "The appointment time",
             "The clinic address",
-            "The consultation fee"
+            "The consultation fee",
+            "The appointment time"
           ],
-          "answer": "B",
-          "explanation_vi": "Đáp án B. Bằng chứng: “at eleven fifteen on Thursday morning, not at ten fifteen”. A sai: bác sĩ vẫn là Dr. Patel C sai: địa chỉ không thay đổi D sai: không nói về phí",
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Bằng chứng: “at eleven fifteen on Thursday morning, not at ten fifteen”. A sai: bác sĩ vẫn là Dr. Patel B sai: địa chỉ không thay đổi C sai: không nói về phí",
           "evidence": "at eleven fifteen on Thursday morning, not at ten fifteen",
           "skill_tag": "detail"
         },
@@ -603,13 +615,13 @@
           "type": "mcq",
           "prompt": "Where should drivers park?",
           "options": [
+            "Behind the pharmacy",
             "In the front lot",
             "At a bus station",
-            "Behind the pharmacy",
             "Across from reception"
           ],
-          "answer": "C",
-          "explanation_vi": "Đáp án C. Bằng chứng: “temporary parking area behind the pharmacy”. A sai: bãi trước đang sửa B sai: không nhắc trạm xe buýt D sai: reception là nơi cập nhật thông tin",
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Bằng chứng: “temporary parking area behind the pharmacy”. B sai: bãi trước đang sửa C sai: không nhắc trạm xe buýt D sai: reception là nơi cập nhật thông tin",
           "evidence": "temporary parking area behind the pharmacy",
           "skill_tag": "detail"
         },
@@ -618,13 +630,13 @@
           "type": "mcq",
           "prompt": "What should the patient bring?",
           "options": [
-            "A medicine list",
             "A printed invitation",
+            "A medicine list",
             "A parking permit",
             "A previous test report"
           ],
-          "answer": "A",
-          "explanation_vi": "Đáp án A. Bằng chứng: “Bring a list of any medicines you currently take”. B sai: không yêu cầu thư mời in C sai: không nói giấy phép đỗ xe D sai: không yêu cầu kết quả xét nghiệm cũ",
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Bằng chứng: “Bring a list of any medicines you currently take”. A sai: không yêu cầu thư mời in C sai: không nói giấy phép đỗ xe D sai: không yêu cầu kết quả xét nghiệm cũ",
           "evidence": "Bring a list of any medicines you currently take",
           "skill_tag": "detail"
         }

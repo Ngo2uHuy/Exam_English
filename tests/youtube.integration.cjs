@@ -6,7 +6,7 @@ let server,stub,a,b,anonymous;
 const panel='0:00\n[Music]\n0:05\nThe committee approved the budget yesterday.\n0:10 Contracts require careful review.\n0:16\nThanks for watching everyone today.\n';
 const vi='0:05\nỦy ban đã phê duyệt ngân sách hôm qua.\n0:10 Hợp đồng cần xem xét cẩn thận.\n';
 before(async()=>{
-  stub=await startStub();server=await startServer({env:{YOUTUBE_BASE_URL:stub.base}});a=client(server.base);b=client(server.base);anonymous=client(server.base);
+  stub=await startStub();server=await startServer({env:{YOUTUBE_BASE_URL:stub.base,YOUTUBE_API_KEY:''}});a=client(server.base);b=client(server.base);anonymous=client(server.base);
   for(const [c,username]of [[a,'yt_a'],[b,'yt_b']])await c.request('/auth/register','POST',{username,password:'test-password-123',display_name:username},201);
 });
 after(async()=>{await server?.stop();await stub?.stop();});

@@ -23,12 +23,12 @@
           "prompt": "What is the main purpose of the project?",
           "options": [
             "To sell gardening equipment",
-            "To share seeds and growing knowledge",
             "To replace the public library",
+            "To share seeds and growing knowledge",
             "To test new vegetables"
           ],
-          "answer": "B",
-          "explanation_vi": "B nói đúng mục tiêu chia sẻ hạt giống và kiến thức; A sai vì không bán hàng, C sai vì thư viện vẫn hoạt động, D sai vì không thử giống mới.",
+          "answer": "C",
+          "explanation_vi": "C nói đúng mục tiêu chia sẻ hạt giống và kiến thức; A sai vì không bán hàng, B sai vì thư viện vẫn hoạt động, D sai vì không thử giống mới.",
           "evidence": "sharing practical knowledge",
           "skill_tag": "detail"
         }
@@ -57,13 +57,13 @@
           "type": "mcq",
           "prompt": "Why was the stop moved?",
           "options": [
-            "To reduce conflict near the school gate",
+            "To increase parking spaces",
             "To shorten the bus route",
             "To close the shelter",
-            "To increase parking spaces"
+            "To reduce conflict near the school gate"
           ],
-          "answer": "A",
-          "explanation_vi": "A phản ánh lý do an toàn quanh cổng; B không được nêu, C trái với việc có mái che mới, D không nhắc chỗ đỗ xe.",
+          "answer": "D",
+          "explanation_vi": "D phản ánh lý do an toàn quanh cổng; B không được nêu, C trái với việc có mái che mới, A không nhắc chỗ đỗ xe.",
           "evidence": "children crossed the road at the same time",
           "skill_tag": "detail"
         }
@@ -92,13 +92,13 @@
           "type": "mcq",
           "prompt": "What do owners usually do at the café?",
           "options": [
-            "Buy a replacement",
             "Learn to repair their own objects",
+            "Buy a replacement",
             "Leave objects for a week",
             "Sell old appliances"
           ],
-          "answer": "B",
-          "explanation_vi": "B khớp câu chủ sở hữu tự sửa; A sai vì không bán thay thế, C sai vì không nói gửi đồ, D sai vì không có hoạt động mua bán.",
+          "answer": "A",
+          "explanation_vi": "A khớp câu chủ sở hữu tự sửa; B sai vì không bán thay thế, C sai vì không nói gửi đồ, D sai vì không có hoạt động mua bán.",
           "evidence": "Owners do the simple repairs themselves",
           "skill_tag": "detail"
         }
@@ -163,12 +163,12 @@
           "prompt": "What must a student provide?",
           "options": [
             "A front basket",
-            "A helmet",
             "Bicycle lights",
+            "A helmet",
             "Brake tools"
           ],
-          "answer": "B",
-          "explanation_vi": "B được yêu cầu rõ; A và C đã có trên xe, D do đội bảo trì đảm nhiệm.",
+          "answer": "C",
+          "explanation_vi": "C được yêu cầu rõ; A và B đã có trên xe, D do đội bảo trì đảm nhiệm.",
           "evidence": "borrowers must bring their own helmet",
           "skill_tag": "detail"
         }
@@ -197,13 +197,13 @@
           "type": "mcq",
           "prompt": "Who uses the records in school?",
           "options": [
-            "Science pupils",
             "Storm forecasters",
+            "Science pupils",
             "Workshop electricians",
             "Bus drivers"
           ],
-          "answer": "A",
-          "explanation_vi": "A khớp lớp khoa học; B sai vì trạm không phát cảnh báo chính thức, C và D không được nêu.",
+          "answer": "B",
+          "explanation_vi": "B khớp lớp khoa học; A sai vì trạm không phát cảnh báo chính thức, C và D không được nêu.",
           "evidence": "a primary school compares seasons in science lessons",
           "skill_tag": "detail"
         }
@@ -232,13 +232,13 @@
           "type": "mcq",
           "prompt": "How long may a member keep a telescope?",
           "options": [
-            "One night",
             "Four nights",
+            "One night",
             "Three weeks",
             "One month"
           ],
-          "answer": "B",
-          "explanation_vi": "B đúng; C là thời hạn mượn sách, A và D không phải thời hạn của kính.",
+          "answer": "A",
+          "explanation_vi": "A đúng; C là thời hạn mượn sách, B và D không phải thời hạn của kính.",
           "evidence": "loans last only four nights",
           "skill_tag": "detail"
         }
@@ -268,12 +268,12 @@
           "prompt": "Why are dry leaves added?",
           "options": [
             "To colour the soil",
-            "To help air circulate",
+            "To mark the bin",
             "To feed pests",
-            "To mark the bin"
+            "To help air circulate"
           ],
-          "answer": "B",
-          "explanation_vi": "B nêu đúng chức năng; A và D không có trong bài, C trái với mục tiêu tránh sâu hại.",
+          "answer": "D",
+          "explanation_vi": "D nêu đúng chức năng; A và B không có trong bài, C trái với mục tiêu tránh sâu hại.",
           "evidence": "dry leaves, which help keep air moving",
           "skill_tag": "detail"
         }
@@ -303,12 +303,12 @@
           "prompt": "What makes the policy workable?",
           "options": [
             "A shorter workweek",
-            "A shared decision record",
             "No client meetings",
+            "A shared decision record",
             "A fixed start at seven"
           ],
-          "answer": "B",
-          "explanation_vi": "B là lý do người quản lý đưa ra; A sai vì giờ làm không giảm, C sai vì có họp khách, D trái với giờ linh hoạt.",
+          "answer": "C",
+          "explanation_vi": "C là lý do người quản lý đưa ra; A sai vì giờ làm không giảm, B sai vì có họp khách, D trái với giờ linh hoạt.",
           "evidence": "teams record decisions in a shared document",
           "skill_tag": "detail"
         }
@@ -372,13 +372,13 @@
           "type": "mcq",
           "prompt": "What must happen before a transcript goes online?",
           "options": [
-            "A worker must approve it",
+            "The machines must be repaired",
             "A payroll record must be found",
             "All recordings must become public",
-            "The machines must be repaired"
+            "A worker must approve it"
           ],
-          "answer": "A",
-          "explanation_vi": "A là điều kiện rõ; B không được yêu cầu, C sai vì có bản ghi riêng tư, D không liên quan.",
+          "answer": "D",
+          "explanation_vi": "D là điều kiện rõ; B không được yêu cầu, C sai vì có bản ghi riêng tư, A không liên quan.",
           "evidence": "approve a transcript before it appears online",
           "skill_tag": "detail"
         }
@@ -442,13 +442,13 @@
           "type": "mcq",
           "prompt": "Why is the fruit cheaper?",
           "options": [
-            "It has unusual shapes",
-            "It is spoiled",
             "It is imported",
+            "It is spoiled",
+            "It has unusual shapes",
             "It is sold only on Mondays"
           ],
-          "answer": "A",
-          "explanation_vi": "A nêu nguyên nhân; B sai vì có kiểm tra hư hỏng, C và D không có trong bài.",
+          "answer": "C",
+          "explanation_vi": "C nêu nguyên nhân; B sai vì có kiểm tra hư hỏng, A và D không có trong bài.",
           "evidence": "fruit that is safe to eat but unusually shaped",
           "skill_tag": "detail"
         }
@@ -478,12 +478,12 @@
           "prompt": "What is the club’s main aim?",
           "options": [
             "To find one perfect sentence",
-            "To notice choices in tone",
+            "To publish a dictionary",
             "To test spelling only",
-            "To publish a dictionary"
+            "To notice choices in tone"
           ],
-          "answer": "B",
-          "explanation_vi": "B đúng mục tiêu; A bị phủ định trực tiếp, C quá hẹp, D không nhắc xuất bản.",
+          "answer": "D",
+          "explanation_vi": "D đúng mục tiêu; A bị phủ định trực tiếp, C quá hẹp, B không nhắc xuất bản.",
           "evidence": "its aim is to notice choices",
           "skill_tag": "detail"
         }
@@ -512,13 +512,13 @@
           "type": "mcq",
           "prompt": "What will students compare?",
           "options": [
-            "Ticket sales and weather",
             "Electricity output and weather",
+            "Ticket sales and weather",
             "Actors and engineers",
             "Night and day attendance"
           ],
-          "answer": "B",
-          "explanation_vi": "B đúng; A, C, D ghép các chi tiết không liên quan hoặc không xuất hiện.",
+          "answer": "A",
+          "explanation_vi": "A đúng; B, C, D ghép các chi tiết không liên quan hoặc không xuất hiện.",
           "evidence": "compare monthly output with weather records",
           "skill_tag": "detail"
         }

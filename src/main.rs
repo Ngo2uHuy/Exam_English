@@ -8,8 +8,11 @@ mod db;
 mod grammar;
 mod learning;
 mod production;
+mod reading;
 #[cfg(test)]
 mod regression;
+mod reports;
+mod roadmap;
 mod scoring;
 mod speech;
 mod tests_api;

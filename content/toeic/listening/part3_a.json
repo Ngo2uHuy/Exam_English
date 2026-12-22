@@ -104,13 +104,13 @@
      "type": "mcq",
      "prompt": "What will the woman do this afternoon?",
      "options": [
-      "Contact the man again",
       "Pay a fee",
+      "Contact the man again",
       "E-mail a confirmation",
       "Meet with a contractor"
      ],
-     "answer": "A",
-     "explanation_vi": "Đáp án A. Bà nói \"I'll talk to the office manager and call you back this afternoon\". Phương án \"Pay a fee\" sai vì bà chưa quyết định mua dịch vụ lắp ráp. Phương án \"E-mail a confirmation\" sai vì việc gửi e-mail xác nhận là của người đàn ông. Phương án \"Meet with a contractor\" sai vì nhà thầu chỉ là lý do hoãn giao hàng.",
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bà nói \"I'll talk to the office manager and call you back this afternoon\". Phương án \"Pay a fee\" sai vì bà chưa quyết định mua dịch vụ lắp ráp. Phương án \"E-mail a confirmation\" sai vì việc gửi e-mail xác nhận là của người đàn ông. Phương án \"Meet with a contractor\" sai vì nhà thầu chỉ là lý do hoãn giao hàng.",
      "evidence": "I'll talk to the office manager and call you back this afternoon.",
      "skill_tag": "detail"
     }
@@ -240,13 +240,13 @@
      "type": "mcq",
      "prompt": "What will the man send to the woman?",
      "options": [
-      "A menu",
       "A floor plan",
       "A payment receipt",
-      "A list of local hotels"
+      "A list of local hotels",
+      "A menu"
      ],
-     "answer": "A",
-     "explanation_vi": "Đáp án A. Người đàn ông nói \"Our catering team can send you a menu\" và xin e-mail của bà. Phương án \"A floor plan\" sai vì không đề cập sơ đồ mặt bằng. Phương án \"A payment receipt\" sai vì chưa có thanh toán nào. Phương án \"A list of local hotels\" sai vì không nhắc danh sách khách sạn.",
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Người đàn ông nói \"Our catering team can send you a menu\" và xin e-mail của bà. Phương án \"A floor plan\" sai vì không đề cập sơ đồ mặt bằng. Phương án \"A payment receipt\" sai vì chưa có thanh toán nào. Phương án \"A list of local hotels\" sai vì không nhắc danh sách khách sạn.",
      "evidence": "Our catering team can send you a menu.",
      "skill_tag": "detail"
     }
@@ -375,13 +375,13 @@
      "type": "mcq",
      "prompt": "What will Rachel do by tomorrow?",
      "options": [
-      "Send some price information",
       "Record a tutorial",
       "Meet with a voice actor",
-      "Check a script"
+      "Check a script",
+      "Send some price information"
      ],
-     "answer": "A",
-     "explanation_vi": "Đáp án A. Rachel (người phụ nữ thứ hai) hứa \"I'll send you the prices by tomorrow noon\". Phương án \"Record a tutorial\" sai vì hướng dẫn trước đây do người đàn ông thu. Phương án \"Meet with a voice actor\" sai vì diễn viên lồng tiếng đang đi nghỉ. Phương án \"Check a script\" sai vì người đàn ông đã xem kịch bản.",
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Rachel (người phụ nữ thứ hai) hứa \"I'll send you the prices by tomorrow noon\". Phương án \"Record a tutorial\" sai vì hướng dẫn trước đây do người đàn ông thu. Phương án \"Meet with a voice actor\" sai vì diễn viên lồng tiếng đang đi nghỉ. Phương án \"Check a script\" sai vì người đàn ông đã xem kịch bản.",
      "evidence": "I'll send you the prices by tomorrow noon.",
      "skill_tag": "detail",
      "trap_vi": "Với hội thoại 3 người, phải xác định đúng ai là Rachel (người được gọi tên rồi trả lời)."
@@ -802,13 +802,13 @@
      "type": "mcq",
      "prompt": "What does the man ask the woman to do?",
      "options": [
-      "Send an itinerary to his assistant",
       "Book a hotel room",
+      "Send an itinerary to his assistant",
       "Change a departure time",
       "Provide a refund"
      ],
-     "answer": "A",
-     "explanation_vi": "Đáp án A. Ông nhờ \"could you send my itinerary to my assistant?\". Phương án \"Book a hotel room\" sai vì khách sạn đã được công ty sắp xếp. Phương án \"Change a departure time\" sai vì ông đã chọn xong giờ bay. Phương án \"Provide a refund\" sai vì không có yêu cầu hoàn tiền.",
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Ông nhờ \"could you send my itinerary to my assistant?\". Phương án \"Book a hotel room\" sai vì khách sạn đã được công ty sắp xếp. Phương án \"Change a departure time\" sai vì ông đã chọn xong giờ bay. Phương án \"Provide a refund\" sai vì không có yêu cầu hoàn tiền.",
      "evidence": "could you send my itinerary to my assistant?",
      "skill_tag": "detail"
     }
@@ -892,7 +892,7 @@
      "speaker": "X",
      "voice": "en-CA",
      "gender": "female",
-     "text": "And if you have any trouble with the laptop, just call extension 24."
+     "text": "And if you have any trouble with the laptop, just call extension twenty-four."
     },
     {
      "speaker": "M",
@@ -944,13 +944,13 @@
      "type": "mcq",
      "prompt": "What will the man do next?",
      "options": [
-      "Take an online course",
       "Visit the warehouse",
       "Meet his team",
-      "Call an extension"
+      "Call an extension",
+      "Take an online course"
      ],
-     "answer": "A",
-     "explanation_vi": "Đáp án A. Ông nói \"I'll start the course right now\". Phương án \"Visit the warehouse\" sai vì cần hoàn thành khóa học trước khi vào kho. Phương án \"Meet his team\" sai vì gặp nhóm là sau khi học xong. Phương án \"Call an extension\" sai vì gọi số 24 chỉ khi gặp sự cố laptop.",
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Ông nói \"I'll start the course right now\". Phương án \"Visit the warehouse\" sai vì cần hoàn thành khóa học trước khi vào kho. Phương án \"Meet his team\" sai vì gặp nhóm là sau khi học xong. Phương án \"Call an extension\" sai vì gọi số 24 chỉ khi gặp sự cố laptop.",
      "evidence": "I'll start the course right now.",
      "skill_tag": "detail"
     }
