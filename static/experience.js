@@ -169,11 +169,14 @@
     function visibility() {sound.setBlocked('hidden',doc.hidden);refresh();}
     function motionChange() {refresh();}
     function hold(reason) {const release=sound.hold(reason);refresh();return()=>{release();refresh();};}
+    const pauseTypes=['pause','ended','emptied','error'];
     function onPlay(event) {
       if(event.target?.tagName!=='AUDIO' || playback.has(event.target))return;
       playback.set(event.target,hold('playback'));
+      // Navigation detaches the player before its async pause event fires; detached elements no longer reach the document listener.
+      for(const type of pauseTypes)event.target.addEventListener(type,onPause);
     }
-    function onPause(event) {const release=playback.get(event.target);if(release){playback.delete(event.target);release();}}
+    function onPause(event) {const release=playback.get(event.target);if(release){playback.delete(event.target);for(const type of pauseTypes)event.target.removeEventListener(type,onPause);release();}}
     doc.addEventListener('pointerdown',gesture,true);doc.addEventListener('keydown',gesture,true);
     doc.addEventListener('visibilitychange',visibility);
     doc.addEventListener('play',onPlay,true);

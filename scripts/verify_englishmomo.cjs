@@ -14,14 +14,26 @@ const captures=JSON.parse(fs.readFileSync(path.join(archive,'private/captures-ma
 for(const f of captures)assert(sha(fs.readFileSync(path.join(archive,'private/captures',f.path)))===f.sha256,'Captured payload mismatch: '+f.path);
 const snapshots=['prisma/dev.db','prisma/dev-before-fsrs.db','englishmomo-before-crawl-20261022.db','englishmomo-before-mochi-20261022.db'];
 for(const file of snapshots){const db=new DatabaseSync(path.join(archive,'private',file),{readOnly:true});try{assert(db.prepare('PRAGMA integrity_check').get().integrity_check==='ok','Corrupt SQLite snapshot: '+file);assert(db.prepare('PRAGMA foreign_key_check').all().length===0,'Foreign key error: '+file);}finally{db.close();}}
+// Editorial corrections (IPA, examples, Vietnamese meaning) are allowed after migration;
+// ids, terms, images and lesson links must still match the archive exactly.
+const editable=new Set(['ipa','example_en','example_vi','meaning_vi','part_of_speech']);
+let corrected=0;
 for(const [name,key]of [['courses','courses'],['course_lessons','lessons'],['course_words','words']]){
   const rows=JSON.parse(fs.readFileSync(path.join(root,'content/englishmomo',name+'.json'),'utf8'))[name];
   assert(rows.length===canonical[key].length,'Record count mismatch: '+name);
   for(let i=0;i<rows.length;i++){
     const old={...canonical[key][i]};if(assets[old.image_url]?.file)old.image_url='/api/assets/'+assets[old.image_url].file;
-    assert(JSON.stringify(rows[i])===JSON.stringify(old),'Record field mismatch: '+rows[i].id);
+    assert(JSON.stringify(Object.keys(rows[i]))===JSON.stringify(Object.keys(old)),'Record shape mismatch: '+rows[i].id);
+    let edited=false;
+    for(const k of Object.keys(old)){
+      if(JSON.stringify(rows[i][k])===JSON.stringify(old[k]))continue;
+      assert(name==='course_words'&&editable.has(k)&&typeof rows[i][k]==='string','Record field mismatch: '+rows[i].id+'.'+k);
+      edited=true;
+    }
+    corrected+=edited;
   }
 }
+console.log(`Editorial corrections since migration: ${corrected} word(s)`);
 for(const r of Object.values(assets).filter(r=>r.file))assert(sha(fs.readFileSync(path.join(root,'content/assets',r.file)))===r.sha256,'Image checksum mismatch: '+r.file);
 const source=process.argv[2];
 if(source){

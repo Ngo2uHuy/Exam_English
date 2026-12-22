@@ -209,7 +209,9 @@ test('Part 1 options-only exposes dictation and shadowing after practice',async 
     await p.getByRole('button',{name:'Đối chiếu',exact:true}).click();
     await p.getByLabel('Transcript (tùy chọn)',{exact:true}).fill(lines.at(-1));
     await p.getByRole('button',{name:'Đối chiếu shadowing',exact:true}).click();
-    const results=server.db.prepare('SELECT result_json FROM dictation_logs WHERE item_id=?').all(attempt.item.id);
+    // The click does not wait for the POST; poll until both checks are stored.
+    let results=[];
+    for (let i=0;i<50 && results.length<2;i++) { results=server.db.prepare('SELECT result_json FROM dictation_logs WHERE item_id=?').all(attempt.item.id); if (results.length<2) await p.waitForTimeout(100); }
     assert.equal(results.length,2);
     assert.ok(results.every(r=>JSON.parse(r.result_json).accuracy===1));
     await screenshot(p,'part1-listening-review');

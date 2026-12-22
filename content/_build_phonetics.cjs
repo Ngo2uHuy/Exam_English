@@ -11,6 +11,10 @@ const map = {
   M:'m',N:'n',NG:'ŋ',OW:'oʊ',OY:'ɔɪ',P:'p',R:'ɹ',S:'s',SH:'ʃ',T:'t',TH:'θ',
   UH:'ʊ',UW:'u',V:'v',W:'w',Y:'j',Z:'z',ZH:'ʒ',
 };
+// The stress mark belongs before the longest legal English onset, not every consonant
+// since the previous vowel (in-FER is /ɪnˈfɝ/, not /ɪˈnfɝ/).
+const legalOnsets = new Set(['P L','P R','B L','B R','T R','D R','K L','K R','K W','G L','G R','G W','F L','F R','TH R','SH R','S P','S T','S K','S M','S N','S L','S W','T W','D W','TH W','P Y','B Y','K Y','M Y','F Y','V Y','HH Y','N Y','L Y','S P L','S P R','S T R','S K R','S K W','S P Y','S K Y']);
+const legalOnset = phones => phones.length === 0 || (phones.length === 1 && phones[0] !== 'NG') || legalOnsets.has(phones.join(' '));
 function convert(arpa) {
   const parts = arpa.split(' ').map(token => {
     const stress = token.match(/[012]$/)?.[0];
@@ -24,10 +28,12 @@ function convert(arpa) {
     const stress = parts[i].stress;
     if (stress !== '1' && stress !== '2') continue;
     let onset = i;
-    while (onset > 0 && !/\d$/.test(arpa.split(' ')[onset-1])) onset--;
+    while (onset > 0 && parts[onset-1].stress === undefined) onset--;
+    while (!legalOnset(parts.slice(onset, i).map(p => p.phone))) onset++;
     parts[onset].symbol = (stress === '1' ? 'ˈ' : 'ˌ') + parts[onset].symbol;
   }
-  return '/' + parts.map(p => p.symbol).join('') + '/';
+  // Unstressed ER before a stressed vowel splits as /ə.ˈɹ/ (curriculum /kəˈɹɪkjələm/).
+  return '/' + parts.map(p => p.symbol).join('').replace(/ɚ([ˈˌ])(?=[aeiouæɑɔəɛɝɪʊʌ])/g, 'ə$1ɹ') + '/';
 }
 (async () => {
   const {dictionary} = await import(pathToFileURL(source));

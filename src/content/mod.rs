@@ -323,6 +323,10 @@ impl Library {
                     .push(format!("từ '{}': thiếu word/meaning_vi", w.word));
                 continue;
             }
+            if !(1..=5).contains(&w.level) {
+                rep.errors.push(format!("từ '{}': level phải 1..5", w.word));
+                continue;
+            }
             if self.word_idx.contains_key(&key) {
                 rep.warnings
                     .push(format!("từ '{}' bị trùng, bỏ bản sau", w.word));
@@ -334,6 +338,11 @@ impl Library {
 
         let lessons = std::mem::take(&mut self.lessons);
         for mut l in lessons {
+            if l.id.trim().is_empty() || !(1..=5).contains(&l.level_min) {
+                rep.errors
+                    .push(format!("{}: lesson cần id và level_min 1..5", l.id));
+                continue;
+            }
             if !ids.insert(l.id.clone()) {
                 rep.errors.push(format!("{}: trùng id", l.id));
                 continue;
@@ -503,7 +512,8 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
             e.push(format!("{tag}: trùng id câu hỏi"));
         }
         let answers = q.answer.all();
-        if answers.is_empty() || answers.iter().any(|a| a.trim().is_empty()) {
+        // A key that normalizes to "" (e.g. ".") can never be matched by is_correct.
+        if answers.is_empty() || answers.iter().any(|a| normalize_answer(a).is_empty()) {
             e.push(format!("{tag}: answer rỗng"));
             continue;
         }
@@ -539,7 +549,8 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
             }
             QType::Tfng | QType::Ynng => {
                 let set: &[&str] = if q.kind == QType::Tfng { &TFNG } else { &YNNG };
-                if !set.contains(&answers[0]) {
+                // is_correct accepts every listed answer, so extra entries must not slip past.
+                if !matches!(q.answer, Answer::One(_)) || !set.contains(&answers[0]) {
                     e.push(format!(
                         "{tag}: answer '{}' phải thuộc {:?}",
                         answers[0], set
@@ -701,6 +712,26 @@ mod tests {
         assert!(g.is_correct("  Seven   Thirty. "));
         assert!(!g.is_correct("7"));
         assert!(!g.is_correct(""));
+    }
+
+    #[test]
+    fn gap_matching_accepts_curly_quotes() {
+        let g = q(QType::Gap, Answer::One("children's".into()));
+        assert!(g.is_correct("Children\u{2019}s"));
+        assert!(g.is_correct("\u{201c}children's\u{201d}"));
+    }
+
+    #[test]
+    fn tfng_rejects_multiple_answers() {
+        let mut value = serde_json::from_str::<Value>(include_str!(
+            "../../tests/fixtures/library/reading.json"
+        ))
+        .unwrap();
+        value["items"][0]["questions"][0]["type"] = Value::String("tfng".into());
+        value["items"][0]["questions"][0]["answer"] = serde_json::json!(["TRUE", "FALSE"]);
+        let item: Item = serde_json::from_value(value["items"][0].clone()).unwrap();
+        let errors = validate_item(&item, &mut LoadReport::default());
+        assert!(errors.iter().any(|e| e.contains("phải thuộc")));
     }
 
     #[test]

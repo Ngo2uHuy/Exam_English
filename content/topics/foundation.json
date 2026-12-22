@@ -112,8 +112,8 @@
     {
       "id": "topic-daily-life.work-life-balance",
       "course_id": "topic-foundations",
-      "title": "Cân bằng cuộc sống",
-      "subtitle": "5 cụm từ riêng + 10 từ nền trong gói Cân bằng cuộc sống; luyện đủ kỹ năng từ trang Chủ đề & lĩnh vực.",
+      "title": "Cân bằng công việc và cuộc sống",
+      "subtitle": "5 cụm từ riêng + 10 từ nền trong gói Cân bằng công việc và cuộc sống; luyện đủ kỹ năng từ trang Chủ đề & lĩnh vực.",
       "emoji": "📚",
       "image_url": null,
       "order": 25
@@ -15383,11 +15383,11 @@
       "skill": "reading",
       "section": "topic",
       "level": 2,
-      "title": "Cân bằng cuộc sống · Đọc",
+      "title": "Cân bằng công việc và cuộc sống · Đọc",
       "topic": "daily-life.work-life-balance",
       "passages": [
         {
-          "label": "Work life balance",
+          "label": "Work-life balance",
           "text": "Vy discussed her working hours with her manager after work began taking over her personal time. A workload review showed that two urgent tasks had no clear owner. An out-of-office message now explains her reply times, and one protected evening each week is reserved for family activities."
         }
       ],
@@ -15448,13 +15448,13 @@
       "skill": "listening",
       "section": "topic",
       "level": 2,
-      "title": "Cân bằng cuộc sống · Nghe",
+      "title": "Cân bằng công việc và cuộc sống · Nghe",
       "topic": "daily-life.work-life-balance",
       "audio_script": [
         {
           "speaker": "Participant",
           "voice": "en-US",
-          "text": "Could we confirm the arrangements for work life balance? My message says a team call at seven in the evening."
+          "text": "Could we confirm the arrangements for work-life balance? My message says a team call at seven in the evening."
         },
         {
           "speaker": "Coordinator",
@@ -28819,7 +28819,7 @@
       "topic": "media.fact-checking",
       "passages": [
         {
-          "label": "Fact checking",
+          "label": "Fact-checking",
           "text": "A verification step takes students from a viral caption to a primary source. A reverse image search can help locate original context, but a match alone does not prove every detail of a caption. The class labels an unsupported claim as unverified until enough relevant evidence is found."
         }
       ],
@@ -28886,7 +28886,7 @@
         {
           "speaker": "Participant",
           "voice": "en-AU",
-          "text": "Could we confirm the arrangements for fact checking? My message says labelling the caption as confirmed."
+          "text": "Could we confirm the arrangements for fact-checking? My message says labelling the caption as confirmed."
         },
         {
           "speaker": "Coordinator",
@@ -38097,9 +38097,9 @@
       "skill": "writing",
       "section": "topic",
       "level": 2,
-      "title": "Cân bằng cuộc sống · Viết",
+      "title": "Cân bằng công việc và cuộc sống · Viết",
       "topic": "daily-life.work-life-balance",
-      "prompt": "Topic: Work life balance.\nBackground: Vy discussed her working hours with her manager after work began taking over her personal time. A workload review showed that two urgent tasks had no clear owner. An out-of-office message now explains her reply times, and one protected evening each week is reserved for family activities.\nUpdated arrangement: a team call during working hours. Reason: the team agreed to protect personal time.\nWrite an explanatory message to a classmate who missed the discussion. Summarise the important distinction in the background, explain the updated arrangement and its reason, and ask one relevant follow-up question. Use your own wording; do not copy the whole background.",
+      "prompt": "Topic: Work-life balance.\nBackground: Vy discussed her working hours with her manager after work began taking over her personal time. A workload review showed that two urgent tasks had no clear owner. An out-of-office message now explains her reply times, and one protected evening each week is reserved for family activities.\nUpdated arrangement: a team call during working hours. Reason: the team agreed to protect personal time.\nWrite an explanatory message to a classmate who missed the discussion. Summarise the important distinction in the background, explain the updated arrangement and its reason, and ask one relevant follow-up question. Use your own wording; do not copy the whole background.",
       "time_minutes": 12,
       "min_words": 80,
       "tips_vi": "Viết tin nhắn giải thích 80–120 từ, không theo format một đề thi chính thức. Dùng ít nhất hai cụm từ đúng ngữ cảnh; tự kiểm tra ý nào là dữ kiện và ý nào là đề xuất.",
@@ -38118,7 +38118,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "Hi Alex,\n\nHere is a summary of our discussion about work life balance. Vy’s message tells colleagues when to expect a reply. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is a team call during working hours, because the team agreed to protect personal time. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
+          "text": "Hi Alex,\n\nHere is a summary of our discussion about work-life balance. Vy’s message tells colleagues when to expect a reply. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is a team call during working hours, because the team agreed to protect personal time. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
           "comment_vi": "Một cách diễn đạt tham khảo: nêu ý có căn cứ, giải thích thay đổi và hỏi xác nhận. Không có một đáp án duy nhất; đối chiếu lại nội dung và dùng lời của bạn."
         }
       ],
@@ -38131,11 +38131,11 @@
       "skill": "speaking",
       "section": "topic",
       "level": 2,
-      "title": "Cân bằng cuộc sống · Nói",
+      "title": "Cân bằng công việc và cuộc sống · Nói",
       "topic": "daily-life.work-life-balance",
-      "prompt": "Topic: Work life balance.\nBackground: Vy discussed her working hours with her manager after work began taking over her personal time. A workload review showed that two urgent tasks had no clear owner. An out-of-office message now explains her reply times, and one protected evening each week is reserved for family activities.\nUpdated arrangement: a team call during working hours. Reason: the team agreed to protect personal time.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
+      "prompt": "Topic: Work-life balance.\nBackground: Vy discussed her working hours with her manager after work began taking over her personal time. A workload review showed that two urgent tasks had no clear owner. An out-of-office message now explains her reply times, and one protected evening each week is reserved for family activities.\nUpdated arrangement: a team call during working hours. Reason: the team agreed to protect personal time.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
       "questions": [
-        "What distinction matters in this example of work life balance?",
+        "What distinction matters in this example of work-life balance?",
         "What is the updated arrangement, and why did it change?",
         "What would you check next, and why?"
       ],
@@ -44907,7 +44907,7 @@
       "level": 2,
       "title": "Kiểm chứng thông tin · Viết",
       "topic": "media.fact-checking",
-      "prompt": "Topic: Fact checking.\nBackground: A verification step takes students from a viral caption to a primary source. A reverse image search can help locate original context, but a match alone does not prove every detail of a caption. The class labels an unsupported claim as unverified until enough relevant evidence is found.\nUpdated arrangement: labelling the caption as unverified. Reason: the image date does not establish where the event occurred.\nWrite an explanatory message to a classmate who missed the discussion. Summarise the important distinction in the background, explain the updated arrangement and its reason, and ask one relevant follow-up question. Use your own wording; do not copy the whole background.",
+      "prompt": "Topic: Fact-checking.\nBackground: A verification step takes students from a viral caption to a primary source. A reverse image search can help locate original context, but a match alone does not prove every detail of a caption. The class labels an unsupported claim as unverified until enough relevant evidence is found.\nUpdated arrangement: labelling the caption as unverified. Reason: the image date does not establish where the event occurred.\nWrite an explanatory message to a classmate who missed the discussion. Summarise the important distinction in the background, explain the updated arrangement and its reason, and ask one relevant follow-up question. Use your own wording; do not copy the whole background.",
       "time_minutes": 12,
       "min_words": 80,
       "tips_vi": "Viết tin nhắn giải thích 80–120 từ, không theo format một đề thi chính thức. Dùng ít nhất hai cụm từ đúng ngữ cảnh; tự kiểm tra ý nào là dữ kiện và ý nào là đề xuất.",
@@ -44926,7 +44926,7 @@
       "samples": [
         {
           "score": "Mẫu học nền tảng",
-          "text": "Hi Alex,\n\nHere is a summary of our discussion about fact checking. An image match does not automatically verify all caption details. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is labelling the caption as unverified, because the image date does not establish where the event occurred. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
+          "text": "Hi Alex,\n\nHere is a summary of our discussion about fact-checking. An image match does not automatically verify all caption details. This is an important distinction to keep in mind when explaining the example to someone else. It would be misleading to leave out the relevant condition or describe an uncertain outcome as guaranteed.\n\nThe updated arrangement is labelling the caption as unverified, because the image date does not establish where the event occurred. Please use the revised information rather than the earlier plan. Could you confirm that the written summary includes the change and let me know if any detail still needs clarification?\n\nThanks,\nSam",
           "comment_vi": "Một cách diễn đạt tham khảo: nêu ý có căn cứ, giải thích thay đổi và hỏi xác nhận. Không có một đáp án duy nhất; đối chiếu lại nội dung và dùng lời của bạn."
         }
       ],
@@ -44941,9 +44941,9 @@
       "level": 2,
       "title": "Kiểm chứng thông tin · Nói",
       "topic": "media.fact-checking",
-      "prompt": "Topic: Fact checking.\nBackground: A verification step takes students from a viral caption to a primary source. A reverse image search can help locate original context, but a match alone does not prove every detail of a caption. The class labels an unsupported claim as unverified until enough relevant evidence is found.\nUpdated arrangement: labelling the caption as unverified. Reason: the image date does not establish where the event occurred.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
+      "prompt": "Topic: Fact-checking.\nBackground: A verification step takes students from a viral caption to a primary source. A reverse image search can help locate original context, but a match alone does not prove every detail of a caption. The class labels an unsupported claim as unverified until enough relevant evidence is found.\nUpdated arrangement: labelling the caption as unverified. Reason: the image date does not establish where the event occurred.\nExplain the situation to a partner. State one supported point, describe what changed and why, then suggest one question to clarify before acting.",
       "questions": [
-        "What distinction matters in this example of fact checking?",
+        "What distinction matters in this example of fact-checking?",
         "What is the updated arrangement, and why did it change?",
         "What would you check next, and why?"
       ],

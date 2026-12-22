@@ -9,6 +9,10 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/003_study.sql"),
     include_str!("../migrations/004_courses.sql"),
     include_str!("../migrations/005_grammar.sql"),
+    include_str!("../migrations/006_model_views.sql"),
+    include_str!("../migrations/007_youtube.sql"),
+    include_str!("../migrations/008_youtube_write.sql"),
+    include_str!("../migrations/009_study_time.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.
@@ -43,6 +47,10 @@ impl Db {
         }
         // No request survives process startup. Keep consumed quota, release interrupted jobs.
         conn.execute("UPDATE submissions SET ai_pending=0 WHERE ai_pending=1", [])?;
+        conn.execute(
+            "UPDATE youtube_attempts SET ai_pending=0 WHERE ai_pending=1",
+            [],
+        )?;
         Ok(Db(Arc::new(Mutex::new(conn))))
     }
 

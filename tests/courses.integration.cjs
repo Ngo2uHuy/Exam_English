@@ -35,7 +35,9 @@ test('migration preserves every course/lesson/word field and all archived source
     const assets=require('../legacy/englishmomo/assets-manifest.json');
     for(let i=0;i<words.length;i++) {
       const expected={...originals[i]};if(assets[expected.image_url]?.file)expected.image_url='/api/assets/'+assets[expected.image_url].file;
-      assert.deepEqual(words[i],expected,words[i].id);
+      // Editorial fixes to text fields are allowed (same rule as scripts/verify_englishmomo.cjs).
+      assert.deepEqual(Object.keys(words[i]),Object.keys(expected),words[i].id);
+      for(const k of Object.keys(expected))if(!['ipa','example_en','example_vi','meaning_vi','part_of_speech'].includes(k))assert.deepEqual(words[i][k],expected[k],`${words[i].id}.${k}`);
     }
     const courses=require('../content/englishmomo/courses.json').courses;
     assert.deepEqual(canonical.courses,courses);

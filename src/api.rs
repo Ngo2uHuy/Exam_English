@@ -32,9 +32,11 @@ pub struct AppState {
     pub db: Db,
     pub library: Arc<Library>,
     pub config: Config,
+    pub youtube: reqwest::Client,
     pub dummy_hash: Arc<String>,
     pub auth_slots: Arc<tokio::sync::Semaphore>,
     pub auth_attempts: Arc<Mutex<HashMap<IpAddr, (Instant, u32)>>>,
+    pub timer_seen: Arc<Mutex<HashMap<i64, Instant>>>,
 }
 
 impl AppState {
@@ -46,9 +48,11 @@ impl AppState {
             db,
             library,
             config,
+            youtube: crate::youtube::client()?,
             dummy_hash: Arc::new(dummy_hash),
             auth_slots: Arc::new(tokio::sync::Semaphore::new(4)),
             auth_attempts: Arc::new(Mutex::new(HashMap::new())),
+            timer_seen: Arc::new(Mutex::new(HashMap::new())),
         })
     }
 }
@@ -145,6 +149,8 @@ pub fn router(state: AppState) -> Router {
         .merge(crate::production::routes())
         .merge(crate::tests_api::routes())
         .merge(crate::ai::routes())
+        .merge(crate::youtube::routes())
+        .merge(crate::timer::routes())
         .fallback(|| async { ApiError::not_found() })
         .layer(DefaultBodyLimit::max(64 * 1024))
         .layer(middleware::from_fn(security))
@@ -216,7 +222,10 @@ async fn security(request: Request, next: Next) -> Response {
     }
     let mut response = next.run(request).await;
     let headers = response.headers_mut();
-    headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    // Keep a handler's own policy (assets are cacheable); everything else must not be stored.
+    headers
+        .entry(header::CACHE_CONTROL)
+        .or_insert(HeaderValue::from_static("no-store"));
     headers.insert(
         header::X_CONTENT_TYPE_OPTIONS,
         HeaderValue::from_static("nosniff"),
@@ -225,7 +234,7 @@ async fn security(request: Request, next: Next) -> Response {
         header::REFERRER_POLICY,
         HeaderValue::from_static("same-origin"),
     );
-    headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
+    headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://i.ytimg.com; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
     response
 }
 
@@ -394,11 +403,15 @@ async fn practice_start(
             },
         )
         .collect();
+    let conn = state.db.conn();
     if let Some(item) = exact {
+        crate::tests_api::ensure_unlocked(&conn, user_id, &item.id)?;
         candidates = vec![item];
+    } else {
+        let locked = crate::tests_api::locked_items(&conn, user_id)?;
+        candidates.retain(|item| !locked.contains(&item.id));
     }
     candidates.shuffle(&mut rand::rng());
-    let conn = state.db.conn();
     let mut statement =
         conn.prepare("SELECT item_id,MAX(id) FROM answers WHERE user_id=?1 GROUP BY item_id")?;
     let seen: HashMap<String, i64> = statement
@@ -484,6 +497,9 @@ async fn practice_get(
         .first()
         .and_then(|id| state.library.item(id))
         .ok_or_else(ApiError::not_found)?;
+    if score.is_none() {
+        crate::tests_api::ensure_unlocked(&state.db.conn(), user_id, &item.id)?;
+    }
     Ok(Json(
         json!({"attempt_id":id,"item":content::item_public(item),"result":score.map(|s| serde_json::from_str::<Value>(&s)).transpose()?}),
     ))
@@ -517,6 +533,7 @@ async fn practice_submit(
         .first()
         .and_then(|id| state.library.item(id))
         .ok_or_else(ApiError::not_found)?;
+    crate::tests_api::ensure_unlocked(&tx, user_id, &item.id)?;
     if input
         .answers
         .keys()

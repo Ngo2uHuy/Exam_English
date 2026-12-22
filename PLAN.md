@@ -57,7 +57,7 @@ Yêu cầu bổ sung của người dùng ngày 2026-12-22: mở rộng thành *
 | # | Lĩnh vực | 5 chủ đề con |
 |---|---|---|
 | 1 | Gia đình và các mối quan hệ | Thành viên gia đình; Bạn bè; Chăm sóc trẻ em; Quan hệ giữa các thế hệ; Hỗ trợ người thân |
-| 2 | Thói quen và đời sống cá nhân | Lịch sinh hoạt; Việc nhà; Quản lý thời gian; Chi tiêu cá nhân; Cân bằng cuộc sống |
+| 2 | Thói quen và đời sống cá nhân | Lịch sinh hoạt; Việc nhà; Quản lý thời gian; Chi tiêu cá nhân; Cân bằng công việc và cuộc sống |
 | 3 | Ăn uống và dinh dưỡng | Mua thực phẩm; Nấu ăn; Ăn tại nhà hàng; Chế độ ăn; An toàn thực phẩm |
 | 4 | Nhà ở và đô thị | Thuê nhà; Mua và chuyển nhà; Tiện ích sinh hoạt; Khu dân cư; Không gian sống xanh |
 | 5 | Mua sắm và dịch vụ | Cửa hàng bán lẻ; Mua sắm trực tuyến; Đổi trả và bảo hành; Chăm sóc khách hàng; Thanh toán và ưu đãi |

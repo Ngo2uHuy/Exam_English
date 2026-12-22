@@ -1019,7 +1019,7 @@
     {
      "id": "q1",
      "type": "mcq",
-     "prompt": "Once the order ------ , you will receive a confirmation e-mail.",
+     "prompt": "Once the order ------, you will receive a confirmation e-mail.",
      "options": [
       "places",
       "is placed",
@@ -1030,7 +1030,7 @@
      "answer": "B",
      "word_limit": null,
      "explanation_vi": "Đáp án B (is placed). Trong mệnh đề thời gian (Once…) tương lai dùng hiện tại đơn; chủ ngữ 'the order' là vật nên cần bị động: is placed. 'places' sai thể, 'will place' không dùng trong mệnh đề thời gian, 'placing' thiếu trợ động từ.",
-     "evidence": "Once the order ------ , you will receive a confirmation e-mail.",
+     "evidence": "Once the order ------, you will receive a confirmation e-mail.",
      "skill_tag": "grammar_tense",
      "trap_vi": "Thấy 'will receive' mà chọn 'will place' ở vế trước là lỗi phổ biến."
     }

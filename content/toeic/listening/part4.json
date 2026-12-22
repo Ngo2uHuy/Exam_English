@@ -516,7 +516,7 @@
         {
           "speaker": "Announcer",
           "voice": "en-GB",
-          "text": "Passengers waiting for the 6:20 service to Eastport, please note that the train will now leave from platform four at 6:45. A signaling problem near Ashfield has delayed its arrival here. The 6:30 local service to Brookdale is unaffected and will still depart from platform two. Travelers going only as far as Ashfield may use that local service with their existing tickets. However, passengers continuing to Eastport should remain on platform four; changing trains would make their journey longer. Refreshments are available from the kiosk opposite the ticket office."
+          "text": "Passengers waiting for the six twenty service to Eastport, please note that the train will now leave from platform four at six forty-five. A signaling problem near Ashfield has delayed its arrival here. The six thirty local service to Brookdale is unaffected and will still depart from platform two. Travelers going only as far as Ashfield may use that local service with their existing tickets. However, passengers continuing to Eastport should remain on platform four; changing trains would make their journey longer. Refreshments are available from the kiosk opposite the ticket office."
         }
       ],
       "questions": [
@@ -546,8 +546,8 @@
             "Platform four"
           ],
           "answer": "D",
-          "explanation_vi": "Đáp án D. Bằng chứng: “leave from platform four at 6:45”. A sai: không phải sân ga một B sai: sân ga hai dành cho tàu Brookdale C sai: không phải sân ga ba",
-          "evidence": "leave from platform four at 6:45",
+          "explanation_vi": "Đáp án D. Bằng chứng: “leave from platform four at six forty-five”. A sai: không phải sân ga một B sai: sân ga hai dành cho tàu Brookdale C sai: không phải sân ga ba",
+          "evidence": "leave from platform four at six forty-five",
           "skill_tag": "detail"
         },
         {

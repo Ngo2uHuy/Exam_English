@@ -49,10 +49,14 @@ async fn task(
 
 async fn model(
     State(s): State<AppState>,
-    _: CurrentUser,
+    CurrentUser(u): CurrentUser,
     Path(id): Path<String>,
 ) -> Result<Json<Value>, ApiError> {
     let task = s.library.task(&id).ok_or_else(ApiError::not_found)?;
+    s.db.conn().execute(
+        "INSERT OR IGNORE INTO model_views(user_id,task_id) VALUES(?1,?2)",
+        params![u, task.id],
+    )?;
     Ok(Json(
         json!({"samples":task.samples,"note_vi":"Chế độ học theo mẫu; không dùng làm chẩn đoán đầu vào."}),
     ))
@@ -127,14 +131,33 @@ fn keyword_present(words: &[String], keyword: &str) -> bool {
         })
 }
 
+// Whole-word matches only: "a information" must not fire inside "media information".
+fn pattern_starts<'a>(lower: &'a str, original: &'a str) -> impl Iterator<Item = usize> + 'a {
+    let word_end = original.ends_with(char::is_alphanumeric);
+    lower
+        .match_indices(original)
+        .map(|(start, _)| start)
+        .filter(move |&start| {
+            !lower[..start]
+                .chars()
+                .next_back()
+                .is_some_and(char::is_alphanumeric)
+                && !(word_end
+                    && lower[start + original.len()..]
+                        .chars()
+                        .next()
+                        .is_some_and(char::is_alphanumeric))
+        })
+}
+
 fn replace_english_pattern(text: &str, original: &str, replacement: &str) -> String {
     // ASCII case folding preserves byte offsets even when the surrounding text is Unicode.
     let lower = text.to_ascii_lowercase();
     let mut result = String::with_capacity(text.len());
     let mut end = 0;
-    for (start, matched) in lower.match_indices(original) {
+    for start in pattern_starts(&lower, original) {
         result.push_str(&text[end..start]);
-        let source = &text[start..start + matched.len()];
+        let source = &text[start..start + original.len()];
         let letters: Vec<_> = source.chars().filter(char::is_ascii_alphabetic).collect();
         if !letters.is_empty() && letters.iter().all(char::is_ascii_uppercase) {
             result.push_str(&replacement.to_ascii_uppercase());
@@ -151,7 +174,7 @@ fn replace_english_pattern(text: &str, original: &str, replacement: &str) -> Str
         } else {
             result.push_str(replacement);
         }
-        end = start + matched.len();
+        end = start + original.len();
     }
     result.push_str(&text[end..]);
     result
@@ -295,7 +318,7 @@ pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library)
     ];
     let mut errors = vec![];
     for (category, original, correction, explanation) in patterns {
-        let occurrences = lower.matches(original).count();
+        let occurrences = pattern_starts(&lower, original).count();
         if occurrences > 0 {
             errors.push(json!({"category":category,"original":original,"correction":correction,"explanation_vi":explanation,"count":occurrences}));
         }
@@ -474,6 +497,21 @@ async fn submit(
             "Bài nền tảng/phát âm chung không dùng làm chẩn đoán kỳ thi",
         ));
     }
+    if i.diagnostic
+        && i.parent_id.is_none()
+        && tx
+            .query_row(
+                "SELECT 1 FROM model_views WHERE user_id=?1 AND task_id=?2",
+                params![u, task.id],
+                |_| Ok(()),
+            )
+            .optional()?
+            .is_some()
+    {
+        return Err(ApiError::bad_request(
+            "Bạn đã xem bài mẫu của đề này; chọn đề khác để chẩn đoán",
+        ));
+    }
     if profile.is_none() || (!shared && profile.as_deref() != Some(task.exam.as_str())) {
         return Err(ApiError::bad_request("Lưu hồ sơ đúng kỳ thi trước khi nộp"));
     }
@@ -546,6 +584,11 @@ async fn submit(
         update_diagnostic(&tx, u)?;
     }
     tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),i.duration_sec.unwrap_or(60).min(7200)])?;
+    // The response below shows the samples, so later diagnostics on this task are no longer blind.
+    tx.execute(
+        "INSERT OR IGNORE INTO model_views(user_id,task_id) VALUES(?1,?2)",
+        params![u, task.id],
+    )?;
     tx.commit()?;
     result["id"] = json!(id);
     result["task"] = content::task_public(task);
@@ -735,5 +778,10 @@ mod tests {
         );
         let result = grade(task, "INFORMATIONS", 60, &library);
         assert_eq!(result["heuristic"]["corrected_text"], "INFORMATION");
+        let text =
+            "Social media information spreads fast; the go ahead came and people issued rules.";
+        let result = grade(task, text, 60, &library);
+        assert_eq!(result["heuristic"]["corrected_text"], text);
+        assert_eq!(result["heuristic"]["errors"], json!([]));
     }
 }

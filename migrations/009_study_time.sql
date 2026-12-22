@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS study_time (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  day TEXT NOT NULL,
+  seconds INTEGER NOT NULL DEFAULT 0 CHECK(seconds >= 0),
+  PRIMARY KEY(user_id, day)
+);

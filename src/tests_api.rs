@@ -183,6 +183,14 @@ fn select_items<'a>(s: &'a AppState, i: &Start) -> Result<Vec<&'a Item>, ApiErro
         Ok(result)
     }
 }
+// Official paper order (Listening before Reading, TOEIC Part 7 single before multi);
+// sorting section codes alphabetically would put IELTS passages before sections.
+fn exam_order(it: &Item) -> usize {
+    content::SECTIONS
+        .iter()
+        .position(|x| x.exam == it.exam && x.skill == it.skill && x.code == it.section)
+        .unwrap_or(usize::MAX)
+}
 fn public_item(item: &Item, reveal: bool) -> Value {
     let mut v = content::item_public(item);
     if !reveal {
@@ -221,7 +229,7 @@ async fn start(
         return Err(ApiError::bad_request("Lưu hồ sơ đúng kỳ thi trước"));
     }
     let mut items = select_items(&s, &i)?;
-    items.sort_by_key(|it| it.section.clone());
+    items.sort_by_key(|it| exam_order(it));
     let duration = match (i.exam, i.skill, i.mode.as_str()) {
         (_, Skill::General, "diagnostic") => 1800,
         (_, Skill::General, "mini") => 2400,
@@ -247,6 +255,28 @@ async fn start(
         c.last_insert_rowid()
     };
     view(&s, u, id)
+}
+/// Items in a test the learner is still sitting. Practice, study, dictation and the error
+/// notebook would otherwise reveal their transcripts and answers mid-test.
+pub fn locked_items(
+    c: &rusqlite::Connection,
+    u: i64,
+) -> Result<std::collections::HashSet<String>, ApiError> {
+    let mut stmt = c.prepare("SELECT items_json FROM attempts WHERE user_id=?1 AND kind IN ('mock_mini','mock_full','diagnostic') AND score_json IS NULL AND deadline>unixepoch('now')")?;
+    let mut locked = std::collections::HashSet::new();
+    for ids in stmt.query_map([u], |r| r.get::<_, String>(0))? {
+        locked.extend(serde_json::from_str::<Vec<String>>(&ids?)?);
+    }
+    Ok(locked)
+}
+pub fn ensure_unlocked(c: &rusqlite::Connection, u: i64, item_id: &str) -> Result<(), ApiError> {
+    if locked_items(c, u)?.contains(item_id) {
+        return Err(ApiError(
+            StatusCode::CONFLICT,
+            "Bài này đang nằm trong đề thi chưa nộp; nộp đề trước rồi luyện lại.".into(),
+        ));
+    }
+    Ok(())
 }
 struct Record {
     ids: Vec<String>,
@@ -535,6 +565,27 @@ fn finish(
 mod tests {
     use super::*;
     #[test]
+    fn only_unsubmitted_running_tests_lock_items() {
+        let db = crate::db::Db::open_in_memory().unwrap();
+        let c = db.conn();
+        c.execute(
+            "INSERT INTO users(username,display_name,password_hash) VALUES('u','u','x')",
+            [],
+        )
+        .unwrap();
+        let add = |items: &str, deadline: &str, score: Option<&str>| {
+            c.execute(&format!("INSERT INTO attempts(user_id,kind,exam,skill,items_json,deadline,score_json) VALUES(1,'mock_mini','toeic','listening',?1,{deadline},?2)"),params![items,score]).unwrap();
+        };
+        add(r#"["running"]"#, "unixepoch('now')+600", None);
+        add(r#"["submitted"]"#, "unixepoch('now')+600", Some("{}"));
+        add(r#"["expired"]"#, "unixepoch('now')-1", None);
+        let locked = locked_items(&c, 1).unwrap();
+        assert_eq!(locked.into_iter().collect::<Vec<_>>(), ["running"]);
+        assert!(ensure_unlocked(&c, 1, "running").is_err());
+        assert!(ensure_unlocked(&c, 1, "submitted").is_ok());
+        assert!(locked_items(&c, 2).unwrap().is_empty());
+    }
+    #[test]
     fn exact_selection_never_truncates_items() {
         let (lib, _) = content::Library::load(
             &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/library"),
@@ -551,6 +602,32 @@ mod tests {
                 it.questions.len()
             );
         }
+    }
+    #[test]
+    fn items_follow_official_paper_order() {
+        let item = |exam: &str, skill: &str, section: &str| -> Item {
+            serde_json::from_value(json!({"id":section,"exam":exam,"skill":skill,"section":section,"level":1,"title":"t","questions":[]})).unwrap()
+        };
+        let mut ielts = [
+            item("ielts", "reading", "passage1"),
+            item("ielts", "listening", "section2"),
+            item("ielts", "listening", "section1"),
+        ];
+        ielts.sort_by_key(exam_order);
+        assert_eq!(
+            ielts.map(|i| i.section),
+            ["section1", "section2", "passage1"]
+        );
+        let mut toeic = [
+            item("toeic", "reading", "part7_multi"),
+            item("toeic", "reading", "part7_single"),
+            item("toeic", "listening", "part4"),
+        ];
+        toeic.sort_by_key(exam_order);
+        assert_eq!(
+            toeic.map(|i| i.section),
+            ["part4", "part7_single", "part7_multi"]
+        );
     }
     #[test]
     fn combined_full_section_boundaries_survive_reload() {

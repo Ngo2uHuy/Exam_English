@@ -395,8 +395,8 @@
     {
       "id": "daily-life.work-life-balance",
       "domain_id": "daily-life",
-      "title_vi": "Cân bằng cuộc sống",
-      "title_en": "Work life balance",
+      "title_vi": "Cân bằng công việc và cuộc sống",
+      "title_en": "Work-life balance",
       "keywords": [
         "working hours",
         "giờ làm việc",
@@ -2420,7 +2420,7 @@
       "id": "media.fact-checking",
       "domain_id": "media",
       "title_vi": "Kiểm chứng thông tin",
-      "title_en": "Fact checking",
+      "title_en": "Fact-checking",
       "keywords": [
         "primary source",
         "nguồn sơ cấp",

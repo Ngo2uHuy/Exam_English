@@ -45,7 +45,7 @@ pub struct Correction {
     pub corrected: String,
     pub explanation_vi: String,
 }
-fn effort() -> Result<BetaEffortLevel, ApiError> {
+pub(crate) fn effort() -> Result<BetaEffortLevel, ApiError> {
     match std::env::var("AI_EFFORT")
         .unwrap_or_else(|_| "medium".into())
         .as_str()
@@ -96,6 +96,16 @@ fn reserve(s: &AppState, u: i64, id: i64) -> Result<Option<Value>, ApiError> {
             "Bài đang được chấm AI".into(),
         ));
     }
+    take_quota(&tx, s, u)?;
+    tx.execute(
+        "UPDATE submissions SET ai_pending=1 WHERE id=?1 AND user_id=?2",
+        params![id, u],
+    )?;
+    tx.commit()?;
+    Ok(None)
+}
+/// One reserved slot per AI call, shared by every feature that spends the daily quota.
+pub(crate) fn take_quota(tx: &rusqlite::Transaction, s: &AppState, u: i64) -> Result<(), ApiError> {
     let day = db::today();
     tx.execute(
         "INSERT OR IGNORE INTO ai_usage(user_id,day,count) VALUES(?1,?2,0)",
@@ -111,12 +121,7 @@ fn reserve(s: &AppState, u: i64, id: i64) -> Result<Option<Value>, ApiError> {
             "Đã hết lượt AI hôm nay".into(),
         ));
     }
-    tx.execute(
-        "UPDATE submissions SET ai_pending=1 WHERE id=?1 AND user_id=?2",
-        params![id, u],
-    )?;
-    tx.commit()?;
-    Ok(None)
+    Ok(())
 }
 struct Pending {
     db: db::Db,
@@ -167,13 +172,43 @@ Mỗi tiêu chí có lý do ngắn tiếng Việt; tối đa 3 nhóm lỗi có b
     MessageCreateParams::new(
         model.to_string(),
         [BetaMessageParam::user(input.to_string())],
-        4096,
+        // Opus 5.5 always thinks and thinking counts toward this cap; 4096 cut off long essays.
+        16000,
     )
     .system(vec![
         BetaTextBlockParam::new(system).cache_control(BetaCacheControlEphemeral::new()),
     ])
     .output_config(BetaOutputConfig::new().effort(effort))
+    // Setting `fallbacks` does not add its beta header; without it the request is rejected.
+    .add_beta("server-side-fallback-2026-07-01")
     .fallbacks(BetaFallbacksParam::Default)
+}
+/// Calls Claude with a timeout and returns only a completed, well-formed structured result.
+pub(crate) async fn parse_reply<T: serde::de::DeserializeOwned + schemars::JsonSchema>(
+    client: &Client,
+    params: MessageCreateParams,
+    what: &str,
+    id: i64,
+) -> Result<T, ApiError> {
+    let reply=tokio::time::timeout(std::time::Duration::from_secs(120),client.beta().messages().parse::<T>(params)).await.map_err(|_|{tracing::warn!("AI grading timed out ({what} {id})");ApiError(StatusCode::GATEWAY_TIMEOUT,"AI quá thời gian; lượt đã được giữ để kiểm soát chi phí. Kết quả offline vẫn có.".into())})?.map_err(|e|{tracing::warn!("AI grading request failed ({what} {id}): {e}");ApiError(StatusCode::BAD_GATEWAY,"Dịch vụ AI chưa trả kết quả; dùng kết quả offline. Lượt đã được tính để tránh vượt chi phí.".into())})?;
+    if reply.message.stop_reason.as_ref().map(AsRef::<str>::as_ref) != Some("end_turn") {
+        tracing::warn!(
+            "AI grading stopped early ({what} {id}): {:?}",
+            reply.message.stop_reason
+        );
+        return Err(ApiError(
+            StatusCode::BAD_GATEWAY,
+            "AI từ chối hoặc chưa hoàn thành; không đọc kết quả thiếu, dùng chấm offline.".into(),
+        ));
+    }
+    reply.parsed_output.map_err(|_| {
+        // The raw output may echo the learner's text; log only that parsing failed.
+        tracing::warn!("AI grading returned an unparseable result ({what} {id})");
+        ApiError(
+            StatusCode::BAD_GATEWAY,
+            "AI trả dữ liệu không đúng cấu trúc; dùng chấm offline.".into(),
+        )
+    })
 }
 async fn grade(
     State(s): State<AppState>,
@@ -206,19 +241,7 @@ async fn grade(
     };
     let input = json!({"task":submission["task"],"learner_text":submission["text"],"metrics":submission["metrics"]});
     let params = grading_params(&s.config.ai_model, input, effort);
-    let reply=tokio::time::timeout(std::time::Duration::from_secs(120),client.beta().messages().parse::<GradeResult>(params)).await.map_err(|_|ApiError(StatusCode::GATEWAY_TIMEOUT,"AI quá thời gian; lượt đã được giữ để kiểm soát chi phí. Kết quả offline vẫn có.".into()))?.map_err(|_|ApiError(StatusCode::BAD_GATEWAY,"Dịch vụ AI chưa trả kết quả; dùng kết quả offline. Lượt đã được tính để tránh vượt chi phí.".into()))?;
-    if reply.message.stop_reason.as_ref().map(AsRef::<str>::as_ref) != Some("end_turn") {
-        return Err(ApiError(
-            StatusCode::BAD_GATEWAY,
-            "AI từ chối hoặc chưa hoàn thành; không đọc kết quả thiếu, dùng chấm offline.".into(),
-        ));
-    }
-    let result = reply.parsed_output.map_err(|_| {
-        ApiError(
-            StatusCode::BAD_GATEWAY,
-            "AI trả dữ liệu không đúng cấu trúc; dùng chấm offline.".into(),
-        )
-    })?;
+    let result = parse_reply::<GradeResult>(&client, params, "submission", id).await?;
     validate_result(&result)?;
     let value = json!({"estimated":true,"model":s.config.ai_model,"grade":result});
     s.db.conn().execute(
@@ -285,6 +308,11 @@ mod tests {
         let sent = mock.requests()[0].json();
         assert_eq!(sent["output_config"]["effort"], "medium");
         assert_eq!(sent["fallbacks"], "default");
+        assert!(
+            mock.requests()[0]
+                .header("anthropic-beta")
+                .is_some_and(|h| h.contains("server-side-fallback-2026-07-01"))
+        );
         assert_eq!(sent["system"][0]["cache_control"]["type"], "ephemeral");
         let rubric = sent["system"][0]["text"].as_str().unwrap();
         for band in 4..=9 {

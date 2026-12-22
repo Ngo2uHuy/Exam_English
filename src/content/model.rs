@@ -245,7 +245,10 @@ impl Question {
 
 /// Case-insensitive, whitespace-collapsed, outer punctuation stripped.
 pub fn normalize_answer(s: &str) -> String {
+    // Phone/OS keyboards often type curly quotes; keys are authored with ASCII ones.
     let collapsed = s
+        .replace(['\u{2018}', '\u{2019}'], "'")
+        .replace(['\u{201c}', '\u{201d}'], "\"")
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")

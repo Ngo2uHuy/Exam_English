@@ -65,7 +65,7 @@ Giới hạn: ví dụ tiếng Việt trong gói mới chú giải nghĩa của 
 | daily-life.household-chores | Việc nhà | 15 | 2 | 2 | 0 | Có |
 | daily-life.time-management | Quản lý thời gian | 15 | 2 | 2 | 0 | Có |
 | daily-life.personal-budgets | Chi tiêu cá nhân | 15 | 2 | 2 | 0 | Có |
-| daily-life.work-life-balance | Cân bằng cuộc sống | 15 | 2 | 2 | 0 | Có |
+| daily-life.work-life-balance | Cân bằng công việc và cuộc sống | 15 | 2 | 2 | 0 | Có |
 | food.grocery-shopping | Mua thực phẩm | 15 | 2 | 2 | 0 | Có |
 | food.cooking | Nấu ăn | 15 | 2 | 2 | 1 | Có |
 | food.eating-out | Ăn tại nhà hàng | 15 | 2 | 2 | 0 | Có |

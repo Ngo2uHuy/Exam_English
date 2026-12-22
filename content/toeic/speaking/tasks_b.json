@@ -15,7 +15,7 @@
         "What change would make your journey easier?"
       ],
       "prep_seconds": 0,
-      "response_seconds": 45,
+      "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; nêu phương tiện cụ thể; đưa lợi ích gắn với trải nghiệm; đề xuất cải thiện khả thi.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
       "useful_language": [
@@ -46,7 +46,7 @@
         "Would you prefer a company cafeteria? Why or why not?"
       ],
       "prep_seconds": 0,
-      "response_seconds": 45,
+      "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; trả lời tần suất có số; nêu hai tiêu chí; nêu quan điểm và lý do.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
       "useful_language": [
@@ -77,7 +77,7 @@
         "Would you recommend online lessons for this skill? Why?"
       ],
       "prep_seconds": 0,
-      "response_seconds": 45,
+      "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; đặt tên kỹ năng; nêu nguồn học; lý do cụ thể cho khuyến nghị.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
       "useful_language": [
@@ -108,7 +108,7 @@
         "Is it better to give a practical gift or an experience? Why?"
       ],
       "prep_seconds": 0,
-      "response_seconds": 45,
+      "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; xác định địa điểm; mô tả quá trình chọn; so sánh và giới hạn quan điểm.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
       "useful_language": [
@@ -139,7 +139,7 @@
         "What could encourage more people in your community to exercise?"
       ],
       "prep_seconds": 0,
-      "response_seconds": 45,
+      "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; chọn hoạt động cụ thể; nêu thời điểm; giải pháp có liên hệ địa phương.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
       "useful_language": [
@@ -170,7 +170,7 @@
         "Which new service should your library offer? Why?"
       ],
       "prep_seconds": 0,
-      "response_seconds": 45,
+      "response_seconds": 60,
       "tips_vi": "Trả lời trực tiếp; nói tần suất tự nhiên; nêu hai công dụng; đề xuất dịch vụ và đối tượng hưởng lợi.",
       "outline_vi": "Mỗi câu: trả lời ngắn → lý do → một chi tiết thực tế.",
       "useful_language": [
@@ -202,7 +202,7 @@
         "Where is the afternoon conflict-resolution session?"
       ],
       "prep_seconds": 45,
-      "response_seconds": 45,
+      "response_seconds": 60,
       "tips_vi": "Đọc bảng theo hàng và cột; 9:00 is registration, not the first lesson; Mr. Romero is linked to Room B; afternoon session differs from Room B.",
       "outline_vi": "Nêu đáp án trước, rồi thêm thời gian/địa điểm hoặc điều kiện liên quan.",
       "useful_language": [
@@ -234,7 +234,7 @@
         "If I reach Central at 9:12, which airport departure can I catch?"
       ],
       "prep_seconds": 45,
-      "response_seconds": 45,
+      "response_seconds": 60,
       "tips_vi": "Đọc bảng theo hàng và cột; distinguish 8:10 from 8:40; Platform 3 is Oakfield service; allow thirteen minutes for transfer.",
       "outline_vi": "Nêu đáp án trước, rồi thêm thời gian/địa điểm hoặc điều kiện liên quan.",
       "useful_language": [
@@ -266,7 +266,7 @@
         "Where could eight people meet at noon with a projector?"
       ],
       "prep_seconds": 45,
-      "response_seconds": 45,
+      "response_seconds": 60,
       "tips_vi": "Đọc bảng theo hàng và cột; Cedar is booked until noon; video equipment is not the projector; check both capacity and free period.",
       "outline_vi": "Nêu đáp án trước, rồi thêm thời gian/địa điểm hoặc điều kiện liên quan.",
       "useful_language": [
@@ -298,7 +298,7 @@
         "When must I register for Saturday family swim?"
       ],
       "prep_seconds": 45,
-      "response_seconds": 45,
+      "response_seconds": 60,
       "tips_vi": "Đọc bảng theo hàng và cột; Wednesday is yoga, not cycling; $14 is the family-swim pair price; Friday is the day before Saturday.",
       "outline_vi": "Nêu đáp án trước, rồi thêm thời gian/địa điểm hoặc điều kiện liên quan.",
       "useful_language": [
@@ -330,7 +330,7 @@
         "When must a Saturday delivery be booked?"
       ],
       "prep_seconds": 45,
-      "response_seconds": 45,
+      "response_seconds": 60,
       "tips_vi": "Đọc bảng theo hàng và cột; $6 surcharge applies only over 10 kg; 11:00 is order cut-off, 6:00 is arrival; Thursday deadline differs from Saturday service day.",
       "outline_vi": "Nêu đáp án trước, rồi thêm thời gian/địa điểm hoặc điều kiện liên quan.",
       "useful_language": [

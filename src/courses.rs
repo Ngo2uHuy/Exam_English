@@ -291,7 +291,7 @@ async fn notebook(
     Query(q): Query<Search>,
 ) -> Result<Json<Value>, ApiError> {
     let cards = cards(&s.db.conn(), u)?;
-    let query = q.q.to_lowercase();
+    let query = crate::topics::fold_search(&q.q);
     let words: Vec<_> = s
         .library
         .course_words
@@ -300,8 +300,8 @@ async fn notebook(
             cards
                 .get(&w.id)
                 .is_some_and(|c| q.level.is_none_or(|l| level(c) == l))
-                && (w.term.to_lowercase().contains(&query)
-                    || w.meaning_vi.to_lowercase().contains(&query))
+                && (crate::topics::fold_search(&w.term).contains(&query)
+                    || crate::topics::fold_search(&w.meaning_vi).contains(&query))
         })
         .collect();
     Ok(Json(
@@ -543,6 +543,14 @@ async fn session(
         json!({"id":id,"mode":state.mode,"total":state.total,"completed":state.completed,"turn":state.turn,"question":question}),
     ))
 }
+// Mobile keyboards type curly apostrophes and doubled spaces; 75 terms contain "'".
+fn typed(s: &str) -> String {
+    s.replace(['\u{2018}', '\u{2019}'], "'")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase()
+}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Answer {
@@ -585,7 +593,7 @@ async fn answer(
     } else {
         &word.term
     };
-    let correct = input.answer.trim().to_lowercase() == expected.trim().to_lowercase();
+    let correct = typed(&input.answer) == typed(expected);
     let elapsed = (Utc::now().timestamp_millis() - q.shown_at).clamp(0, 600000);
     let rating = if !correct {
         1
@@ -695,6 +703,18 @@ mod tests {
         assert_eq!(restored.state, 2);
         assert_eq!(restored.reps, 4);
         assert_eq!(level(&forgotten), 1);
+    }
+    #[test]
+    fn typed_answers_accept_curly_apostrophes_and_spacing() {
+        assert_eq!(
+            typed(" Break  someone’s heart "),
+            typed("break someone's heart")
+        );
+        assert_ne!(typed("break someone heart"), typed("break someone's heart"));
+        assert!(
+            crate::topics::fold_search("Sức khỏe tốt")
+                .contains(&crate::topics::fold_search("suc khoe"))
+        );
     }
 }
 

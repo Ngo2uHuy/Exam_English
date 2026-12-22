@@ -697,6 +697,20 @@ async fn submissions_parent_ownership_samples_reflections_and_four_skill_diagnos
     );
     let revision = ok(req(&app, &c1, "POST", "/api/submissions", revised.clone()).await);
     assert!(!revision["comparison"].is_null());
+    // A learner who has seen the model answer can no longer use that task as a blind diagnostic.
+    ok(req(
+        &app,
+        &c2,
+        "GET",
+        &format!("/api/tasks/{}/model", task.id),
+        json!({}),
+    )
+    .await);
+    let mut seen = input.clone();
+    seen["task_id"] = json!(task.id);
+    let refused = req(&app, &c2, "POST", "/api/submissions", seen).await;
+    assert_eq!(refused.0, StatusCode::BAD_REQUEST);
+    assert!(refused.1["error"].as_str().unwrap().contains("bài mẫu"));
     let other = s
         .library
         .tasks

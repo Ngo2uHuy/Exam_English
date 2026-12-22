@@ -92,7 +92,7 @@ async fn add_card(
     CurrentUser(u): CurrentUser,
     Json(i): Json<AddCard>,
 ) -> Result<Json<Value>, ApiError> {
-    let w = s.library.word(&i.word);
+    let w = s.library.word(i.word.trim());
     let custom = if w.is_none() {
         let meaning = i.meaning_vi.as_deref().unwrap_or("").trim();
         if i.word.trim().is_empty()
@@ -171,7 +171,9 @@ async fn errors(
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
     let mut st=c.prepare("SELECT item_id,question_id,stage,due_at,wrong_count FROM error_log WHERE user_id=?1 AND resolved=0 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND (exam=(SELECT exam FROM profiles WHERE user_id=?1) OR exam='foundation')) ORDER BY due_at LIMIT 100")?;
-    let rows=st.query_map([u],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"question_id":r.get::<_,String>(1)?,"stage":r.get::<_,i64>(2)?,"due_at":r.get::<_,String>(3)?,"wrong_count":r.get::<_,i64>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
+    let mut rows=st.query_map([u],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"question_id":r.get::<_,String>(1)?,"stage":r.get::<_,i64>(2)?,"due_at":r.get::<_,String>(3)?,"wrong_count":r.get::<_,i64>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
+    let locked = crate::tests_api::locked_items(&c, u)?;
+    rows.retain(|v| !locked.contains(v["item_id"].as_str().unwrap_or("")));
     Ok(Json(
         json!({"errors":rows.into_iter().map(|mut v|{v["item"]=s.library.item(v["item_id"].as_str().unwrap_or("")).map(content::item_public).unwrap_or(Value::Null);v["due"]=json!(v["due_at"].as_str().unwrap_or("")<=db::today().as_str());v}).collect::<Vec<_>>()}),
     ))
@@ -198,6 +200,7 @@ async fn review_error(
         .find(|q| q.id == i.question_id)
         .ok_or_else(ApiError::not_found)?;
     let mut c = s.db.conn();
+    crate::tests_api::ensure_unlocked(&c, u, &item.id)?;
     let tx = c.transaction()?;
     let stage:Option<i64>=tx.query_row("SELECT stage FROM error_log WHERE user_id=?1 AND item_id=?2 AND question_id=?3 AND resolved=0 AND due_at<=?4",params![u,i.item_id,i.question_id,db::today()],|r|r.get(0)).optional()?;
     let stage =
@@ -304,8 +307,10 @@ async fn dictation(
     if tokens(&line.text).len() > 500 {
         return Err(ApiError::bad_request("Chọn đoạn ngắn hơn"));
     }
+    let c = s.db.conn();
+    crate::tests_api::ensure_unlocked(&c, u, &item.id)?;
     let result = word_diff(&line.text, &i.text);
-    s.db.conn().execute("INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json) VALUES(?1,?2,?3,?4,?5)",params![u,i.item_id,i.line_index as i64,i.text,result.to_string()])?;
+    c.execute("INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json) VALUES(?1,?2,?3,?4,?5)",params![u,i.item_id,i.line_index as i64,i.text,result.to_string()])?;
     Ok(Json(result))
 }
 #[derive(Deserialize)]
@@ -621,15 +626,17 @@ struct StudyQuery {
 }
 async fn study_materials(
     State(s): State<AppState>,
-    _: CurrentUser,
+    CurrentUser(u): CurrentUser,
     Query(q): Query<StudyQuery>,
-) -> Json<Value> {
+) -> Result<Json<Value>, ApiError> {
+    let locked = crate::tests_api::locked_items(&s.db.conn(), u)?;
     let mut items: Vec<_> = s
         .library
         .items
         .iter()
         .filter(|it| {
             !it.foundation
+                && !locked.contains(&it.id)
                 && (it.exam == q.exam || it.id.starts_with("extensive-"))
                 && it.skill == q.skill
                 && q.level.is_none_or(|level| it.level <= level)
@@ -637,7 +644,9 @@ async fn study_materials(
         })
         .collect();
     items.sort_by_key(|it| (!it.id.starts_with("extensive-"), it.level));
-    Json(json!({"items":items.into_iter().take(100).map(content::item_public).collect::<Vec<_>>()}))
+    Ok(Json(
+        json!({"items":items.into_iter().take(100).map(content::item_public).collect::<Vec<_>>()}),
+    ))
 }
 #[derive(Deserialize)]
 struct StudyStart {
@@ -658,6 +667,7 @@ async fn start_study(
         ));
     }
     let c = s.db.conn();
+    crate::tests_api::ensure_unlocked(&c, u, &item.id)?;
     let now = chrono::Utc::now().timestamp();
     c.execute(
         "INSERT INTO study_sessions(user_id,item_id,mode,started_at) VALUES(?1,?2,?3,?4)",

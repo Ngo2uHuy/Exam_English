@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const names=[
   ['family','Family and relationships','Family members;Friends;Childcare;Generations;Supporting relatives'],
-  ['daily-life','Daily life','Daily routines;Household chores;Time management;Personal budgets;Work life balance'],
+  ['daily-life','Daily life','Daily routines;Household chores;Time management;Personal budgets;Work-life balance'],
   ['food','Food and nutrition','Grocery shopping;Cooking;Eating out;Diets and nutrition;Food safety'],
   ['housing','Housing and cities','Renting a home;Buying and moving home;Household utilities;Neighbourhoods;Green living spaces'],
   ['shopping','Shopping and services','Retail stores;Online shopping;Returns and warranties;Customer service;Payments and offers'],
@@ -24,7 +24,7 @@ const names=[
   ['wellbeing','Psychology and wellbeing','Emotions;Stress;Motivation;Mental wellbeing habits;Finding support'],
   ['sports','Sport and exercise','Sports;Exercise and training;Competitions;Exercise safety;Physical recovery'],
   ['technology','Technology and software','Digital devices;Software development;Data;AI in everyday life;Digital safety'],
-  ['media','Journalism and digital media','News;Fact checking;Social media;Content creation;Online etiquette'],
+  ['media','Journalism and digital media','News;Fact-checking;Social media;Content creation;Online etiquette'],
   ['science','Natural sciences','Everyday physics;Basic chemistry;Biology;Earth science;Scientific thinking'],
   ['environment','Environment and climate','Pollution;Biodiversity;Climate change;Resource management;Recycling'],
   ['energy','Energy and sustainability','Renewable energy;Electricity use;Energy efficiency;Green buildings;Circular economy'],

@@ -9,7 +9,73 @@ let speechEpoch = 0;
 let speechConfig = null, speechController = null, speechAudio = null, speechCancel = null;
 let fieldId = 0;
 let experience = null, experienceUserId = null, speechRelease = null;
+const navGroups = [['Học hôm nay',[['dashboard','Tổng quan'],['profile','Mục tiêu của tôi']]],['Luyện Nghe - Đọc',[['practice','Luyện tập'],['study','Đọc/nghe mở rộng'],['topics','Chủ đề & lĩnh vực']]],['Viết - Nói',[['writing','Luyện Viết'],['speaking','Luyện Nói']]],['Thi thử',[['tests','Thi thử & chẩn đoán'],['errors','Sổ lỗi sai']]],['Từ vựng & Ngữ pháp',[['srs','Ôn flashcard'],['courses','Khóa từ vựng'],['vocab','Từ vựng'],['grammar','Game ngữ pháp']]],['YouTube',[['youtube','YouTube']]],['Tài liệu',[['lessons','Bài học'],['resources','Tài liệu web']]]];
 const skillNames = {listening:'Nghe',reading:'Đọc',writing:'Viết',speaking:'Nói',general:'Nghe + Đọc'};
+
+// Study stopwatch: counts only while the tab is visible and the learner is active; all spans use Date.now deltas.
+const studyTimer = (() => {
+  const IDLE_MS = 300000, BEAT_MS = 30000;
+  let running = false, paused = false, tick = null, beat = null, last = 0, activity = 0;
+  let session = 0, unsent = 0, base = 0, widget = null;
+  const listeners = new Set();
+  const seen = () => { activity = Date.now(); };
+  const playing = () => [...document.querySelectorAll('audio,video')].some(m => !m.paused && !m.ended) || !!window.speechSynthesis?.speaking || (page === 'youtube' && !!document.querySelector('.yt-player'));
+  const active = () => !paused && !document.hidden && (Date.now() - activity < IDLE_MS || playing());
+  const total = () => Math.floor((base * 1000 + unsent) / 1000);
+  function draw() {
+    if (widget) {
+      widget.querySelector('.study-session').textContent = `Phiên ${clock(Math.floor(session / 1000))}`;
+      widget.querySelector('.study-today').textContent = `Hôm nay ${Math.floor(total() / 60)} phút`;
+      widget.dataset.state = paused ? 'paused' : active() ? 'running' : 'idle';
+      const toggle = widget.querySelector('button');
+      if (toggle) toggle.textContent = paused ? 'Tiếp tục học' : 'Tạm dừng học';
+    }
+    for (const fn of listeners) fn(total());
+  }
+  function step() {
+    const now = Date.now(), delta = now - last; last = now;
+    // A sleeping laptop wakes with a huge delta; never count more than a few seconds per step.
+    if (active()) { const add = Math.min(delta, 5000); session += add; unsent += add; }
+    draw();
+  }
+  async function send(keepalive = false) {
+    const seconds = Math.floor(unsent / 1000);
+    if (!user || seconds < 1) return;
+    unsent -= seconds * 1000;
+    try {
+      const response = await fetch('/api/timer/heartbeat', {method:'POST',credentials:'same-origin',keepalive,headers:{'Content-Type':'application/json','X-Exam-Request':'1'},body:JSON.stringify({seconds})});
+      if (response.ok) { const data = await response.json(); base = data.seconds; unsent = Math.max(0,unsent); }
+      else if (response.status !== 401) unsent += seconds * 1000;
+    } catch { unsent += seconds * 1000; }
+  }
+  const onHide = () => { if (document.hidden) { step(); send(true); } else { last = Date.now(); seen(); } };
+  const onPageHide = () => { step(); send(true); };
+  const events = ['mousemove','keydown','touchstart','scroll','click'];
+  return {
+    start() {
+      if (running) return;
+      running = true; paused = false; session = 0; unsent = 0; last = Date.now(); seen();
+      api('/timer/today').then(data => { base = data.seconds; draw(); }).catch(() => {});
+      for (const name of events) window.addEventListener(name,seen,{passive:true,capture:true});
+      document.addEventListener('visibilitychange',onHide); window.addEventListener('pagehide',onPageHide);
+      tick = setInterval(step,1000); beat = setInterval(() => send(),BEAT_MS);
+    },
+    stop() {
+      if (!running) return;
+      running = false; clearInterval(tick); clearInterval(beat); widget = null; listeners.clear();
+      for (const name of events) window.removeEventListener(name,seen,true);
+      document.removeEventListener('visibilitychange',onHide); window.removeEventListener('pagehide',onPageHide);
+    },
+    bind(node) {
+      widget = node;
+      const toggle = button('Tạm dừng học',() => { step(); paused = !paused; last = Date.now(); draw(); },true);
+      toggle.classList.add('ghost','small'); toggle.disabled = false; node.append(toggle); draw();
+    },
+    async flush() { step(); await send(); },
+    watch(fn) { listeners.add(fn); fn(total()); return () => listeners.delete(fn); },
+    set today(seconds) { base = seconds; draw(); },
+  };
+})();
 
 function cleanupView() {
   experience?.beginNavigation();
@@ -105,7 +171,7 @@ function ensureExperience() {
 }
 
 function renderAuth(register = false) {
-  cleanupView();
+  cleanupView(); studyTimer.stop();
   experience?.dispose(); experience = null; experienceUserId = null;
   root.innerHTML = `<div class="auth"><section class="auth-story"><div class="brand">english<span>path.</span></div><p class="eyebrow">Mỗi ngày một bước tiến</p><h1>Mục tiêu rõ ràng.<br>Tiến bộ từng ngày.</h1><p class="lead">Góc học TOEIC & IELTS của bạn, với bài luyện theo từng phần và giải thích bằng tiếng Việt.</p></section><section class="auth-panel"><div><p class="eyebrow">Bắt đầu hành trình</p><h2></h2><p class="muted">Lưu lại từng bài luyện, theo dõi những gì bạn đã học.</p><form class="stack"><label class="field">Tên đăng nhập<input name="username" autocomplete="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]+" required></label><label class="field">Mật khẩu<input name="password" type="password" minlength="10" maxlength="128" required></label><label class="field" id="display-field">Tên hiển thị<input name="display_name" maxlength="80" autocomplete="nickname"></label><button class="btn" type="submit"></button></form><div id="auth-toggle"></div></div></section></div>`;
   root.querySelector('.auth-panel h2').textContent = register ? 'Tạo tài khoản' : 'Chào mừng bạn trở lại';
@@ -128,24 +194,30 @@ function renderAuth(register = false) {
 
 function shell(title, subtitle) {
   cleanupView();
-  root.innerHTML = `<div class="layout"><aside class="sidebar"><div><div class="brand">english<span>path.</span></div><small>Luyện tập có định hướng</small></div><nav aria-label="Điều hướng chính"></nav><div class="user-box"><div><p id="user-name"></p><small>Từng bước đến mục tiêu</small></div></div></aside><main><div class="topline"><p class="eyebrow">Không gian học tập</p><span class="badge"></span></div><h1></h1><p class="lead" id="subtitle"></p><p id="speech-status" class="card muted" role="status" aria-live="polite" hidden></p><div id="view"></div></main></div>`;
+  root.innerHTML = `<header class="topbar"><div class="brand">english<span>path.</span></div><div class="topbar-end"><div class="study-timer" role="group" aria-label="Thời gian học"><span class="study-dot" aria-hidden="true"></span><span class="study-session"></span><span class="study-today"></span></div><span class="badge"></span><p id="user-name" class="user-name"></p></div></header><div class="layout"><aside class="sidebar" id="sidebar"><nav aria-label="Điều hướng chính"></nav></aside><main><p class="eyebrow">Không gian học tập</p><h1></h1><p class="lead" id="subtitle"></p><p id="speech-status" class="card muted" role="status" aria-live="polite" hidden></p><div id="view"></div></main></div>`;
   root.querySelector('#user-name').textContent = user.display_name;
   root.querySelector('main h1').textContent = title;
   root.querySelector('#subtitle').textContent = subtitle;
   if(speechConfig?.engine==='supertonic3')root.querySelector('#subtitle').after(el('small','Giọng đọc: Supertonic-3 chạy trên máy · giọng nam/nữ; accent có thể khác bài gốc.','speech-engine muted'));
   root.querySelector('.badge').textContent = profile ? `${profile.exam.toUpperCase()} · Mục tiêu ${profile.target}` : 'Bước đầu tiên';
-  for (const [id, label] of [['dashboard','Tổng quan'],['topics','Chủ đề & lĩnh vực'],['grammar','Game ngữ pháp'],['practice','Luyện tập'],['study','Đọc/nghe mở rộng'],['tests','Thi thử & chẩn đoán'],['writing','Luyện Viết'],['speaking','Luyện Nói'],['srs','Ôn flashcard'],['courses','Khóa từ vựng'],['errors','Sổ lỗi sai'],['lessons','Bài học'],['resources','Tài liệu web'],['vocab','Từ vựng'],['profile','Mục tiêu của tôi']]) {
-    const node = button(label, () => navigate(id));
-    node.className = page === id ? 'active' : '';
-    node.disabled = !profile && id !== 'profile';
-    root.querySelector('nav').append(node);
+  for (const [group,items] of navGroups) {
+    root.querySelector('nav').append(el('p',group,'nav-group'));
+    for (const [id,label] of items) {
+      const node = button(label, () => navigate(id));
+      node.className = page === id ? 'active' : '';
+      if (page === id) node.setAttribute('aria-current','page');
+      node.disabled = !profile && id !== 'profile';
+      root.querySelector('nav').append(node);
+    }
   }
   const logout = button('Đăng xuất', async () => {
     if (pendingSave) await pendingSave();
+    await studyTimer.flush();
     await api('/auth/logout', 'POST', {});
     user = null; profile = null; renderAuth();
-  });
-  root.querySelector('.user-box').append(logout);
+  },true);
+  logout.classList.add('ghost'); root.querySelector('.topbar-end').append(logout);
+  studyTimer.bind(root.querySelector('.study-timer'));
   const view = root.querySelector('#view'), experienceRoot = el('div'); experienceRoot.id = 'experience'; view.before(experienceRoot);
   ensureExperience(); experience?.mount(experienceRoot,{page,exam:page === 'tests'});
   return view;
@@ -154,7 +226,9 @@ function shell(title, subtitle) {
 async function loadUser() {
   user = await api('/me');
   profile = await api('/profile');
-  speechConfig = await api('/speech/status').catch(error => {if(error.status === 404)return null;throw error;});
+  // Local speech is optional; its failure must not keep a signed-in learner on the login form.
+  speechConfig = await api('/speech/status').catch(() => null);
+  studyTimer.start();
   await navigate(profile ? 'dashboard' : 'profile');
 }
 
@@ -174,6 +248,7 @@ async function navigate(next) {
   if (page === 'errors') return renderErrors();
   if (page === 'tests') return renderTests();
   if (page === 'study') return renderStudy();
+  if (page === 'youtube') return renderYoutube();
   if (page === 'writing' || page === 'speaking') return renderTasks(page);
   return renderDashboard();
 }
@@ -216,6 +291,12 @@ async function renderDashboard() {
   const hero = el('section', undefined, 'card hero');
   hero.append(el('p','Sẵn sàng cho hôm nay?','eyebrow'),el('h2',`${profile.daily_minutes} phút cho mục tiêu ${profile.target}`),el('p','Bắt đầu bằng một bài Nghe hoặc Đọc. Xem lại lời giải và ghi nhớ cách tìm đáp án.','lead'),button('Bắt đầu luyện tập →',() => navigate('practice')));
   view.append(hero);
+  const study = el('section',undefined,'card study-goal'), goalMinutes = profile.daily_minutes, goalBar = el('progress',undefined,'goal-bar'), goalText = el('p',undefined,'goal-text');
+  goalBar.max = goalMinutes * 60; goalBar.setAttribute('aria-label','Tiến độ học hôm nay');
+  study.append(el('h2','Thời gian học hôm nay'),goalText,goalBar,el('small','Đồng hồ chỉ tính khi bạn đang hoạt động trong tab này.','muted'));
+  view.append(study);
+  api('/timer/today').then(data => { studyTimer.today = data.seconds; }).catch(() => {});
+  cleanups.push(studyTimer.watch(seconds => { goalBar.value = Math.min(seconds,goalBar.max); goalText.textContent = `Hôm nay đã học ${Math.floor(seconds / 60)}/${goalMinutes} phút`; }));
   if (dashboard.courses) {
     const courses = el('section',undefined,'card');
     courses.append(el('h2','Khóa từ vựng'),el('p',`Đã học ${dashboard.courses.learned} mục từ · ${dashboard.courses.due} từ đến hạn FSRS`),button('Học / ôn từ theo khóa',() => navigate('courses'),true));view.append(courses);
@@ -233,7 +314,7 @@ async function renderDashboard() {
     if (!task.done) {
       const actions = el('div',undefined,'actions');
       actions.append(button('Mở bài',() => navigate(task.kind === 'srs' ? 'srs' : task.kind === 'followup' ? ['writing','speaking'].includes(task.payload.skill) ? task.payload.skill : 'errors' : task.payload.mode === 'mock' ? 'tests' : ['writing','speaking'].includes(task.payload.skill) ? task.payload.skill : task.payload.mode === 'foundation' ? 'study' : 'practice'),true),button('Đánh dấu xong',async () => {
-        await api(`/plan/${task.id}/done`,'POST',{}); await renderDashboard();
+        await api(`/plan/${task.id}/done`,'POST',{}); if (!view.isConnected) return; await renderDashboard();
         const allDone = dashboard.plan.tasks.every(t => t.id === task.id || t.done);
         experience?.feedback(allDone ? 'goal' : 'correct',allDone ? 'Bạn đã hoàn thành kế hoạch hôm nay. Nghỉ một chút nhé!' : 'Thêm một bước tiến hôm nay. Làm tốt lắm!',`plan:${task.id}`);
       },true));
@@ -358,16 +439,18 @@ function openStudy(item) {
   const mode = select(item.skill === 'reading' ? [['extensive','Đọc mở rộng'],['skim','Skimming · 60 giây'],['scan','Scanning · 30 giây']] : [['extensive','Nghe mở rộng']]);
   const status = el('p'), body = el('div'); body.hidden = true;
   const lookup = addPhraseCard(body,'','',item.id,'Tra từ hoặc lưu cụm trong bài');
-  let session, started, timer, active = false;
+  let session, started, timer, active = false, lookupVersion = 0;
   async function lookupWord(word) {
+    const version = ++lookupVersion;
     lookup.box.open = true; lookup.front.value = word;
     const data = await api(`/vocab?exam=${profile.exam}&q=${encodeURIComponent(word)}`);
-    if (!view.isConnected) return;
+    // A slower earlier lookup must not pair its meaning with the word clicked later.
+    if (!view.isConnected || version !== lookupVersion) return;
     const entry = data.words.find(w => w.word.toLowerCase() === word.toLowerCase());
     if (entry) {
       lookup.back.value = entry.meaning_vi;
       await api('/srs','POST',{word:entry.word,context:entry.example,source_item:item.id});
-      if (view.isConnected) lookup.status.textContent = `${entry.meaning_vi} · ${entry.example} · Đã thêm SRS.`;
+      if (view.isConnected && version === lookupVersion) lookup.status.textContent = `${entry.meaning_vi} · ${entry.example} · Đã thêm SRS.`;
     } else { lookup.back.value = ''; lookup.status.textContent = 'Chưa có nghĩa trong kho. Nhập nghĩa đã xác minh rồi lưu cụm.'; }
   }
   for (const passage of item.passages || []) {
@@ -477,9 +560,19 @@ async function speakLocal(lines,rate,onLine) {
   const status=document.querySelector('#speech-status');
   let pending=null;
   speechCancel=()=>{pending?.();pending=null;};
+  // One distinct voice per speaker in this script, so two women in a three-way conversation never share a voice.
+  const voices=new Map(),used={F:0,M:0};
+  const voiceFor=line=>{
+    const key=line.speaker||'';
+    if(!voices.has(key)){
+      const kind=line.gender==='female'?'F':line.gender==='male'?'M':key ? (Array.from(key).reduce((n,c)=>n+c.charCodeAt(0),0)%2?'F':'M') : 'F';
+      voices.set(key,`${kind}${used[kind]++%5+1}`);
+    }
+    return voices.get(key);
+  };
   try {
     for(let index=0;index<lines.length&&epoch===speechEpoch;index++) {
-      const line=lines[index],voice=line.gender==='female'?'F1':line.gender==='male'?'M1':line.speaker ? (Array.from(line.speaker).reduce((n,c)=>n+c.charCodeAt(0),0)%2?'F2':'M2') : 'F1';
+      const line=lines[index],voice=voiceFor(line);
       let first=true;
       for(const text of speechChunks(line.text)) {
         if(epoch!==speechEpoch)break;
@@ -534,6 +627,7 @@ function renderAttempt(attempt) {
   if (item.options_audio_only) audioLines.splice(0,audioLines.length,...practiceAudio(item));
   const view = shell(item.title,`${item.foundation ? 'Nền tảng dùng chung · không phải đề thi' : item.exam.toUpperCase() + ' · ' + item.section} · ${item.questions.length} câu`);
   if (!result && item.skill === 'reading') addCountdown(view,item.exam === 'ielts' ? 1200 : item.questions.length * 60,'Định mức đọc');
+  else if (!result && item.skill === 'listening') addCountdown(view,Math.max(60,Math.round(audioLines.join(' ').split(/\s+/).length * .4) + item.questions.length * 15),'Định mức nghe');
   if (!result && item.skill === 'listening') view.append(el('p','Trước khi nghe: đọc câu hỏi, dự đoán loại thông tin (tên, số, thời gian, lý do) và chú ý câu tự sửa.','card'));
   view.append(button(attempt.topic_id ? '← Về chủ đề' : '← Chọn phần khác',() => attempt.topic_id ? openTopic(attempt.topic_id) : navigate('practice'),true));
   if (item.context) view.append(el('p',item.context,'passage'));
@@ -885,7 +979,7 @@ async function renderCards() {
         await api('/srs/review','POST',{word:card.word,direction:card.direction,version:card.version,quality}); index++; next();
         experience?.feedback(quality < 3 ? 'retry' : 'correct',quality < 3 ? 'Gặp lại thêm một lần sẽ giúp nhớ lâu hơn.' : 'Bạn đã tự nhớ lại được rồi!',`srs:${card.word}:${card.direction}:${card.version}`);
       }
-      catch (error) { if (error.status === 409) await renderCards(); throw error; }
+      catch (error) { if (error.status === 409 && view.isConnected) await renderCards(); throw error; }
       finally { buttons.forEach(node => { node.disabled = false; }); }
     },quality < 3));
     answer.append(grades);
@@ -1108,7 +1202,11 @@ function renderTest(data) {
         const played = data.audio_claimed.includes(item.id);
         const play = button(played ? 'Đã cấp audio · không phát lại' : '▶ Nghe một lượt',async () => {
           if (speechConfig?.engine !== 'supertonic3' && (!window.speechSynthesis || !window.SpeechSynthesisUtterance)) throw new Error('Trình duyệt chưa có TTS. Kiểm tra giọng đọc trước khi nhận audio.');
-          const audio = await api(`/tests/${data.attempt_id}/audio`,'POST',{item_id:item.id});
+          // tick() re-enables section buttons every 250ms; keep this one locked while the one-time claim is in flight.
+          play.dataset.keepDisabled = 'true';
+          let audio;
+          try { audio = await api(`/tests/${data.attempt_id}/audio`,'POST',{item_id:item.id}); }
+          catch (error) { play.dataset.keepDisabled = 'false'; throw error; }
           play.textContent = 'Đã cấp audio · không phát lại'; play.dataset.keepDisabled = 'true';
           if (!view.isConnected || closed) return;
           speak(practiceAudio({...item,audio_script:audio.audio_script,questions:audio.questions.length ? audio.questions : item.questions}));
@@ -1177,7 +1275,7 @@ function renderTest(data) {
 
 async function renderTasks(skill, diagnostic = false) {
   page = skill;
-  const view = shell(`${diagnostic ? 'Chẩn đoán' : 'Luyện'} ${skillNames[skill]}`,'Chọn đề, thực hành, tự kiểm tra và sửa lại theo phản hồi. Bài mẫu mở sau khi nộp.');
+  const view = shell(`${diagnostic ? 'Chẩn đoán' : 'Luyện'} ${skillNames[skill]}`,'Chọn đề, thực hành, tự kiểm tra và sửa lại theo phản hồi. Khi chẩn đoán, bài mẫu chỉ mở sau khi nộp.');
   const [data,history] = await Promise.all([api(`/tasks?exam=${profile.exam}&skill=${skill}`),api('/submissions')]);
   if (!view.isConnected) return;
   const mode = el('input'); mode.type = 'checkbox'; mode.checked = diagnostic;
@@ -1274,13 +1372,14 @@ function renderTaskEditor(task, parent = null, diagnostic = false) {
   let capture;
   if (task.skill === 'speaking') {
     if (task.prep_seconds) addCountdown(form,task.prep_seconds,'Chuẩn bị');
+    addCountdown(form,task.response_seconds || 120,'Thời gian nói');
     const limit = select([['0','Tự dừng'],['120','Lượt 1 · 2 phút'],['90','Lượt 2 · 90 giây'],['60','Lượt 3 · 1 phút'],...(task.response_seconds ? [[String(task.response_seconds),`Theo đề · ${task.response_seconds} giây`]] : [])]);
     form.append(field('Lặp cùng chủ đề: chọn giới hạn rồi ghi từng lượt',limit));
     capture = recorder(form,text,duration,() => Number(limit.value));
     form.append(field('Tự nghe: đánh dấu thời điểm ngập ngừng/âm cuối và cách sửa',selfReview),button('Đánh dấu thời điểm đang nghe',() => { selfReview.value += `${selfReview.value ? '\n' : ''}${clock(capture.position())}: `; selfReview.focus(); },true));
     form.append(el('p','Mỗi lượt nói có thể nộp thành một phiên bản mới để so sánh WPM và từ đệm. Tải bản ghi trước khi nộp.','footnote'));
   } else {
-    addCountdown(form,(task.time_minutes || 20) * 60,'Thời gian viết');
+    addCountdown(form,(task.time_minutes || (task.exam === 'ielts' ? (/1/.test(task.section) ? 20 : 40) : 30)) * 60,'Thời gian viết');
   }
   for (const label of task.skill === 'writing' ? ['Đã trả lời đúng yêu cầu và có ý chính rõ ràng','Đã kiểm tra bố cục, từ nối và ví dụ','Đã kiểm tra từ vựng, thì và số ít/số nhiều'] : ['Đã nghe lại bản ghi và đánh dấu chỗ ngập ngừng','Đã sửa transcript theo đúng lời mình nói']) {
     const check = el('input'); check.type = 'checkbox'; check.required = true;
@@ -1306,18 +1405,43 @@ function renderTaskEditor(task, parent = null, diagnostic = false) {
   window.addEventListener('beforeunload',leave); cleanups.push(() => window.removeEventListener('beforeunload',leave));
 }
 
-function addCountdown(view, seconds, title) {
-  const box = el('div',undefined,'actions'), timer = el('strong',`${title}: ${clock(seconds)}`);
-  let end, interval;
-  const start = button('Bắt đầu đếm giờ',() => {
-    clearInterval(interval); end = performance.now() + seconds * 1000;
-    interval = setInterval(() => {
-      const remaining = Math.max(0,(end - performance.now()) / 1000);
-      timer.textContent = `${title}: ${clock(remaining)}`;
-      if (!remaining) { clearInterval(interval); timer.textContent = `${title}: hết giờ, kiểm tra và nộp bài.`; }
-    },250);
+// Shared lesson timer. Absolute Date.now deadlines keep it correct when the tab sleeps; it never locks the exercise.
+function addCountdown(view, seconds, title, options = {}) {
+  let total = Math.max(1,Math.round(seconds)), remaining = total * 1000, end = 0, interval = null, expired = false;
+  const box = el('div',undefined,'countdown'), label = el('strong',title), clockText = el('span',clock(total),'countdown-clock');
+  const bar = el('progress',undefined,'countdown-bar'); bar.max = total; bar.value = total; bar.setAttribute('aria-label',`Tiến độ ${title}`);
+  const note = el('p',undefined,'countdown-note'); note.setAttribute('role','status'); note.hidden = true;
+  const minutes = el('input'); minutes.type = 'number'; minutes.min = 1; minutes.max = 180; minutes.value = String(Math.max(1,Math.round(total / 60))); minutes.setAttribute('aria-label',`Số phút ${title}`);
+  const head = el('div',undefined,'countdown-head'); head.append(label,clockText);
+  const controls = el('div',undefined,'actions');
+  const left = () => running() ? Math.max(0,end - Date.now()) : remaining;
+  const running = () => interval !== null;
+  function draw() {
+    const ms = left(); clockText.textContent = clock(ms / 1000); bar.value = Math.ceil(ms / 1000);
+    box.classList.toggle('expired',expired);
+  }
+  function halt() { clearInterval(interval); interval = null; }
+  function finish() {
+    halt(); remaining = 0; expired = true; draw(); startButton.textContent = 'Bắt đầu đếm giờ';
+    note.hidden = false; note.textContent = options.doneText || 'Hết giờ. Bạn vẫn có thể làm tiếp; hãy kiểm tra lại và nộp bài.';
+    if (typeof navigator.vibrate === 'function') navigator.vibrate([200,100,200]);
+  }
+  function reset(newTotal = total) {
+    halt(); total = newTotal; remaining = total * 1000; expired = false; bar.max = total; note.hidden = true; startButton.textContent = 'Bắt đầu đếm giờ'; draw();
+  }
+  const startButton = button('Bắt đầu đếm giờ',() => {
+    if (running()) { remaining = left(); halt(); startButton.textContent = 'Tiếp tục đếm giờ'; draw(); return; }
+    if (expired || remaining <= 0) reset();
+    end = Date.now() + remaining; note.hidden = true; startButton.textContent = 'Tạm dừng đếm giờ';
+    interval = setInterval(() => { if (!box.isConnected) halt(); else if (Date.now() >= end) finish(); else draw(); },250);
   },true);
-  box.append(timer,start); view.append(box); cleanups.push(() => clearInterval(interval));
+  startButton.disabled = false;
+  const resetButton = button('Đặt lại giờ',() => reset(),true);
+  minutes.addEventListener('change',() => { const value = Math.min(180,Math.max(1,Math.round(Number(minutes.value)) || 1)); minutes.value = String(value); reset(value * 60); });
+  const wrap = el('label',undefined,'countdown-minutes'); wrap.append(el('span','Phút'),minutes);
+  controls.append(startButton,resetButton,wrap); box.append(head,bar,controls,note); view.append(box);
+  cleanups.push(halt);
+  return box;
 }
 
 async function openSubmission(id) {
@@ -1485,7 +1609,7 @@ function renderGrammarSession(state){
       form.replaceChildren();const feedback=el('section',undefined,'grammar-feedback stack');feedback.dataset.correct=String(data.correct);
       const heading=el('h2',data.correct?'Chính xác!':'Cùng xem lại quy tắc');heading.tabIndex=-1;
       feedback.append(heading,el('p',`Mẫu đúng: ${data.answer}`),el('p',data.explanation_vi,'grammar-rule'),el('p',data.contrast_vi,'muted'),el('small',data.repeated?'Câu này sẽ quay lại cuối lượt để bạn thử nhớ lại.':data.first_attempt?'Đã ghi nhận lần thử đầu.':'Đây là lần củng cố; không cộng lại vào tỷ lệ đúng lần đầu.'));
-      const say=q.kind==='choose'?q.prompt.replace('___',data.answer):data.answer;
+      const say=q.kind==='choose'?q.prompt.replace('___',()=>data.answer):data.answer;
       feedback.append(button('Nghe câu đúng',()=>speak([{text:say,voice:'en-US'}]),true),button(data.next.complete?'Xem kết quả lượt chơi':'Câu tiếp theo',()=>renderGrammarSession(data.next)));view.append(feedback);heading.focus();
       experience?.feedback(data.next.complete?'complete':data.correct?'correct':'retry',data.correct?'Đúng rồi. Thử đặt một câu khác cùng quy tắc nhé.':'Đọc lý do rồi thử tự nhớ khi câu quay lại.',`grammar:${state.id}:${state.turn}`);experience?.animate(feedback);
     }catch(error){showError(error);submit.disabled=false;for(const node of controls)node.disabled=node.dataset.keepDisabled==='true';}
@@ -1633,7 +1757,9 @@ async function renderCourseNotebook(offset = 0, query = '', selectedLevel = '') 
 }
 
 async function startCourseSession(mode,lessonId,topicId) {
+  const previous = root.firstElementChild;
   const data = await api('/course-sessions','POST',{mode,...(lessonId ? {lesson_id:lessonId} : {}),...(topicId ? {topic_id:topicId} : {})});
+  if (!previous?.isConnected) return;
   page = 'courses'; const view = shell(mode === 'learn' ? 'Làm quen 5 từ' : 'Ôn từ đến hạn','Trả lời sai sẽ gặp lại; mỗi từ chỉ được cập nhật lịch một lần trong lượt.');
   const box = el('div',undefined,'stack'); view.append(box);
   if (mode !== 'learn') return runCourseQuiz(data.id,view,box,mode,lessonId,topicId);
@@ -1691,6 +1817,291 @@ async function runCourseQuiz(id,view,box,mode,lessonId,topicId) {
   card.append(controls,feedback);box.append(card);
   controls.querySelector('input,button')?.focus();
   if (q.audio_text) speak([{text:q.audio_text}]);
+}
+
+// ---------------------------------------------------------------- YouTube
+function ytTime(seconds) {
+  const n = Math.max(0,Math.floor(seconds));
+  return n >= 3600 ? `${Math.floor(n / 3600)}:${String(Math.floor(n % 3600 / 60)).padStart(2,'0')}:${String(n % 60).padStart(2,'0')}` : `${Math.floor(n / 60)}:${String(n % 60).padStart(2,'0')}`;
+}
+
+// The server reads YouTube's search page and captions; the browser only loads thumbnails and the embedded player iframe.
+let ytSearch = {q:'',results:null}, ytSearchSeq = 0;
+const YT_SUGGESTIONS = ['TED-Ed','BBC Learning English','IELTS speaking','TOEIC listening','English conversation'];
+const YT_ID = /^[A-Za-z0-9_-]{11}$/;
+
+function ytCard(video, onOpen, onDelete) {
+  const card = el('article',undefined,'yt-card');
+  const open = el('button',undefined,'yt-open'); open.type = 'button';
+  open.setAttribute('aria-label',`Mở video ${video.title}`);
+  const thumb = el('div',undefined,'yt-thumb');
+  if (YT_ID.test(video.video_id)) {
+    const image = el('img'); image.src = `https://i.ytimg.com/vi/${video.video_id}/mqdefault.jpg`; image.alt = ''; image.loading = 'lazy';
+    thumb.append(image);
+  }
+  if (video.duration) thumb.append(el('span',video.duration,'yt-duration'));
+  const meta = [video.views,video.published].filter(Boolean).join(' · ');
+  open.append(thumb,el('span',video.title,'yt-title'),el('span',video.channel || '','yt-channel'),el('span',meta,'yt-meta'));
+  open.addEventListener('click',() => { void onOpen(card).catch(showError); });
+  card.append(open);
+  if (onDelete) card.append(button('Xóa',onDelete,true));
+  return card;
+}
+
+async function renderYoutube() {
+  page = 'youtube';
+  const view = shell('Học qua YouTube','Tìm video có phụ đề, chọn kỹ năng Nghe, Nói, Đọc, Viết hoặc Dịch rồi bắt đầu.');
+  const form = el('form',undefined,'yt-search'); form.setAttribute('role','search');
+  const query = el('input'); query.type = 'search'; query.maxLength = 100; query.value = ytSearch.q; query.placeholder = 'Tìm video tiếng Anh: TED-Ed, IELTS speaking…';
+  const submit = el('button','Tìm','btn'); submit.type = 'submit';
+  const label = field('Tìm video YouTube',query);
+  form.append(label,submit);
+  const chips = el('div',undefined,'actions yt-chips');
+  const manual = el('details',undefined,'card yt-manual'), status = el('p',undefined,'muted'), results = el('div');
+  status.setAttribute('role','status');
+  let mine;
+  async function search(text) {
+    text = text.trim(); if (!text) return;
+    query.value = text; const mineSeq = ++ytSearchSeq; status.textContent = 'Đang tìm video…';
+    try {
+      const data = await api(`/youtube/search?q=${encodeURIComponent(text)}`);
+      if (!view.isConnected || mineSeq !== ytSearchSeq) return;
+      ytSearch = {q:text,results:data.results}; status.textContent = ''; showResults();
+    } catch (error) { if (view.isConnected && mineSeq === ytSearchSeq) { status.textContent = ''; showError(error); } }
+  }
+  form.addEventListener('submit',event => { event.preventDefault(); void search(query.value); });
+  for (const text of YT_SUGGESTIONS) chips.append(button(text,() => search(text),true));
+  function openManual(prefill = {}) {
+    manual.replaceChildren(el('summary','Dán link/phụ đề thủ công'));
+    const paste = el('form',undefined,'stack');
+    const url = el('input'); url.type = 'url'; url.placeholder = 'https://www.youtube.com/watch?v=…'; url.required = true; url.value = prefill.url || '';
+    const title = el('input'); title.maxLength = 120; title.value = prefill.title || '';
+    const transcript = el('textarea'); transcript.rows = 8; transcript.required = true; transcript.placeholder = '0:05\nHello everyone…\n0:09\nToday we will…';
+    const translation = el('textarea'); translation.rows = 5; translation.placeholder = 'Tùy chọn: phụ đề tiếng Việt cùng định dạng, dùng làm bản dịch tham chiếu';
+    const add = el('button','Thêm video','btn'); add.type = 'submit';
+    paste.append(el('p','Mở video trên YouTube, bấm "…Thêm" dưới video rồi chọn "Hiện bản chép lời". Chọn toàn bộ bản chép lời, copy và dán vào ô bên dưới. File SRT hoặc WebVTT cũng được.','muted'),field('Link YouTube',url),field('Tiêu đề (tùy chọn)',title),field('Phụ đề tiếng Anh (có mốc giờ)',transcript),field('Phụ đề tiếng Việt (tùy chọn)',translation),add);
+    paste.addEventListener('submit',async event => {
+      event.preventDefault(); add.disabled = true;
+      try {
+        const saved = await api('/youtube/videos','POST',{url:url.value,title:title.value,transcript:transcript.value,translation:translation.value || null});
+        if (view.isConnected) await openYoutube(saved.id);
+      } catch (error) { showError(error); }
+      finally { add.disabled = false; }
+    });
+    manual.append(paste); manual.open = true;
+  }
+  manual.append(el('summary','Dán link/phụ đề thủ công'));
+  manual.addEventListener('toggle',() => { if (manual.open && manual.children.length < 2) openManual(); });
+  async function importVideo(video) {
+    status.textContent = 'Đang tải phụ đề…';
+    try {
+      const saved = await api('/youtube/import','POST',{video_id:video.video_id,title:video.title});
+      if (view.isConnected) await openYoutube(saved.id);
+    } catch (error) {
+      if (!view.isConnected) return;
+      if (error.status === 422) {
+        status.textContent = `${error.message} Dán phụ đề vào form bên dưới.`;
+        openManual({url:`https://www.youtube.com/watch?v=${video.video_id}`,title:video.title});
+        manual.scrollIntoView?.({block:'center'});
+      } else { status.textContent = ''; showError(error); }
+    }
+  }
+  function showResults() {
+    results.replaceChildren();
+    if (ytSearch.results) {
+      const back = button('← Video của tôi',async () => { ytSearch = {q:'',results:null}; await renderYoutube(); },true);
+      results.append(el('h2',`Kết quả cho “${ytSearch.q}”`),back);
+      const grid = el('div',undefined,'yt-grid');
+      for (const video of ytSearch.results) grid.append(ytCard(video,() => importVideo(video)));
+      results.append(grid);
+      if (!ytSearch.results.length) results.append(el('p','Không tìm thấy video có phụ đề. Thử từ khóa khác.','empty'));
+    } else if (mine) {
+      results.append(el('h2','Video của tôi'));
+      const grid = el('div',undefined,'yt-grid');
+      for (const video of mine) {
+        const c = video.attempts;
+        const card = ytCard(video,() => openYoutube(video.id),async () => {
+          if (!confirm('Xóa video này và các lượt làm bài?')) return;
+          await api(`/youtube/videos/${video.id}`,'DELETE');
+          if (view.isConnected) await renderYoutube();
+        });
+        card.querySelector('.yt-meta').textContent = `${video.line_count} câu · nghe ${c.listen}, nói ${c.speak}, đọc ${c.read}, viết ${c.write}, dịch ${c.translate}`;
+        grid.append(card);
+      }
+      results.append(grid);
+      if (!mine.length) results.append(el('p','Chưa có video nào. Tìm một video ở trên hoặc dán link thủ công.','empty'));
+    }
+  }
+  view.append(form,chips,status,manual,results);
+  if (ytSearch.results) showResults();
+  else {
+    const data = await api('/youtube/videos');
+    if (!view.isConnected) return;
+    mine = data.videos; showResults();
+  }
+}
+
+const YT_SKILLS = [['listen','Nghe','Nghe từng đoạn rồi gõ lại đúng câu.'],['speak','Nói','Nói theo từng câu và đối chiếu bằng văn bản.'],['read','Đọc','Điền từ còn thiếu và tra từ trong bản chép lời.'],['write','Viết','Tóm tắt hoặc nêu ý kiến về video.'],['translate','Dịch','Dịch từng câu sang tiếng Việt.']];
+
+async function openYoutube(id) {
+  page = 'youtube';
+  const video = await api(`/youtube/videos/${id}`);
+  const view = shell(video.title,'Chọn một kỹ năng rồi bấm Bắt đầu.');
+  if (!view.isConnected) return;
+  const lines = video.lines;
+  let current = 0, tab = 'listen', stopTimer;
+  const frame = el('iframe',undefined,'yt-player');
+  frame.title = 'Video YouTube';
+  frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+  frame.setAttribute('allow','encrypted-media; picture-in-picture');
+  frame.allowFullscreen = true;
+  frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.video_id)}?enablejsapi=1&rel=0`;
+  const command = (func,args = []) => { try { frame.contentWindow?.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube-nocookie.com'); } catch { /* player not ready */ } };
+  function playLine(index = current) {
+    const line = lines[index]; clearTimeout(stopTimer);
+    command('seekTo',[line.start,true]); command('playVideo');
+    stopTimer = setTimeout(() => command('pauseVideo'),Math.max(1,line.end - line.start) * 1000);
+  }
+  cleanups.push(() => clearTimeout(stopTimer));
+  const picker = select(lines.map((line,index) => [String(index),`Câu ${index + 1} · ${ytTime(line.start)}`]));
+  const panel = el('div',undefined,'card stack'), tabs = el('div',undefined,'actions yt-tabs');
+  tabs.setAttribute('role','tablist');
+  const tabButtons = {};
+  function goLine(index) { current = Math.min(Math.max(0,index),lines.length - 1); picker.value = String(current); showTab(); }
+  const nav = el('div',undefined,'actions');
+  nav.append(button('← Câu trước',() => goLine(current - 1),true),field('Chọn câu',picker),button('Câu sau →',() => goLine(current + 1),true),button('▶ Phát đoạn',() => playLine()));
+  picker.addEventListener('change',() => goLine(Number(picker.value)));
+  for (const [key,label] of YT_SKILLS) {
+    const node = button(label,() => { tab = key; showTab(); },true);
+    node.setAttribute('role','tab'); tabButtons[key] = node; tabs.append(node);
+  }
+  async function check(mode,input) { return api(`/youtube/videos/${id}/check`,'POST',{line_index:current,mode,input}); }
+  function showTab() {
+    for (const [key,node] of Object.entries(tabButtons)) { node.className = `btn${key === tab ? '' : ' secondary'}`; node.setAttribute('aria-selected',String(key === tab)); }
+    nav.hidden = tab === 'write'; panel.replaceChildren(); ({listen:buildListen,speak:buildSpeak,translate:buildTranslate,read:buildRead,write:buildWrite})[tab]();
+  }
+  function buildListen() {
+    const text = el('textarea'); text.rows = 3; text.maxLength = 2000; const result = el('div');
+    panel.append(el('p','Phát đoạn video, nghe kỹ rồi gõ lại đúng câu bạn nghe được.'),button('▶ Phát đoạn',() => playLine(),true),field('Câu bạn nghe được',text),button('Đối chiếu',async () => {
+      const data = await check('listen',text.value); const index = current;
+      if (view.isConnected && index === current && tab === 'listen') result.replaceChildren(renderDiff(data.result));
+    }),result);
+  }
+  function buildSpeak() {
+    const transcript = el('textarea'), duration = el('input'), result = el('div');
+    transcript.rows = 2; transcript.maxLength = 2000; duration.type = 'number';
+    panel.append(el('p','Phát đoạn video, nói theo rồi đối chiếu transcript nhận dạng hoặc tự gõ.'),button('▶ Phát đoạn',() => playLine(),true),field('Transcript câu bạn nói',transcript));
+    recorder(panel,transcript,duration);
+    panel.append(button('Đối chiếu',async () => {
+      const data = await check('speak',transcript.value); const index = current;
+      if (view.isConnected && index === current && tab === 'speak') result.replaceChildren(renderDiff(data.result));
+    }),el('small','So khớp văn bản, không đo trực tiếp âm vị, trọng âm hay ngữ điệu.'),result);
+  }
+  function buildTranslate() {
+    const line = lines[current], text = el('textarea'), result = el('div');
+    text.rows = 3; text.maxLength = 2000;
+    const timerSlot = el('div'); addCountdown(timerSlot,60,'Thời gian dịch câu');
+    panel.append(timerSlot,el('p','Dịch câu tiếng Anh sau sang tiếng Việt:'),el('blockquote',line.text,'yt-quote'),field('Bản dịch của bạn',text),button('Kiểm tra offline',async () => {
+      const data = await check('translate',text.value); const index = current;
+      if (!view.isConnected || index !== current || tab !== 'translate') return;
+      const r = data.result, box = el('div',undefined,'stack');
+      if (r.reference) box.append(el('p',`Tham chiếu: ${r.reference}`),el('p',`Trùng từ có dấu ${Math.round(r.overlap * 100)}% · không tính dấu ${Math.round(r.overlap_no_diacritics * 100)}%`));
+      box.append(el('p',r.missing_keywords.length ? `Có thể thiếu: ${r.missing_keywords.map(k => `${k.word} (${k.meaning_vi})`).join('; ')}` : 'Không phát hiện từ khóa trong kho từ vựng bị thiếu.'),el('p',r.note_vi,'footnote'));
+      const ai = el('div');
+      box.append(button('Chấm AI',async () => {
+        const graded = await api(`/youtube/attempts/${data.attempt_id}/ai`,'POST',{});
+        if (!view.isConnected) return;
+        const g = graded.grade, out = el('div',undefined,'stack');
+        out.append(el('p',`Chính xác ${g.accuracy}/10 · Tự nhiên ${g.fluency}/10`));
+        for (const e of g.errors) out.append(el('p',`“${e.span}”: ${e.issue_vi} → ${e.fix_vi}`));
+        out.append(el('p',`Gợi ý: ${g.better_vi}`)); ai.replaceChildren(out);
+      },true),ai);
+      result.replaceChildren(box);
+    }),result);
+  }
+  function buildWrite() {
+    const kinds = {summary:['Tóm tắt nội dung video trong 80–150 từ',80,150],opinion:['Nêu ý kiến của bạn về chủ đề video (120–200 từ)',120,200]};
+    const kind = select([['summary','Tóm tắt'],['opinion','Ý kiến']]), text = el('textarea'), count = el('small'), prompt = el('p'), result = el('div');
+    text.rows = 10; text.maxLength = 5000;
+    function update() {
+      const [label,min,max] = kinds[kind.value], words = text.value.trim().split(/\s+/).filter(Boolean).length;
+      prompt.textContent = label; count.textContent = `${words} từ (yêu cầu ${min}–${max})`;
+    }
+    const timerSlot = el('div'), mountTimer = () => { timerSlot.replaceChildren(); addCountdown(timerSlot,kind.value === 'summary' ? 900 : 1200,'Thời gian viết'); };
+    kind.addEventListener('change',() => { update(); mountTimer(); }); text.addEventListener('input',update); update(); mountTimer();
+    panel.append(field('Dạng bài viết',kind),timerSlot,prompt,el('p','Có thể phát lại video hoặc xem bản chép lời ở tab Đọc trước khi viết.','muted'),field('Bài viết của bạn',text),count,button('Chấm offline',async () => {
+      const data = await api(`/youtube/videos/${id}/check`,'POST',{mode:'write',prompt_kind:kind.value,input:text.value});
+      if (!view.isConnected || tab !== 'write') return;
+      const r = data.result, box = el('div',undefined,'stack'), k = r.keywords;
+      box.append(el('p',`${r.word_count} từ · ${{short:'chưa đủ độ dài',ok:'đủ độ dài',long:'dài hơn yêu cầu'}[r.length]} · ước lượng ${r.band_range.low}–${r.band_range.high}`));
+      for (const line of r.feedback_vi) box.append(el('p',line));
+      for (const e of r.errors) box.append(el('p',`“${e.original}” → ${e.correction}: ${e.explanation_vi}`));
+      box.append(el('p',k.missing.length ? `Từ khóa video chưa dùng: ${k.missing.join(', ')}` : 'Bạn đã dùng hầu hết từ khóa chính của video.'),el('p',r.note_vi,'footnote'));
+      const ai = el('div');
+      box.append(button('Chấm AI',async () => {
+        const graded = await api(`/youtube/attempts/${data.attempt_id}/ai`,'POST',{});
+        if (!view.isConnected) return;
+        const g = graded.grade, out = el('div',undefined,'stack');
+        out.append(el('p',`Nội dung ${g.content}/10 · Ngôn ngữ ${g.language}/10`));
+        for (const e of g.errors) out.append(el('p',`“${e.span}”: ${e.issue_vi} → ${e.fix_vi}`));
+        out.append(el('p',g.comment_vi)); ai.replaceChildren(out);
+      },true),ai);
+      result.replaceChildren(box);
+    }),result);
+  }
+  function buildRead() {
+    const lookup = addPhraseCard(panel,'','',undefined,'Tra từ hoặc lưu cụm trong video');
+    const full = el('div',undefined,'yt-transcript');
+    lines.forEach((line,index) => {
+      const row = el('p',undefined,'passage');
+      row.append(button(ytTime(line.start),() => { goLine(index); playLine(index); },true),document.createTextNode(' '));
+      for (const token of line.text.split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/u)) {
+        if (/^[A-Za-z]/u.test(token)) { const word = el('span',token,'study-word'); word.tabIndex = 0; word.setAttribute('role','button'); row.append(word); }
+        else row.append(document.createTextNode(token));
+      }
+      full.append(row);
+    });
+    let version = 0;
+    async function lookupWord(word) {
+      const mine = ++version; lookup.box.open = true; lookup.front.value = word;
+      const found = await api(`/vocab?exam=${profile.exam}&q=${encodeURIComponent(word)}`);
+      if (!view.isConnected || mine !== version) return;
+      const entry = found.words.find(w => w.word.toLowerCase() === word.toLowerCase());
+      if (entry) {
+        lookup.back.value = entry.meaning_vi;
+        await api('/srs','POST',{word:entry.word,context:entry.example});
+        if (view.isConnected && mine === version) lookup.status.textContent = `${entry.meaning_vi} · ${entry.example} · Đã thêm SRS.`;
+      } else { lookup.back.value = ''; lookup.status.textContent = 'Chưa có nghĩa trong kho. Nhập nghĩa đã xác minh rồi lưu cụm.'; }
+    }
+    full.addEventListener('click',event => { const word = event.target.closest?.('.study-word'); if (word) void lookupWord(word.textContent).catch(showError); });
+    full.addEventListener('keydown',event => { const word = event.target.closest?.('.study-word'); if (word && event.key === 'Enter') { event.preventDefault(); void lookupWord(word.textContent).catch(showError); } });
+    const cloze = lines[current].cloze, quiz = el('section',undefined,'stack');
+    quiz.append(el('h3','Điền từ còn thiếu'));
+    if (cloze) {
+      const inputs = Array.from({length:cloze.blanks},() => { const input = el('input'); input.maxLength = 60; return input; }), result = el('div');
+      quiz.append(el('p',cloze.text,'yt-quote'));
+      inputs.forEach((input,n) => quiz.append(field(`Chỗ trống ${n + 1}`,input)));
+      quiz.append(button('Kiểm tra',async () => {
+        const data = await check('read',inputs.map(i => i.value.replace('|',' ')).join('|')); const index = current;
+        if (!view.isConnected || index !== current || tab !== 'read') return;
+        result.replaceChildren(el('p',data.result.correct ? 'Chính xác!' : 'Chưa đúng hết.'),...data.result.blanks.map(b => el('p',`${b.correct ? '✓' : '✗'} ${b.given || '∅'}${b.correct ? '' : ` → ${b.answer}`}`)));
+      }),result);
+    } else quiz.append(el('p','Câu này chưa đủ từ nội dung để tạo bài điền. Chọn câu khác.','empty'));
+    panel.append(quiz,el('h3','Bản chép lời đầy đủ'),el('small','Bấm vào một từ để tra nghĩa và lưu vào SRS; bấm mốc giờ để phát đoạn.'),full);
+  }
+  const back = el('button',ytSearch.results ? '← Kết quả tìm kiếm' : '← Danh sách video','btn secondary');
+  back.type = 'button'; back.addEventListener('click',() => { void renderYoutube().catch(showError); });
+  const practice = el('div'); practice.hidden = true; practice.append(nav,tabs,panel);
+  const skills = el('fieldset',undefined,'card yt-skills'), chosen = {key:'listen'};
+  skills.append(el('legend','Chọn kỹ năng'));
+  for (const [key,label,about] of YT_SKILLS) {
+    const option = el('label',undefined,'yt-skill'), radio = el('input'); radio.type = 'radio'; radio.name = 'yt-skill'; radio.checked = key === chosen.key;
+    radio.addEventListener('change',() => { chosen.key = key; });
+    option.append(radio,el('strong',label),el('span',about,'muted')); skills.append(option);
+  }
+  skills.append(button('Bắt đầu',async () => { tab = chosen.key; practice.hidden = false; showTab(); practice.scrollIntoView?.({block:'start'}); }));
+  const watch = el('div',undefined,'yt-watch'); watch.append(frame,skills);
+  view.append(back,watch,practice);
 }
 
 (async () => {

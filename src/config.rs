@@ -11,6 +11,8 @@ pub struct Config {
     pub ai_daily_limit: u32,
     /// Set `COOKIE_SECURE=1` when served over HTTPS.
     pub cookie_secure: bool,
+    /// YouTube origin for search and caption import; tests point it at a local stub.
+    pub youtube_base: String,
 }
 
 fn env_or(key: &str, default: &str) -> String {
@@ -29,6 +31,9 @@ impl Config {
             ai_model: env_or("AI_MODEL", "claude-opus-5-5"),
             ai_daily_limit: env_or("AI_DAILY_LIMIT", "20").parse().unwrap_or(20),
             cookie_secure: env_or("COOKIE_SECURE", "0") == "1",
+            youtube_base: env_or("YOUTUBE_BASE_URL", "https://www.youtube.com")
+                .trim_end_matches('/')
+                .to_string(),
         }
     }
 }

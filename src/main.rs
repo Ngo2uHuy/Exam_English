@@ -13,7 +13,9 @@ mod regression;
 mod scoring;
 mod speech;
 mod tests_api;
+mod timer;
 mod topics;
+mod youtube;
 
 use std::{process::ExitCode, sync::Arc};
 
