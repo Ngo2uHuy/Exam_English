@@ -688,6 +688,13 @@ fn write_task(prompt: &str, min_words: usize) -> crate::content::Task {
         useful_language: vec![],
         samples: vec![],
         related: None,
+        hsk_level: None,
+        status: None,
+        prompt_pinyin: None,
+        min_chars: None,
+        source_text: None,
+        references: vec![],
+        required_terms: vec![],
     }
 }
 

@@ -1,0 +1,357 @@
+//! HSK content rules (CHINESE_PLAN.md §2.6), called from content::Library::load.
+//! Pinyin syllable checks join once zh::pinyin can split syllables (Đợt 1B).
+use std::collections::{HashMap, HashSet};
+use std::path::{Component, Path};
+
+use super::text::{count_han, halfwidth_punct_near_han, has_han};
+use crate::content::{Answer, Item, LANGS, Library, QType, Task};
+
+const POS: [&str; 15] = [
+    "n", "v", "adj", "adv", "pron", "num", "mw", "prep", "conj", "part", "interj", "onom", "aux",
+    "phrase", "idiom",
+];
+
+fn allowed_types(section: &str) -> &'static [QType] {
+    match section {
+        "l_judge" => &[QType::Judge],
+        "l_picture" | "r_picture" => &[QType::Mcq, QType::Matching, QType::Judge],
+        "l_dialog" | "l_long" | "r_sentence" | "w_component" => &[QType::Mcq],
+        "r_match" | "r_gap" => &[QType::Matching, QType::Mcq],
+        "r_passage" => &[QType::Mcq, QType::Judge],
+        "r_order" => &[QType::Order],
+        "l_entry" | "r_short" | "w_pinyin" => &[QType::Gap],
+        "w_arrange" => &[QType::Arrange],
+        _ => &[],
+    }
+}
+
+fn level_and_status(
+    id: &str,
+    hsk_level: Option<u8>,
+    level: u8,
+    status: Option<&str>,
+    errors: &mut Vec<String>,
+    warnings: &mut Vec<String>,
+) {
+    match hsk_level {
+        Some(h @ 1..=9) => {
+            let (lo, hi) = super::blueprint::difficulty_band(h);
+            if !(lo..=hi).contains(&level) {
+                warnings.push(format!(
+                    "{id}: level {level} ngoài dải gợi ý {lo}–{hi} của HSK{h}"
+                ));
+            }
+        }
+        _ => errors.push("hsk_level phải 1..9".into()),
+    }
+    match status {
+        Some("reviewed") => {}
+        Some("draft") => warnings.push(format!("{id}: status draft (chưa rà soát)")),
+        _ => errors.push("status phải là draft/reviewed".into()),
+    }
+}
+
+fn squeeze(s: &str) -> String {
+    super::text::fold_fullwidth(s)
+        .chars()
+        .filter(|c| c.is_alphanumeric())
+        .flat_map(char::to_lowercase)
+        .collect()
+}
+
+/// True when `rest` is exactly the pieces joined in some order, each used once.
+fn tiles(rest: &str, pieces: &mut Vec<String>) -> bool {
+    if pieces.is_empty() {
+        return rest.is_empty();
+    }
+    for i in 0..pieces.len() {
+        if rest.starts_with(pieces[i].as_str()) {
+            let piece = pieces.remove(i);
+            let ok = tiles(&rest[piece.len()..], pieces);
+            pieces.insert(i, piece);
+            if ok {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Errors for an `exam:"hsk"` item; soft issues go to `warnings`.
+pub fn item(it: &Item, warnings: &mut Vec<String>) -> Vec<String> {
+    let mut e = Vec::new();
+    level_and_status(
+        &it.id,
+        it.hsk_level,
+        it.level,
+        it.status.as_deref(),
+        &mut e,
+        warnings,
+    );
+    if it.passages.is_empty()
+        && it.audio_script.is_empty()
+        && it.questions.iter().all(|q| q.prompt.trim().is_empty())
+    {
+        e.push("item hsk cần passages, audio_script hoặc prompt câu hỏi".into());
+    }
+    for line in &it.audio_script {
+        if !line.voice.starts_with("zh") {
+            e.push(format!("voice '{}' phải bắt đầu bằng zh", line.voice));
+        }
+    }
+    let speakers: HashSet<_> = it
+        .audio_script
+        .iter()
+        .map(|l| l.speaker.as_str())
+        .filter(|s| !s.is_empty())
+        .collect();
+    if speakers.len() >= 2 && it.audio_script.iter().any(|l| l.gender.is_none()) {
+        warnings.push(format!("{}: nhiều người nói nhưng thiếu gender", it.id));
+    }
+    if it.hsk_level.is_some_and(|h| h <= 2)
+        && (it.passages.iter().any(|p| p.pinyin.is_none())
+            || it.audio_script.iter().any(|l| l.pinyin.is_none()))
+    {
+        warnings.push(format!("{}: HSK1–2 nên có pinyin cho mọi đoạn", it.id));
+    }
+    let texts: Vec<&str> = it
+        .passages
+        .iter()
+        .map(|p| p.text.as_str())
+        .chain(it.audio_script.iter().map(|l| l.text.as_str()))
+        .chain(it.questions.iter().map(|q| q.prompt.as_str()))
+        .collect();
+    if !texts.iter().any(|t| has_han(t)) {
+        warnings.push(format!("{}: không có chữ Hán", it.id));
+    }
+    if texts.iter().any(|t| halfwidth_punct_near_han(t)) {
+        warnings.push(format!("{}: dấu câu nửa độ cạnh chữ Hán", it.id));
+    }
+    let allowed = allowed_types(&it.section);
+    for q in &it.questions {
+        let tag = &q.id;
+        if !allowed.contains(&q.kind) {
+            e.push(format!(
+                "{tag}: dạng câu không hợp với section {}",
+                it.section
+            ));
+            continue;
+        }
+        let answers = q.answer.all();
+        match q.kind {
+            QType::Judge => {
+                if !matches!(q.answer, Answer::One(_))
+                    || !crate::content::JUDGE.contains(&answers[0])
+                {
+                    e.push(format!("{tag}: answer judge phải là 对 hoặc 错"));
+                }
+            }
+            QType::Order => {
+                let mut want: Vec<String> = q.labels().iter().map(|l| l.to_uppercase()).collect();
+                want.sort();
+                let mut got: Vec<String> = answers
+                    .first()
+                    .map(|a| {
+                        squeeze(a)
+                            .to_uppercase()
+                            .chars()
+                            .map(String::from)
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                got.sort();
+                if q.options.len() < 2 || !matches!(q.answer, Answer::One(_)) || got != want {
+                    e.push(format!("{tag}: answer order phải là hoán vị của các nhãn"));
+                }
+            }
+            QType::Arrange => {
+                let mut pieces: Vec<String> = q.options.iter().map(|o| squeeze(o)).collect();
+                if pieces.len() < 2
+                    || pieces.iter().any(String::is_empty)
+                    || !answers.iter().all(|a| tiles(&squeeze(a), &mut pieces))
+                {
+                    e.push(format!(
+                        "{tag}: mỗi answer arrange phải dùng đủ các mảnh, mỗi mảnh một lần"
+                    ));
+                }
+            }
+            _ => {}
+        }
+    }
+    e
+}
+
+/// Errors for an `exam:"hsk"` task.
+pub fn task(t: &Task, warnings: &mut Vec<String>) -> Vec<String> {
+    let mut e = Vec::new();
+    level_and_status(
+        &t.id,
+        t.hsk_level,
+        t.level,
+        t.status.as_deref(),
+        &mut e,
+        warnings,
+    );
+    if t.section.starts_with("t_")
+        && (t.source_text.as_deref().is_none_or(|s| s.trim().is_empty())
+            || t.references.iter().all(|r| !has_han(r)))
+    {
+        e.push("bài dịch cần source_text và ít nhất một references tiếng Trung".into());
+    }
+    if t.section == "w_sentence" && t.keywords.as_ref().is_none_or(Vec::is_empty) {
+        e.push("w_sentence cần keywords (từ cho sẵn)".into());
+    }
+    e
+}
+
+/// Rules for course words carrying a `zh` block and for course languages.
+pub fn vocab(lib: &Library, errors: &mut Vec<String>, warnings: &mut Vec<String>) {
+    for c in &lib.courses {
+        if !LANGS.contains(&c.lang.as_str()) {
+            errors.push(format!("{}: lang phải là en/zh", c.id));
+        }
+    }
+    let course_lang: HashMap<&str, &str> = lib
+        .courses
+        .iter()
+        .map(|c| (c.id.as_str(), c.lang.as_str()))
+        .collect();
+    let lesson_zh: HashMap<&str, bool> = lib
+        .course_lessons
+        .iter()
+        .map(|l| {
+            (
+                l.id.as_str(),
+                course_lang.get(l.course_id.as_str()) == Some(&"zh"),
+            )
+        })
+        .collect();
+    let mut seen = HashSet::new();
+    for w in &lib.course_words {
+        let in_zh = lesson_zh
+            .get(w.lesson_id.as_str())
+            .copied()
+            .unwrap_or(false);
+        let z = match (&w.zh, in_zh) {
+            (None, false) => continue,
+            (Some(z), true) => z,
+            _ => {
+                errors.push(format!(
+                    "{}: khối zh chỉ dùng và bắt buộc trong khóa lang zh",
+                    w.id
+                ));
+                continue;
+            }
+        };
+        let id_ok =
+            w.id.strip_prefix(&format!("zh:{}:", w.term))
+                .is_some_and(|rest| !rest.is_empty() && !rest.contains(char::is_whitespace));
+        if !id_ok
+            || !has_han(&w.term)
+            || z.pinyin.trim().is_empty()
+            || !(1..=7).contains(&z.hsk)
+            || z.hsk2021.is_some_and(|h| !(1..=7).contains(&h))
+            || (z.hsk <= 6 && z.pos.is_empty())
+            || z.pos.iter().any(|p| !POS.contains(&p.as_str()))
+            || !matches!(z.status.as_str(), "draft" | "reviewed")
+        {
+            errors.push(format!(
+                "{}: từ HSK cần id zh:<chữ>:<pinyin>, chữ Hán, pinyin, hsk 1..7, pos hợp lệ, status",
+                w.id
+            ));
+        }
+        if !seen.insert((w.term.as_str(), z.pinyin.as_str())) && !w.id.contains('#') {
+            errors.push(format!("{}: trùng chữ và pinyin, cần hậu tố #n", w.id));
+        }
+        let chars = count_han(&w.term);
+        match &z.hanviet {
+            None if z.hsk <= 6 => warnings.push(format!("{}: thiếu Hán Việt", w.id)),
+            Some(hv) if hv.split_whitespace().count() != chars => {
+                warnings.push(format!("{}: số âm Hán Việt khác số chữ Hán", w.id))
+            }
+            _ => {}
+        }
+        if z.trad
+            .as_ref()
+            .is_some_and(|t| t.chars().count() != w.term.chars().count())
+        {
+            warnings.push(format!("{}: phồn thể khác độ dài", w.id));
+        }
+        if z.hsk <= 4 && z.examples.is_empty() {
+            warnings.push(format!("{}: HSK1–4 thiếu câu ví dụ", w.id));
+        }
+        if z.examples.iter().any(|x| !x.zh.contains(&w.term)) {
+            warnings.push(format!("{}: câu ví dụ không chứa từ", w.id));
+        }
+    }
+}
+
+/// Character table rules (§2.6). Draft words are not warnings: authoring keeps them for a while
+/// and `validate` prints their count instead (§2.1 "đếm").
+pub fn chars(lib: &Library, errors: &mut Vec<String>, warnings: &mut Vec<String>) {
+    let mut seen = HashSet::new();
+    for c in &lib.zh_chars {
+        let mut it = c.char.chars();
+        let single = it.next().is_some_and(super::text::is_han) && it.next().is_none();
+        if !single
+            || !(1..=64).contains(&c.strokes)
+            || !(1..=214).contains(&c.radical)
+            || !matches!(c.status.as_str(), "draft" | "reviewed")
+            || !seen.insert(c.char.as_str())
+        {
+            errors.push(format!(
+                "chữ '{}': cần đúng 1 chữ Hán không trùng, số nét 1–64, bộ 1–214, status",
+                c.char
+            ));
+        }
+    }
+    let mut missing: Vec<char> = lib
+        .course_words
+        .iter()
+        .filter(|w| w.zh.as_ref().is_some_and(|z| z.hsk <= 3))
+        .flat_map(|w| w.term.chars())
+        .filter(|&c| super::text::is_han(c) && !seen.contains(c.to_string().as_str()))
+        .collect();
+    missing.sort_unstable();
+    missing.dedup();
+    if !missing.is_empty() {
+        warnings.push(format!(
+            "bảng chữ thiếu {} chữ dùng trong từ HSK1–3: {}",
+            missing.len(),
+            missing.iter().take(20).collect::<String>()
+        ));
+    }
+}
+
+/// Whether a content file sits in the right tree: Chinese entities under `zh/`, others outside.
+/// Compared per path component so `\` and `/` separators both work.
+pub fn placed_right(file: &str, zh: bool) -> bool {
+    let in_zh = Path::new(file)
+        .components()
+        .next()
+        .is_some_and(|c| c == Component::Normal("zh".as_ref()));
+    in_zh == zh
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tiles_accepts_any_complete_order_only() {
+        let mut pieces = vec!["我".to_string(), "喜欢".into(), "茶".into()];
+        assert!(tiles("我喜欢茶", &mut pieces));
+        assert!(tiles("茶我喜欢", &mut pieces));
+        assert!(!tiles("我喜欢", &mut pieces));
+        assert!(!tiles("我喜欢茶茶", &mut pieces));
+        assert_eq!(pieces.len(), 3);
+    }
+
+    #[test]
+    fn placement_compares_path_components() {
+        assert!(placed_right("zh/sample/a.json", true));
+        assert!(placed_right("zh\\sample\\a.json", cfg!(windows)));
+        assert!(placed_right("toeic/a.json", false));
+        assert!(!placed_right("zhx/a.json", true));
+    }
+}

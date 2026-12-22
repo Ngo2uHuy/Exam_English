@@ -115,6 +115,15 @@ Mốc 2026-12-22: build, formatter, Clippy `-D warnings`, **40 Rust test và l�
 
 Kho hiện tại: 541 item/1.122 câu và 465 task (gồm 320 item + 320 task nền tảng mới); 750 từ luyện thi, 40 bài chiến lược, 40 liên kết web. EnglishMoMo giữ nguyên 26 khóa/1.062 bài/9.790 entry; kho tự soạn thêm 1 khóa/192 bài/1.120 entry. Mỗi gói chủ đề có 10 từ nền dùng chung trong lĩnh vực + 5 cụm riêng, một số gói có tài liệu gốc bổ trợ. Gói ngắn level 2–3 dùng chung hai kỳ thi, không vào đề thi thử, không tạo band/điểm thi hoặc cập nhật chẩn đoán.
 
+## Nguồn dữ liệu tiếng Trung
+
+Từ vựng HSK1-3 (1.000 từ) và bảng chữ nằm ở `content/zh/vocab` và `content/zh/hanzi`; chỉ dùng nội bộ. Pipeline: `scripts/zh/extract_sources.cjs` (đọc `local/zh-sources/`, kiểm sha256 trong `scripts/zh/sources.json`) rồi `scripts/zh/build_lexicon.cjs`; thêm `--check` để kiểm sinh lại khớp byte, chạy được khi offline.
+
+- [harukicoder/hsk30](https://github.com/harukicoder/hsk30): bảng từ/chữ theo đại cương HSK 2025, quyết định cấp `zh.hsk`. MIT, © 2026 Alvaro Serrano. Bản gốc của CTI/CLEC không có giấy phép mở.
+- [ivankra/hsk30](https://github.com/ivankra/hsk30): pinyin, phồn thể, cấp GF0025-2021 và bảng phồn→giản `src/zh/t2s.tsv`. MIT, © Ivan Krasilnikov, Shawky, Pleco Inc.
+- [Unihan](https://www.unicode.org/charts/unihan.html) (Unicode License v3, © 1991-2026 Unicode, Inc.): số nét, bộ thủ, cách đọc dùng để đối chiếu pinyin.
+- Nghĩa Việt, Hán Việt, từ loại, câu ví dụ, tên 214 bộ thủ và cách chia bài do dự án tự soạn. Không đóng gói CC-CEDICT. Mục `status: draft` là chưa được người rà soát.
+
 ## Hợp đồng API hiện tại
 
 Các endpoint `/api/*` trừ đăng ký/đăng nhập cần cookie session. Mọi request ghi dữ liệu cần `Content-Type: application/json` và `X-Exam-Request: 1`; server không cấp CORS. Body tối đa 64 KiB.

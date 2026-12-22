@@ -108,6 +108,12 @@ fn select_items<'a>(s: &'a AppState, i: &Start) -> Result<Vec<&'a Item>, ApiErro
         .collect();
     available.shuffle(&mut rand::rng());
     if i.mode == "full" {
+        if i.exam == Exam::Hsk {
+            return Err(ApiError(
+                StatusCode::CONFLICT,
+                "Đề full HSK chờ blueprint đã đối chiếu đề mẫu (Đợt 4)".into(),
+            ));
+        }
         if i.exam == Exam::Ielts {
             let required = if i.skill == Skill::Listening {
                 vec!["section1", "section2", "section3", "section4"]
@@ -219,15 +225,24 @@ async fn start(
             "Mode mini/full/diagnostic và kỹ năng listening/reading",
         ));
     }
-    let profile: Option<String> =
+    let profile: Option<(String, f64)> =
         s.db.conn()
-            .query_row("SELECT exam FROM profiles WHERE user_id=?1", [u], |r| {
-                r.get(0)
-            })
+            .query_row(
+                "SELECT exam,target FROM profiles WHERE user_id=?1",
+                [u],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
             .optional()?;
-    if profile.as_deref() != Some(i.exam.as_str()) {
+    let Some((exam, target)) = profile.filter(|(exam, _)| exam == i.exam.as_str()) else {
         return Err(ApiError::bad_request("Lưu hồ sơ đúng kỳ thi trước"));
+    };
+    // Item selection below is TOEIC/IELTS-shaped and ignores hsk_level; Đợt 4 builds HSK papers.
+    if exam == Exam::Hsk.as_str() {
+        return Err(ApiError::bad_request(
+            "Thi thử và chẩn đoán HSK sẽ có khi blueprint đề được đối chiếu (Đợt 4)",
+        ));
     }
+    let paper = crate::zh::blueprint::paper(target as u8);
     let mut items = select_items(&s, &i)?;
     items.sort_by_key(|it| exam_order(it));
     let duration = match (i.exam, i.skill, i.mode.as_str()) {
@@ -235,12 +250,15 @@ async fn start(
         (_, Skill::General, "mini") => 2400,
         (Exam::Toeic, Skill::General, _) => 7200,
         (Exam::Ielts, Skill::General, _) => 6000,
+        (Exam::Hsk, Skill::General, _) => i64::from(paper.listening_min + paper.reading_min) * 60,
         (_, _, "diagnostic") => 1800,
         (_, _, "mini") => 1200,
         (Exam::Toeic, Skill::Listening, _) => 2700,
         (Exam::Toeic, _, _) => 4500,
         (Exam::Ielts, Skill::Listening, _) => 2400,
-        _ => 3600,
+        (Exam::Ielts, _, _) => 3600,
+        (Exam::Hsk, Skill::Listening, _) => i64::from(paper.listening_min) * 60,
+        (Exam::Hsk, _, _) => i64::from(paper.reading_min) * 60,
     };
     let deadline = chrono::Utc::now().timestamp() + duration;
     let ids: Vec<_> = items.iter().map(|x| x.id.clone()).collect();
@@ -295,7 +313,12 @@ fn section_window(r: &Record, skill: Skill) -> (i64, i64) {
     if r.kind != "mock_full" || r.skill != Skill::General {
         return (start, r.deadline);
     }
-    let split = start + if r.exam == Exam::Toeic { 2700 } else { 2400 };
+    let split = start
+        + match r.exam {
+            Exam::Toeic => 2700,
+            Exam::Ielts => 2400,
+            Exam::Hsk => crate::zh::blueprint::listening_seconds(r.duration),
+        };
     if skill == Skill::Listening {
         (start, split)
     } else {
@@ -534,7 +557,7 @@ fn finish(
     let score = if r.skill != Skill::General {
         json!(scoring::estimate(r.exam, r.skill, correct, total))
     } else {
-        json!({"value":if r.exam==Exam::Toeic{Some(scores.values().filter_map(|v|v["score"]["value"].as_f64()).sum::<f64>())}else{None},"estimated":true,"note_vi":"Mô phỏng Nghe + Đọc; chưa áp giới hạn chuyển phần riêng. IELTS overall chỉ có khi đủ bốn kỹ năng."})
+        json!({"value":match r.exam {Exam::Toeic | Exam::Hsk => Some(scores.values().filter_map(|v|v["score"]["value"].as_f64()).sum::<f64>()), Exam::Ielts => None},"estimated":true,"note_vi":"Mô phỏng Nghe + Đọc; chưa áp giới hạn chuyển phần riêng. IELTS overall chỉ có khi đủ bốn kỹ năng."})
     };
     let elapsed = (chrono::Utc::now().timestamp() - (r.deadline - r.duration)).clamp(0, r.duration);
     let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"correct":correct,"total":total,"score":score,"scores":scores,"feedback":feedback,"expired":expired,"elapsed_sec":elapsed,"note_vi":"Điểm ước tính từ bộ tự biên soạn; không phải điểm thi chính thức."});
@@ -542,9 +565,9 @@ fn finish(
     if r.kind == "diagnostic" {
         for (skill, (correct, total)) in raw {
             let sql = if skill == Skill::Listening {
-                "UPDATE profiles SET est_listening=?1 WHERE user_id=?2 AND exam=?3"
+                "UPDATE exam_profiles SET est_listening=?1 WHERE user_id=?2 AND exam=?3"
             } else {
-                "UPDATE profiles SET est_reading=?1 WHERE user_id=?2 AND exam=?3"
+                "UPDATE exam_profiles SET est_reading=?1 WHERE user_id=?2 AND exam=?3"
             };
             c.execute(
                 sql,

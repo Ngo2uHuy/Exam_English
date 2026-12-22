@@ -1,0 +1,46 @@
+{
+  "resources": [
+    {
+      "id": "web-zh-hsk30-ivankra",
+      "title": "ivankra/hsk30: danh sách từ HSK 3.0 (GF0025-2021) kèm pinyin và phồn thể",
+      "provider": "ivankra (GitHub)",
+      "url": "https://github.com/ivankra/hsk30",
+      "exam": "hsk",
+      "skill": "general",
+      "kind": "reference",
+      "access": "free",
+      "license_note_vi": "Giấy phép MIT (© Ivan Krasilnikov, Shawky, Pleco Inc.). Dự án dùng để lấy pinyin, phồn thể và cấp 2021 của từ HSK1-3. Dữ liệu gốc là danh sách của Bộ Giáo dục Trung Quốc, bản chép MIT không phải bản chính thức; chỉ dùng nội bộ.",
+      "description_vi": "Bảng từ vựng và chữ HSK 3.0 dạng CSV; nguồn tra cứu cho pipeline từ vựng tiếng Trung.",
+      "verified_at": "2026-12-22",
+      "check_note_vi": "Đã xem tệp LICENSE (MIT) và ghim commit 4ff9e39 trong scripts/zh/sources.json."
+    },
+    {
+      "id": "web-zh-hsk30-haruki",
+      "title": "harukicoder/hsk30: bảng từ và chữ theo đại cương HSK 2025",
+      "provider": "harukicoder (GitHub)",
+      "url": "https://github.com/harukicoder/hsk30",
+      "exam": "hsk",
+      "skill": "general",
+      "kind": "reference",
+      "access": "free",
+      "license_note_vi": "Giấy phép MIT (© 2026 Alvaro Serrano) cho mã và bảng dẫn xuất. Bản gốc là đại cương của CTI/CLEC, không có giấy phép mở; dự án dùng bảng này để gán cấp HSK 1-7 và chỉ dùng nội bộ.",
+      "description_vi": "Bảng trích từ đại cương HSK 2025 (từ, cấp, pinyin, từ loại) làm chuẩn cấp cho từ vựng.",
+      "verified_at": "2026-12-22",
+      "check_note_vi": "Đã xem PROVENANCE.md và LICENSE; ghim commit 90c82a2 trong scripts/zh/sources.json."
+    },
+    {
+      "id": "web-zh-unihan",
+      "title": "Unicode Han Database (Unihan)",
+      "provider": "Unicode, Inc.",
+      "url": "https://www.unicode.org/charts/unihan.html",
+      "exam": "hsk",
+      "skill": "general",
+      "kind": "reference",
+      "access": "free",
+      "license_note_vi": "Unicode License v3 (© 1991-2026 Unicode, Inc.); phải giữ thông báo bản quyền. Dự án dùng số nét, bộ thủ và cách đọc Quan thoại để đối chiếu; Hán Việt do dự án tự soạn.",
+      "description_vi": "Cơ sở dữ liệu chữ Hán của Unicode: số nét, bộ thủ, cách đọc, biến thể.",
+      "verified_at": "2026-12-22",
+      "check_note_vi": "Dữ liệu lấy từ Unihan.zip (Unicode 18.0.0), sha256 ghim trong scripts/zh/sources.json."
+    }
+  ]
+}

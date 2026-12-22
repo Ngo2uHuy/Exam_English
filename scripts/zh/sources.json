@@ -1,0 +1,72 @@
+{
+  "note": "Bản thô nằm ở local/zh-sources/ (gitignore). Chạy: node scripts/zh/extract_sources.cjs --fetch --pin để tải và ghim sha256.",
+  "files": [
+    {
+      "id": "ivankra-license",
+      "path": "ivankra/LICENSE",
+      "url": "https://raw.githubusercontent.com/ivankra/hsk30/4ff9e3915ce87baaecd7ebe263085573a4ea3192/LICENSE",
+      "license": "MIT (c) Ivan Krasilnikov, Shawky, Pleco Inc.",
+      "sha256": "9cd70c000ea23c899e71b2cbe7c28e18c60937f6e74d1b344d2923f6bddae44a"
+    },
+    {
+      "id": "ivankra-words-expanded",
+      "path": "ivankra/hsk30-expanded.csv",
+      "url": "https://raw.githubusercontent.com/ivankra/hsk30/4ff9e3915ce87baaecd7ebe263085573a4ea3192/hsk30-expanded.csv",
+      "license": "MIT",
+      "version": "GF0025-2021, commit 4ff9e39 (2023-11-06)",
+      "sha256": "62c428c1fc9c221b8ae90281b9e1c72484c7ffdf3d0476e58a4e90cfe797446f"
+    },
+    {
+      "id": "ivankra-chars",
+      "path": "ivankra/hsk30-chars.csv",
+      "url": "https://raw.githubusercontent.com/ivankra/hsk30/4ff9e3915ce87baaecd7ebe263085573a4ea3192/hsk30-chars.csv",
+      "license": "MIT",
+      "version": "commit 4ff9e39",
+      "sha256": "8c5957108e6dafd120be10518a827a4d834ea3ce29acbfedeff1022cd7d05280"
+    },
+    {
+      "id": "haruki-license",
+      "path": "haruki/LICENSE",
+      "url": "https://raw.githubusercontent.com/harukicoder/hsk30/90c82a2f77ed8b75c989e613374b207809ea2ae8/LICENSE",
+      "license": "MIT (c) 2026 Alvaro Serrano",
+      "sha256": "00dcb58c6f88ad94837b8f8245653e203d571b1df4bbe315a2035aad0acff404"
+    },
+    {
+      "id": "haruki-provenance",
+      "path": "haruki/corpus/syllabus2025/PROVENANCE.md",
+      "url": "https://raw.githubusercontent.com/harukicoder/hsk30/90c82a2f77ed8b75c989e613374b207809ea2ae8/corpus/syllabus2025/PROVENANCE.md",
+      "license": "MIT",
+      "sha256": "d5c685b85592d7c06ddc15446eed3d09d54eca2992d361ae8f432fab2dce5447"
+    },
+    {
+      "id": "haruki-entries",
+      "path": "haruki/corpus/syllabus2025/syllabus2025_entries.tsv",
+      "url": "https://raw.githubusercontent.com/harukicoder/hsk30/90c82a2f77ed8b75c989e613374b207809ea2ae8/corpus/syllabus2025/syllabus2025_entries.tsv",
+      "license": "MIT",
+      "version": "Đại cương HSK 2025, commit 90c82a2 (2026-11-14)",
+      "sha256": "f251cd19b671f70dc154d4320553395d7f12dd13cac63420460f1dc7df7f5236"
+    },
+    {
+      "id": "haruki-chars",
+      "path": "haruki/corpus/syllabus2025/syllabus2025_chars.tsv",
+      "url": "https://raw.githubusercontent.com/harukicoder/hsk30/90c82a2f77ed8b75c989e613374b207809ea2ae8/corpus/syllabus2025/syllabus2025_chars.tsv",
+      "license": "MIT",
+      "sha256": "baeeb3aa87f3982e7636f25e0830f67a435db74ea04ab89cdfb28acce6f44656"
+    },
+    {
+      "id": "haruki-writing",
+      "path": "haruki/corpus/syllabus2025/syllabus2025_writing_chars.tsv",
+      "url": "https://raw.githubusercontent.com/harukicoder/hsk30/90c82a2f77ed8b75c989e613374b207809ea2ae8/corpus/syllabus2025/syllabus2025_writing_chars.tsv",
+      "license": "MIT",
+      "sha256": "9565c1b93f15345eb2e7c7cc6901d7580d600f72d003c2e5ae3c54808f476002"
+    },
+    {
+      "id": "unihan",
+      "path": "unihan/Unihan.zip",
+      "url": "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip",
+      "license": "Unicode License v3 (https://www.unicode.org/license.txt)",
+      "version": "Unicode 18.0.0",
+      "sha256": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e"
+    }
+  ]
+}

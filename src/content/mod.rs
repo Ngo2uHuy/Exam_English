@@ -23,11 +23,13 @@ pub struct Library {
     pub topic_links: Vec<crate::topics::Link>,
     pub grammar_topics: Vec<crate::grammar::Topic>,
     pub grammar_exercises: Vec<crate::grammar::Exercise>,
+    pub zh_chars: Vec<crate::zh::hanzi::ZhChar>,
     item_idx: HashMap<String, usize>,
     task_idx: HashMap<String, usize>,
     word_idx: HashMap<String, usize>,
     lesson_idx: HashMap<String, usize>,
     course_word_idx: HashMap<String, usize>,
+    lesson_lang: HashMap<String, String>,
 }
 
 #[derive(Default, Debug)]
@@ -51,6 +53,12 @@ impl Library {
     }
     pub fn course_word(&self, id: &str) -> Option<&crate::courses::CourseWord> {
         self.course_word_idx.get(id).map(|&i| &self.course_words[i])
+    }
+    /// Language of a course word, taken from its course (`en` when orphaned).
+    pub fn course_word_lang(&self, w: &crate::courses::CourseWord) -> &str {
+        self.lesson_lang
+            .get(&w.lesson_id)
+            .map_or("en", String::as_str)
     }
 
     pub fn items_in(
@@ -117,6 +125,12 @@ impl Library {
                 rep.errors.push(format!("{name}: gốc phải là object"));
                 continue;
             };
+            let before = (
+                lib.items.len(),
+                lib.tasks.len(),
+                lib.courses.len(),
+                lib.grammar_topics.len(),
+            );
             let mut matched = false;
             for key in [
                 "items",
@@ -132,6 +146,7 @@ impl Library {
                 "topic_links",
                 "grammar_topics",
                 "grammar_exercises",
+                "zh_chars",
             ] {
                 if let Some(value) = obj.get(key) {
                     matched = true;
@@ -183,13 +198,55 @@ impl Library {
             if let Some(arr) = obj.get("grammar_exercises").and_then(Value::as_array) {
                 parse_each(&name, arr, &mut lib.grammar_exercises, &mut rep);
             }
+            if let Some(arr) = obj.get("zh_chars").and_then(Value::as_array) {
+                matched = true;
+                parse_each(&name, arr, &mut lib.zh_chars, &mut rep);
+                if !arr.is_empty() && !crate::zh::validate::placed_right(&name, true) {
+                    rep.warnings.push(format!(
+                        "{name}: nội dung tiếng Trung phải nằm trong content/zh/ và ngược lại"
+                    ));
+                }
+            }
             if !matched {
                 rep.errors
                     .push(format!("{name}: cần khoá items/tasks/words/lessons"));
             }
+            let zh_flags = lib.items[before.0..]
+                .iter()
+                .map(|i| i.exam == Exam::Hsk)
+                .chain(lib.tasks[before.1..].iter().map(|t| t.exam == Exam::Hsk))
+                .chain(lib.courses[before.2..].iter().map(|c| c.lang == "zh"))
+                .chain(
+                    lib.grammar_topics[before.3..]
+                        .iter()
+                        .map(|t| t.lang == "zh"),
+                );
+            for zh in zh_flags {
+                if !crate::zh::validate::placed_right(&name, zh) {
+                    rep.warnings.push(format!(
+                        "{name}: nội dung tiếng Trung phải nằm trong content/zh/ và ngược lại"
+                    ));
+                    break;
+                }
+            }
         }
         lib.validate_and_index(&mut rep);
         crate::courses::validate(&lib, &mut rep.errors);
+        crate::zh::validate::vocab(&lib, &mut rep.errors, &mut rep.warnings);
+        crate::zh::validate::chars(&lib, &mut rep.errors, &mut rep.warnings);
+        let course_lang: HashMap<&str, &str> = lib
+            .courses
+            .iter()
+            .map(|c| (c.id.as_str(), c.lang.as_str()))
+            .collect();
+        lib.lesson_lang = lib
+            .course_lessons
+            .iter()
+            .filter_map(|l| {
+                let lang = course_lang.get(l.course_id.as_str())?;
+                Some((l.id.clone(), lang.to_string()))
+            })
+            .collect();
         lib.course_word_idx = lib
             .course_words
             .iter()
@@ -281,6 +338,12 @@ impl Library {
             if !(1..=5).contains(&t.level) {
                 errs.push("level phải 1..5".to_string());
             }
+            if t.exam == Exam::Hsk {
+                errs.extend(crate::zh::validate::task(&t, &mut rep.warnings));
+            }
+            if is_item_section(t.exam, t.skill, &t.section) {
+                errs.push("section này dùng item, không dùng task".into());
+            }
             if t.foundation && t.section != "topic" {
                 errs.push("task nền tảng phải dùng section topic".into());
             }
@@ -292,7 +355,10 @@ impl Library {
             if t.prompt.trim().is_empty() {
                 errs.push("prompt rỗng".into());
             }
-            if t.section == "w_picture" && t.keywords.as_ref().is_none_or(|k| k.len() != 2) {
+            if t.exam == Exam::Toeic
+                && t.section == "w_picture"
+                && t.keywords.as_ref().is_none_or(|k| k.len() != 2)
+            {
                 errs.push("w_picture cần đúng 2 keywords".into());
             }
             if !ids.insert(t.id.clone()) {
@@ -356,7 +422,7 @@ impl Library {
     pub fn stats(&self) -> Vec<(String, usize, usize)> {
         let mut out = Vec::new();
         for s in SECTIONS {
-            if matches!(s.skill, Skill::Listening | Skill::Reading) {
+            if is_item_section(s.exam, s.skill, s.code) {
                 let its: Vec<_> = self.items_in(s.exam, Some(s.skill), Some(s.code)).collect();
                 let q = its.iter().map(|i| i.questions.len()).sum();
                 out.push((format!("{}/{}", s.exam.as_str(), s.code), its.len(), q));
@@ -473,12 +539,17 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
                 e.push("listening thiếu audio_script".into());
             }
         }
+        // HSK sentence-level formats carry their text in the question prompt; zh::validate checks it.
         Skill::Reading => {
-            if it.passages.is_empty() && it.section != "part5" {
+            if it.passages.is_empty() && it.section != "part5" && it.exam != Exam::Hsk {
                 e.push("reading thiếu passages".into());
             }
         }
-        _ => e.push("item chỉ dành cho listening/reading".into()),
+        Skill::Writing if is_item_section(it.exam, it.skill, &it.section) => {}
+        _ => e.push("item chỉ dành cho listening/reading (HSK thêm viết khách quan)".into()),
+    }
+    if it.exam == Exam::Hsk {
+        e.extend(crate::zh::validate::item(it, &mut rep.warnings));
     }
 
     let haystack = squash(
@@ -558,6 +629,11 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
                 }
             }
             QType::Gap => {}
+            QType::Judge | QType::Order | QType::Arrange => {
+                if it.exam != Exam::Hsk {
+                    e.push(format!("{tag}: dạng judge/order/arrange chỉ dùng cho hsk"));
+                }
+            }
         }
         if q.explanation_vi.trim().is_empty() {
             rep.warnings
@@ -635,6 +711,7 @@ pub fn practice_audio(item: &Item) -> Vec<AudioLine> {
                     voice: voice.clone(),
                     gender: None,
                     text: question.prompt.clone(),
+                    pinyin: None,
                 });
             }
             for (label, option) in question.labels().iter().zip(&question.options) {
@@ -643,6 +720,7 @@ pub fn practice_audio(item: &Item) -> Vec<AudioLine> {
                     voice: voice.clone(),
                     gender: None,
                     text: format!("{label}. {option}"),
+                    pinyin: None,
                 });
             }
         }
@@ -678,6 +756,7 @@ pub fn task_public(t: &Task) -> Value {
         }
         o.insert("has_samples".into(), Value::Bool(!t.samples.is_empty()));
         o.remove("samples");
+        o.remove("references");
     }
     v
 }
@@ -699,6 +778,8 @@ mod tests {
             evidence: String::new(),
             skill_tag: String::new(),
             trap_vi: None,
+            prompt_pinyin: None,
+            options_pinyin: None,
         }
     }
 
@@ -842,5 +923,137 @@ mod tests {
         std::fs::remove_dir_all(&dir).ok();
         assert_eq!(lib.items.len(), 0);
         assert_eq!(rep.errors.len(), 2, "{:?}", rep.errors);
+    }
+
+    fn hsk_item() -> Value {
+        serde_json::json!({"id":"zh1","exam":"hsk","skill":"listening","section":"l_judge","hsk_level":1,"level":1,"status":"reviewed","title":"t",
+            "audio_script":[{"voice":"zh-CN","text":"我是学生。","pinyin":"Wǒ shì xuésheng."}],
+            "questions":[{"id":"q1","type":"judge","prompt":"他是学生。","answer":"对","explanation_vi":"x"}]})
+    }
+
+    fn hsk_errors(value: Value) -> (Vec<String>, Vec<String>) {
+        let item: Item = serde_json::from_value(value).unwrap();
+        let mut report = LoadReport::default();
+        (validate_item(&item, &mut report), report.warnings)
+    }
+
+    #[test]
+    fn hsk_items_follow_section_format_and_answer_rules() {
+        let (errors, warnings) = hsk_errors(hsk_item());
+        assert!(
+            errors.is_empty() && warnings.is_empty(),
+            "{errors:?} {warnings:?}"
+        );
+        let mut v = hsk_item();
+        v["questions"][0]["answer"] = Value::String("TRUE".into());
+        assert!(hsk_errors(v).0.iter().any(|e| e.contains("对 hoặc 错")));
+        let mut v = hsk_item();
+        v["questions"][0]["type"] = Value::String("gap".into());
+        assert!(
+            hsk_errors(v)
+                .0
+                .iter()
+                .any(|e| e.contains("không hợp với section"))
+        );
+        let mut v = hsk_item();
+        v["hsk_level"] = Value::from(10);
+        v["status"] = Value::String("done".into());
+        v["audio_script"][0]["voice"] = Value::String("en-US".into());
+        let errors = hsk_errors(v).0;
+        assert!(errors.iter().any(|e| e.contains("hsk_level")), "{errors:?}");
+        assert!(errors.iter().any(|e| e.contains("status")));
+        assert!(errors.iter().any(|e| e.contains("voice")));
+        let mut v = hsk_item();
+        v["status"] = Value::String("draft".into());
+        v["level"] = Value::from(4);
+        v["audio_script"][0]["text"] = Value::String("我是学生.".into());
+        let warnings = hsk_errors(v).1;
+        assert_eq!(warnings.len(), 3, "{warnings:?}");
+        // Order must be a permutation of the labels; arrange answers must use every piece once.
+        let mut v = hsk_item();
+        v["skill"] = Value::String("reading".into());
+        v["section"] = Value::String("r_order".into());
+        v["questions"][0] = serde_json::json!({"id":"q1","type":"order","options":["一","二","三"],"answer":"BCA","explanation_vi":"x"});
+        assert!(hsk_errors(v.clone()).0.is_empty());
+        v["questions"][0]["answer"] = Value::String("BBA".into());
+        assert!(hsk_errors(v).0.iter().any(|e| e.contains("hoán vị")));
+        let mut v = hsk_item();
+        v["skill"] = Value::String("writing".into());
+        v["section"] = Value::String("w_arrange".into());
+        v["hsk_level"] = Value::from(4);
+        v["level"] = Value::from(3);
+        v["audio_script"] = serde_json::json!([]);
+        v["questions"][0] = serde_json::json!({"id":"q1","type":"arrange","prompt":"排列：","options":["我","喜欢","茶"],"answer":["我喜欢茶。"],"explanation_vi":"x"});
+        assert!(
+            hsk_errors(v.clone()).0.is_empty(),
+            "{:?}",
+            hsk_errors(v.clone()).0
+        );
+        v["questions"][0]["answer"] = serde_json::json!(["我喜欢茶。", "我喜欢喝茶。"]);
+        assert!(hsk_errors(v).0.iter().any(|e| e.contains("mỗi mảnh")));
+        // HSK question types stay out of TOEIC/IELTS, and HSK writing tasks cannot be items there.
+        let mut v = serde_json::from_str::<Value>(include_str!(
+            "../../tests/fixtures/library/reading.json"
+        ))
+        .unwrap()["items"][0]
+            .clone();
+        v["questions"][0]["type"] = Value::String("judge".into());
+        assert!(
+            hsk_errors(v)
+                .0
+                .iter()
+                .any(|e| e.contains("chỉ dùng cho hsk"))
+        );
+        let mut v = hsk_item();
+        v["exam"] = Value::String("toeic".into());
+        assert!(
+            hsk_errors(v)
+                .0
+                .iter()
+                .any(|e| e.contains("section 'l_judge' không hợp lệ"))
+        );
+    }
+
+    #[test]
+    fn exam_scope_both_means_english_exams_and_judge_accepts_variants() {
+        assert!(ExamScope::Both.matches(Exam::Toeic) && ExamScope::Both.matches(Exam::Ielts));
+        assert!(!ExamScope::Both.matches(Exam::Hsk) && ExamScope::Hsk.matches(Exam::Hsk));
+        assert_eq!(Exam::Hsk.foundation_code(), "foundation_zh");
+        let j = q(QType::Judge, Answer::One("错".into()));
+        assert!(
+            j.is_correct("×") && j.is_correct("sai") && j.is_correct("F") && !j.is_correct("对")
+        );
+        let o = q(QType::Order, Answer::One("BAC".into()));
+        assert!(o.is_correct("b, a, c") && o.is_correct("ＢＡＣ") && !o.is_correct("ABC"));
+        assert!(q(QType::Gap, Answer::One("A1".into())).is_correct("Ａ１"));
+    }
+
+    #[test]
+    fn w_picture_keyword_rule_is_toeic_only_and_hsk_files_live_under_zh() {
+        let dir = std::env::temp_dir().join(format!(
+            "ee_zh_{}_{}",
+            std::process::id(),
+            rand::random::<u64>()
+        ));
+        std::fs::create_dir_all(dir.join("zh")).unwrap();
+        let task = |exam: &str, section: &str| serde_json::json!({"id":format!("{exam}-{section}"),"exam":exam,"skill":"writing","section":section,"level":2,"title":"t","prompt":"p","keywords":["喝茶"],"hsk_level":3,"status":"reviewed"});
+        std::fs::write(
+            dir.join("en.json"),
+            serde_json::json!({"tasks":[task("toeic","w_picture")]}).to_string(),
+        )
+        .unwrap();
+        std::fs::write(
+            dir.join("zh/ok.json"),
+            serde_json::json!({"tasks":[task("hsk","w_sentence")]}).to_string(),
+        )
+        .unwrap();
+        std::fs::write(dir.join("misplaced.json"), serde_json::json!({"tasks":[{"id":"zh-out","exam":"hsk","skill":"writing","section":"w_short","level":3,"title":"t","prompt":"p","hsk_level":4,"status":"reviewed"}]}).to_string()).unwrap();
+        let (lib, report) = Library::load(&dir);
+        std::fs::remove_dir_all(&dir).ok();
+        assert_eq!(report.errors.len(), 1, "{:?}", report.errors);
+        assert!(report.errors[0].contains("w_picture cần đúng 2 keywords"));
+        assert_eq!(lib.tasks.len(), 2);
+        assert_eq!(report.warnings.len(), 1, "{:?}", report.warnings);
+        assert!(report.warnings[0].starts_with("misplaced.json"));
     }
 }

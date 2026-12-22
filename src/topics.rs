@@ -110,11 +110,11 @@ pub fn validate(lib: &Library, errors: &mut Vec<String>) {
     }
 }
 
-// Vietnamese search without another dependency. Combining marks become separators;
-// precomposed Vietnamese letters and đ are folded explicitly.
+// Vietnamese and pinyin search without another dependency. Pinyin tone marks fold first
+// (ǎ, ǚ are not Vietnamese letters); precomposed Vietnamese letters and đ are folded explicitly.
 pub fn fold_search(text: &str) -> String {
-    text.chars()
-        .flat_map(char::to_lowercase)
+    crate::zh::pinyin::fold(text)
+        .chars()
         .filter_map(|c| {
             Some(match c {
                 'á' | 'à' | 'ả' | 'ã' | 'ạ' | 'ă' | 'ắ' | 'ằ' | 'ẳ' | 'ẵ' | 'ặ' | 'â' | 'ấ'

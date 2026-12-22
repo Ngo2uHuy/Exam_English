@@ -11,6 +11,16 @@ let fieldId = 0;
 let experience = null, experienceUserId = null, speechRelease = null;
 const platform = globalThis.EnglishPathPlatform;
 const navGroups = [['Học hôm nay',[['dashboard','Tổng quan'],['roadmap','Lộ trình'],['profile','Mục tiêu của tôi']]],['Luyện Nghe - Đọc',[['practice','Luyện tập'],['study','Đọc/nghe mở rộng'],['reading','Tin tức & sách'],['topics','Chủ đề & lĩnh vực']]],['Viết - Nói',[['writing','Luyện Viết'],['speaking','Luyện Nói']]],['Thi thử',[['tests','Thi thử & chẩn đoán'],['errors','Sổ lỗi sai']]],['Tiến độ',[['reports','Thống kê & báo cáo']]],['Từ vựng & Ngữ pháp',[['srs','Ôn flashcard'],['courses','Khóa từ vựng'],['vocab','Từ vựng'],['grammar','Game ngữ pháp']]],['YouTube',[['youtube','YouTube']]],['Tài liệu',[['lessons','Bài học'],['resources','Tài liệu web']]]];
+const zh = globalThis.EnglishPathZh;
+// Language is derived from the active exam profile (HSK -> zh). Pages below only exist for English content in v1.
+let profiles = null, profilePreselect = null;
+const isZh = (p = profile) => p?.lang === 'zh' || p?.exam === 'hsk';
+const voiceTag = () => isZh() ? 'zh-CN' : 'en-US';
+const enOnlyPages = new Set(['reading','topics','youtube','lessons','resources','grammar']);
+const targetText = p => p.exam === 'hsk' ? `cấp ${p.target}` : p.target;
+const examLabel = p => `${isZh(p) ? '中' : 'EN'} · ${p.exam === 'hsk' ? 'HSK' : p.exam.toUpperCase()} ${p.target}`;
+// GET endpoints whose data depends on the exam; the service worker keys its cache on the URL, so ?exam= must always be sent.
+const EXAM_SCOPED = /^\/(dashboard|progress|plan|roadmap(\/calendar)?|reports\/(summary|weekly)|courses(\/[^?]*)?|course-lessons\/[^?]*|grammar|submissions(\/\d+)?|srs|errors)(\?|$)/;
 const skillNames = {listening:'Nghe',reading:'Đọc',writing:'Viết',speaking:'Nói',general:'Nghe + Đọc'};
 
 // Study stopwatch: counts only while the tab is visible and the learner is active; all spans use Date.now deltas.
@@ -155,6 +165,7 @@ function showError(error) {
 
 async function api(path, method = 'GET', body, options = {}) {
   let response;
+  if (method === 'GET' && profile && EXAM_SCOPED.test(path) && !/[?&]exam=/.test(path)) path += `${path.includes('?') ? '&' : '?'}exam=${profile.exam}`;
   try {
     response = await fetch(`/api${path}`, {
       method, credentials: 'same-origin',
@@ -175,7 +186,7 @@ async function api(path, method = 'GET', body, options = {}) {
   const type = response.headers.get('content-type') || '';
   const data = type.includes('application/json') ? await response.json() : null;
   if (!response.ok) {
-    if (response.status === 401 && user) { user = null; profile = null; renderAuth(); }
+    if (response.status === 401 && user) { user = null; profile = null; profiles = null; renderAuth(); }
     const error = new Error(data?.error || (response.status === 422 ? 'Dữ liệu chưa đúng định dạng.' : `Yêu cầu thất bại (${response.status}).`));
     error.status = response.status;
     throw error;
@@ -219,7 +230,7 @@ function ensureExperience() {
 
 function renderAuth(register = false) {
   cleanupView(); studyTimer.stop();
-  experience?.dispose(); experience = null; experienceUserId = null;
+  experience?.dispose(); experience = null; experienceUserId = null; delete document.body.dataset.lang;
   root.innerHTML = `<div class="auth"><section class="auth-story"><div class="brand">english<span>path.</span></div><p class="eyebrow">Mỗi ngày một bước tiến</p><h1>Mục tiêu rõ ràng.<br>Tiến bộ từng ngày.</h1><p class="lead">Góc học TOEIC & IELTS của bạn, với bài luyện theo từng phần và giải thích bằng tiếng Việt.</p></section><section class="auth-panel"><div><p class="eyebrow">Bắt đầu hành trình</p><h2></h2><p class="muted">Lưu lại từng bài luyện, theo dõi những gì bạn đã học.</p><form class="stack"><label class="field">Tên đăng nhập<input name="username" autocomplete="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]+" required></label><label class="field">Mật khẩu<input name="password" type="password" minlength="10" maxlength="128" required></label><label class="field" id="display-field">Tên hiển thị<input name="display_name" maxlength="80" autocomplete="nickname"></label><button class="btn" type="submit"></button></form><div id="auth-toggle"></div></div></section></div>`;
   root.querySelector('.auth-panel h2').textContent = register ? 'Tạo tài khoản' : 'Chào mừng bạn trở lại';
   root.querySelector('#display-field').hidden = !register;
@@ -246,10 +257,14 @@ function shell(title, subtitle) {
   root.querySelector('main h1').textContent = title;
   root.querySelector('#subtitle').textContent = subtitle;
   if(speechConfig?.engine==='supertonic3')root.querySelector('#subtitle').after(el('small','Giọng đọc: Supertonic-3 chạy trên máy · giọng nam/nữ; accent có thể khác bài gốc.','speech-engine muted'));
-  root.querySelector('.badge').textContent = profile ? `${profile.exam.toUpperCase()} · Mục tiêu ${profile.target}` : 'Bước đầu tiên';
+  root.querySelector('.badge').textContent = profile ? `${profile.exam.toUpperCase()} · Mục tiêu ${targetText(profile)}` : 'Bước đầu tiên';
+  document.body.dataset.lang = isZh() ? 'zh' : 'en';
+  if (profile) root.querySelector('.topbar-end').prepend(langSwitch());
   for (const [group,items] of navGroups) {
+    const visible = items.filter(([id]) => !(isZh() && enOnlyPages.has(id)));
+    if (!visible.length) continue;
     root.querySelector('nav').append(el('p',group,'nav-group'));
-    for (const [id,label] of items) {
+    for (const [id,label] of visible) {
       const node = button(label, () => navigate(id));
       node.className = page === id ? 'active' : '';
       if (page === id) node.setAttribute('aria-current','page');
@@ -257,13 +272,14 @@ function shell(title, subtitle) {
       root.querySelector('nav').append(node);
     }
   }
+  if (isZh()) root.querySelector('nav').append(el('p','Tin tức & sách, Chủ đề, YouTube, Ngữ pháp và Tài liệu web hiện chỉ có tiếng Anh.','nav-note muted'));
   const logout = button('Đăng xuất', async () => {
     if (pendingSave) await pendingSave();
     await studyTimer.flush();
     await api('/auth/logout', 'POST', {});
     // The service worker holds this user's API cache; drop it before another account can sign in.
     await platform?.sw.clear(); platform?.clearUser();
-    user = null; profile = null; platform?.session.clear(); history.replaceState(null,'','#/');
+    user = null; profile = null; profiles = null; platform?.session.clear(); history.replaceState(null,'','#/');
     renderAuth();
   },true);
   logout.classList.add('ghost'); logout.title = 'Đăng xuất'; root.querySelector('.topbar-end').append(logout);
@@ -275,9 +291,44 @@ function shell(title, subtitle) {
   return view;
 }
 
+async function loadProfiles() {
+  // Optional: without the list the switcher degrades to the current profile only.
+  profiles = (await api('/profiles').catch(() => null))?.profiles || null;
+}
+function langSwitch() {
+  const wrap = el('div',undefined,'lang-switch'), list = el('div',undefined,'lang-list'), rows = profiles?.length ? profiles : [profile];
+  wrap.setAttribute('role','group'); wrap.setAttribute('aria-label','Ngôn ngữ học');
+  const toggle = button(examLabel(profile),() => { const open = wrap.classList.toggle('open'); toggle.setAttribute('aria-expanded',String(open)); },true);
+  toggle.classList.add('lang-current'); toggle.setAttribute('aria-haspopup','true'); toggle.setAttribute('aria-expanded','false');
+  for (const p of rows) {
+    const item = button(examLabel(p),async () => { wrap.classList.remove('open'); if (p.exam !== profile.exam) await switchExam(p.exam); },true);
+    item.dataset.exam = p.exam; item.setAttribute('aria-pressed',String(p.exam === profile.exam)); if (isZh(p)) item.lang = 'zh-CN'; list.append(item);
+  }
+  // A second language is offered while one side (English or Chinese) has no profile yet.
+  const missing = !rows.some(p => isZh(p)) ? 'hsk' : !rows.some(p => !isZh(p)) ? 'toeic' : null;
+  if (missing) list.append(button('+ Thêm ngôn ngữ',() => { wrap.classList.remove('open'); profilePreselect = missing; return navigate('profile'); },true));
+  wrap.append(toggle,list); return wrap;
+}
+async function switchExam(exam) {
+  if (pendingSave) await pendingSave();
+  stopAudio();
+  await api('/profile/active','POST',{exam});
+  profile = await api('/profile'); await loadProfiles();
+  platform?.session.save(user,profile);
+  speechConfig = await api('/speech/status').catch(() => speechConfig);
+  // Anything the new language lacks (English-only pages) falls back to the dashboard inside navigate().
+  await navigate(page);
+  document.querySelector('.lang-list [aria-pressed=true]')?.focus();
+}
+function openLangMenu() {
+  const wrap = document.querySelector('.lang-switch'); if (!wrap) return;
+  wrap.classList.add('open'); wrap.querySelector('.lang-current')?.setAttribute('aria-expanded','true');
+  (wrap.querySelector('.lang-list [aria-pressed=true]') || wrap.querySelector('.lang-list button'))?.focus();
+}
+
 async function loadUser() {
   // Without network the last known identity is reused; the session cookie is still validated by the first online call.
-  try { user = await api('/me'); profile = await api('/profile'); platform?.session.save(user,profile); }
+  try { user = await api('/me'); profile = await api('/profile'); platform?.session.save(user,profile); await loadProfiles(); }
   catch (error) {
     const saved = error.offline && platform?.session.load();
     if (!saved) throw error;
@@ -296,6 +347,7 @@ async function navigate(next) {
   if (pendingSave) await pendingSave();
   page = next;
   if (!profile && page !== 'profile') page = 'profile';
+  if (isZh() && enOnlyPages.has(page)) page = 'dashboard';
   go(`#/${page}`);
   if (page === 'profile') return renderProfile();
   if (page === 'practice') return renderPracticeList();
@@ -339,21 +391,27 @@ async function runAction(action) {
 
 function renderProfile() {
   const view = shell('Đặt mục tiêu của bạn', 'Chọn kỳ thi và nhịp học phù hợp với lịch sinh hoạt. Bạn có thể thay đổi bất cứ lúc nào.');
-  view.innerHTML = `<form class="card stack profile-form"><label class="field">Kỳ thi<select name="exam"><option value="toeic">TOEIC</option><option value="ielts">IELTS Academic</option></select></label><label class="field">Điểm mục tiêu<input type="number" name="target" required></label><div class="grid"><label class="field">Ngày thi (không bắt buộc)<input type="date" name="exam_date"></label><label class="field">Số phút học mỗi ngày<input type="number" name="daily_minutes" min="15" max="240" required></label></div><div><button class="btn" type="submit">Lưu mục tiêu</button></div><small>Khi chuyển kỳ thi, lịch sử bài luyện của kỳ thi trước vẫn được giữ lại.</small></form>`;
+  view.innerHTML = `<form class="card stack profile-form"><label class="field">Kỳ thi<select name="exam"><option value="toeic">TOEIC</option><option value="ielts">IELTS Academic</option><option value="hsk">HSK 3.0 (tiếng Trung)</option></select></label><label class="field">Điểm mục tiêu<input type="number" name="target" required><select name="hsk_level" hidden>${[1,2,3,4,5,6,7,8,9].map(n => `<option value="${n}">HSK ${n}</option>`).join('')}</select></label><p class="muted hsk-note" hidden>HSK 3.0 có 9 cấp. Chọn cấp 7, 8 hay 9 đều thi chung một đề 7–9. HSKK (thi nói) là kỳ thi riêng.</p><div class="grid"><label class="field">Ngày thi (không bắt buộc)<input type="date" name="exam_date"></label><label class="field">Số phút học mỗi ngày<input type="number" name="daily_minutes" min="15" max="240" required></label></div><div><button class="btn" type="submit">Lưu mục tiêu</button></div><small>Khi chuyển kỳ thi, lịch sử bài luyện của kỳ thi trước vẫn được giữ lại.</small></form>`;
   const form = view.querySelector('form');
   const fields = form.elements;
-  fields.exam.value = profile?.exam || 'toeic';
+  fields.exam.value = profilePreselect || profile?.exam || 'toeic'; profilePreselect = null;
+  // The form edits the profile of the chosen exam: reuse its saved values when that exam already has one.
+  const saved = exam => (profile?.exam === exam ? profile : profiles?.find(p => p.exam === exam));
   function updateTarget() {
-    const toeic = fields.exam.value === 'toeic';
+    const kind = fields.exam.value, toeic = kind === 'toeic', hsk = kind === 'hsk', old = saved(kind);
+    fields.target.hidden = hsk; fields.target.disabled = hsk; fields.hsk_level.hidden = !hsk; fields.hsk_level.disabled = !hsk;
+    form.querySelector('.hsk-note').hidden = !hsk;
     fields.target.min = toeic ? 450 : 5;
     fields.target.max = toeic ? 990 : 8.5;
     fields.target.step = toeic ? 5 : .5;
-    fields.target.value = profile?.exam === fields.exam.value ? profile.target : (toeic ? 750 : 6.5);
+    fields.target.value = old && !hsk ? old.target : (toeic ? 750 : 6.5);
+    fields.hsk_level.value = old && hsk ? old.target : 3;
   }
   updateTarget();
-  fields.exam.addEventListener('change', updateTarget);
-  fields.daily_minutes.value = profile?.daily_minutes || 45;
-  fields.exam_date.value = profile?.exam_date || '';
+  fields.exam.addEventListener('change', () => { updateTarget(); const old = saved(fields.exam.value); if (old) { fields.daily_minutes.value = old.daily_minutes || 45; fields.exam_date.value = old.exam_date || ''; } });
+  const initial = saved(fields.exam.value);
+  fields.daily_minutes.value = initial?.daily_minutes || 45;
+  fields.exam_date.value = initial?.exam_date || '';
   const now = new Date();
   fields.exam_date.min = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
   form.addEventListener('submit', async (event) => {
@@ -361,7 +419,9 @@ function renderProfile() {
     const submit = form.querySelector('button');
     submit.disabled = true;
     try {
-      profile = await api('/profile', 'PUT', { exam: fields.exam.value, target: Number(fields.target.value), exam_date: fields.exam_date.value || null, daily_minutes: Number(fields.daily_minutes.value) });
+      const level = fields.exam.value === 'hsk';
+      profile = await api('/profile', 'PUT', { exam: fields.exam.value, target: Number(level ? fields.hsk_level.value : fields.target.value), exam_date: fields.exam_date.value || null, daily_minutes: Number(fields.daily_minutes.value) });
+      platform?.session.save(user,profile); await loadProfiles();
       await navigate('dashboard');
     } catch (error) { showError(error); }
     finally { submit.disabled = false; }
@@ -373,7 +433,7 @@ async function renderDashboard() {
   const [data, dashboard] = await Promise.all([api('/progress'),api('/dashboard')]);
   if (!view.isConnected) return;
   const hero = el('section', undefined, 'card hero');
-  hero.append(el('p','Sẵn sàng cho hôm nay?','eyebrow'),el('h2',`${profile.daily_minutes} phút cho mục tiêu ${profile.target}`),el('p','Bắt đầu bằng một bài Nghe hoặc Đọc. Xem lại lời giải và ghi nhớ cách tìm đáp án.','lead'),button('Bắt đầu luyện tập →',() => navigate('practice')));
+  hero.append(el('p','Sẵn sàng cho hôm nay?','eyebrow'),el('h2',`${profile.daily_minutes} phút cho mục tiêu ${targetText(profile)}`),el('p','Bắt đầu bằng một bài Nghe hoặc Đọc. Xem lại lời giải và ghi nhớ cách tìm đáp án.','lead'),button('Bắt đầu luyện tập →',() => navigate('practice')));
   view.append(hero,roadmapDashboardCard(dashboard.plan.roadmap));
   const study = el('section',undefined,'card study-goal'), goalMinutes = profile.daily_minutes, goalBar = el('progress',undefined,'goal-bar'), goalText = el('p',undefined,'goal-text');
   goalBar.max = goalMinutes * 60; goalBar.setAttribute('aria-label','Tiến độ học hôm nay');
@@ -412,9 +472,9 @@ async function renderDashboard() {
   estimates.append(el('h2','Ước tính đầu vào'));
   for (const [skill,label] of Object.entries(skillNames).filter(([key]) => key !== 'general')) {
     const value = dashboard.profile?.[skill];
-    estimates.append(el('p',`${label}: ${value == null ? 'chưa chẩn đoán' : value}${['writing','speaking'].includes(skill) ? ' · thang văn bản 0–9, chưa đo phát âm' : ''}`));
+    estimates.append(el('p',`${label}: ${value == null ? 'chưa chẩn đoán' : value}${['writing','speaking'].includes(skill) && !isZh() ? ' · thang văn bản 0–9, chưa đo phát âm' : ''}`));
   }
-  if (dashboard.overall_estimate != null) estimates.append(el('p',`IELTS overall tham khảo: ${dashboard.overall_estimate}`),el('small',dashboard.overall_note_vi));
+  if (dashboard.overall_estimate != null) estimates.append(el('p',`${profile.exam === 'ielts' ? 'IELTS overall' : 'Điểm tổng'} tham khảo: ${dashboard.overall_estimate}`),el('small',dashboard.overall_note_vi));
   estimates.append(button('Làm chẩn đoán đầu vào',() => navigate('tests'),true));
   view.insertBefore(estimates,view.lastChild);
   if (dashboard.weak_tags.length) {
@@ -610,6 +670,7 @@ async function renderPracticeList() {
 }
 
 function speak(lines, rate = .9, onLine = () => {}) {
+  if (isZh()) return speakZh(lines,rate,onLine);
   if (speechConfig?.engine === 'supertonic3') return speakLocal(lines,rate,onLine);
   if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) throw new Error('Trình duyệt chưa hỗ trợ đọc văn bản. Hãy dùng Chrome hoặc Edge.');
   const release = experience?.hold('speech');
@@ -624,7 +685,7 @@ function speak(lines, rate = .9, onLine = () => {}) {
     const line = lines[index++];
     onLine(index - 1);
     const utterance = new SpeechSynthesisUtterance(line.text);
-    utterance.lang = line.voice || 'en-US';
+    utterance.lang = line.voice || voiceTag();
     utterance.voice = voices.find(v => v.lang === utterance.lang) || null;
     utterance.rate = rate;
     utterance.onend = next;
@@ -632,6 +693,24 @@ function speak(lines, rate = .9, onLine = () => {}) {
     try { speechSynthesis.speak(utterance); } catch (error) { finish(); showError(error); }
   }
   next();
+}
+
+// Chinese uses the browser's zh-CN voices; without one the transcript is shown so the lesson stays usable.
+async function speakZh(lines, rate, onLine) {
+  stopAudio(); const epoch = speechEpoch, release = experience?.hold('speech'), status = document.querySelector('#speech-status');
+  speechRelease = release;
+  const finish = () => { release?.(); if (speechRelease === release) speechRelease = null; };
+  try {
+    await zh.ready();
+    if (epoch !== speechEpoch) return;
+    const result = await zh.speak(lines,{rate,onLine,isCancelled:() => epoch !== speechEpoch});
+    if (!result.ok && epoch === speechEpoch) {
+      if (status) {
+        const reason = result.reason === 'no-voice' || result.reason === 'unsupported' ? 'Thiết bị chưa có giọng đọc tiếng Trung (zh-CN). Cài giọng tại Settings → Time & Language → Speech (Windows) hoặc dùng Edge. Transcript:' : 'Không phát được giọng đọc tiếng Trung. Transcript:';
+        status.hidden = false; status.replaceChildren(el('span',reason),el('span',lines.map(line => line.text).join('\n'),'zh-transcript'));
+      } else showError(new Error('Không phát được giọng đọc tiếng Trung.'));
+    } else if (status && epoch === speechEpoch) status.hidden = true;
+  } finally { finish(); }
 }
 
 function speechChunks(text) {
@@ -715,8 +794,10 @@ function renderAttempt(attempt) {
   const audioLines = [...(item.audio_script || [])];
   if (item.options_audio_only) audioLines.splice(0,audioLines.length,...practiceAudio(item));
   const view = shell(item.title,`${item.foundation ? 'Nền tảng dùng chung · không phải đề thi' : item.exam.toUpperCase() + ' · ' + item.section} · ${item.questions.length} câu`);
-  if (!result && item.skill === 'reading') addCountdown(view,item.exam === 'ielts' ? 1200 : item.questions.length * 60,'Định mức đọc');
-  else if (!result && item.skill === 'listening') addCountdown(view,Math.max(60,Math.round(audioLines.join(' ').split(/\s+/).length * .4) + item.questions.length * 15),'Định mức nghe');
+  // Chinese has no spaces: reading is budgeted per Han character (~100/min) and listening per spoken character (~4/s).
+  const hanLength = lines => zh.countChars(lines.map(line => line.text ?? line).join(''));
+  if (!result && item.skill === 'reading') addCountdown(view,isZh() ? Math.max(60,Math.round(zh.countChars(item.context) * .6) + item.questions.length * 20) : item.exam === 'ielts' ? 1200 : item.questions.length * 60,'Định mức đọc');
+  else if (!result && item.skill === 'listening') addCountdown(view,isZh() ? Math.max(60,Math.round(hanLength(audioLines) * .25) + item.questions.length * 20) : Math.max(60,Math.round(audioLines.join(' ').split(/\s+/).length * .4) + item.questions.length * 15),'Định mức nghe');
   if (!result && item.skill === 'listening') view.append(el('p','Trước khi nghe: đọc câu hỏi, dự đoán loại thông tin (tên, số, thời gian, lý do) và chú ý câu tự sửa.','card'));
   view.append(button(attempt.topic_id ? '← Về chủ đề' : '← Chọn phần khác',() => attempt.topic_id ? openTopic(attempt.topic_id) : navigate('practice'),true));
   if (item.context) view.append(el('p',item.context,'passage'));
@@ -896,7 +977,7 @@ async function renderVocab(offset = 0) {
     card.append(el('div',word.word,'word'),el('small',`${word.ipa} · ${word.pos}`),el('p',word.meaning_vi),el('p',word.example,'muted'));
     if (word.collocations.length) card.append(el('p',word.collocations.join(' · '),'vocab-note'));
     if (word.note_vi) card.append(el('p',word.note_vi,'vocab-note'));
-    card.append(button('Nghe phát âm',() => speak([{text:word.word,voice:'en-US'}]),true),button('Thêm vào ôn tập',async () => {
+    card.append(button('Nghe phát âm',() => speak([{text:word.word,voice:voiceTag()}]),true),button('Thêm vào ôn tập',async () => {
       await api('/srs','POST',{word:word.word});
       card.append(el('p','Đã thêm thẻ hai chiều; lịch ôn cũ được giữ.','muted'));
     },true));
@@ -1000,7 +1081,7 @@ function recorder(view, transcript, duration, limit = 0) {
       },250);
       if (Recognition && recognitionOption.checked) {
         try {
-          recognition = new Recognition(); recognition.lang = 'en-US'; recognition.continuous = true; recognition.interimResults = false;
+          recognition = new Recognition(); recognition.lang = voiceTag(); recognition.continuous = true; recognition.interimResults = false;
           textBefore = transcript.value.trim();
           recognition.onresult = event => {
             if (!live) return;
@@ -1180,7 +1261,7 @@ async function renderTests(offset = 0) {
     } catch (error) { showError(error); } finally { submit.disabled = false; }
   });
   view.append(form);
-  const audio = el('section',undefined,'card'); audio.append(button('▶ Kiểm tra giọng đọc',() => speak([{text:'Welcome. Please check that you can hear this recording clearly.',voice:'en-US'}]),true)); view.append(audio);
+  const audio = el('section',undefined,'card'); audio.append(button('▶ Kiểm tra giọng đọc',() => speak([{text:isZh() ? '欢迎。请确认您能清楚地听到这段录音。' : 'Welcome. Please check that you can hear this recording clearly.',voice:voiceTag()}]),true)); view.append(audio);
   const diagnostic = el('section',undefined,'card');
   diagnostic.append(el('h2','Chẩn đoán đủ 4 kỹ năng'),el('p','Chẩn đoán riêng Nghe hoặc Đọc có 30 phút mỗi kỹ năng. Nghe + Đọc là bài sàng lọc ngắn chung 30 phút, không thay thế hai phiên riêng. Làm thêm một bài Viết và Nói với tùy chọn cập nhật đầu vào; điểm dựa trên văn bản, chưa đo phát âm.'),button('Chẩn đoán Viết',() => renderTasks('writing',true),true),button('Chẩn đoán Nói',() => renderTasks('speaking',true),true));
   view.append(diagnostic);
@@ -1304,7 +1385,7 @@ function renderTest(data) {
       else {
         const played = data.audio_claimed.includes(item.id);
         const play = button(played ? 'Đã cấp audio · không phát lại' : '▶ Nghe một lượt',async () => {
-          if (speechConfig?.engine !== 'supertonic3' && (!window.speechSynthesis || !window.SpeechSynthesisUtterance)) throw new Error('Trình duyệt chưa có TTS. Kiểm tra giọng đọc trước khi nhận audio.');
+          if (isZh() ? !(await zh.ready()) : speechConfig?.engine !== 'supertonic3' && (!window.speechSynthesis || !window.SpeechSynthesisUtterance)) throw new Error(isZh() ? 'Chưa có giọng đọc tiếng Trung (zh-CN) nên không thể làm phần nghe có giờ. Cài giọng hoặc dùng Edge, rồi thử lại.' : 'Trình duyệt chưa có TTS. Kiểm tra giọng đọc trước khi nhận audio.');
           // tick() re-enables section buttons every 250ms; keep this one locked while the one-time claim is in flight.
           play.dataset.keepDisabled = 'true';
           let audio;
@@ -1456,7 +1537,9 @@ function renderTaskEditor(task, parent = null, diagnostic = false) {
   text.placeholder = task.skill === 'speaking' ? 'Nghe bản ghi rồi nhập hoặc sửa transcript tiếng Anh tại đây…' : 'Viết bài tiếng Anh tại đây…';
   const duration = el('input'); duration.type = 'number'; duration.min = task.skill === 'speaking' ? 1 : 0; duration.max = 14400; duration.step = 1; duration.value = parent?.metrics?.duration_sec || ''; duration.required = task.skill === 'speaking';
   const counter = el('p',undefined,'muted');
-  const updateCount = () => { counter.textContent = `${text.value.trim() ? text.value.trim().split(/\s+/u).length : 0} từ${task.min_words ? ` · Mục tiêu ${task.min_words} từ` : ''}`; };
+  const unit = isZh() ? 'chữ' : 'từ';
+  const updateCount = () => { counter.textContent = `${isZh() ? zh.countChars(text.value) : text.value.trim() ? text.value.trim().split(/\s+/u).length : 0} ${unit}${task.min_words ? ` · Mục tiêu ${task.min_words} ${unit}` : ''}`; };
+  if (isZh()) text.lang = 'zh-CN';
   text.addEventListener('input',updateCount); updateCount();
   const outline = el('textarea'); outline.rows = 3; outline.placeholder = 'Ý chính → lý do → ví dụ';
   form.append(field('Dàn ý riêng (không chấm, không lưu)',outline),field(task.skill === 'speaking' ? 'Transcript có thể chỉnh sửa' : 'Bài làm',text),counter,field('Thời lượng thực hành (giây)',duration));
@@ -1484,6 +1567,7 @@ function renderTaskEditor(task, parent = null, diagnostic = false) {
     form.append(el('p','Mỗi lượt nói có thể nộp thành một phiên bản mới để so sánh WPM và từ đệm. Tải bản ghi trước khi nộp.','footnote'));
   } else {
     addCountdown(form,(task.time_minutes || (task.exam === 'ielts' ? (/1/.test(task.section) ? 20 : 40) : 30)) * 60,'Thời gian viết');
+    // Fallback is 30 minutes for TOEIC and HSK alike; an HSK task states its own time_minutes from the blueprint.
   }
   for (const label of task.skill === 'writing' ? ['Đã trả lời đúng yêu cầu và có ý chính rõ ràng','Đã kiểm tra bố cục, từ nối và ví dụ','Đã kiểm tra từ vựng, thì và số ít/số nhiều'] : ['Đã nghe lại bản ghi và đánh dấu chỗ ngập ngừng','Đã sửa transcript theo đúng lời mình nói']) {
     const check = el('input'); check.type = 'checkbox'; check.required = true;
@@ -1568,7 +1652,7 @@ async function renderSubmission(data) {
   const view = shell('Phản hồi bài làm',`${data.task.title} · Bài #${data.id}${data.parent_id ? ` · Sửa từ #${data.parent_id}` : ''}`);
   const heuristic = data.heuristic, metrics = data.metrics;
   const hero = el('section',undefined,'card hero');
-  hero.append(el('h2',data.task.foundation ? 'Phản hồi luyện ngôn ngữ' : `Khoảng văn bản tham khảo: ${rangeText(heuristic.band_range)}`),el('p',data.task.foundation ? 'Bài theo chủ đề, không quy đổi thành điểm thi.' : 'Thang 0–9 từ dấu hiệu văn bản. Không phải điểm thi chính thức hay điểm TOEIC Writing/Speaking.'),el('p',`${metrics.word_count} từ · ${metrics.paragraphs} đoạn${data.task.skill === 'speaking' ? ` · ${Math.round(metrics.wpm)} từ/phút · ${metrics.fillers} từ đệm` : ''}`));
+  hero.append(el('h2',data.task.foundation ? 'Phản hồi luyện ngôn ngữ' : `Khoảng văn bản tham khảo: ${rangeText(heuristic.band_range)}`),el('p',data.task.foundation ? 'Bài theo chủ đề, không quy đổi thành điểm thi.' : isZh() ? 'Tín hiệu văn bản tham khảo. Không phải điểm HSK/HSKK chính thức.' : 'Thang 0–9 từ dấu hiệu văn bản. Không phải điểm thi chính thức hay điểm TOEIC Writing/Speaking.'),el('p',`${metrics.word_count} ${isZh() ? 'chữ' : 'từ'} · ${metrics.paragraphs} đoạn${data.task.skill === 'speaking' ? ` · ${Math.round(metrics.wpm)} từ/phút · ${metrics.fillers} từ đệm` : ''}`));
   for (const note of heuristic.feedback_vi) hero.append(el('p',note,'muted'));
   view.append(hero,details('Bài đã nộp',data.text));
   const names = {task_response:'Đáp ứng yêu cầu (dấu hiệu văn bản)',coherence:'Mạch lạc',lexical_resource:'Vốn từ',grammar:'Ngữ pháp',fluency_text_proxy:'Trôi chảy (ước tính văn bản)',pronunciation:'Phát âm'};
@@ -2359,7 +2443,9 @@ const appKeys = [
     kbClick(study); kbClick(count); return !!(study || count);
   }},
 ];
-platform?.keys.onNavigate(id => { if (profile) void navigate(id).catch(showError); });
+platform?.keys.onNavigate(id => { if (!profile) return; if (id === 'lang') openLangMenu(); else void navigate(id).catch(showError); });
+document.addEventListener('click',event => { if (!event.target.closest?.('.lang-switch')) document.querySelector('.lang-switch.open')?.classList.remove('open'); });
+document.addEventListener('keydown',event => { if (event.key === 'Escape') document.querySelector('.lang-switch.open')?.classList.remove('open'); });
 
 const KB_HINTS = {'Lật thẻ':'Space','Kiểm tra câu':'Enter','Câu tiếp theo':'Enter','Tiếp tục':'Enter','Thẻ tiếp':'Enter','Nộp bài & xem lời giải':'Enter','Nộp & nhận phản hồi offline':'Ctrl+Enter','● Ghi âm':'M','Dừng ghi':'M','Tạm dừng học':'T','Tiếp tục học':'T','▶ Phát bài nghe':'Space','▶ Nghe câu này':'Space','▶ Phát đoạn':'R','← Câu trước':',','Câu sau →':'.'};
 let hintFrame = 0;
@@ -2368,6 +2454,7 @@ function annotateKeys() {
   for (const node of root.querySelectorAll('button')) { const hint = KB_HINTS[node.textContent.trim()]; if (hint) platform.keys.tag(node,hint); }
   kbGrades().forEach((node,index,list) => { if (list.length === 5) platform.keys.tag(node,String(index + 1)); });
 }
+zh?.watch(root);
 if (platform) new MutationObserver(() => { if (!hintFrame) hintFrame = requestAnimationFrame(annotateKeys); }).observe(root,{childList:true,subtree:true});
 
 (async () => {

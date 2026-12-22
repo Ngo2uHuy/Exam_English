@@ -1,0 +1,172 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {spawnSync}=require('node:child_process');
+const root=path.join(__dirname,'..');
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const json=f=>JSON.parse(read(f));
+const isHan=c=>/\p{Script=Han}/u.test(c);
+const POS=new Set(['n','v','adj','adv','pron','num','mw','prep','conj','part','interj','onom','aux','phrase','idiom']);
+const syl=new Set(read('scripts/zh/data/syllables.txt').split('\n').filter(l=>l&&l[0]!=='#'));
+const strip=s=>[...s.normalize('NFC').toLowerCase()].map(c=>({'ā':'a','á':'a','ǎ':'a','à':'a','ē':'e','é':'e','ě':'e','è':'e','ī':'i','í':'i','ǐ':'i','ì':'i','ō':'o','ó':'o','ǒ':'o','ò':'o','ū':'u','ú':'u','ǔ':'u','ù':'u','ǖ':'ü','ǘ':'ü','ǚ':'ü','ǜ':'ü'}[c]||c)).join('');
+// Có tách được chuỗi pinyin (không khoảng trắng) thành đúng n âm tiết hợp lệ không; dấu ' là ranh giới bắt buộc.
+function canSplit(py,n){
+  const parts=py.normalize('NFC').toLowerCase().split(/['’]/);
+  const ok=new Map();
+  const count=s=>{ // tập số âm tiết khả dĩ của một đoạn
+    if(ok.has(s))return ok.get(s);
+    const res=new Set();
+    if(s==='')res.add(0);
+    for(let l=1;l<=6&&l<=s.length;l++){const h=s.slice(0,l);if(syl.has(strip(h))||h==='r'){for(const k of count(s.slice(l)))res.add(k+1)}}
+    ok.set(s,res);return res;
+  };
+  let sums=new Set([0]);
+  for(const p of parts){const c=count(p);const next=new Set();for(const a of sums)for(const b of c)next.add(a+b);sums=next}
+  return sums.has(n);
+}
+const hanCount=s=>[...s].filter(isHan).length;
+const vocab=[1,2,3].map(n=>json(`content/zh/vocab/hsk${n}.json`));
+const words=vocab.flatMap(v=>v.course_words);
+
+test('nguồn và bảng trích khớp (chạy được khi offline)',()=>{
+  const r=spawnSync(process.execPath,['scripts/zh/extract_sources.cjs','--check'],{cwd:root,encoding:'utf8'});
+  assert.equal(r.status,0,r.stderr+r.stdout);
+  const m=json('scripts/zh/sources.json');
+  for(const f of m.files){assert.match(f.sha256,/^[0-9a-f]{64}$/,f.id);assert.match(f.url,/^https:\/\//);assert.ok(f.license,f.id)}
+  assert.ok(m.files.some(f=>/MIT/.test(f.license)&&/ivankra/.test(f.url)));
+  assert.ok(m.files.some(f=>/MIT/.test(f.license)&&/harukicoder/.test(f.url)));
+  assert.ok(!JSON.stringify(m).toLowerCase().includes('cedict'),'không đóng gói CC-CEDICT');
+});
+
+test('build_lexicon --check: sinh lại ra đúng byte như file trong repo',()=>{
+  const r=spawnSync(process.execPath,['scripts/zh/build_lexicon.cjs','--check'],{cwd:root,encoding:'utf8'});
+  assert.equal(r.status,0,r.stderr+r.stdout);
+});
+
+test('khoá học, bài học và số lượng',()=>{
+  assert.deepEqual(vocab.map(v=>v.course_words.length),[300,200,500]);
+  for(const [i,v] of vocab.entries()){
+    assert.equal(v.courses.length,1);assert.equal(v.courses[0].lang,'zh');assert.equal(v.courses[0].id,`hsk${i+1}`);
+    assert.ok(/MIT/.test(v.source)&&/ivankra/.test(v.source)&&/harukicoder/.test(v.source),'ghi công nguồn');
+    const lessonIds=new Set(v.course_lessons.map(l=>l.id));
+    for(const l of v.course_lessons){
+      const n=v.course_words.filter(w=>w.lesson_id===l.id).length;
+      assert.ok(n>=10&&n<=20,`${l.id} có ${n} từ`);
+      assert.equal(l.course_id,v.courses[0].id);assert.ok(l.title&&l.emoji);
+    }
+    for(const w of v.course_words)assert.ok(lessonIds.has(w.lesson_id),w.id);
+  }
+});
+
+test('trường bắt buộc, id, từ loại, không trùng',()=>{
+  const ids=new Set(),pairs=new Set();
+  for(const w of words){
+    assert.ok(!ids.has(w.id),`trùng id ${w.id}`);ids.add(w.id);
+    assert.ok(w.id.startsWith(`zh:${w.term}:`),w.id);
+    assert.ok([...w.term].some(isHan),w.term);
+    assert.ok(w.meaning_vi.trim().length>0,w.id);
+    const z=w.zh;
+    assert.ok(z.pinyin&&z.hanviet,w.id);
+    assert.ok(z.hsk>=1&&z.hsk<=3,w.id);
+    if(z.hsk2021!==undefined)assert.ok(z.hsk2021>=1&&z.hsk2021<=7,w.id);
+    assert.ok(z.pos.length>0&&z.pos.every(p=>POS.has(p)),w.id);
+    assert.ok(['draft','reviewed'].includes(z.status),w.id);
+    assert.equal(z.examples.length>=1,true,`${w.id} thiếu ví dụ`);
+    const key=w.term+'|'+z.pinyin;
+    if(pairs.has(key))assert.ok(w.id.includes('#'),`trùng (term,pinyin) không có #n: ${w.id}`);
+    pairs.add(key);
+    if(w.id.includes('#'))assert.ok(ids.has(w.id.replace(/#\d+$/,'')),`${w.id} thiếu bản gốc`);
+  }
+  assert.equal(words.length,1000);
+  const reviewed12=words.filter(w=>w.zh.hsk<=2&&w.zh.status==='reviewed').length;
+  assert.ok(reviewed12>=500,`chỉ ${reviewed12} từ HSK1-2 reviewed`);
+});
+
+test('pinyin hợp lệ, số âm tiết khớp số chữ (trừ 儿 hóa), Hán Việt và phồn thể cùng độ dài',()=>{
+  for(const w of words){
+    const z=w.zh,n=hanCount(w.term);
+    assert.ok(canSplit(z.pinyin,n),`${w.id}: pinyin ${z.pinyin} không tách được thành ${n} âm tiết`);
+    assert.equal(z.hanviet.trim().split(/\s+/).length,n,`${w.id}: số âm Hán Việt`);
+    if(z.trad)assert.equal([...z.trad].length,[...w.term].length,`${w.id}: phồn thể`);
+    assert.ok(/^[\p{L}\u0300-\u036f' ]+$/u.test(z.pinyin),w.id);
+    assert.ok(!/\d/.test(z.pinyin),w.id);
+    const idPy=w.id.slice(`zh:${w.term}:`.length).replace(/#\d+$/,'');
+    assert.match(idPy,/^([a-zü]+[1-5])+$/,w.id);
+    assert.equal(idPy.replace(/[1-5]/g,'').replace(/ü/g,'ü'),strip(z.pinyin.replace(/['’]/g,'')),`${w.id}: id lệch pinyin`);
+  }
+});
+
+test('ví dụ chứa từ, pinyin ví dụ khớp số chữ, có bản dịch',()=>{
+  for(const w of words){
+    for(const e of w.zh.examples){
+      assert.ok(e.zh.includes(w.term),`${w.id}: ví dụ không chứa từ`);
+      assert.ok(e.vi.trim().length>3,w.id);
+      const py=e.pinyin.replace(/[,.?!;:，。？！；：、]/g,' ').trim();
+      const toks=py.split(/\s+/).filter(Boolean);
+      let total=new Set([0]);
+      for(const t of toks){
+        const next=new Set();
+        for(let n=1;n<=40;n++)if(canSplit(t,n))for(const a of total)next.add(a+n);
+        total=next;assert.ok(total.size>0,`${w.id}: âm tiết lạ trong "${t}"`);
+      }
+      assert.ok(total.has(hanCount(e.zh)),`${w.id}: "${e.zh}" ${hanCount(e.zh)} chữ, pinyin "${e.pinyin}"`);
+    }
+  }
+});
+
+test('bảng chữ: đủ chữ của HSK1-3, nét, bộ, Hán Việt',()=>{
+  const j=json('content/zh/hanzi/chars.json');
+  assert.ok(/Unihan/.test(j.source)&&/MIT/.test(j.source));
+  const chars=new Map();
+  for(const c of j.zh_chars){
+    assert.ok(!chars.has(c.char),`trùng ${c.char}`);chars.set(c.char,c);
+    assert.equal([...c.char].length,1);assert.ok(isHan(c.char));
+    assert.ok(c.strokes>=1&&c.strokes<=64,c.char);
+    assert.ok(c.radical>=1&&c.radical<=214&&c.radical_vi,c.char);
+    assert.ok(c.readings.length>0&&c.readings.every(r=>r.pinyin&&r.hanviet&&!/\s/.test(r.hanviet)),c.char);
+    assert.ok(['draft','reviewed'].includes(c.status),c.char);
+  }
+  const need=new Set(words.flatMap(w=>[...w.term].filter(isHan)));
+  for(const ch of need)assert.ok(chars.has(ch),`thiếu chữ ${ch}`);
+  assert.equal(chars.size,need.size);
+  // Hán Việt của từ phải khớp bảng chữ khi chữ đó chỉ có một cách đọc.
+  for(const w of words){
+    const hv=w.zh.hanviet.split(' '),cs=[...w.term].filter(isHan);
+    cs.forEach((ch,i)=>{const c=chars.get(ch);if(c.readings.length===1&&!w.zh.hv_trap)assert.equal(hv[i],c.readings[0].hanviet,`${w.id}: ${ch}`)});
+  }
+  for(const [ch,hv] of [['长','trường'],['长','trưởng'],['行','hành'],['行','hàng'],['乐','lạc'],['乐','nhạc']])
+    assert.ok(chars.get(ch).readings.some(r=>r.hanviet===hv),`${ch} ${hv}`);
+});
+
+test('src/zh/t2s.tsv: phồn → giản, không mâu thuẫn, có ghi công',()=>{
+  const lines=read('src/zh/t2s.tsv').split('\n').filter(Boolean);
+  assert.ok(lines.filter(l=>l[0]==='#').some(l=>/MIT/.test(l)&&/ivankra/.test(l)));
+  const map=new Map();
+  for(const l of lines.filter(l=>l[0]!=='#')){
+    const [t,s,...rest]=l.split('\t');
+    assert.equal(rest.length,0,l);assert.equal([...t].length,1,l);assert.equal([...s].length,1,l);assert.notEqual(t,s);
+    assert.ok(!map.has(t),`trùng ${t}`);map.set(t,s);
+  }
+  assert.equal(map.get('愛'),'爱');assert.equal(map.get('學'),'学');assert.equal(map.get('漢'),'汉');assert.equal(map.get('後'),'后');
+  const trads=new Set(words.map(w=>w.zh.trad).filter(Boolean).flatMap(t=>[...t]));
+  for(const t of trads)if(isHan(t)&&!map.has(t)){
+    // chữ phồn trùng giản thể (ví dụ 子) thì không cần dòng; còn lại phải có
+    const simp=words.find(w=>w.zh.trad&&[...w.zh.trad].includes(t));
+    assert.ok([...simp.term].includes(t),`t2s thiếu ${t}`);
+  }
+});
+
+test('content/zh/resources.json ghi công nguồn mở',()=>{
+  const r=json('content/zh/resources.json').resources;
+  assert.ok(r.length>=3);
+  for(const x of r){
+    assert.equal(x.exam,'hsk');assert.match(x.url,/^https:\/\//);assert.ok(x.license_note_vi.length>20);assert.match(x.verified_at,/^\d{4}-\d{2}-\d{2}$/);
+  }
+  assert.ok(r.some(x=>/ivankra/.test(x.url))&&r.some(x=>/harukicoder/.test(x.url)));
+});
+
+test('validator Rust (tùy chọn: ZH_DATA_CARGO=1)',{skip:!process.env.ZH_DATA_CARGO},()=>{
+  const r=spawnSync('cargo',['run','-q','--','validate'],{cwd:root,encoding:'utf8'});
+  assert.equal(r.status,0,(r.stderr+r.stdout).split('\n').filter(l=>/Lỗi/.test(l)).join('\n'));
+});

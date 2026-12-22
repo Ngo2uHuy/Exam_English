@@ -34,7 +34,7 @@ async fn tasks(
     Query(q): Query<TaskQuery>,
 ) -> Json<Value> {
     Json(
-        json!({"tasks":s.library.tasks.iter().filter(|t|!t.foundation && (t.exam==q.exam || t.id.starts_with("pronunciation-"))&&t.skill==q.skill&&q.section.as_ref().is_none_or(|sec|&t.section==sec)).map(|t| {let mut value=content::task_public(t); if t.id.starts_with("pronunciation-") {value["exam"]=json!(q.exam);value["shared"]=json!(true);} value}).collect::<Vec<_>>()}),
+        json!({"tasks":s.library.tasks.iter().filter(|t|!t.foundation && (t.exam==q.exam || (t.id.starts_with("pronunciation-") && t.exam.lang()==q.exam.lang()))&&t.skill==q.skill&&q.section.as_ref().is_none_or(|sec|&t.section==sec)).map(|t| {let mut value=content::task_public(t); if t.id.starts_with("pronunciation-") {value["exam"]=json!(q.exam);value["shared"]=json!(true);} value}).collect::<Vec<_>>()}),
     )
 }
 async fn task(
@@ -182,7 +182,11 @@ fn replace_english_pattern(text: &str, original: &str, replacement: &str) -> Str
 
 pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library) -> Value {
     let words = tokens(text);
-    let count = words.len();
+    // HSK length is counted in Han characters (min_chars), not whitespace words.
+    let count = match task.exam {
+        Exam::Toeic | Exam::Ielts => words.len(),
+        Exam::Hsk => crate::zh::grade::length(text),
+    };
     let unique = words.iter().collect::<HashSet<_>>().len();
     let lexical = mtld(&words);
     let sentences: Vec<_> = text
@@ -330,11 +334,14 @@ pub fn grade(task: &Task, text: &str, duration: u32, library: &content::Library)
     if commas > 0 {
         errors.push(json!({"category":"sentence_boundary","original":"Hai mệnh đề có thể nối bằng dấu phẩy","correction":"Kiểm tra; dùng dấu chấm, chấm phẩy hoặc liên từ phù hợp","explanation_vi":"Đây là tín hiệu cần tự kiểm tra, không phải kết luận lỗi ngữ pháp.","count":commas}));
     }
-    let expected = task.min_words.unwrap_or(if task.skill == Skill::Speaking {
-        40
-    } else {
-        100
-    }) as usize;
+    let expected = task
+        .min_chars
+        .or(task.min_words)
+        .unwrap_or(if task.skill == Skill::Speaking {
+            40
+        } else {
+            100
+        }) as usize;
     let coverage = (count as f64 / expected.max(1) as f64).min(1.0);
     let penalty = errors
         .iter()
@@ -534,11 +541,16 @@ async fn submit(
             "Bạn đã xem bài mẫu của đề này; chọn đề khác để chẩn đoán",
         ));
     }
-    if profile.is_none() || (!shared && profile.as_deref() != Some(task.exam.as_str())) {
+    // Shared practice is shared within one language only, never across EN and ZH.
+    let same_lang = profile
+        .as_deref()
+        .and_then(Exam::parse)
+        .is_some_and(|p| p.lang() == task.exam.lang());
+    if !same_lang || (!shared && profile.as_deref() != Some(task.exam.as_str())) {
         return Err(ApiError::bad_request("Lưu hồ sơ đúng kỳ thi trước khi nộp"));
     }
     let submission_exam = if task.foundation {
-        "foundation"
+        task.exam.foundation_code()
     } else if shared {
         profile.as_deref().unwrap_or(task.exam.as_str())
     } else {
@@ -598,9 +610,9 @@ async fn submit(
             .unwrap_or(0.0);
         let value = (low + high) / 2.0;
         let sql = if task.skill == Skill::Writing {
-            "UPDATE profiles SET est_writing=?1 WHERE user_id=?2 AND exam=?3"
+            "UPDATE exam_profiles SET est_writing=?1 WHERE user_id=?2 AND exam=?3"
         } else {
-            "UPDATE profiles SET est_speaking=?1 WHERE user_id=?2 AND exam=?3"
+            "UPDATE exam_profiles SET est_speaking=?1 WHERE user_id=?2 AND exam=?3"
         };
         tx.execute(sql, params![value, u, task.exam.as_str()])?;
         update_diagnostic(&tx, u)?;
@@ -636,7 +648,7 @@ fn replay(s: &AppState, u: i64, id: i64) -> Result<Value, ApiError> {
     Ok(out)
 }
 pub fn update_diagnostic(c: &rusqlite::Connection, u: i64) -> Result<(), rusqlite::Error> {
-    c.execute("UPDATE profiles SET diagnostic_done=(est_listening IS NOT NULL AND est_reading IS NOT NULL AND est_writing IS NOT NULL AND est_speaking IS NOT NULL) WHERE user_id=?1",[u])?;
+    c.execute("UPDATE exam_profiles SET diagnostic_done=(est_listening IS NOT NULL AND est_reading IS NOT NULL AND est_writing IS NOT NULL AND est_speaking IS NOT NULL) WHERE user_id=?1 AND exam=(SELECT active_exam FROM users WHERE id=?1)",[u])?;
     Ok(())
 }
 pub fn submission(s: &AppState, u: i64, id: i64) -> Result<Value, ApiError> {
@@ -659,7 +671,7 @@ pub fn submission(s: &AppState, u: i64, id: i64) -> Result<Value, ApiError> {
     public_task["exam"] = json!(exam);
     public_task["shared"] = json!(task.foundation || task.id.starts_with("pronunciation-"));
     Ok(
-        json!({"id":id,"text":text,"task":public_task,"samples":task.samples,"metrics":serde_json::from_str::<Value>(&metrics)?,"heuristic":serde_json::from_str::<Value>(&heuristic)?,"ai":ai.map(|v|serde_json::from_str::<Value>(&v)).transpose()?,"parent_id":parent,"created_at":created}),
+        json!({"id":id,"text":text,"task":public_task,"samples":task.samples,"references":task.references,"metrics":serde_json::from_str::<Value>(&metrics)?,"heuristic":serde_json::from_str::<Value>(&heuristic)?,"ai":ai.map(|v|serde_json::from_str::<Value>(&v)).transpose()?,"parent_id":parent,"created_at":created}),
     )
 }
 async fn get_submission(
@@ -674,8 +686,11 @@ async fn history(
     CurrentUser(u): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
-    let mut st=c.prepare("SELECT id,task_id,exam,skill,section,parent_id,created_at,metrics_json,heuristic_json FROM submissions WHERE user_id=?1 ORDER BY id DESC LIMIT 100")?;
-    let rows=st.query_map([u],|r|Ok(json!({"id":r.get::<_,i64>(0)?,"task_id":r.get::<_,String>(1)?,"exam":r.get::<_,String>(2)?,"skill":r.get::<_,String>(3)?,"section":r.get::<_,String>(4)?,"parent_id":r.get::<_,Option<i64>>(5)?,"created_at":r.get::<_,String>(6)?,"metrics":serde_json::from_str::<Value>(&r.get::<_,String>(7)?).unwrap_or(Value::Null),"heuristic":serde_json::from_str::<Value>(&r.get::<_,String>(8)?).unwrap_or(Value::Null)})))?.collect::<Result<Vec<_>,_>>()?;
+    // Only the active language: English and Chinese submissions never share one list.
+    let lang = crate::api::active_exam(&c, u)?.map_or("en", Exam::lang);
+    let codes = serde_json::to_string(&Exam::codes_for_lang(lang))?;
+    let mut st=c.prepare("SELECT id,task_id,exam,skill,section,parent_id,created_at,metrics_json,heuristic_json FROM submissions WHERE user_id=?1 AND exam IN (SELECT value FROM json_each(?2)) ORDER BY id DESC LIMIT 100")?;
+    let rows=st.query_map(params![u,codes],|r|Ok(json!({"id":r.get::<_,i64>(0)?,"task_id":r.get::<_,String>(1)?,"exam":r.get::<_,String>(2)?,"skill":r.get::<_,String>(3)?,"section":r.get::<_,String>(4)?,"parent_id":r.get::<_,Option<i64>>(5)?,"created_at":r.get::<_,String>(6)?,"metrics":serde_json::from_str::<Value>(&r.get::<_,String>(7)?).unwrap_or(Value::Null),"heuristic":serde_json::from_str::<Value>(&r.get::<_,String>(8)?).unwrap_or(Value::Null)})))?.collect::<Result<Vec<_>,_>>()?;
     Ok(Json(json!({"submissions":rows})))
 }
 

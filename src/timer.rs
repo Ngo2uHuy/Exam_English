@@ -66,6 +66,11 @@ async fn heartbeat(
             "INSERT INTO study_time(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+?3",
             params![u, day, add as i64],
         )?;
+        let lang = crate::api::active_exam(&c, u)?.map_or("en", |e| e.lang());
+        c.execute(
+            "INSERT INTO study_time_lang(user_id,day,lang,seconds) VALUES(?1,?2,?3,?4) ON CONFLICT(user_id,day,lang) DO UPDATE SET seconds=seconds+?4",
+            params![u, day, lang, add as i64],
+        )?;
     }
     Ok(Json(
         json!({"accepted":add,"seconds":today_seconds(&c, u, &day)?}),

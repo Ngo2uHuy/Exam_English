@@ -221,6 +221,13 @@ async fn grade(
             "Bài nền tảng dùng phản hồi offline; không chấm điểm thi AI",
         ));
     }
+    // The prompt and validate_result are English-teacher, band 0–9 only; HSK grading
+    // (0–100 rubric) lands in Đợt 3A.
+    if submission["task"]["exam"] == "hsk" {
+        return Err(ApiError::bad_request(
+            "Chấm AI cho bài tiếng Trung chưa có; dùng phản hồi offline",
+        ));
+    }
     if !submission["ai"].is_null() {
         return Ok(Json(submission["ai"].clone()));
     }

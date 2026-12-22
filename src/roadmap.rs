@@ -128,6 +128,8 @@ pub(crate) fn main_skills(exam: Exam) -> &'static [&'static str] {
     match exam {
         Exam::Toeic => &["listening", "reading"],
         Exam::Ielts => &reports::MAIN_SKILLS,
+        // HSKK (speaking) is a separate exam; 1F narrows this by level (HSK1 has no writing).
+        Exam::Hsk => &["listening", "reading", "writing"],
     }
 }
 
@@ -332,7 +334,6 @@ fn make(
 
 /// Sessions for every available day from `from` on. Priority: 3 test, 2 main skill, 1 support.
 pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<usize>) -> Vec<Gen> {
-    let toeic = plan.exam == Exam::Toeic;
     let skills = main_skills(plan.exam);
     let mut wrr = Wrr(skills
         .iter()
@@ -344,7 +345,7 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
             )
         })
         .collect());
-    if plan.sw && toeic {
+    if plan.sw && plan.exam == Exam::Toeic {
         let mean = wrr.0.iter().map(|x| x.1).sum::<f64>() / wrr.0.len().max(1) as f64;
         let w = (mean * SW_WEIGHT_RATIO).max(0.2);
         wrr.0.push(("writing", w, 0.0));
@@ -364,7 +365,12 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
     // Each diagnostic part needs a day long enough to sit it (30/40/15 minutes).
     let mut diag_days: Vec<NaiveDate> = Vec::new();
     if !plan.diagnostic_done && weeks >= 2 {
-        let needs: &[u32] = if toeic { &[30] } else { &[30, 40, 15] };
+        let needs: &[u32] = match plan.exam {
+            Exam::Toeic => &[30],
+            Exam::Ielts => &[30, 40, 15],
+            // HSK diagnostics and mocks need the verified paper blueprint (Đợt 4).
+            Exam::Hsk => &[],
+        };
         let mut candidates = days(plan.start, last).filter(|d| plan.cap(*d) > 0);
         for need in needs {
             if let Some(d) = candidates.find(|d| plan.cap(*d) * OVERLOAD_PCT / 100 >= *need) {
@@ -380,7 +386,8 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
         let study: Vec<NaiveDate> = days(week_start, week_end)
             .filter(|d| plan.cap(*d) > 0)
             .collect();
-        let wants_mock = is_last || (matches!(phase, Phase::Skills | Phase::Timed) && w % 2 == 1);
+        let wants_mock = plan.exam != Exam::Hsk
+            && (is_last || (matches!(phase, Phase::Skills | Phase::Timed) && w % 2 == 1));
         let mock_day = if wants_mock && !skip_mock_weeks.contains(&w) {
             study
                 .iter()
@@ -435,7 +442,14 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                 Some(minutes)
             } else if let Some((activity, minutes)) = mock_day
                 .filter(|m| *m == d)
-                .map(|_| if toeic { 120 } else { 100 })
+                .map(|_| match plan.exam {
+                    Exam::Toeic => 120,
+                    Exam::Ielts => 100,
+                    Exam::Hsk => {
+                        let paper = crate::zh::blueprint::paper(plan.target as u8);
+                        paper.listening_min + paper.reading_min
+                    }
+                })
                 .and_then(|full| {
                     let limit = cap * OVERLOAD_PCT / 100;
                     if limit >= full {
@@ -656,14 +670,15 @@ fn goal_progress(
     match goal["kind"].as_str().unwrap_or("") {
         "practice" => count(
             c,
-            "SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND kind='practice' AND skill=?2 AND exam IN (?3,'foundation') AND started_at>=?4 AND started_at<?5 AND finished_at IS NOT NULL AND total>0 AND correct*100.0>=total*?6",
+            "SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND kind='practice' AND skill=?2 AND exam IN (?3,?7) AND started_at>=?4 AND started_at<?5 AND finished_at IS NOT NULL AND total>0 AND correct*100.0>=total*?6",
             params![
                 u,
                 skill,
                 e,
                 fu,
                 tu,
-                goal["min_accuracy"].as_f64().unwrap_or(70.0)
+                goal["min_accuracy"].as_f64().unwrap_or(70.0),
+                exam.foundation_code()
             ],
         ),
         "mock" | "diagnostic" => {
@@ -692,18 +707,18 @@ fn goal_progress(
         ),
         "reviews" => count(
             c,
-            "SELECT COUNT(*) FROM course_reviews WHERE user_id=?1 AND reviewed_at>=?2 AND reviewed_at<?3",
-            params![u, fx, tx],
+            "SELECT COUNT(*) FROM course_reviews WHERE user_id=?1 AND reviewed_at>=?2 AND reviewed_at<?3 AND lang=?4",
+            params![u, fx, tx, exam.lang()],
         ),
         "grammar" => count(
             c,
-            "SELECT COUNT(*) FROM grammar_sessions WHERE user_id=?1 AND started_at>=?2 AND started_at<?3 AND json_array_length(state_json,'$.seen')>=5",
-            params![u, fx, tx],
+            "SELECT COUNT(*) FROM grammar_sessions WHERE user_id=?1 AND started_at>=?2 AND started_at<?3 AND lang=?4 AND json_array_length(state_json,'$.seen')>=5",
+            params![u, fx, tx, exam.lang()],
         ),
         "errors" => count(
             c,
-            "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1)",
-            params![u, fu, tu],
+            "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1) AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?4,?5))",
+            params![u, fu, tu, e, exam.foundation_code()],
         ),
         "youtube" => count(
             c,
@@ -1136,8 +1151,8 @@ fn evidence(
     Ok(match class {
         "practice" => count(
             c,
-            "SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND kind='practice' AND skill=?2 AND exam IN (?3,'foundation') AND started_at>=?4 AND finished_at>=?5 AND finished_at<?6",
-            params![u, skill, e, before, f, t],
+            "SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND kind='practice' AND skill=?2 AND exam IN (?3,?7) AND started_at>=?4 AND finished_at>=?5 AND finished_at<?6",
+            params![u, skill, e, before, f, t, exam.foundation_code()],
         )?,
         "mock_mini" | "mock_full" | "diagnostic" => count(
             c,
@@ -1152,15 +1167,15 @@ fn evidence(
         "flashcards" => at_least(
             count(
                 c,
-                "SELECT COUNT(*) FROM course_reviews WHERE user_id=?1 AND reviewed_at>=?2 AND reviewed_at<?3",
-                params![u, fx, tx],
+                "SELECT COUNT(*) FROM course_reviews WHERE user_id=?1 AND reviewed_at>=?2 AND reviewed_at<?3 AND lang=?4",
+                params![u, fx, tx, exam.lang()],
             )?,
             10,
         ),
         "grammar" => count(
             c,
-            "SELECT COUNT(*) FROM grammar_sessions WHERE user_id=?1 AND started_at>=?2 AND started_at<?3 AND json_array_length(state_json,'$.seen')>=5",
-            params![u, fx, tx],
+            "SELECT COUNT(*) FROM grammar_sessions WHERE user_id=?1 AND started_at>=?2 AND started_at<?3 AND lang=?4 AND json_array_length(state_json,'$.seen')>=5",
+            params![u, fx, tx, exam.lang()],
         )?,
         "youtube" => at_least(
             count(
@@ -1178,8 +1193,8 @@ fn evidence(
         _ => at_least(
             count(
                 c,
-                "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1)",
-                params![u, f, t],
+                "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1) AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?4,?5))",
+                params![u, f, t, e, exam.foundation_code()],
             )?,
             3,
         ),
@@ -2466,7 +2481,7 @@ mod tests {
         let a = user(&c, "a", "toeic", 800.0);
         let b = user(&c, "b", "toeic", 800.0);
         c.execute(
-            "UPDATE profiles SET diagnostic_done=1 WHERE user_id=?1",
+            "UPDATE exam_profiles SET diagnostic_done=1 WHERE user_id=?1",
             [a],
         )
         .unwrap();

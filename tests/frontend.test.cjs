@@ -5,7 +5,7 @@ const vm = require('node:vm');
 
 function app() {
   const context = vm.createContext({
-    document:{querySelector:() => null,body:{dataset:{}}}, window:{addEventListener(){}}, performance:{now:() => 0},
+    document:{querySelector:() => null,addEventListener(){},body:{dataset:{}}}, window:{addEventListener(){}}, performance:{now:() => 0},
     structuredClone, setTimeout, clearTimeout, setInterval, clearInterval,
     // Leave startup pending: unit tests exercise the same browser functions.
     fetch:() => new Promise(() => {}),

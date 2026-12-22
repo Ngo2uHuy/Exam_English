@@ -5,40 +5,74 @@ use serde::{Deserialize, Serialize};
 pub enum Exam {
     Toeic,
     Ielts,
+    Hsk,
 }
 
 impl Exam {
+    pub const ALL: [Exam; 3] = [Exam::Toeic, Exam::Ielts, Exam::Hsk];
+    /// Every `exam` code stored for a language, foundation pseudo-exams included.
+    pub fn codes_for_lang(lang: &str) -> Vec<&'static str> {
+        let mut codes: Vec<&'static str> = Exam::ALL
+            .into_iter()
+            .filter(|e| e.lang() == lang)
+            .flat_map(|e| [e.as_str(), e.foundation_code()])
+            .collect();
+        codes.sort_unstable();
+        codes.dedup();
+        codes
+    }
     pub fn as_str(self) -> &'static str {
         match self {
             Exam::Toeic => "toeic",
             Exam::Ielts => "ielts",
+            Exam::Hsk => "hsk",
         }
     }
     pub fn parse(s: &str) -> Option<Exam> {
         match s {
             "toeic" => Some(Exam::Toeic),
             "ielts" => Some(Exam::Ielts),
+            "hsk" => Some(Exam::Hsk),
             _ => None,
+        }
+    }
+    /// The exam decides the language, so tables that already store `exam` need no `lang` column.
+    pub fn lang(self) -> &'static str {
+        match self {
+            Exam::Toeic | Exam::Ielts => "en",
+            Exam::Hsk => "zh",
+        }
+    }
+    /// Pseudo-exam stored for shared topic practice. One per language, otherwise the
+    /// error log of one language would surface items of the other.
+    pub fn foundation_code(self) -> &'static str {
+        match self {
+            Exam::Toeic | Exam::Ielts => "foundation",
+            Exam::Hsk => "foundation_zh",
         }
     }
 }
 
-/// Vocab and lessons may apply to both exams.
+pub const LANGS: [&str; 2] = ["en", "zh"];
+
+/// Vocab and lessons may apply to several exams. `Both` means TOEIC + IELTS only.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "lowercase")]
 pub enum ExamScope {
     Toeic,
     Ielts,
     Both,
+    Hsk,
 }
 
 impl ExamScope {
     pub fn matches(self, exam: Exam) -> bool {
         matches!(
             (self, exam),
-            (ExamScope::Both, _)
+            (ExamScope::Both, Exam::Toeic | Exam::Ielts)
                 | (ExamScope::Toeic, Exam::Toeic)
                 | (ExamScope::Ielts, Exam::Ielts)
+                | (ExamScope::Hsk, Exam::Hsk)
         )
     }
 }
@@ -113,6 +147,12 @@ pub struct Item {
     pub questions: Vec<Question>,
     #[serde(default)]
     pub vocab: Vec<VocabHint>,
+    /// HSK level 1..9 (7..9 share one paper); `level` stays the Elo difficulty.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hsk_level: Option<u8>,
+    /// `draft` | `reviewed`, required for HSK content.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -125,6 +165,8 @@ pub struct AudioLine {
     #[serde(default)]
     pub gender: Option<String>,
     pub text: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pinyin: Option<String>,
 }
 
 fn default_voice() -> String {
@@ -137,6 +179,8 @@ pub struct Passage {
     #[serde(default)]
     pub label: Option<String>,
     pub text: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pinyin: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -154,6 +198,12 @@ pub enum QType {
     Ynng,
     Gap,
     Matching,
+    /// HSK true/false, answer 对 or 错.
+    Judge,
+    /// HSK sentence ordering, answer like "BAC".
+    Order,
+    /// HSK word arrangement; `options` are the pieces, `answer` lists every accepted sentence.
+    Arrange,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -195,7 +245,13 @@ pub struct Question {
     pub skill_tag: String,
     #[serde(default)]
     pub trap_vi: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prompt_pinyin: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub options_pinyin: Option<Vec<String>>,
 }
+
+pub const JUDGE: [&str; 2] = ["对", "错"];
 
 pub const TFNG: [&str; 3] = ["TRUE", "FALSE", "NOT GIVEN"];
 pub const YNNG: [&str; 3] = ["YES", "NO", "NOT GIVEN"];
@@ -206,8 +262,9 @@ impl Question {
         match self.kind {
             QType::Tfng => TFNG.iter().map(|s| s.to_string()).collect(),
             QType::Ynng => YNNG.iter().map(|s| s.to_string()).collect(),
-            QType::Gap => vec![],
-            QType::Mcq | QType::Matching => match &self.option_labels {
+            QType::Judge => JUDGE.iter().map(|s| s.to_string()).collect(),
+            QType::Gap | QType::Arrange => vec![],
+            QType::Mcq | QType::Matching | QType::Order => match &self.option_labels {
                 Some(l) => l.clone(),
                 None => (0..self.options.len())
                     .map(|i| ((b'A' + i as u8) as char).to_string())
@@ -233,6 +290,26 @@ impl Question {
                 };
                 self.answer.all().iter().any(|a| normalize_answer(a) == r)
             }
+            QType::Judge => {
+                let r = match r.as_str() {
+                    "对" | "√" | "✓" | "t" | "true" | "đúng" | "dung" => "对",
+                    "错" | "×" | "✗" | "f" | "false" | "sai" => "错",
+                    other => other,
+                };
+                self.answer.all().iter().any(|a| normalize_answer(a) == r)
+            }
+            // Order keys are letters and arrange keys whole sentences: spacing or
+            // punctuation typed between the pieces must not decide correctness.
+            QType::Order | QType::Arrange => {
+                let squeeze = |s: &str| {
+                    normalize_answer(s)
+                        .chars()
+                        .filter(|c| c.is_alphanumeric())
+                        .collect::<String>()
+                };
+                let r = squeeze(&r);
+                self.answer.all().iter().any(|a| squeeze(a) == r)
+            }
             _ => self.answer.all().iter().any(|a| normalize_answer(a) == r),
         }
     }
@@ -245,6 +322,8 @@ impl Question {
 
 /// Case-insensitive, whitespace-collapsed, outer punctuation stripped.
 pub fn normalize_answer(s: &str) -> String {
+    // Chinese IMEs often stay in full-width mode (Ａ, ，); keys are authored half-width.
+    let s = crate::zh::text::fold_fullwidth(s);
     // Phone/OS keyboards often type curly quotes; keys are authored with ASCII ones.
     let collapsed = s
         .replace(['\u{2018}', '\u{2019}'], "'")
@@ -300,6 +379,23 @@ pub struct Task {
     pub samples: Vec<Sample>,
     #[serde(default)]
     pub related: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hsk_level: Option<u8>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prompt_pinyin: Option<String>,
+    /// Minimum Chinese characters, the HSK counterpart of `min_words`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub min_chars: Option<u32>,
+    /// Vietnamese text to translate into Chinese.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_text: Option<String>,
+    /// Reference translations, revealed only after submitting like samples.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub references: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub required_terms: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -534,7 +630,159 @@ pub const SECTIONS: &[SectionInfo] = &[
         "part3",
         "Part 3 – Thảo luận mở rộng",
     ),
+    // HSK sections are question formats, not levels: the level lives in `hsk_level`
+    // and the paper layout per level in zh::blueprint. Codes never reuse TOEIC/IELTS ones.
+    s(Exam::Hsk, Skill::Listening, "l_judge", "Nghe – Đúng/sai"),
+    s(
+        Exam::Hsk,
+        Skill::Listening,
+        "l_picture",
+        "Nghe – Chọn tranh",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Listening,
+        "l_dialog",
+        "Nghe – Hội thoại ngắn",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Listening,
+        "l_long",
+        "Nghe – Hội thoại/bài nói dài",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Listening,
+        "l_entry",
+        "Nghe – Điền/trả lời ngắn",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Reading,
+        "r_picture",
+        "Đọc – Câu với tranh",
+    ),
+    s(Exam::Hsk, Skill::Reading, "r_match", "Đọc – Ghép câu"),
+    s(
+        Exam::Hsk,
+        Skill::Reading,
+        "r_gap",
+        "Đọc – Chọn từ điền trống",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Reading,
+        "r_sentence",
+        "Đọc – Chọn câu điền vào đoạn",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Reading,
+        "r_order",
+        "Đọc – Sắp xếp câu/đoạn",
+    ),
+    s(Exam::Hsk, Skill::Reading, "r_passage", "Đọc – Đọc hiểu"),
+    s(Exam::Hsk, Skill::Reading, "r_short", "Đọc – Trả lời ngắn"),
+    s(
+        Exam::Hsk,
+        Skill::Writing,
+        "w_component",
+        "Viết – Chọn bộ phận chữ",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Writing,
+        "w_pinyin",
+        "Viết – Nhìn pinyin viết chữ",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Writing,
+        "w_arrange",
+        "Viết – Xếp từ thành câu",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Writing,
+        "w_sentence",
+        "Viết – Đặt câu theo tranh",
+    ),
+    s(Exam::Hsk, Skill::Writing, "w_short", "Viết – Đoạn ngắn"),
+    s(
+        Exam::Hsk,
+        Skill::Writing,
+        "w_pic_story",
+        "Viết – Đoạn văn theo tranh",
+    ),
+    s(Exam::Hsk, Skill::Writing, "w_essay", "Viết – Bài luận"),
+    s(
+        Exam::Hsk,
+        Skill::Writing,
+        "w_practical",
+        "Viết – Văn bản ứng dụng",
+    ),
+    s(Exam::Hsk, Skill::Writing, "w_chart", "Viết – Mô tả biểu đồ"),
+    s(
+        Exam::Hsk,
+        Skill::Writing,
+        "w_topic",
+        "Viết – Bài viết chủ đề",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Writing,
+        "t_written",
+        "Dịch viết Việt→Trung",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Speaking,
+        "s_repeat",
+        "Nói – Nghe nhắc lại",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Speaking,
+        "s_picture",
+        "Nói – Miêu tả tranh",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Speaking,
+        "s_answer",
+        "Nói – Trả lời câu hỏi",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Speaking,
+        "s_retell",
+        "Nói – Nghe rồi kể lại",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Speaking,
+        "s_explain",
+        "Nói – Trình bày tình huống",
+    ),
+    s(
+        Exam::Hsk,
+        Skill::Speaking,
+        "s_respond",
+        "Nói – Nghe rồi trả lời",
+    ),
+    s(Exam::Hsk, Skill::Speaking, "s_view", "Nói – Nêu quan điểm"),
+    s(Exam::Hsk, Skill::Speaking, "t_oral", "Dịch nói Việt→Trung"),
 ];
+
+/// HSK objective writing sections are authored as items, not tasks.
+pub const HSK_ITEM_WRITING: [&str; 3] = ["w_component", "w_pinyin", "w_arrange"];
+
+/// Sections answered with keyed questions (items) rather than free production (tasks).
+pub fn is_item_section(exam: Exam, skill: Skill, code: &str) -> bool {
+    matches!(skill, Skill::Listening | Skill::Reading)
+        || (exam == Exam::Hsk && skill == Skill::Writing && HSK_ITEM_WRITING.contains(&code))
+}
 
 pub fn section_info(exam: Exam, skill: Skill, code: &str) -> Option<&'static SectionInfo> {
     SECTIONS
@@ -574,4 +822,14 @@ pub const SKILL_TAGS: &[(&str, &str)] = &[
     ("sentence_completion", "Hoàn thành câu"),
     ("summary_completion", "Hoàn thành tóm tắt"),
     ("writer_view", "Quan điểm tác giả"),
+    ("zh_tone", "Thanh điệu"),
+    ("zh_measure_word", "Lượng từ"),
+    ("zh_particle", "Trợ từ"),
+    ("zh_word_order", "Trật tự từ"),
+    ("zh_complement", "Bổ ngữ"),
+    ("zh_ba_bei", "Câu 把/被"),
+    ("zh_char_form", "Mặt chữ"),
+    ("zh_synonym", "Từ gần nghĩa"),
+    ("zh_idiom", "Thành ngữ"),
+    ("zh_numbers_time", "Số & thời gian"),
 ];

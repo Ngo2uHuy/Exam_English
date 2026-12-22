@@ -19,6 +19,7 @@ mod tests_api;
 mod timer;
 mod topics;
 mod youtube;
+mod zh;
 
 use std::{process::ExitCode, sync::Arc};
 
@@ -89,6 +90,17 @@ async fn run() -> anyhow::Result<()> {
             library.topic_links.len(),
             library.items.iter().filter(|i| i.foundation).count(),
             library.tasks.iter().filter(|t| t.foundation).count()
+        );
+        let zh_words: Vec<_> = library
+            .course_words
+            .iter()
+            .filter_map(|w| w.zh.as_ref())
+            .collect();
+        println!(
+            "Tiếng Trung: {} từ HSK ({} draft chưa rà soát); {} chữ trong bảng chữ",
+            zh_words.len(),
+            zh_words.iter().filter(|z| z.status == "draft").count(),
+            library.zh_chars.len()
         );
         for (section, count, questions) in library.stats() {
             println!("{section:<28} {count:>4} bài/từ   {questions:>4} câu");

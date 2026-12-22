@@ -16,7 +16,7 @@ use serde_json::{Value, json};
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
-    content::Library,
+    content::{Exam, LANGS, Library},
 };
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -28,6 +28,12 @@ pub struct Course {
     pub goal: String,
     pub description: String,
     pub order: i32,
+    /// `en` | `zh`; cards, reviews and rankings are filtered by it.
+    #[serde(default = "default_lang")]
+    pub lang: String,
+}
+pub fn default_lang() -> String {
+    "en".into()
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -46,12 +52,50 @@ pub struct CourseWord {
     pub id: String,
     pub lesson_id: String,
     pub term: String,
+    #[serde(default)]
     pub ipa: String,
+    #[serde(default)]
     pub part_of_speech: String,
     pub meaning_vi: String,
+    #[serde(default)]
     pub example_en: String,
+    #[serde(default)]
     pub example_vi: String,
     pub image_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub zh: Option<ZhWord>,
+}
+/// Chinese-only fields of a course word; validated by zh::validate.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ZhWord {
+    pub pinyin: String,
+    #[serde(default)]
+    pub hanviet: Option<String>,
+    #[serde(default)]
+    pub trad: Option<String>,
+    /// 1..6, 7 = band 7–9 (2025 syllabus).
+    pub hsk: u8,
+    #[serde(default)]
+    pub hsk2021: Option<u8>,
+    #[serde(default)]
+    pub pos: Vec<String>,
+    #[serde(default)]
+    pub examples: Vec<ZhExample>,
+    #[serde(default)]
+    pub measure: Option<String>,
+    #[serde(default)]
+    pub hv_trap: Option<String>,
+    #[serde(default)]
+    pub note_vi: Option<String>,
+    pub status: String,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ZhExample {
+    pub zh: String,
+    pub pinyin: String,
+    pub vi: String,
 }
 
 pub fn validate(lib: &Library, errors: &mut Vec<String>) {
@@ -117,10 +161,15 @@ struct Card {
     due_at: i64,
     version: i64,
 }
-fn cards(db: &rusqlite::Connection, user: i64) -> Result<HashMap<String, Card>, ApiError> {
-    let mut stmt = db.prepare("SELECT word_id,stability,difficulty,state,learning_step,reps,lapses,correct_count,wrong_count,last_review,due_at,version FROM course_cards WHERE user_id=?1")?;
+/// Cards of one language, or of all when `lang` is None.
+fn cards(
+    db: &rusqlite::Connection,
+    user: i64,
+    lang: Option<&str>,
+) -> Result<HashMap<String, Card>, ApiError> {
+    let mut stmt = db.prepare("SELECT word_id,stability,difficulty,state,learning_step,reps,lapses,correct_count,wrong_count,last_review,due_at,version FROM course_cards WHERE user_id=?1 AND (?2 IS NULL OR lang=?2)")?;
     Ok(stmt
-        .query_map([user], |r| {
+        .query_map(params![user, lang], |r| {
             Ok((
                 r.get(0)?,
                 Card {
@@ -208,7 +257,7 @@ pub(crate) fn learning_progress(
     c: &rusqlite::Connection,
     u: i64,
 ) -> Result<HashMap<String, Value>, ApiError> {
-    Ok(cards(c, u)?
+    Ok(cards(c, u, None)?
         .into_iter()
         .map(|(id, card)| (id, card_progress(&card)))
         .collect())
@@ -218,23 +267,61 @@ fn word_view(w: &CourseWord, card: Option<&Card>) -> Value {
     value["progress"] = card.map_or(Value::Null, card_progress);
     value
 }
-fn save_card(c: &rusqlite::Connection, u: i64, word_id: &str, card: &Card) -> Result<(), ApiError> {
-    c.execute("INSERT INTO course_cards(user_id,word_id,stability,difficulty,state,learning_step,reps,lapses,correct_count,wrong_count,last_review,due_at,version) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13) ON CONFLICT(user_id,word_id) DO UPDATE SET stability=excluded.stability,difficulty=excluded.difficulty,state=excluded.state,learning_step=excluded.learning_step,reps=excluded.reps,lapses=excluded.lapses,correct_count=excluded.correct_count,wrong_count=excluded.wrong_count,last_review=excluded.last_review,due_at=excluded.due_at,version=excluded.version",params![u,word_id,card.stability,card.difficulty,card.state,card.learning_step,card.reps,card.lapses,card.correct_count,card.wrong_count,card.last_review,card.due_at,card.version])?;
+fn save_card(
+    c: &rusqlite::Connection,
+    u: i64,
+    word_id: &str,
+    lang: &str,
+    card: &Card,
+) -> Result<(), ApiError> {
+    c.execute("INSERT INTO course_cards(user_id,word_id,stability,difficulty,state,learning_step,reps,lapses,correct_count,wrong_count,last_review,due_at,version,lang) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14) ON CONFLICT(user_id,word_id) DO UPDATE SET stability=excluded.stability,difficulty=excluded.difficulty,state=excluded.state,learning_step=excluded.learning_step,reps=excluded.reps,lapses=excluded.lapses,correct_count=excluded.correct_count,wrong_count=excluded.wrong_count,last_review=excluded.last_review,due_at=excluded.due_at,version=excluded.version",params![u,word_id,card.stability,card.difficulty,card.state,card.learning_step,card.reps,card.lapses,card.correct_count,card.wrong_count,card.last_review,card.due_at,card.version,lang])?;
     Ok(())
+}
+#[derive(Deserialize)]
+struct LangQuery {
+    #[serde(default)]
+    lang: Option<String>,
+    #[serde(default)]
+    exam: Option<Exam>,
+}
+/// Explicit `lang`, else the language of `exam` (offline caches are keyed by it), else the
+/// active profile's language. English when the learner has no profile yet.
+fn scope_lang(
+    c: &rusqlite::Connection,
+    u: i64,
+    lang: Option<&str>,
+    exam: Option<Exam>,
+) -> Result<&'static str, ApiError> {
+    if let Some(lang) = lang {
+        return LANGS
+            .iter()
+            .copied()
+            .find(|l| *l == lang)
+            .ok_or_else(|| ApiError::bad_request("lang phải là en hoặc zh"));
+    }
+    if let Some(exam) = exam {
+        return Ok(exam.lang());
+    }
+    Ok(crate::api::active_exam(c, u)?.map_or("en", Exam::lang))
 }
 async fn courses(
     State(s): State<AppState>,
     CurrentUser(u): CurrentUser,
+    Query(q): Query<LangQuery>,
 ) -> Result<Json<Value>, ApiError> {
-    let cards = cards(&s.db.conn(), u)?;
+    let (lang, cards) = {
+        let c = s.db.conn();
+        let lang = scope_lang(&c, u, q.lang.as_deref(), q.exam)?;
+        (lang, cards(&c, u, Some(lang))?)
+    };
     let now = Utc::now().timestamp();
-    let rows:Vec<_>=s.library.courses.iter().map(|c| {
+    let rows:Vec<_>=s.library.courses.iter().filter(|c| c.lang == lang).map(|c| {
         let lessons:HashSet<_>=s.library.course_lessons.iter().filter(|l|l.course_id==c.id).map(|l|&l.id).collect();
         let words:Vec<_>=s.library.course_words.iter().filter(|w|lessons.contains(&w.lesson_id)).collect();
         json!({"course":c,"lessons":lessons.len(),"words":words.len(),"learned":words.iter().filter(|w|cards.contains_key(&w.id)).count(),"due":words.iter().filter(|w|cards.get(&w.id).is_some_and(|c|c.due_at<=now)).count()})
     }).collect();
     Ok(Json(
-        json!({"courses":rows,"learned":cards.len(),"due":cards.values().filter(|c|c.due_at<=now).count()}),
+        json!({"lang":lang,"courses":rows,"learned":cards.len(),"due":cards.values().filter(|c|c.due_at<=now).count()}),
     ))
 }
 async fn course(
@@ -248,7 +335,7 @@ async fn course(
         .iter()
         .find(|c| c.id == id)
         .ok_or_else(ApiError::not_found)?;
-    let cards = cards(&s.db.conn(), u)?;
+    let cards = cards(&s.db.conn(), u, Some(&c.lang))?;
     let rows:Vec<_>=s.library.course_lessons.iter().filter(|l|l.course_id==id).map(|l| {
         let words:Vec<_>=s.library.course_words.iter().filter(|w|w.lesson_id==l.id).collect();
         json!({"lesson":l,"words":words.len(),"learned":words.iter().filter(|w|cards.contains_key(&w.id)).count()})
@@ -266,7 +353,13 @@ async fn lesson(
         .iter()
         .find(|l| l.id == id)
         .ok_or_else(ApiError::not_found)?;
-    let cards = cards(&s.db.conn(), u)?;
+    let lang = s
+        .library
+        .courses
+        .iter()
+        .find(|c| c.id == l.course_id)
+        .map_or("en", |c| c.lang.as_str());
+    let cards = cards(&s.db.conn(), u, Some(lang))?;
     let words: Vec<_> = s
         .library
         .course_words
@@ -284,24 +377,39 @@ struct Search {
     offset: usize,
     #[serde(default)]
     level: Option<u8>,
+    #[serde(default)]
+    lang: Option<String>,
+    #[serde(default)]
+    exam: Option<Exam>,
 }
 async fn notebook(
     State(s): State<AppState>,
     CurrentUser(u): CurrentUser,
     Query(q): Query<Search>,
 ) -> Result<Json<Value>, ApiError> {
-    let cards = cards(&s.db.conn(), u)?;
+    let (lang, cards) = {
+        let c = s.db.conn();
+        let lang = scope_lang(&c, u, q.lang.as_deref(), q.exam)?;
+        (lang, cards(&c, u, Some(lang))?)
+    };
     let query = crate::topics::fold_search(&q.q);
     let words: Vec<_> = s
         .library
         .course_words
         .iter()
         .filter(|w| {
-            cards
-                .get(&w.id)
-                .is_some_and(|c| q.level.is_none_or(|l| level(c) == l))
+            s.library.course_word_lang(w) == lang
+                && cards
+                    .get(&w.id)
+                    .is_some_and(|c| q.level.is_none_or(|l| level(c) == l))
                 && (crate::topics::fold_search(&w.term).contains(&query)
-                    || crate::topics::fold_search(&w.meaning_vi).contains(&query))
+                    || crate::topics::fold_search(&w.meaning_vi).contains(&query)
+                    || w.zh.as_ref().is_some_and(|z| {
+                        crate::topics::fold_search(&z.pinyin).contains(&query)
+                            || z.hanviet
+                                .as_ref()
+                                .is_some_and(|hv| crate::topics::fold_search(hv).contains(&query))
+                    }))
         })
         .collect();
     Ok(Json(
@@ -333,6 +441,9 @@ struct Start {
     mode: String,
     lesson_id: Option<String>,
     topic_id: Option<String>,
+    /// Review language; defaults to the active profile's. Lessons carry their own.
+    #[serde(default)]
+    lang: Option<String>,
 }
 async fn start(
     State(s): State<AppState>,
@@ -343,7 +454,19 @@ async fn start(
         return Err(ApiError::bad_request("mode phải là learn/review"));
     }
     let c = s.db.conn();
-    let cards = cards(&c, u)?;
+    let lesson_lang = input
+        .lesson_id
+        .as_ref()
+        .and_then(|id| s.library.course_lessons.iter().find(|l| &l.id == id))
+        .and_then(|l| s.library.courses.iter().find(|c| c.id == l.course_id))
+        .map(|c| c.lang.as_str());
+    let lang = match (lesson_lang, &input.topic_id) {
+        (Some(lang), _) => scope_lang(&c, u, Some(lang), None)?,
+        // Topic word lists are English-only in v1.
+        (None, Some(_)) => "en",
+        (None, None) => scope_lang(&c, u, input.lang.as_deref(), None)?,
+    };
+    let cards = cards(&c, u, Some(lang))?;
     let now = Utc::now().timestamp();
     if input.lesson_id.is_some() && input.topic_id.is_some() {
         return Err(ApiError::bad_request(
@@ -377,6 +500,7 @@ async fn start(
         .library
         .course_words
         .iter()
+        .filter(|w| s.library.course_word_lang(w) == lang)
         .filter(|w| {
             if input.mode == "learn" {
                 topic_words.as_ref().map_or_else(
@@ -602,7 +726,8 @@ async fn answer(
     } else {
         3
     };
-    let mut cards = cards(&tx, u)?;
+    let lang = s.library.course_word_lang(word);
+    let mut cards = cards(&tx, u, Some(lang))?;
     let first = state.seen.insert(word.id.clone());
     let should_schedule = if state.mode == "review" {
         first
@@ -620,8 +745,8 @@ async fn answer(
         }
         let now = Utc::now().timestamp();
         let card = schedule(old, rating, now)?;
-        save_card(&tx, u, &word.id, &card)?;
-        tx.execute("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at) VALUES(?1,?2,?3,?4,?5,?6)",params![u,word.id,id,rating,elapsed,now])?;
+        save_card(&tx, u, &word.id, lang, &card)?;
+        tx.execute("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at,lang) VALUES(?1,?2,?3,?4,?5,?6,?7)",params![u,word.id,id,rating,elapsed,now,lang])?;
         cards.insert(word.id.clone(), card);
     }
     if first {
@@ -741,12 +866,16 @@ async fn known(
             "Chỉ đánh dấu từ đã thuộc trong lúc xem thẻ mới",
         ));
     }
-    let mut cards = cards(&tx, u)?;
+    let lang = s
+        .library
+        .course_word(&input.word_id)
+        .map_or("en", |w| s.library.course_word_lang(w));
+    let mut cards = cards(&tx, u, Some(lang))?;
     if !cards.contains_key(&input.word_id) {
         let now = Utc::now().timestamp();
         let card = schedule(None, 4, now)?;
-        save_card(&tx, u, &input.word_id, &card)?;
-        tx.execute("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at) VALUES(?1,?2,?3,4,0,?4)",params![u,input.word_id,id,now])?;
+        save_card(&tx, u, &input.word_id, lang, &card)?;
+        tx.execute("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at,lang) VALUES(?1,?2,?3,4,0,?4,?5)",params![u,input.word_id,id,now,lang])?;
         cards.insert(input.word_id.clone(), card);
         tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,1) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+1",params![u,crate::db::today()])?;
     }
@@ -777,9 +906,11 @@ async fn known(
 async fn ranking(
     State(s): State<AppState>,
     CurrentUser(u): CurrentUser,
+    Query(q): Query<LangQuery>,
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
-    let mut st=c.prepare("SELECT u.id,u.display_name,COUNT(*) FROM course_cards c JOIN users u ON u.id=c.user_id GROUP BY u.id ORDER BY COUNT(*) DESC,u.id LIMIT 20")?;
-    let rows=st.query_map([],|r|Ok(json!({"mine":r.get::<_,i64>(0)?==u,"display_name":r.get::<_,String>(1)?,"learned":r.get::<_,i64>(2)?})))?.collect::<Result<Vec<_>,_>>()?;
-    Ok(Json(json!({"ranking":rows})))
+    let lang = scope_lang(&c, u, q.lang.as_deref(), q.exam)?;
+    let mut st=c.prepare("SELECT u.id,u.display_name,COUNT(*) FROM course_cards c JOIN users u ON u.id=c.user_id WHERE c.lang=?1 GROUP BY u.id ORDER BY COUNT(*) DESC,u.id LIMIT 20")?;
+    let rows=st.query_map([lang],|r|Ok(json!({"mine":r.get::<_,i64>(0)?==u,"display_name":r.get::<_,String>(1)?,"learned":r.get::<_,i64>(2)?})))?.collect::<Result<Vec<_>,_>>()?;
+    Ok(Json(json!({"lang":lang,"ranking":rows})))
 }

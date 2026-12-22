@@ -113,6 +113,14 @@ pub fn ielts(correct: usize, total: usize, skill: Skill) -> f64 {
         .unwrap_or(0.0)
 }
 
+/// HSK section score 0..100. CTI scales scores, so this proportion is only an estimate.
+pub fn hsk(correct: usize, total: usize) -> f64 {
+    if total == 0 {
+        return 0.0;
+    }
+    (100.0 * correct.min(total) as f64 / total as f64).round()
+}
+
 pub fn overall(bands: [f64; 4]) -> f64 {
     (bands.iter().sum::<f64>() / 4.0 * 2.0).round() / 2.0
 }
@@ -122,6 +130,7 @@ pub fn estimate(exam: Exam, skill: Skill, correct: usize, total: usize) -> Score
         value: match exam {
             Exam::Toeic => toeic_section(correct, total, skill),
             Exam::Ielts => ielts(correct, total, skill),
+            Exam::Hsk => hsk(correct, total),
         },
         estimated: true,
         note_vi: "Ước tính tham khảo từ bài luyện ngắn; không phải điểm thi chính thức hay chẩn đoán đầy đủ.",
@@ -153,5 +162,13 @@ mod tests {
         assert_eq!(overall([6.0, 6.0, 6.0, 7.0]), 6.5);
         assert_eq!(overall([6.0, 7.0, 7.0, 7.0]), 7.0);
         assert_eq!(overall([6.0, 6.0, 6.0, 6.0]), 6.0);
+    }
+
+    #[test]
+    fn hsk_sections_are_percentages() {
+        assert_eq!(hsk(0, 0), 0.0);
+        assert_eq!(hsk(15, 20), 75.0);
+        assert_eq!(hsk(25, 20), 100.0);
+        assert_eq!(estimate(Exam::Hsk, Skill::Reading, 1, 3).value, 33.0);
     }
 }

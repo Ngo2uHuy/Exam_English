@@ -134,8 +134,9 @@ const RP_KIND = {diagnostic:'Chẩn đoán',mock_full:'Đề đầy đủ',mock_
 function rpMocks(data) {
   const list = data.mock_timeline || [];
   if (!list.length) return rpCard('Điểm thi thử & chẩn đoán',el('p','Chưa có bài thi thử hoặc chẩn đoán nào. Làm một bài chẩn đoán để biết điểm xuất phát.','empty'),button('Làm chẩn đoán đầu vào',() => navigate('tests'),true));
-  const useScore = list.every(m => m.score != null), toeic = profile.exam === 'toeic';
-  const [lo,hi] = useScore ? (toeic ? [0,990] : [0,9]) : [0,100], value = m => useScore ? m.score : m.accuracy, target = useScore ? data.prediction?.target ?? profile.target : null;
+  const useScore = list.every(m => m.score != null);
+  // HSK partial scores are on a 0-100 scale like accuracy.
+  const [lo,hi] = useScore ? ({toeic:[0,990],ielts:[0,9],hsk:[0,100]}[profile.exam] || [0,100]) : [0,100], value = m => useScore ? m.score : m.accuracy, target = useScore && profile.exam !== 'hsk' ? data.prediction?.target ?? profile.target : null;
   const left = 40, top = 14, plot = 140, count = Math.max(list.length,2), width = Math.max(420,left + count * 56), step = (width - left) / count, height = top + plot + 24;
   const yOf = v => top + plot - plot * (v - lo) / (hi - lo), xOf = i => left + step / 2 + i * step;
   const chart = rpSvg('svg',{viewBox:`0 0 ${width} ${height}`,class:'rp-svg lines',role:'img','aria-label':`Điểm ${list.length} bài thi thử/chẩn đoán theo thời gian${target != null ? `, mục tiêu ${target}` : ''}`});

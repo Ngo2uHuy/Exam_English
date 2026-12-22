@@ -306,17 +306,20 @@ pub(crate) fn period(
     let parse = |d: String| NaiveDate::parse_from_str(&d, "%Y-%m-%d").ok();
     {
         // Mock tests mix skills in one attempt; the item decides which skill an answer belongs to.
-        let mut st = c.prepare_cached("SELECT attempt_id,item_id,MIN(created_at),COUNT(*),SUM(correct) FROM answers WHERE user_id=?1 AND created_at>=?2 AND created_at<?3 AND exam IN (?4,'foundation') GROUP BY attempt_id,item_id")?;
+        let mut st = c.prepare_cached("SELECT attempt_id,item_id,MIN(created_at),COUNT(*),SUM(correct) FROM answers WHERE user_id=?1 AND created_at>=?2 AND created_at<?3 AND exam IN (?4,?5) GROUP BY attempt_id,item_id")?;
         let mut seen = HashSet::new();
-        let rows = st.query_map(params![u, f_utc, t_utc, exam.as_str()], |r| {
-            Ok((
-                r.get::<_, i64>(0)?,
-                r.get::<_, String>(1)?,
-                r.get::<_, String>(2)?,
-                r.get::<_, i64>(3)?,
-                r.get::<_, i64>(4)?,
-            ))
-        })?;
+        let rows = st.query_map(
+            params![u, f_utc, t_utc, exam.as_str(), exam.foundation_code()],
+            |r| {
+                Ok((
+                    r.get::<_, i64>(0)?,
+                    r.get::<_, String>(1)?,
+                    r.get::<_, String>(2)?,
+                    r.get::<_, i64>(3)?,
+                    r.get::<_, i64>(4)?,
+                ))
+            },
+        )?;
         for row in rows {
             let (attempt, item, at, n, k) = row?;
             let Some(item) = lib.item(&item) else {
@@ -363,17 +366,17 @@ pub(crate) fn period(
     let grouped: [(&'static str, &str, bool); 3] = [
         (
             "vocabulary",
-            "SELECT date(reviewed_at,'unixepoch','localtime'),COUNT(DISTINCT session_id),COUNT(*),SUM(rating>1) FROM course_reviews WHERE user_id=?1 AND reviewed_at>=?2 AND reviewed_at<?3 GROUP BY 1",
+            "SELECT date(reviewed_at,'unixepoch','localtime'),COUNT(DISTINCT session_id),COUNT(*),SUM(rating>1) FROM course_reviews WHERE user_id=?1 AND reviewed_at>=?2 AND reviewed_at<?3 AND lang=?4 GROUP BY 1",
             true,
         ),
         (
             "grammar",
-            "SELECT date(started_at,'unixepoch','localtime'),COUNT(*),COALESCE(SUM(json_array_length(state_json,'$.seen')),0),COALESCE(SUM(json_extract(state_json,'$.first_correct')),0) FROM grammar_sessions WHERE user_id=?1 AND started_at>=?2 AND started_at<?3 AND json_array_length(state_json,'$.seen')>0 GROUP BY 1",
+            "SELECT date(started_at,'unixepoch','localtime'),COUNT(*),COALESCE(SUM(json_array_length(state_json,'$.seen')),0),COALESCE(SUM(json_extract(state_json,'$.first_correct')),0) FROM grammar_sessions WHERE user_id=?1 AND started_at>=?2 AND started_at<?3 AND lang=?4 AND json_array_length(state_json,'$.seen')>0 GROUP BY 1",
             true,
         ),
         (
             "youtube",
-            "SELECT date(created_at,'localtime'),COUNT(*),COUNT(v),COALESCE(SUM(v),0) FROM (SELECT created_at,COALESCE(json_extract(result_json,'$.accuracy'),json_extract(result_json,'$.correct')) v FROM youtube_attempts WHERE user_id=?1 AND created_at>=?2 AND created_at<?3) GROUP BY 1",
+            "SELECT date(created_at,'localtime'),COUNT(*),COUNT(v),COALESCE(SUM(v),0) FROM (SELECT created_at,COALESCE(json_extract(result_json,'$.accuracy'),json_extract(result_json,'$.correct')) v FROM youtube_attempts WHERE user_id=?1 AND created_at>=?2 AND created_at<?3 AND ?4='en') GROUP BY 1",
             false,
         ),
     ];
@@ -388,10 +391,10 @@ pub(crate) fn period(
             ))
         };
         let rows: Vec<_> = if unix {
-            st.query_map(params![u, f_unix, t_unix], map)?
+            st.query_map(params![u, f_unix, t_unix, exam.lang()], map)?
                 .collect::<Result<_, _>>()?
         } else {
-            st.query_map(params![u, f_utc, t_utc], map)?
+            st.query_map(params![u, f_utc, t_utc, exam.lang()], map)?
                 .collect::<Result<_, _>>()?
         };
         for (day, exercises, questions, correct) in rows {
@@ -448,7 +451,6 @@ pub(crate) fn skill_status(
             }
         }
     }
-    let toeic = p.exam == Exam::Toeic;
     let mut out = Vec::new();
     for (i, skill) in MAIN_SKILLS.into_iter().enumerate() {
         let (current, source, samples, accuracy) = if i < 2 {
@@ -492,13 +494,19 @@ pub(crate) fn skill_status(
                 (None, "none", 0, None)
             }
         };
-        let target = match (toeic, i < 2) {
-            (true, true) => Some(((p.target / 2.0 / 5.0).round() * 5.0).clamp(5.0, 495.0)),
-            (true, false) => None,
-            (false, _) => Some(p.target),
+        let target = match (p.exam, i < 2) {
+            (Exam::Toeic, true) => Some(((p.target / 2.0 / 5.0).round() * 5.0).clamp(5.0, 495.0)),
+            (Exam::Toeic, false) => None,
+            (Exam::Ielts, _) => Some(p.target),
+            // HSK sections score 0–100; 60 each matches the 180/300 pass mark (1F refines per level).
+            (Exam::Hsk, _) => Some(60.0),
         };
         let gap = current.zip(target).map(|(c, t)| (t - c).max(0.0));
-        let gap_norm = gap.map(|g| if toeic { g / 55.0 } else { g });
+        let gap_norm = gap.map(|g| match p.exam {
+            Exam::Toeic => g / 55.0,
+            Exam::Ielts => g,
+            Exam::Hsk => g / 10.0,
+        });
         out.push(SkillStatus {
             skill,
             current,
@@ -537,6 +545,46 @@ fn prediction(p: &Prof, status: &[SkillStatus]) -> Value {
         .iter()
         .map(|s| (s.skill.to_string(), json!(s.samples)))
         .collect();
+    if p.exam == Exam::Hsk {
+        let paper = crate::zh::blueprint::paper(p.target as u8);
+        let parts: &[&str] = if paper.writing_min > 0 {
+            &["listening", "reading", "writing"]
+        } else {
+            &["listening", "reading"]
+        };
+        let values: Vec<Option<f64>> = parts
+            .iter()
+            .map(|s| get(s).and_then(|s| s.current))
+            .collect();
+        let value = values
+            .iter()
+            .all(Option::is_some)
+            .then(|| values.iter().flatten().sum::<f64>());
+        let (level, level_vi) = confidence(
+            &parts
+                .iter()
+                .filter_map(|s| get(s))
+                .map(|s| {
+                    if s.skill == "writing" {
+                        level_ws(s)
+                    } else {
+                        level_lr(s)
+                    }
+                })
+                .collect::<Vec<_>>(),
+        );
+        return json!({
+            "value": value,
+            "scale": format!("HSK tổng {} điểm (mỗi phần 0–100)", paper.max_score),
+            "target": paper.pass_score,
+            "gap": value.zip(paper.pass_score).map(|(v, t)| (f64::from(t) - v).max(0.0)),
+            "missing": parts.iter().zip(&values).filter(|(_, v)| v.is_none()).map(|(s, _)| *s).collect::<Vec<_>>(),
+            "confidence": if value.is_none() {"low"} else {level},
+            "confidence_vi": if value.is_none() {"Thấp"} else {level_vi},
+            "samples": samples,
+            "note_vi": "Mỗi phần = 100 × đúng/tổng; CTI dùng thang chuẩn hóa nên đây chỉ là ước tính. HSKK (nói) tính riêng."
+        });
+    }
     if p.exam == Exam::Toeic {
         let (l, r) = (get("listening"), get("reading"));
         let value = l
@@ -598,10 +646,15 @@ fn prediction(p: &Prof, status: &[SkillStatus]) -> Value {
     }
 }
 
-fn status_json(s: &SkillStatus, toeic: bool) -> Value {
+fn status_json(s: &SkillStatus, exam: Exam) -> Value {
+    let lr = matches!(s.skill, "listening" | "reading");
     json!({
         "value": s.current,
-        "scale": if toeic && matches!(s.skill, "listening" | "reading") {"TOEIC 5–495"} else {"band 0–9"},
+        "scale": match exam {
+            Exam::Toeic if lr => "TOEIC 5–495",
+            Exam::Toeic | Exam::Ielts => "band 0–9",
+            Exam::Hsk => "HSK 0–100",
+        },
         "source": s.source,
         "samples": s.samples,
         "target": s.target,
@@ -702,8 +755,10 @@ fn weaknesses(
     };
     let mut words: Vec<(String, String, i64, &'static str)> = Vec::new();
     {
-        let mut st = c.prepare_cached("SELECT word_id,lapses FROM course_cards WHERE user_id=?1 AND lapses>0 ORDER BY lapses DESC LIMIT 10")?;
-        for row in st.query_map([u], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
+        let mut st = c.prepare_cached("SELECT word_id,lapses FROM course_cards WHERE user_id=?1 AND lang=?2 AND lapses>0 ORDER BY lapses DESC LIMIT 10")?;
+        for row in st.query_map(params![u, exam.lang()], |r| {
+            Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?))
+        })? {
             let (id, lapses) = row?;
             if let Some(w) = lib.course_word(&id) {
                 words.push((w.term.clone(), w.meaning_vi.clone(), lapses, "courses"));
@@ -718,8 +773,8 @@ fn weaknesses(
     words.sort_by_key(|w| std::cmp::Reverse(w.2));
     words.truncate(10);
     let errors_due: i64 = c.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND (exam=?3 OR exam='foundation'))",
-        params![u, today().to_string(), exam.as_str()],
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?3,?4))",
+        params![u, today().to_string(), exam.as_str(), exam.foundation_code()],
         |r| r.get(0),
     )?;
     let mut actions = Vec::new();
@@ -867,7 +922,6 @@ pub(crate) fn summary_json(
     }
     let totals = cur.totals(goal);
     let status = skill_status(c, lib, u, &p)?;
-    let toeic = p.exam == Exam::Toeic;
     let skills: Vec<Value> = ALL_SKILLS
         .iter()
         .map(|skill| {
@@ -894,7 +948,7 @@ pub(crate) fn summary_json(
                 "accuracy": pct(a.accuracy()),
                 "avg_band": a.band(),
                 "trend": trend,
-                "estimate": st.map(|s| status_json(s, toeic)),
+                "estimate": st.map(|s| status_json(s, p.exam)),
                 "delta": before.map(|b| json!({
                     "exercises": a.exercises - b.exercises,
                     "questions": a.questions - b.questions,
@@ -1128,11 +1182,7 @@ pub(crate) mod tests {
         )
         .unwrap();
         let id = c.last_insert_rowid();
-        c.execute(
-            "INSERT INTO profiles(user_id,exam,target,daily_minutes) VALUES(?1,?2,?3,30)",
-            params![id, exam, target],
-        )
-        .unwrap();
+        crate::db::set_profile(c, id, exam, target, 30);
         id
     }
 

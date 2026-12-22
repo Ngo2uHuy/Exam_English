@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "id": "zh-sample-l-judge-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_judge",
+      "hsk_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Đúng/sai: Đi học",
+      "topic": "school",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我是学生，我去学校。",
+          "pinyin": "Wǒ shì xuésheng, wǒ qù xuéxiào."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "judge",
+          "prompt": "她是学生。",
+          "prompt_pinyin": "Tā shì xuésheng.",
+          "answer": "对",
+          "explanation_vi": "Người nói nói 我是学生 (tôi là học sinh), nên câu đúng.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-sample-r-passage-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Đi công viên",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "text": "今天天气很好。我和朋友去公园。",
+          "pinyin": "Jīntiān tiānqì hěn hǎo. Wǒ hé péngyou qù gōngyuán."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们去哪儿？",
+          "prompt_pinyin": "Tāmen qù nǎr?",
+          "options": ["学校", "公园", "商店"],
+          "options_pinyin": ["xuéxiào", "gōngyuán", "shāngdiàn"],
+          "answer": "B",
+          "explanation_vi": "Câu 我和朋友去公园 cho biết họ đi công viên (公园).",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-sample-w-arrange-1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_arrange",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Xếp từ thành câu: Uống trà",
+      "topic": "daily_life",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "arrange",
+          "prompt": "请把词语排成句子：",
+          "options": ["喝", "我", "茶", "喜欢"],
+          "answer": ["我喜欢喝茶。"],
+          "explanation_vi": "Trật tự chủ ngữ + động từ 喜欢 + cụm động từ 喝茶.",
+          "skill_tag": "zh_word_order"
+        }
+      ]
+    }
+  ]
+}

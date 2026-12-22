@@ -1,0 +1,36 @@
+{
+  "tasks": [
+    {
+      "id": "zh-sample-w-sentence-1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đặt câu theo tranh: Uống trà",
+      "topic": "daily_life",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết một câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một cô gái đang uống trà trong quán.",
+      "keywords": ["喝茶"],
+      "min_chars": 6,
+      "time_minutes": 3,
+      "tips_vi": "Viết đúng một câu, kết thúc bằng 。"
+    },
+    {
+      "id": "zh-sample-t-written-1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "t_written",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Dịch Việt→Trung: Sở thích",
+      "topic": "daily_life",
+      "prompt": "Dịch câu sau sang tiếng Trung.",
+      "source_text": "Sở thích của tôi là đọc sách.",
+      "references": ["我的爱好是看书。", "我的爱好是读书。"],
+      "required_terms": ["爱好"]
+    }
+  ]
+}

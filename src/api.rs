@@ -167,6 +167,15 @@ pub fn router(state: AppState) -> Router {
                 )
             }),
         )
+        .route(
+            "/zh.js",
+            get(|| async {
+                static_asset(
+                    "text/javascript; charset=utf-8",
+                    include_str!("../static/zh.js"),
+                )
+            }),
+        )
         .route("/sw.js", get(|| async { service_worker() }))
         .route(
             "/manifest.webmanifest",
@@ -186,6 +195,8 @@ pub fn router(state: AppState) -> Router {
         .route("/api/auth/logout", post(auth::logout))
         .route("/api/me", get(me))
         .route("/api/profile", get(profile_get).put(profile_put))
+        .route("/api/profiles", get(profiles_list))
+        .route("/api/profile/active", post(profile_active))
         .route("/api/catalog", get(catalog))
         .route("/api/practice", post(practice_start))
         .route("/api/practice/{id}", get(practice_get))
@@ -206,8 +217,10 @@ pub fn router(state: AppState) -> Router {
         .merge(crate::reports::routes())
         .merge(crate::roadmap::routes())
         .merge(crate::timer::routes())
+        .merge(crate::zh::routes())
         .fallback(|| async { ApiError::not_found() })
         .layer(DefaultBodyLimit::max(64 * 1024))
+        .layer(middleware::from_fn_with_state(state.clone(), exam_scope))
         .layer(middleware::from_fn(security))
         .with_state(state)
 }
@@ -264,7 +277,7 @@ fn static_asset(content_type: &'static str, body: &'static str) -> Response {
 
 /// The worker's version is a hash of every embedded asset, so each build gets its own cache.
 fn service_worker() -> Response {
-    const ASSETS: [&str; 10] = [
+    const ASSETS: [&str; 11] = [
         include_str!("../static/index.html"),
         include_str!("../static/app.js"),
         include_str!("../static/experience.js"),
@@ -272,6 +285,7 @@ fn service_worker() -> Response {
         include_str!("../static/reading.js"),
         include_str!("../static/reports.js"),
         include_str!("../static/roadmap.js"),
+        include_str!("../static/zh.js"),
         include_str!("../static/style.css"),
         include_str!("../static/manifest.webmanifest"),
         include_str!("../static/icon.svg"),
@@ -297,6 +311,64 @@ fn service_worker() -> Response {
         script.replace("__VERSION__", &format!("{hash:016x}")),
     )
         .into_response()
+}
+
+/// GET endpoints answered from the active profile. Pages send `?exam=` so offline caches are
+/// keyed per exam; a stale exam is refused instead of caching one exam's data under another's key.
+const ACTIVE_SCOPED: [&str; 10] = [
+    "/api/dashboard",
+    "/api/progress",
+    "/api/plan",
+    "/api/roadmap",
+    "/api/roadmap/calendar",
+    "/api/reports/summary",
+    "/api/reports/weekly",
+    "/api/errors",
+    "/api/submissions",
+    "/api/grammar",
+];
+
+async fn exam_scope(State(state): State<AppState>, request: Request, next: Next) -> Response {
+    let scoped = request.method() == Method::GET && ACTIVE_SCOPED.contains(&request.uri().path());
+    let wanted = scoped
+        .then(|| {
+            request.uri().query().and_then(|q| {
+                q.split('&')
+                    .find_map(|kv| kv.strip_prefix("exam="))
+                    .map(str::to_owned)
+            })
+        })
+        .flatten();
+    let Some(wanted) = wanted else {
+        return next.run(request).await;
+    };
+    let Some(wanted) = Exam::parse(&wanted) else {
+        return ApiError::bad_request("exam phải là toeic, ielts hoặc hsk").into_response();
+    };
+    let (mut parts, body) = request.into_parts();
+    // Unauthenticated requests fall through so the handler answers 401 as usual.
+    if let Ok(CurrentUser(user)) =
+        <CurrentUser as axum::extract::FromRequestParts<AppState>>::from_request_parts(
+            &mut parts, &state,
+        )
+        .await
+    {
+        match active_exam(&state.db.conn(), user) {
+            Ok(Some(active)) if active != wanted => {
+                return ApiError(
+                    StatusCode::CONFLICT,
+                    format!(
+                        "Hồ sơ đang dùng là {}; tải lại trang để đổi ngôn ngữ",
+                        active.as_str()
+                    ),
+                )
+                .into_response();
+            }
+            Err(e) => return ApiError::from(e).into_response(),
+            _ => {}
+        }
+    }
+    next.run(Request::from_parts(parts, body)).await
 }
 
 async fn security(request: Request, next: Next) -> Response {
@@ -350,6 +422,26 @@ pub struct Profile {
     daily_minutes: u32,
 }
 
+/// Exam of the active profile; it decides the language of everything the learner sees.
+pub fn active_exam(c: &rusqlite::Connection, user: i64) -> rusqlite::Result<Option<Exam>> {
+    Ok(
+        c.query_row("SELECT exam FROM profiles WHERE user_id=?1", [user], |r| {
+            r.get::<_, String>(0)
+        })
+        .optional()?
+        .and_then(|e| Exam::parse(&e)),
+    )
+}
+
+/// `answers.exam`/`attempts.exam` codes of the active language: the exam itself and its
+/// foundation pseudo-exam. Without a profile only English foundation practice exists.
+pub fn exam_codes(c: &rusqlite::Connection, user: i64) -> rusqlite::Result<[&'static str; 2]> {
+    Ok(match active_exam(c, user)? {
+        Some(exam) => [exam.as_str(), exam.foundation_code()],
+        None => ["", Exam::Toeic.foundation_code()],
+    })
+}
+
 fn read_profile(db: &Db, id: i64) -> Result<Option<Profile>, ApiError> {
     let row: Option<(String, f64, Option<String>, u32)> = db
         .conn()
@@ -370,18 +462,80 @@ fn read_profile(db: &Db, id: i64) -> Result<Option<Profile>, ApiError> {
     .transpose()
 }
 
+fn profile_json(p: Option<Profile>) -> Value {
+    p.map_or(Value::Null, |p| {
+        let mut v = json!(p);
+        v["lang"] = json!(p.exam.lang());
+        v
+    })
+}
+
 async fn profile_get(
     State(state): State<AppState>,
     CurrentUser(id): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
-    Ok(Json(json!(read_profile(&state.db, id)?)))
+    Ok(Json(profile_json(read_profile(&state.db, id)?)))
+}
+
+async fn profiles_list(
+    State(state): State<AppState>,
+    CurrentUser(id): CurrentUser,
+) -> Result<Json<Value>, ApiError> {
+    let c = state.db.conn();
+    let mut st = c.prepare("SELECT exam,target,exam_date,daily_minutes,diagnostic_done FROM exam_profiles WHERE user_id=?1 ORDER BY exam")?;
+    let mut profiles = st
+        .query_map([id], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                json!({"target":r.get::<_,f64>(1)?,"exam_date":r.get::<_,Option<String>>(2)?,"daily_minutes":r.get::<_,i64>(3)?,"diagnostic_done":r.get::<_,bool>(4)?}),
+            ))
+        })?
+        .collect::<Result<Vec<_>, _>>()?
+        .into_iter()
+        // Rows from a newer build with an unknown exam are skipped rather than failing the list.
+        .filter_map(|(exam, mut v)| {
+            let exam = Exam::parse(&exam)?;
+            v["exam"] = json!(exam);
+            v["lang"] = json!(exam.lang());
+            Some((exam, v))
+        })
+        .collect::<Vec<_>>();
+    // English first, then Chinese: the switcher lists them in this order.
+    profiles.sort_by_key(|(exam, _)| (exam.lang(), exam.as_str()));
+    let profiles: Vec<Value> = profiles.into_iter().map(|(_, v)| v).collect();
+    Ok(Json(
+        json!({"active":active_exam(&c, id)?,"profiles":profiles}),
+    ))
+}
+
+#[derive(Deserialize)]
+struct ActiveInput {
+    exam: Exam,
+}
+
+async fn profile_active(
+    State(state): State<AppState>,
+    CurrentUser(id): CurrentUser,
+    Json(input): Json<ActiveInput>,
+) -> Result<Json<Value>, ApiError> {
+    let changed = state.db.conn().execute(
+        "UPDATE users SET active_exam=?2 WHERE id=?1 AND EXISTS(SELECT 1 FROM exam_profiles WHERE user_id=?1 AND exam=?2)",
+        params![id, input.exam.as_str()],
+    )?;
+    if changed == 0 {
+        return Err(ApiError(
+            StatusCode::NOT_FOUND,
+            "Chưa có hồ sơ mục tiêu cho kỳ thi này".into(),
+        ));
+    }
+    Ok(Json(profile_json(read_profile(&state.db, id)?)))
 }
 
 async fn profile_put(
     State(state): State<AppState>,
     CurrentUser(id): CurrentUser,
     Json(input): Json<Profile>,
-) -> Result<Json<Profile>, ApiError> {
+) -> Result<Json<Value>, ApiError> {
     let valid_target = input.target.is_finite()
         && match input.exam {
             Exam::Toeic => (450.0..=990.0).contains(&input.target) && input.target % 5.0 == 0.0,
@@ -389,10 +543,11 @@ async fn profile_put(
                 (5.0..=8.5).contains(&input.target)
                     && input.target * 2.0 == (input.target * 2.0).round()
             }
+            Exam::Hsk => (1.0..=9.0).contains(&input.target) && input.target.fract() == 0.0,
         };
     if !valid_target || !(15..=240).contains(&input.daily_minutes) {
         return Err(ApiError::bad_request(
-            "Mục tiêu: TOEIC 450–990 (bước 5), IELTS 5.0–8.5 (bước 0.5); thời gian 15–240 phút/ngày",
+            "Mục tiêu: TOEIC 450–990 (bước 5), IELTS 5.0–8.5 (bước 0.5), HSK cấp 1–9; thời gian 15–240 phút/ngày",
         ));
     }
     if let Some(date) = &input.exam_date {
@@ -402,17 +557,28 @@ async fn profile_put(
             return Err(ApiError::bad_request("Ngày thi không được ở quá khứ"));
         }
     }
-    state.db.conn().execute(
-        "INSERT INTO profiles(user_id,exam,target,exam_date,daily_minutes) VALUES(?1,?2,?3,?4,?5)
-         ON CONFLICT(user_id) DO UPDATE SET exam=excluded.exam,target=excluded.target,exam_date=excluded.exam_date,daily_minutes=excluded.daily_minutes,
-         est_listening=CASE WHEN profiles.exam=excluded.exam THEN profiles.est_listening END,
-         est_reading=CASE WHEN profiles.exam=excluded.exam THEN profiles.est_reading END,
-         est_writing=CASE WHEN profiles.exam=excluded.exam THEN profiles.est_writing END,
-         est_speaking=CASE WHEN profiles.exam=excluded.exam THEN profiles.est_speaking END,
-         diagnostic_done=CASE WHEN profiles.exam=excluded.exam THEN profiles.diagnostic_done ELSE 0 END,updated_at=datetime('now')",
-        params![id,input.exam.as_str(),input.target,input.exam_date,input.daily_minutes],
+    // Each exam keeps its own estimates. HSK section scores depend on the level sat, so a
+    // new target level invalidates them.
+    let level_bound = input.exam == Exam::Hsk;
+    let mut conn = state.db.conn();
+    let tx = conn.transaction()?;
+    tx.execute(
+        "INSERT INTO exam_profiles(user_id,exam,target,exam_date,daily_minutes) VALUES(?1,?2,?3,?4,?5)
+         ON CONFLICT(user_id,exam) DO UPDATE SET target=excluded.target,exam_date=excluded.exam_date,daily_minutes=excluded.daily_minutes,
+         est_listening=CASE WHEN ?6 AND exam_profiles.target<>excluded.target THEN NULL ELSE exam_profiles.est_listening END,
+         est_reading=CASE WHEN ?6 AND exam_profiles.target<>excluded.target THEN NULL ELSE exam_profiles.est_reading END,
+         est_writing=CASE WHEN ?6 AND exam_profiles.target<>excluded.target THEN NULL ELSE exam_profiles.est_writing END,
+         est_speaking=CASE WHEN ?6 AND exam_profiles.target<>excluded.target THEN NULL ELSE exam_profiles.est_speaking END,
+         est_json=CASE WHEN ?6 AND exam_profiles.target<>excluded.target THEN NULL ELSE exam_profiles.est_json END,
+         diagnostic_done=CASE WHEN ?6 AND exam_profiles.target<>excluded.target THEN 0 ELSE exam_profiles.diagnostic_done END,updated_at=datetime('now')",
+        params![id,input.exam.as_str(),input.target,input.exam_date,input.daily_minutes,level_bound],
     )?;
-    Ok(Json(input))
+    tx.execute(
+        "UPDATE users SET active_exam=?2 WHERE id=?1",
+        params![id, input.exam.as_str()],
+    )?;
+    tx.commit()?;
+    Ok(Json(profile_json(Some(input))))
 }
 
 #[derive(Deserialize)]
@@ -523,6 +689,7 @@ async fn practice_start(
     let target_level = match input.exam {
         Exam::Toeic => (profile.target / 200.).clamp(1., 5.),
         Exam::Ielts => (profile.target - 3.).clamp(1., 5.),
+        Exam::Hsk => f64::from(crate::zh::blueprint::difficulty_band(profile.target as u8).1),
     };
     let rank = |item: &&content::Item| {
         let ability = item
@@ -573,7 +740,7 @@ async fn practice_start(
         .first()
         .ok_or_else(|| ApiError(StatusCode::CONFLICT, "Section này chưa có nội dung".into()))?;
     conn.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,items_json) VALUES(?1,'practice',?2,?3,?4,?5)",
-        params![user_id,if item.foundation {"foundation"} else {input.exam.as_str()},input.skill.as_str(),item.section,serde_json::to_string(&[&item.id])?])?;
+        params![user_id,if item.foundation {item.exam.foundation_code()} else {input.exam.as_str()},input.skill.as_str(),item.section,serde_json::to_string(&[&item.id])?])?;
     Ok(Json(
         json!({"attempt_id":conn.last_insert_rowid(),"item":content::item_public(item)}),
     ))
@@ -674,7 +841,7 @@ async fn practice_submit(
         let ok = question.is_correct(response);
         correct += usize::from(ok);
         tx.execute("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
-            params![id,user_id,item.id,question.id,if item.foundation {"foundation"} else {item.exam.as_str()},item.section,question.skill_tag,item.level,response,ok])?;
+            params![id,user_id,item.id,question.id,if item.foundation {item.exam.foundation_code()} else {item.exam.as_str()},item.section,question.skill_tag,item.level,response,ok])?;
         if !ok {
             tx.execute("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,?5)
                 ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,stage=0,resolved=0,wrong_count=wrong_count+1,due_at=excluded.due_at,updated_at=datetime('now')",
@@ -745,9 +912,10 @@ async fn progress(
     let (attempts,total,correct): (i64,i64,i64) = conn.query_row("SELECT COUNT(*),COALESCE(SUM(total),0),COALESCE(SUM(correct),0) FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL",[user_id],|r| Ok((r.get(0)?,r.get(1)?,r.get(2)?)))?;
     let mut stmt = conn.prepare("SELECT id,exam,skill,section,total,correct,finished_at FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 20")?;
     let history = stmt.query_map([user_id],|r| Ok(json!({"id":r.get::<_,i64>(0)?,"exam":r.get::<_,String>(1)?,"skill":r.get::<_,String>(2)?,"section":r.get::<_,String>(3)?,"total":r.get::<_,i64>(4)?,"correct":r.get::<_,i64>(5)?,"finished_at":r.get::<_,String>(6)?})))?.collect::<Result<Vec<_>,_>>()?;
+    let [exam, foundation] = exam_codes(&conn, user_id)?;
     let due: i64 = conn.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND (exam=(SELECT exam FROM profiles WHERE user_id=?1) OR exam='foundation'))",
-        params![user_id, db::today()],
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?3,?4))",
+        params![user_id, db::today(), exam, foundation],
         |r| r.get(0),
     )?;
     Ok(Json(
@@ -1180,5 +1348,159 @@ mod tests {
             .0,
             StatusCode::UNAUTHORIZED
         );
+    }
+
+    #[tokio::test]
+    async fn each_exam_keeps_its_profile_and_switching_needs_one() {
+        let db = Db::open_in_memory().unwrap();
+        let (library, _) = Library::load(
+            &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/library"),
+        );
+        let state = AppState::new(db.clone(), Arc::new(library), Config::from_env()).unwrap();
+        let app = router(state);
+        let (status, headers, _) = request(
+            &app,
+            Method::POST,
+            "/api/auth/register",
+            None,
+            Some(json!({"username":"bilingual","password":"correct-password"})),
+            true,
+        )
+        .await;
+        assert_eq!(status, StatusCode::CREATED);
+        let cookie = headers[header::SET_COOKIE]
+            .to_str()
+            .unwrap()
+            .split(';')
+            .next()
+            .unwrap()
+            .to_string();
+        let call = |method: Method, path: &'static str, body: Option<Value>| {
+            let (app, cookie) = (app.clone(), cookie.clone());
+            async move {
+                let (status, _, value) =
+                    request(&app, method, path, Some(&cookie), body, true).await;
+                (status, value)
+            }
+        };
+        assert_eq!(call(Method::GET, "/api/profile", None).await.1, Value::Null);
+        assert_eq!(
+            call(
+                Method::POST,
+                "/api/profile/active",
+                Some(json!({"exam":"toeic"}))
+            )
+            .await
+            .0,
+            StatusCode::NOT_FOUND
+        );
+        let toeic = json!({"exam":"toeic","target":750,"daily_minutes":45});
+        assert_eq!(
+            call(Method::PUT, "/api/profile", Some(toeic.clone()))
+                .await
+                .1["lang"],
+            "en"
+        );
+        db.conn()
+            .execute(
+                "UPDATE exam_profiles SET est_listening=300 WHERE exam='toeic'",
+                [],
+            )
+            .unwrap();
+        for target in [0.0, 2.5, 10.0] {
+            assert_eq!(
+                call(
+                    Method::PUT,
+                    "/api/profile",
+                    Some(json!({"exam":"hsk","target":target,"daily_minutes":30}))
+                )
+                .await
+                .0,
+                StatusCode::BAD_REQUEST
+            );
+        }
+        let (status, hsk) = call(
+            Method::PUT,
+            "/api/profile",
+            Some(json!({"exam":"hsk","target":3,"daily_minutes":30})),
+        )
+        .await;
+        assert_eq!((status, hsk["lang"].as_str()), (StatusCode::OK, Some("zh")));
+        let (_, list) = call(Method::GET, "/api/profiles", None).await;
+        assert_eq!(list["active"], "hsk");
+        assert_eq!(list["profiles"].as_array().unwrap().len(), 2);
+        assert_eq!(list["profiles"][0]["exam"], "toeic");
+        assert_eq!(list["profiles"][1]["lang"], "zh");
+        let (status, active) = call(
+            Method::POST,
+            "/api/profile/active",
+            Some(json!({"exam":"toeic"})),
+        )
+        .await;
+        assert_eq!(
+            (status, active["exam"].as_str()),
+            (StatusCode::OK, Some("toeic"))
+        );
+        // Switching exams no longer wipes the other exam's estimates.
+        let est: Option<f64> = db
+            .conn()
+            .query_row(
+                "SELECT est_listening FROM profiles WHERE user_id=1",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(est, Some(300.0));
+        assert_eq!(
+            call(
+                Method::POST,
+                "/api/profile/active",
+                Some(json!({"exam":"ielts"}))
+            )
+            .await
+            .0,
+            StatusCode::NOT_FOUND
+        );
+        assert_eq!(
+            call(Method::GET, "/api/profile", None).await.1["exam"],
+            "toeic"
+        );
+        // A new HSK target level invalidates level-bound estimates; the same level keeps them.
+        db.conn()
+            .execute(
+                "UPDATE exam_profiles SET est_reading=70,diagnostic_done=1 WHERE exam='hsk'",
+                [],
+            )
+            .unwrap();
+        call(
+            Method::PUT,
+            "/api/profile",
+            Some(json!({"exam":"hsk","target":3,"daily_minutes":40})),
+        )
+        .await;
+        let kept: (Option<f64>, bool) = db
+            .conn()
+            .query_row(
+                "SELECT est_reading,diagnostic_done FROM exam_profiles WHERE exam='hsk'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!(kept, (Some(70.0), true));
+        call(
+            Method::PUT,
+            "/api/profile",
+            Some(json!({"exam":"hsk","target":4,"daily_minutes":40})),
+        )
+        .await;
+        let reset: (Option<f64>, bool) = db
+            .conn()
+            .query_row(
+                "SELECT est_reading,diagnostic_done FROM exam_profiles WHERE exam='hsk'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!(reset, (None, false));
     }
 }

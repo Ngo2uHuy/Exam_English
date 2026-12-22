@@ -26,6 +26,10 @@ pub struct Topic {
     pub rule_vi: String,
     pub level: u8,
     pub order: u8,
+    #[serde(default = "crate::courses::default_lang")]
+    pub lang: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hsk: Option<u8>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]

@@ -17,6 +17,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/011_roadmap.sql"),
     include_str!("../migrations/012_idempotency.sql"),
     include_str!("../migrations/013_reading_raw.sql"),
+    include_str!("../migrations/014_multilang.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.
@@ -64,10 +65,153 @@ impl Db {
     }
 }
 
+/// Test helper: `profiles` is a read-only view, so fixtures write the per-exam row and
+/// make it the active one.
+#[cfg(test)]
+pub fn set_profile(c: &Connection, user: i64, exam: &str, target: f64, daily_minutes: i64) {
+    c.execute(
+        "INSERT INTO exam_profiles(user_id,exam,target,daily_minutes) VALUES(?1,?2,?3,?4)
+         ON CONFLICT(user_id,exam) DO UPDATE SET target=excluded.target,daily_minutes=excluded.daily_minutes",
+        rusqlite::params![user, exam, target, daily_minutes],
+    )
+    .unwrap();
+    c.execute(
+        "UPDATE users SET active_exam=?2 WHERE id=?1",
+        rusqlite::params![user, exam],
+    )
+    .unwrap();
+}
+
 pub fn today() -> String {
     chrono::Local::now().format("%Y-%m-%d").to_string()
 }
 
 pub fn after_days(days: i64) -> String {
     (chrono::Local::now().date_naive() + chrono::Duration::days(days)).to_string()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn upgrade_from_13_keeps_profiles_progress_and_makes_profiles_read_only() {
+        let conn = Connection::open_in_memory().unwrap();
+        for sql in &MIGRATIONS[..13] {
+            conn.execute_batch(sql).unwrap();
+        }
+        conn.execute_batch(
+            "PRAGMA user_version=13;
+             INSERT INTO users(id,username,display_name,password_hash) VALUES(1,'a','A','x'),(2,'b','B','x'),(3,'c','C','x');
+             INSERT INTO course_cards(user_id,word_id,stability,difficulty,state,last_review,due_at) VALUES(1,'w1',1,5,2,0,0);
+             INSERT INTO course_sessions(id,user_id,state_json,created_at) VALUES(1,1,'{}',0);
+             INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at) VALUES(1,'w1',1,3,100,0);
+             INSERT INTO grammar_sessions(user_id,state_json,started_at) VALUES(1,'{}',0);",
+        )
+        .unwrap();
+        // Version 13 still has the real table; the verb is split so the source scan skips it.
+        conn.execute_batch(&format!(
+            "{} profiles(user_id,exam,target,exam_date,daily_minutes,est_listening,est_reading,diagnostic_done)
+             VALUES(1,'toeic',750,'2027-01-01',45,300,280,1),(2,'ielts',6.5,NULL,60,NULL,NULL,0)",
+            "INSERT INTO"
+        ))
+        .unwrap();
+        let db = Db::init(conn).unwrap();
+        let c = db.conn();
+        let version: i64 = c
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(version, 14);
+        type Row = (
+            i64,
+            String,
+            f64,
+            Option<String>,
+            i64,
+            Option<f64>,
+            Option<f64>,
+            bool,
+        );
+        let rows: Vec<Row> = c
+            .prepare("SELECT user_id,exam,target,exam_date,daily_minutes,est_listening,est_reading,diagnostic_done FROM profiles ORDER BY user_id")
+            .unwrap()
+            .query_map([], |r| {
+                Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?, r.get(7)?))
+            })
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap();
+        assert_eq!(
+            rows,
+            vec![
+                (
+                    1,
+                    "toeic".into(),
+                    750.0,
+                    Some("2027-01-01".into()),
+                    45,
+                    Some(300.0),
+                    Some(280.0),
+                    true
+                ),
+                (2, "ielts".into(), 6.5, None, 60, None, None, false),
+            ]
+        );
+        let active: Vec<Option<String>> = c
+            .prepare("SELECT active_exam FROM users ORDER BY id")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap();
+        assert_eq!(
+            active,
+            vec![Some("toeic".into()), Some("ielts".into()), None]
+        );
+        for table in ["course_cards", "course_reviews", "grammar_sessions"] {
+            let lang: String = c
+                .query_row(&format!("SELECT lang FROM {table}"), [], |r| r.get(0))
+                .unwrap();
+            assert_eq!(lang, "en", "{table}");
+        }
+        // Built at runtime so the source scan below does not flag this test.
+        let write = format!(
+            "{} profiles(user_id,exam,target) VALUES(3,'hsk',3)",
+            "INSERT INTO"
+        );
+        assert!(c.execute(&write, []).is_err());
+        c.execute("DELETE FROM users WHERE id=1", []).unwrap();
+        let left: i64 = c
+            .query_row(
+                "SELECT COUNT(*) FROM exam_profiles WHERE user_id=1",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(left, 0);
+    }
+
+    #[test]
+    fn no_source_writes_to_the_profiles_view() {
+        let needles: Vec<String> = ["INSERT INTO", "UPDATE", "DELETE FROM", "REPLACE INTO"]
+            .iter()
+            .map(|verb| format!("{verb} profiles"))
+            .collect();
+        let mut stack = vec![std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src")];
+        let mut offenders = Vec::new();
+        while let Some(dir) = stack.pop() {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    stack.push(path);
+                } else if path.extension().is_some_and(|e| e == "rs") {
+                    let text = std::fs::read_to_string(&path).unwrap();
+                    if needles.iter().any(|n| text.contains(n.as_str())) {
+                        offenders.push(path.display().to_string());
+                    }
+                }
+            }
+        }
+        assert!(offenders.is_empty(), "{offenders:?}");
+    }
 }

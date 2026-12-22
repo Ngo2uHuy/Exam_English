@@ -1,0 +1,5107 @@
+{
+  "source": "Danh sách và cấp: harukicoder/hsk30 (MIT, (c) 2026 Alvaro Serrano; đại cương HSK 3.0 2025) và ivankra/hsk30 (MIT, (c) Ivan Krasilnikov, Shawky, Pleco Inc.; GF0025-2021). Pinyin, phồn thể, cấp 2021: ivankra/hsk30. Nghĩa Việt, Hán Việt, từ loại, ví dụ, cách chia bài: tự soạn cho dự án. Không dùng CC-CEDICT. Chỉ dùng nội bộ.",
+  "courses": [
+    {
+      "id": "hsk2",
+      "slug": "hsk2",
+      "title": "HSK 2",
+      "goal": "Từ vựng HSK 2 (đại cương 2025)",
+      "description": "200 từ HSK 2 theo đại cương 2025, có pinyin, Hán Việt, nghĩa Việt và câu ví dụ.",
+      "order": 20,
+      "lang": "zh"
+    }
+  ],
+  "course_lessons": [
+    {
+      "id": "hsk2-l01",
+      "course_id": "hsk2",
+      "title": "Giao thông và du lịch",
+      "subtitle": "Ga, tàu điện, máy bay, du lịch",
+      "emoji": "🚇",
+      "image_url": null,
+      "order": 1
+    },
+    {
+      "id": "hsk2-l02",
+      "course_id": "hsk2",
+      "title": "Phương vị và đường sá",
+      "subtitle": "Trước, sau, trái, phải, đường",
+      "emoji": "🧭",
+      "image_url": null,
+      "order": 2
+    },
+    {
+      "id": "hsk2-l03",
+      "course_id": "hsk2",
+      "title": "Màu sắc và đồ dùng",
+      "subtitle": "Màu sắc, túi, bút, quần",
+      "emoji": "🎨",
+      "image_url": null,
+      "order": 3
+    },
+    {
+      "id": "hsk2-l04",
+      "course_id": "hsk2",
+      "title": "Đồ uống, món ăn và cửa hàng",
+      "subtitle": "Trà, cà phê, thịt, cá, hiệu thuốc",
+      "emoji": "☕",
+      "image_url": null,
+      "order": 4
+    },
+    {
+      "id": "hsk2-l05",
+      "course_id": "hsk2",
+      "title": "Gia đình và con người",
+      "subtitle": "Ông bà, vợ chồng, trẻ con, họ tên",
+      "emoji": "👵",
+      "image_url": null,
+      "order": 5
+    },
+    {
+      "id": "hsk2-l06",
+      "course_id": "hsk2",
+      "title": "Cơ thể và sức khoẻ",
+      "subtitle": "Tay, đầu, mắt, đau, thuốc",
+      "emoji": "🩺",
+      "image_url": null,
+      "order": 6
+    },
+    {
+      "id": "hsk2-l07",
+      "course_id": "hsk2",
+      "title": "Thể thao",
+      "subtitle": "Bóng đá, bơi lội, chạy bộ",
+      "emoji": "⚽",
+      "image_url": null,
+      "order": 7
+    },
+    {
+      "id": "hsk2-l08",
+      "course_id": "hsk2",
+      "title": "Trường học và thi cử",
+      "subtitle": "Lớp, bài thi, dạy và học",
+      "emoji": "📝",
+      "image_url": null,
+      "order": 8
+    },
+    {
+      "id": "hsk2-l09",
+      "course_id": "hsk2",
+      "title": "Thời gian và tần suất",
+      "subtitle": "Đã, thường, thỉnh thoảng, ăn Tết",
+      "emoji": "⏱️",
+      "image_url": null,
+      "order": 9
+    },
+    {
+      "id": "hsk2-l10",
+      "course_id": "hsk2",
+      "title": "Động từ chỉ phương hướng",
+      "subtitle": "Ra, vào, lên, xuống, về",
+      "emoji": "➡️",
+      "image_url": null,
+      "order": 10
+    },
+    {
+      "id": "hsk2-l11",
+      "course_id": "hsk2",
+      "title": "Động từ thường dùng",
+      "subtitle": "Giúp, đợi, tặng, nhớ, chuẩn bị",
+      "emoji": "🖐️",
+      "image_url": null,
+      "order": 11
+    },
+    {
+      "id": "hsk2-l12",
+      "course_id": "hsk2",
+      "title": "Liên từ và trợ từ",
+      "subtitle": "Nhưng, vì vậy, vì, hay là",
+      "emoji": "🔗",
+      "image_url": null,
+      "order": 12
+    },
+    {
+      "id": "hsk2-l13",
+      "course_id": "hsk2",
+      "title": "Phó từ và đại từ",
+      "subtitle": "Đừng, ngay, thế này, nhất",
+      "emoji": "➕",
+      "image_url": null,
+      "order": 13
+    },
+    {
+      "id": "hsk2-l14",
+      "course_id": "hsk2",
+      "title": "Tính từ và đánh giá",
+      "subtitle": "Dài, cao, gần, xa, vui",
+      "emoji": "📏",
+      "image_url": null,
+      "order": 14
+    },
+    {
+      "id": "hsk2-l15",
+      "course_id": "hsk2",
+      "title": "Từ vựng đời sống",
+      "subtitle": "Giường, cửa, tầng, mạng, vạn",
+      "emoji": "🏠",
+      "image_url": null,
+      "order": 15
+    }
+  ],
+  "course_words": [
+    {
+      "id": "zh:车站:che1zhan4",
+      "lesson_id": "hsk2-l01",
+      "term": "车站",
+      "meaning_vi": "ga; bến xe",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chēzhàn",
+        "hanviet": "xa trạm",
+        "trad": "車站",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "车站在学校前面。",
+            "pinyin": "Chēzhàn zài xuéxiào qiánmiàn.",
+            "vi": "Bến xe ở phía trước trường."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:地铁:di4tie3",
+      "lesson_id": "hsk2-l01",
+      "term": "地铁",
+      "meaning_vi": "tàu điện ngầm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dìtiě",
+        "hanviet": "địa thiết",
+        "trad": "地鐵",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我坐地铁上班。",
+            "pinyin": "Wǒ zuò dìtiě shàngbān.",
+            "vi": "Tôi đi tàu điện ngầm đi làm."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:公交车:gong1jiao1che1",
+      "lesson_id": "hsk2-l01",
+      "term": "公交车",
+      "meaning_vi": "xe buýt",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gōngjiāochē",
+        "hanviet": "công giao xa",
+        "trad": "公交車",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我坐公交车去学校。",
+            "pinyin": "Wǒ zuò gōngjiāochē qù xuéxiào.",
+            "vi": "Tôi đi xe buýt đến trường."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:机场:ji1chang3",
+      "lesson_id": "hsk2-l01",
+      "term": "机场",
+      "meaning_vi": "sân bay",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jīchǎng",
+        "hanviet": "cơ trường",
+        "trad": "機場",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我们去机场吧。",
+            "pinyin": "Wǒmen qù jīchǎng ba.",
+            "vi": "Chúng ta đi sân bay nhé."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:机票:ji1piao4",
+      "lesson_id": "hsk2-l01",
+      "term": "机票",
+      "meaning_vi": "vé máy bay",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jīpiào",
+        "hanviet": "cơ phiếu",
+        "trad": "機票",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我买了两张机票。",
+            "pinyin": "Wǒ mǎi le liǎng zhāng jīpiào.",
+            "vi": "Tôi đã mua hai vé máy bay."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:打车:da3che1",
+      "lesson_id": "hsk2-l01",
+      "term": "打车",
+      "meaning_vi": "bắt taxi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dǎchē",
+        "hanviet": "đả xa",
+        "trad": "打車",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "这里很难打车。",
+            "pinyin": "Zhèlǐ hěn nán dǎchē.",
+            "vi": "Ở đây rất khó bắt taxi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:飞:fei1",
+      "lesson_id": "hsk2-l01",
+      "term": "飞",
+      "meaning_vi": "bay",
+      "image_url": null,
+      "zh": {
+        "pinyin": "fēi",
+        "hanviet": "phi",
+        "trad": "飛",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "飞机飞得很高。",
+            "pinyin": "Fēijī fēi de hěn gāo.",
+            "vi": "Máy bay bay rất cao."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:站:zhan4",
+      "lesson_id": "hsk2-l01",
+      "term": "站",
+      "meaning_vi": "ga; trạm; bến",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhàn",
+        "hanviet": "trạm",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "下一站是学校。",
+            "pinyin": "Xià yí zhàn shì xuéxiào.",
+            "vi": "Trạm tiếp theo là trường học."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:走:zou3",
+      "lesson_id": "hsk2-l01",
+      "term": "走",
+      "meaning_vi": "đi; đi bộ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zǒu",
+        "hanviet": "tẩu",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "他走了。",
+            "pinyin": "Tā zǒu le.",
+            "vi": "Anh ấy đi rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:走路:zou3lu4",
+      "lesson_id": "hsk2-l01",
+      "term": "走路",
+      "meaning_vi": "đi bộ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zǒulù",
+        "hanviet": "tẩu lộ",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我走路去学校。",
+            "pinyin": "Wǒ zǒulù qù xuéxiào.",
+            "vi": "Tôi đi bộ đến trường."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:旅游:lü3you2",
+      "lesson_id": "hsk2-l01",
+      "term": "旅游",
+      "meaning_vi": "du lịch",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lǚyóu",
+        "hanviet": "lữ du",
+        "trad": "旅遊",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我喜欢去旅游。",
+            "pinyin": "Wǒ xǐhuan qù lǚyóu.",
+            "vi": "Tôi thích đi du lịch."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:出国:chu1guo2",
+      "lesson_id": "hsk2-l01",
+      "term": "出国",
+      "meaning_vi": "ra nước ngoài; xuất ngoại",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chūguó",
+        "hanviet": "xuất quốc",
+        "trad": "出國",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "他明年想出国学习。",
+            "pinyin": "Tā míngnián xiǎng chūguó xuéxí.",
+            "vi": "Sang năm anh ấy muốn ra nước ngoài học."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:外国:wai4guo2",
+      "lesson_id": "hsk2-l01",
+      "term": "外国",
+      "meaning_vi": "nước ngoài",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wàiguó",
+        "hanviet": "ngoại quốc",
+        "trad": "外國",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我想去外国学习。",
+            "pinyin": "Wǒ xiǎng qù wàiguó xuéxí.",
+            "vi": "Tôi muốn ra nước ngoài học."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:酒店:jiu3dian4",
+      "lesson_id": "hsk2-l01",
+      "term": "酒店",
+      "meaning_vi": "khách sạn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiǔdiàn",
+        "hanviet": "tửu điếm",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我住在这个酒店。",
+            "pinyin": "Wǒ zhù zài zhège jiǔdiàn.",
+            "vi": "Tôi ở khách sạn này."
+          }
+        ],
+        "hv_trap": "tửu điếm",
+        "note_vi": "酒店 (tửu điếm) ở Trung Quốc đại lục là khách sạn, không phải quán rượu.",
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:后面:hou4mian4",
+      "lesson_id": "hsk2-l02",
+      "term": "后面",
+      "meaning_vi": "phía sau",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hòumiàn",
+        "hanviet": "hậu diện",
+        "trad": "後面",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "学校后面有一个商店。",
+            "pinyin": "Xuéxiào hòumiàn yǒu yí gè shāngdiàn.",
+            "vi": "Phía sau trường có một cửa hàng."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:前面:qian2mian4",
+      "lesson_id": "hsk2-l02",
+      "term": "前面",
+      "meaning_vi": "phía trước",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qiánmiàn",
+        "hanviet": "tiền diện",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "前面有一家饭馆。",
+            "pinyin": "Qiánmiàn yǒu yì jiā fànguǎn.",
+            "vi": "Phía trước có một quán cơm."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:里面:li3mian4",
+      "lesson_id": "hsk2-l02",
+      "term": "里面",
+      "meaning_vi": "bên trong",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lǐmiàn",
+        "hanviet": "lý diện",
+        "trad": "裡面",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "包里面有什么？",
+            "pinyin": "Bāo lǐmiàn yǒu shénme?",
+            "vi": "Trong túi có gì?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:上面:shang4mian4",
+      "lesson_id": "hsk2-l02",
+      "term": "上面",
+      "meaning_vi": "phía trên",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shàngmiàn",
+        "hanviet": "thượng diện",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "书在桌子上面。",
+            "pinyin": "Shū zài zhuōzi shàngmiàn.",
+            "vi": "Sách ở phía trên bàn."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:外面:wai4mian4",
+      "lesson_id": "hsk2-l02",
+      "term": "外面",
+      "meaning_vi": "bên ngoài",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wàimiàn",
+        "hanviet": "ngoại diện",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "外面很冷。",
+            "pinyin": "Wàimiàn hěn lěng.",
+            "vi": "Bên ngoài rất lạnh."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:下面:xia4mian4",
+      "lesson_id": "hsk2-l02",
+      "term": "下面",
+      "meaning_vi": "phía dưới",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiàmiàn",
+        "hanviet": "hạ diện",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "桌子下面有一只猫。",
+            "pinyin": "Zhuōzi xiàmiàn yǒu yì zhī māo.",
+            "vi": "Dưới bàn có một con mèo."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:旁边:pang2bian1",
+      "lesson_id": "hsk2-l02",
+      "term": "旁边",
+      "meaning_vi": "bên cạnh",
+      "image_url": null,
+      "zh": {
+        "pinyin": "pángbiān",
+        "hanviet": "bàng biên",
+        "trad": "旁邊",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我坐在他旁边。",
+            "pinyin": "Wǒ zuò zài tā pángbiān.",
+            "vi": "Tôi ngồi bên cạnh anh ấy."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:右:you4",
+      "lesson_id": "hsk2-l02",
+      "term": "右",
+      "meaning_vi": "phải",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yòu",
+        "hanviet": "hữu",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "请往右走。",
+            "pinyin": "Qǐng wǎng yòu zǒu.",
+            "vi": "Xin hãy rẽ phải."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:右边:you4bian5",
+      "lesson_id": "hsk2-l02",
+      "term": "右边",
+      "meaning_vi": "bên phải",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yòubian",
+        "hanviet": "hữu biên",
+        "trad": "右邊",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我家在学校右边。",
+            "pinyin": "Wǒ jiā zài xuéxiào yòubian.",
+            "vi": "Nhà tôi ở bên phải trường."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:左:zuo3",
+      "lesson_id": "hsk2-l02",
+      "term": "左",
+      "meaning_vi": "trái",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zuǒ",
+        "hanviet": "tả",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "请往左走。",
+            "pinyin": "Qǐng wǎng zuǒ zǒu.",
+            "vi": "Xin hãy rẽ trái."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:左边:zuo3bian5",
+      "lesson_id": "hsk2-l02",
+      "term": "左边",
+      "meaning_vi": "bên trái",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zuǒbian",
+        "hanviet": "tả biên",
+        "trad": "左邊",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "学校在我家左边。",
+            "pinyin": "Xuéxiào zài wǒ jiā zuǒbian.",
+            "vi": "Trường ở bên trái nhà tôi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:往:wang3",
+      "lesson_id": "hsk2-l02",
+      "term": "往",
+      "meaning_vi": "đi về; hướng về",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wǎng",
+        "hanviet": "vãng",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v",
+          "prep"
+        ],
+        "examples": [
+          {
+            "zh": "请往前走。",
+            "pinyin": "Qǐng wǎng qián zǒu.",
+            "vi": "Xin hãy đi về phía trước."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:路:lu4",
+      "lesson_id": "hsk2-l02",
+      "term": "路",
+      "meaning_vi": "đường",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lù",
+        "hanviet": "lộ",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "前面的路很好走。",
+            "pinyin": "Qiánmiàn de lù hěn hǎo zǒu.",
+            "vi": "Con đường phía trước rất dễ đi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:路上:lu4shang5",
+      "lesson_id": "hsk2-l02",
+      "term": "路上",
+      "meaning_vi": "trên đường",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lùshang",
+        "hanviet": "lộ thượng",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "路上要小心。",
+            "pinyin": "Lù shang yào xiǎoxīn.",
+            "vi": "Trên đường phải cẩn thận."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:门口:men2kou3",
+      "lesson_id": "hsk2-l02",
+      "term": "门口",
+      "meaning_vi": "cửa ra vào; cổng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "ménkǒu",
+        "hanviet": "môn khẩu",
+        "trad": "門口",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我在学校门口等你。",
+            "pinyin": "Wǒ zài xuéxiào ménkǒu děng nǐ.",
+            "vi": "Tôi đợi bạn ở cổng trường."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:白色:bai2se4",
+      "lesson_id": "hsk2-l03",
+      "term": "白色",
+      "meaning_vi": "màu trắng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "báisè",
+        "hanviet": "bạch sắc",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "她喜欢白色的衣服。",
+            "pinyin": "Tā xǐhuan báisè de yīfu.",
+            "vi": "Cô ấy thích quần áo màu trắng."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:黑色:hei1se4",
+      "lesson_id": "hsk2-l03",
+      "term": "黑色",
+      "meaning_vi": "màu đen",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hēisè",
+        "hanviet": "hắc sắc",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我有一件黑色的衣服。",
+            "pinyin": "Wǒ yǒu yí jiàn hēisè de yīfu.",
+            "vi": "Tôi có một chiếc áo màu đen."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:红色:hong2se4",
+      "lesson_id": "hsk2-l03",
+      "term": "红色",
+      "meaning_vi": "màu đỏ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hóngsè",
+        "hanviet": "hồng sắc",
+        "trad": "紅色",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "她的车是红色的。",
+            "pinyin": "Tā de chē shì hóngsè de.",
+            "vi": "Xe của cô ấy màu đỏ."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:绿色:lü4se4",
+      "lesson_id": "hsk2-l03",
+      "term": "绿色",
+      "meaning_vi": "màu xanh lá",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lǜsè",
+        "hanviet": "lục sắc",
+        "trad": "綠色",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n",
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "这件衣服是绿色的。",
+            "pinyin": "Zhè jiàn yīfu shì lǜsè de.",
+            "vi": "Bộ quần áo này màu xanh lá."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:颜色:yan2se4",
+      "lesson_id": "hsk2-l03",
+      "term": "颜色",
+      "meaning_vi": "màu sắc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yánsè",
+        "hanviet": "nhan sắc",
+        "trad": "顏色",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "你喜欢什么颜色？",
+            "pinyin": "Nǐ xǐhuan shénme yánsè?",
+            "vi": "Bạn thích màu gì?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:裤子:ku4zi5",
+      "lesson_id": "hsk2-l03",
+      "term": "裤子",
+      "meaning_vi": "quần",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kùzi",
+        "hanviet": "khố tử",
+        "trad": "褲子",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我想买一条新裤子。",
+            "pinyin": "Wǒ xiǎng mǎi yì tiáo xīn kùzi.",
+            "vi": "Tôi muốn mua một chiếc quần mới."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:书包:shu1bao1",
+      "lesson_id": "hsk2-l03",
+      "term": "书包",
+      "meaning_vi": "cặp sách",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shūbāo",
+        "hanviet": "thư bao",
+        "trad": "書包",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我的书包很重。",
+            "pinyin": "Wǒ de shūbāo hěn zhòng.",
+            "vi": "Cặp sách của tôi rất nặng."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:手表:shou3biao3",
+      "lesson_id": "hsk2-l03",
+      "term": "手表",
+      "meaning_vi": "đồng hồ đeo tay",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shǒubiǎo",
+        "hanviet": "thủ biểu",
+        "trad": "手錶",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "这个手表很贵。",
+            "pinyin": "Zhège shǒubiǎo hěn guì.",
+            "vi": "Chiếc đồng hồ này rất đắt."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:本子:ben3zi5",
+      "lesson_id": "hsk2-l03",
+      "term": "本子",
+      "meaning_vi": "vở; sổ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "běnzi",
+        "hanviet": "bản tử",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我买了两个本子。",
+            "pinyin": "Wǒ mǎi le liǎng gè běnzi.",
+            "vi": "Tôi đã mua hai quyển vở."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:笔:bi3",
+      "lesson_id": "hsk2-l03",
+      "term": "笔",
+      "meaning_vi": "bút",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bǐ",
+        "hanviet": "bút",
+        "trad": "筆",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n",
+          "mw"
+        ],
+        "examples": [
+          {
+            "zh": "我没有笔。",
+            "pinyin": "Wǒ méiyǒu bǐ.",
+            "vi": "Tôi không có bút."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:包:bao1",
+      "lesson_id": "hsk2-l03",
+      "term": "包",
+      "meaning_vi": "túi; gói; bao",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bāo",
+        "hanviet": "bao",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n",
+          "v",
+          "mw"
+        ],
+        "examples": [
+          {
+            "zh": "我的包是新的。",
+            "pinyin": "Wǒ de bāo shì xīn de.",
+            "vi": "Cái túi của tôi là đồ mới."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:条:tiao2",
+      "lesson_id": "hsk2-l03",
+      "term": "条",
+      "meaning_vi": "con; sợi; cái (đường, quần)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tiáo",
+        "hanviet": "điều",
+        "trad": "條",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "mw",
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我想买一条新裤子。",
+            "pinyin": "Wǒ xiǎng mǎi yì tiáo xīn kùzi.",
+            "vi": "Tôi muốn mua một chiếc quần mới."
+          }
+        ],
+        "measure": "条",
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:画:hua4",
+      "lesson_id": "hsk2-l03",
+      "term": "画",
+      "meaning_vi": "vẽ; tranh",
+      "image_url": null,
+      "zh": {
+        "pinyin": "huà",
+        "hanviet": "hoạ",
+        "trad": "畫",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v",
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "她会画画。",
+            "pinyin": "Tā huì huàhuà.",
+            "vi": "Cô ấy biết vẽ tranh."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:红茶:hong2cha2",
+      "lesson_id": "hsk2-l04",
+      "term": "红茶",
+      "meaning_vi": "hồng trà; trà đen",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hóngchá",
+        "hanviet": "hồng trà",
+        "trad": "紅茶",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我喜欢喝红茶。",
+            "pinyin": "Wǒ xǐhuan hē hóngchá.",
+            "vi": "Tôi thích uống hồng trà."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:绿茶:lü4cha2",
+      "lesson_id": "hsk2-l04",
+      "term": "绿茶",
+      "meaning_vi": "trà xanh",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lǜchá",
+        "hanviet": "lục trà",
+        "trad": "綠茶",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我爱喝绿茶。",
+            "pinyin": "Wǒ ài hē lǜchá.",
+            "vi": "Tôi thích uống trà xanh."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:奶茶:nai3cha2",
+      "lesson_id": "hsk2-l04",
+      "term": "奶茶",
+      "meaning_vi": "trà sữa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nǎichá",
+        "hanviet": "nãi trà",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我想喝一杯奶茶。",
+            "pinyin": "Wǒ xiǎng hē yì bēi nǎichá.",
+            "vi": "Tôi muốn uống một cốc trà sữa."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:咖啡:ka1fei1",
+      "lesson_id": "hsk2-l04",
+      "term": "咖啡",
+      "meaning_vi": "cà phê",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kāfēi",
+        "hanviet": "ca phi",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我早上喝咖啡。",
+            "pinyin": "Wǒ zǎoshang hē kāfēi.",
+            "vi": "Buổi sáng tôi uống cà phê."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:肉:rou4",
+      "lesson_id": "hsk2-l04",
+      "term": "肉",
+      "meaning_vi": "thịt",
+      "image_url": null,
+      "zh": {
+        "pinyin": "ròu",
+        "hanviet": "nhục",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我不吃肉。",
+            "pinyin": "Wǒ bù chī ròu.",
+            "vi": "Tôi không ăn thịt."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:鱼:yu2",
+      "lesson_id": "hsk2-l04",
+      "term": "鱼",
+      "meaning_vi": "cá",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yú",
+        "hanviet": "ngư",
+        "trad": "魚",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我喜欢吃鱼。",
+            "pinyin": "Wǒ xǐhuan chī yú.",
+            "vi": "Tôi thích ăn cá."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:饭馆:fan4guan3",
+      "lesson_id": "hsk2-l04",
+      "term": "饭馆",
+      "meaning_vi": "quán cơm; nhà hàng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "fànguǎn",
+        "hanviet": "phạn quán",
+        "trad": "飯館",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "这个饭馆很有名。",
+            "pinyin": "Zhège fànguǎn hěn yǒumíng.",
+            "vi": "Quán cơm này rất nổi tiếng."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:商场:shang1chang3",
+      "lesson_id": "hsk2-l04",
+      "term": "商场",
+      "meaning_vi": "trung tâm thương mại",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shāngchǎng",
+        "hanviet": "thương trường",
+        "trad": "商場",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我们去商场买衣服。",
+            "pinyin": "Wǒmen qù shāngchǎng mǎi yīfu.",
+            "vi": "Chúng ta đến trung tâm thương mại mua quần áo."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:药店:yao4dian4",
+      "lesson_id": "hsk2-l04",
+      "term": "药店",
+      "meaning_vi": "hiệu thuốc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yàodiàn",
+        "hanviet": "dược điếm",
+        "trad": "藥店",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "药店在医院旁边。",
+            "pinyin": "Yàodiàn zài yīyuàn pángbiān.",
+            "vi": "Hiệu thuốc ở cạnh bệnh viện."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:洗手间:xi3shou3jian1",
+      "lesson_id": "hsk2-l04",
+      "term": "洗手间",
+      "meaning_vi": "nhà vệ sinh",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xǐshǒujiān",
+        "hanviet": "tẩy thủ gian",
+        "trad": "洗手間",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "请问洗手间在哪里？",
+            "pinyin": "Qǐngwèn xǐshǒujiān zài nǎlǐ?",
+            "vi": "Xin hỏi nhà vệ sinh ở đâu?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:票:piao4",
+      "lesson_id": "hsk2-l04",
+      "term": "票",
+      "meaning_vi": "vé",
+      "image_url": null,
+      "zh": {
+        "pinyin": "piào",
+        "hanviet": "phiếu",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "你买票了吗？",
+            "pinyin": "Nǐ mǎi piào le ma?",
+            "vi": "Bạn mua vé chưa?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:门票:men2piao4",
+      "lesson_id": "hsk2-l04",
+      "term": "门票",
+      "meaning_vi": "vé vào cửa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "ménpiào",
+        "hanviet": "môn phiếu",
+        "trad": "門票",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "门票多少钱？",
+            "pinyin": "Ménpiào duōshao qián?",
+            "vi": "Vé vào cửa bao nhiêu tiền?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:奶奶:nai3nai5",
+      "lesson_id": "hsk2-l05",
+      "term": "奶奶",
+      "meaning_vi": "bà nội",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nǎinai",
+        "hanviet": "nãi nãi",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我奶奶今年八十岁。",
+            "pinyin": "Wǒ nǎinai jīnnián bāshí suì.",
+            "vi": "Bà nội tôi năm nay tám mươi tuổi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:爷爷:ye2ye5",
+      "lesson_id": "hsk2-l05",
+      "term": "爷爷",
+      "meaning_vi": "ông nội",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yéye",
+        "hanviet": "gia gia",
+        "trad": "爺爺",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "爷爷喜欢喝茶。",
+            "pinyin": "Yéye xǐhuan hē chá.",
+            "vi": "Ông nội thích uống trà."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:妻子:qi1zi5",
+      "lesson_id": "hsk2-l05",
+      "term": "妻子",
+      "meaning_vi": "vợ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qīzi",
+        "hanviet": "thê tử",
+        "hsk": 2,
+        "hsk2021": 4,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "他的妻子是医生。",
+            "pinyin": "Tā de qīzi shì yīshēng.",
+            "vi": "Vợ anh ấy là bác sĩ."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:丈夫:zhang4fu5",
+      "lesson_id": "hsk2-l05",
+      "term": "丈夫",
+      "meaning_vi": "chồng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhàngfu",
+        "hanviet": "trượng phu",
+        "hsk": 2,
+        "hsk2021": 4,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "她的丈夫在公司工作。",
+            "pinyin": "Tā de zhàngfu zài gōngsī gōngzuò.",
+            "vi": "Chồng cô ấy làm việc ở công ty."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:男孩儿:nan2hai2r5",
+      "lesson_id": "hsk2-l05",
+      "term": "男孩儿",
+      "meaning_vi": "bé trai; cậu bé",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nánháir",
+        "hanviet": "nam hài nhi",
+        "trad": "男孩兒",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "那个男孩儿是我弟弟。",
+            "pinyin": "Nàge nánháir shì wǒ dìdi.",
+            "vi": "Cậu bé kia là em trai tôi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:女孩儿:nü3hai2r5",
+      "lesson_id": "hsk2-l05",
+      "term": "女孩儿",
+      "meaning_vi": "bé gái; cô bé",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nǚháir",
+        "hanviet": "nữ hài nhi",
+        "trad": "女孩兒",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "这个女孩儿很可爱。",
+            "pinyin": "Zhège nǚháir hěn kě'ài.",
+            "vi": "Cô bé này rất dễ thương."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:小孩儿:xiao3hai2r5",
+      "lesson_id": "hsk2-l05",
+      "term": "小孩儿",
+      "meaning_vi": "trẻ con; em bé",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiǎoháir",
+        "hanviet": "tiểu hài nhi",
+        "trad": "小孩兒",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "小孩儿都喜欢玩。",
+            "pinyin": "Xiǎoháir dōu xǐhuan wán.",
+            "vi": "Trẻ con đều thích chơi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:小时候:xiao3shi2hou5",
+      "lesson_id": "hsk2-l05",
+      "term": "小时候",
+      "meaning_vi": "hồi nhỏ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiǎoshíhou",
+        "hanviet": "tiểu thời hậu",
+        "trad": "小時候",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "小时候我很爱哭。",
+            "pinyin": "Xiǎoshíhou wǒ hěn ài kū.",
+            "vi": "Hồi nhỏ tôi rất hay khóc."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:生日:sheng1ri4",
+      "lesson_id": "hsk2-l05",
+      "term": "生日",
+      "meaning_vi": "sinh nhật",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shēngrì",
+        "hanviet": "sinh nhật",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "今天是我的生日。",
+            "pinyin": "Jīntiān shì wǒ de shēngrì.",
+            "vi": "Hôm nay là sinh nhật của tôi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:姓:xing4",
+      "lesson_id": "hsk2-l05",
+      "term": "姓",
+      "meaning_vi": "họ; mang họ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xìng",
+        "hanviet": "tính",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n",
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "你姓什么？",
+            "pinyin": "Nǐ xìng shénme?",
+            "vi": "Bạn họ gì?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:姓名:xing4ming2",
+      "lesson_id": "hsk2-l05",
+      "term": "姓名",
+      "meaning_vi": "họ tên",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xìngmíng",
+        "hanviet": "tính danh",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "请写你的姓名。",
+            "pinyin": "Qǐng xiě nǐ de xìngmíng.",
+            "vi": "Xin hãy viết họ tên của bạn."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:名:ming2",
+      "lesson_id": "hsk2-l05",
+      "term": "名",
+      "meaning_vi": "tên; (lượng từ) người",
+      "image_url": null,
+      "zh": {
+        "pinyin": "míng",
+        "hanviet": "danh",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n",
+          "mw"
+        ],
+        "examples": [
+          {
+            "zh": "我们班有二十名学生。",
+            "pinyin": "Wǒmen bān yǒu èrshí míng xuésheng.",
+            "vi": "Lớp chúng tôi có hai mươi học sinh."
+          }
+        ],
+        "measure": "名",
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:身体:shen1ti3",
+      "lesson_id": "hsk2-l06",
+      "term": "身体",
+      "meaning_vi": "cơ thể; sức khoẻ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shēntǐ",
+        "hanviet": "thân thể",
+        "trad": "身體",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "你的身体怎么样？",
+            "pinyin": "Nǐ de shēntǐ zěnmeyàng?",
+            "vi": "Sức khoẻ của bạn thế nào?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:手:shou3",
+      "lesson_id": "hsk2-l06",
+      "term": "手",
+      "meaning_vi": "tay",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shǒu",
+        "hanviet": "thủ",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我的手很冷。",
+            "pinyin": "Wǒ de shǒu hěn lěng.",
+            "vi": "Tay tôi rất lạnh."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:头:tou2",
+      "lesson_id": "hsk2-l06",
+      "term": "头",
+      "meaning_vi": "đầu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tóu",
+        "hanviet": "đầu",
+        "trad": "頭",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "她点了点头。",
+            "pinyin": "Tā diǎn le diǎn tóu.",
+            "vi": "Cô ấy gật đầu."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:眼睛:yan3jing5",
+      "lesson_id": "hsk2-l06",
+      "term": "眼睛",
+      "meaning_vi": "mắt",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yǎnjing",
+        "hanviet": "nhãn tình",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "她的眼睛很大。",
+            "pinyin": "Tā de yǎnjing hěn dà.",
+            "vi": "Mắt cô ấy rất to."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:疼:teng2",
+      "lesson_id": "hsk2-l06",
+      "term": "疼",
+      "meaning_vi": "đau",
+      "image_url": null,
+      "zh": {
+        "pinyin": "téng",
+        "hanviet": "đông",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adj",
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我头疼。",
+            "pinyin": "Wǒ tóu téng.",
+            "vi": "Tôi đau đầu."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:药:yao4",
+      "lesson_id": "hsk2-l06",
+      "term": "药",
+      "meaning_vi": "thuốc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yào",
+        "hanviet": "dược",
+        "trad": "藥",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我要吃药。",
+            "pinyin": "Wǒ yào chī yào.",
+            "vi": "Tôi phải uống thuốc."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:舒服:shu1fu5",
+      "lesson_id": "hsk2-l06",
+      "term": "舒服",
+      "meaning_vi": "dễ chịu; thoải mái",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shūfu",
+        "hanviet": "thư phục",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "我今天不太舒服。",
+            "pinyin": "Wǒ jīntiān bú tài shūfu.",
+            "vi": "Hôm nay tôi không khoẻ lắm."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:累:lei4",
+      "lesson_id": "hsk2-l06",
+      "term": "累",
+      "meaning_vi": "mệt",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lèi",
+        "hanviet": "luỵ",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adj",
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我今天很累。",
+            "pinyin": "Wǒ jīntiān hěn lèi.",
+            "vi": "Hôm nay tôi rất mệt."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:笑:xiao4",
+      "lesson_id": "hsk2-l06",
+      "term": "笑",
+      "meaning_vi": "cười",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiào",
+        "hanviet": "tiếu",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "她笑了。",
+            "pinyin": "Tā xiào le.",
+            "vi": "Cô ấy cười rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:洗:xi3",
+      "lesson_id": "hsk2-l06",
+      "term": "洗",
+      "meaning_vi": "rửa; giặt; tắm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xǐ",
+        "hanviet": "tẩy",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我去洗手。",
+            "pinyin": "Wǒ qù xǐ shǒu.",
+            "vi": "Tôi đi rửa tay."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:踢:ti1",
+      "lesson_id": "hsk2-l07",
+      "term": "踢",
+      "meaning_vi": "đá",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tī",
+        "hanviet": "thích",
+        "hsk": 2,
+        "hsk2021": 6,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "他们在踢足球。",
+            "pinyin": "Tāmen zài tī zúqiú.",
+            "vi": "Họ đang đá bóng."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:跑:pao3",
+      "lesson_id": "hsk2-l07",
+      "term": "跑",
+      "meaning_vi": "chạy",
+      "image_url": null,
+      "zh": {
+        "pinyin": "pǎo",
+        "hanviet": "bào",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "别跑，慢慢走。",
+            "pinyin": "Bié pǎo, mànmàn zǒu.",
+            "vi": "Đừng chạy, đi từ từ thôi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:跑步:pao3bu4",
+      "lesson_id": "hsk2-l07",
+      "term": "跑步",
+      "meaning_vi": "chạy bộ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "pǎobù",
+        "hanviet": "bào bộ",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我每天早上跑步。",
+            "pinyin": "Wǒ měitiān zǎoshang pǎobù.",
+            "vi": "Mỗi sáng tôi chạy bộ."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:游泳:you2yong3",
+      "lesson_id": "hsk2-l07",
+      "term": "游泳",
+      "meaning_vi": "bơi lội",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yóuyǒng",
+        "hanviet": "du vịnh",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我喜欢游泳。",
+            "pinyin": "Wǒ xǐhuan yóuyǒng.",
+            "vi": "Tôi thích bơi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:游:you2",
+      "lesson_id": "hsk2-l07",
+      "term": "游",
+      "meaning_vi": "bơi; chơi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yóu",
+        "hanviet": "du",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "他游得很快。",
+            "pinyin": "Tā yóu de hěn kuài.",
+            "vi": "Anh ấy bơi rất nhanh."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:运动:yun4dong4",
+      "lesson_id": "hsk2-l07",
+      "term": "运动",
+      "meaning_vi": "vận động; thể thao",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yùndòng",
+        "hanviet": "vận động",
+        "trad": "運動",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v",
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我每天都运动。",
+            "pinyin": "Wǒ měitiān dōu yùndòng.",
+            "vi": "Ngày nào tôi cũng tập thể thao."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:足球:zu2qiu2",
+      "lesson_id": "hsk2-l07",
+      "term": "足球",
+      "meaning_vi": "bóng đá",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zúqiú",
+        "hanviet": "túc cầu",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我弟弟喜欢足球。",
+            "pinyin": "Wǒ dìdi xǐhuan zúqiú.",
+            "vi": "Em trai tôi thích bóng đá."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:篮球:lan2qiu2",
+      "lesson_id": "hsk2-l07",
+      "term": "篮球",
+      "meaning_vi": "bóng rổ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lánqiú",
+        "hanviet": "lam cầu",
+        "trad": "籃球",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我喜欢打篮球。",
+            "pinyin": "Wǒ xǐhuan dǎ lánqiú.",
+            "vi": "Tôi thích chơi bóng rổ."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:球:qiu2",
+      "lesson_id": "hsk2-l07",
+      "term": "球",
+      "meaning_vi": "bóng; quả bóng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qiú",
+        "hanviet": "cầu",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我想买一个球。",
+            "pinyin": "Wǒ xiǎng mǎi yí gè qiú.",
+            "vi": "Tôi muốn mua một quả bóng."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:跳舞:tiao4wu3",
+      "lesson_id": "hsk2-l07",
+      "term": "跳舞",
+      "meaning_vi": "nhảy múa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tiàowǔ",
+        "hanviet": "khiêu vũ",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "她喜欢跳舞。",
+            "pinyin": "Tā xǐhuan tiàowǔ.",
+            "vi": "Cô ấy thích nhảy múa."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:班:ban1",
+      "lesson_id": "hsk2-l08",
+      "term": "班",
+      "meaning_vi": "lớp; ca (làm việc)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bān",
+        "hanviet": "ban",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n",
+          "mw"
+        ],
+        "examples": [
+          {
+            "zh": "我们班有二十个人。",
+            "pinyin": "Wǒmen bān yǒu èrshí gè rén.",
+            "vi": "Lớp chúng tôi có hai mươi người."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:高中:gao1zhong1",
+      "lesson_id": "hsk2-l08",
+      "term": "高中",
+      "meaning_vi": "trung học phổ thông",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gāozhōng",
+        "hanviet": "cao trung",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我哥哥在读高中。",
+            "pinyin": "Wǒ gēge zài dú gāozhōng.",
+            "vi": "Anh trai tôi đang học cấp ba."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:教:jiao1",
+      "lesson_id": "hsk2-l08",
+      "term": "教",
+      "meaning_vi": "dạy",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiāo",
+        "hanviet": "giáo",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "他教我们汉语。",
+            "pinyin": "Tā jiāo wǒmen Hànyǔ.",
+            "vi": "Anh ấy dạy chúng tôi tiếng Trung."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:教室:jiao4shi4",
+      "lesson_id": "hsk2-l08",
+      "term": "教室",
+      "meaning_vi": "phòng học",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiàoshì",
+        "hanviet": "giáo thất",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "教室里有很多学生。",
+            "pinyin": "Jiàoshì lǐ yǒu hěn duō xuésheng.",
+            "vi": "Trong phòng học có rất nhiều học sinh."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:词:ci2",
+      "lesson_id": "hsk2-l08",
+      "term": "词",
+      "meaning_vi": "từ; từ ngữ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "cí",
+        "hanviet": "từ",
+        "trad": "詞",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "这个词是什么意思？",
+            "pinyin": "Zhège cí shì shénme yìsi?",
+            "vi": "Từ này có nghĩa là gì?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:开学:kai1xue2",
+      "lesson_id": "hsk2-l08",
+      "term": "开学",
+      "meaning_vi": "khai giảng; bắt đầu học kỳ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kāixué",
+        "hanviet": "khai học",
+        "trad": "開學",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "下个月开学。",
+            "pinyin": "Xià gè yuè kāixué.",
+            "vi": "Tháng sau khai giảng."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:考:kao3",
+      "lesson_id": "hsk2-l08",
+      "term": "考",
+      "meaning_vi": "thi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kǎo",
+        "hanviet": "khảo",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "明天我们考汉语。",
+            "pinyin": "Míngtiān wǒmen kǎo Hànyǔ.",
+            "vi": "Ngày mai chúng tôi thi tiếng Trung."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:考试:kao3shi4",
+      "lesson_id": "hsk2-l08",
+      "term": "考试",
+      "meaning_vi": "thi; kỳ thi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kǎoshì",
+        "hanviet": "khảo thí",
+        "trad": "考試",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v",
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "考试很难。",
+            "pinyin": "Kǎoshì hěn nán.",
+            "vi": "Kỳ thi rất khó."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:题:ti2",
+      "lesson_id": "hsk2-l08",
+      "term": "题",
+      "meaning_vi": "đề; bài tập; câu hỏi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tí",
+        "hanviet": "đề",
+        "trad": "題",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "这个题很难。",
+            "pinyin": "Zhège tí hěn nán.",
+            "vi": "Câu này rất khó."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:错:cuo4",
+      "lesson_id": "hsk2-l08",
+      "term": "错",
+      "meaning_vi": "sai",
+      "image_url": null,
+      "zh": {
+        "pinyin": "cuò",
+        "hanviet": "thác",
+        "trad": "錯",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "这个字写错了。",
+            "pinyin": "Zhège zì xiě cuò le.",
+            "vi": "Chữ này viết sai rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:懂:dong3",
+      "lesson_id": "hsk2-l08",
+      "term": "懂",
+      "meaning_vi": "hiểu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dǒng",
+        "hanviet": "đổng",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "你懂我的意思吗？",
+            "pinyin": "Nǐ dǒng wǒ de yìsi ma?",
+            "vi": "Bạn hiểu ý tôi không?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:介绍:jie4shao4",
+      "lesson_id": "hsk2-l08",
+      "term": "介绍",
+      "meaning_vi": "giới thiệu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jièshào",
+        "hanviet": "giới thiệu",
+        "trad": "介紹",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "请你介绍一下自己。",
+            "pinyin": "Qǐng nǐ jièshào yíxià zìjǐ.",
+            "vi": "Mời bạn giới thiệu một chút về bản thân."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:开始:kai1shi3",
+      "lesson_id": "hsk2-l08",
+      "term": "开始",
+      "meaning_vi": "bắt đầu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kāishǐ",
+        "hanviet": "khai thuỷ",
+        "trad": "開始",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "v",
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "现在开始上课。",
+            "pinyin": "Xiànzài kāishǐ shàngkè.",
+            "vi": "Bây giờ bắt đầu vào học."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:晴:qing2",
+      "lesson_id": "hsk2-l09",
+      "term": "晴",
+      "meaning_vi": "nắng; quang đãng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qíng",
+        "hanviet": "tình",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "今天是晴天。",
+            "pinyin": "Jīntiān shì qíngtiān.",
+            "vi": "Hôm nay trời nắng."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:阴:yin1",
+      "lesson_id": "hsk2-l09",
+      "term": "阴",
+      "meaning_vi": "âm u; trời râm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yīn",
+        "hanviet": "âm",
+        "trad": "陰",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "今天是阴天。",
+            "pinyin": "Jīntiān shì yīntiān.",
+            "vi": "Hôm nay trời âm u."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:从:cong2",
+      "lesson_id": "hsk2-l09",
+      "term": "从",
+      "meaning_vi": "từ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "cóng",
+        "hanviet": "tòng",
+        "trad": "從",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "prep"
+        ],
+        "examples": [
+          {
+            "zh": "我从家走到学校。",
+            "pinyin": "Wǒ cóng jiā zǒu dào xuéxiào.",
+            "vi": "Tôi đi bộ từ nhà đến trường."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:从小:cong2xiao3",
+      "lesson_id": "hsk2-l09",
+      "term": "从小",
+      "meaning_vi": "từ nhỏ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "cóngxiǎo",
+        "hanviet": "tòng tiểu",
+        "trad": "從小",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adv"
+        ],
+        "examples": [
+          {
+            "zh": "我从小喜欢唱歌。",
+            "pinyin": "Wǒ cóngxiǎo xǐhuan chànggē.",
+            "vi": "Từ nhỏ tôi đã thích hát."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:一会儿:yi1hui4r5",
+      "lesson_id": "hsk2-l09",
+      "term": "一会儿",
+      "meaning_vi": "một lúc; lát nữa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yīhuìr",
+        "hanviet": "nhất hội nhi",
+        "trad": "一會兒",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "num",
+          "mw"
+        ],
+        "examples": [
+          {
+            "zh": "我想休息一会儿。",
+            "pinyin": "Wǒ xiǎng xiūxi yíhuìr.",
+            "vi": "Tôi muốn nghỉ một lát."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:已经:yi3jing1",
+      "lesson_id": "hsk2-l09",
+      "term": "已经",
+      "meaning_vi": "đã; rồi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yǐjīng",
+        "hanviet": "dĩ kinh",
+        "trad": "已經",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adv"
+        ],
+        "examples": [
+          {
+            "zh": "他已经走了。",
+            "pinyin": "Tā yǐjīng zǒu le.",
+            "vi": "Anh ấy đã đi rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:经常:jing1chang2",
+      "lesson_id": "hsk2-l09",
+      "term": "经常",
+      "meaning_vi": "thường xuyên",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jīngcháng",
+        "hanviet": "kinh thường",
+        "trad": "經常",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adv"
+        ],
+        "examples": [
+          {
+            "zh": "我经常去书店。",
+            "pinyin": "Wǒ jīngcháng qù shūdiàn.",
+            "vi": "Tôi thường xuyên đến hiệu sách."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:有时:you3shi2",
+      "lesson_id": "hsk2-l09",
+      "term": "有时",
+      "meaning_vi": "đôi khi; thỉnh thoảng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yǒushí",
+        "hanviet": "hữu thời",
+        "trad": "有時",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adv"
+        ],
+        "examples": [
+          {
+            "zh": "我有时去朋友家玩。",
+            "pinyin": "Wǒ yǒushí qù péngyou jiā wán.",
+            "vi": "Thỉnh thoảng tôi đến nhà bạn chơi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:时:shi2",
+      "lesson_id": "hsk2-l09",
+      "term": "时",
+      "meaning_vi": "lúc; khi; giờ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shí",
+        "hanviet": "thời",
+        "trad": "時",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "n",
+          "mw"
+        ],
+        "examples": [
+          {
+            "zh": "下雨时，我在家看书。",
+            "pinyin": "Xià yǔ shí, wǒ zài jiā kànshū.",
+            "vi": "Khi trời mưa, tôi ở nhà đọc sách."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:周:zhou1",
+      "lesson_id": "hsk2-l09",
+      "term": "周",
+      "meaning_vi": "tuần; chu kỳ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhōu",
+        "hanviet": "chu",
+        "trad": "週",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n",
+          "mw"
+        ],
+        "examples": [
+          {
+            "zh": "这周我很忙。",
+            "pinyin": "Zhè zhōu wǒ hěn máng.",
+            "vi": "Tuần này tôi rất bận."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:过年:guo4nian2",
+      "lesson_id": "hsk2-l09",
+      "term": "过年",
+      "meaning_vi": "đón năm mới; ăn Tết",
+      "image_url": null,
+      "zh": {
+        "pinyin": "guònián",
+        "hanviet": "quá niên",
+        "trad": "過年",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "过年我们回家。",
+            "pinyin": "Guònián wǒmen huí jiā.",
+            "vi": "Tết đến chúng tôi về nhà."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:过:guo4",
+      "lesson_id": "hsk2-l09",
+      "term": "过",
+      "meaning_vi": "qua; trải qua",
+      "image_url": null,
+      "zh": {
+        "pinyin": "guò",
+        "hanviet": "quá",
+        "trad": "過",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我过马路。",
+            "pinyin": "Wǒ guò mǎlù.",
+            "vi": "Tôi qua đường."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:过去:guo4qu4",
+      "lesson_id": "hsk2-l09",
+      "term": "过去",
+      "meaning_vi": "đi qua; đi sang",
+      "image_url": null,
+      "zh": {
+        "pinyin": "guòqù",
+        "hanviet": "quá khứ",
+        "trad": "過去",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "他走过去了。",
+            "pinyin": "Tā zǒu guòqù le.",
+            "vi": "Anh ấy đi qua rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:出:chu1",
+      "lesson_id": "hsk2-l10",
+      "term": "出",
+      "meaning_vi": "ra; xuất; lấy ra",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chū",
+        "hanviet": "xuất",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "她从包里拿出一本书。",
+            "pinyin": "Tā cóng bāo lǐ ná chū yì běn shū.",
+            "vi": "Cô ấy lấy một quyển sách từ trong túi ra."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:出来:chu1lai2",
+      "lesson_id": "hsk2-l10",
+      "term": "出来",
+      "meaning_vi": "ra đây; đi ra",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chūlái",
+        "hanviet": "xuất lai",
+        "trad": "出來",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "你出来一下。",
+            "pinyin": "Nǐ chūlái yíxià.",
+            "vi": "Bạn ra đây một chút."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:出门:chu1men2",
+      "lesson_id": "hsk2-l10",
+      "term": "出门",
+      "meaning_vi": "ra khỏi nhà; ra ngoài",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chūmén",
+        "hanviet": "xuất môn",
+        "trad": "出門",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我每天七点出门。",
+            "pinyin": "Wǒ měitiān qī diǎn chūmén.",
+            "vi": "Mỗi ngày bảy giờ tôi ra khỏi nhà."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:出去:chu1qu4",
+      "lesson_id": "hsk2-l10",
+      "term": "出去",
+      "meaning_vi": "đi ra ngoài",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chūqù",
+        "hanviet": "xuất khứ",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "他出去买东西了。",
+            "pinyin": "Tā chūqù mǎi dōngxi le.",
+            "vi": "Anh ấy đi ra ngoài mua đồ rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:回来:hui2lai2",
+      "lesson_id": "hsk2-l10",
+      "term": "回来",
+      "meaning_vi": "trở về; quay lại",
+      "image_url": null,
+      "zh": {
+        "pinyin": "huílái",
+        "hanviet": "hồi lai",
+        "trad": "回來",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "你什么时候回来？",
+            "pinyin": "Nǐ shénme shíhou huílái?",
+            "vi": "Khi nào bạn quay về?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:回去:hui2qu4",
+      "lesson_id": "hsk2-l10",
+      "term": "回去",
+      "meaning_vi": "trở về; quay về (nơi khác)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "huíqù",
+        "hanviet": "hồi khứ",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我要回去了。",
+            "pinyin": "Wǒ yào huíqù le.",
+            "vi": "Tôi phải về đây."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:进:jin4",
+      "lesson_id": "hsk2-l10",
+      "term": "进",
+      "meaning_vi": "vào",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jìn",
+        "hanviet": "tiến",
+        "trad": "進",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "请进。",
+            "pinyin": "Qǐng jìn.",
+            "vi": "Mời vào."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:进来:jin4lai2",
+      "lesson_id": "hsk2-l10",
+      "term": "进来",
+      "meaning_vi": "vào đây",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jìnlái",
+        "hanviet": "tiến lai",
+        "trad": "進來",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "你进来吧。",
+            "pinyin": "Nǐ jìnlái ba.",
+            "vi": "Bạn vào đi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:进去:jin4qu4",
+      "lesson_id": "hsk2-l10",
+      "term": "进去",
+      "meaning_vi": "đi vào",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jìnqù",
+        "hanviet": "tiến khứ",
+        "trad": "進去",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "他进去了。",
+            "pinyin": "Tā jìnqù le.",
+            "vi": "Anh ấy đi vào rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:上来:shang4lai2",
+      "lesson_id": "hsk2-l10",
+      "term": "上来",
+      "meaning_vi": "lên đây",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shànglái",
+        "hanviet": "thượng lai",
+        "trad": "上來",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "你上来吧。",
+            "pinyin": "Nǐ shànglái ba.",
+            "vi": "Bạn lên đây đi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:下来:xia4lai2",
+      "lesson_id": "hsk2-l10",
+      "term": "下来",
+      "meaning_vi": "xuống đây",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiàlái",
+        "hanviet": "hạ lai",
+        "trad": "下來",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "你下来吧。",
+            "pinyin": "Nǐ xiàlái ba.",
+            "vi": "Bạn xuống đây đi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:下去:xia4qu4",
+      "lesson_id": "hsk2-l10",
+      "term": "下去",
+      "meaning_vi": "đi xuống; tiếp tục",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiàqù",
+        "hanviet": "hạ khứ",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "你说下去。",
+            "pinyin": "Nǐ shuō xiàqù.",
+            "vi": "Bạn cứ nói tiếp đi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:起来:qi3lai2",
+      "lesson_id": "hsk2-l10",
+      "term": "起来",
+      "meaning_vi": "đứng dậy; lên; (bắt đầu)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qǐlái",
+        "hanviet": "khởi lai",
+        "trad": "起來",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "快起来，要迟到了。",
+            "pinyin": "Kuài qǐlái, yào chídào le.",
+            "vi": "Dậy nhanh lên, sắp muộn rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:过来:guo4lai2",
+      "lesson_id": "hsk2-l10",
+      "term": "过来",
+      "meaning_vi": "sang đây; lại đây",
+      "image_url": null,
+      "zh": {
+        "pinyin": "guòlái",
+        "hanviet": "quá lai",
+        "trad": "過來",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "请你过来一下。",
+            "pinyin": "Qǐng nǐ guòlái yíxià.",
+            "vi": "Mời bạn qua đây một chút."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:帮:bang1",
+      "lesson_id": "hsk2-l11",
+      "term": "帮",
+      "meaning_vi": "giúp; giúp đỡ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bāng",
+        "hanviet": "bang",
+        "trad": "幫",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "你能帮我吗？",
+            "pinyin": "Nǐ néng bāng wǒ ma?",
+            "vi": "Bạn có thể giúp tôi không?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:帮忙:bang1mang2",
+      "lesson_id": "hsk2-l11",
+      "term": "帮忙",
+      "meaning_vi": "giúp đỡ; giúp một tay",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bāngmáng",
+        "hanviet": "bang mang",
+        "trad": "幫忙",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "谢谢你帮忙。",
+            "pinyin": "Xièxie nǐ bāngmáng.",
+            "vi": "Cảm ơn bạn đã giúp."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:打:da3",
+      "lesson_id": "hsk2-l11",
+      "term": "打",
+      "meaning_vi": "đánh; chơi (bóng); gọi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dǎ",
+        "hanviet": "đả",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "他喜欢打球。",
+            "pinyin": "Tā xǐhuan dǎ qiú.",
+            "vi": "Anh ấy thích chơi bóng."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:打开:da3kai1",
+      "lesson_id": "hsk2-l11",
+      "term": "打开",
+      "meaning_vi": "mở ra; bật",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dǎkāi",
+        "hanviet": "đả khai",
+        "trad": "打開",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "请打开书。",
+            "pinyin": "Qǐng dǎkāi shū.",
+            "vi": "Xin hãy mở sách ra."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:告诉:gao4su5",
+      "lesson_id": "hsk2-l11",
+      "term": "告诉",
+      "meaning_vi": "nói cho; báo cho",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gàosu",
+        "hanviet": "cáo tố",
+        "trad": "告訴",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "请告诉我你的名字。",
+            "pinyin": "Qǐng gàosu wǒ nǐ de míngzi.",
+            "vi": "Xin hãy cho tôi biết tên của bạn."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:跟:gen1",
+      "lesson_id": "hsk2-l11",
+      "term": "跟",
+      "meaning_vi": "với; cùng; theo",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gēn",
+        "hanviet": "cân",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "prep",
+          "conj"
+        ],
+        "examples": [
+          {
+            "zh": "我跟朋友去看电影。",
+            "pinyin": "Wǒ gēn péngyou qù kàn diànyǐng.",
+            "vi": "Tôi đi xem phim với bạn."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:记得:ji4de5",
+      "lesson_id": "hsk2-l11",
+      "term": "记得",
+      "meaning_vi": "nhớ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jìde",
+        "hanviet": "kí đắc",
+        "trad": "記得",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "你还记得我吗？",
+            "pinyin": "Nǐ hái jìde wǒ ma?",
+            "vi": "Bạn còn nhớ tôi không?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:拿:na2",
+      "lesson_id": "hsk2-l11",
+      "term": "拿",
+      "meaning_vi": "cầm; lấy",
+      "image_url": null,
+      "zh": {
+        "pinyin": "ná",
+        "hanviet": "nã",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "请拿一下这个。",
+            "pinyin": "Qǐng ná yíxià zhège.",
+            "vi": "Xin cầm giúp cái này một chút."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:让:rang4",
+      "lesson_id": "hsk2-l11",
+      "term": "让",
+      "meaning_vi": "để; bảo; nhường",
+      "image_url": null,
+      "zh": {
+        "pinyin": "ràng",
+        "hanviet": "nhượng",
+        "trad": "讓",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v",
+          "prep"
+        ],
+        "examples": [
+          {
+            "zh": "妈妈让我早点儿睡觉。",
+            "pinyin": "Māma ràng wǒ zǎodiǎnr shuìjiào.",
+            "vi": "Mẹ bảo tôi ngủ sớm một chút."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:送:song4",
+      "lesson_id": "hsk2-l11",
+      "term": "送",
+      "meaning_vi": "tặng; tiễn; đưa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "sòng",
+        "hanviet": "tống",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我送你回家。",
+            "pinyin": "Wǒ sòng nǐ huí jiā.",
+            "vi": "Tôi đưa bạn về nhà."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:忘:wang4",
+      "lesson_id": "hsk2-l11",
+      "term": "忘",
+      "meaning_vi": "quên",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wàng",
+        "hanviet": "vong",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我忘了他的名字。",
+            "pinyin": "Wǒ wàng le tā de míngzi.",
+            "vi": "Tôi quên tên anh ấy rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:希望:xi1wang4",
+      "lesson_id": "hsk2-l11",
+      "term": "希望",
+      "meaning_vi": "hy vọng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xīwàng",
+        "hanviet": "hi vọng",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "v",
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我希望你快乐。",
+            "pinyin": "Wǒ xīwàng nǐ kuàilè.",
+            "vi": "Tôi hy vọng bạn vui vẻ."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:准备:zhun3bei4",
+      "lesson_id": "hsk2-l11",
+      "term": "准备",
+      "meaning_vi": "chuẩn bị",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhǔnbèi",
+        "hanviet": "chuẩn bị",
+        "trad": "準備",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我在准备考试。",
+            "pinyin": "Wǒ zài zhǔnbèi kǎoshì.",
+            "vi": "Tôi đang chuẩn bị cho kỳ thi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:等:deng3",
+      "lesson_id": "hsk2-l11",
+      "term": "等",
+      "meaning_vi": "đợi; chờ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "děng",
+        "hanviet": "đẳng",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v",
+          "prep"
+        ],
+        "examples": [
+          {
+            "zh": "你等谁？",
+            "pinyin": "Nǐ děng shéi?",
+            "vi": "Bạn đợi ai?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:点:dian3#2",
+      "lesson_id": "hsk2-l11",
+      "term": "点",
+      "meaning_vi": "gọi (món); chấm; điểm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "diǎn",
+        "hanviet": "điểm",
+        "trad": "點",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v",
+          "n",
+          "mw"
+        ],
+        "examples": [
+          {
+            "zh": "我们点两个菜吧。",
+            "pinyin": "Wǒmen diǎn liǎng gè cài ba.",
+            "vi": "Chúng ta gọi hai món nhé."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:动:dong4",
+      "lesson_id": "hsk2-l11",
+      "term": "动",
+      "meaning_vi": "động; cử động",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dòng",
+        "hanviet": "động",
+        "trad": "動",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "别动！",
+            "pinyin": "Bié dòng!",
+            "vi": "Đừng động đậy!"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:比:bi3",
+      "lesson_id": "hsk2-l11",
+      "term": "比",
+      "meaning_vi": "so sánh; hơn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bǐ",
+        "hanviet": "tỉ",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v",
+          "prep"
+        ],
+        "examples": [
+          {
+            "zh": "今天比昨天冷。",
+            "pinyin": "Jīntiān bǐ zuótiān lěng.",
+            "vi": "Hôm nay lạnh hơn hôm qua."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:啊:a5",
+      "lesson_id": "hsk2-l12",
+      "term": "啊",
+      "meaning_vi": "à; nhé; (trợ từ cảm thán)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "a",
+        "hanviet": "a",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "part"
+        ],
+        "examples": [
+          {
+            "zh": "你真漂亮啊！",
+            "pinyin": "Nǐ zhēn piàoliang a!",
+            "vi": "Bạn thật xinh!"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:但:dan4",
+      "lesson_id": "hsk2-l12",
+      "term": "但",
+      "meaning_vi": "nhưng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dàn",
+        "hanviet": "đản",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "conj",
+          "adv"
+        ],
+        "examples": [
+          {
+            "zh": "我想去，但没有时间。",
+            "pinyin": "Wǒ xiǎng qù, dàn méiyǒu shíjiān.",
+            "vi": "Tôi muốn đi nhưng không có thời gian."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:但是:dan4shi4",
+      "lesson_id": "hsk2-l12",
+      "term": "但是",
+      "meaning_vi": "nhưng; tuy nhiên",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dànshì",
+        "hanviet": "đản thị",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "conj"
+        ],
+        "examples": [
+          {
+            "zh": "这个很好，但是太贵了。",
+            "pinyin": "Zhège hěn hǎo, dànshì tài guì le.",
+            "vi": "Cái này rất tốt nhưng đắt quá."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:地:de5",
+      "lesson_id": "hsk2-l12",
+      "term": "地",
+      "meaning_vi": "(trợ từ đứng sau trạng ngữ)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "de",
+        "hanviet": "địa",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "part"
+        ],
+        "examples": [
+          {
+            "zh": "他高兴地笑了。",
+            "pinyin": "Tā gāoxìng de xiào le.",
+            "vi": "Anh ấy vui vẻ cười."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:得:de5",
+      "lesson_id": "hsk2-l12",
+      "term": "得",
+      "meaning_vi": "(trợ từ bổ ngữ mức độ, kết quả)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "de",
+        "hanviet": "đắc",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "part"
+        ],
+        "examples": [
+          {
+            "zh": "他说得很好。",
+            "pinyin": "Tā shuō de hěn hǎo.",
+            "vi": "Anh ấy nói rất tốt."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:过:guo5",
+      "lesson_id": "hsk2-l12",
+      "term": "过",
+      "meaning_vi": "(trợ từ kinh nghiệm: đã từng)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "guo",
+        "hanviet": "quá",
+        "trad": "過",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "part"
+        ],
+        "examples": [
+          {
+            "zh": "我吃过饺子。",
+            "pinyin": "Wǒ chī guo jiǎozi.",
+            "vi": "Tôi đã từng ăn sủi cảo."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:还是:hai2shi5",
+      "lesson_id": "hsk2-l12",
+      "term": "还是",
+      "meaning_vi": "hay là; vẫn là",
+      "image_url": null,
+      "zh": {
+        "pinyin": "háishi",
+        "hanviet": "hoàn thị",
+        "trad": "還是",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adv",
+          "conj"
+        ],
+        "examples": [
+          {
+            "zh": "你喝茶还是喝水？",
+            "pinyin": "Nǐ hē chá háishi hē shuǐ?",
+            "vi": "Bạn uống trà hay uống nước?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:虽然:sui1ran2",
+      "lesson_id": "hsk2-l12",
+      "term": "虽然",
+      "meaning_vi": "tuy; mặc dù",
+      "image_url": null,
+      "zh": {
+        "pinyin": "suīrán",
+        "hanviet": "tuy nhiên",
+        "trad": "雖然",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "conj"
+        ],
+        "examples": [
+          {
+            "zh": "虽然很累，但是我很高兴。",
+            "pinyin": "Suīrán hěn lèi, dànshì wǒ hěn gāoxìng.",
+            "vi": "Tuy rất mệt nhưng tôi rất vui."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:所以:suo3yi3",
+      "lesson_id": "hsk2-l12",
+      "term": "所以",
+      "meaning_vi": "cho nên; vì vậy",
+      "image_url": null,
+      "zh": {
+        "pinyin": "suǒyǐ",
+        "hanviet": "sở dĩ",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "conj"
+        ],
+        "examples": [
+          {
+            "zh": "我没有钱，所以不买。",
+            "pinyin": "Wǒ méiyǒu qián, suǒyǐ bù mǎi.",
+            "vi": "Tôi không có tiền nên không mua."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:为什么:wei4shen2me5",
+      "lesson_id": "hsk2-l12",
+      "term": "为什么",
+      "meaning_vi": "tại sao",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wèishénme",
+        "hanviet": "vị thập ma",
+        "trad": "為什麼",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "pron"
+        ],
+        "examples": [
+          {
+            "zh": "你为什么不去？",
+            "pinyin": "Nǐ wèi shénme bú qù?",
+            "vi": "Tại sao bạn không đi?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:因为:yin1wei4",
+      "lesson_id": "hsk2-l12",
+      "term": "因为",
+      "meaning_vi": "bởi vì",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yīnwèi",
+        "hanviet": "nhân vị",
+        "trad": "因為",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "prep",
+          "conj"
+        ],
+        "examples": [
+          {
+            "zh": "因为下雨，我没去。",
+            "pinyin": "Yīnwèi xià yǔ, wǒ méi qù.",
+            "vi": "Vì trời mưa nên tôi không đi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:着:zhe5",
+      "lesson_id": "hsk2-l12",
+      "term": "着",
+      "meaning_vi": "(trợ từ trạng thái đang diễn ra)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhe",
+        "hanviet": "trước",
+        "trad": "著",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "part"
+        ],
+        "examples": [
+          {
+            "zh": "他坐着看书。",
+            "pinyin": "Tā zuò zhe kànshū.",
+            "vi": "Anh ấy ngồi đọc sách."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:正:zheng4",
+      "lesson_id": "hsk2-l12",
+      "term": "正",
+      "meaning_vi": "đang; đúng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhèng",
+        "hanviet": "chính",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adv",
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "他正看书呢。",
+            "pinyin": "Tā zhèng kànshū ne.",
+            "vi": "Anh ấy đang đọc sách đấy."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:别:bie2",
+      "lesson_id": "hsk2-l13",
+      "term": "别",
+      "meaning_vi": "đừng; chớ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bié",
+        "hanviet": "biệt",
+        "trad": "別",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adv"
+        ],
+        "examples": [
+          {
+            "zh": "别忘了带手机。",
+            "pinyin": "Bié wàng le dài shǒujī.",
+            "vi": "Đừng quên mang theo điện thoại."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:就:jiu4",
+      "lesson_id": "hsk2-l13",
+      "term": "就",
+      "meaning_vi": "thì; liền; ngay",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiù",
+        "hanviet": "tựu",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adv",
+          "prep"
+        ],
+        "examples": [
+          {
+            "zh": "我八点就到学校了。",
+            "pinyin": "Wǒ bā diǎn jiù dào xuéxiào le.",
+            "vi": "Tám giờ tôi đã đến trường rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:可能:ke3neng2",
+      "lesson_id": "hsk2-l13",
+      "term": "可能",
+      "meaning_vi": "có thể; khả năng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kěnéng",
+        "hanviet": "khả năng",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adj",
+          "n",
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "他可能不来了。",
+            "pinyin": "Tā kěnéng bù lái le.",
+            "vi": "Có thể anh ấy sẽ không đến nữa."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:快:kuai4",
+      "lesson_id": "hsk2-l13",
+      "term": "快",
+      "meaning_vi": "nhanh; sắp",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kuài",
+        "hanviet": "khoái",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adj",
+          "adv"
+        ],
+        "examples": [
+          {
+            "zh": "他跑得很快。",
+            "pinyin": "Tā pǎo de hěn kuài.",
+            "vi": "Anh ấy chạy rất nhanh."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:快要:kuai4yao4",
+      "lesson_id": "hsk2-l13",
+      "term": "快要",
+      "meaning_vi": "sắp; sắp sửa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kuàiyào",
+        "hanviet": "khoái yếu",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adv"
+        ],
+        "examples": [
+          {
+            "zh": "快要下雨了。",
+            "pinyin": "Kuàiyào xià yǔ le.",
+            "vi": "Sắp mưa rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:每:mei3",
+      "lesson_id": "hsk2-l13",
+      "term": "每",
+      "meaning_vi": "mỗi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "měi",
+        "hanviet": "mỗi",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "pron"
+        ],
+        "examples": [
+          {
+            "zh": "每个人都有手机。",
+            "pinyin": "Měi gè rén dōu yǒu shǒujī.",
+            "vi": "Mỗi người đều có điện thoại."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:那么:na4me5",
+      "lesson_id": "hsk2-l13",
+      "term": "那么",
+      "meaning_vi": "như vậy; thế thì",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nàme",
+        "hanviet": "na ma",
+        "trad": "那麼",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "pron",
+          "conj"
+        ],
+        "examples": [
+          {
+            "zh": "你为什么那么高兴？",
+            "pinyin": "Nǐ wèi shénme nàme gāoxìng?",
+            "vi": "Sao bạn vui đến thế?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:那样:na4yang4",
+      "lesson_id": "hsk2-l13",
+      "term": "那样",
+      "meaning_vi": "như thế; như vậy",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nàyàng",
+        "hanviet": "na dạng",
+        "trad": "那樣",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "pron"
+        ],
+        "examples": [
+          {
+            "zh": "不要那样说。",
+            "pinyin": "Bú yào nàyàng shuō.",
+            "vi": "Đừng nói như thế."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:这么:zhe4me5",
+      "lesson_id": "hsk2-l13",
+      "term": "这么",
+      "meaning_vi": "như thế này; thế này",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhème",
+        "hanviet": "giá ma",
+        "trad": "這麼",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "pron"
+        ],
+        "examples": [
+          {
+            "zh": "这么多人！",
+            "pinyin": "Zhème duō rén!",
+            "vi": "Đông người thế này!"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:这样:zhe4yang4",
+      "lesson_id": "hsk2-l13",
+      "term": "这样",
+      "meaning_vi": "như thế này; như vậy",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhèyàng",
+        "hanviet": "giá dạng",
+        "trad": "這樣",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "pron"
+        ],
+        "examples": [
+          {
+            "zh": "你不要这样。",
+            "pinyin": "Nǐ bú yào zhèyàng.",
+            "vi": "Bạn đừng như thế."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:自己:zi4ji3",
+      "lesson_id": "hsk2-l13",
+      "term": "自己",
+      "meaning_vi": "bản thân; tự mình",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zìjǐ",
+        "hanviet": "tự kỉ",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "pron"
+        ],
+        "examples": [
+          {
+            "zh": "我自己做饭。",
+            "pinyin": "Wǒ zìjǐ zuòfàn.",
+            "vi": "Tôi tự nấu cơm."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:最:zui4",
+      "lesson_id": "hsk2-l13",
+      "term": "最",
+      "meaning_vi": "nhất; cực kỳ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zuì",
+        "hanviet": "tối",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adv"
+        ],
+        "examples": [
+          {
+            "zh": "她是我最好的朋友。",
+            "pinyin": "Tā shì wǒ zuì hǎo de péngyou.",
+            "vi": "Cô ấy là người bạn tốt nhất của tôi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:一起:yi1qi3",
+      "lesson_id": "hsk2-l13",
+      "term": "一起",
+      "meaning_vi": "cùng nhau",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yīqǐ",
+        "hanviet": "nhất khởi",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adv"
+        ],
+        "examples": [
+          {
+            "zh": "我们一起去吧。",
+            "pinyin": "Wǒmen yìqǐ qù ba.",
+            "vi": "Chúng ta cùng đi nhé."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:不错:bu4cuo4",
+      "lesson_id": "hsk2-l14",
+      "term": "不错",
+      "meaning_vi": "không tệ; khá tốt",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bùcuò",
+        "hanviet": "bất thác",
+        "trad": "不錯",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "这家店的菜不错。",
+            "pinyin": "Zhè jiā diàn de cài búcuò.",
+            "vi": "Món ăn ở quán này khá ngon."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:不好意思:bu4hao3yi4si5",
+      "lesson_id": "hsk2-l14",
+      "term": "不好意思",
+      "meaning_vi": "ngại; xin lỗi (nhẹ)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bùhǎoyìsi",
+        "hanviet": "bất hảo ý tư",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "phrase"
+        ],
+        "examples": [
+          {
+            "zh": "不好意思，请问几点了？",
+            "pinyin": "Bù hǎoyìsi, qǐngwèn jǐ diǎn le?",
+            "vi": "Xin lỗi, cho hỏi mấy giờ rồi?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:长:chang2",
+      "lesson_id": "hsk2-l14",
+      "term": "长",
+      "meaning_vi": "dài",
+      "image_url": null,
+      "zh": {
+        "pinyin": "cháng",
+        "hanviet": "trường",
+        "trad": "長",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "这条路很长。",
+            "pinyin": "Zhè tiáo lù hěn cháng.",
+            "vi": "Con đường này rất dài."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:高:gao1",
+      "lesson_id": "hsk2-l14",
+      "term": "高",
+      "meaning_vi": "cao",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gāo",
+        "hanviet": "cao",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adj",
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "他很高。",
+            "pinyin": "Tā hěn gāo.",
+            "vi": "Anh ấy rất cao."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:近:jin4",
+      "lesson_id": "hsk2-l14",
+      "term": "近",
+      "meaning_vi": "gần",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jìn",
+        "hanviet": "cận",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "车站离这里很近。",
+            "pinyin": "Chēzhàn lí zhèlǐ hěn jìn.",
+            "vi": "Bến xe cách đây rất gần."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:快乐:kuai4le4",
+      "lesson_id": "hsk2-l14",
+      "term": "快乐",
+      "meaning_vi": "vui vẻ; hạnh phúc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kuàilè",
+        "hanviet": "khoái lạc",
+        "trad": "快樂",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "生日快乐！",
+            "pinyin": "Shēngrì kuàilè!",
+            "vi": "Chúc mừng sinh nhật!"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:慢:man4",
+      "lesson_id": "hsk2-l14",
+      "term": "慢",
+      "meaning_vi": "chậm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "màn",
+        "hanviet": "mạn",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "请说慢一点儿。",
+            "pinyin": "Qǐng shuō màn yìdiǎnr.",
+            "vi": "Xin hãy nói chậm một chút."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:远:yuan3",
+      "lesson_id": "hsk2-l14",
+      "term": "远",
+      "meaning_vi": "xa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yuǎn",
+        "hanviet": "viễn",
+        "trad": "遠",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "我家离学校很远。",
+            "pinyin": "Wǒ jiā lí xuéxiào hěn yuǎn.",
+            "vi": "Nhà tôi cách trường rất xa."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:坏:huai4",
+      "lesson_id": "hsk2-l14",
+      "term": "坏",
+      "meaning_vi": "hỏng; xấu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "huài",
+        "hanviet": "hoại",
+        "trad": "壞",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "我的电脑坏了。",
+            "pinyin": "Wǒ de diànnǎo huài le.",
+            "vi": "Máy tính của tôi hỏng rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:有意思:you3yi4si5",
+      "lesson_id": "hsk2-l14",
+      "term": "有意思",
+      "meaning_vi": "thú vị",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yǒuyìsi",
+        "hanviet": "hữu ý tư",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "phrase"
+        ],
+        "examples": [
+          {
+            "zh": "这本书很有意思。",
+            "pinyin": "Zhè běn shū hěn yǒu yìsi.",
+            "vi": "Quyển sách này rất thú vị."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:意思:yi4si5",
+      "lesson_id": "hsk2-l14",
+      "term": "意思",
+      "meaning_vi": "ý nghĩa; ý",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yìsi",
+        "hanviet": "ý tư",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "你是什么意思？",
+            "pinyin": "Nǐ shì shénme yìsi?",
+            "vi": "Ý bạn là gì?"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:没意思:mei2yi4si5",
+      "lesson_id": "hsk2-l14",
+      "term": "没意思",
+      "meaning_vi": "chán; không thú vị",
+      "image_url": null,
+      "zh": {
+        "pinyin": "méiyìsi",
+        "hanviet": "một ý tư",
+        "trad": "沒意思",
+        "hsk": 2,
+        "hsk2021": 7,
+        "pos": [
+          "phrase"
+        ],
+        "examples": [
+          {
+            "zh": "这个电影没意思。",
+            "pinyin": "Zhège diànyǐng méi yìsi.",
+            "vi": "Bộ phim này chán."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:个子:ge4zi5",
+      "lesson_id": "hsk2-l14",
+      "term": "个子",
+      "meaning_vi": "vóc dáng; chiều cao",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gèzi",
+        "hanviet": "cá tử",
+        "trad": "個子",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "他的个子很高。",
+            "pinyin": "Tā de gèzi hěn gāo.",
+            "vi": "Anh ấy có vóc người rất cao."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:爱好:ai4hao4",
+      "lesson_id": "hsk2-l15",
+      "term": "爱好",
+      "meaning_vi": "sở thích; yêu thích",
+      "image_url": null,
+      "zh": {
+        "pinyin": "àihào",
+        "hanviet": "ái hiếu",
+        "trad": "愛好",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n",
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我的爱好是看书。",
+            "pinyin": "Wǒ de àihào shì kànshū.",
+            "vi": "Sở thích của tôi là đọc sách."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:床:chuang2",
+      "lesson_id": "hsk2-l15",
+      "term": "床",
+      "meaning_vi": "giường",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chuáng",
+        "hanviet": "sàng",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我的床很大。",
+            "pinyin": "Wǒ de chuáng hěn dà.",
+            "vi": "Giường của tôi rất lớn."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:楼:lou2",
+      "lesson_id": "hsk2-l15",
+      "term": "楼",
+      "meaning_vi": "tòa nhà; tầng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lóu",
+        "hanviet": "lâu",
+        "trad": "樓",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我家在三楼。",
+            "pinyin": "Wǒ jiā zài sān lóu.",
+            "vi": "Nhà tôi ở tầng ba."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:门:men2",
+      "lesson_id": "hsk2-l15",
+      "term": "门",
+      "meaning_vi": "cửa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "mén",
+        "hanviet": "môn",
+        "trad": "門",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "门开着。",
+            "pinyin": "Mén kāi zhe.",
+            "vi": "Cửa đang mở."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:面:mian4",
+      "lesson_id": "hsk2-l15",
+      "term": "面",
+      "meaning_vi": "mặt; mì; (hậu tố chỉ phương vị)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "miàn",
+        "hanviet": "diện",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n",
+          "part"
+        ],
+        "examples": [
+          {
+            "zh": "我们见面吧。",
+            "pinyin": "Wǒmen jiànmiàn ba.",
+            "vi": "Chúng ta gặp mặt nhé."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:鸟:niao3",
+      "lesson_id": "hsk2-l15",
+      "term": "鸟",
+      "meaning_vi": "chim",
+      "image_url": null,
+      "zh": {
+        "pinyin": "niǎo",
+        "hanviet": "điểu",
+        "trad": "鳥",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "树上有一只鸟。",
+            "pinyin": "Shù shang yǒu yì zhī niǎo.",
+            "vi": "Trên cây có một con chim."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:花:hua1",
+      "lesson_id": "hsk2-l15",
+      "term": "花",
+      "meaning_vi": "tiêu (tiền, thời gian)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "huā",
+        "hanviet": "hoa",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我花了五十块。",
+            "pinyin": "Wǒ huā le wǔshí kuài.",
+            "vi": "Tôi đã tiêu năm mươi tệ."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:花:hua1#2",
+      "lesson_id": "hsk2-l15",
+      "term": "花",
+      "meaning_vi": "hoa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "huā",
+        "hanviet": "hoa",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n",
+          "adj"
+        ],
+        "examples": [
+          {
+            "zh": "这些花很漂亮。",
+            "pinyin": "Zhèxiē huā hěn piàoliang.",
+            "vi": "Những bông hoa này rất đẹp."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:事情:shi4qing5",
+      "lesson_id": "hsk2-l15",
+      "term": "事情",
+      "meaning_vi": "sự việc; chuyện",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shìqing",
+        "hanviet": "sự tình",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我有很多事情要做。",
+            "pinyin": "Wǒ yǒu hěn duō shìqing yào zuò.",
+            "vi": "Tôi có rất nhiều việc phải làm."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:上网:shang4wang3",
+      "lesson_id": "hsk2-l15",
+      "term": "上网",
+      "meaning_vi": "lên mạng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shàngwǎng",
+        "hanviet": "thượng võng",
+        "trad": "上網",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我晚上上网看电影。",
+            "pinyin": "Wǒ wǎnshang shàngwǎng kàn diànyǐng.",
+            "vi": "Buổi tối tôi lên mạng xem phim."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:网上:wang3shang5",
+      "lesson_id": "hsk2-l15",
+      "term": "网上",
+      "meaning_vi": "trên mạng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wǎngshang",
+        "hanviet": "võng thượng",
+        "trad": "網上",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "我在网上买东西。",
+            "pinyin": "Wǒ zài wǎngshang mǎi dōngxi.",
+            "vi": "Tôi mua đồ trên mạng."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:上去:shang4qu4",
+      "lesson_id": "hsk2-l15",
+      "term": "上去",
+      "meaning_vi": "đi lên",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shàngqù",
+        "hanviet": "thượng khứ",
+        "hsk": 2,
+        "hsk2021": 3,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "他走上去了。",
+            "pinyin": "Tā zǒu shàngqù le.",
+            "vi": "Anh ấy đi lên rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:完:wan2",
+      "lesson_id": "hsk2-l15",
+      "term": "完",
+      "meaning_vi": "xong; hết",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wán",
+        "hanviet": "hoàn",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "我吃完了。",
+            "pinyin": "Wǒ chī wán le.",
+            "vi": "Tôi ăn xong rồi."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:万:wan4",
+      "lesson_id": "hsk2-l15",
+      "term": "万",
+      "meaning_vi": "vạn; mười nghìn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wàn",
+        "hanviet": "vạn",
+        "trad": "萬",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "num"
+        ],
+        "examples": [
+          {
+            "zh": "这个城市有两万人。",
+            "pinyin": "Zhège chéngshì yǒu liǎng wàn rén.",
+            "vi": "Thành phố này có hai vạn người."
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:位:wei4",
+      "lesson_id": "hsk2-l15",
+      "term": "位",
+      "meaning_vi": "vị (lượng từ lịch sự cho người)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wèi",
+        "hanviet": "vị",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "mw"
+        ],
+        "examples": [
+          {
+            "zh": "这位是我的老师。",
+            "pinyin": "Zhè wèi shì wǒ de lǎoshī.",
+            "vi": "Vị này là thầy giáo của tôi."
+          }
+        ],
+        "measure": "位",
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:次:ci4",
+      "lesson_id": "hsk2-l15",
+      "term": "次",
+      "meaning_vi": "lần",
+      "image_url": null,
+      "zh": {
+        "pinyin": "cì",
+        "hanviet": "thứ",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "mw"
+        ],
+        "examples": [
+          {
+            "zh": "我去过一次中国。",
+            "pinyin": "Wǒ qù guo yí cì Zhōngguó.",
+            "vi": "Tôi đã đến Trung Quốc một lần."
+          }
+        ],
+        "measure": "次",
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:间:jian1",
+      "lesson_id": "hsk2-l15",
+      "term": "间",
+      "meaning_vi": "gian; căn (phòng)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiān",
+        "hanviet": "gian",
+        "trad": "間",
+        "hsk": 2,
+        "hsk2021": 1,
+        "pos": [
+          "mw",
+          "n"
+        ],
+        "examples": [
+          {
+            "zh": "这个房子有三间房。",
+            "pinyin": "Zhège fángzi yǒu sān jiān fáng.",
+            "vi": "Ngôi nhà này có ba phòng."
+          }
+        ],
+        "measure": "间",
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zh:离:li2",
+      "lesson_id": "hsk2-l15",
+      "term": "离",
+      "meaning_vi": "cách; rời",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lí",
+        "hanviet": "ly",
+        "trad": "離",
+        "hsk": 2,
+        "hsk2021": 2,
+        "pos": [
+          "v"
+        ],
+        "examples": [
+          {
+            "zh": "学校离这里不远。",
+            "pinyin": "Xuéxiào lí zhèlǐ bù yuǎn.",
+            "vi": "Trường cách đây không xa."
+          }
+        ],
+        "status": "reviewed"
+      }
+    }
+  ]
+}

@@ -190,8 +190,9 @@ async fn errors(
     CurrentUser(u): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
-    let mut st=c.prepare("SELECT item_id,question_id,stage,due_at,wrong_count FROM error_log WHERE user_id=?1 AND resolved=0 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND (exam=(SELECT exam FROM profiles WHERE user_id=?1) OR exam='foundation')) ORDER BY due_at LIMIT 100")?;
-    let mut rows=st.query_map([u],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"question_id":r.get::<_,String>(1)?,"stage":r.get::<_,i64>(2)?,"due_at":r.get::<_,String>(3)?,"wrong_count":r.get::<_,i64>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
+    let [exam, foundation] = crate::api::exam_codes(&c, u)?;
+    let mut st=c.prepare("SELECT item_id,question_id,stage,due_at,wrong_count FROM error_log WHERE user_id=?1 AND resolved=0 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?2,?3)) ORDER BY due_at LIMIT 100")?;
+    let mut rows=st.query_map(params![u,exam,foundation],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"question_id":r.get::<_,String>(1)?,"stage":r.get::<_,i64>(2)?,"due_at":r.get::<_,String>(3)?,"wrong_count":r.get::<_,i64>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
     let locked = crate::tests_api::locked_items(&c, u)?;
     rows.retain(|v| !locked.contains(v["item_id"].as_str().unwrap_or("")));
     Ok(Json(
@@ -243,8 +244,10 @@ async fn review_error(
     ))
 }
 
+/// Words for counting and diffs; each Han character counts as one word.
 pub fn tokens(text: &str) -> Vec<String> {
-    text.split_whitespace()
+    crate::zh::text::units(text)
+        .into_iter()
         .map(|w| {
             w.trim_matches(|c: char| !c.is_alphanumeric() && c != '\'')
                 .to_lowercase()
@@ -396,12 +399,19 @@ fn make_plan(s: &AppState, u: i64) -> Result<Value, ApiError> {
     let Some((exam, target, date, minutes, l, r, w, sp)) = profile else {
         return Ok(json!({"tasks":[],"phase":"onboarding"}));
     };
+    // This legacy daily plan only knows TOEIC/IELTS scales; HSK days come from the roadmap.
+    let toeic = match Exam::parse(&exam) {
+        Some(Exam::Toeic) => true,
+        Some(Exam::Ielts) => false,
+        Some(Exam::Hsk) => return Ok(json!({"tasks":[],"phase":"Lộ trình"})),
+        None => return Err(ApiError::internal("invalid stored exam")),
+    };
     let days = date
         .and_then(|d| chrono::NaiveDate::parse_from_str(&d, "%Y-%m-%d").ok())
         .map(|d| (d - chrono::Local::now().date_naive()).num_days())
         .unwrap_or(90)
         .max(0);
-    let current = if exam == "toeic" {
+    let current = if toeic {
         l.zip(r).map(|(l, r)| l + r)
     } else {
         l.zip(r)
@@ -411,7 +421,7 @@ fn make_plan(s: &AppState, u: i64) -> Result<Value, ApiError> {
     let gap = current.map(|v| (target - v).max(0.0));
     let phase = if days <= 14 {
         "Luyện đề"
-    } else if days <= 42 || gap.is_some_and(|g| g < if exam == "toeic" { 120.0 } else { 1.0 }) {
+    } else if days <= 42 || gap.is_some_and(|g| g < if toeic { 120.0 } else { 1.0 }) {
         "Kỹ năng"
     } else {
         "Nền tảng"
@@ -421,14 +431,8 @@ fn make_plan(s: &AppState, u: i64) -> Result<Value, ApiError> {
     let rotation = ["listening", "reading", "writing", "speaking"][(day.ordinal0() % 4) as usize];
     let existing_skill: Option<String> = tx.query_row("SELECT json_extract(payload_json,'$.skill') FROM plan_tasks WHERE user_id=?1 AND day=?2 AND json_extract(payload_json,'$.exam')=?3 LIMIT 1",params![u,day.to_string(),exam],|r|r.get(0)).optional()?;
     let weakest = [
-        (
-            "listening",
-            l.map(|v| if exam == "toeic" { v / 55.0 } else { v }),
-        ),
-        (
-            "reading",
-            r.map(|v| if exam == "toeic" { v / 55.0 } else { v }),
-        ),
+        ("listening", l.map(|v| if toeic { v / 55.0 } else { v })),
+        ("reading", r.map(|v| if toeic { v / 55.0 } else { v })),
         ("writing", w),
         ("speaking", sp),
     ]
@@ -487,6 +491,11 @@ async fn plan(
     State(s): State<AppState>,
     CurrentUser(u): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
+    if crate::api::active_exam(&s.db.conn(), u)? == Some(Exam::Hsk) {
+        return Err(ApiError::bad_request(
+            "Kế hoạch ngày cũ chỉ dành cho TOEIC/IELTS; HSK dùng Lộ trình",
+        ));
+    }
     Ok(Json(make_plan(&s, u)?))
 }
 async fn plan_done(
@@ -563,9 +572,10 @@ async fn dashboard(
             })
         })
         .count();
+    let [exam, foundation] = crate::api::exam_codes(&c, u)?;
     let errors: i64 = c.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND (exam=(SELECT exam FROM profiles WHERE user_id=?1) OR exam='foundation'))",
-        params![u, db::today()],
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?3,?4))",
+        params![u, db::today(), exam, foundation],
         |r| r.get(0),
     )?;
     let mut st=c.prepare("SELECT reason,COUNT(*) FROM reflections WHERE user_id=?1 GROUP BY reason ORDER BY COUNT(*) DESC")?;
@@ -602,8 +612,12 @@ async fn dashboard(
     let mut st = c.prepare("SELECT item_id,mode,seconds,words,finished_at FROM study_sessions WHERE user_id=?1 AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 20")?;
     let study = st.query_map([u],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"mode":r.get::<_,String>(1)?,"seconds":r.get::<_,i64>(2)?,"words":r.get::<_,i64>(3)?,"finished_at":r.get::<_,String>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
     let courses = c.query_row(
-        "SELECT COUNT(*),COALESCE(SUM(due_at<=?2),0) FROM course_cards WHERE user_id=?1",
-        params![u, chrono::Utc::now().timestamp()],
+        "SELECT COUNT(*),COALESCE(SUM(due_at<=?2),0) FROM course_cards WHERE user_id=?1 AND lang=?3",
+        params![
+            u,
+            chrono::Utc::now().timestamp(),
+            current_exam.map_or("en", Exam::lang)
+        ],
         |r| Ok(json!({"learned":r.get::<_,i64>(0)?,"due":r.get::<_,i64>(1)?})),
     )?;
     Ok(Json(
@@ -660,7 +674,9 @@ async fn study_materials(
         .filter(|it| {
             !it.foundation
                 && !locked.contains(&it.id)
-                && (it.exam == q.exam || it.id.starts_with("extensive-"))
+                // Extensive reading is shared across exams of one language only.
+                && (it.exam == q.exam
+                    || (it.id.starts_with("extensive-") && it.exam.lang() == q.exam.lang()))
                 && it.skill == q.skill
                 && q.level.is_none_or(|level| it.level <= level)
                 && (!it.passages.is_empty() || !it.audio_script.is_empty())

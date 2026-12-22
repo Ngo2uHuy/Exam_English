@@ -613,3 +613,25 @@ td progress{width:100px;max-width:100%}
   a{color:inherit}
 }
 @media(pointer:coarse){.tab,.chip,.toc-item,.rm-session{min-height:44px;min-width:44px}}
+
+/* ---- Language switcher and Chinese typography ---- */
+.lang-switch{position:relative;display:flex;align-items:center;min-width:0}
+.lang-list{display:flex;gap:var(--s1);align-items:center}
+.lang-switch .btn{min-height:36px;padding:var(--s1) var(--s3);font-size:var(--fs-sm);white-space:nowrap}
+.lang-switch [aria-pressed=true]{background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:700}
+.lang-current{display:none}
+.nav-note{margin:var(--s4) var(--s3) 0;font-size:var(--fs-xs)}
+.zh-transcript{display:block;white-space:pre-wrap;margin-top:var(--s2)}
+:lang(zh){font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB",sans-serif;letter-spacing:0}
+:lang(zh) ruby{ruby-position:over;line-height:2.1}
+:lang(zh) rt{font-size:.5em;letter-spacing:0;font-weight:400}
+.zh-text[data-pinyin=off] rt,[data-pinyin=off] .zh-text rt{display:none}
+body[data-lang=zh] .passage,body[data-lang=zh] .question h3{line-height:1.9}
+body[data-lang=zh] .flashcard .hanzi,.hanzi-card{font-size:clamp(48px,12vw,96px);line-height:1.2;text-align:center}
+@media(max-width:480px){
+  .lang-current{display:inline-flex;align-items:center}
+  .lang-list{display:none}
+  .lang-switch.open .lang-list{display:grid;position:fixed;top:calc(var(--topbar-h) + var(--s1));left:var(--s3);right:var(--s3);padding:var(--s3);gap:var(--s2);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-2);z-index:40}
+  .lang-switch.open .lang-list .btn{width:100%;min-height:44px;justify-content:flex-start;text-align:left}
+}
+@media(max-width:767px),(pointer:coarse){.lang-switch .btn{min-height:44px;min-width:44px}}

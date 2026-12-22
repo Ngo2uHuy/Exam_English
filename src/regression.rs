@@ -29,11 +29,7 @@ pub(crate) fn setup() -> (AppState, Router, String, String) {
             .collect::<String>();
         let c = db.conn();
         c.execute("INSERT INTO users(id,username,display_name,password_hash) VALUES(?1,?2,'Test','unused')",params![id,format!("user{id}")]).unwrap();
-        c.execute(
-            "INSERT INTO profiles(user_id,exam,target,daily_minutes) VALUES(?1,'toeic',750,45)",
-            [id],
-        )
-        .unwrap();
+        crate::db::set_profile(&c, id, "toeic", 750.0, 45);
         c.execute("INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?1,?2,datetime('now','+1 day'))",params![hash,id]).unwrap();
         cookies.push(format!("ee_session={token}"));
     }
@@ -286,12 +282,7 @@ fn imported_markdown_never_renders_active_content() {
 #[tokio::test]
 async fn shared_pronunciation_is_available_for_ielts_without_diagnostic_contamination() {
     let (s, app, c1, _) = setup();
-    s.db.conn()
-        .execute(
-            "UPDATE profiles SET exam='ielts',target=6.5 WHERE user_id=1",
-            [],
-        )
-        .unwrap();
+    crate::db::set_profile(&s.db.conn(), 1, "ielts", 6.5, 45);
     let resources = ok(req(
         &app,
         &c1,

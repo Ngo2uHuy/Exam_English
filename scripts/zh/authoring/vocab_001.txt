@@ -1,0 +1,151 @@
+# idx|term|pos|nghĩa Việt|ví dụ zh|pinyin|dịch Việt|status(r=reviewed,d=draft)|extras(hv=;measure=;trap=)
+1|爱|v,n|yêu; thích; yêu mến|我爱我的家人。|Wǒ ài wǒ de jiārén.|Tôi yêu gia đình của tôi.|r
+2|八|num|tám|我有八本书。|Wǒ yǒu bā běn shū.|Tôi có tám quyển sách.|r
+3|爸爸|n|bố; ba; cha|我爸爸是医生。|Wǒ bàba shì yīshēng.|Bố tôi là bác sĩ.|r
+4|吧|part|nhé; đi; nhỉ (trợ từ đề nghị, suy đoán)|我们走吧。|Wǒmen zǒu ba.|Chúng ta đi thôi.|r
+5|白天|n|ban ngày|白天我在学校。|Báitiān wǒ zài xuéxiào.|Ban ngày tôi ở trường.|r
+6|百|num|trăm|这本书一百块。|Zhè běn shū yì bǎi kuài.|Quyển sách này một trăm tệ.|r
+7|半|num,adv|nửa; một nửa|现在是八点半。|Xiànzài shì bā diǎn bàn.|Bây giờ là tám giờ rưỡi.|r
+8|包子|n|bánh bao|我想吃包子。|Wǒ xiǎng chī bāozi.|Tôi muốn ăn bánh bao.|r
+9|杯子|n|cái cốc; cái ly|桌子上有一个杯子。|Zhuōzi shang yǒu yí gè bēizi.|Trên bàn có một cái cốc.|r
+10|本|mw|quyển (lượng từ của sách)|我有三本书。|Wǒ yǒu sān běn shū.|Tôi có ba quyển sách.|r|measure=本
+11|边|n,part|bên; phía (hậu tố chỉ phương hướng)|你坐这边，他坐那边。|Nǐ zuò zhè biān, tā zuò nà biān.|Bạn ngồi bên này, anh ấy ngồi bên kia.|r
+12|病|n,v|bệnh; ốm|他病了，不能来。|Tā bìng le, bù néng lái.|Anh ấy ốm rồi, không thể đến.|r
+13|不|adv|không|我不喝茶。|Wǒ bù hē chá.|Tôi không uống trà.|r
+14|不客气|phrase|đừng khách sáo; không có gì|不客气，这是我应该做的。|Bú kèqi, zhè shì wǒ yīnggāi zuò de.|Đừng khách sáo, đây là việc tôi nên làm.|r
+15|不要|adv,v|đừng; không cần; không muốn|你不要哭。|Nǐ bú yào kū.|Bạn đừng khóc.|r
+16|菜|n|rau; món ăn|我喜欢吃中国菜。|Wǒ xǐhuan chī Zhōngguó cài.|Tôi thích ăn món Trung Quốc.|r
+17|茶|n|trà|你想喝茶吗？|Nǐ xiǎng hē chá ma?|Bạn muốn uống trà không?|r
+18|唱|v|hát|她唱歌很好听。|Tā chàng gē hěn hǎotīng.|Cô ấy hát rất hay.|r
+19|超市|n|siêu thị|我去超市买菜。|Wǒ qù chāoshì mǎi cài.|Tôi đi siêu thị mua đồ ăn.|r
+20|车|n|xe|这辆车很贵。|Zhè liàng chē hěn guì.|Chiếc xe này rất đắt.|r
+21|吃|v|ăn|我们吃饭吧。|Wǒmen chī fàn ba.|Chúng ta ăn cơm thôi.|r
+22|出租车|n|taxi|我们坐出租车去。|Wǒmen zuò chūzūchē qù.|Chúng ta đi bằng taxi.|r
+23|穿|v|mặc; xỏ|今天很冷，多穿一点儿。|Jīntiān hěn lěng, duō chuān yìdiǎnr.|Hôm nay rất lạnh, mặc thêm một chút.|r
+24|打电话|v|gọi điện thoại|我想给妈妈打电话。|Wǒ xiǎng gěi māma dǎ diànhuà.|Tôi muốn gọi điện cho mẹ.|r
+25|大|adj|to; lớn|这个杯子太大了。|Zhège bēizi tài dà le.|Cái cốc này to quá.|r
+26|大家|pron|mọi người|大家好！|Dàjiā hǎo!|Chào mọi người!|r
+27|大学|n|đại học|我哥哥在大学学习。|Wǒ gēge zài dàxué xuéxí.|Anh trai tôi học ở đại học.|r
+28|大学生|n|sinh viên đại học|我妹妹是大学生。|Wǒ mèimei shì dàxuéshēng.|Em gái tôi là sinh viên đại học.|r
+29|到|v|đến; tới|我八点到学校。|Wǒ bā diǎn dào xuéxiào.|Tám giờ tôi đến trường.|r
+30|的|part|(trợ từ chỉ sở hữu, định ngữ)|这是我的书。|Zhè shì wǒ de shū.|Đây là sách của tôi.|r
+31|弟弟|n|em trai|我弟弟六岁。|Wǒ dìdi liù suì.|Em trai tôi sáu tuổi.|r
+32|第|part|thứ (tiền tố số thứ tự)|今天是第一天上课。|Jīntiān shì dì yī tiān shàngkè.|Hôm nay là ngày học đầu tiên.|r
+33|点|mw,n|giờ; điểm; chấm|现在三点了。|Xiànzài sān diǎn le.|Bây giờ là ba giờ rồi.|r
+34|电话|n|điện thoại|你的电话号码是多少？|Nǐ de diànhuà hàomǎ shì duōshao?|Số điện thoại của bạn là bao nhiêu?|r
+35|电脑|n|máy tính|我用电脑工作。|Wǒ yòng diànnǎo gōngzuò.|Tôi dùng máy tính để làm việc.|r
+36|电视|n|ti vi|晚上我看电视。|Wǎnshang wǒ kàn diànshì.|Buổi tối tôi xem ti vi.|r
+37|电影|n|phim|我喜欢看电影。|Wǒ xǐhuan kàn diànyǐng.|Tôi thích xem phim.|r
+38|电影院|n|rạp chiếu phim|电影院在商店旁边。|Diànyǐngyuàn zài shāngdiàn pángbiān.|Rạp chiếu phim ở cạnh cửa hàng.|r
+39|店|n|cửa hàng; quán|这个店的菜很好吃。|Zhège diàn de cài hěn hǎochī.|Món ăn ở quán này rất ngon.|r
+40|东西|n|đồ; đồ vật|我去买东西。|Wǒ qù mǎi dōngxi.|Tôi đi mua đồ.|r|trap=东西 đọc dōngxi là "đồ vật"; đọc dōngxī mới là "đông tây" (hướng đông và tây).
+41|都|adv|đều; cả|我们都是学生。|Wǒmen dōu shì xuésheng.|Chúng tôi đều là học sinh.|r
+42|读|v|đọc|请大家读课文。|Qǐng dàjiā dú kèwén.|Mời mọi người đọc bài khoá.|r
+43|读书|v|đọc sách; đi học|他每天晚上读书。|Tā měitiān wǎnshang dúshū.|Mỗi buổi tối anh ấy đọc sách.|r
+44|对|adj,prep|đúng; đối với|你说得对。|Nǐ shuō de duì.|Bạn nói đúng.|r
+45|对不起|v|xin lỗi|对不起，我来晚了。|Duìbuqǐ, wǒ lái wǎn le.|Xin lỗi, tôi đến muộn.|r
+46|多|adj,adv|nhiều; đông|这里的人很多。|Zhèlǐ de rén hěn duō.|Người ở đây rất đông.|r
+47|多少|pron|bao nhiêu|这个多少钱？|Zhège duōshao qián?|Cái này bao nhiêu tiền?|r
+48|儿子|n|con trai|他有一个儿子。|Tā yǒu yí gè érzi.|Anh ấy có một con trai.|r
+49|二|num|hai|二加三等于五。|Èr jiā sān děngyú wǔ.|Hai cộng ba bằng năm.|r
+50|饭|n|cơm; bữa ăn|我在家吃饭。|Wǒ zài jiā chīfàn.|Tôi ăn cơm ở nhà.|r
+51|饭店|n|nhà hàng; khách sạn|我们去饭店吃饭吧。|Wǒmen qù fàndiàn chīfàn ba.|Chúng ta đến nhà hàng ăn cơm nhé.|r|trap=饭店 (phạn điếm) là nhà hàng hoặc khách sạn lớn, không phải "cửa hàng cơm" theo nghĩa hẹp.
+52|房间|n|phòng|我的房间很小。|Wǒ de fángjiān hěn xiǎo.|Phòng của tôi rất nhỏ.|r
+53|飞机|n|máy bay|我们坐飞机去。|Wǒmen zuò fēijī qù.|Chúng ta đi bằng máy bay.|r
+54|非常|adv|rất; vô cùng|今天非常热。|Jīntiān fēicháng rè.|Hôm nay rất nóng.|r
+55|分|mw,v,n|phút (đồng hồ); xu; điểm|现在三点十分。|Xiànzài sān diǎn shí fēn.|Bây giờ là ba giờ mười phút.|r
+56|分钟|mw|phút|我等了十分钟。|Wǒ děng le shí fēnzhōng.|Tôi đã đợi mười phút.|r
+57|高兴|adj|vui; vui mừng|认识你我很高兴。|Rènshi nǐ wǒ hěn gāoxìng.|Rất vui được làm quen với bạn.|r
+58|哥哥|n|anh trai|我哥哥比我大三岁。|Wǒ gēge bǐ wǒ dà sān suì.|Anh trai tôi hơn tôi ba tuổi.|r
+59|歌|n|bài hát|他的歌很好听。|Tā de gē hěn hǎotīng.|Bài hát của anh ấy rất hay.|r
+60|个|mw|cái; con; người (lượng từ chung)|我有两个妹妹。|Wǒ yǒu liǎng gè mèimei.|Tôi có hai em gái.|r|measure=个
+61|给|v,prep|cho; đưa|请给我一杯水。|Qǐng gěi wǒ yì bēi shuǐ.|Xin cho tôi một cốc nước.|r
+62|工作|v,n|làm việc; công việc|他在公司工作。|Tā zài gōngsī gōngzuò.|Anh ấy làm việc ở công ty.|r
+63|公司|n|công ty|我的公司很大。|Wǒ de gōngsī hěn dà.|Công ty của tôi rất lớn.|r
+64|狗|n|chó|我家有一只狗。|Wǒ jiā yǒu yì zhī gǒu.|Nhà tôi có một con chó.|r
+65|贵|adj|đắt; quý|这件衣服太贵了。|Zhè jiàn yīfu tài guì le.|Bộ quần áo này đắt quá.|r
+66|国|n|nước; quốc gia|你是哪国人？|Nǐ shì nǎ guó rén?|Bạn là người nước nào?|r
+67|还|adv|còn; vẫn|他还在工作。|Tā hái zài gōngzuò.|Anh ấy vẫn đang làm việc.|r
+68|孩子|n|đứa trẻ; con cái|他们有两个孩子。|Tāmen yǒu liǎng gè háizi.|Họ có hai đứa con.|r
+69|汉语|n|tiếng Hán; tiếng Trung|我在学汉语。|Wǒ zài xué Hànyǔ.|Tôi đang học tiếng Trung.|r
+70|汉字|n|chữ Hán|汉字很难写。|Hànzì hěn nán xiě.|Chữ Hán rất khó viết.|r
+71|好|adj,adv|tốt; hay; khoẻ|你身体好吗？|Nǐ shēntǐ hǎo ma?|Bạn khoẻ không?|r
+72|好吃|adj|ngon|这个菜很好吃。|Zhège cài hěn hǎochī.|Món này rất ngon.|r
+73|好看|adj|đẹp; dễ nhìn; hay|她的新鞋很好看。|Tā de xīn xié hěn hǎokàn.|Đôi giày mới của cô ấy rất đẹp.|r
+74|好听|adj|nghe hay; êm tai|你的名字很好听。|Nǐ de míngzi hěn hǎotīng.|Tên của bạn nghe rất hay.|r
+75|好玩儿|adj|vui; thú vị|这个游戏很好玩儿。|Zhège yóuxì hěn hǎowánr.|Trò chơi này rất vui.|r
+76|号|n,mw|ngày (trong tháng); số|今天是五月三号。|Jīntiān shì wǔ yuè sān hào.|Hôm nay là ngày ba tháng năm.|r
+77|喝|v|uống|我喜欢喝茶。|Wǒ xǐhuan hē chá.|Tôi thích uống trà.|r
+78|和|prep,conj|và; với; cùng|我和妈妈去超市。|Wǒ hé māma qù chāoshì.|Tôi và mẹ đi siêu thị.|r
+79|很|adv|rất|她很高兴。|Tā hěn gāoxìng.|Cô ấy rất vui.|r
+80|后|n|sau; phía sau|我们下课后去吃饭。|Wǒmen xiàkè hòu qù chīfàn.|Tan học xong chúng ta đi ăn cơm.|r
+81|回|v|về; trở về|我晚上回家。|Wǒ wǎnshang huí jiā.|Buổi tối tôi về nhà.|r
+82|会|v,aux|biết (đã học được); sẽ; có thể|你会说汉语吗？|Nǐ huì shuō Hànyǔ ma?|Bạn biết nói tiếng Trung không?|r
+83|火车|n|tàu hoả|火车几点到？|Huǒchē jǐ diǎn dào?|Mấy giờ tàu hoả đến?|r
+84|鸡蛋|n|trứng gà|我早上吃一个鸡蛋。|Wǒ zǎoshang chī yí gè jīdàn.|Buổi sáng tôi ăn một quả trứng gà.|r
+85|几|pron,num|mấy; vài|你家有几口人？|Nǐ jiā yǒu jǐ kǒu rén?|Nhà bạn có mấy người?|r
+86|家|n,mw|nhà; gia đình|我家在学校旁边。|Wǒ jiā zài xuéxiào pángbiān.|Nhà tôi ở cạnh trường.|r
+87|家人|n|người nhà|周末我和家人一起吃饭。|Zhōumò wǒ hé jiārén yìqǐ chīfàn.|Cuối tuần tôi ăn cơm cùng người nhà.|r
+88|见|v|gặp; thấy|明天见！|Míngtiān jiàn!|Mai gặp lại!|r
+89|件|mw|chiếc; cái (áo, việc)|我买了三件衣服。|Wǒ mǎi le sān jiàn yīfu.|Tôi đã mua ba bộ quần áo.|r|measure=件
+90|饺子|n|sủi cảo|我们包饺子吧。|Wǒmen bāo jiǎozi ba.|Chúng ta gói sủi cảo nhé.|r
+91|叫|v,prep|gọi; tên là; bảo|我叫小明。|Wǒ jiào Xiǎomíng.|Tôi tên là Tiểu Minh.|r
+92|姐姐|n|chị gái|我姐姐是老师。|Wǒ jiějie shì lǎoshī.|Chị gái tôi là giáo viên.|r
+93|今年|n|năm nay|今年我二十岁。|Jīnnián wǒ èrshí suì.|Năm nay tôi hai mươi tuổi.|r
+94|今天|n|hôm nay|今天星期几？|Jīntiān xīngqī jǐ?|Hôm nay thứ mấy?|r
+95|九|num|chín|他九点上班。|Tā jiǔ diǎn shàngbān.|Chín giờ anh ấy đi làm.|r
+96|觉得|v|cảm thấy; thấy rằng|我觉得汉语很有意思。|Wǒ juéde Hànyǔ hěn yǒu yìsi.|Tôi thấy tiếng Trung rất thú vị.|r
+97|开|v|mở; bật; lái|请开门。|Qǐng kāi mén.|Xin hãy mở cửa.|r
+98|开车|v|lái xe|他开车去公司。|Tā kāichē qù gōngsī.|Anh ấy lái xe đến công ty.|r
+99|看|v|xem; nhìn; đọc|我在看书。|Wǒ zài kàn shū.|Tôi đang đọc sách.|r
+100|看病|v|khám bệnh; đi khám|我明天去看病。|Wǒ míngtiān qù kànbìng.|Ngày mai tôi đi khám bệnh.|r
+101|看见|v|nhìn thấy|我看见他了。|Wǒ kànjiàn tā le.|Tôi nhìn thấy anh ấy rồi.|r
+102|可以|aux,adj|có thể; được phép|这里可以坐吗？|Zhèlǐ kěyǐ zuò ma?|Chỗ này có thể ngồi không?|r
+103|课|n|bài học; môn học; tiết học|我们八点上课。|Wǒmen bā diǎn shàngkè.|Tám giờ chúng tôi vào học.|r
+104|口|n,mw|miệng; (lượng từ) người trong nhà|他家有五口人。|Tā jiā yǒu wǔ kǒu rén.|Nhà anh ấy có năm người.|r|measure=口
+105|块|mw|đồng (tệ); miếng; cục|这本书二十块钱。|Zhè běn shū èrshí kuài qián.|Quyển sách này hai mươi tệ.|r|measure=块
+106|来|v|đến; tới; lại|你什么时候来？|Nǐ shénme shíhou lái?|Khi nào bạn đến?|r
+107|老师|n|giáo viên; thầy cô|我们的老师很好。|Wǒmen de lǎoshī hěn hǎo.|Giáo viên của chúng tôi rất tốt.|r
+108|了|part|(trợ từ hoàn thành, thay đổi trạng thái)|我吃了早饭。|Wǒ chī le zǎofàn.|Tôi đã ăn sáng rồi.|r
+109|冷|adj|lạnh|今天太冷了。|Jīntiān tài lěng le.|Hôm nay lạnh quá.|r
+110|里|n|trong; bên trong|书在包里。|Shū zài bāo lǐ.|Sách ở trong túi.|r
+111|两|num|hai (dùng trước lượng từ)|他买了两杯茶。|Tā mǎi le liǎng bēi chá.|Anh ấy đã mua hai tách trà.|r
+112|零|num|không (số 0)|现在是十点零五分。|Xiànzài shì shí diǎn líng wǔ fēn.|Bây giờ là mười giờ năm phút.|r
+113|六|num|sáu|我六点起床。|Wǒ liù diǎn qǐchuáng.|Sáu giờ tôi dậy.|r
+114|妈妈|n|mẹ|妈妈在家做饭。|Māma zài jiā zuòfàn.|Mẹ nấu cơm ở nhà.|r
+115|吗|part|(trợ từ nghi vấn)|你是学生吗？|Nǐ shì xuésheng ma?|Bạn là học sinh à?|r
+116|买|v|mua|我想买一本书。|Wǒ xiǎng mǎi yì běn shū.|Tôi muốn mua một quyển sách.|r
+117|卖|v|bán|这个店卖水果。|Zhège diàn mài shuǐguǒ.|Cửa hàng này bán hoa quả.|r
+118|忙|adj,v|bận|我今天很忙。|Wǒ jīntiān hěn máng.|Hôm nay tôi rất bận.|r
+119|猫|n|mèo|那只猫很可爱。|Nà zhī māo hěn kě'ài.|Con mèo kia rất dễ thương.|r
+120|没关系|phrase|không sao; không có gì|没关系，不用担心。|Méi guānxi, bú yòng dānxīn.|Không sao, đừng lo.|r
+121|没事|v|không sao; rảnh|你没事吧？|Nǐ méishì ba?|Bạn không sao chứ?|r
+122|没有|v,adv|không có; chưa|我没有姐姐。|Wǒ méiyǒu jiějie.|Tôi không có chị gái.|r
+123|妹妹|n|em gái|我妹妹很可爱。|Wǒ mèimei hěn kě'ài.|Em gái tôi rất dễ thương.|r
+124|们|part|(hậu tố chỉ số nhiều của người)|同学们好！|Tóngxuémen hǎo!|Chào các bạn học!|r
+125|米饭|n|cơm (gạo)|我每天吃米饭。|Wǒ měitiān chī mǐfàn.|Mỗi ngày tôi ăn cơm.|r
+126|面包|n|bánh mì|早上我吃面包。|Zǎoshang wǒ chī miànbāo.|Buổi sáng tôi ăn bánh mì.|r
+127|面条儿|n|mì sợi|我喜欢吃面条儿。|Wǒ xǐhuan chī miàntiáor.|Tôi thích ăn mì sợi.|r
+128|名字|n|tên|你叫什么名字？|Nǐ jiào shénme míngzi?|Bạn tên là gì?|r
+129|明年|n|sang năm; năm sau|明年我去中国。|Míngnián wǒ qù Zhōngguó.|Sang năm tôi đi Trung Quốc.|r
+130|明天|n|ngày mai|明天是星期六。|Míngtiān shì xīngqīliù.|Ngày mai là thứ Bảy.|r
+131|哪|pron|nào; đâu|你喜欢哪本书？|Nǐ xǐhuan nǎ běn shū?|Bạn thích quyển sách nào?|r
+132|哪个|pron|cái nào; người nào|你喜欢哪个？|Nǐ xǐhuan nǎge?|Bạn thích cái nào?|r
+133|哪里|pron|ở đâu|你家在哪里？|Nǐ jiā zài nǎlǐ?|Nhà bạn ở đâu?|r
+134|哪儿|pron|ở đâu|你去哪儿？|Nǐ qù nǎr?|Bạn đi đâu?|r
+135|哪些|pron|những cái nào|你想买哪些东西？|Nǐ xiǎng mǎi nǎxiē dōngxi?|Bạn muốn mua những thứ gì?|r
+136|那|pron,conj|đó; kia; vậy thì|那是我的书。|Nà shì wǒ de shū.|Đó là sách của tôi.|r
+137|那边|pron|bên kia|学校在那边。|Xuéxiào zài nàbiān.|Trường học ở bên kia.|r
+138|那个|pron|cái kia; người kia|那个人是我哥哥。|Nàge rén shì wǒ gēge.|Người kia là anh trai tôi.|r
+139|那里|pron|ở đó; chỗ đó|那里有一家饭店。|Nàlǐ yǒu yì jiā fàndiàn.|Ở đó có một nhà hàng.|r
+140|那儿|pron|ở đó|我在那儿等你。|Wǒ zài nàr děng nǐ.|Tôi đợi bạn ở đó.|r
+141|那些|pron|những cái đó|那些书都是我的。|Nàxiē shū dōu shì wǒ de.|Những quyển sách đó đều là của tôi.|r
+142|男|adj|nam; trai|他是男同学。|Tā shì nán tóngxué.|Anh ấy là bạn học nam.|r
+143|男朋友|n|bạn trai|她有男朋友了。|Tā yǒu nánpéngyou le.|Cô ấy có bạn trai rồi.|r
+144|呢|part|(trợ từ: còn... thì sao; đang)|我很好，你呢？|Wǒ hěn hǎo, nǐ ne?|Tôi khoẻ, còn bạn?|r
+145|能|aux|có thể; có khả năng|你能来吗？|Nǐ néng lái ma?|Bạn có thể đến không?|r
+146|你|pron|bạn; anh; chị (ngôi thứ hai)|你在做什么？|Nǐ zài zuò shénme?|Bạn đang làm gì?|r
+147|你好|phrase|xin chào|老师，你好！|Lǎoshī, nǐ hǎo!|Chào thầy cô ạ!|r
+148|你们|pron|các bạn|你们都是学生吗？|Nǐmen dōu shì xuésheng ma?|Các bạn đều là học sinh à?|r
+149|年|n,mw|năm|一年有十二个月。|Yì nián yǒu shí'èr gè yuè.|Một năm có mười hai tháng.|r
+150|您|pron|ngài; ông/bà (kính ngữ)|您好，请坐。|Nín hǎo, qǐng zuò.|Chào ngài, mời ngồi.|r
