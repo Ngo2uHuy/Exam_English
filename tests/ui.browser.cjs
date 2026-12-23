@@ -124,3 +124,54 @@ test('sign-in page fits both viewports',async()=>{
     finally{await context.close();}
   }
 });
+
+test('listening practice budget counts transcript words, not line objects',async()=>{
+  const attempt=await api.request('/practice','POST',{exam:'toeic',skill:'listening',section:'part3',mode:'drill'});
+  const words=attempt.item.audio_script.map(line=>line.text).join(' ').split(/\s+/).length;
+  const seconds=Math.max(60,Math.round(words*.4)+attempt.item.questions.length*15);
+  assert.ok(seconds>60,'part 3 scripts are long enough to exceed the 60s floor');
+  const {context,page}=await open();
+  try{
+    await page.evaluate(id=>{location.hash=`#/practice/${id}`;},attempt.attempt_id);
+    const clock=page.locator('.countdown').filter({hasText:'Định mức nghe'}).locator('.countdown-clock');
+    assert.equal(await clock.innerText(),`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`);
+  }finally{await context.close();}
+});
+
+test('mock review transcript has no empty speaker prefix on narrator and option lines',async()=>{
+  const mock=await api.request('/tests','POST',{exam:'toeic',skill:'listening',mode:'mini'});
+  await api.request(`/tests/${mock.attempt_id}/submit`,'POST',{answers:{}});
+  const {context,page}=await open();
+  try{
+    await page.evaluate(id=>{location.hash=`#/tests/${id}`;},mock.attempt_id);
+    await page.getByRole('heading',{name:/câu đúng$/}).waitFor();
+    // Closed <details> hide their body from innerText; read the text node under the summary.
+    const lines=(await page.locator('.test-item details').evaluateAll(list=>list.map(d=>[...d.childNodes].filter(n=>n.tagName!=='SUMMARY').map(n=>n.textContent).join('')))).flatMap(t=>t.split('\n')).filter(Boolean);
+    assert.ok(lines.some(l=>/^[A-D]\. /.test(l)),'part 1/2 option lines are read out');
+    assert.deepEqual(lines.filter(l=>l.startsWith(':')),[]);
+  }finally{await context.close();}
+});
+
+test('mini mock timer does not name one section while both are open',async()=>{
+  const mock=await api.request('/tests','POST',{exam:'toeic',skill:'general',mode:'mini'});
+  const {context,page}=await open();
+  try{
+    await page.evaluate(id=>{location.hash=`#/tests/${id}`;},mock.attempt_id);
+    await page.locator('.test-bar strong').waitFor();
+    await page.waitForFunction(()=>/^Còn \d\d:\d\d$/.test(document.querySelector('.test-bar strong').textContent));
+    const main=await page.locator('main').innerText();
+    assert.ok(main.includes('Thi thử ngắn')&&!main.includes('mock_mini'),'mode is shown in Vietnamese');
+  }finally{await context.close();await api.request(`/tests/${mock.attempt_id}/submit`,'POST',{answers:{}});}
+});
+
+test('IELTS feedback states the IELTS scale, not TOEIC Writing/Speaking',async()=>{
+  await api.request('/profile','PUT',{exam:'ielts',target:6.5,daily_minutes:45});
+  const {context,page}=await open();
+  try{
+    const task=(await api.request('/tasks?exam=ielts&skill=writing')).tasks[0];
+    const sub=await api.request('/submissions','POST',{task_id:task.id,text:'The chart shows that sales rose steadily over the period.',duration_sec:300});
+    await page.evaluate(id=>{location.hash=`#/submission/${id}`;},sub.id);
+    const hero=await page.locator('.hero').innerText();
+    assert.ok(hero.includes('band IELTS')&&!hero.includes('TOEIC'),hero);
+  }finally{await context.close();await api.request('/profile','PUT',{exam:'toeic',target:750,daily_minutes:45});}
+});

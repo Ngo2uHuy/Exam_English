@@ -35,7 +35,7 @@ async function open(state,{width = 1280,height = 900} = {}) {
     if (api === '/profile' && method === 'PUT') { state.profiles[body.exam] = {target:body.target,daily_minutes:body.daily_minutes}; state.active = body.exam; return json(state.row(body.exam)); }
     if (api === '/profiles') return json({active:state.active,profiles:Object.keys(state.profiles).map(state.row)});
     if (api === '/profile/active') { if (!state.profiles[body.exam]) return json({error:'Chưa có hồ sơ'},404); state.active = body.exam; return json({ok:true}); }
-    if (api === '/speech/status') return json({engine:'browser',langs:{en:true,zh:false}});
+    if (api === '/speech/status') return json({engine:'browser',langs:{en:true,zh:!!state.zhServer}});
     if (api === '/timer/today') return json({seconds:0});
     if (api === '/timer/heartbeat') return json({seconds:0});
     if (api === '/progress') return json({attempts:0,total:0,correct:0,history:[]});
@@ -153,6 +153,7 @@ test('zh.js: character counting, IME guard, pinyin tone marks, chunking, ruby, n
       out.count = [z.countChars('你好, world 世界!'),z.countChars('')];
       out.composing = [z.composing({isComposing:true}),z.composing({keyCode:229}),z.composing({key:'Enter',keyCode:13,isComposing:false})];
       out.tones = ['ma3','hao3','lv4','nu:e4','liu2','gui4','de5','zhong1'].map(z.toneMark);
+      out.upper = ['NI3','Ai4','LV4','Ou1'].map(z.toneMark);
       out.numbered = z.numberedToMarks('ni3 hao3 ma5');
       out.latin = [z.looksLatin('nihao'),z.looksLatin('你好'),z.looksLatin('你好abc')];
       out.chunks = z.chunks('你好。'.repeat(3) + '很'.repeat(230));
@@ -174,6 +175,7 @@ test('zh.js: character counting, IME guard, pinyin tone marks, chunking, ruby, n
     assert.deepEqual(result.count,[4,0]);
     assert.deepEqual(result.composing,[true,true,false]);
     assert.deepEqual(result.tones,['mǎ','hǎo','lǜ','nüè','liú','guì','de','zhōng']);
+    assert.deepEqual(result.upper,['NǏ','Ài','LǛ','Ōu'],'capitals keep their tone');
     assert.equal(result.numbered,'nǐ hǎo ma');
     assert.deepEqual(result.latin,[true,false,false]);
     assert.ok(result.chunks.length >= 3 && result.chunks.every(c => [...c].length <= 100),'chunks are at most 100 characters');
@@ -195,4 +197,17 @@ test('Chinese text is tagged lang=zh-CN', async () => {
     assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('#probe')).letterSpacing),'normal');
     assert.equal(await page.evaluate(() => document.querySelector('h1').lang),'');
   } finally { await context.close(); }
+});
+
+test('zh.canSpeak: the local server voice counts when the browser has no zh-CN voice', async () => {
+  for (const zhServer of [false,true]) {
+    const state = {...makeState({hsk:{...hsk}}),zhServer}, {context,page} = await open(state);
+    try {
+      const out = await page.evaluate(async () => {
+        Object.defineProperty(window,'speechSynthesis',{value:{getVoices:() => [{lang:'en-US',name:'English'}],cancel() {},addEventListener() {}},configurable:true});
+        return [await window.EnglishPathZh.ready(),await window.EnglishPathZh.canSpeak()];
+      });
+      assert.deepEqual(out,[false,zhServer]);
+    } finally { await context.close(); }
+  }
 });

@@ -113,12 +113,17 @@ test('kana page: hiragana/katakana tables and the three drill modes with feedbac
     await p.keyboard.press('1');
     await p.locator('.zh-drill h3').waitFor();
     await p.waitForFunction(() => /1 lượt/.test(document.querySelector('main').textContent));
-    // Type: romaji prompt, kana answer (romaji also accepted), composing Enter ignored.
+    // Type: romaji prompt, kana answer only (retyping the romaji prompt is refused, not graded), composing Enter ignored.
     await p.getByRole('button',{name:'Gõ kana từ romaji'}).click();
     const input = p.locator('.zh-drill input'); await input.waitFor();
     assert.equal(await input.getAttribute('lang'),'ja');
     const romaji = (await p.locator('.zh-drill h2').textContent()).trim();
     await input.fill(romaji);
+    await input.press('Enter');
+    await p.getByText('Chế độ này cần gõ kana').first().waitFor();
+    assert.equal(await p.locator('.zh-drill h3').count(),0,'romaji is not graded in type mode');
+    assert.equal(await p.locator('.zh-drill .zh-preview').textContent(),'','no romaji→kana preview gives the answer away');
+    await input.fill(await p.evaluate(r => EnglishPathJa.toKana(r),romaji));
     await input.evaluate(n => n.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',keyCode:229,bubbles:true,cancelable:true})));
     assert.equal(await p.locator('.zh-drill h3').count(),0,'Enter during composition does not submit');
     await input.press('Enter');

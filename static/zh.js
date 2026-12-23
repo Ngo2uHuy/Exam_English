@@ -16,13 +16,16 @@
   function toneMark(syllable) {
     const m = /^([a-zü]+?)([1-5])$/i.exec(syllable.replace(/u:/gi, 'v').replace(/ü/gi, 'v'));
     if (!m) return syllable;
-    const [, base, tone] = m, t = Number(tone);
-    if (t === 5) return base.replace(/v/g, 'ü');
-    let at = base.search(/[ae]/);
-    if (at < 0 && base.includes('ou')) at = base.indexOf('o');
-    if (at < 0) for (let i = base.length - 1; i >= 0; i--) if (/[aeiouv]/.test(base[i])) { at = i; break; }
-    if (at < 0) return base.replace(/v/g, 'ü');
-    return (base.slice(0, at) + TONE_MARKS[base[at]][t - 1] + base.slice(at + 1)).replace(/v/g, 'ü');
+    const [, base, tone] = m, t = Number(tone), umlaut = s => s.replace(/v/g, 'ü').replace(/V/g, 'Ü');
+    if (t === 5) return umlaut(base);
+    // Case-insensitive so "NI3" or "Ai4" keep their tone instead of silently losing it.
+    const low = base.toLowerCase();
+    let at = low.search(/[ae]/);
+    if (at < 0 && low.includes('ou')) at = low.indexOf('o');
+    if (at < 0) for (let i = low.length - 1; i >= 0; i--) if (/[aeiouv]/.test(low[i])) { at = i; break; }
+    if (at < 0) return umlaut(base);
+    const mark = TONE_MARKS[low[at]][t - 1];
+    return umlaut(base.slice(0, at) + (base[at] === low[at] ? mark : mark.toUpperCase()) + base.slice(at + 1));
   }
   const numberedToMarks = text => String(text || '').replace(/[a-züv:]+[1-5]/gi, toneMark);
 
@@ -152,5 +155,8 @@
     window.speechSynthesis.addEventListener?.('voiceschanged', done, {once: true}); setTimeout(done, 1000);
   });
 
-  window.EnglishPathZh = {LANG, composing, onEnter, countChars, hasHan, looksLatin, toneMark, numberedToMarks, ruby, setPinyin, markLang, watch, chunks, rateFor, voices, hasVoice, ready, speak, prefetch, stop};
+  // A browser zh-CN voice or the local server TTS: either one can play a one-time mock audio.
+  const canSpeak = async () => (await ready()) || await serverZh();
+
+  window.EnglishPathZh = {LANG, composing, onEnter, countChars, hasHan, looksLatin, toneMark, numberedToMarks, ruby, setPinyin, markLang, watch, chunks, rateFor, voices, hasVoice, ready, canSpeak, speak, prefetch, stop};
 })();

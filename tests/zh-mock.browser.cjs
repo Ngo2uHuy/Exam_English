@@ -142,3 +142,28 @@ test('HSKK mock: tasks in one speaking window, typed transcript without ASR, 0-1
     assert.ok(await noScroll(p));
   } finally { await s.close(); }
 });
+
+// A zh-CN voice that fails on every utterance: the one-time audio is claimed but cannot play.
+const brokenVoice = () => {
+  window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:() => [{lang:'zh-CN',name:'Xiaoxiao'}],speak(u) { setTimeout(() => u.onerror?.({error:'synthesis-failed'}),0); },cancel() {},addEventListener() {}}});
+};
+
+test('HSK1 mini: failed playback keeps the script hidden before submitting; the result gives no pass verdict', async () => {
+  const s = await open('h1',1280,brokenVoice), p = s.page;
+  p.on('dialog',d => d.accept());
+  try {
+    await goTests(p);
+    await p.getByLabel('Kỹ năng').selectOption('general'); await p.getByLabel('Chế độ').selectOption('mini');
+    await p.getByRole('button',{name:'Bắt đầu bài mới'}).click();
+    await p.locator('.test-bar strong').waitFor();
+    await p.locator(`.test-item[data-skill=listening]:not([hidden])`).first().getByRole('button',{name:'▶ Nghe một lượt'}).click();
+    await p.locator('#speech-status:not([hidden])').waitFor();
+    assert.match(await p.locator('#speech-status').innerText(),/Transcript chỉ hiện sau khi nộp/);
+    assert.equal(await p.locator('#speech-status .zh-transcript').count(),0,'no transcript before submitting');
+    await p.locator('.test-bar').getByRole('button',{name:'Nộp bài'}).click();
+    await p.locator('.zh-scorebar').waitFor();
+    assert.equal(await p.locator('.hero .zh-verdict').count(),0,'a mini mock shows no Đạt/Chưa đạt');
+    assert.match(await p.locator('.hero').innerText(),/Bài ngắn\/chẩn đoán không kết luận đạt hay không đạt/);
+  } finally { await s.close(); }
+});

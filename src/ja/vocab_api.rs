@@ -6,7 +6,10 @@ use axum::{
 use serde::Deserialize;
 use serde_json::{Value, json};
 
-use super::{kana, text::normalize_ja};
+use super::{
+    kana,
+    text::{normalize_ja, normalize_romaji},
+};
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -49,7 +52,7 @@ fn matches(w: &CourseWord, q: &str) -> bool {
     let needles: Vec<String> = if kana::all_kana(&nq) {
         vec![kana::to_hiragana(&nq)]
     } else {
-        kana::romaji_to_kana_all(&nq)
+        kana::romaji_to_kana_all(&normalize_romaji(q))
             .into_iter()
             .filter(|k| kana::all_kana(k))
             .collect()
@@ -77,6 +80,10 @@ pub async fn words(
     }
     if q.q.chars().count() > 100 {
         return Err(ApiError::bad_request("Từ khóa quá dài"));
+    }
+    // Only punctuation, symbols or emoji: nothing to search for, not "everything".
+    if !q.q.trim().is_empty() && !q.q.chars().any(char::is_alphanumeric) {
+        return Ok(Json(json!({"lang":"ja","total":0,"words":[]})));
     }
     let progress = crate::courses::learning_progress(&s.db.conn(), u)?;
     let found: Vec<_> = s

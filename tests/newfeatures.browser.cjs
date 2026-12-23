@@ -32,11 +32,11 @@ async function screenshot(page,name) {
 }
 async function checkSelfReview(page) { for (const box of await page.locator('form input[type=checkbox]').all()) await box.check(); }
 
-test('website library filters the forty resources and opens source links safely',async () => {
+test('website library filters the website resources and opens source links safely',async () => {
   const s=await session(),p=s.page;
   try {
     await openPage(p,'Tài liệu web');
-    await p.getByText('40 mục · 10 website',{exact:true}).waitFor();
+    await p.getByText('59 mục · 24 website',{exact:true}).waitFor();
     await p.getByLabel('Nguồn tài liệu',{exact:true}).selectOption('IELTS Liz');
     await p.getByLabel('Kỹ năng tài liệu',{exact:true}).selectOption('writing');
     await p.getByText('2 tài liệu phù hợp',{exact:true}).waitFor();

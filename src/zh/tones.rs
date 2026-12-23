@@ -21,6 +21,19 @@ fn digit(tone: u8) -> char {
     char::from(b'0' + if tone == 0 { 5 } else { tone })
 }
 
+/// Tone pair a two-syllable word is actually pronounced with (3-3, 一 and 不 sandhi), when it
+/// differs from the citation pair. The listening drill plays the spoken form, so it must accept it.
+pub(crate) fn spoken_combo(term: &str, combo: &str) -> Option<String> {
+    let first = term.chars().next()?;
+    let b = combo.as_bytes();
+    Some(match (first, b.first()?, b.get(1)?) {
+        (_, b'3', b'3') => "23".to_string(),
+        ('一', b'1', b'4') | ('不', b'4', b'4') => "24".to_string(),
+        ('一', b'1', &t @ b'1'..=b'3') => format!("4{}", char::from(t)),
+        _ => return None,
+    })
+}
+
 /// `ok|wrong_tone|wrong`; a missing tone counts as a wrong tone.
 pub(crate) fn feedback(g: &PinyinGrade) -> &'static str {
     match g {
@@ -301,6 +314,7 @@ pub async fn answer(
         .find(|c| c.word.id == input.word_id)
         .ok_or_else(ApiError::not_found)?;
     let z = target.word.zh.as_ref().ok_or_else(ApiError::not_found)?;
+    let spoken = spoken_combo(&target.word.term, &target.combo);
     let (correct, answered, feedback) = if input.mode == "listen" {
         let digits: String = input
             .answer
@@ -315,14 +329,13 @@ pub async fn answer(
         {
             return Err(ApiError::bad_request("Chọn 2 thanh, vd 43"));
         }
-        let ok = digits == target.combo;
+        let ok = digits == target.combo || spoken.as_deref() == Some(digits.as_str());
         (ok, digits, if ok { "ok" } else { "wrong_tone" })
     } else if crate::zh::text::has_han(&input.answer) {
-        let norm: String = crate::zh::text::fold_fullwidth(&input.answer)
-            .chars()
-            .filter(|c| !c.is_whitespace())
-            .collect();
-        let ok = norm == target.word.term || z.trad.as_deref() == Some(norm.as_str());
+        // ASR transcripts often end with 。 or ？; normalize_zh drops punctuation and folds traditional forms.
+        let norm = crate::zh::text::normalize_zh(&input.answer);
+        let ok = norm == crate::zh::text::normalize_zh(&target.word.term)
+            || z.trad.as_deref() == Some(norm.as_str());
         let heard = cands
             .iter()
             .find(|c| c.word.term == norm)
@@ -334,8 +347,11 @@ pub async fn answer(
         )
     } else {
         let g = grade_pinyin(&input.answer, &z.pinyin, Some(&target.word.term));
+        // Toneless input is logged as "?", not as a neutral-neutral confusion.
         let answered = match split_syllables(&input.answer) {
-            Some(syl) if syl.len() == 2 => syl.iter().map(|s| digit(s.tone)).collect(),
+            Some(syl) if syl.len() == 2 && syl.iter().any(|s| s.marked) => {
+                syl.iter().map(|s| digit(s.tone)).collect()
+            }
             _ => "?".to_string(),
         };
         (g == PinyinGrade::Correct, answered, feedback(&g))
@@ -346,7 +362,7 @@ pub async fn answer(
         params![u, target.word.id, target.combo, answered, input.mode, correct],
     )?;
     Ok(Json(json!({
-        "correct":correct,"feedback":feedback,"expected":target.combo,"answered":answered,
+        "correct":correct,"feedback":feedback,"expected":target.combo,"spoken":spoken,"answered":answered,
         "word":word_json(target.word),"stats":stats(&c,u)?
     })))
 }
@@ -388,6 +404,17 @@ mod tests {
         assert_eq!(combo_weight("32", None, 500), 5);
         assert_eq!(combo_weight("41", Some((10, 10)), 50), 2);
         assert_eq!(combo_weight("32", Some((10, 10)), 50), 1);
+    }
+
+    #[test]
+    fn spoken_pair_applies_sandhi() {
+        assert_eq!(spoken_combo("你好", "33").as_deref(), Some("23"));
+        assert_eq!(spoken_combo("一下", "14").as_deref(), Some("24"));
+        assert_eq!(spoken_combo("一起", "13").as_deref(), Some("43"));
+        assert_eq!(spoken_combo("不要", "44").as_deref(), Some("24"));
+        assert_eq!(spoken_combo("不同", "42"), None);
+        assert_eq!(spoken_combo("第一", "41"), None);
+        assert_eq!(spoken_combo("一些", "15").as_deref(), None);
     }
 
     #[test]

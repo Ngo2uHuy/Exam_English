@@ -93,6 +93,147 @@ async fn static_assets_revalidate_with_etag() {
     assert_eq!(stale.status(), StatusCode::OK);
 }
 
+/// The CSP has no `data:` image source, so a data-URI in the stylesheet is blocked (the select
+/// chevron vanished and every page logged a console error).
+#[tokio::test]
+async fn stylesheet_images_are_allowed_by_csp() {
+    let (_, app, _, _) = setup();
+    let page = app
+        .oneshot(Request::builder().uri("/").body(Body::empty()).unwrap())
+        .await
+        .unwrap();
+    let csp = page.headers()["content-security-policy"].to_str().unwrap();
+    let img = csp
+        .split(';')
+        .find_map(|d| d.trim().strip_prefix("img-src"))
+        .unwrap();
+    if !img.split_whitespace().any(|s| s == "data:") {
+        assert!(!include_str!("../static/style.css").contains("url(\"data:"));
+        assert!(!include_str!("../static/style.css").contains("url(data:"));
+    }
+}
+
+/// Recent practice in Reports comes from /api/progress: another language's newer attempts used to
+/// fill its 20 rows, so the active language showed none; totals mixed languages too.
+#[tokio::test]
+async fn progress_history_and_totals_follow_the_active_language() {
+    let (s, app, c1, c2) = setup();
+    {
+        let c = s.db.conn();
+        let add = |u: i64, exam: &str| {
+            c.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,started_at,finished_at,total,correct) VALUES(?1,'practice',?2,'reading','part5',datetime('now'),datetime('now'),4,3)", params![u, exam]).unwrap();
+        };
+        add(1, "toeic");
+        add(1, "foundation");
+        for _ in 0..25 {
+            add(1, "hsk");
+        }
+        add(2, "toeic");
+    }
+    let p = ok(req(&app, &c1, "GET", "/api/progress?exam=toeic", json!({})).await);
+    let exams: Vec<&str> = p["history"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|h| h["exam"].as_str().unwrap())
+        .collect();
+    assert_eq!(exams, ["foundation", "toeic"]);
+    assert_eq!(
+        (p["attempts"].as_i64(), p["total"].as_i64()),
+        (Some(2), Some(8))
+    );
+    // Reports shows the Vietnamese section name, not the code.
+    assert_eq!(p["history"][1]["section_vi"], "Part 5 – Hoàn thành câu");
+    let other = ok(req(&app, &c2, "GET", "/api/progress?exam=toeic", json!({})).await);
+    assert_eq!(other["attempts"], 1);
+    {
+        let c = s.db.conn();
+        crate::db::set_profile(&c, 2, "jlpt", 4.0, 45);
+        c.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,started_at,finished_at,total,correct) VALUES(2,'practice','jlpt','reading','v_yomi',datetime('now'),datetime('now'),4,3),(2,'practice','jlpt','reading','no_such',datetime('now'),datetime('now'),4,3)", []).unwrap();
+    }
+    let ja = ok(req(&app, &c2, "GET", "/api/progress?exam=jlpt", json!({})).await);
+    assert_eq!(ja["history"][0]["section_vi"], Value::Null);
+    assert_eq!(ja["history"][1]["section_vi"], "文字・語彙 – 漢字読み");
+}
+
+/// The dashboard's due-mistake count skips items of a running mock, like /api/errors does.
+#[tokio::test]
+async fn dashboard_due_errors_skip_items_locked_by_a_running_mock() {
+    let (s, app, c1, _) = setup();
+    {
+        let c = s.db.conn();
+        c.execute("INSERT INTO attempts(id,user_id,kind,exam,skill,section,items_json,finished_at,total,correct) VALUES(50,1,'practice','toeic','reading','part5','[]',datetime('now'),2,0)", []).unwrap();
+        for item in ["locked-item", "free-item"] {
+            c.execute("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(50,1,?1,'q1','toeic','part5','grammar',1,'A',0)", [item]).unwrap();
+            c.execute("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(1,?1,'q1','A','2000-01-01')", [item]).unwrap();
+        }
+    }
+    let count = |path: &'static str| {
+        let app = app.clone();
+        let c1 = c1.clone();
+        async move { ok(req(&app, &c1, "GET", path, json!({})).await) }
+    };
+    assert_eq!(count("/api/dashboard?exam=toeic").await["errors_due"], 2);
+    s.db.conn().execute("INSERT INTO attempts(user_id,kind,exam,skill,items_json,tasks_json,deadline) VALUES(1,'mock_mini','toeic','general','[\"locked-item\"]','[]',unixepoch('now')+600)", []).unwrap();
+    assert_eq!(count("/api/dashboard?exam=toeic").await["errors_due"], 1);
+    assert_eq!(count("/api/progress?exam=toeic").await["errors_due"], 1);
+    let listed = count("/api/errors?exam=toeic").await;
+    assert_eq!(listed["errors"].as_array().unwrap().len(), 1);
+    // Still an index probe per mistake (migration 018 work), not a scan of answers.
+    let plan: Vec<String> = {
+        let c = s.db.conn();
+        let mut st = c.prepare("EXPLAIN QUERY PLAN SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id NOT IN (SELECT value FROM json_each(?5)) AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?3,?4))").unwrap();
+        st.query_map(params![1, "2099-01-01", "toeic", "foundation", "[]"], |r| {
+            r.get::<_, String>(3)
+        })
+        .unwrap()
+        .collect::<Result<_, _>>()
+        .unwrap()
+    };
+    let indexed = plan
+        .iter()
+        .any(|p| p.contains("USING INDEX idx_answers_user"));
+    assert!(indexed, "{plan:?}");
+    assert!(!plan.iter().any(|p| p.starts_with("SCAN a")), "{plan:?}");
+}
+
+/// A replayed flashcard review whose first response was lost is marked `applied`, so the offline
+/// queue can drop it quietly; a card that is merely not due is a plain conflict.
+#[tokio::test]
+async fn srs_review_replay_is_flagged_as_already_applied() {
+    let (_, app, c1, _) = setup();
+    ok(req(&app,&c1,"POST","/api/srs",json!({"word":"take a measured approach","meaning_vi":"tiếp cận thận trọng","exam":"toeic","context":"We take a measured approach."})).await);
+    let cards = ok(req(&app, &c1, "GET", "/api/srs?exam=toeic", json!({})).await);
+    let card = &cards["cards"][0];
+    let review = json!({"word":card["word"],"direction":card["direction"],"quality":5,"version":card["version"]});
+    ok(req(&app, &c1, "POST", "/api/srs/review", review.clone()).await);
+    let (status, body) = req(&app, &c1, "POST", "/api/srs/review", review).await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    assert_eq!(body["applied"], true);
+    let fresh = json!({"word":card["word"],"direction":card["direction"],"quality":5,"version":card["version"].as_i64().unwrap() + 1});
+    let (status, body) = req(&app, &c1, "POST", "/api/srs/review", fresh).await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    assert_eq!(body["applied"], Value::Null);
+}
+
+#[tokio::test]
+async fn exam_errors_list_jlpt() {
+    let (_, app, c1, _) = setup();
+    let (status, body) = req(&app, &c1, "GET", "/api/dashboard?exam=xx", json!({})).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(body["error"].as_str().unwrap().contains("jlpt"), "{body}");
+    let (status, body) = req(
+        &app,
+        &c1,
+        "PUT",
+        "/api/profile",
+        json!({"exam":"jlpt","target":4,"daily_minutes":5}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(body["error"].as_str().unwrap().contains("JLPT"), "{body}");
+}
+
 #[tokio::test]
 async fn study_time_custom_srs_and_required_evidence() {
     let (s, app, c1, c2) = setup();
@@ -950,4 +1091,294 @@ async fn jlpt_profile_stays_out_of_english_and_chinese_branches() {
     let (status, _) = req(&app, &a, "POST", "/api/speech/warm", json!({"lang":"ja"})).await;
     assert_eq!(status, StatusCode::NO_CONTENT);
     assert!(started.elapsed() < std::time::Duration::from_secs(1));
+}
+
+/// Romaji answers to Japanese cards: `n'` separates ん from a vowel/y (ten'in, hon'yaku) and `-`
+/// is the long-vowel mark (kare-), as the preview under the input shows. Normalising answers
+/// dropped the apostrophe (ten'in read as てにん) and turned `-` into ー before the romaji check.
+#[tokio::test]
+async fn japanese_romaji_keeps_n_apostrophe_and_long_vowel_dash() {
+    let (s, app, a, _) = setup();
+    crate::db::set_profile(&s.db.conn(), 1, "jlpt", 4.0, 30);
+    let answer = async |lesson: &str, word: &str, kind: &str, given: &str| -> bool {
+        let id = ok(req(
+            &app,
+            &a,
+            "POST",
+            "/api/course-sessions",
+            json!({"mode":"learn","lesson_id":lesson}),
+        )
+        .await)["id"]
+            .as_i64()
+            .unwrap();
+        let turn = ok(req(
+            &app,
+            &a,
+            "GET",
+            &format!("/api/course-sessions/{id}"),
+            Value::Null,
+        )
+        .await)["turn"]
+            .clone();
+        {
+            let c = s.db.conn();
+            let raw: String = c
+                .query_row(
+                    "SELECT state_json FROM course_sessions WHERE id=?1",
+                    [id],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            let mut st: Value = serde_json::from_str(&raw).unwrap();
+            st["question"]["word_id"] = json!(word);
+            st["question"]["kind"] = json!(kind);
+            st["question"]["options"] = json!([]);
+            c.execute(
+                "UPDATE course_sessions SET state_json=?1 WHERE id=?2",
+                params![st.to_string(), id],
+            )
+            .unwrap();
+        }
+        let r = ok(req(
+            &app,
+            &a,
+            "POST",
+            &format!("/api/course-sessions/{id}/answer"),
+            json!({"turn":turn,"answer":given}),
+        )
+        .await);
+        r["correct"].as_bool().unwrap()
+    };
+    for (lesson, word, kind, given, want) in [
+        ("jlpt-n4-l16", "ja:店員:てんいん", "reading", "ten'in", true),
+        (
+            "jlpt-n4-l16",
+            "ja:翻訳:ほんやく",
+            "reading",
+            "hon'yaku",
+            true,
+        ),
+        ("jlpt-n4-l16", "ja:店員:てんいん", "reading", "tenin", false),
+        ("jlpt-n4-l16", "ja:店員:てんいん", "vi2ja", "ten'in", true),
+        ("jlpt-n5-l12", "ja:カレー:カレー", "vi2ja", "kare-", true),
+        ("jlpt-n5-l12", "ja:カレー:カレー", "vi2ja", "karee", true),
+        // Hepburn spells づ as zu: tsuzuku is 続く, though the kana slip つずく stays wrong.
+        ("jlpt-n4-l28", "ja:続く:つづく", "reading", "tsuzuku", true),
+        ("jlpt-n4-l28", "ja:続く:つづく", "reading", "つずく", false),
+        (
+            "jlpt-n4-l22",
+            "ja:片付ける:かたづける",
+            "vi2ja",
+            "katazukeru",
+            true,
+        ),
+        ("jlpt-n5-l12", "ja:カレー:カレー", "vi2ja", "kare", false),
+    ] {
+        assert_eq!(
+            answer(lesson, word, kind, given).await,
+            want,
+            "{kind} {given}"
+        );
+    }
+    let found = ok(req(&app, &a, "GET", "/api/ja/words?q=ten%27in", Value::Null).await);
+    assert!(
+        found["words"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|w| w["term"] == "店員"),
+        "{found}"
+    );
+    // Dictation homophone hint names a real word (会う), not the cut-off 会いまし.
+    let d = ok(req(
+        &app,
+        &a,
+        "POST",
+        "/api/dictation",
+        json!({"item_id":"jlpt-n5-c-l-kadai-07","line_index":0,"text":"あした駅で合いましょう"}),
+    )
+    .await);
+    let hint = d["hint_vi"].as_str().unwrap();
+    assert!(
+        hint.contains("cần viết 会う") && hint.ends_with("không phải 合う"),
+        "{hint}"
+    );
+    // Kana drill: ぢ sounds like じ and its romaji prompt is "ji".
+    for (item, given) in [("ぢ", "ji"), ("ぢ", "じ"), ("づ", "zu"), ("ヅ", "ず")] {
+        let r = ok(req(
+            &app,
+            &a,
+            "POST",
+            "/api/ja/kana/answer",
+            json!({"item":item,"mode":"listen","answer":given}),
+        )
+        .await);
+        assert_eq!(r["correct"], true, "{item} {given}");
+    }
+}
+
+/// JLPT mini/diagnostic used to drop every block whose items hold a whole mondai (N4 文字・語彙
+/// and 文法・読解 entirely), so an N4 diagnostic estimated listening only.
+#[tokio::test]
+async fn jlpt_short_mocks_cover_every_block_and_estimate_both_skills() {
+    let (s, app, a, b) = setup();
+    for (user, cookie, level) in [(1, &a, 5.0), (2, &b, 4.0)] {
+        crate::db::set_profile(&s.db.conn(), user, "jlpt", level, 30);
+        for mode in ["mini", "diagnostic"] {
+            let t = ok(req(
+                &app,
+                cookie,
+                "POST",
+                "/api/tests",
+                json!({"exam":"jlpt","mode":mode,"skill":"general"}),
+            )
+            .await);
+            let mut per_block: std::collections::HashMap<String, u64> = Default::default();
+            for p in t["paper"]["parts"].as_array().unwrap() {
+                *per_block
+                    .entry(p["block"].as_str().unwrap().into())
+                    .or_default() += p["count"].as_u64().unwrap();
+            }
+            for block in ["moji_goi", "bunpo_dokkai", "choukai"] {
+                assert!(
+                    per_block.get(block).is_some_and(|n| *n >= 1),
+                    "N{level} {mode} {per_block:?}"
+                );
+            }
+            // Short, not a full paper (N4 full: 85 questions, N5: 67).
+            let total: u64 = per_block.values().sum();
+            assert!(
+                total <= if mode == "mini" { 40 } else { 25 },
+                "N{level} {mode} {total}"
+            );
+            let id = t["attempt_id"].as_i64().unwrap();
+            let r = ok(req(
+                &app,
+                cookie,
+                "POST",
+                &format!("/api/tests/{id}/submit"),
+                json!({"answers":{}}),
+            )
+            .await);
+            assert!(
+                r["scores"]["reading"].is_object() && r["scores"]["listening"].is_object(),
+                "{}",
+                r["scores"]
+            );
+            assert!(
+                r["score"]["missing"].as_array().unwrap().is_empty(),
+                "{}",
+                r["score"]
+            );
+        }
+        let (listening, reading): (Option<f64>, Option<f64>) = s
+            .db
+            .conn()
+            .query_row(
+                "SELECT est_listening,est_reading FROM exam_profiles WHERE user_id=?1 AND exam='jlpt'",
+                [user],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap();
+        assert!(listening.is_some() && reading.is_some(), "N{level}");
+    }
+    // Segmenting a whole text is capped at 200 characters; a tap position still reads a long text.
+    let url = |n: usize, at: &str| format!("/api/ja/lookup?q={}{at}", "%E3%81%82".repeat(n));
+    assert_eq!(
+        req(&app, &a, "GET", &url(201, ""), Value::Null).await.0,
+        StatusCode::BAD_REQUEST
+    );
+    ok(req(&app, &a, "GET", &url(200, ""), Value::Null).await);
+    ok(req(&app, &a, "GET", &url(201, "&at=200"), Value::Null).await);
+    // A query without any letter, kana or kanji finds nothing instead of the whole list.
+    for q in ["%3F%21", "%F0%9F%98%80", "-", "%E3%80%82"] {
+        let r = ok(req(
+            &app,
+            &a,
+            "GET",
+            &format!("/api/ja/words?q={q}"),
+            Value::Null,
+        )
+        .await);
+        assert_eq!(r["total"], 0, "{q}");
+    }
+    assert!(
+        ok(req(&app, &a, "GET", "/api/ja/words?q=", Value::Null).await)["total"]
+            .as_u64()
+            .unwrap()
+            > 1000
+    );
+}
+
+#[tokio::test]
+async fn ielts_short_mocks_take_one_part_per_skill_and_mock_notes_fit_the_exam() {
+    let (state, app, a, _) = setup();
+    crate::db::set_profile(&state.db.conn(), 1, "ielts", 6.5, 45);
+    for (skill, mode) in [
+        ("listening", "mini"),
+        ("reading", "diagnostic"),
+        ("general", "mini"),
+    ] {
+        let test = ok(req(
+            &app,
+            &a,
+            "POST",
+            "/api/tests",
+            json!({"exam":"ielts","skill":skill,"mode":mode}),
+        )
+        .await);
+        let items = test["items"].as_array().unwrap();
+        // Each IELTS item is a whole section/passage; the 40-question paper does not fit 20–40 minutes.
+        assert_eq!(
+            items.len(),
+            if skill == "general" { 2 } else { 1 },
+            "{skill} {mode}"
+        );
+        let questions: usize = items
+            .iter()
+            .map(|i| i["questions"].as_array().unwrap().len())
+            .sum();
+        assert!(
+            questions < 40 * items.len(),
+            "{skill} {mode}: {questions} questions"
+        );
+        let id = test["attempt_id"].as_i64().unwrap();
+        let result = ok(req(
+            &app,
+            &a,
+            "POST",
+            &format!("/api/tests/{id}/submit"),
+            json!({"answers":{}}),
+        )
+        .await);
+        let note = result["score"]["note_vi"].as_str().unwrap();
+        assert!(
+            !note.contains("bài luyện ngắn") && note.contains("IELTS"),
+            "{note}"
+        );
+    }
+    crate::db::set_profile(&state.db.conn(), 1, "toeic", 750.0, 45);
+    let test = ok(req(
+        &app,
+        &a,
+        "POST",
+        "/api/tests",
+        json!({"exam":"toeic","skill":"general","mode":"mini"}),
+    )
+    .await);
+    let id = test["attempt_id"].as_i64().unwrap();
+    let result = ok(req(
+        &app,
+        &a,
+        "POST",
+        &format!("/api/tests/{id}/submit"),
+        json!({"answers":{}}),
+    )
+    .await);
+    assert!(
+        !result["score"]["note_vi"]
+            .as_str()
+            .unwrap()
+            .contains("IELTS")
+    );
 }

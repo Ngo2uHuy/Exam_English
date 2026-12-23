@@ -292,7 +292,14 @@ impl Deinflected {
 
 /// Dictionary forms that conjugate to `surface`. Guesses are not checked against a lexicon;
 /// the caller keeps the ones whose base (and `pos`, via `class_from_pos`) exists.
+#[cfg(test)]
 pub fn deinflect(surface: &str) -> Vec<Deinflected> {
+    deinflect_if(surface, |_| true)
+}
+
+/// `deinflect` trying only bases that `known` accepts: looking up a long text calls this for every
+/// substring, and conjugating every guess of every one of them took seconds.
+pub fn deinflect_if(surface: &str, known: impl Fn(&str) -> bool) -> Vec<Deinflected> {
     let chars: Vec<char> = surface.chars().collect();
     let mut out: Vec<Deinflected> = Vec::new();
     for cut in (0..chars.len()).rev().take(8) {
@@ -319,6 +326,9 @@ pub fn deinflect(surface: &str) -> Vec<Deinflected> {
             ));
         }
         for (base, class) in bases {
+            if !known(&base) {
+                continue;
+            }
             for form in ALL_FORMS {
                 if conjugate(&base, class, form).as_deref() == Some(surface) && base != surface {
                     let d = Deinflected {
@@ -413,6 +423,8 @@ mod tests {
         assert_eq!(c("静か", AdjNa, Te), "静かで");
         assert_eq!(c("静か", AdjNa, Adverb), "静かに");
         assert_eq!(conjugate("高い", AdjI, Masu), None);
+        // 連体詞 (大きな, この) never conjugate, so lookup never deinflects to them.
+        assert_eq!(class_from_pos(&["adj-pn".to_string()]), None);
     }
 
     fn has(s: &str, base: &str, class: Class, form: Form) -> bool {

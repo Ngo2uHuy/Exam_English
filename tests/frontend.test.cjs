@@ -126,3 +126,17 @@ test('transcript reveals nothing before grading and accepts alternative correct 
   assert.ok(annotate(item,{feedback:[{id:'q',answer:'A / B'}]},lines).every(a=>a.evidence.length===1&&!a.distractors.length));
   assert.ok(annotate(item,{feedback:[{id:'q',answer:'unknown'}]},lines).every(a=>!a.evidence.length&&!a.distractors.length));
 });
+
+test('a queued flashcard review the server already applied is dropped without an error',async () => {
+  const ctx = app(), errors = [];
+  ctx.showError = error => errors.push(error.message);
+  const reply = body => async () => ({ok:false,status:409,headers:{get:() => 'application/json'},json:async () => body});
+  const item = {kind:'srs_review',path:'/srs/review',body:{word:'w',direction:'en_vi',version:1,quality:4},label:'Thẻ ôn tập'};
+  ctx.fetch = reply({error:'Thẻ đã được ôn; tải lại danh sách',applied:true});
+  assert.equal(await ctx.runQueued(item),'sent');
+  assert.deepEqual(errors,[]);
+  // Any other conflict still reaches the learner.
+  ctx.fetch = reply({error:'Thẻ đã được ôn hoặc chưa đến hạn; tải lại danh sách'});
+  assert.equal(await ctx.runQueued(item),'skip');
+  assert.equal(errors.length,1);
+});

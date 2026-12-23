@@ -318,7 +318,20 @@ pub async fn answer(
     if !FOCUS.iter().any(|f| items(f).iter().any(|p| p.0 == item)) {
         return Err(ApiError::not_found());
     }
-    let g = grade_reading(&input.answer, &item);
+    // Type mode prompts in romaji: retyping the prompt must not count, so only kana is graded
+    // (and nothing is logged, so the kana gate keeps measuring kana).
+    if input.mode == "type" && !kana::all_kana(&super::text::normalize_ja(&input.answer)) {
+        return Err(ApiError::bad_request(
+            "Chế độ này cần gõ kana: bật bộ gõ tiếng Nhật (IME) rồi gõ lại.",
+        ));
+    }
+    let mut g = grade_reading(&input.answer, &item);
+    // ぢ/づ sound like じ/ず and their romaji prompt is ji/zu: neither by ear nor from the prompt
+    // can a learner tell them apart, so the same-sound kana counts.
+    let same_sound = item.replace('ぢ', "じ").replace('づ', "ず");
+    if same_sound != item && grade_reading(&input.answer, &same_sound).is_correct() {
+        g = ReadingGrade::Correct;
+    }
     let given = kana::to_hiragana(&super::text::normalize_ja(&input.answer));
     let feedback = match g {
         ReadingGrade::Correct => "ok",

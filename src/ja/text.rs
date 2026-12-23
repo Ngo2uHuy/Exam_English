@@ -53,6 +53,15 @@ pub fn normalize_ja(s: &str) -> String {
         .collect()
 }
 
+/// `normalize_ja` for romaji input: keeps `'`, which separates ん from a following vowel or y
+/// (ten'in, hon'ya) and would otherwise be dropped as punctuation.
+pub fn normalize_romaji(s: &str) -> String {
+    s.split(['\'', '’', '＇'])
+        .map(normalize_ja)
+        .collect::<Vec<_>>()
+        .join("'")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

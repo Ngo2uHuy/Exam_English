@@ -52,6 +52,8 @@ fn matches(w: &CourseWord, q: &str) -> bool {
         || z.trad.as_ref().is_some_and(|t| t.contains(&compact))
         || py.contains(&compact)
         || fold_search(&py).contains(&fold_search(&compact))
+        // ü typed as v or u: ("lv", "nu:") folds to u like the stored lǜ/nǚ.
+        || fold_search(&py).contains(&fold_search(&compact.replace("u:", "u").replace('v', "u")))
         || (compact.chars().any(|c| c.is_ascii_digit())
             && numbered.contains(&compact.replace("u:", "v")))
         || z.hanviet

@@ -1013,13 +1013,8 @@ fn question_view(lib: &Library, q: &Question, w: &CourseWord, l: &Learner) -> Va
 }
 /// Chinese answers ignore spacing and full-width forms; traditional is accepted for the term.
 fn zh_term_eq(w: &CourseWord, given: &str) -> bool {
-    let norm = |s: &str| -> String {
-        crate::zh::text::fold_fullwidth(s)
-            .chars()
-            .filter(|c| !c.is_whitespace())
-            .flat_map(char::to_lowercase)
-            .collect()
-    };
+    // Terms are all Han; an IME's trailing 。/！ must not turn a right answer wrong.
+    let norm = crate::zh::text::normalize_zh;
     let g = norm(given);
     g == norm(&w.term)
         || w.zh
@@ -1042,8 +1037,9 @@ fn ja_term_eq(w: &CourseWord, given: &str) -> bool {
         || j.alt.iter().any(|a| g == normalize_ja(a))
         || (!j.kana.is_empty()
             && (kana::to_hiragana(&g) == kana::to_hiragana(&normalize_ja(&j.kana))
-                || (g.chars().all(|c| c.is_ascii_alphabetic() || c == '-')
-                    && grade_reading(&g, &j.kana).is_correct())))
+                // Romaji: `g` has `-` as ー and lost the n' apostrophe, so grade the raw answer.
+                || (g.chars().all(|c| c.is_ascii_alphabetic() || c == 'ー')
+                    && grade_reading(given, &j.kana).is_correct())))
 }
 /// (correct, feedback) for one answer; feedback only distinguishes pinyin tone slips.
 fn grade(lib: &Library, kind: &str, w: &CourseWord, given: &str) -> (bool, Option<&'static str>) {
@@ -1284,6 +1280,18 @@ mod tests {
         assert!(en_cloze(&en_word("book", "")).is_none());
         let phrase = en_word("break someone's heart", "Don't break someone's heart, Tom.");
         assert_eq!(en_cloze(&phrase).unwrap().0, "Don't _____, Tom.");
+    }
+
+    #[test]
+    fn chinese_typed_terms_ignore_ime_punctuation_and_width() {
+        let (lib, _) =
+            Library::load(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("content"));
+        let w = lib.course_word("zh:你好:ni3hao3").expect("你好");
+        for given in ["你好", " 你 好 ", "你好。", "你好！"] {
+            assert_eq!(grade(&lib, "vi2zh", w, given), (true, None), "{given}");
+        }
+        assert_eq!(grade(&lib, "vi2zh", w, "。"), (false, None));
+        assert_eq!(grade(&lib, "vi2zh", w, "你"), (false, None));
     }
 
     #[test]

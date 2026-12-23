@@ -17,6 +17,8 @@
     try { return preferences(JSON.parse(storage?.getItem(`english-path.experience.${userId}`) || 'null')); }
     catch { return {...defaults}; }
   }
+  // Learner's calendar day; toISOString() would switch days at UTC midnight (07:00 in Vietnam).
+  const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 
   // Brown noise = integrated white noise with a leak. The head is crossfaded with `fade` extra samples so the loop point has no click.
   function brownNoise(length,fade = 0,random = Math.random) {
@@ -430,7 +432,7 @@
     // Daily milestones (streak, minutes goal) repeat each day; `once` ones (first completion) are kept forever.
     function milestone(id,message,{daily=true,big=false}={}) {
       if(exam||disposed||seen.has(`m:${id}`))return false;
-      const today=new Date().toISOString().slice(0,10);
+      const today=localDay();
       const fresh=storeRewards(data=>{const keyName=daily?`${id}@${today}`:id;if(data[keyName])return false;data[keyName]=1;return true;});
       if(!fresh)return false;
       seen.add(`m:${id}`);toast(message);if(big){burst(32);mascot.send('complete');}
@@ -494,5 +496,5 @@
     }
     return {mount,mountSettings,hold,feedback,animate,countUp,milestone,tick,beginNavigation,setState,dispose,setExam(value){exam=!!value;sound.setBlocked('exam',exam);if(exam)clearEffects();refresh();},state:()=>({...sound.state(),preferences:{...prefs},reducedMotion:reduced(),mascot:mascot.state(),combo,confettiPieces:confetti?.childElementCount||0,toast:toastNode?toastText:''})};
   }
-  return {defaults,preferences,readPreferences,brownNoise,createSound,createMascot,create};
+  return {defaults,preferences,readPreferences,localDay,brownNoise,createSound,createMascot,create};
 });

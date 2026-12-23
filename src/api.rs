@@ -404,7 +404,7 @@ async fn exam_scope(State(state): State<AppState>, request: Request, next: Next)
         return next.run(request).await;
     };
     let Some(wanted) = Exam::parse(&wanted) else {
-        return ApiError::bad_request("exam phải là toeic, ielts hoặc hsk").into_response();
+        return ApiError::bad_request("exam phải là toeic, ielts, hsk hoặc jlpt").into_response();
     };
     let (mut parts, body) = request.into_parts();
     // Unauthenticated requests fall through so the handler answers 401 as usual.
@@ -617,7 +617,7 @@ async fn profile_put(
     }
     if !valid_target || !(15..=240).contains(&input.daily_minutes) {
         return Err(ApiError::bad_request(
-            "Mục tiêu: TOEIC 450–990 (bước 5), IELTS 5.0–8.5 (bước 0.5), HSK cấp 1–9; thời gian 15–240 phút/ngày",
+            "Mục tiêu: TOEIC 450–990 (bước 5), IELTS 5.0–8.5 (bước 0.5), HSK cấp 1–9, JLPT N1–N5; thời gian 15–240 phút/ngày",
         ));
     }
     if let Some(date) = &input.exam_date {
@@ -1082,17 +1082,27 @@ async fn progress(
     CurrentUser(user_id): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
     let conn = state.db.conn();
-    let (attempts,total,correct): (i64,i64,i64) = conn.query_row("SELECT COUNT(*),COALESCE(SUM(total),0),COALESCE(SUM(correct),0) FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL",[user_id],|r| Ok((r.get(0)?,r.get(1)?,r.get(2)?)))?;
-    let mut stmt = conn.prepare("SELECT id,exam,skill,section,total,correct,finished_at FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 20")?;
-    let history = stmt.query_map([user_id],|r| Ok(json!({"id":r.get::<_,i64>(0)?,"exam":r.get::<_,String>(1)?,"skill":r.get::<_,String>(2)?,"section":r.get::<_,String>(3)?,"total":r.get::<_,i64>(4)?,"correct":r.get::<_,i64>(5)?,"finished_at":r.get::<_,String>(6)?})))?.collect::<Result<Vec<_>,_>>()?;
+    // Scoped like the rest of this ?exam= endpoint: other languages' attempts must not crowd the
+    // active language out of the 20 most recent.
     let [exam, foundation] = exam_codes(&conn, user_id)?;
-    // +exam keeps SQLite probing idx_answers_user(user_id,item_id) per mistake instead of reading
-    // every answer of the exam (tests/perf.bench.cjs, long history).
-    let due: i64 = conn.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?3,?4))",
-        params![user_id, db::today(), exam, foundation],
-        |r| r.get(0),
-    )?;
+    let (attempts,total,correct): (i64,i64,i64) = conn.query_row("SELECT COUNT(*),COALESCE(SUM(total),0),COALESCE(SUM(correct),0) FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL AND exam IN (?2,?3)",params![user_id,exam,foundation],|r| Ok((r.get(0)?,r.get(1)?,r.get(2)?)))?;
+    let mut stmt = conn.prepare("SELECT id,exam,skill,section,total,correct,finished_at FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL AND exam IN (?2,?3) ORDER BY id DESC LIMIT 20")?;
+    let mut history = stmt.query_map(params![user_id,exam,foundation],|r| Ok(json!({"id":r.get::<_,i64>(0)?,"exam":r.get::<_,String>(1)?,"skill":r.get::<_,String>(2)?,"section":r.get::<_,String>(3)?,"total":r.get::<_,i64>(4)?,"correct":r.get::<_,i64>(5)?,"finished_at":r.get::<_,String>(6)?})))?.collect::<Result<Vec<_>,_>>()?;
+    // Vietnamese section name: the active exam's first, else another exam of its language
+    // (foundation practice); unknown codes get none and the page shows the code.
+    if let Some(active) = active_exam(&conn, user_id)? {
+        for h in &mut history {
+            let code = h["section"].as_str().unwrap_or_default();
+            let name = content::SECTIONS
+                .iter()
+                .filter(|s| s.code == code)
+                .min_by_key(|s| (s.exam != active, s.exam.lang() != active.lang()))
+                .filter(|s| s.exam.lang() == active.lang())
+                .map(|s| s.name_vi);
+            h["section_vi"] = json!(name);
+        }
+    }
+    let due = crate::learning::errors_due(&conn, user_id)?;
     Ok(Json(
         json!({"attempts":attempts,"total":total,"correct":correct,"errors_due":due,"history":history}),
     ))

@@ -1,5 +1,5 @@
 //! Reading grading (JAPANESE_PLAN.md §3.2): kana or romaji answers against an expected kana reading.
-use super::{kana, text::normalize_ja};
+use super::{kana, text::normalize_romaji};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum NearKind {
@@ -146,11 +146,12 @@ pub fn compare_kana(given: &str, expected: &str) -> ReadingGrade {
 /// Grades a typed reading (kana of either script, or romaji in Hepburn/kunrei/wāpuro).
 /// `expected` is the dictionary kana. A macron romaji is tried as both おう and おお.
 pub fn grade_reading(given: &str, expected: &str) -> ReadingGrade {
-    let g = normalize_ja(given);
+    let g = normalize_romaji(given);
     if g.is_empty() {
         return ReadingGrade::Wrong;
     }
-    let candidates = if kana::all_kana(&g) {
+    let romaji = !kana::all_kana(&g);
+    let candidates = if !romaji {
         vec![g]
     } else {
         kana::romaji_to_kana_all(&g)
@@ -165,7 +166,13 @@ pub fn grade_reading(given: &str, expected: &str) -> ReadingGrade {
     };
     candidates
         .iter()
-        .map(|c| compare_kana(c, expected))
+        .map(|c| match compare_kana(c, expected) {
+            // Hepburn writes ぢ/づ as ji/zu (続く tsuzuku), so romaji cannot tell them from じ/ず.
+            ReadingGrade::Near { .. } if romaji && fold_zu(c) == fold_zu(expected) => {
+                ReadingGrade::Correct
+            }
+            r => r,
+        })
         .min_by_key(rank)
         .unwrap_or(ReadingGrade::Wrong)
 }

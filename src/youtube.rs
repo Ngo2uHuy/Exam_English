@@ -6,12 +6,9 @@ use crate::{
     learning::{tokens, word_diff},
     topics::fold_search,
 };
-use anthropic::{
-    Client,
-    types::beta::messages::{
-        BetaCacheControlEphemeral, BetaEffortLevel, BetaFallbacksParam, BetaMessageParam,
-        BetaOutputConfig, BetaTextBlockParam, MessageCreateParams,
-    },
+use anthropic::types::beta::messages::{
+    BetaCacheControlEphemeral, BetaEffortLevel, BetaFallbacksParam, BetaMessageParam,
+    BetaOutputConfig, BetaTextBlockParam, MessageCreateParams,
 };
 use axum::{
     Json, Router,
@@ -1567,12 +1564,7 @@ async fn grade_attempt(
     let line = lines
         .get(line_index as usize)
         .ok_or_else(ApiError::not_found)?;
-    let client = Client::from_env().map_err(|_| {
-        ApiError(
-            StatusCode::SERVICE_UNAVAILABLE,
-            "Chưa cấu hình Claude API hoặc ant auth login".into(),
-        )
-    })?;
+    let client = ai::client().await?;
     let effort = ai::effort()?;
     if let Some(saved) = reserve(&s, u, id)? {
         return Ok(Json(saved));
@@ -1915,7 +1907,7 @@ mod tests {
     async fn sdk_mock_translation_schema_and_quota() {
         use anthropic::transport::mock::MockHttpClient;
         let mock = MockHttpClient::new();
-        let client = Client::builder()
+        let client = anthropic::Client::builder()
             .api_key("test-not-a-secret")
             .max_retries(0)
             .http_client(mock.clone())
@@ -2212,7 +2204,7 @@ mod tests {
     async fn sdk_mock_write_schema() {
         use anthropic::transport::mock::MockHttpClient;
         let mock = MockHttpClient::new();
-        let client = Client::builder()
+        let client = anthropic::Client::builder()
             .api_key("test-not-a-secret")
             .max_retries(0)
             .http_client(mock.clone())

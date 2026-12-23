@@ -137,3 +137,17 @@ test('N5 full mock with a blank listening block: Chưa đạt and 聴解 flagged
     assert.match(text,/Dưới điểm sàn ở bất kỳ phần nào là chưa đạt dù tổng đủ điểm/);
   } finally { await s.close(); }
 });
+
+test('result verdict line: a full mock never says "Bài ngắn", a mini mock does and has no Đạt/Chưa đạt', async () => {
+  const c = users.n5, mini = await c.request('/tests','POST',{exam:'jlpt',skill:'general',mode:'mini'});
+  await c.request(`/tests/${mini.attempt_id}/submit`,'POST',{answers:{}});
+  const s = await open('n5'), p = s.page;
+  try {
+    await p.goto(`${server.base}/#/tests/${mini.attempt_id}`); await p.locator('.jlpt-result').waitFor();
+    const text = await p.locator('.jlpt-result').innerText();
+    assert.match(text,/Bài ngắn\/chẩn đoán không kết luận đạt hay không đạt/); assert.doesNotMatch(text,/Chưa đạt|· Đạt/);
+    await sitN5Mock(p,true);
+    await p.getByRole('button',{name:'Nộp bài'}).click(); await p.locator('.jlpt-result').waitFor();
+    assert.doesNotMatch(await p.locator('.jlpt-result').innerText(),/Bài ngắn\/chẩn đoán/);
+  } finally { await s.close(); }
+});

@@ -284,10 +284,17 @@ pub fn grade_zh(task: &Task, text: &str, duration: u32, lib: &Library) -> Value 
             (s, None)
         }
     };
-    if !has_han(text) && task.section != "s_repeat" {
-        feedback.push("Bài chưa có chữ Hán; điểm chỉ mang tính tham khảo.".into());
+    // Without a single Han character nothing was written in Chinese: score it like a blank sheet,
+    // else "a" or emoji collect length/vocabulary points and lift mock writing/speaking parts.
+    let no_han = !has_han(text) && task.section != "s_repeat";
+    if no_han {
+        feedback.push("Bài chưa có chữ Hán nên tính 0 điểm; hãy viết bằng chữ Hán.".into());
     }
-    let point = point.clamp(0.0, 100.0).round();
+    let point = if no_han {
+        0.0
+    } else {
+        point.clamp(0.0, 100.0).round()
+    };
     json!({"metrics":metrics,"heuristic":{"estimated":true,"scale":"hsk_0_100","label_vi":label.map_or_else(|| LABEL.to_string(), |l| format!("{LABEL}; nhãn: {l}")),"criteria":Value::Object(criteria),"band_range":range(point),"point_estimate":point,"feedback_vi":feedback,"errors":errors,"focused_errors":[],"corrected_text":text,"upgraded_text":Value::Null,"next_exercises":next}})
 }
 
@@ -384,6 +391,23 @@ mod tests {
         assert!(point(&latin) < point(&good));
         assert_eq!(good["heuristic"]["estimated"], true);
         assert_eq!(good["metrics"]["char_count"], 8);
+    }
+
+    #[test]
+    fn answers_without_han_score_zero() {
+        let l = lib();
+        let sentence = task(json!({"keywords":["喝茶"],"min_chars":6}));
+        let answer = task(json!({"skill":"speaking","section":"s_answer"}));
+        for (t, text) in [
+            (&sentence, "😀😀😀"),
+            (&sentence, "。。。"),
+            (&sentence, "wo he cha"),
+            (&answer, "a"),
+        ] {
+            let v = grade_zh(t, text, 30, &l);
+            assert_eq!(point(&v), 0.0, "{text}: {v}");
+            assert_eq!(v["heuristic"]["band_range"]["high"], 10.0);
+        }
     }
 
     #[test]

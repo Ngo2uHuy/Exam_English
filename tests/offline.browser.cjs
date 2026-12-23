@@ -181,6 +181,26 @@ test('signing out removes the API cache and the cached identity', async () => {
   } finally { await context.close(); }
 });
 
+test('an expired session also drops the API cache and cached identity', async () => {
+  const other = client(server.base);
+  await other.request('/auth/register','POST',{username:'offline_expired',password:'test-password-123',display_name:'Expired'},201);
+  await other.request('/profile','PUT',{exam:'toeic',target:750,daily_minutes:45});
+  const {context,page} = await open('/#/lessons',other);
+  try {
+    await controlled(page);
+    await openPage(page,'Tổng quan');
+    await page.waitForFunction(async () => (await caches.keys()).some(name => name.startsWith('api-')));
+    // The session ends outside this tab (expiry, sign-out elsewhere); the next request gets 401.
+    await other.request('/auth/logout','POST',{},204);
+    await page.evaluate(() => { location.hash = '#/reports'; });
+    await page.getByRole('button',{name:'Đăng nhập'}).waitFor();
+    // The sign-in page names every exam the app teaches.
+    await page.getByText('Góc học TOEIC, IELTS, HSK & JLPT của bạn',{exact:false}).waitFor();
+    await page.waitForFunction(async () => !(await caches.keys()).some(name => name.startsWith('api-')));
+    assert.equal(await page.evaluate(() => localStorage.getItem('ep:session')),null);
+  } finally { await context.close(); }
+});
+
 test('heartbeat is skipped while offline instead of queued, then resumes', async () => {
   const {context,page} = await open('',api,true);
   try {

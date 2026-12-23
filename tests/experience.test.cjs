@@ -130,3 +130,13 @@ test('mascot state machine moves between moods, replays gestures, sleeps and wak
   assert.equal(timers.filter(t=>t.ms===1000).length,1,'only one sleep timer stays armed');
   mascot.dispose();assert.equal(timers.length,0);assert.equal(mascot.send('correct'),'thinking');
 });
+
+test('daily milestones use the learner\'s local day, not the UTC day',()=>{
+  const {localDay}=require('../static/experience.js'),zone=process.env.TZ;
+  process.env.TZ='Asia/Ho_Chi_Minh';
+  try {
+    // 06:30 on 23 Dec in Vietnam is still 22 Dec in UTC.
+    assert.equal(localDay(new Date('2026-12-22T23:30:00Z')),'2026-12-23');
+    assert.equal(localDay(new Date('2026-12-23T16:59:00Z')),'2026-12-23');
+  } finally { if (zone===undefined) delete process.env.TZ; else process.env.TZ=zone; }
+});

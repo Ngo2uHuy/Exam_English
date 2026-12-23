@@ -140,6 +140,10 @@ test('kana drill: validates params, grades kana and romaji, logs to ja_drill_log
   assert.equal(ok.correct,true);assert.equal(ok.feedback,'ok');
   assert.equal((await a.request('/ja/kana/answer','POST',{item:'し',mode:'read',answer:'si'})).correct,true);
   assert.equal((await a.request('/ja/kana/answer','POST',{item:'し',mode:'type',answer:'シ'})).correct,true);
+  // Type mode prompts in romaji: retyping it is refused (400) and not logged, so the gate only counts kana.
+  const before=(await a.request('/ja/kana/answer','POST',{item:'あ',mode:'read',answer:'a'})).stats.total;
+  await a.request('/ja/kana/answer','POST',{item:'し',mode:'type',answer:'shi'},400);
+  assert.equal((await a.request('/ja/kana/answer','POST',{item:'し',mode:'type',answer:'し'})).stats.total,before+1);
   assert.equal((await a.request('/ja/kana/answer','POST',{item:'し',mode:'read',answer:'tsu'})).feedback,'look_alike');
   assert.equal((await a.request('/ja/kana/answer','POST',{item:'が',mode:'read',answer:'ka'})).feedback,'voicing');
   assert.equal((await a.request('/ja/kana/answer','POST',{item:'おばあさん',mode:'type',answer:'おばさん'})).feedback,'long');

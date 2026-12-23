@@ -107,7 +107,7 @@ test('quota card for JLPT shows kanji, for English the recommended courses', asy
 
 test('kana page: special focus, per-type accuracy bars and gate banner', async () => {
   const d = await jp.request('/ja/kana?mode=type&set=hira&focus=special');
-  await jp.request('/ja/kana/answer','POST',{item:d.item,mode:d.mode,answer:'zzz'});
+  await jp.request('/ja/kana/answer','POST',{item:d.item,mode:d.mode,answer:'ん'});
   const s = await open(jp), p = s.page;
   try {
     await p.goto(`${server.base}/#/kana`); await p.locator('.kana-types .chart-row').first().waitFor();

@@ -95,6 +95,23 @@ test('tones: drill covers weak combos, answers log per user, stats show confusio
   await b.request('/zh/tones/answer','POST',{word_id:t.word_id,mode:'dance',answer:'44'},400);
 });
 
+test('tones: listening accepts the sandhi pair the audio plays; ASR punctuation, toneless typing, ü as v',async()=>{
+  const nihao=words.find(w=>w.term==='你好'),yixia=words.find(w=>w.term==='一下');
+  const send=(w,mode,answer)=>b.request('/zh/tones/answer','POST',{word_id:w.id,mode,answer});
+  const heard=await send(nihao,'listen','23');
+  assert.deepEqual([heard.correct,heard.expected,heard.spoken],[true,'33','23'],'nǐhǎo is spoken níhǎo');
+  assert.equal((await send(nihao,'listen','33')).correct,true,'citation pair still counts');
+  assert.equal((await send(nihao,'listen','21')).correct,false);
+  assert.deepEqual([(await send(yixia,'listen','24')).correct,(await send(yixia,'listen','24')).spoken],[true,'24']);
+  assert.equal((await send(yixia,'speak','一下。')).correct,true,'ASR full stop is ignored');
+  const bare=await send(yixia,'type','yixia');
+  assert.deepEqual([bare.correct,bare.feedback,bare.answered],[false,'wrong_tone','?'],'toneless input is not logged as a neutral-neutral pair');
+  for(const q of ['lv','nv','lu:']){
+    const r=await a.request('/zh/words?q='+enc(q)+'&limit=200');
+    assert.ok(r.words.some(w=>/[ǖǘǚǜü]/.test(w.zh.pinyin)),`${q} finds ü words`);
+  }
+});
+
 test('course sessions: Chinese kinds, pinyin tone feedback, English cards untouched',async()=>{
   const ids=lessons.filter(l=>l.course_id==='hsk1').map(l=>l.id);
   const pool=words.filter(w=>ids.includes(w.lesson_id)&&w.zh.examples.length).slice(0,30);

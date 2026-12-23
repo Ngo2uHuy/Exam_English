@@ -163,6 +163,15 @@ fn select_items<'a>(
             result.extend(group)
         }
         Ok(result)
+    } else if i.exam == Exam::Ielts {
+        // An IELTS item is a whole section/passage (10–14 questions). One per skill fits the
+        // 20/30-minute mini and diagnostic budgets; one per section gave the full 40 questions.
+        available.first().map(|item| vec![*item]).ok_or_else(|| {
+            ApiError(
+                StatusCode::CONFLICT,
+                "Chưa có nội dung cho kỹ năng này".into(),
+            )
+        })
     } else {
         let mut result = vec![];
         let mut total = 0;
@@ -611,6 +620,77 @@ fn fill_short<'a>(
     }
     picked
 }
+/// JLPT mini/diagnostic: whole-mondai items (an N4 文法 item holds 13 questions) rarely fit a
+/// mondai's share, so `fill_short` can leave a whole block empty. Each block is topped up with the
+/// unused items whose question total comes closest to the block's share (ties: fewer questions),
+/// and a block the pool can serve never stays empty.
+#[allow(clippy::type_complexity)]
+fn jlpt_top_up<'a>(
+    blocks: &[&jlpt_bp::Block],
+    pool: &[&'a Item],
+    divisor: usize,
+    mut short: Vec<(&'static Part, Vec<&'a Item>)>,
+) -> Vec<(&'static Part, Vec<&'a Item>)> {
+    for b in blocks {
+        let in_block = |p: &Part| b.parts.iter().any(|x| std::ptr::eq(x, p));
+        let share = (b.parts.iter().map(|p| p.count).sum::<usize>() + divisor / 2) / divisor;
+        let got: usize = short
+            .iter()
+            .filter(|(p, _)| in_block(p))
+            .flat_map(|(_, sel)| sel)
+            .map(|x| x.questions.len())
+            .sum();
+        let used: std::collections::HashSet<&str> = short
+            .iter()
+            .flat_map(|(_, sel)| sel.iter().map(|x| x.id.as_str()))
+            .collect();
+        let mut free: Vec<(&'static Part, &'a Item)> = pool
+            .iter()
+            .filter(|x| !used.contains(x.id.as_str()) && !x.questions.is_empty())
+            .filter_map(|x| b.parts.iter().find(|p| p.fits(x)).map(|p| (p, *x)))
+            .collect();
+        let share = share.max(1);
+        if got >= share || free.is_empty() {
+            continue;
+        }
+        free.shuffle(&mut rand::rng());
+        let gap = share - got;
+        let cap = gap
+            + free
+                .iter()
+                .map(|(_, x)| x.questions.len())
+                .max()
+                .unwrap_or(0);
+        let mut paths: Vec<Option<Vec<usize>>> = vec![None; cap + 1];
+        paths[0] = Some(vec![]);
+        for (idx, (_, x)) in free.iter().enumerate() {
+            let n = x.questions.len();
+            for sum in (n..=cap).rev() {
+                if paths[sum].is_none()
+                    && let Some(p) = &paths[sum - n]
+                {
+                    let mut next = p.clone();
+                    next.push(idx);
+                    paths[sum] = Some(next);
+                }
+            }
+        }
+        let Some(best) = (usize::from(got == 0)..=cap)
+            .filter(|&n| paths[n].is_some())
+            .min_by_key(|&n| (n.abs_diff(gap), n))
+        else {
+            continue;
+        };
+        for &idx in paths[best].iter().flatten() {
+            let (part, it) = free[idx];
+            match short.iter_mut().find(|(p, _)| std::ptr::eq(*p, part)) {
+                Some((_, sel)) => sel.push(it),
+                None => short.push((part, vec![it])),
+            }
+        }
+    }
+    short
+}
 /// A full JLPT paper of `level` can be assembled from the level's pool; the roadmap schedules
 /// JLPT mocks only then.
 pub(crate) fn jlpt_full_ready(lib: &crate::content::Library, level: u8) -> bool {
@@ -650,7 +730,7 @@ fn build_jlpt<'a>(s: &'a AppState, i: &Start, level: u8) -> Result<Built<'a>, Ap
         _ => 1,
     };
     let chosen = if divisor > 1 {
-        let short = fill_short(&parts, &pool, divisor);
+        let short = jlpt_top_up(&blocks, &pool, divisor, fill_short(&parts, &pool, divisor));
         if short.is_empty() {
             Err("kho câu của cấp này không ghép được mondai nào".to_string())
         } else {
@@ -1202,10 +1282,17 @@ fn finish(
     for (skill, (correct, total)) in &raw {
         scores.insert(skill.as_str().into(),json!({"correct":correct,"total":total,"score":scoring::estimate(r.exam,*skill,*correct,*total)}));
     }
+    // The practice note ("bài luyện ngắn") would misdescribe a timed mock; each exam gets its own.
     let score = if r.skill != Skill::General {
-        json!(scoring::estimate(r.exam, r.skill, correct, total))
+        let mut score = json!(scoring::estimate(r.exam, r.skill, correct, total));
+        score["note_vi"] = json!(if r.exam == Exam::Toeic {
+            "Quy đổi ước tính theo tỉ lệ câu đúng (5–495); ETS quy đổi riêng từng đề nên đây không phải điểm chính thức."
+        } else {
+            "Band ước tính theo bảng quy đổi số câu đúng /40; không phải điểm IELTS chính thức."
+        });
+        score
     } else {
-        json!({"value":match r.exam {Exam::Toeic | Exam::Hsk => Some(scores.values().filter_map(|v|v["score"]["value"].as_f64()).sum::<f64>()), Exam::Ielts | Exam::Jlpt => None},"estimated":true,"note_vi":"Mô phỏng Nghe + Đọc; chưa áp giới hạn chuyển phần riêng. IELTS overall chỉ có khi đủ bốn kỹ năng."})
+        json!({"value":match r.exam {Exam::Toeic | Exam::Hsk => Some(scores.values().filter_map(|v|v["score"]["value"].as_f64()).sum::<f64>()), Exam::Ielts | Exam::Jlpt => None},"estimated":true,"note_vi":if r.exam == Exam::Toeic {"Tổng = Nghe + Đọc quy đổi ước tính (10–990)."} else {"IELTS không cộng điểm Nghe + Đọc; overall chỉ có khi đủ bốn kỹ năng."}})
     };
     let elapsed = elapsed_sec(r);
     let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"correct":correct,"total":total,"score":score,"scores":scores,"feedback":feedback,"expired":expired,"elapsed_sec":elapsed,"note_vi":"Điểm ước tính từ bộ tự biên soạn; không phải điểm thi chính thức."});
@@ -1449,7 +1536,7 @@ fn finish_hsk(
         let complete = values.iter().all(Option::is_some);
         let present: Vec<f64> = values.iter().flatten().copied().collect();
         let t = scoring::hsk_total(level, &present);
-        json!({"value":t.value,"max":paper.max_score,"pass":paper.pass_score,"passed":if complete {t.passed} else {None},
+        json!({"value":t.value,"max":paper.max_score,"pass":paper.pass_score,"passed":if complete && r.kind == "mock_full" {t.passed} else {None},
             "missing":skills.iter().zip(&values).filter(|(_, v)| v.is_none()).map(|(sk, _)| sk.as_str()).collect::<Vec<_>>(),
             "scale":format!("HSK tổng {} điểm (mỗi phần 0–100)", paper.max_score),"estimated":true,"note_vi":note})
     } else {

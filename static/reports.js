@@ -234,12 +234,15 @@ function rpEmpty() {
 const RP_REASONS = {listening:['Chưa nghe ra âm','Nghe lại câu sai, chép chính tả rồi shadowing.','practice'],vocabulary:['Chưa hiểu từ','Ôn từ đến hạn rồi đặt câu mới.','srs'],time:['Thiếu thời gian','Luyện skimming/scanning có đồng hồ.','study'],trap:['Mắc bẫy','Tìm bằng chứng và đối chiếu paraphrase trong lời giải.','errors'],grammar:['Ngữ pháp','Ôn quy tắc rồi sửa lại câu đã viết.','grammar'],other:['Nguyên nhân khác','Đọc lại lời giải và thử một bài mới.','practice']};
 const RP_DICTATION = {ending_spelling:'Khác âm cuối -s/-ed',possible_homophone:'Có thể nhầm đồng âm',homophone:'Nhầm kanji đồng âm',missing_function_word:'Thiếu từ chức năng',substitution:'Thay từ',missing:'Thiếu từ',extra:'Thừa từ'};
 function rpRecent(items) {
-  const card = rpCard('Bài luyện gần đây'), list = (items || []).filter(i => i.exam === profile.exam).slice(0,10);
+  // /api/progress already keeps the active language (its exam and foundation practice).
+  const card = rpCard('Bài luyện gần đây'), list = (items || []).slice(0,10);
   if (!list.length) { card.append(el('p','Bài luyện đầu tiên đang chờ bạn.','empty')); return card; }
   for (const item of list) {
     const row = el('div',undefined,'row'), link = el('a',`${item.correct}/${item.total} đúng · Xem lại`,'rp-review-link');
     link.href = `#/${item.section === 'mixed' ? 'tests' : 'practice'}/${item.id}`;
-    row.append(el('span',`${String(item.finished_at || '').slice(0,10)} · ${item.exam.toUpperCase()} · ${item.section}`),link); card.append(row);
+    // finished_at is SQLite UTC text; the learner's day starts at local midnight.
+    const at = new Date(`${String(item.finished_at || '').replace(' ','T')}Z`), day = Number.isNaN(at.getTime()) ? '' : at.toLocaleDateString('vi-VN');
+    row.append(el('span',`${day} · ${item.exam.startsWith('foundation') ? 'Nền tảng' : item.exam.toUpperCase()} · ${item.section_vi || (item.section === 'mixed' ? 'Bài thi' : item.section)}`),link); card.append(row);
   }
   return card;
 }

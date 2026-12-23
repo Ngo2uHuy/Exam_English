@@ -12,8 +12,8 @@
   const BASE = {a:'あ',i:'い',u:'う',e:'え',o:'お',ka:'か',ki:'き',ku:'く',ke:'け',ko:'こ',sa:'さ',si:'し',su:'す',se:'せ',so:'そ',ta:'た',ti:'ち',tu:'つ',te:'て',to:'と',na:'な',ni:'に',nu:'ぬ',ne:'ね',no:'の',ha:'は',hi:'ひ',hu:'ふ',he:'へ',ho:'ほ',ma:'ま',mi:'み',mu:'む',me:'め',mo:'も',ya:'や',yu:'ゆ',yo:'よ',ra:'ら',ri:'り',ru:'る',re:'れ',ro:'ろ',wa:'わ',wo:'を',ga:'が',gi:'ぎ',gu:'ぐ',ge:'げ',go:'ご',za:'ざ',zi:'じ',zu:'ず',ze:'ぜ',zo:'ぞ',da:'だ',di:'ぢ',du:'づ',de:'で',do:'ど',ba:'ば',bi:'び',bu:'ぶ',be:'べ',bo:'ぼ',pa:'ぱ',pi:'ぴ',pu:'ぷ',pe:'ぺ',po:'ぽ',
     kya:'きゃ',kyu:'きゅ',kyo:'きょ',sya:'しゃ',syu:'しゅ',syo:'しょ',tya:'ちゃ',tyu:'ちゅ',tyo:'ちょ',nya:'にゃ',nyu:'にゅ',nyo:'にょ',hya:'ひゃ',hyu:'ひゅ',hyo:'ひょ',mya:'みゃ',myu:'みゅ',myo:'みょ',rya:'りゃ',ryu:'りゅ',ryo:'りょ',gya:'ぎゃ',gyu:'ぎゅ',gyo:'ぎょ',zya:'じゃ',zyu:'じゅ',zyo:'じょ',bya:'びゃ',byu:'びゅ',byo:'びょ',pya:'ぴゃ',pyu:'ぴゅ',pyo:'ぴょ',
     xa:'ぁ',xi:'ぃ',xu:'ぅ',xe:'ぇ',xo:'ぉ',xya:'ゃ',xyu:'ゅ',xyo:'ょ',xtu:'っ',xwa:'ゎ',fa:'ふぁ',fi:'ふぃ',fe:'ふぇ',fo:'ふぉ',ja:'じゃ',ji:'じ',ju:'じゅ',jo:'じょ',
-    sha:'しゃ',shi:'し',shu:'しゅ',sho:'しょ',cha:'ちゃ',chi:'ち',chu:'ちゅ',cho:'ちょ',tsu:'つ',fu:'ふ',dzu:'づ',wi:'ゐ',we:'ゑ',la:'ら',li:'り',lu:'る',le:'れ',lo:'ろ',
-    vu:'ゔ',thi:'てぃ',dhi:'でぃ',wha:'うぁ',je:'じぇ',che:'ちぇ',she:'しぇ',tsa:'つぁ',tsi:'つぃ',tse:'つぇ',tso:'つぉ',cya:'ちゃ',cyu:'ちゅ',cyo:'ちょ',
+    sha:'しゃ',shi:'し',shu:'しゅ',sho:'しょ',cha:'ちゃ',chi:'ち',chu:'ちゅ',cho:'ちょ',tsu:'つ',fu:'ふ',dzu:'づ',wi:'うぃ',we:'うぇ',who:'うぉ',la:'ぁ',li:'ぃ',lu:'ぅ',le:'ぇ',lo:'ぉ',lya:'ゃ',lyu:'ゅ',lyo:'ょ',lwa:'ゎ',ltu:'っ',xtsu:'っ',ltsu:'っ',
+    vu:'ゔ',va:'ゔぁ',vi:'ゔぃ',ve:'ゔぇ',vo:'ゔぉ',twu:'とぅ',dwu:'どぅ',fyu:'ふゅ',thi:'てぃ',dhi:'でぃ',wha:'うぁ',je:'じぇ',che:'ちぇ',she:'しぇ',tsa:'つぁ',tsi:'つぃ',tse:'つぇ',tso:'つぉ',cya:'ちゃ',cyu:'ちゅ',cyo:'ちょ',
     '-':'ー','.':'。',',':'、','?':'？','!':'！'};
   const KEYS = Object.keys(BASE).sort((a, b) => b.length - a.length);
   const toHira = text => String(text || '').replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
@@ -113,8 +113,10 @@
     }
     return map.get(key);
   }
-  // Kana for the server (JA_TTS_INPUT=kana): an explicit reading, else the furigana marks of the text.
-  const reading = line => line.reading || (/\{[^|{}]+\|[^{}]+\}/.test(String(line.text || '')) ? kana(line.text) : '');
+  // Kana for the server (JA_TTS_INPUT=kana): an explicit reading, else the furigana marks of the line (audio_script keeps them in
+  // `furigana`, `text` is plain). Readings the server would refuse (「」, digits) fall back to the text instead of failing the line.
+  const marked = s => /\{[^|{}]+\|[^{}]+\}/.test(String(s || ''));
+  const reading = line => { const r = line.reading || [line.furigana, line.text].filter(marked).map(kana)[0] || ''; return /^[\u3041-\u30FF。、！？\s]+$/u.test(r) ? r : ''; };
   function stop() { current?.abort(); window.speechSynthesis?.cancel?.(); }
 
   const post = (body, signal) => fetch('/api/speech', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify(body)});

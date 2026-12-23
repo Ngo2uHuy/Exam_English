@@ -162,7 +162,8 @@ async fn review_card(
     State(s): State<AppState>,
     CurrentUser(u): CurrentUser,
     Json(i): Json<CardReview>,
-) -> Result<Json<Value>, ApiError> {
+) -> Result<axum::response::Response, ApiError> {
+    use axum::response::IntoResponse;
     if i.quality > 5 {
         return Err(ApiError::bad_request("Quality phải từ 0 đến 5"));
     }
@@ -170,6 +171,15 @@ async fn review_card(
     let tx = c.transaction()?;
     let row:Option<(f64,i64,i64,i64,String)>=tx.query_row("SELECT ef,interval_days,reps,version,due_at FROM review_cards WHERE user_id=?1 AND word=?2 AND direction=?3",params![u,i.word,i.direction],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
     let (ef, interval, reps, version, due) = row.ok_or_else(ApiError::not_found)?;
+    // A newer version means this review (or a later one) already landed: an offline replay
+    // whose first response was lost can then be dropped quietly.
+    if version > i.version {
+        return Ok((
+            axum::http::StatusCode::CONFLICT,
+            Json(json!({"error":"Thẻ đã được ôn; tải lại danh sách","applied":true})),
+        )
+            .into_response());
+    }
     if version != i.version || due > db::today() {
         return Err(ApiError(
             axum::http::StatusCode::CONFLICT,
@@ -181,9 +191,22 @@ async fn review_card(
     tx.execute("UPDATE review_cards SET ef=?1,interval_days=?2,reps=?3,lapses=lapses+?4,due_at=?5,version=version+1 WHERE user_id=?6 AND word=?7 AND direction=?8",params![ef,interval,reps,i.quality<3,due,u,i.word,i.direction])?;
     tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,30) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+30",params![u,db::today()])?;
     tx.commit()?;
-    Ok(Json(
-        json!({"ef":ef,"interval_days":interval,"reps":reps,"due_at":due,"version":version+1}),
-    ))
+    let body =
+        json!({"ef":ef,"interval_days":interval,"reps":reps,"due_at":due,"version":version+1});
+    Ok(Json(body).into_response())
+}
+/// Unresolved mistakes due today in the active language. Items of a running mock are left out,
+/// as /api/errors hides them; the count must match what the notebook can show.
+pub fn errors_due(c: &rusqlite::Connection, u: i64) -> Result<i64, ApiError> {
+    let [exam, foundation] = crate::api::exam_codes(c, u)?;
+    let locked = json!(crate::tests_api::locked_items(c, u)?).to_string();
+    // +exam keeps SQLite probing idx_answers_user(user_id,item_id) per mistake instead of reading
+    // every answer of the exam (tests/perf.bench.cjs, long history).
+    Ok(c.query_row(
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id NOT IN (SELECT value FROM json_each(?5)) AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?3,?4))",
+        params![u, db::today(), exam, foundation, locked],
+        |r| r.get(0),
+    )?)
 }
 async fn errors(
     State(s): State<AppState>,
@@ -601,14 +624,7 @@ async fn dashboard(
             })
         })
         .count();
-    let [exam, foundation] = crate::api::exam_codes(&c, u)?;
-    // +exam keeps SQLite probing idx_answers_user(user_id,item_id) per mistake instead of reading
-    // every answer of the exam (tests/perf.bench.cjs, long history).
-    let errors: i64 = c.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?3,?4))",
-        params![u, db::today(), exam, foundation],
-        |r| r.get(0),
-    )?;
+    let errors = errors_due(&c, u)?;
     let mut st=c.prepare("SELECT reason,COUNT(*) FROM reflections WHERE user_id=?1 GROUP BY reason ORDER BY COUNT(*) DESC")?;
     let reflections = st
         .query_map([u], |r| {

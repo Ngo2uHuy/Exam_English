@@ -97,7 +97,8 @@ test('HSK diagnostic fills 0–100 estimates and finishes without HSKK',async()=
   assert.ok(t.items.every(i=>i.hsk_level===2));
   assert.ok(t.items.some(i=>i.skill==='writing'),'HSK2 objective writing is diagnosed');
   const r=await c.request(`/tests/${t.attempt_id}/submit`,'POST',{answers:allCorrect(t.items.map(i=>i.id))});
-  assert.equal(r.score.max,300);assert.equal(r.score.value,300);assert.equal(r.score.passed,true);
+  assert.equal(r.score.max,300);assert.equal(r.score.value,300);
+  assert.equal(r.score.passed,null,'a diagnostic gives no pass verdict (only full mocks do, like JLPT)');assert.equal(r.score.pass,180);
   const p=server.db.prepare("SELECT est_listening,est_reading,est_writing,est_speaking,diagnostic_done FROM exam_profiles WHERE user_id=? AND exam='hsk'").get(uid('zm_2'));
   assert.deepEqual([p.est_listening,p.est_reading,p.est_writing,p.est_speaking,p.diagnostic_done],[100,100,100,null,1]);
   // A diagnostic essay writes its 0–100 point estimate, not a band midpoint.
@@ -114,6 +115,8 @@ test('refusals: unchecked level, missing writing, foreign attempts; mini stays a
   await d.request('/tests','POST',{exam:'hsk',skill:'writing',mode:'full'},400);
   const h1=await d.request('/tests','POST',{exam:'hsk',skill:'general',mode:'mini'});
   assert.equal(h1.duration_sec,2400);assert.ok(h1.items.every(i=>i.hsk_level===1&&i.skill!=='writing'));
+  const h1r=await d.request(`/tests/${h1.attempt_id}/submit`,'POST',{answers:allCorrect(h1.items.map(i=>i.id))});
+  assert.deepEqual([h1r.score.value,h1r.score.max,h1r.score.passed],[200,200,null],'a mini mock gives no pass verdict');
   const m=await a.request('/tests','POST',{exam:'hsk',skill:'reading',mode:'mini'});
   assert.ok(m.items.length&&m.items.every(i=>i.hsk_level===3&&i.skill==='reading'));
   assert.equal(m.duration_sec,1200);

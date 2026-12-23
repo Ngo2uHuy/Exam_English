@@ -10,12 +10,12 @@ before(async () => {
 });
 after(async () => { await server?.stop(); });
 
-test('website resources are authenticated and filter correctly across the ten providers',async () => {
+test('website resources are authenticated and filter correctly across every provider',async () => {
   await anon.request('/resources?exam=toeic','GET',undefined,401);
   const toeic=await a.request('/resources?exam=toeic');
   const ielts=await a.request('/resources?exam=ielts');
-  assert.equal(toeic.total,19);assert.equal(ielts.total,21);
-  assert.equal(new Set([...toeic.resources,...ielts.resources].map(r=>r.provider)).size,10);
+  assert.equal(toeic.total,35);assert.equal(ielts.total,39);
+  assert.equal(new Set([...toeic.resources,...ielts.resources].map(r=>r.provider)).size,24);
   const liz=await a.request('/resources?exam=ielts&skill=writing&kind=lesson&q=Liz');
   assert.equal(liz.total,2);
   assert.ok(liz.resources.every(r=>r.provider==='IELTS Liz'&&r.skill==='writing'));
@@ -218,7 +218,9 @@ for (const exam of ['toeic','ielts']) for (const mode of ['mini','full']) test(`
   const test = await a.request('/tests','POST',{exam,mode,skill:'general'});
   const url = `/tests/${test.attempt_id}`;
   const count = test.items.reduce((n,item)=>n+item.questions.length,0);
-  if (mode === 'full') assert.equal(count,exam === 'toeic'?200:80); else assert.ok(count >= 40);
+  if (mode === 'full') assert.equal(count,exam === 'toeic'?200:80); else if (exam === 'toeic') assert.ok(count >= 40);
+  // IELTS mini: one section + one passage (each a whole IELTS part), never the 80-question paper in 40 minutes.
+  else { assert.deepEqual(test.items.map(i=>i.skill),['listening','reading']); assert.ok(count >= 20 && count < 40,`IELTS mini has ${count} questions`); }
   assert.ok(test.items.every(i=>i.questions.every(q=>q.answer===undefined) && i.audio_script.length===0));
   await b.request(url,'GET',undefined,404);
   const listening = test.items.find(i=>i.skill==='listening'), reading = test.items.find(i=>i.skill==='reading');
@@ -243,4 +245,20 @@ for (const exam of ['toeic','ielts']) for (const mode of ['mini','full']) test(`
   assert.deepEqual(await a.request(url+'/submit','POST',{answers:{}}),resumed.result);
   assert.equal(server.db.prepare('SELECT COUNT(*) AS n FROM answers WHERE attempt_id=?').get(test.attempt_id).n,count);
   await a.request(url+'/draft','PUT',{answers:{}},409);
+});
+
+test('without any Claude credential AI is hidden and grading never spends quota',async () => {
+  // Client::from_env builds without a credential; an empty profile dir keeps machines logged in with `ant` honest.
+  const dir = require('node:fs').mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'no-ai-'));
+  const bare = await startServer({env:{ANTHROPIC_CONFIG_DIR:dir,ANTHROPIC_PROFILE:'',ANTHROPIC_AUTH_TOKEN:'',ANTHROPIC_BASE_URL:''}});
+  try {
+    const c = client(bare.base);
+    await c.request('/auth/register','POST',{username:'no_ai_user',password:'test-password-123'},201);
+    await c.request('/profile','PUT',{exam:'ielts',target:6.5,daily_minutes:45});
+    assert.equal((await c.request('/ai/status')).enabled,false);
+    const task = (await c.request('/tasks?exam=ielts&skill=writing')).tasks[0];
+    const sub = await c.request('/submissions','POST',{task_id:task.id,text:'The chart shows a clear rise in sales over the period.',duration_sec:300});
+    await c.request(`/submissions/${sub.id}/ai`,'POST',{},503);
+    assert.equal(bare.db.prepare('SELECT COUNT(*) AS n FROM ai_usage').get().n,0);
+  } finally { await bare.stop(); require('node:fs').rmSync(dir,{recursive:true,force:true}); }
 });

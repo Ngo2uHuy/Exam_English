@@ -141,16 +141,32 @@ fn homophone_hint(lex: &Lexicon, u: &Unit, actual: &str, text: &[char]) -> Optio
         return None;
     }
     let tail_at = u.start + u.base.chars().count();
-    let okurigana: String = text
+    let tail: Vec<char> = text
         .iter()
         .skip(tail_at)
         .take_while(|c| ('\u{3041}'..='\u{309f}').contains(*c))
-        .take(3)
+        .take(8)
+        .copied()
         .collect();
-    let (want, wrong) = (
-        format!("{}{okurigana}", u.base),
-        format!("{actual}{okurigana}"),
-    );
+    // Name a real word: the unit plus okurigana when listed (会う), else the dictionary form
+    // behind an inflected tail (会いましょう → 会う), else the kanji alone, never "会いまし".
+    let word = (1..=tail.len()).rev().find_map(|k| {
+        let surface = format!("{}{}", u.base, tail[..k].iter().collect::<String>());
+        if ja_word(lex, &surface).is_some() {
+            return Some(surface);
+        }
+        super::conjugate::deinflect_if(&surface, |b| ja_word(lex, b).is_some())
+            .into_iter()
+            .map(|d| d.base)
+            .find(|b| b.starts_with(&u.base))
+    });
+    let (want, wrong) = match word {
+        Some(w) => {
+            let rest = &w[u.base.len()..];
+            (w.clone(), format!("{actual}{rest}"))
+        }
+        None => (u.base.clone(), actual.to_string()),
+    };
     let meaning = ja_word(lex, &want)
         .map(|w| w.meaning_vi.as_str())
         .or_else(|| {

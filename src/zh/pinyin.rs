@@ -354,9 +354,9 @@ fn tone_ok(r: &[Syllable], got: &[Syllable], i: usize, hanzi: Option<&[char]>) -
         r[i].base == base && hanzi.is_none_or(|h| h.len() != r.len() || h[i] == ch)
     };
     let alt: &[u8] = match (r[i].tone, next) {
+        // References never write 3-3 sandhi (CHINESE_PLAN.md §2.3), so a 2-3 reference is a real
+        // second tone (没有 méiyǒu) and "mei3 you3" stays a tone error.
         (3, Some(3)) => &[2],
-        // answer written in sandhi form against a citation-form reference's 2-3
-        (2, Some(3)) if got.get(i + 1).map(|s| s.tone) == Some(3) => &[3],
         (4, Some(4)) if is("bu", '不') => &[2],
         (2, Some(4)) if is("bu", '不') => &[4],
         (1, Some(4)) if is("yi", '一') => &[2],
@@ -533,9 +533,17 @@ mod tests {
 
     #[test]
     fn grading_sandhi() {
-        // 3-3: both directions
+        // 3-3: citation reference accepts both the citation and the spoken form
         assert_eq!(grade_pinyin("ní hǎo", "nǐ hǎo", None), PinyinGrade::Correct);
-        assert_eq!(grade_pinyin("nǐ hǎo", "ní hǎo", None), PinyinGrade::Correct);
+        assert_eq!(grade_pinyin("nǐ hǎo", "nǐ hǎo", None), PinyinGrade::Correct);
+        // a genuine 2-3 word is not a 3-3 sandhi: 没有 typed with a third tone is wrong
+        assert_eq!(
+            grade_pinyin("mei3 you3", "méiyǒu", Some("没有")),
+            PinyinGrade::ToneOnly {
+                positions: vec![0],
+                missing: false
+            }
+        );
         assert!(matches!(
             grade_pinyin("ni1 hao3", "nǐ hǎo", None),
             PinyinGrade::ToneOnly { .. }

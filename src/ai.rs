@@ -59,10 +59,28 @@ pub(crate) fn effort() -> Result<BetaEffortLevel, ApiError> {
         )),
     }
 }
+/// `Client::from_env` builds even without any credential (calls then fail with
+/// MissingCredentials), so check for one before offering AI or reserving daily quota.
+pub(crate) async fn client() -> Result<Client, ApiError> {
+    let unconfigured = || {
+        ApiError(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "Chưa cấu hình Claude API hoặc ant auth login".into(),
+        )
+    };
+    let client = Client::from_env().map_err(|_| unconfigured())?;
+    if let Err(anthropic::error::RequestError::MissingCredentials { .. }) =
+        client.authorization().await
+    {
+        return Err(unconfigured());
+    }
+    Ok(client)
+}
 async fn status(
     State(s): State<AppState>,
     CurrentUser(u): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
+    let configured = client().await.is_ok();
     let used: i64 =
         s.db.conn()
             .query_row(
@@ -73,7 +91,7 @@ async fn status(
             .optional()?
             .unwrap_or(0);
     Ok(Json(
-        json!({"enabled":Client::from_env().is_ok()&&effort().is_ok()&&s.config.ai_daily_limit>0,"model":s.config.ai_model,"effort":std::env::var("AI_EFFORT").unwrap_or_else(|_|"medium".into()),"daily_limit":s.config.ai_daily_limit,"used":used,"remaining":(s.config.ai_daily_limit as i64-used).max(0),"note_vi":"Chỉ gửi bài và gọi API tính phí khi bạn bấm Chấm AI. Bài offline luôn có sẵn."}),
+        json!({"enabled":configured&&effort().is_ok()&&s.config.ai_daily_limit>0,"model":s.config.ai_model,"effort":std::env::var("AI_EFFORT").unwrap_or_else(|_|"medium".into()),"daily_limit":s.config.ai_daily_limit,"used":used,"remaining":(s.config.ai_daily_limit as i64-used).max(0),"note_vi":"Chỉ gửi bài và gọi API tính phí khi bạn bấm Chấm AI. Bài offline luôn có sẵn."}),
     ))
 }
 fn reserve(s: &AppState, u: i64, id: i64) -> Result<Option<Value>, ApiError> {
@@ -245,12 +263,7 @@ async fn grade(
     if !submission["ai"].is_null() {
         return Ok(Json(submission["ai"].clone()));
     }
-    let client = Client::from_env().map_err(|_| {
-        ApiError(
-            StatusCode::SERVICE_UNAVAILABLE,
-            "Chưa cấu hình Claude API hoặc ant auth login".into(),
-        )
-    })?;
+    let client = client().await?;
     let effort = effort()?;
     if let Some(saved) = reserve(&s, u, id)? {
         return Ok(Json(saved));

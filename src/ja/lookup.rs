@@ -10,7 +10,7 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 use super::{
-    conjugate::{Deinflected, class_from_pos, deinflect},
+    conjugate::{Deinflected, class_from_pos, deinflect_if},
     kana,
     vocab_api::entry_json,
 };
@@ -23,6 +23,8 @@ use crate::{
 
 /// Longest surface tried at one position: stem + okurigana + endings (食べさせられませんでした).
 const WINDOW: usize = 12;
+/// Longest text segmented in one request (without `at`).
+const SEGMENT_MAX: usize = 200;
 
 #[derive(Deserialize)]
 pub struct LookupQuery {
@@ -95,7 +97,16 @@ impl Dict<'_> {
             })
             .collect();
         if surface.chars().last().is_some_and(kana::is_kana) {
-            for d in deinflect(surface) {
+            let has = |s: &str| {
+                self.by_term.contains_key(s)
+                    || (kana::all_kana(s) && self.by_kana.contains_key(&kana::to_hiragana(s)))
+            };
+            let known = |b: &str| {
+                has(b)
+                    || b.strip_suffix("する")
+                        .is_some_and(|s| !s.is_empty() && has(s))
+            };
+            for d in deinflect_if(surface, known) {
                 for w in self.bases(&d) {
                     if out.iter().any(|v| v["id"] == json!(w.id)) {
                         continue;
@@ -166,6 +177,12 @@ pub async fn lookup(
             .map(|(text, entries)| json!({"text":text,"entries":entries}))
             .collect();
         return Ok(Json(json!({"at":at,"matches":found})));
+    }
+    // Segmenting tries every substring at every position; a long text would hold a worker for seconds.
+    if chars.len() > SEGMENT_MAX {
+        return Err(ApiError::bad_request(format!(
+            "Tách từ cả đoạn chỉ nhận tối đa {SEGMENT_MAX} ký tự; gửi kèm vị trí at để tra một từ"
+        )));
     }
     let (mut segments, mut i) = (Vec::new(), 0);
     while i < chars.len() {
