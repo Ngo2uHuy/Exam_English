@@ -25,7 +25,7 @@ function navTabs(id,lang = langOf()) {
     words:[t('courses','Học & ôn',[],(pg,h) => ['courses','srs'].includes(pg) && !notebook(h)),
       ...(lang === 'zh' ? [t('vocab','Từ HSK & Chữ Hán',['vocab']),t('tones','Thanh điệu',['tones'])] : lang === 'ja' ? [t('vocab','Từ JLPT',['vocab']),t('kanji','Kanji',['kanji']),t('kana','Kana',['kana'])] : [t('vocab','Sổ từ vựng',['vocab'])]),
       t('courses/notebook','Sổ tay',[],(pg,h) => pg === 'courses' && notebook(h))],
-    practice:[t('practice','Nghe–Đọc',['practice']),...(lang === 'ja' ? [] : [t('writing','Viết',['writing']),t('speaking','Nói',['speaking'])]),...(lang === 'zh' ? [] : [t('grammar','Ngữ pháp',['grammar'])]),t('errors','Sổ lỗi sai',['errors']),t('study','Mở rộng',['study','reading','youtube'])]};
+    practice:[t('practice','Nghe–Đọc',['practice']),...(lang === 'ja' ? [] : [t('writing','Viết',['writing']),t('speaking','Nói',['speaking'])]),t('grammar','Ngữ pháp',['grammar']),t('errors','Sổ lỗi sai',['errors']),t('study','Mở rộng',['study','reading','youtube'])]};
   return all[id] || [];
 }
 // Mở rộng is one primary tab with sub-sections: graded extensive reading (all languages), plus news/books and YouTube for English.
@@ -62,9 +62,9 @@ const enOnlyPages = new Set(['reading','topics','youtube','grammar']);
 const zhOnlyPages = new Set(['tones']);
 const jaOnlyPages = new Set(['kana','kanji']);
 // Japanese v1 has no Viết/Nói and no English-only pages.
-// Grammar topics are filtered by lang on the server, so the game is shared with Japanese.
+// Grammar topics are filtered by lang on the server, so the game is shared with Chinese and Japanese.
 const jaHiddenPages = new Set([...[...enOnlyPages].filter(id => id !== 'grammar'),'tones','writing','speaking']);
-const zhHiddenPages = new Set([...enOnlyPages,...jaOnlyPages]), enHiddenPages = new Set([...zhOnlyPages,...jaOnlyPages]);
+const zhHiddenPages = new Set([...[...enOnlyPages].filter(id => id !== 'grammar'),...jaOnlyPages]), enHiddenPages = new Set([...zhOnlyPages,...jaOnlyPages]);
 const hiddenPages = () => ({zh:zhHiddenPages,ja:jaHiddenPages,en:enHiddenPages})[langOf()];
 const targetText = p => p.exam === 'hsk' ? `cấp ${p.target}` : p.exam === 'jlpt' ? `N${p.target}` : p.target;
 const LANG_MARK = {en:'EN',zh:'中',ja:'日'}, EXAM_NAME = {hsk:'HSK',jlpt:'JLPT'};
@@ -2013,7 +2013,7 @@ let grammarTopic = '';
 async function renderGrammar() {
   page='grammar';go('#/grammar');const view=shell('Game ngữ pháp','Nhớ quy tắc → thử trong câu → hiểu vì sao → gặp lại sau. Không đua tốc độ, không quy đổi thành điểm thi.');
   const data=await api(`/grammar?lang=${langOf()}`);if(!view.isConnected)return;
-  const topic=select([['','Trộn các chủ điểm'],...data.topics.map(r=>[r.topic.id,`${r.topic.name_vi} · level ${r.topic.level}`])]);topic.value=grammarTopic;
+  const topic=select([['','Trộn các chủ điểm'],...data.topics.map(r=>[r.topic.id,`${r.topic.name_vi} · ${isZh()?'HSK '+r.topic.hsk:'level '+r.topic.level}`])]);topic.value=grammarTopic;
   topic.addEventListener('change',()=>{grammarTopic=topic.value;});view.append(field('Chủ điểm ngữ pháp',topic));
   if(data.resume_id)view.append(button('Tiếp tục lượt đang chơi',()=>openGrammarSession(data.resume_id),true));
   view.append(el('p',`${data.topics.length} chủ điểm · ${data.total} câu · ${data.mistakes} lỗi cần luyện lại · ${data.due} câu đến hạn ôn`,'card'));
@@ -2027,7 +2027,7 @@ async function renderGrammar() {
   ]){const card=el('section',undefined,'card stack');card.append(el('h2',name),el('p',description),button(mode==='review'?'Mở lượt ôn':'Bắt đầu chơi',async()=>{const state=await api('/grammar/sessions','POST',{mode,lang:langOf(),...(grammarTopic?{topic_id:grammarTopic}:{})});if(view.isConnected)renderGrammarSession(state);}));if(mode==='review'&&!data.mistakes&&!data.due)card.lastChild.disabled=true;modes.append(card);}
   view.append(modes,details('Cách học để nhớ lâu','Mỗi lượt tối đa 8 câu mới/ôn, câu sai quay lại cuối hàng đợi tối đa hai lần. Chỉ lần trả lời đầu của mỗi câu trong lượt được ghi vào tỷ lệ đúng. Lịch ôn 1–3–7–14–30 ngày tăng tối đa một nấc mỗi ngày; trả lời sai hẹn lại ngày mai. Xem gợi ý khi cần nhưng hãy thử tự nhớ trước. Tỷ lệ đúng phản ánh lượt luyện, không phải điểm TOEIC/IELTS hay chứng nhận thành thạo.'));
   const grid=el('div',undefined,'grid');
-  for(const row of data.topics){const card=el('section',undefined,'card stack'),p=row.topic;card.append(el('h2',p.name_vi),el('small',`Level ${p.level} · Đã luyện ${row.practised}/${row.total} câu · Đúng lần đầu ${row.correct}/${row.attempts} · Lỗi cần ôn ${row.mistakes}`),(isJa() ? jaLines(p.rule_vi,'p') : el('p',p.rule_vi)),button('Luyện chủ điểm này',async()=>{grammarTopic=p.id;const state=await api('/grammar/sessions','POST',{mode:'mix',lang:langOf(),topic_id:p.id});if(view.isConnected)renderGrammarSession(state);}));grid.append(card);}view.append(el('h2','Tiến độ theo chủ điểm'),grid);
+  for(const row of data.topics){const card=el('section',undefined,'card stack'),p=row.topic;card.append(el('h2',p.name_vi),el('small',`${isZh()?'HSK '+p.hsk:'Level '+p.level} · Đã luyện ${row.practised}/${row.total} câu · Đúng lần đầu ${row.correct}/${row.attempts} · Lỗi cần ôn ${row.mistakes}`),(isJa() ? jaLines(p.rule_vi,'p') : el('p',p.rule_vi,isZh() ? 'lesson' : undefined)),button('Luyện chủ điểm này',async()=>{grammarTopic=p.id;const state=await api('/grammar/sessions','POST',{mode:'mix',lang:langOf(),topic_id:p.id});if(view.isConnected)renderGrammarSession(state);}));grid.append(card);}view.append(el('h2','Tiến độ theo chủ điểm'),grid);
 }
 async function openGrammarSession(id){const previous=root.firstElementChild,state=await api(`/grammar/sessions/${id}`);if(previous?.isConnected)renderGrammarSession(state);}
 function renderGrammarSession(state){
@@ -2042,7 +2042,7 @@ function renderGrammarSession(state){
   if(q.kind==='choose'){
     const choices=el('div',undefined,'stack');choices.dataset.kbChoices='';for(const text of q.choices){const option=el('label',undefined,'option'),radio=el('input');radio.type='radio';radio.name='choice';radio.value=text;radio.required=true;controls.push(radio);option.append(radio,el('span',text));choices.append(option);}answer=()=>form.querySelector('input[name=choice]:checked')?.value||'';form.append(choices);
   }else if(q.kind==='fix'){
-    const input=el('textarea');input.rows=3;input.required=true;input.maxLength=1000;input.autocomplete='off';input.spellcheck=false;answer=()=>input.value;controls.push(input);form.append(field('Câu đã sửa',input),el('small','Viết lại cả câu. Không chấm viết hoa và dấu chấm/phẩy; hãy giữ nghĩa và tập trung quy tắc đang luyện.'));
+    const input=el('textarea');input.rows=3;input.required=true;input.maxLength=1000;input.autocomplete='off';input.spellcheck=false;if(cjkTag())input.lang=cjkTag();answer=()=>input.value;controls.push(input);form.append(field('Câu đã sửa',input),el('small','Viết lại cả câu. Không chấm viết hoa và dấu chấm/phẩy; hãy giữ nghĩa và tập trung quy tắc đang luyện.'));
   }else{
     const sentence=el('div',undefined,'grammar-sentence'),tokens=el('div',undefined,'grammar-tokens');sentence.setAttribute('aria-label','Câu bạn đang xếp');sentence.setAttribute('aria-live','polite');
     const tokenButtons=q.tokens.map((text,index)=>{const token=button(text,()=>{ordered.push(index);draw();},true);token.classList.add('grammar-token');tokens.append(token);controls.push(token);return token;});

@@ -1,0 +1,1258 @@
+{
+  "grammar_topics": [
+    {
+      "id": "zh-h3-ba",
+      "name_vi": "câu chữ 把",
+      "rule_vi": "Cấu trúc: S + 把 + O + V + thành phần khác (了 / bổ ngữ / nơi chốn) ; phủ định: S + 没 / 不 + 把 + O + V …\nÝ nghĩa: Nhấn mạnh việc xử lý một vật hoặc người xác định, và kết quả hay vị trí sau xử lý.\nCách dùng: Tân ngữ sau 把 phải xác định (这本书, 那杯茶, 门). Sau động từ luôn có thêm thành phần: 了, bổ ngữ kết quả, bổ ngữ xu hướng hoặc nơi chốn (放在桌子上). Từ phủ định đứng trước 把.\nLỗi hay gặp của người Việt: Để động từ trần trụi sau 把 (×我把饭吃). Đặt 没 sau 把. Dùng tân ngữ không xác định (×把一本书买).\nVí dụ:\n1. 我把书放在桌子上。 (Wǒ bǎ shū fàng zài zhuōzi shàng.) — Tôi đặt sách lên bàn.\n2. 请把门关上。 (Qǐng bǎ mén guānshàng.) — Xin hãy đóng cửa lại.\n3. 他没把作业做完。 (Tā méi bǎ zuòyè zuòwán.) — Anh ấy chưa làm xong bài tập.",
+      "level": 3,
+      "order": 29,
+      "lang": "zh",
+      "hsk": 3
+    },
+    {
+      "id": "zh-h3-bei",
+      "name_vi": "câu chữ 被",
+      "rule_vi": "Cấu trúc: O + 被 + (người) + V + thành phần khác\nÝ nghĩa: Chủ ngữ chịu tác động của hành động (bị / được).\nCách dùng: Chủ ngữ là vật hoặc người chịu tác động; người thực hiện đứng sau 被 (có thể bỏ). Sau động từ cũng cần thành phần khác: 了, bổ ngữ kết quả. Hay dùng khi sự việc không như ý.\nLỗi hay gặp của người Việt: Đặt người thực hiện sau động từ. Để động từ trần (×杯子被打破 thiếu 了 khi nói câu đơn). Dùng 被 cho mọi “được”.\nVí dụ:\n1. 我的手机被他拿走了。 (Wǒ de shǒujī bèi tā názǒu le.) — Điện thoại của tôi bị anh ấy lấy đi rồi.\n2. 杯子被打破了。 (Bēizi bèi dǎpò le.) — Cốc bị làm vỡ rồi.\n3. 他被老师批评了。 (Tā bèi lǎoshī pīpíng le.) — Anh ấy bị thầy phê bình.",
+      "level": 3,
+      "order": 30,
+      "lang": "zh",
+      "hsk": 3
+    },
+    {
+      "id": "zh-h3-resultative",
+      "name_vi": "bổ ngữ kết quả",
+      "rule_vi": "Cấu trúc: V + 完 / 好 / 到 / 见 / 懂 / 错 ; phủ định: 没 + V + kết quả\nÝ nghĩa: Nói kết quả của hành động (xong, hiểu, thấy, nhầm…).\nCách dùng: Bổ ngữ kết quả dính liền sau động từ, không chèn gì ở giữa. Phủ định dùng 没(有), không dùng 不 và bỏ 了 phía sau kết quả.\nLỗi hay gặp của người Việt: Tách động từ và bổ ngữ (×我没听了懂). Dùng 不 với kết quả đã diễn ra.\nVí dụ:\n1. 我听懂了。 (Wǒ tīngdǒng le.) — Tôi nghe hiểu rồi.\n2. 作业还没做完。 (Zuòyè hái méi zuòwán.) — Bài tập vẫn chưa làm xong.\n3. 我看见他了。 (Wǒ kànjiàn tā le.) — Tôi nhìn thấy anh ấy rồi.",
+      "level": 3,
+      "order": 31,
+      "lang": "zh",
+      "hsk": 3
+    },
+    {
+      "id": "zh-h3-directional",
+      "name_vi": "bổ ngữ xu hướng",
+      "rule_vi": "Cấu trúc: V + 上 / 下 / 进 / 出 / 回 / 过 / 起 + 来 / 去 ; nơi chốn đứng giữa V và 来 / 去\nÝ nghĩa: Nói hướng di chuyển so với người nói (来 về phía mình, 去 ra xa mình).\nCách dùng: Khi có tân ngữ chỉ nơi chốn, nó đứng trước 来/去: 回家去, 进教室来. Khi là vật, có thể đứng giữa hoặc sau: 拿出书来 / 拿出来一本书. 来/去 đọc nhẹ khi đi sau bổ ngữ.\nLỗi hay gặp của người Việt: Đặt nơi chốn sau 来/去 (×他回来家). Quên chọn 来 hay 去 theo vị trí người nói.\nVí dụ:\n1. 他走进教室来了。 (Tā zǒujìn jiàoshì lái le.) — Anh ấy bước vào lớp học.\n2. 请你拿出书来。 (Qǐng nǐ náchū shū lai.) — Mời bạn lấy sách ra.\n3. 我买回来一些水果。 (Wǒ mǎi huilai yìxiē shuǐguǒ.) — Tôi mua về một ít hoa quả.",
+      "level": 3,
+      "order": 32,
+      "lang": "zh",
+      "hsk": 3
+    },
+    {
+      "id": "zh-h3-zhe",
+      "name_vi": "着：trạng thái kéo dài",
+      "rule_vi": "Cấu trúc: V + 着 ; V1 + 着 + V2 ; nơi chốn + V + 着 + danh từ\nÝ nghĩa: Trạng thái kết quả đang duy trì, hoặc hành động phụ đi cùng hành động chính.\nCách dùng: 着 sau động từ chỉ tư thế, vị trí (开着, 挂着, 坐着, 站着). V1着V2 nghĩa là “vừa V1 vừa V2”: 笑着说. Muốn nói “đang làm” dùng 在, không dùng 着.\nLỗi hay gặp của người Việt: Dùng 着 để diễn đạt hành động đang diễn ra (×他吃着饭 thay cho 他在吃饭). Dùng 了 thay cho 着.\nVí dụ:\n1. 门开着。 (Mén kāi zhe.) — Cửa đang mở.\n2. 他笑着说话。 (Tā xiàozhe shuōhuà.) — Anh ấy vừa cười vừa nói.\n3. 墙上挂着一张地图。 (Qiáng shàng guà zhe yì zhāng dìtú.) — Trên tường treo một tấm bản đồ.",
+      "level": 3,
+      "order": 33,
+      "lang": "zh",
+      "hsk": 3
+    },
+    {
+      "id": "zh-h3-jiu-cai",
+      "name_vi": "就 và 才",
+      "rule_vi": "Cấu trúc: 就 + V (sớm, nhanh) ; 才 + V (muộn, chậm)\nÝ nghĩa: 就: đã … rồi (sớm, dễ); 才: mới … (muộn, khó, ít).\nCách dùng: Cả hai đứng trước động từ, thể hiện cảm nhận của người nói về thời gian hay số lượng. 才 + số nhỏ nghĩa là “chỉ có”. 就 + số cũng có nghĩa “đã đến mức”.\nLỗi hay gặp của người Việt: Nhầm hai từ vì cùng dịch “mới / đã”. Đặt 才 ở cuối câu.\nVí dụ:\n1. 他六点就起床了。 (Tā liù diǎn jiù qǐchuáng le.) — Anh ấy sáu giờ đã dậy rồi.\n2. 他十点才起床。 (Tā shí diǎn cái qǐchuáng.) — Mười giờ anh ấy mới dậy.\n3. 这件衣服才五十块。 (Zhè jiàn yīfu cái wǔshí kuài.) — Cái áo này mới có năm mươi đồng.",
+      "level": 3,
+      "order": 34,
+      "lang": "zh",
+      "hsk": 3
+    },
+    {
+      "id": "zh-h3-ruguo",
+      "name_vi": "如果…就…",
+      "rule_vi": "Cấu trúc: 如果 / 要是 + điều kiện，(S) 就 + kết quả\nÝ nghĩa: Nếu … thì ….\nCách dùng: Vế điều kiện mở đầu bằng 如果 hoặc 要是 (khẩu ngữ), vế kết quả dùng 就 đặt trước động từ. Có thể thêm 的话 cuối vế điều kiện.\nLỗi hay gặp của người Việt: Bỏ 就 ở vế kết quả. Dùng 所以 thay 就.\nVí dụ:\n1. 如果明天下雨，我就不去了。 (Rúguǒ míngtiān xià yǔ, wǒ jiù bú qù le.) — Nếu mai trời mưa thì tôi không đi nữa.\n2. 要是你有时间，就来我家吧。 (Yàoshi nǐ yǒu shíjiān, jiù lái wǒ jiā ba.) — Nếu bạn có thời gian thì đến nhà tôi nhé.\n3. 如果你不去，我也不去。 (Rúguǒ nǐ bú qù, wǒ yě bú qù.) — Nếu bạn không đi, tôi cũng không đi.",
+      "level": 3,
+      "order": 35,
+      "lang": "zh",
+      "hsk": 3
+    },
+    {
+      "id": "zh-h3-suiran",
+      "name_vi": "虽然…但是…",
+      "rule_vi": "Cấu trúc: 虽然 + vế nhượng bộ，但是 / 可是 + vế chính\nÝ nghĩa: Tuy … nhưng ….\nCách dùng: Khác tiếng Việt thường chỉ dùng “tuy” hoặc “nhưng”, tiếng Hán thường dùng đủ cả hai: 虽然 đứng đầu vế đầu, 但是 hoặc 可是 đứng đầu vế sau. 虽然 có thể đứng sau chủ ngữ.\nLỗi hay gặp của người Việt: Thêm 所以 hoặc 因为 vào cặp này. Chỉ dùng 虽然 mà bỏ 但是 hoặc 可是 ở vế sau.\nVí dụ:\n1. 虽然很累，但是我很高兴。 (Suīrán hěn lèi, dànshì wǒ hěn gāoxìng.) — Tuy mệt nhưng tôi rất vui.\n2. 虽然他不高，但是篮球打得很好。 (Suīrán tā bù gāo, dànshì lánqiú dǎ de hěn hǎo.) — Tuy anh ấy không cao nhưng chơi bóng rổ rất giỏi.\n3. 他虽然忙，可是还是来了。 (Tā suīrán máng, kěshì háishi lái le.) — Tuy bận nhưng anh ấy vẫn đến.",
+      "level": 3,
+      "order": 36,
+      "lang": "zh",
+      "hsk": 3
+    },
+    {
+      "id": "zh-h3-bujin",
+      "name_vi": "不但…而且…",
+      "rule_vi": "Cấu trúc: 不但 + vế 1，而且 + vế 2 (+ 也 / 还 / 都)\nÝ nghĩa: Không những … mà còn ….\nCách dùng: Hai vế cùng hướng, vế sau mạnh hơn. Khi hai vế cùng chủ ngữ thì 不但 đứng sau chủ ngữ; khi khác chủ ngữ thì 不但 đứng trước chủ ngữ vế đầu. Vế sau hay có 也 hoặc 还.\nLỗi hay gặp của người Việt: Dùng 但是 thay 而且 (ý đối lập, không phải bổ sung).\nVí dụ:\n1. 他不但会说汉语，而且会写汉字。 (Tā búdàn huì shuō Hànyǔ, érqiě huì xiě Hànzì.) — Anh ấy không những biết nói tiếng Hán mà còn biết viết chữ Hán.\n2. 这个菜不但好吃，而且便宜。 (Zhège cài búdàn hǎochī, érqiě piányi.) — Món này không những ngon mà còn rẻ.\n3. 她不但漂亮，而且很聪明。 (Tā búdàn piàoliang, érqiě hěn cōngming.) — Cô ấy không những đẹp mà còn rất thông minh.",
+      "level": 3,
+      "order": 37,
+      "lang": "zh",
+      "hsk": 3
+    },
+    {
+      "id": "zh-h3-yibian",
+      "name_vi": "一边…一边… và 又…又…",
+      "rule_vi": "Cấu trúc: S + 一边 + V1 + 一边 + V2 ; S + 又 + adj + 又 + adj\nÝ nghĩa: 一边…一边…: vừa làm A vừa làm B; 又…又…: vừa … vừa … (hai tính chất).\nCách dùng: 一边 ghép hai động từ cùng chủ ngữ làm đồng thời. 又 ghép hai tính từ hoặc hai tính chất của cùng một đối tượng.\nLỗi hay gặp của người Việt: Dùng 一边 nối hai tính từ (×她一边漂亮一边聪明). Đặt 一边 trước chủ ngữ.\nVí dụ:\n1. 他一边吃饭一边看电视。 (Tā yìbiān chī fàn yìbiān kàn diànshì.) — Anh ấy vừa ăn cơm vừa xem ti vi.\n2. 我们一边走一边说。 (Wǒmen yìbiān zǒu yìbiān shuō.) — Chúng tôi vừa đi vừa nói.\n3. 这个菜又好吃又便宜。 (Zhège cài yòu hǎochī yòu piányi.) — Món này vừa ngon vừa rẻ.",
+      "level": 3,
+      "order": 38,
+      "lang": "zh",
+      "hsk": 3
+    },
+    {
+      "id": "zh-h3-yuelaiyue",
+      "name_vi": "越来越 và 越…越…",
+      "rule_vi": "Cấu trúc: 越来越 + adj / V ; 越 + V1 + 越 + adj / V2\nÝ nghĩa: 越来越: ngày càng; 越…越…: càng … càng ….\nCách dùng: 越来越 mô tả sự thay đổi theo thời gian và thường kèm 了. 越…越… mô tả hai chuyện thay đổi theo nhau. Sau 越 không dùng 很, 更.\nLỗi hay gặp của người Việt: Thêm 很 hoặc 更 (×越来越很冷, ×越说越更好).\nVí dụ:\n1. 天气越来越冷了。 (Tiānqì yuèláiyuè lěng le.) — Thời tiết ngày càng lạnh.\n2. 他的汉语越说越好。 (Tā de Hànyǔ yuè shuō yuè hǎo.) — Tiếng Hán của anh ấy càng nói càng tốt.\n3. 雨越下越大。 (Yǔ yuè xià yuè dà.) — Mưa càng rơi càng to.",
+      "level": 3,
+      "order": 39,
+      "lang": "zh",
+      "hsk": 3
+    },
+    {
+      "id": "zh-h3-chule",
+      "name_vi": "除了…以外",
+      "rule_vi": "Cấu trúc: 除了 A 以外，(S) 还 / 也 + V (ngoài A còn) ; 除了 A 以外，(S) 都 + V (trừ A)\nÝ nghĩa: Ngoài A ra còn …, hoặc trừ A ra thì đều ….\nCách dùng: Vế sau có 还 hoặc 也 thì A cũng nằm trong tập hợp (thêm vào). Vế sau có 都 thì A bị loại ra. 以外 có thể lược bớt trong khẩu ngữ.\nLỗi hay gặp của người Việt: Quên 还/也/都 ở vế sau. Nhầm 都 với 还 nên đảo ngược nghĩa.\nVí dụ:\n1. 除了英语以外，他还会说汉语。 (Chúle Yīngyǔ yǐwài, tā hái huì shuō Hànyǔ.) — Ngoài tiếng Anh, anh ấy còn biết nói tiếng Hán.\n2. 除了小王以外，大家都来了。 (Chúle Xiǎo Wáng yǐwài, dàjiā dōu lái le.) — Trừ Tiểu Vương ra, mọi người đều đến.\n3. 除了我以外，他也想去。 (Chúle wǒ yǐwài, tā yě xiǎng qù.) — Ngoài tôi, anh ấy cũng muốn đi.",
+      "level": 3,
+      "order": 40,
+      "lang": "zh",
+      "hsk": 3
+    }
+  ],
+  "grammar_exercises": [
+    {
+      "id": "zh-h3-ba-1",
+      "topic_id": "zh-h3-ba",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "把",
+        "被",
+        "在"
+      ],
+      "tokens": [],
+      "answers": [
+        "把"
+      ],
+      "explanation_vi": "Xử lý một vật xác định (cửa): 把.",
+      "tip_vi": "Cấu trúc: S + 把 + O + V + thành phần khác (了 / bổ ngữ / nơi chốn) ; phủ định: S + 没 / 不 + 把 + O + V …",
+      "contrast_vi": "Lỗi hay gặp: Để động từ trần trụi sau 把 (×我把饭吃). Đặt 没 sau 把. Dùng tân ngữ không xác định (×把一本书买).",
+      "prompt": "Chọn từ đúng: 请___门关上。"
+    },
+    {
+      "id": "zh-h3-ba-2",
+      "topic_id": "zh-h3-ba",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "我把作业做完了。",
+        "我把作业做。",
+        "我作业把做完了。"
+      ],
+      "tokens": [],
+      "answers": [
+        "我把作业做完了。"
+      ],
+      "explanation_vi": "Sau 把 + O phải có bổ ngữ kết quả hoặc 了.",
+      "tip_vi": "Cấu trúc: S + 把 + O + V + thành phần khác (了 / bổ ngữ / nơi chốn) ; phủ định: S + 没 / 不 + 把 + O + V …",
+      "contrast_vi": "Lỗi hay gặp: Để động từ trần trụi sau 把 (×我把饭吃). Đặt 没 sau 把. Dùng tân ngữ không xác định (×把一本书买).",
+      "prompt": "Chọn câu đúng: Tôi đã làm xong bài tập."
+    },
+    {
+      "id": "zh-h3-ba-3",
+      "topic_id": "zh-h3-ba",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "请",
+        "把",
+        "门",
+        "关上"
+      ],
+      "answers": [
+        "请把门关上。"
+      ],
+      "explanation_vi": "把 + O + động từ + bổ ngữ.",
+      "tip_vi": "Cấu trúc: S + 把 + O + V + thành phần khác (了 / bổ ngữ / nơi chốn) ; phủ định: S + 没 / 不 + 把 + O + V …",
+      "contrast_vi": "Lỗi hay gặp: Để động từ trần trụi sau 把 (×我把饭吃). Đặt 没 sau 把. Dùng tân ngữ không xác định (×把一本书买).",
+      "prompt": "Xếp các mảnh thành câu đúng: Xin hãy đóng cửa lại."
+    },
+    {
+      "id": "zh-h3-ba-4",
+      "topic_id": "zh-h3-ba",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "我",
+        "把",
+        "书",
+        "放在",
+        "桌子上"
+      ],
+      "answers": [
+        "我把书放在桌子上。"
+      ],
+      "explanation_vi": "Động từ kèm bổ ngữ nơi chốn.",
+      "tip_vi": "Cấu trúc: S + 把 + O + V + thành phần khác (了 / bổ ngữ / nơi chốn) ; phủ định: S + 没 / 不 + 把 + O + V …",
+      "contrast_vi": "Lỗi hay gặp: Để động từ trần trụi sau 把 (×我把饭吃). Đặt 没 sau 把. Dùng tân ngữ không xác định (×把一本书买).",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi đặt sách lên bàn."
+    },
+    {
+      "id": "zh-h3-ba-5",
+      "topic_id": "zh-h3-ba",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我把饭吃了。",
+        "我把饭吃完了。"
+      ],
+      "explanation_vi": "Sau 把 động từ cần 了 hoặc bổ ngữ.",
+      "tip_vi": "Cấu trúc: S + 把 + O + V + thành phần khác (了 / bổ ngữ / nơi chốn) ; phủ định: S + 没 / 不 + 把 + O + V …",
+      "contrast_vi": "Lỗi hay gặp: Để động từ trần trụi sau 把 (×我把饭吃). Đặt 没 sau 把. Dùng tân ngữ không xác định (×把一本书买).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我把饭吃。（Tôi đã ăn hết cơm.）"
+    },
+    {
+      "id": "zh-h3-bei-1",
+      "topic_id": "zh-h3-bei",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "被",
+        "把",
+        "在"
+      ],
+      "tokens": [],
+      "answers": [
+        "被"
+      ],
+      "explanation_vi": "Chủ ngữ chịu tác động: 被.",
+      "tip_vi": "Cấu trúc: O + 被 + (người) + V + thành phần khác",
+      "contrast_vi": "Lỗi hay gặp: Đặt người thực hiện sau động từ. Để động từ trần (×杯子被打破 thiếu 了 khi nói câu đơn). Dùng 被 cho mọi “được”.",
+      "prompt": "Chọn từ đúng: 我的自行车___人骑走了。"
+    },
+    {
+      "id": "zh-h3-bei-2",
+      "topic_id": "zh-h3-bei",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "杯子被打破了。",
+        "杯子被打破",
+        "杯子打破被了。"
+      ],
+      "tokens": [],
+      "answers": [
+        "杯子被打破了。"
+      ],
+      "explanation_vi": "被 + động từ + 了, đứng sau chủ ngữ chịu tác động.",
+      "tip_vi": "Cấu trúc: O + 被 + (người) + V + thành phần khác",
+      "contrast_vi": "Lỗi hay gặp: Đặt người thực hiện sau động từ. Để động từ trần (×杯子被打破 thiếu 了 khi nói câu đơn). Dùng 被 cho mọi “được”.",
+      "prompt": "Chọn câu đúng: Cốc bị làm vỡ rồi."
+    },
+    {
+      "id": "zh-h3-bei-3",
+      "topic_id": "zh-h3-bei",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "我的手机",
+        "被",
+        "他",
+        "拿走",
+        "了"
+      ],
+      "answers": [
+        "我的手机被他拿走了。"
+      ],
+      "explanation_vi": "O + 被 + người + V + 了.",
+      "tip_vi": "Cấu trúc: O + 被 + (người) + V + thành phần khác",
+      "contrast_vi": "Lỗi hay gặp: Đặt người thực hiện sau động từ. Để động từ trần (×杯子被打破 thiếu 了 khi nói câu đơn). Dùng 被 cho mọi “được”.",
+      "prompt": "Xếp các mảnh thành câu đúng: Điện thoại của tôi bị anh ấy lấy đi rồi."
+    },
+    {
+      "id": "zh-h3-bei-4",
+      "topic_id": "zh-h3-bei",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "他",
+        "被",
+        "老师",
+        "批评",
+        "了"
+      ],
+      "answers": [
+        "他被老师批评了。"
+      ],
+      "explanation_vi": "Người thực hiện đứng sau 被.",
+      "tip_vi": "Cấu trúc: O + 被 + (người) + V + thành phần khác",
+      "contrast_vi": "Lỗi hay gặp: Đặt người thực hiện sau động từ. Để động từ trần (×杯子被打破 thiếu 了 khi nói câu đơn). Dùng 被 cho mọi “được”.",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy bị thầy phê bình."
+    },
+    {
+      "id": "zh-h3-bei-5",
+      "topic_id": "zh-h3-bei",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "他被老师批评了。"
+      ],
+      "explanation_vi": "被 + người thực hiện + động từ.",
+      "tip_vi": "Cấu trúc: O + 被 + (người) + V + thành phần khác",
+      "contrast_vi": "Lỗi hay gặp: Đặt người thực hiện sau động từ. Để động từ trần (×杯子被打破 thiếu 了 khi nói câu đơn). Dùng 被 cho mọi “được”.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 他批评被老师了。（Anh ấy bị thầy phê bình.）"
+    },
+    {
+      "id": "zh-h3-resultative-1",
+      "topic_id": "zh-h3-resultative",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "懂",
+        "好",
+        "高"
+      ],
+      "tokens": [],
+      "answers": [
+        "懂"
+      ],
+      "explanation_vi": "听懂 = nghe và hiểu.",
+      "tip_vi": "Cấu trúc: V + 完 / 好 / 到 / 见 / 懂 / 错 ; phủ định: 没 + V + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Tách động từ và bổ ngữ (×我没听了懂). Dùng 不 với kết quả đã diễn ra.",
+      "prompt": "Chọn bổ ngữ đúng: 你的话我听___了。（Tôi nghe hiểu lời bạn rồi.）"
+    },
+    {
+      "id": "zh-h3-resultative-2",
+      "topic_id": "zh-h3-resultative",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "见",
+        "完",
+        "错"
+      ],
+      "tokens": [],
+      "answers": [
+        "见"
+      ],
+      "explanation_vi": "看见 = nhìn thấy.",
+      "tip_vi": "Cấu trúc: V + 完 / 好 / 到 / 见 / 懂 / 错 ; phủ định: 没 + V + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Tách động từ và bổ ngữ (×我没听了懂). Dùng 不 với kết quả đã diễn ra.",
+      "prompt": "Chọn bổ ngữ đúng: 我看___他了。（Tôi nhìn thấy anh ấy rồi.）"
+    },
+    {
+      "id": "zh-h3-resultative-3",
+      "topic_id": "zh-h3-resultative",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "作业",
+        "我",
+        "还",
+        "没",
+        "做完"
+      ],
+      "answers": [
+        "作业我还没做完。",
+        "我作业还没做完。"
+      ],
+      "explanation_vi": "没 + động từ + bổ ngữ kết quả.",
+      "tip_vi": "Cấu trúc: V + 完 / 好 / 到 / 见 / 懂 / 错 ; phủ định: 没 + V + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Tách động từ và bổ ngữ (×我没听了懂). Dùng 不 với kết quả đã diễn ra.",
+      "prompt": "Xếp các mảnh thành câu đúng: Bài tập tôi vẫn chưa làm xong."
+    },
+    {
+      "id": "zh-h3-resultative-4",
+      "topic_id": "zh-h3-resultative",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "我",
+        "听懂",
+        "了"
+      ],
+      "answers": [
+        "我听懂了。"
+      ],
+      "explanation_vi": "V + bổ ngữ + 了.",
+      "tip_vi": "Cấu trúc: V + 完 / 好 / 到 / 见 / 懂 / 错 ; phủ định: 没 + V + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Tách động từ và bổ ngữ (×我没听了懂). Dùng 不 với kết quả đã diễn ra.",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi nghe hiểu rồi."
+    },
+    {
+      "id": "zh-h3-resultative-5",
+      "topic_id": "zh-h3-resultative",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我没听懂。"
+      ],
+      "explanation_vi": "Bổ ngữ kết quả dính liền động từ, bỏ 了.",
+      "tip_vi": "Cấu trúc: V + 完 / 好 / 到 / 见 / 懂 / 错 ; phủ định: 没 + V + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Tách động từ và bổ ngữ (×我没听了懂). Dùng 不 với kết quả đã diễn ra.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我没听了懂。（Tôi không nghe hiểu.）"
+    },
+    {
+      "id": "zh-h3-directional-1",
+      "topic_id": "zh-h3-directional",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "下来",
+        "下去",
+        "上来"
+      ],
+      "tokens": [],
+      "answers": [
+        "下来"
+      ],
+      "explanation_vi": "Người nói ở dưới, di chuyển về phía mình: 下来.",
+      "tip_vi": "Cấu trúc: V + 上 / 下 / 进 / 出 / 回 / 过 / 起 + 来 / 去 ; nơi chốn đứng giữa V và 来 / 去",
+      "contrast_vi": "Lỗi hay gặp: Đặt nơi chốn sau 来/去 (×他回来家). Quên chọn 来 hay 去 theo vị trí người nói.",
+      "prompt": "Chọn từ đúng: 我在楼下，他从楼上跑___。"
+    },
+    {
+      "id": "zh-h3-directional-2",
+      "topic_id": "zh-h3-directional",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "他回家去了。",
+        "他回去家了。",
+        "他去回家了。"
+      ],
+      "tokens": [],
+      "answers": [
+        "他回家去了。"
+      ],
+      "explanation_vi": "Nơi chốn đứng giữa động từ và 去.",
+      "tip_vi": "Cấu trúc: V + 上 / 下 / 进 / 出 / 回 / 过 / 起 + 来 / 去 ; nơi chốn đứng giữa V và 来 / 去",
+      "contrast_vi": "Lỗi hay gặp: Đặt nơi chốn sau 来/去 (×他回来家). Quên chọn 来 hay 去 theo vị trí người nói.",
+      "prompt": "Chọn câu đúng: Anh ấy về nhà rồi."
+    },
+    {
+      "id": "zh-h3-directional-3",
+      "topic_id": "zh-h3-directional",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "请",
+        "你",
+        "拿出",
+        "书",
+        "来"
+      ],
+      "answers": [
+        "请你拿出书来。"
+      ],
+      "explanation_vi": "V + xu hướng + tân ngữ + 来.",
+      "tip_vi": "Cấu trúc: V + 上 / 下 / 进 / 出 / 回 / 过 / 起 + 来 / 去 ; nơi chốn đứng giữa V và 来 / 去",
+      "contrast_vi": "Lỗi hay gặp: Đặt nơi chốn sau 来/去 (×他回来家). Quên chọn 来 hay 去 theo vị trí người nói.",
+      "prompt": "Xếp các mảnh thành câu đúng: Mời bạn lấy sách ra."
+    },
+    {
+      "id": "zh-h3-directional-4",
+      "topic_id": "zh-h3-directional",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "他",
+        "从",
+        "楼上",
+        "跑",
+        "下来"
+      ],
+      "answers": [
+        "他从楼上跑下来。"
+      ],
+      "explanation_vi": "Động từ + 下来.",
+      "tip_vi": "Cấu trúc: V + 上 / 下 / 进 / 出 / 回 / 过 / 起 + 来 / 去 ; nơi chốn đứng giữa V và 来 / 去",
+      "contrast_vi": "Lỗi hay gặp: Đặt nơi chốn sau 来/去 (×他回来家). Quên chọn 来 hay 去 theo vị trí người nói.",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy từ trên lầu chạy xuống."
+    },
+    {
+      "id": "zh-h3-directional-5",
+      "topic_id": "zh-h3-directional",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "他回家来了。",
+        "他回家去了。"
+      ],
+      "explanation_vi": "Nơi chốn đặt trước 来/去.",
+      "tip_vi": "Cấu trúc: V + 上 / 下 / 进 / 出 / 回 / 过 / 起 + 来 / 去 ; nơi chốn đứng giữa V và 来 / 去",
+      "contrast_vi": "Lỗi hay gặp: Đặt nơi chốn sau 来/去 (×他回来家). Quên chọn 来 hay 去 theo vị trí người nói.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 他回来家了。（Anh ấy về nhà rồi.）"
+    },
+    {
+      "id": "zh-h3-zhe-1",
+      "topic_id": "zh-h3-zhe",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "着",
+        "了",
+        "过"
+      ],
+      "tokens": [],
+      "answers": [
+        "着"
+      ],
+      "explanation_vi": "Trạng thái đang duy trì: 着.",
+      "tip_vi": "Cấu trúc: V + 着 ; V1 + 着 + V2 ; nơi chốn + V + 着 + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Dùng 着 để diễn đạt hành động đang diễn ra (×他吃着饭 thay cho 他在吃饭). Dùng 了 thay cho 着.",
+      "prompt": "Chọn từ đúng: 门开___，你进来吧。（Cửa đang mở sẵn.）"
+    },
+    {
+      "id": "zh-h3-zhe-2",
+      "topic_id": "zh-h3-zhe",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "着",
+        "吗",
+        "呢"
+      ],
+      "tokens": [],
+      "answers": [
+        "着"
+      ],
+      "explanation_vi": "Vị trí + V着 + danh từ.",
+      "tip_vi": "Cấu trúc: V + 着 ; V1 + 着 + V2 ; nơi chốn + V + 着 + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Dùng 着 để diễn đạt hành động đang diễn ra (×他吃着饭 thay cho 他在吃饭). Dùng 了 thay cho 着.",
+      "prompt": "Chọn từ đúng: 墙上挂___一张地图。"
+    },
+    {
+      "id": "zh-h3-zhe-3",
+      "topic_id": "zh-h3-zhe",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "门",
+        "开",
+        "着"
+      ],
+      "answers": [
+        "门开着。"
+      ],
+      "explanation_vi": "V + 着.",
+      "tip_vi": "Cấu trúc: V + 着 ; V1 + 着 + V2 ; nơi chốn + V + 着 + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Dùng 着 để diễn đạt hành động đang diễn ra (×他吃着饭 thay cho 他在吃饭). Dùng 了 thay cho 着.",
+      "prompt": "Xếp các mảnh thành câu đúng: Cửa đang mở."
+    },
+    {
+      "id": "zh-h3-zhe-4",
+      "topic_id": "zh-h3-zhe",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "墙上",
+        "挂着",
+        "一张",
+        "地图"
+      ],
+      "answers": [
+        "墙上挂着一张地图。"
+      ],
+      "explanation_vi": "Nơi chốn + V着 + số lượng + danh từ.",
+      "tip_vi": "Cấu trúc: V + 着 ; V1 + 着 + V2 ; nơi chốn + V + 着 + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Dùng 着 để diễn đạt hành động đang diễn ra (×他吃着饭 thay cho 他在吃饭). Dùng 了 thay cho 着.",
+      "prompt": "Xếp các mảnh thành câu đúng: Trên tường treo một tấm bản đồ."
+    },
+    {
+      "id": "zh-h3-zhe-5",
+      "topic_id": "zh-h3-zhe",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "门开着。"
+      ],
+      "explanation_vi": "着 không đi cùng 了.",
+      "tip_vi": "Cấu trúc: V + 着 ; V1 + 着 + V2 ; nơi chốn + V + 着 + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Dùng 着 để diễn đạt hành động đang diễn ra (×他吃着饭 thay cho 他在吃饭). Dùng 了 thay cho 着.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 门开了着。（Cửa đang mở.）"
+    },
+    {
+      "id": "zh-h3-jiu-cai-1",
+      "topic_id": "zh-h3-jiu-cai",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "就",
+        "才",
+        "再"
+      ],
+      "tokens": [],
+      "answers": [
+        "就"
+      ],
+      "explanation_vi": "Sớm hơn dự tính: 就.",
+      "tip_vi": "Cấu trúc: 就 + V (sớm, nhanh) ; 才 + V (muộn, chậm)",
+      "contrast_vi": "Lỗi hay gặp: Nhầm hai từ vì cùng dịch “mới / đã”. Đặt 才 ở cuối câu.",
+      "prompt": "Chọn từ đúng: 他六点___起床了，真早。"
+    },
+    {
+      "id": "zh-h3-jiu-cai-2",
+      "topic_id": "zh-h3-jiu-cai",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "才",
+        "就",
+        "又"
+      ],
+      "tokens": [],
+      "answers": [
+        "才"
+      ],
+      "explanation_vi": "Muộn hơn dự tính: 才.",
+      "tip_vi": "Cấu trúc: 就 + V (sớm, nhanh) ; 才 + V (muộn, chậm)",
+      "contrast_vi": "Lỗi hay gặp: Nhầm hai từ vì cùng dịch “mới / đã”. Đặt 才 ở cuối câu.",
+      "prompt": "Chọn từ đúng: 他十点___起床，真晚。"
+    },
+    {
+      "id": "zh-h3-jiu-cai-3",
+      "topic_id": "zh-h3-jiu-cai",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "他",
+        "六点",
+        "就",
+        "起床",
+        "了"
+      ],
+      "answers": [
+        "他六点就起床了。"
+      ],
+      "explanation_vi": "就 đứng trước động từ.",
+      "tip_vi": "Cấu trúc: 就 + V (sớm, nhanh) ; 才 + V (muộn, chậm)",
+      "contrast_vi": "Lỗi hay gặp: Nhầm hai từ vì cùng dịch “mới / đã”. Đặt 才 ở cuối câu.",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy sáu giờ đã dậy rồi."
+    },
+    {
+      "id": "zh-h3-jiu-cai-4",
+      "topic_id": "zh-h3-jiu-cai",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "他",
+        "十点",
+        "才",
+        "起床"
+      ],
+      "answers": [
+        "他十点才起床。"
+      ],
+      "explanation_vi": "才 đứng trước động từ.",
+      "tip_vi": "Cấu trúc: 就 + V (sớm, nhanh) ; 才 + V (muộn, chậm)",
+      "contrast_vi": "Lỗi hay gặp: Nhầm hai từ vì cùng dịch “mới / đã”. Đặt 才 ở cuối câu.",
+      "prompt": "Xếp các mảnh thành câu đúng: Mười giờ anh ấy mới dậy."
+    },
+    {
+      "id": "zh-h3-jiu-cai-5",
+      "topic_id": "zh-h3-jiu-cai",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "他六点就起床，真早。",
+        "他六点就起床了，真早。"
+      ],
+      "explanation_vi": "Sớm dùng 就, không dùng 才.",
+      "tip_vi": "Cấu trúc: 就 + V (sớm, nhanh) ; 才 + V (muộn, chậm)",
+      "contrast_vi": "Lỗi hay gặp: Nhầm hai từ vì cùng dịch “mới / đã”. Đặt 才 ở cuối câu.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 他六点才起床，真早。（Anh ấy sáu giờ đã dậy, sớm thật.）"
+    },
+    {
+      "id": "zh-h3-ruguo-1",
+      "topic_id": "zh-h3-ruguo",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "就",
+        "才",
+        "没"
+      ],
+      "tokens": [],
+      "answers": [
+        "就"
+      ],
+      "explanation_vi": "Vế kết quả của 如果 dùng 就.",
+      "tip_vi": "Cấu trúc: 如果 / 要是 + điều kiện，(S) 就 + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 就 ở vế kết quả. Dùng 所以 thay 就.",
+      "prompt": "Chọn từ đúng: 如果天气好，我们___去公园。"
+    },
+    {
+      "id": "zh-h3-ruguo-2",
+      "topic_id": "zh-h3-ruguo",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "如果",
+        "因为",
+        "虽然"
+      ],
+      "tokens": [],
+      "answers": [
+        "如果"
+      ],
+      "explanation_vi": "Điều kiện giả định: 如果.",
+      "tip_vi": "Cấu trúc: 如果 / 要是 + điều kiện，(S) 就 + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 就 ở vế kết quả. Dùng 所以 thay 就.",
+      "prompt": "Chọn từ đúng: ___你有时间，请来我家。"
+    },
+    {
+      "id": "zh-h3-ruguo-3",
+      "topic_id": "zh-h3-ruguo",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "如果",
+        "明天",
+        "下雨",
+        "我",
+        "就",
+        "不去"
+      ],
+      "answers": [
+        "如果明天下雨，我就不去。"
+      ],
+      "explanation_vi": "如果…，S 就….",
+      "tip_vi": "Cấu trúc: 如果 / 要是 + điều kiện，(S) 就 + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 就 ở vế kết quả. Dùng 所以 thay 就.",
+      "prompt": "Xếp các mảnh thành câu đúng: Nếu ngày mai mưa thì tôi không đi."
+    },
+    {
+      "id": "zh-h3-ruguo-4",
+      "topic_id": "zh-h3-ruguo",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "如果",
+        "你",
+        "不去",
+        "我",
+        "也",
+        "不去"
+      ],
+      "answers": [
+        "如果你不去，我也不去。"
+      ],
+      "explanation_vi": "Vế sau dùng 也 hoặc 就.",
+      "tip_vi": "Cấu trúc: 如果 / 要是 + điều kiện，(S) 就 + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 就 ở vế kết quả. Dùng 所以 thay 就.",
+      "prompt": "Xếp các mảnh thành câu đúng: Nếu bạn không đi, tôi cũng không đi."
+    },
+    {
+      "id": "zh-h3-ruguo-5",
+      "topic_id": "zh-h3-ruguo",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "如果明天下雨，我就不去。",
+        "如果明天下雨，我不去。"
+      ],
+      "explanation_vi": "所以 là “nên”, không dùng với 如果.",
+      "tip_vi": "Cấu trúc: 如果 / 要是 + điều kiện，(S) 就 + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 就 ở vế kết quả. Dùng 所以 thay 就.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 如果明天下雨，所以我不去。（Nếu mai mưa thì tôi không đi.）"
+    },
+    {
+      "id": "zh-h3-suiran-1",
+      "topic_id": "zh-h3-suiran",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "但是",
+        "所以",
+        "因为"
+      ],
+      "tokens": [],
+      "answers": [
+        "但是"
+      ],
+      "explanation_vi": "虽然 đi cặp với 但是 / 可是.",
+      "tip_vi": "Cấu trúc: 虽然 + vế nhượng bộ，但是 / 可是 + vế chính",
+      "contrast_vi": "Lỗi hay gặp: Thêm 所以 hoặc 因为 vào cặp này. Chỉ dùng 虽然 mà bỏ 但是 hoặc 可是 ở vế sau.",
+      "prompt": "Chọn từ đúng: 虽然天气不好，___我们还是去了。"
+    },
+    {
+      "id": "zh-h3-suiran-2",
+      "topic_id": "zh-h3-suiran",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "虽然",
+        "如果",
+        "因为"
+      ],
+      "tokens": [],
+      "answers": [
+        "虽然"
+      ],
+      "explanation_vi": "Vế nhượng bộ mở đầu bằng 虽然.",
+      "tip_vi": "Cấu trúc: 虽然 + vế nhượng bộ，但是 / 可是 + vế chính",
+      "contrast_vi": "Lỗi hay gặp: Thêm 所以 hoặc 因为 vào cặp này. Chỉ dùng 虽然 mà bỏ 但是 hoặc 可是 ở vế sau.",
+      "prompt": "Chọn từ đúng: ___他很忙，但是还是来了。"
+    },
+    {
+      "id": "zh-h3-suiran-3",
+      "topic_id": "zh-h3-suiran",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "虽然",
+        "很累",
+        "但是",
+        "我",
+        "很高兴"
+      ],
+      "answers": [
+        "虽然很累，但是我很高兴。"
+      ],
+      "explanation_vi": "虽然…，但是….",
+      "tip_vi": "Cấu trúc: 虽然 + vế nhượng bộ，但是 / 可是 + vế chính",
+      "contrast_vi": "Lỗi hay gặp: Thêm 所以 hoặc 因为 vào cặp này. Chỉ dùng 虽然 mà bỏ 但是 hoặc 可是 ở vế sau.",
+      "prompt": "Xếp các mảnh thành câu đúng: Tuy mệt nhưng tôi rất vui."
+    },
+    {
+      "id": "zh-h3-suiran-4",
+      "topic_id": "zh-h3-suiran",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "虽然",
+        "他",
+        "不高",
+        "但是",
+        "篮球",
+        "打得很好"
+      ],
+      "answers": [
+        "虽然他不高，但是篮球打得很好。"
+      ],
+      "explanation_vi": "Chủ ngữ đứng sau 虽然 khi hai vế khác chủ ngữ.",
+      "tip_vi": "Cấu trúc: 虽然 + vế nhượng bộ，但是 / 可是 + vế chính",
+      "contrast_vi": "Lỗi hay gặp: Thêm 所以 hoặc 因为 vào cặp này. Chỉ dùng 虽然 mà bỏ 但是 hoặc 可是 ở vế sau.",
+      "prompt": "Xếp các mảnh thành câu đúng: Tuy anh ấy không cao nhưng chơi bóng rổ rất giỏi."
+    },
+    {
+      "id": "zh-h3-suiran-5",
+      "topic_id": "zh-h3-suiran",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "虽然很累，但是我很高兴。",
+        "虽然很累，可是我很高兴。"
+      ],
+      "explanation_vi": "所以 chỉ kết quả; ý đối lập dùng 但是 / 可是.",
+      "tip_vi": "Cấu trúc: 虽然 + vế nhượng bộ，但是 / 可是 + vế chính",
+      "contrast_vi": "Lỗi hay gặp: Thêm 所以 hoặc 因为 vào cặp này. Chỉ dùng 虽然 mà bỏ 但是 hoặc 可是 ở vế sau.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 虽然很累，所以我很高兴。（Tuy mệt nhưng tôi rất vui.）"
+    },
+    {
+      "id": "zh-h3-bujin-1",
+      "topic_id": "zh-h3-bujin",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "而且",
+        "但是",
+        "所以"
+      ],
+      "tokens": [],
+      "answers": [
+        "而且"
+      ],
+      "explanation_vi": "Bổ sung cùng hướng: 不但…而且….",
+      "tip_vi": "Cấu trúc: 不但 + vế 1，而且 + vế 2 (+ 也 / 还 / 都)",
+      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 而且 (ý đối lập, không phải bổ sung).",
+      "prompt": "Chọn từ đúng: 这个菜不但好吃，___便宜。"
+    },
+    {
+      "id": "zh-h3-bujin-2",
+      "topic_id": "zh-h3-bujin",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "而且",
+        "可是",
+        "因为"
+      ],
+      "tokens": [],
+      "answers": [
+        "而且"
+      ],
+      "explanation_vi": "而且 mở vế bổ sung.",
+      "tip_vi": "Cấu trúc: 不但 + vế 1，而且 + vế 2 (+ 也 / 还 / 都)",
+      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 而且 (ý đối lập, không phải bổ sung).",
+      "prompt": "Chọn từ đúng: 她不但漂亮，___很聪明。"
+    },
+    {
+      "id": "zh-h3-bujin-3",
+      "topic_id": "zh-h3-bujin",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "这个菜",
+        "不但",
+        "好吃",
+        "而且",
+        "便宜"
+      ],
+      "answers": [
+        "这个菜不但好吃，而且便宜。"
+      ],
+      "explanation_vi": "不但…而且….",
+      "tip_vi": "Cấu trúc: 不但 + vế 1，而且 + vế 2 (+ 也 / 还 / 都)",
+      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 而且 (ý đối lập, không phải bổ sung).",
+      "prompt": "Xếp các mảnh thành câu đúng: Món này không những ngon mà còn rẻ."
+    },
+    {
+      "id": "zh-h3-bujin-4",
+      "topic_id": "zh-h3-bujin",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "他",
+        "不但",
+        "会说",
+        "而且",
+        "会写"
+      ],
+      "answers": [
+        "他不但会说，而且会写。"
+      ],
+      "explanation_vi": "Cùng chủ ngữ: 不但 đứng sau chủ ngữ.",
+      "tip_vi": "Cấu trúc: 不但 + vế 1，而且 + vế 2 (+ 也 / 还 / 都)",
+      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 而且 (ý đối lập, không phải bổ sung).",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy không những biết nói mà còn biết viết."
+    },
+    {
+      "id": "zh-h3-bujin-5",
+      "topic_id": "zh-h3-bujin",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "这个菜不但好吃，而且便宜。"
+      ],
+      "explanation_vi": "但是 là đối lập; bổ sung dùng 而且.",
+      "tip_vi": "Cấu trúc: 不但 + vế 1，而且 + vế 2 (+ 也 / 还 / 都)",
+      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 而且 (ý đối lập, không phải bổ sung).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 这个菜不但好吃，但是便宜。（Món này không những ngon mà còn rẻ.）"
+    },
+    {
+      "id": "zh-h3-yibian-1",
+      "topic_id": "zh-h3-yibian",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "一边",
+        "一起",
+        "一下"
+      ],
+      "tokens": [],
+      "answers": [
+        "一边"
+      ],
+      "explanation_vi": "Hai hành động cùng lúc: 一边…一边….",
+      "tip_vi": "Cấu trúc: S + 一边 + V1 + 一边 + V2 ; S + 又 + adj + 又 + adj",
+      "contrast_vi": "Lỗi hay gặp: Dùng 一边 nối hai tính từ (×她一边漂亮一边聪明). Đặt 一边 trước chủ ngữ.",
+      "prompt": "Chọn từ đúng: 他___吃饭一边看电视。"
+    },
+    {
+      "id": "zh-h3-yibian-2",
+      "topic_id": "zh-h3-yibian",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "这个菜又好吃又便宜。",
+        "这个菜一边好吃一边便宜。",
+        "这个菜一起好吃一起便宜。"
+      ],
+      "tokens": [],
+      "answers": [
+        "这个菜又好吃又便宜。"
+      ],
+      "explanation_vi": "Hai tính chất dùng 又…又….",
+      "tip_vi": "Cấu trúc: S + 一边 + V1 + 一边 + V2 ; S + 又 + adj + 又 + adj",
+      "contrast_vi": "Lỗi hay gặp: Dùng 一边 nối hai tính từ (×她一边漂亮一边聪明). Đặt 一边 trước chủ ngữ.",
+      "prompt": "Chọn câu đúng: Món này vừa ngon vừa rẻ."
+    },
+    {
+      "id": "zh-h3-yibian-3",
+      "topic_id": "zh-h3-yibian",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "他",
+        "一边",
+        "吃饭",
+        "一边",
+        "看电视"
+      ],
+      "answers": [
+        "他一边吃饭一边看电视。"
+      ],
+      "explanation_vi": "一边 + V1 + 一边 + V2.",
+      "tip_vi": "Cấu trúc: S + 一边 + V1 + 一边 + V2 ; S + 又 + adj + 又 + adj",
+      "contrast_vi": "Lỗi hay gặp: Dùng 一边 nối hai tính từ (×她一边漂亮一边聪明). Đặt 一边 trước chủ ngữ.",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy vừa ăn cơm vừa xem ti vi."
+    },
+    {
+      "id": "zh-h3-yibian-4",
+      "topic_id": "zh-h3-yibian",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "我们",
+        "一边",
+        "走",
+        "一边",
+        "说"
+      ],
+      "answers": [
+        "我们一边走一边说。"
+      ],
+      "explanation_vi": "Hai động từ đồng thời.",
+      "tip_vi": "Cấu trúc: S + 一边 + V1 + 一边 + V2 ; S + 又 + adj + 又 + adj",
+      "contrast_vi": "Lỗi hay gặp: Dùng 一边 nối hai tính từ (×她一边漂亮一边聪明). Đặt 一边 trước chủ ngữ.",
+      "prompt": "Xếp các mảnh thành câu đúng: Chúng tôi vừa đi vừa nói."
+    },
+    {
+      "id": "zh-h3-yibian-5",
+      "topic_id": "zh-h3-yibian",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "她又漂亮又聪明。"
+      ],
+      "explanation_vi": "Hai tính từ dùng 又…又….",
+      "tip_vi": "Cấu trúc: S + 一边 + V1 + 一边 + V2 ; S + 又 + adj + 又 + adj",
+      "contrast_vi": "Lỗi hay gặp: Dùng 一边 nối hai tính từ (×她一边漂亮一边聪明). Đặt 一边 trước chủ ngữ.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 她一边漂亮一边聪明。（Cô ấy vừa đẹp vừa thông minh.）"
+    },
+    {
+      "id": "zh-h3-yuelaiyue-1",
+      "topic_id": "zh-h3-yuelaiyue",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "越",
+        "更",
+        "最"
+      ],
+      "tokens": [],
+      "answers": [
+        "越"
+      ],
+      "explanation_vi": "越来越 = ngày càng.",
+      "tip_vi": "Cấu trúc: 越来越 + adj / V ; 越 + V1 + 越 + adj / V2",
+      "contrast_vi": "Lỗi hay gặp: Thêm 很 hoặc 更 (×越来越很冷, ×越说越更好).",
+      "prompt": "Chọn từ đúng: 天气___来越冷了。"
+    },
+    {
+      "id": "zh-h3-yuelaiyue-2",
+      "topic_id": "zh-h3-yuelaiyue",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "好",
+        "很好",
+        "更好"
+      ],
+      "tokens": [],
+      "answers": [
+        "好"
+      ],
+      "explanation_vi": "Sau 越 không thêm 很 hay 更.",
+      "tip_vi": "Cấu trúc: 越来越 + adj / V ; 越 + V1 + 越 + adj / V2",
+      "contrast_vi": "Lỗi hay gặp: Thêm 很 hoặc 更 (×越来越很冷, ×越说越更好).",
+      "prompt": "Chọn từ đúng: 他的汉语越说越___。"
+    },
+    {
+      "id": "zh-h3-yuelaiyue-3",
+      "topic_id": "zh-h3-yuelaiyue",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "天气",
+        "越来越",
+        "冷",
+        "了"
+      ],
+      "answers": [
+        "天气越来越冷了。"
+      ],
+      "explanation_vi": "越来越 + adj + 了.",
+      "tip_vi": "Cấu trúc: 越来越 + adj / V ; 越 + V1 + 越 + adj / V2",
+      "contrast_vi": "Lỗi hay gặp: Thêm 很 hoặc 更 (×越来越很冷, ×越说越更好).",
+      "prompt": "Xếp các mảnh thành câu đúng: Thời tiết ngày càng lạnh."
+    },
+    {
+      "id": "zh-h3-yuelaiyue-4",
+      "topic_id": "zh-h3-yuelaiyue",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "雨",
+        "越",
+        "下",
+        "越",
+        "大"
+      ],
+      "answers": [
+        "雨越下越大。"
+      ],
+      "explanation_vi": "越 + V + 越 + adj.",
+      "tip_vi": "Cấu trúc: 越来越 + adj / V ; 越 + V1 + 越 + adj / V2",
+      "contrast_vi": "Lỗi hay gặp: Thêm 很 hoặc 更 (×越来越很冷, ×越说越更好).",
+      "prompt": "Xếp các mảnh thành câu đúng: Mưa càng rơi càng to."
+    },
+    {
+      "id": "zh-h3-yuelaiyue-5",
+      "topic_id": "zh-h3-yuelaiyue",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "天气越来越冷了。"
+      ],
+      "explanation_vi": "Sau 越来越 không thêm 很.",
+      "tip_vi": "Cấu trúc: 越来越 + adj / V ; 越 + V1 + 越 + adj / V2",
+      "contrast_vi": "Lỗi hay gặp: Thêm 很 hoặc 更 (×越来越很冷, ×越说越更好).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 天气越来越很冷了。（Thời tiết ngày càng lạnh.）"
+    },
+    {
+      "id": "zh-h3-chule-1",
+      "topic_id": "zh-h3-chule",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "还",
+        "都",
+        "才"
+      ],
+      "tokens": [],
+      "answers": [
+        "还"
+      ],
+      "explanation_vi": "Thêm vào ngoài A: 还.",
+      "tip_vi": "Cấu trúc: 除了 A 以外，(S) 还 / 也 + V (ngoài A còn) ; 除了 A 以外，(S) 都 + V (trừ A)",
+      "contrast_vi": "Lỗi hay gặp: Quên 还/也/都 ở vế sau. Nhầm 都 với 还 nên đảo ngược nghĩa.",
+      "prompt": "Chọn từ đúng: 除了英语以外，他___会说汉语。（Ngoài tiếng Anh còn biết tiếng Hán.）"
+    },
+    {
+      "id": "zh-h3-chule-2",
+      "topic_id": "zh-h3-chule",
+      "kind": "choose",
+      "level": 3,
+      "choices": [
+        "都",
+        "还",
+        "就"
+      ],
+      "tokens": [],
+      "answers": [
+        "都"
+      ],
+      "explanation_vi": "Loại trừ A, còn lại đều: 都.",
+      "tip_vi": "Cấu trúc: 除了 A 以外，(S) 还 / 也 + V (ngoài A còn) ; 除了 A 以外，(S) 都 + V (trừ A)",
+      "contrast_vi": "Lỗi hay gặp: Quên 还/也/都 ở vế sau. Nhầm 都 với 还 nên đảo ngược nghĩa.",
+      "prompt": "Chọn từ đúng: 除了小王以外，大家___来了。（Trừ Tiểu Vương, mọi người đều đến.）"
+    },
+    {
+      "id": "zh-h3-chule-3",
+      "topic_id": "zh-h3-chule",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "除了",
+        "英语",
+        "以外",
+        "他",
+        "还",
+        "会说",
+        "汉语"
+      ],
+      "answers": [
+        "除了英语以外，他还会说汉语。"
+      ],
+      "explanation_vi": "除了…以外，…还….",
+      "tip_vi": "Cấu trúc: 除了 A 以外，(S) 还 / 也 + V (ngoài A còn) ; 除了 A 以外，(S) 都 + V (trừ A)",
+      "contrast_vi": "Lỗi hay gặp: Quên 还/也/都 ở vế sau. Nhầm 都 với 还 nên đảo ngược nghĩa.",
+      "prompt": "Xếp các mảnh thành câu đúng: Ngoài tiếng Anh, anh ấy còn biết nói tiếng Hán."
+    },
+    {
+      "id": "zh-h3-chule-4",
+      "topic_id": "zh-h3-chule",
+      "kind": "build",
+      "level": 3,
+      "choices": [],
+      "tokens": [
+        "除了",
+        "我",
+        "以外",
+        "大家",
+        "都",
+        "来了"
+      ],
+      "answers": [
+        "除了我以外，大家都来了。"
+      ],
+      "explanation_vi": "除了…以外，…都….",
+      "tip_vi": "Cấu trúc: 除了 A 以外，(S) 还 / 也 + V (ngoài A còn) ; 除了 A 以外，(S) 都 + V (trừ A)",
+      "contrast_vi": "Lỗi hay gặp: Quên 还/也/都 ở vế sau. Nhầm 都 với 还 nên đảo ngược nghĩa.",
+      "prompt": "Xếp các mảnh thành câu đúng: Trừ tôi ra, mọi người đều đến."
+    },
+    {
+      "id": "zh-h3-chule-5",
+      "topic_id": "zh-h3-chule",
+      "kind": "fix",
+      "level": 3,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "除了小王以外，大家都来了。"
+      ],
+      "explanation_vi": "Loại trừ A thì dùng 都, không dùng 也.",
+      "tip_vi": "Cấu trúc: 除了 A 以外，(S) 还 / 也 + V (ngoài A còn) ; 除了 A 以外，(S) 都 + V (trừ A)",
+      "contrast_vi": "Lỗi hay gặp: Quên 还/也/都 ở vế sau. Nhầm 都 với 还 nên đảo ngược nghĩa.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 除了小王以外，大家也来了。（Trừ Tiểu Vương, mọi người đều đến.）"
+    }
+  ]
+}

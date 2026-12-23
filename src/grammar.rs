@@ -53,10 +53,13 @@ pub struct Exercise {
     pub contrast_vi: String,
 }
 /// Answer comparison key per language: Japanese ignores spaces, 。 and kana script/width
-/// (§3.3); every other language keeps the English typography rules.
+/// (§3.3); Chinese ignores spaces, punctuation and traditional/simplified; every other
+/// language keeps the English typography rules.
 fn norm_lang(lang: &str, s: &str) -> String {
     if lang == "ja" {
         crate::ja::kana::to_hiragana(&crate::ja::text::normalize_ja(s))
+    } else if lang == "zh" {
+        crate::zh::text::normalize_zh(s)
     } else {
         norm(s)
     }
@@ -105,6 +108,15 @@ mod tests {
             norm_lang("ja", "がくせいです"),
             norm_lang("ja", "がくせいます")
         );
+    }
+    #[test]
+    fn chinese_answers_ignore_spaces_punctuation_and_traditional_forms() {
+        assert_eq!(
+            norm_lang("zh", "我 在 學校 學習。"),
+            norm_lang("zh", "我在学校学习")
+        );
+        assert_eq!(norm_lang("zh", "你呢？"), norm_lang("zh", "你呢?"));
+        assert_ne!(norm_lang("zh", "我比他高"), norm_lang("zh", "他比我高"));
     }
     #[test]
     fn grammar_validator_rejects_orphans_duplicate_options_and_inconsistent_builder() {

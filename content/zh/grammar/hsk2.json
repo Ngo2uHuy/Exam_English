@@ -1,0 +1,1454 @@
+{
+  "grammar_topics": [
+    {
+      "id": "zh-h2-bi",
+      "name_vi": "so sánh với 比",
+      "rule_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj\nÝ nghĩa: A hơn B; phủ định “không bằng” dùng 没有.\nCách dùng: 比 đứng giữa hai vế so sánh, tính từ ở cuối. Muốn nhấn mức độ thì thêm 更 / 还 trước tính từ, hoặc 多了 / 一点儿 / số lượng sau tính từ.\nLỗi hay gặp của người Việt: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).\nVí dụ:\n1. 他比我高。 (Tā bǐ wǒ gāo.) — Anh ấy cao hơn tôi.\n2. 今天比昨天更冷。 (Jīntiān bǐ zuótiān gèng lěng.) — Hôm nay lạnh hơn hôm qua.\n3. 我没有他高。 (Wǒ méiyǒu tā gāo.) — Tôi không cao bằng anh ấy.\n4. 她比我大两岁。 (Tā bǐ wǒ dà liǎng suì.) — Cô ấy lớn hơn tôi hai tuổi.",
+      "level": 2,
+      "order": 15,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-de-deg",
+      "name_vi": "得：bổ ngữ trạng thái",
+      "rule_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj\nÝ nghĩa: Nói hành động được thực hiện như thế nào (nhanh, tốt, đẹp…).\nCách dùng: Tính từ đứng sau 得 và thường có 很. Khi có tân ngữ, lặp động từ: 说汉语说得很好 (hoặc 汉语说得很好). Phủ định: V + 得 + 不 + adj.\nLỗi hay gặp của người Việt: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).\nVí dụ:\n1. 他跑得很快。 (Tā pǎo de hěn kuài.) — Anh ấy chạy rất nhanh.\n2. 她说汉语说得很好。 (Tā shuō Hànyǔ shuō de hěn hǎo.) — Cô ấy nói tiếng Hán rất tốt.\n3. 我做得不好。 (Wǒ zuò de bù hǎo.) — Tôi làm không tốt.",
+      "level": 2,
+      "order": 16,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-guo",
+      "name_vi": "过：đã từng",
+      "rule_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？\nÝ nghĩa: Từng trải qua việc gì ít nhất một lần (kinh nghiệm).\nCách dùng: 过 đặt ngay sau động từ. Phủ định dùng 没(有) + V + 过, giữ 过. Hỏi: V + 过 … 吗？ hoặc … V 过没有？\nLỗi hay gặp của người Việt: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.\nVí dụ:\n1. 我去过北京。 (Wǒ qù guo Běijīng.) — Tôi đã từng đến Bắc Kinh.\n2. 他没吃过饺子。 (Tā méi chī guo jiǎozi.) — Anh ấy chưa từng ăn sủi cảo.\n3. 你看过这个电影吗？ (Nǐ kàn guo zhège diànyǐng ma?) — Bạn từng xem bộ phim này chưa?",
+      "level": 2,
+      "order": 17,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-yijing",
+      "name_vi": "已经…了",
+      "rule_vi": "Cấu trúc: S + 已经 + V / adj + 了 ; 还没(有)…呢\nÝ nghĩa: Việc đã xảy ra hoặc trạng thái đã đạt; “chưa” nói 还没…呢.\nCách dùng: 已经 đứng trước động từ, 了 thường ở cuối. Phủ định “chưa” là 还没(有) + V, không dùng 已经 và không có 了.\nLỗi hay gặp của người Việt: Bỏ 了. Đặt 已经 sau động từ (×他走已经了). Dùng 已经 với 没.\nVí dụ:\n1. 他已经走了。 (Tā yǐjīng zǒu le.) — Anh ấy đã đi rồi.\n2. 现在已经十点了。 (Xiànzài yǐjīng shí diǎn le.) — Bây giờ đã mười giờ rồi.\n3. 我还没吃饭呢。 (Wǒ hái méi chī fàn ne.) — Tôi vẫn chưa ăn cơm.",
+      "level": 2,
+      "order": 18,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-nengkeyi",
+      "name_vi": "能 / 可以 / 会",
+      "rule_vi": "Cấu trúc: S + 能 / 可以 / 会 + V ; phủ định: 不能 / 不可以 / 不会\nÝ nghĩa: 会: biết do học; 能: có khả năng hoặc điều kiện cho phép; 可以: được phép, có thể.\nCách dùng: Hỏi xin phép dùng 可以 hoặc 能: 这儿可以照相吗？ Cấm đoán thường dùng 不能 hoặc 不可以. Khi ốm hay bận mà “không thể” thì dùng 不能, không dùng 不会.\nLỗi hay gặp của người Việt: Dùng 会 để xin phép. Dùng 可以 để nói kỹ năng (×我可以说汉语 khi muốn nói “biết nói”).\nVí dụ:\n1. 我会游泳。 (Wǒ huì yóuyǒng.) — Tôi biết bơi.\n2. 今天我不能去。 (Jīntiān wǒ bù néng qù.) — Hôm nay tôi không thể đi.\n3. 这儿可以照相吗？ (Zhèr kěyǐ zhàoxiàng ma?) — Ở đây chụp ảnh được không?",
+      "level": 2,
+      "order": 19,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-kuaiyaole",
+      "name_vi": "快要 / 就要…了：sắp",
+      "rule_vi": "Cấu trúc: 快(要) / 就要 + V / adj + 了\nÝ nghĩa: Việc sắp xảy ra.\nCách dùng: 快要 và 就要 đều chỉ sự sắp tới, câu kết thúc bằng 了. Khi trước đó có mốc thời gian cụ thể (明天, 下个月) chỉ dùng 就要, không dùng 快要.\nLỗi hay gặp của người Việt: Bỏ 了. Dùng 快要 cùng mốc thời gian cụ thể (×明天快要放假了).\nVí dụ:\n1. 火车快要开了。 (Huǒchē kuài yào kāi le.) — Tàu sắp chạy rồi.\n2. 我们就要放假了。 (Wǒmen jiù yào fàngjià le.) — Chúng tôi sắp nghỉ rồi.\n3. 天快黑了。 (Tiān kuài hēi le.) — Trời sắp tối rồi.",
+      "level": 2,
+      "order": 20,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-youzai",
+      "name_vi": "又 và 再",
+      "rule_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)\nÝ nghĩa: Cả hai đều là “lại / nữa”; 又 cho việc đã xảy ra, 再 cho việc chưa xảy ra.\nCách dùng: 又 thường đi với 了 hoặc quá khứ. 再 dùng trong lời đề nghị, kế hoạch tương lai, cầu khiến: 请再说一遍.\nLỗi hay gặp của người Việt: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.\nVí dụ:\n1. 他昨天来了，今天又来了。 (Tā zuótiān lái le, jīntiān yòu lái le.) — Hôm qua anh ấy đến, hôm nay lại đến.\n2. 请再说一遍。 (Qǐng zài shuō yí biàn.) — Xin nói lại một lần nữa.\n3. 明天再来吧。 (Míngtiān zài lái ba.) — Mai hãy đến lại nhé.",
+      "level": 2,
+      "order": 21,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-genheyiqi",
+      "name_vi": "跟 / 和…一起",
+      "rule_vi": "Cấu trúc: S + 跟 / 和 + A + 一起 + V ; A 和 B\nÝ nghĩa: Làm việc gì cùng với ai; 和 còn nối hai danh từ.\nCách dùng: 跟/和 + người đứng trước 一起 và động từ. 和 chỉ nối danh từ hoặc đại từ, không nối hai động từ hay hai câu.\nLỗi hay gặp của người Việt: Đặt “cùng nhau” cuối câu (×我去超市一起和他). Dùng 和 nối hai động từ (×我吃饭和看电视).\nVí dụ:\n1. 我和朋友一起去看电影。 (Wǒ hé péngyou yìqǐ qù kàn diànyǐng.) — Tôi cùng bạn đi xem phim.\n2. 他跟我一起学习。 (Tā gēn wǒ yìqǐ xuéxí.) — Anh ấy học cùng tôi.\n3. 我和他都是学生。 (Wǒ hé tā dōu shì xuésheng.) — Tôi và anh ấy đều là học sinh.",
+      "level": 2,
+      "order": 22,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-gei",
+      "name_vi": "给：cho / làm cho ai",
+      "rule_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật\nÝ nghĩa: 给 + người đứng trước động từ để nói làm việc đó cho / đến ai; 给 cũng là động từ “cho”.\nCách dùng: Người nhận việc (gọi điện, viết thư, mua quà) đứng sau 给 và trước động từ. 请给我… là cách xin lịch sự.\nLỗi hay gặp của người Việt: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.\nVí dụ:\n1. 我给妈妈打电话。 (Wǒ gěi māma dǎ diànhuà.) — Tôi gọi điện cho mẹ.\n2. 他给我一本书。 (Tā gěi wǒ yì běn shū.) — Anh ấy cho tôi một cuốn sách.\n3. 请给我一杯茶。 (Qǐng gěi wǒ yì bēi chá.) — Xin cho tôi một cốc trà.",
+      "level": 2,
+      "order": 23,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-cong-li",
+      "name_vi": "从…到 và 离",
+      "rule_vi": "Cấu trúc: 从 A 到 B ; A 离 B + (很)近 / 远 ; 从 + nơi chốn + V\nÝ nghĩa: 从…到: từ … đến (thời gian, nơi chốn); 离: cách (khoảng cách giữa hai địa điểm).\nCách dùng: 从 chỉ điểm xuất phát. 离 chỉ khoảng cách, không chỉ hướng đi. 从 + nơi chốn + 来 = đến từ đâu.\nLỗi hay gặp của người Việt: Dùng 从 thay cho 离 khi nói khoảng cách (×学校从我家很近).\nVí dụ:\n1. 我从八点到十二点上课。 (Wǒ cóng bā diǎn dào shí'èr diǎn shàng kè.) — Tôi học từ tám giờ đến mười hai giờ.\n2. 学校离我家很近。 (Xuéxiào lí wǒ jiā hěn jìn.) — Trường cách nhà tôi rất gần.\n3. 他从北京来。 (Tā cóng Běijīng lái.) — Anh ấy đến từ Bắc Kinh.",
+      "level": 2,
+      "order": 24,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-yinwei",
+      "name_vi": "因为…所以…",
+      "rule_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả\nÝ nghĩa: Vì … nên …; nói lý do và kết quả.\nCách dùng: Tiếng Hán dùng được cả cặp 因为…所以…, và cũng có thể bỏ một vế. Không dùng 但是 trong cặp này.\nLỗi hay gặp của người Việt: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.\nVí dụ:\n1. 因为下雨，所以我没去。 (Yīnwèi xià yǔ, suǒyǐ wǒ méi qù.) — Vì trời mưa nên tôi không đi.\n2. 他病了，所以没来上课。 (Tā bìng le, suǒyǐ méi lái shàng kè.) — Anh ấy ốm nên không đến lớp.\n3. 我没去，因为我很忙。 (Wǒ méi qù, yīnwèi wǒ hěn máng.) — Tôi không đi vì tôi bận.",
+      "level": 2,
+      "order": 25,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-haishi-huozhe",
+      "name_vi": "还是 và 或者",
+      "rule_vi": "Cấu trúc: A 还是 B？ (hỏi chọn) ; A 或者 B (câu trần thuật)\nÝ nghĩa: Cả hai đều là “hoặc”: 还是 dùng khi hỏi chọn, 或者 dùng khi nói.\nCách dùng: 还是 tạo câu hỏi chọn một trong hai. 或者 dùng trong câu trần thuật để liệt kê khả năng, không dùng trong câu hỏi lựa chọn.\nLỗi hay gặp của người Việt: Dùng 或者 trong câu hỏi “A hay B?”.\nVí dụ:\n1. 你喝茶还是喝咖啡？ (Nǐ hē chá háishi hē kāfēi?) — Bạn uống trà hay uống cà phê?\n2. 我想喝茶或者咖啡。 (Wǒ xiǎng hē chá huòzhě kāfēi.) — Tôi muốn uống trà hoặc cà phê.\n3. 你去还是我去？ (Nǐ qù háishi wǒ qù?) — Bạn đi hay tôi đi?",
+      "level": 2,
+      "order": 26,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-yidian",
+      "name_vi": "一点儿 và 有点儿",
+      "rule_vi": "Cấu trúc: adj + 一点儿 ; 有点儿 + adj ; V + 一点儿 + N\nÝ nghĩa: 一点儿: một chút (so sánh, đề nghị); 有点儿: hơi (thường chê, không hài lòng).\nCách dùng: 有点儿 đứng trước tính từ, hay đi với ý tiêu cực: 有点儿贵. 一点儿 đứng sau tính từ hoặc trước danh từ: 便宜一点儿, 喝一点儿水.\nLỗi hay gặp của người Việt: Đảo vị trí (×贵有点儿, ×一点儿贵).\nVí dụ:\n1. 这个有点儿贵。 (Zhège yǒudiǎnr guì.) — Cái này hơi đắt.\n2. 请便宜一点儿。 (Qǐng piányi yìdiǎnr.) — Xin rẻ hơn một chút.\n3. 我想喝一点儿水。 (Wǒ xiǎng hē yìdiǎnr shuǐ.) — Tôi muốn uống một chút nước.",
+      "level": 2,
+      "order": 27,
+      "lang": "zh",
+      "hsk": 2
+    },
+    {
+      "id": "zh-h2-lai-qu",
+      "name_vi": "来 / 去 + nơi chốn + động từ",
+      "rule_vi": "Cấu trúc: S + 去 / 来 + nơi chốn (+ V + O)\nÝ nghĩa: Đi / đến một nơi để làm gì.\nCách dùng: 去 (đi, xa người nói) và 来 (đến, về phía người nói) đi thẳng với nơi chốn, không cần 到. Mục đích đặt sau nơi chốn.\nLỗi hay gặp của người Việt: Thêm 到 vô cớ (×我去到商店). Đặt mục đích trước 去 (×我买东西去商店).\nVí dụ:\n1. 我去商店买东西。 (Wǒ qù shāngdiàn mǎi dōngxi.) — Tôi đến cửa hàng mua đồ.\n2. 他来我家吃饭。 (Tā lái wǒ jiā chī fàn.) — Anh ấy đến nhà tôi ăn cơm.\n3. 请进来。 (Qǐng jìnlai.) — Mời vào.",
+      "level": 2,
+      "order": 28,
+      "lang": "zh",
+      "hsk": 2
+    }
+  ],
+  "grammar_exercises": [
+    {
+      "id": "zh-h2-bi-1",
+      "topic_id": "zh-h2-bi",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "比",
+        "跟",
+        "和"
+      ],
+      "tokens": [],
+      "answers": [
+        "比"
+      ],
+      "explanation_vi": "So sánh hơn dùng 比.",
+      "tip_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj",
+      "contrast_vi": "Lỗi hay gặp: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
+      "prompt": "Chọn từ đúng: 他___我高。（Anh ấy cao hơn tôi.）"
+    },
+    {
+      "id": "zh-h2-bi-2",
+      "topic_id": "zh-h2-bi",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "他比我高多了。",
+        "他比我很高。",
+        "他比我非常高。"
+      ],
+      "tokens": [],
+      "answers": [
+        "他比我高多了。"
+      ],
+      "explanation_vi": "Sau 比 không dùng 很; muốn nói “nhiều” thì thêm 多了.",
+      "tip_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj",
+      "contrast_vi": "Lỗi hay gặp: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
+      "prompt": "Chọn câu đúng: Anh ấy cao hơn tôi nhiều."
+    },
+    {
+      "id": "zh-h2-bi-3",
+      "topic_id": "zh-h2-bi",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "今天",
+        "比",
+        "昨天",
+        "热"
+      ],
+      "answers": [
+        "今天比昨天热。"
+      ],
+      "explanation_vi": "A 比 B + tính từ.",
+      "tip_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj",
+      "contrast_vi": "Lỗi hay gặp: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
+      "prompt": "Xếp các mảnh thành câu đúng: Hôm nay nóng hơn hôm qua."
+    },
+    {
+      "id": "zh-h2-bi-4",
+      "topic_id": "zh-h2-bi",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "她",
+        "比",
+        "我",
+        "大",
+        "两岁"
+      ],
+      "answers": [
+        "她比我大两岁。"
+      ],
+      "explanation_vi": "Số lượng đứng sau tính từ.",
+      "tip_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj",
+      "contrast_vi": "Lỗi hay gặp: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
+      "prompt": "Xếp các mảnh thành câu đúng: Cô ấy lớn hơn tôi hai tuổi."
+    },
+    {
+      "id": "zh-h2-bi-5",
+      "topic_id": "zh-h2-bi",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "这个比那个贵。",
+        "这个比那个更贵。"
+      ],
+      "explanation_vi": "Sau 比 bỏ 很, dùng 更 nếu cần nhấn.",
+      "tip_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj",
+      "contrast_vi": "Lỗi hay gặp: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 这个比那个很贵。（Cái này đắt hơn cái kia.）"
+    },
+    {
+      "id": "zh-h2-de-deg-1",
+      "topic_id": "zh-h2-de-deg",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "得",
+        "的",
+        "地"
+      ],
+      "tokens": [],
+      "answers": [
+        "得"
+      ],
+      "explanation_vi": "得 nối động từ với bổ ngữ trạng thái.",
+      "tip_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj",
+      "contrast_vi": "Lỗi hay gặp: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).",
+      "prompt": "Chọn từ đúng: 他跑___很快。"
+    },
+    {
+      "id": "zh-h2-de-deg-2",
+      "topic_id": "zh-h2-de-deg",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "她唱歌唱得很好。",
+        "她很唱歌唱好。",
+        "她唱得歌很好。"
+      ],
+      "tokens": [],
+      "answers": [
+        "她唱歌唱得很好。"
+      ],
+      "explanation_vi": "Có tân ngữ thì lặp động từ trước 得.",
+      "tip_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj",
+      "contrast_vi": "Lỗi hay gặp: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).",
+      "prompt": "Chọn câu đúng: Cô ấy hát rất hay."
+    },
+    {
+      "id": "zh-h2-de-deg-3",
+      "topic_id": "zh-h2-de-deg",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "他",
+        "跑",
+        "得",
+        "很快"
+      ],
+      "answers": [
+        "他跑得很快。"
+      ],
+      "explanation_vi": "V + 得 + adj.",
+      "tip_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj",
+      "contrast_vi": "Lỗi hay gặp: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy chạy rất nhanh."
+    },
+    {
+      "id": "zh-h2-de-deg-4",
+      "topic_id": "zh-h2-de-deg",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "她",
+        "说",
+        "汉语",
+        "说",
+        "得",
+        "很好"
+      ],
+      "answers": [
+        "她说汉语说得很好。",
+        "她汉语说得很好。"
+      ],
+      "explanation_vi": "Lặp động từ khi có tân ngữ.",
+      "tip_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj",
+      "contrast_vi": "Lỗi hay gặp: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).",
+      "prompt": "Xếp các mảnh thành câu đúng: Cô ấy nói tiếng Hán rất tốt."
+    },
+    {
+      "id": "zh-h2-de-deg-5",
+      "topic_id": "zh-h2-de-deg",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "他跑得很快。"
+      ],
+      "explanation_vi": "Bổ ngữ trạng thái dùng 得 (de), không phải 的.",
+      "tip_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj",
+      "contrast_vi": "Lỗi hay gặp: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 他跑的很快。（Anh ấy chạy rất nhanh.）"
+    },
+    {
+      "id": "zh-h2-guo-1",
+      "topic_id": "zh-h2-guo",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "过",
+        "着",
+        "呢"
+      ],
+      "tokens": [],
+      "answers": [
+        "过"
+      ],
+      "explanation_vi": "“Đã từng” dùng 过 sau động từ.",
+      "tip_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？",
+      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.",
+      "prompt": "Chọn từ đúng: 我去___北京。（Tôi đã từng đến Bắc Kinh.）"
+    },
+    {
+      "id": "zh-h2-guo-2",
+      "topic_id": "zh-h2-guo",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "我没吃过烤鸭。",
+        "我不吃过烤鸭。",
+        "我没吃了烤鸭。"
+      ],
+      "tokens": [],
+      "answers": [
+        "我没吃过烤鸭。"
+      ],
+      "explanation_vi": "Phủ định kinh nghiệm: 没 + V + 过.",
+      "tip_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？",
+      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.",
+      "prompt": "Chọn câu đúng: Tôi chưa từng ăn vịt quay."
+    },
+    {
+      "id": "zh-h2-guo-3",
+      "topic_id": "zh-h2-guo",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "我",
+        "去过",
+        "北京"
+      ],
+      "answers": [
+        "我去过北京。"
+      ],
+      "explanation_vi": "V + 过 + nơi chốn.",
+      "tip_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？",
+      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi đã từng đến Bắc Kinh."
+    },
+    {
+      "id": "zh-h2-guo-4",
+      "topic_id": "zh-h2-guo",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "你",
+        "看过",
+        "这个",
+        "电影",
+        "吗"
+      ],
+      "answers": [
+        "你看过这个电影吗？"
+      ],
+      "explanation_vi": "Hỏi bằng 吗 cuối câu.",
+      "tip_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？",
+      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.",
+      "prompt": "Xếp các mảnh thành câu đúng: Bạn từng xem bộ phim này chưa?"
+    },
+    {
+      "id": "zh-h2-guo-5",
+      "topic_id": "zh-h2-guo",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我没去过上海。"
+      ],
+      "explanation_vi": "Chưa từng: 没 + V + 过.",
+      "tip_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？",
+      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我不去过上海。（Tôi chưa từng đến Thượng Hải.）"
+    },
+    {
+      "id": "zh-h2-yijing-1",
+      "topic_id": "zh-h2-yijing",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "已经",
+        "还",
+        "常常"
+      ],
+      "tokens": [],
+      "answers": [
+        "已经"
+      ],
+      "explanation_vi": "已经 … 了 = đã … rồi.",
+      "tip_vi": "Cấu trúc: S + 已经 + V / adj + 了 ; 还没(有)…呢",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 了. Đặt 已经 sau động từ (×他走已经了). Dùng 已经 với 没.",
+      "prompt": "Chọn từ đúng: 他___走了。（Anh ấy đã đi rồi.）"
+    },
+    {
+      "id": "zh-h2-yijing-2",
+      "topic_id": "zh-h2-yijing",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "我还没吃饭呢。",
+        "我已经没吃饭。",
+        "我不还吃饭。"
+      ],
+      "tokens": [],
+      "answers": [
+        "我还没吃饭呢。"
+      ],
+      "explanation_vi": "“Chưa” = 还没(有) … 呢.",
+      "tip_vi": "Cấu trúc: S + 已经 + V / adj + 了 ; 还没(有)…呢",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 了. Đặt 已经 sau động từ (×他走已经了). Dùng 已经 với 没.",
+      "prompt": "Chọn câu đúng: Tôi vẫn chưa ăn cơm."
+    },
+    {
+      "id": "zh-h2-yijing-3",
+      "topic_id": "zh-h2-yijing",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "他",
+        "已经",
+        "走",
+        "了"
+      ],
+      "answers": [
+        "他已经走了。"
+      ],
+      "explanation_vi": "已经 trước động từ, 了 cuối câu.",
+      "tip_vi": "Cấu trúc: S + 已经 + V / adj + 了 ; 还没(有)…呢",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 了. Đặt 已经 sau động từ (×他走已经了). Dùng 已经 với 没.",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy đã đi rồi."
+    },
+    {
+      "id": "zh-h2-yijing-4",
+      "topic_id": "zh-h2-yijing",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "现在",
+        "已经",
+        "十点",
+        "了"
+      ],
+      "answers": [
+        "现在已经十点了。"
+      ],
+      "explanation_vi": "了 báo trạng thái đã đến.",
+      "tip_vi": "Cấu trúc: S + 已经 + V / adj + 了 ; 还没(有)…呢",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 了. Đặt 已经 sau động từ (×他走已经了). Dùng 已经 với 没.",
+      "prompt": "Xếp các mảnh thành câu đúng: Bây giờ đã mười giờ rồi."
+    },
+    {
+      "id": "zh-h2-yijing-5",
+      "topic_id": "zh-h2-yijing",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "他已经走了。"
+      ],
+      "explanation_vi": "已经 phải đứng trước động từ.",
+      "tip_vi": "Cấu trúc: S + 已经 + V / adj + 了 ; 还没(有)…呢",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 了. Đặt 已经 sau động từ (×他走已经了). Dùng 已经 với 没.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 他走已经了。（Anh ấy đã đi rồi.）"
+    },
+    {
+      "id": "zh-h2-nengkeyi-1",
+      "topic_id": "zh-h2-nengkeyi",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "能",
+        "会",
+        "想"
+      ],
+      "tokens": [],
+      "answers": [
+        "能"
+      ],
+      "explanation_vi": "Quy định không cho phép: 不能.",
+      "tip_vi": "Cấu trúc: S + 能 / 可以 / 会 + V ; phủ định: 不能 / 不可以 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dùng 会 để xin phép. Dùng 可以 để nói kỹ năng (×我可以说汉语 khi muốn nói “biết nói”).",
+      "prompt": "Chọn từ đúng: 这里不___抽烟。（Ở đây không được hút thuốc.）"
+    },
+    {
+      "id": "zh-h2-nengkeyi-2",
+      "topic_id": "zh-h2-nengkeyi",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "会",
+        "可以",
+        "要"
+      ],
+      "tokens": [],
+      "answers": [
+        "会"
+      ],
+      "explanation_vi": "Biết một kỹ năng đã học: 会.",
+      "tip_vi": "Cấu trúc: S + 能 / 可以 / 会 + V ; phủ định: 不能 / 不可以 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dùng 会 để xin phép. Dùng 可以 để nói kỹ năng (×我可以说汉语 khi muốn nói “biết nói”).",
+      "prompt": "Chọn từ đúng: 我___游泳，但是今天感冒了。（Tôi biết bơi…）"
+    },
+    {
+      "id": "zh-h2-nengkeyi-3",
+      "topic_id": "zh-h2-nengkeyi",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "这儿",
+        "可以",
+        "照相",
+        "吗"
+      ],
+      "answers": [
+        "这儿可以照相吗？"
+      ],
+      "explanation_vi": "Xin phép: 可以 … 吗.",
+      "tip_vi": "Cấu trúc: S + 能 / 可以 / 会 + V ; phủ định: 不能 / 不可以 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dùng 会 để xin phép. Dùng 可以 để nói kỹ năng (×我可以说汉语 khi muốn nói “biết nói”).",
+      "prompt": "Xếp các mảnh thành câu đúng: Ở đây chụp ảnh được không?"
+    },
+    {
+      "id": "zh-h2-nengkeyi-4",
+      "topic_id": "zh-h2-nengkeyi",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "今天",
+        "我",
+        "不能",
+        "去"
+      ],
+      "answers": [
+        "今天我不能去。",
+        "我今天不能去。"
+      ],
+      "explanation_vi": "不能 đứng trước động từ.",
+      "tip_vi": "Cấu trúc: S + 能 / 可以 / 会 + V ; phủ định: 不能 / 不可以 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dùng 会 để xin phép. Dùng 可以 để nói kỹ năng (×我可以说汉语 khi muốn nói “biết nói”).",
+      "prompt": "Xếp các mảnh thành câu đúng: Hôm nay tôi không thể đi."
+    },
+    {
+      "id": "zh-h2-nengkeyi-5",
+      "topic_id": "zh-h2-nengkeyi",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我会说汉语。"
+      ],
+      "explanation_vi": "Kỹ năng học được dùng 会.",
+      "tip_vi": "Cấu trúc: S + 能 / 可以 / 会 + V ; phủ định: 不能 / 不可以 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dùng 会 để xin phép. Dùng 可以 để nói kỹ năng (×我可以说汉语 khi muốn nói “biết nói”).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我可以说汉语。（Tôi biết nói tiếng Hán.）"
+    },
+    {
+      "id": "zh-h2-kuaiyaole-1",
+      "topic_id": "zh-h2-kuaiyaole",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "快要",
+        "已经",
+        "正在"
+      ],
+      "tokens": [],
+      "answers": [
+        "快要"
+      ],
+      "explanation_vi": "“Sắp” dùng 快要 … 了.",
+      "tip_vi": "Cấu trúc: 快(要) / 就要 + V / adj + 了",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 了. Dùng 快要 cùng mốc thời gian cụ thể (×明天快要放假了).",
+      "prompt": "Chọn từ đúng: 火车___开了。（Tàu sắp chạy rồi.）"
+    },
+    {
+      "id": "zh-h2-kuaiyaole-2",
+      "topic_id": "zh-h2-kuaiyaole",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "就要",
+        "快要",
+        "刚"
+      ],
+      "tokens": [],
+      "answers": [
+        "就要"
+      ],
+      "explanation_vi": "Có mốc thời gian cụ thể thì dùng 就要.",
+      "tip_vi": "Cấu trúc: 快(要) / 就要 + V / adj + 了",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 了. Dùng 快要 cùng mốc thời gian cụ thể (×明天快要放假了).",
+      "prompt": "Chọn từ đúng: 明天我们___放假了。（Ngày mai chúng tôi nghỉ.）"
+    },
+    {
+      "id": "zh-h2-kuaiyaole-3",
+      "topic_id": "zh-h2-kuaiyaole",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "火车",
+        "快要",
+        "开",
+        "了"
+      ],
+      "answers": [
+        "火车快要开了。"
+      ],
+      "explanation_vi": "快要 + V + 了.",
+      "tip_vi": "Cấu trúc: 快(要) / 就要 + V / adj + 了",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 了. Dùng 快要 cùng mốc thời gian cụ thể (×明天快要放假了).",
+      "prompt": "Xếp các mảnh thành câu đúng: Tàu sắp chạy rồi."
+    },
+    {
+      "id": "zh-h2-kuaiyaole-4",
+      "topic_id": "zh-h2-kuaiyaole",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "天",
+        "快",
+        "黑",
+        "了"
+      ],
+      "answers": [
+        "天快黑了。"
+      ],
+      "explanation_vi": "快 … 了 dùng với tính từ.",
+      "tip_vi": "Cấu trúc: 快(要) / 就要 + V / adj + 了",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 了. Dùng 快要 cùng mốc thời gian cụ thể (×明天快要放假了).",
+      "prompt": "Xếp các mảnh thành câu đúng: Trời sắp tối rồi."
+    },
+    {
+      "id": "zh-h2-kuaiyaole-5",
+      "topic_id": "zh-h2-kuaiyaole",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我们快要放假了。",
+        "我们就要放假了。"
+      ],
+      "explanation_vi": "快要/就要 cần 了 ở cuối câu.",
+      "tip_vi": "Cấu trúc: 快(要) / 就要 + V / adj + 了",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 了. Dùng 快要 cùng mốc thời gian cụ thể (×明天快要放假了).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我们快要放假。（Chúng tôi sắp nghỉ rồi.）"
+    },
+    {
+      "id": "zh-h2-youzai-1",
+      "topic_id": "zh-h2-youzai",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "又",
+        "再",
+        "都"
+      ],
+      "tokens": [],
+      "answers": [
+        "又"
+      ],
+      "explanation_vi": "Việc lặp lại đã xảy ra: 又.",
+      "tip_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)",
+      "contrast_vi": "Lỗi hay gặp: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.",
+      "prompt": "Chọn từ đúng: 他昨天来了，今天___来了。"
+    },
+    {
+      "id": "zh-h2-youzai-2",
+      "topic_id": "zh-h2-youzai",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "再",
+        "又",
+        "都"
+      ],
+      "tokens": [],
+      "answers": [
+        "再"
+      ],
+      "explanation_vi": "Đề nghị làm lại: 再.",
+      "tip_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)",
+      "contrast_vi": "Lỗi hay gặp: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.",
+      "prompt": "Chọn từ đúng: 请你___说一遍。"
+    },
+    {
+      "id": "zh-h2-youzai-3",
+      "topic_id": "zh-h2-youzai",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "请",
+        "再",
+        "说",
+        "一遍"
+      ],
+      "answers": [
+        "请再说一遍。"
+      ],
+      "explanation_vi": "再 đứng trước động từ.",
+      "tip_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)",
+      "contrast_vi": "Lỗi hay gặp: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.",
+      "prompt": "Xếp các mảnh thành câu đúng: Xin nói lại một lần nữa."
+    },
+    {
+      "id": "zh-h2-youzai-4",
+      "topic_id": "zh-h2-youzai",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "他",
+        "今天",
+        "又",
+        "来",
+        "了"
+      ],
+      "answers": [
+        "他今天又来了。",
+        "今天他又来了。"
+      ],
+      "explanation_vi": "又 … 了 cho việc đã lặp lại.",
+      "tip_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)",
+      "contrast_vi": "Lỗi hay gặp: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.",
+      "prompt": "Xếp các mảnh thành câu đúng: Hôm nay anh ấy lại đến rồi."
+    },
+    {
+      "id": "zh-h2-youzai-5",
+      "topic_id": "zh-h2-youzai",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我明天再来看你。"
+      ],
+      "explanation_vi": "Việc chưa xảy ra dùng 再.",
+      "tip_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)",
+      "contrast_vi": "Lỗi hay gặp: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我明天又来看你。（Ngày mai tôi sẽ lại đến thăm bạn.）"
+    },
+    {
+      "id": "zh-h2-genheyiqi-1",
+      "topic_id": "zh-h2-genheyiqi",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "和",
+        "在",
+        "比"
+      ],
+      "tokens": [],
+      "answers": [
+        "和"
+      ],
+      "explanation_vi": "“Cùng với” dùng 和 hoặc 跟.",
+      "tip_vi": "Cấu trúc: S + 跟 / 和 + A + 一起 + V ; A 和 B",
+      "contrast_vi": "Lỗi hay gặp: Đặt “cùng nhau” cuối câu (×我去超市一起和他). Dùng 和 nối hai động từ (×我吃饭和看电视).",
+      "prompt": "Chọn từ đúng: 我___朋友一起去看电影。"
+    },
+    {
+      "id": "zh-h2-genheyiqi-2",
+      "topic_id": "zh-h2-genheyiqi",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "我和朋友一起去上学。",
+        "我去上学一起和朋友。",
+        "我一起和朋友去上学。"
+      ],
+      "tokens": [],
+      "answers": [
+        "我和朋友一起去上学。"
+      ],
+      "explanation_vi": "和 + người + 一起 đứng trước động từ.",
+      "tip_vi": "Cấu trúc: S + 跟 / 和 + A + 一起 + V ; A 和 B",
+      "contrast_vi": "Lỗi hay gặp: Đặt “cùng nhau” cuối câu (×我去超市一起和他). Dùng 和 nối hai động từ (×我吃饭和看电视).",
+      "prompt": "Chọn câu đúng: Tôi cùng bạn đi học."
+    },
+    {
+      "id": "zh-h2-genheyiqi-3",
+      "topic_id": "zh-h2-genheyiqi",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "我",
+        "和",
+        "朋友",
+        "一起",
+        "去",
+        "看电影"
+      ],
+      "answers": [
+        "我和朋友一起去看电影。"
+      ],
+      "explanation_vi": "S + 和 + người + 一起 + V.",
+      "tip_vi": "Cấu trúc: S + 跟 / 和 + A + 一起 + V ; A 和 B",
+      "contrast_vi": "Lỗi hay gặp: Đặt “cùng nhau” cuối câu (×我去超市一起和他). Dùng 和 nối hai động từ (×我吃饭和看电视).",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi cùng bạn đi xem phim."
+    },
+    {
+      "id": "zh-h2-genheyiqi-4",
+      "topic_id": "zh-h2-genheyiqi",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "他",
+        "跟",
+        "我",
+        "一起",
+        "学习"
+      ],
+      "answers": [
+        "他跟我一起学习。"
+      ],
+      "explanation_vi": "跟 và 和 dùng như nhau ở đây.",
+      "tip_vi": "Cấu trúc: S + 跟 / 和 + A + 一起 + V ; A 和 B",
+      "contrast_vi": "Lỗi hay gặp: Đặt “cùng nhau” cuối câu (×我去超市一起和他). Dùng 和 nối hai động từ (×我吃饭和看电视).",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy học cùng tôi."
+    },
+    {
+      "id": "zh-h2-genheyiqi-5",
+      "topic_id": "zh-h2-genheyiqi",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我和他一起去超市。",
+        "我跟他一起去超市。"
+      ],
+      "explanation_vi": "Đưa “cùng ai” lên trước động từ.",
+      "tip_vi": "Cấu trúc: S + 跟 / 和 + A + 一起 + V ; A 和 B",
+      "contrast_vi": "Lỗi hay gặp: Đặt “cùng nhau” cuối câu (×我去超市一起和他). Dùng 和 nối hai động từ (×我吃饭和看电视).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我去超市一起和他。（Tôi cùng anh ấy đi siêu thị.）"
+    },
+    {
+      "id": "zh-h2-gei-1",
+      "topic_id": "zh-h2-gei",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "给",
+        "和",
+        "在"
+      ],
+      "tokens": [],
+      "answers": [
+        "给"
+      ],
+      "explanation_vi": "“Cho (ai)” đứng trước động từ: 给.",
+      "tip_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.",
+      "prompt": "Chọn từ đúng: 我___妈妈打电话。"
+    },
+    {
+      "id": "zh-h2-gei-2",
+      "topic_id": "zh-h2-gei",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "给",
+        "在",
+        "是"
+      ],
+      "tokens": [],
+      "answers": [
+        "给"
+      ],
+      "explanation_vi": "给 làm động từ “cho”.",
+      "tip_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.",
+      "prompt": "Chọn từ đúng: 他___我一本书。（Anh ấy cho tôi một cuốn sách.）"
+    },
+    {
+      "id": "zh-h2-gei-3",
+      "topic_id": "zh-h2-gei",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "我",
+        "给",
+        "妈妈",
+        "打",
+        "电话"
+      ],
+      "answers": [
+        "我给妈妈打电话。"
+      ],
+      "explanation_vi": "给 + người + động từ.",
+      "tip_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi gọi điện cho mẹ."
+    },
+    {
+      "id": "zh-h2-gei-4",
+      "topic_id": "zh-h2-gei",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "请",
+        "给",
+        "我",
+        "一杯",
+        "茶"
+      ],
+      "answers": [
+        "请给我一杯茶。"
+      ],
+      "explanation_vi": "给 + người + số lượng + vật.",
+      "tip_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.",
+      "prompt": "Xếp các mảnh thành câu đúng: Xin cho tôi một cốc trà."
+    },
+    {
+      "id": "zh-h2-gei-5",
+      "topic_id": "zh-h2-gei",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我给妈妈打电话。"
+      ],
+      "explanation_vi": "Thêm 给 và đưa người nhận lên trước động từ.",
+      "tip_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我打电话妈妈。（Tôi gọi điện cho mẹ.）"
+    },
+    {
+      "id": "zh-h2-cong-li-1",
+      "topic_id": "zh-h2-cong-li",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "离",
+        "从",
+        "在"
+      ],
+      "tokens": [],
+      "answers": [
+        "离"
+      ],
+      "explanation_vi": "Khoảng cách giữa hai nơi: 离.",
+      "tip_vi": "Cấu trúc: 从 A 到 B ; A 离 B + (很)近 / 远 ; 从 + nơi chốn + V",
+      "contrast_vi": "Lỗi hay gặp: Dùng 从 thay cho 离 khi nói khoảng cách (×学校从我家很近).",
+      "prompt": "Chọn từ đúng: 学校___我家很近。"
+    },
+    {
+      "id": "zh-h2-cong-li-2",
+      "topic_id": "zh-h2-cong-li",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "从",
+        "离",
+        "给"
+      ],
+      "tokens": [],
+      "answers": [
+        "从"
+      ],
+      "explanation_vi": "Điểm bắt đầu: 从.",
+      "tip_vi": "Cấu trúc: 从 A 到 B ; A 离 B + (很)近 / 远 ; 从 + nơi chốn + V",
+      "contrast_vi": "Lỗi hay gặp: Dùng 从 thay cho 离 khi nói khoảng cách (×学校从我家很近).",
+      "prompt": "Chọn từ đúng: 我___八点到十点上课。"
+    },
+    {
+      "id": "zh-h2-cong-li-3",
+      "topic_id": "zh-h2-cong-li",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "学校",
+        "离",
+        "我家",
+        "很近"
+      ],
+      "answers": [
+        "学校离我家很近。"
+      ],
+      "explanation_vi": "A 离 B + 很近.",
+      "tip_vi": "Cấu trúc: 从 A 到 B ; A 离 B + (很)近 / 远 ; 从 + nơi chốn + V",
+      "contrast_vi": "Lỗi hay gặp: Dùng 从 thay cho 离 khi nói khoảng cách (×学校从我家很近).",
+      "prompt": "Xếp các mảnh thành câu đúng: Trường cách nhà tôi rất gần."
+    },
+    {
+      "id": "zh-h2-cong-li-4",
+      "topic_id": "zh-h2-cong-li",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "他",
+        "从",
+        "北京",
+        "来"
+      ],
+      "answers": [
+        "他从北京来。"
+      ],
+      "explanation_vi": "从 + nơi chốn + 来.",
+      "tip_vi": "Cấu trúc: 从 A 到 B ; A 离 B + (很)近 / 远 ; 从 + nơi chốn + V",
+      "contrast_vi": "Lỗi hay gặp: Dùng 从 thay cho 离 khi nói khoảng cách (×学校从我家很近).",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy đến từ Bắc Kinh."
+    },
+    {
+      "id": "zh-h2-cong-li-5",
+      "topic_id": "zh-h2-cong-li",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我家离学校很远。"
+      ],
+      "explanation_vi": "Khoảng cách dùng 离.",
+      "tip_vi": "Cấu trúc: 从 A 到 B ; A 离 B + (很)近 / 远 ; 从 + nơi chốn + V",
+      "contrast_vi": "Lỗi hay gặp: Dùng 从 thay cho 离 khi nói khoảng cách (×学校从我家很近).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我家从学校很远。（Nhà tôi cách trường rất xa.）"
+    },
+    {
+      "id": "zh-h2-yinwei-1",
+      "topic_id": "zh-h2-yinwei",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "因为",
+        "虽然",
+        "但是"
+      ],
+      "tokens": [],
+      "answers": [
+        "因为"
+      ],
+      "explanation_vi": "Nguyên nhân mở đầu bằng 因为.",
+      "tip_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.",
+      "prompt": "Chọn từ đúng: ___下雨，所以我没去。"
+    },
+    {
+      "id": "zh-h2-yinwei-2",
+      "topic_id": "zh-h2-yinwei",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "所以",
+        "但是",
+        "还是"
+      ],
+      "tokens": [],
+      "answers": [
+        "所以"
+      ],
+      "explanation_vi": "Kết quả mở đầu bằng 所以.",
+      "tip_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.",
+      "prompt": "Chọn từ đúng: 因为他病了，___没来上课。"
+    },
+    {
+      "id": "zh-h2-yinwei-3",
+      "topic_id": "zh-h2-yinwei",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "因为",
+        "下雨",
+        "所以",
+        "我",
+        "没去"
+      ],
+      "answers": [
+        "因为下雨，所以我没去。"
+      ],
+      "explanation_vi": "Hai vế nối bởi 因为…所以….",
+      "tip_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.",
+      "prompt": "Xếp các mảnh thành câu đúng: Vì trời mưa nên tôi không đi."
+    },
+    {
+      "id": "zh-h2-yinwei-4",
+      "topic_id": "zh-h2-yinwei",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "他",
+        "病了",
+        "所以",
+        "没来",
+        "上课"
+      ],
+      "answers": [
+        "他病了，所以没来上课。"
+      ],
+      "explanation_vi": "Có thể bỏ 因为 nếu đã có 所以.",
+      "tip_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy ốm nên không đến lớp."
+    },
+    {
+      "id": "zh-h2-yinwei-5",
+      "topic_id": "zh-h2-yinwei",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "因为下雨，所以我没去。"
+      ],
+      "explanation_vi": "但是 chỉ ý đối lập; kết quả dùng 所以.",
+      "tip_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả",
+      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 因为下雨，但是我没去。（Vì trời mưa nên tôi không đi.）"
+    },
+    {
+      "id": "zh-h2-haishi-huozhe-1",
+      "topic_id": "zh-h2-haishi-huozhe",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "还是",
+        "或者",
+        "和"
+      ],
+      "tokens": [],
+      "answers": [
+        "还是"
+      ],
+      "explanation_vi": "Câu hỏi chọn dùng 还是.",
+      "tip_vi": "Cấu trúc: A 还是 B？ (hỏi chọn) ; A 或者 B (câu trần thuật)",
+      "contrast_vi": "Lỗi hay gặp: Dùng 或者 trong câu hỏi “A hay B?”.",
+      "prompt": "Chọn từ đúng: 你喝茶___喝咖啡？"
+    },
+    {
+      "id": "zh-h2-haishi-huozhe-2",
+      "topic_id": "zh-h2-haishi-huozhe",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "或者",
+        "还是",
+        "吗"
+      ],
+      "tokens": [],
+      "answers": [
+        "或者"
+      ],
+      "explanation_vi": "Câu trần thuật dùng 或者.",
+      "tip_vi": "Cấu trúc: A 还是 B？ (hỏi chọn) ; A 或者 B (câu trần thuật)",
+      "contrast_vi": "Lỗi hay gặp: Dùng 或者 trong câu hỏi “A hay B?”.",
+      "prompt": "Chọn từ đúng: 周末我想看电影___逛街。（câu trần thuật）"
+    },
+    {
+      "id": "zh-h2-haishi-huozhe-3",
+      "topic_id": "zh-h2-haishi-huozhe",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "你",
+        "喝",
+        "茶",
+        "还是",
+        "咖啡"
+      ],
+      "answers": [
+        "你喝茶还是咖啡？"
+      ],
+      "explanation_vi": "A 还是 B ở dạng câu hỏi.",
+      "tip_vi": "Cấu trúc: A 还是 B？ (hỏi chọn) ; A 或者 B (câu trần thuật)",
+      "contrast_vi": "Lỗi hay gặp: Dùng 或者 trong câu hỏi “A hay B?”.",
+      "prompt": "Xếp các mảnh thành câu đúng: Bạn uống trà hay cà phê?"
+    },
+    {
+      "id": "zh-h2-haishi-huozhe-4",
+      "topic_id": "zh-h2-haishi-huozhe",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "周末",
+        "我",
+        "想",
+        "看电影",
+        "或者",
+        "逛街"
+      ],
+      "answers": [
+        "周末我想看电影或者逛街。",
+        "我周末想看电影或者逛街。"
+      ],
+      "explanation_vi": "或者 liệt kê khả năng trong câu trần thuật.",
+      "tip_vi": "Cấu trúc: A 还是 B？ (hỏi chọn) ; A 或者 B (câu trần thuật)",
+      "contrast_vi": "Lỗi hay gặp: Dùng 或者 trong câu hỏi “A hay B?”.",
+      "prompt": "Xếp các mảnh thành câu đúng: Cuối tuần tôi muốn xem phim hoặc đi dạo phố."
+    },
+    {
+      "id": "zh-h2-haishi-huozhe-5",
+      "topic_id": "zh-h2-haishi-huozhe",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "你去还是不去？"
+      ],
+      "explanation_vi": "Câu hỏi chọn dùng 还是.",
+      "tip_vi": "Cấu trúc: A 还是 B？ (hỏi chọn) ; A 或者 B (câu trần thuật)",
+      "contrast_vi": "Lỗi hay gặp: Dùng 或者 trong câu hỏi “A hay B?”.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 你去或者不去？（Bạn đi hay không đi?）"
+    },
+    {
+      "id": "zh-h2-yidian-1",
+      "topic_id": "zh-h2-yidian",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "有点儿",
+        "一点儿",
+        "一下"
+      ],
+      "tokens": [],
+      "answers": [
+        "有点儿"
+      ],
+      "explanation_vi": "“Hơi + tính từ” là 有点儿 + adj.",
+      "tip_vi": "Cấu trúc: adj + 一点儿 ; 有点儿 + adj ; V + 一点儿 + N",
+      "contrast_vi": "Lỗi hay gặp: Đảo vị trí (×贵有点儿, ×一点儿贵).",
+      "prompt": "Chọn từ đúng: 这件衣服___贵，能便宜一点儿吗？"
+    },
+    {
+      "id": "zh-h2-yidian-2",
+      "topic_id": "zh-h2-yidian",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "一点儿",
+        "有点儿",
+        "一下"
+      ],
+      "tokens": [],
+      "answers": [
+        "一点儿"
+      ],
+      "explanation_vi": "Đề nghị mức độ: adj + 一点儿.",
+      "tip_vi": "Cấu trúc: adj + 一点儿 ; 有点儿 + adj ; V + 一点儿 + N",
+      "contrast_vi": "Lỗi hay gặp: Đảo vị trí (×贵有点儿, ×一点儿贵).",
+      "prompt": "Chọn từ đúng: 请说得慢___。"
+    },
+    {
+      "id": "zh-h2-yidian-3",
+      "topic_id": "zh-h2-yidian",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "这个",
+        "有点儿",
+        "贵"
+      ],
+      "answers": [
+        "这个有点儿贵。"
+      ],
+      "explanation_vi": "有点儿 + adj.",
+      "tip_vi": "Cấu trúc: adj + 一点儿 ; 有点儿 + adj ; V + 一点儿 + N",
+      "contrast_vi": "Lỗi hay gặp: Đảo vị trí (×贵有点儿, ×一点儿贵).",
+      "prompt": "Xếp các mảnh thành câu đúng: Cái này hơi đắt."
+    },
+    {
+      "id": "zh-h2-yidian-4",
+      "topic_id": "zh-h2-yidian",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "请",
+        "便宜",
+        "一点儿"
+      ],
+      "answers": [
+        "请便宜一点儿。"
+      ],
+      "explanation_vi": "adj + 一点儿.",
+      "tip_vi": "Cấu trúc: adj + 一点儿 ; 有点儿 + adj ; V + 一点儿 + N",
+      "contrast_vi": "Lỗi hay gặp: Đảo vị trí (×贵有点儿, ×一点儿贵).",
+      "prompt": "Xếp các mảnh thành câu đúng: Xin rẻ hơn một chút."
+    },
+    {
+      "id": "zh-h2-yidian-5",
+      "topic_id": "zh-h2-yidian",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "今天有点儿冷。"
+      ],
+      "explanation_vi": "“Hơi + tính từ” dùng 有点儿.",
+      "tip_vi": "Cấu trúc: adj + 一点儿 ; 有点儿 + adj ; V + 一点儿 + N",
+      "contrast_vi": "Lỗi hay gặp: Đảo vị trí (×贵有点儿, ×一点儿贵).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 今天一点儿冷。（Hôm nay hơi lạnh.）"
+    },
+    {
+      "id": "zh-h2-lai-qu-1",
+      "topic_id": "zh-h2-lai-qu",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "去",
+        "在",
+        "从"
+      ],
+      "tokens": [],
+      "answers": [
+        "去"
+      ],
+      "explanation_vi": "Đi đến nơi để làm gì: 去 + nơi chốn + V.",
+      "tip_vi": "Cấu trúc: S + 去 / 来 + nơi chốn (+ V + O)",
+      "contrast_vi": "Lỗi hay gặp: Thêm 到 vô cớ (×我去到商店). Đặt mục đích trước 去 (×我买东西去商店).",
+      "prompt": "Chọn từ đúng: 我___商店买东西。"
+    },
+    {
+      "id": "zh-h2-lai-qu-2",
+      "topic_id": "zh-h2-lai-qu",
+      "kind": "choose",
+      "level": 2,
+      "choices": [
+        "来",
+        "去",
+        "在"
+      ],
+      "tokens": [],
+      "answers": [
+        "来"
+      ],
+      "explanation_vi": "Đến chỗ người nói dùng 来.",
+      "tip_vi": "Cấu trúc: S + 去 / 来 + nơi chốn (+ V + O)",
+      "contrast_vi": "Lỗi hay gặp: Thêm 到 vô cớ (×我去到商店). Đặt mục đích trước 去 (×我买东西去商店).",
+      "prompt": "Chọn từ đúng: 他___我家吃饭。（Anh ấy đến nhà tôi ăn cơm.）"
+    },
+    {
+      "id": "zh-h2-lai-qu-3",
+      "topic_id": "zh-h2-lai-qu",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "我",
+        "去",
+        "商店",
+        "买",
+        "东西"
+      ],
+      "answers": [
+        "我去商店买东西。"
+      ],
+      "explanation_vi": "S + 去 + nơi chốn + V + O.",
+      "tip_vi": "Cấu trúc: S + 去 / 来 + nơi chốn (+ V + O)",
+      "contrast_vi": "Lỗi hay gặp: Thêm 到 vô cớ (×我去到商店). Đặt mục đích trước 去 (×我买东西去商店).",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi đến cửa hàng mua đồ."
+    },
+    {
+      "id": "zh-h2-lai-qu-4",
+      "topic_id": "zh-h2-lai-qu",
+      "kind": "build",
+      "level": 2,
+      "choices": [],
+      "tokens": [
+        "他",
+        "来",
+        "我家",
+        "吃饭"
+      ],
+      "answers": [
+        "他来我家吃饭。"
+      ],
+      "explanation_vi": "S + 来 + nơi chốn + V.",
+      "tip_vi": "Cấu trúc: S + 去 / 来 + nơi chốn (+ V + O)",
+      "contrast_vi": "Lỗi hay gặp: Thêm 到 vô cớ (×我去到商店). Đặt mục đích trước 去 (×我买东西去商店).",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy đến nhà tôi ăn cơm."
+    },
+    {
+      "id": "zh-h2-lai-qu-5",
+      "topic_id": "zh-h2-lai-qu",
+      "kind": "fix",
+      "level": 2,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我去商店买东西。"
+      ],
+      "explanation_vi": "去 + nơi chốn đứng trước mục đích.",
+      "tip_vi": "Cấu trúc: S + 去 / 来 + nơi chốn (+ V + O)",
+      "contrast_vi": "Lỗi hay gặp: Thêm 到 vô cớ (×我去到商店). Đặt mục đích trước 去 (×我买东西去商店).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我买东西去商店。（Tôi đến cửa hàng mua đồ.）"
+    }
+  ]
+}

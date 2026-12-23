@@ -777,3 +777,5 @@ body:not([data-ja-romaji=on]) .ja-romaji{display:none}
 .jlpt-result .badge.fail{color:var(--warn)}
 #srs-panel progress{width:100%;max-width:420px}
 .leech-row{display:flex;gap:var(--s3);align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+.rp-review-link { color: var(--accent, #2563eb); font-weight: 600; text-decoration: underline; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }

@@ -63,8 +63,8 @@ test('switcher lists both profiles and switching posts the exam, reloads data wi
     assert.deepEqual(state.calls.filter(c => c.api === '/profile/active').map(c => c.body),[{exam:'hsk'}]);
     await page.waitForTimeout(400);
     const zhTabs = await tabRoutes(page,'practice');
-    for (const route of ['youtube','reading','grammar']) assert.ok(!zhTabs.includes(route),route);
-    assert.ok(zhTabs.includes('writing'));
+    for (const route of ['youtube','reading']) assert.ok(!zhTabs.includes(route),route);
+    for (const route of ['writing','grammar']) assert.ok(zhTabs.includes(route),route);
     assert.deepEqual(await menuLabels(page),['Bài học & tài liệu','Mục tiêu & cài đặt','Đăng xuất']);
     assert.equal(await page.locator('.primary-nav button').count(),5);
     assert.equal(await page.locator('.nav-note').count(),0);

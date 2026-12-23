@@ -49,6 +49,7 @@ test('overview shows KPIs with deltas, heatmap, charts with table alternatives a
     await page.getByRole('img',{name:/Xu hướng độ chính xác theo tuần/}).waitFor();
     assert.ok(await page.getByText('Xem dạng bảng').count() >= 4);
     await page.getByRole('table',{name:'Bảng kỹ năng'}).waitFor();
+    await page.getByRole('heading',{name:'Bài luyện gần đây'}).waitFor();
     await shot(page,'reports-1280');
     await page.getByRole('button',{name:'90 ngày'}).click(); await page.getByRole('button',{name:'90 ngày',pressed:true}).waitFor();
     await page.getByRole('button',{name:'7 ngày'}).click(); await page.getByRole('button',{name:'7 ngày',pressed:true}).waitFor();

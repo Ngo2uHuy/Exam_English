@@ -44,7 +44,8 @@ test('HSK roadmap: level skills, word quota, no English-only activities, own cal
   const cal=await a.request(`/roadmap/calendar?from=${day(0)}&to=${day(41)}`);
   assert.equal(cal.budget_minutes,60);assert.ok(cal.days.some(d=>d.other_minutes>0));
   const sessions=cal.days.flatMap(d=>d.sessions);
-  assert.ok(!sessions.some(s=>/youtube|extensive|grammar/.test(s.activity)),JSON.stringify([...new Set(sessions.map(s=>s.activity))]));
+  assert.ok(!sessions.some(s=>/youtube|extensive/.test(s.activity)),JSON.stringify([...new Set(sessions.map(s=>s.activity))]));
+  assert.ok(sessions.some(s=>s.activity==='grammar'&&s.action.page==='grammar'),'HSK grammar hub is scheduled');
   assert.equal(sessions.some(s=>s.activity==='diagnostic'),diag);
   assert.ok(sessions.filter(s=>/mock|diagnostic/.test(s.activity)).every(s=>s.action.page==='tests'));
   const hw=sessions.filter(s=>s.activity==='handwriting');

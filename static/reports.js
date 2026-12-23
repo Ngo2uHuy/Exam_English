@@ -233,16 +233,26 @@ function rpEmpty() {
 // Sections moved here from the dashboard; same /api/dashboard fields, shown as report cards.
 const RP_REASONS = {listening:['Chưa nghe ra âm','Nghe lại câu sai, chép chính tả rồi shadowing.','practice'],vocabulary:['Chưa hiểu từ','Ôn từ đến hạn rồi đặt câu mới.','srs'],time:['Thiếu thời gian','Luyện skimming/scanning có đồng hồ.','study'],trap:['Mắc bẫy','Tìm bằng chứng và đối chiếu paraphrase trong lời giải.','errors'],grammar:['Ngữ pháp','Ôn quy tắc rồi sửa lại câu đã viết.','grammar'],other:['Nguyên nhân khác','Đọc lại lời giải và thử một bài mới.','practice']};
 const RP_DICTATION = {ending_spelling:'Khác âm cuối -s/-ed',possible_homophone:'Có thể nhầm đồng âm',missing_function_word:'Thiếu từ chức năng',substitution:'Thay từ',missing:'Thiếu từ',extra:'Thừa từ'};
-function rpExtras(dash) {
+function rpRecent(items) {
+  const card = rpCard('Bài luyện gần đây'), list = (items || []).filter(i => i.exam === profile.exam).slice(0,10);
+  if (!list.length) { card.append(el('p','Bài luyện đầu tiên đang chờ bạn.','empty')); return card; }
+  for (const item of list) {
+    const row = el('div',undefined,'row'), link = el('a',`${item.correct}/${item.total} đúng · Xem lại`,'rp-review-link');
+    link.href = `#/${item.section === 'mixed' ? 'tests' : 'practice'}/${item.id}`;
+    row.append(el('span',`${String(item.finished_at || '').slice(0,10)} · ${item.exam.toUpperCase()} · ${item.section}`),link); card.append(row);
+  }
+  return card;
+}
+function rpExtras(dash, progress) {
   if (!dash) return [];
-  const out = [], lang = langOf();
+  const out = [rpRecent(progress?.history)], lang = langOf();
   if (dash.error_profile?.length) { const card = rpCard('Hồ sơ lỗi viết/nói'); for (const e of dash.error_profile) card.append(el('p',`${e.category}: ${e.count} lần nhận diện`)); out.push(card); }
   if (dash.reflections?.length) {
     const card = rpCard('Nguyên nhân sai tự đánh giá');
     for (const r of dash.reflections) {
       const [label,advice,pick] = RP_REASONS[r.reason] || RP_REASONS.other;
-      // zh has no grammar page (lessons instead); only English has SM-2 cards, zh/ja review through courses.
-      const target = pick === 'grammar' && lang === 'zh' ? 'lessons' : pick === 'srs' && lang !== 'en' ? 'courses' : pick;
+      // Only English has SM-2 cards; zh/ja review through courses.
+      const target = pick === 'srs' && lang !== 'en' ? 'courses' : pick;
       const row = el('div',undefined,'row'); row.append(el('p',`${label}: ${r.count} lần · ${advice}`),button('Luyện cách khắc phục',() => navigate(target),true)); card.append(row);
     }
     out.push(card);
@@ -271,7 +281,7 @@ async function renderReports(tab = 'overview', week = null) {
 
 async function rpOverview(body) {
   body.replaceChildren(el('p','Đang tính báo cáo…','muted'));
-  const [data,dash] = await Promise.all([api(`/reports/summary?range=${rpRange}`),api('/dashboard').catch(() => null)]);
+  const [data,dash,progress] = await Promise.all([api(`/reports/summary?range=${rpRange}`),api('/dashboard').catch(() => null),api('/progress').catch(() => null)]);
   if (!body.isConnected) return;
   const out = [], chips = el('div',undefined,'chips no-print'); chips.setAttribute('role','group'); chips.setAttribute('aria-label','Khoảng thời gian');
   for (const [key,label] of RP_RANGES) { const chip = el('button',label,'chip'); chip.type = 'button'; chip.setAttribute('aria-pressed',String(key === rpRange)); chip.addEventListener('click',() => { rpRange = key; void rpOverview(body).catch(showError); }); chips.append(chip); }
@@ -294,7 +304,7 @@ async function rpOverview(body) {
   out.push(kpis,el('p',pred.note_vi || '','muted'));
   if (data.vocab_coverage) out.push(rpCoverage(data.vocab_coverage));
   const langTime = rpLangTime(t.by_lang); if (langTime) out.push(langTime);
-  out.push(rpHeatmap(data.heatmap),rpMinutes(t),rpTrend(data.skills),rpMocks(data),rpSkillTable(data.skills),rpWeakness(data.weaknesses),...rpExtras(dash));
+  out.push(rpHeatmap(data.heatmap),rpMinutes(t),rpTrend(data.skills),rpMocks(data),rpSkillTable(data.skills),rpWeakness(data.weaknesses),...rpExtras(dash,progress));
   body.replaceChildren(...out);
 }
 

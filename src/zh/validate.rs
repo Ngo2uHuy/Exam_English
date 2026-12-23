@@ -341,6 +341,89 @@ pub fn chars(lib: &Library, errors: &mut Vec<String>, warnings: &mut Vec<String>
     }
 }
 
+/// Grammar rules for `lang:"zh"` topics: HSK 1..3 on the topic (and only there), example lines in
+/// `rule_vi` shaped `N. 汉字 (pinyin) — nghĩa` with a pinyin syllable count equal to the Han count,
+/// and Han-only answers/pieces (typed answers are compared in simplified Han, so Latin or pinyin
+/// in an answer key could never match).
+pub fn grammar(lib: &Library, errors: &mut Vec<String>) {
+    let mut zh_topics: HashSet<&str> = HashSet::new();
+    for t in &lib.grammar_topics {
+        if t.lang != "zh" {
+            if t.hsk.is_some() {
+                errors.push(format!("{}: hsk chỉ dùng cho chủ điểm tiếng Trung", t.id));
+            }
+            continue;
+        }
+        zh_topics.insert(t.id.as_str());
+        if !t.hsk.is_some_and(|n| (1..=3).contains(&n)) {
+            errors.push(format!("{}: chủ điểm zh cần hsk 1..3", t.id));
+        }
+        let mut examples = 0;
+        for line in t.rule_vi.lines() {
+            let Some((n, rest)) = line.split_once(". ") else {
+                continue;
+            };
+            if n.is_empty() || !n.chars().all(|c| c.is_ascii_digit()) {
+                continue;
+            }
+            examples += 1;
+            let ok = rest.split_once(" (").is_some_and(|(han, tail)| {
+                let Some((py, _)) = tail.split_once(") — ") else {
+                    return false;
+                };
+                let py: String = py
+                    .chars()
+                    .filter(|c| c.is_alphabetic() || c.is_whitespace() || *c == '\'')
+                    .collect();
+                count_han(han) > 0 && crate::zh::pinyin::syllable_count(&py) == Some(count_han(han))
+            });
+            if !ok {
+                errors.push(format!(
+                    "{}: ví dụ '{line}' sai dạng hoặc pinyin lệch số chữ",
+                    t.id
+                ));
+            }
+        }
+        if examples < 2 {
+            errors.push(format!("{}: rule_vi cần ít nhất 2 ví dụ có pinyin", t.id));
+        }
+    }
+    let han_only = |s: &str| {
+        let core: String = s
+            .chars()
+            .filter(|c| !c.is_whitespace() && !"。，？！、；：“”".contains(*c))
+            .collect();
+        !core.is_empty() && core.chars().all(super::text::is_han)
+    };
+    for e in lib
+        .grammar_exercises
+        .iter()
+        .filter(|e| zh_topics.contains(e.topic_id.as_str()))
+    {
+        // choose answers are picked from the choices, so they may mix prose; typed ones may not.
+        let bad_answer = e.kind != "choose" && e.answers.iter().any(|a| !han_only(a));
+        let bad_tokens = e.kind == "build" && e.tokens.iter().any(|t| !han_only(t));
+        let keys: HashSet<String> = e
+            .choices
+            .iter()
+            .map(|c| super::text::normalize_zh(c))
+            .collect();
+        if bad_answer || bad_tokens || keys.len() != e.choices.len() {
+            errors.push(format!(
+                "{}: bài zh phải có đáp án/mảnh ghép chỉ gồm chữ Hán và lựa chọn không trùng sau chuẩn hoá",
+                e.id
+            ));
+        }
+        if e.kind != "choose" && !e.choices.is_empty() || e.kind != "build" && !e.tokens.is_empty()
+        {
+            errors.push(format!(
+                "{}: choices/tokens không khớp kind {}",
+                e.id, e.kind
+            ));
+        }
+    }
+}
+
 /// Whether a content file sits in the right tree: Chinese entities under `zh/`, others outside.
 /// Compared per path component so `\` and `/` separators both work.
 pub fn placed_right(file: &str, zh: bool) -> bool {
@@ -371,5 +454,28 @@ mod tests {
         assert!(placed_right("zh\\sample\\a.json", cfg!(windows)));
         assert!(placed_right("toeic/a.json", false));
         assert!(!placed_right("zhx/a.json", true));
+    }
+
+    #[test]
+    fn grammar_checks_hsk_pinyin_count_and_han_answers() {
+        let mut lib = Library::default();
+        lib.grammar_topics = serde_json::from_value(serde_json::json!([
+            {"id":"zh-a","name_vi":"a","rule_vi":"Ví dụ:\n1. 我是学生。 (Wǒ shì xuésheng.) — Tôi là học sinh.\n2. 他不是老师。 (Tā bú shì lǎoshī.) — Ông ấy không phải giáo viên.","level":1,"order":1,"lang":"zh","hsk":1},
+            {"id":"zh-b","name_vi":"b","rule_vi":"Ví dụ:\n1. 我是学生。 (Wǒ shì xuésheng de.) — x\n2. 好 (hǎo) — y","level":1,"order":2,"lang":"zh"},
+            {"id":"en-a","name_vi":"c","rule_vi":"r","level":1,"order":3,"hsk":2}
+        ]))
+        .unwrap();
+        let ex = |id: &str, topic: &str, answer: &str| {
+            serde_json::json!({"id":id,"topic_id":topic,"kind":"fix","prompt":"p","level":1,
+                "answers":[answer],"explanation_vi":"e","tip_vi":"t"})
+        };
+        lib.grammar_exercises = serde_json::from_value(serde_json::json!([
+            ex("ok", "zh-a", "我是学生。"),
+            ex("pinyin", "zh-a", "wo shi xuesheng")
+        ]))
+        .unwrap();
+        let mut e = Vec::new();
+        grammar(&lib, &mut e);
+        assert_eq!(e.len(), 4, "{e:?}");
     }
 }

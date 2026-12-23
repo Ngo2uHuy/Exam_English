@@ -1,0 +1,1430 @@
+{
+  "grammar_topics": [
+    {
+      "id": "zh-h1-shi",
+      "name_vi": "是字句：A 是 B",
+      "rule_vi": "Cấu trúc: A 是 B；phủ định: A 不是 B；hỏi: A 是 B 吗？\nÝ nghĩa: A là B (xác định danh tính, nghề nghiệp, quốc tịch, vật).\nCách dùng: 是 nối hai danh từ hoặc đại từ. Phủ định thêm 不 trước 是 (不是, đọc bú shì), không dùng 没.\nLỗi hay gặp của người Việt: Thêm 是 trước tính từ (×我是很忙, đúng: 我很忙). Dùng 没是 thay cho 不是.\nVí dụ:\n1. 我是学生。 (Wǒ shì xuésheng.) — Tôi là học sinh.\n2. 他不是老师。 (Tā bú shì lǎoshī.) — Ông ấy không phải giáo viên.\n3. 这是我的书。 (Zhè shì wǒ de shū.) — Đây là sách của tôi.",
+      "level": 1,
+      "order": 1,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-you",
+      "name_vi": "有 / 没有：sở hữu và tồn tại",
+      "rule_vi": "Cấu trúc: A 有 B；phủ định: A 没有 B；hỏi: A 有没有 B？\nÝ nghĩa: A có B (sở hữu) / ở nơi A có B (tồn tại).\nCách dùng: 有 phủ định bằng 没有 (hoặc 没), tuyệt đối không dùng 不有. Câu hỏi: 有…吗？ hoặc 有没有…？\nLỗi hay gặp của người Việt: Nói 不有 (×我不有钱, đúng: 我没有钱).\nVí dụ:\n1. 我有一个哥哥。 (Wǒ yǒu yí gè gēge.) — Tôi có một người anh.\n2. 我没有钱。 (Wǒ méiyǒu qián.) — Tôi không có tiền.\n3. 你有没有时间？ (Nǐ yǒu méiyǒu shíjiān?) — Bạn có thời gian không?",
+      "level": 1,
+      "order": 2,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-ma-ne",
+      "name_vi": "câu hỏi 吗 và 呢",
+      "rule_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？\nÝ nghĩa: 吗 biến câu thành câu hỏi có/không; 呢 hỏi lại “còn … thì sao?”.\nCách dùng: 吗 đứng cuối câu, giữ nguyên trật tự từ. 吗 không đi cùng từ để hỏi (什么, 谁, 哪). 呢 dùng khi đã có ngữ cảnh: 我很好，你呢？\nLỗi hay gặp của người Việt: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).\nVí dụ:\n1. 你是学生吗？ (Nǐ shì xuésheng ma?) — Bạn là học sinh à?\n2. 我很好，你呢？ (Wǒ hěn hǎo, nǐ ne?) — Tôi khỏe, còn bạn?\n3. 你喝茶吗？ (Nǐ hē chá ma?) — Bạn uống trà không?",
+      "level": 1,
+      "order": 3,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-qword",
+      "name_vi": "từ để hỏi giữ nguyên vị trí",
+      "rule_vi": "Cấu trúc: S + V + từ hỏi (什么 / 谁 / 哪儿 / 几 / 多少)\nÝ nghĩa: Hỏi về một thành phần của câu bằng cách thay thành phần đó bằng từ để hỏi.\nCách dùng: Từ để hỏi đứng đúng vị trí của thông tin cần hỏi, không đưa lên đầu câu và không thêm 吗. 几 hỏi số nhỏ (dưới 10), 多少 hỏi số lớn hoặc không giới hạn.\nLỗi hay gặp của người Việt: Đưa từ hỏi lên đầu như tiếng Anh (×什么你喝). Dùng 几 cho giá tiền và số lớn.\nVí dụ:\n1. 你吃什么？ (Nǐ chī shénme?) — Bạn ăn gì?\n2. 他是谁？ (Tā shì shéi?) — Anh ấy là ai?\n3. 你家有几口人？ (Nǐ jiā yǒu jǐ kǒu rén?) — Nhà bạn có mấy người?\n4. 这个多少钱？ (Zhège duōshao qián?) — Cái này bao nhiêu tiền?",
+      "level": 1,
+      "order": 4,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-de-poss",
+      "name_vi": "的：sở hữu và định ngữ",
+      "rule_vi": "Cấu trúc: Định ngữ + 的 + danh từ\nÝ nghĩa: Chỉ sở hữu hoặc bổ nghĩa cho danh từ (của …).\nCách dùng: Người sở hữu đứng trước 的, vật bị sở hữu đứng sau. Với người thân hoặc tập thể gần gũi có thể bỏ 的: 我妈妈, 我们学校.\nLỗi hay gặp của người Việt: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).\nVí dụ:\n1. 这是我的书。 (Zhè shì wǒ de shū.) — Đây là sách của tôi.\n2. 她是我的朋友。 (Tā shì wǒ de péngyou.) — Cô ấy là bạn của tôi.\n3. 我妈妈很忙。 (Wǒ māma hěn máng.) — Mẹ tôi rất bận.",
+      "level": 1,
+      "order": 5,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-mw",
+      "name_vi": "lượng từ",
+      "rule_vi": "Cấu trúc: Số từ + lượng từ + danh từ ; 这 / 那 / 哪 + (số) + lượng từ + danh từ\nÝ nghĩa: Đếm hoặc chỉ định danh từ bắt buộc phải qua lượng từ (个, 本, 杯, 口, 件…).\nCách dùng: Mỗi danh từ có lượng từ quen dùng: 本 cho sách, 杯 cho đồ uống đựng trong cốc, 件 cho áo, 只 cho một số con vật. 个 là lượng từ phổ biến nhất. Trước lượng từ dùng 两, không dùng 二.\nLỗi hay gặp của người Việt: Bỏ lượng từ (×三书). Nói 二个 thay vì 两个.\nVí dụ:\n1. 我有两个孩子。 (Wǒ yǒu liǎng gè háizi.) — Tôi có hai đứa con.\n2. 她买了三本书。 (Tā mǎi le sān běn shū.) — Cô ấy đã mua ba cuốn sách.\n3. 请给我一杯水。 (Qǐng gěi wǒ yì bēi shuǐ.) — Cho tôi một cốc nước.",
+      "level": 1,
+      "order": 6,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-bu-mei",
+      "name_vi": "不 và 没 trong câu phủ định",
+      "rule_vi": "Cấu trúc: 不 + V / adj ; 没(有) + V\nÝ nghĩa: 不 phủ định thói quen, ý chí, hiện tại và tương lai; 没 phủ định việc chưa xảy ra hoặc không xảy ra trong quá khứ.\nCách dùng: 不 đứng trước động từ và tính từ. 没 (没有) đứng trước động từ để nói “chưa / đã không”, và là phủ định duy nhất của 有. Câu có 没 thì bỏ 了.\nLỗi hay gặp của người Việt: Dùng 不 cho quá khứ (×昨天我不去). Dùng 没 với tính từ (×今天没冷).\nVí dụ:\n1. 我不喝咖啡。 (Wǒ bù hē kāfēi.) — Tôi không uống cà phê.\n2. 他昨天没来。 (Tā zuótiān méi lái.) — Hôm qua anh ấy không đến.\n3. 今天不冷。 (Jīntiān bù lěng.) — Hôm nay không lạnh.",
+      "level": 1,
+      "order": 7,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-time-order",
+      "name_vi": "trạng ngữ thời gian đứng trước động từ",
+      "rule_vi": "Cấu trúc: S + thời gian + V (+ O) ; thời gian + S + V (+ O)\nÝ nghĩa: Từ chỉ thời gian trả lời “khi nào” và đặt trước động từ, không đặt cuối câu.\nCách dùng: Thời gian đứng sau chủ ngữ hoặc đầu câu. Nhiều mốc thời gian sắp theo thứ tự lớn đến nhỏ: năm, tháng, ngày, buổi, giờ.\nLỗi hay gặp của người Việt: Đặt thời gian cuối câu như tiếng Việt (×我去北京明天).\nVí dụ:\n1. 我明天去北京。 (Wǒ míngtiān qù Běijīng.) — Ngày mai tôi đi Bắc Kinh.\n2. 他每天六点起床。 (Tā měi tiān liù diǎn qǐchuáng.) — Mỗi ngày anh ấy sáu giờ dậy.\n3. 现在几点？ (Xiànzài jǐ diǎn?) — Bây giờ mấy giờ?",
+      "level": 1,
+      "order": 8,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-zai-place",
+      "name_vi": "在 + nơi chốn + động từ",
+      "rule_vi": "Cấu trúc: S + 在 + nơi chốn + V (+ O) ; S + 在 + nơi chốn\nÝ nghĩa: Hành động diễn ra ở đâu (ở…, tại…), hoặc ai đó đang ở đâu.\nCách dùng: 在 + nơi chốn đứng trước động từ chính. 在 cũng là động từ “ở”: 妈妈在家.\nLỗi hay gặp của người Việt: Đặt nơi chốn sau động từ như tiếng Việt (×我工作在公司). Nhầm 在 (ở) với 有 (có).\nVí dụ:\n1. 我在学校学习汉语。 (Wǒ zài xuéxiào xuéxí Hànyǔ.) — Tôi học tiếng Hán ở trường.\n2. 妈妈在家。 (Māma zài jiā.) — Mẹ ở nhà.\n3. 他在商店买东西。 (Tā zài shāngdiàn mǎi dōngxi.) — Anh ấy mua đồ ở cửa hàng.",
+      "level": 1,
+      "order": 9,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-le-1",
+      "name_vi": "了：hoàn thành và thay đổi",
+      "rule_vi": "Cấu trúc: V + 了 (+ số lượng) (+ O) ; câu + 了 (trạng thái mới)\nÝ nghĩa: 了 sau động từ báo hành động đã hoàn thành; 了 cuối câu báo tình huống mới hoặc thay đổi.\nCách dùng: Phủ định quá khứ dùng 没(有) + động từ và bỏ 了. Không phải câu quá khứ nào cũng cần 了, nhất là câu miêu tả hoặc thói quen.\nLỗi hay gặp của người Việt: Gắn 了 vào mọi câu quá khứ. Giữ 了 khi đã phủ định bằng 没 (×我没买了书).\nVí dụ:\n1. 我买了一本书。 (Wǒ mǎi le yì běn shū.) — Tôi đã mua một cuốn sách.\n2. 他昨天没来。 (Tā zuótiān méi lái.) — Hôm qua anh ấy không đến.\n3. 天黑了。 (Tiān hēi le.) — Trời tối rồi.",
+      "level": 1,
+      "order": 10,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-hen-adj",
+      "name_vi": "很 + tính từ",
+      "rule_vi": "Cấu trúc: S + 很 + adj ; S + 不 + adj\nÝ nghĩa: Tính từ làm vị ngữ trực tiếp, thường kèm 很 (nghĩa đã yếu đi).\nCách dùng: Không dùng 是 trước tính từ vị ngữ. Câu chỉ có tính từ trần mang nghĩa so sánh ngầm (他高，他不高), nên câu đơn thường thêm 很. Phủ định dùng 不 và bỏ 很.\nLỗi hay gặp của người Việt: Thêm 是 (×他是高). Bỏ 很 khiến câu nghe như đang so sánh.\nVí dụ:\n1. 他很高。 (Tā hěn gāo.) — Anh ấy rất cao.\n2. 今天很热。 (Jīntiān hěn rè.) — Hôm nay rất nóng.\n3. 这个菜不好吃。 (Zhège cài bù hǎochī.) — Món này không ngon.",
+      "level": 1,
+      "order": 11,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-modal",
+      "name_vi": "động từ năng nguyện 想 / 要 / 会",
+      "rule_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会\nÝ nghĩa: 想: muốn, định; 要: muốn, cần, sắp; 会: biết (qua học tập).\nCách dùng: Động từ năng nguyện đứng trước động từ chính, không cần từ nối. 会 nói kỹ năng học được: 会说汉语. Phủ định đặt 不 trước động từ năng nguyện.\nLỗi hay gặp của người Việt: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.\nVí dụ:\n1. 我想喝水。 (Wǒ xiǎng hē shuǐ.) — Tôi muốn uống nước.\n2. 她会说汉语。 (Tā huì shuō Hànyǔ.) — Cô ấy biết nói tiếng Hán.\n3. 我不想去。 (Wǒ bù xiǎng qù.) — Tôi không muốn đi.",
+      "level": 1,
+      "order": 12,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-ye-dou",
+      "name_vi": "也 và 都",
+      "rule_vi": "Cấu trúc: S + 也 / 都 + V / adj ; S + 也都 + V\nÝ nghĩa: 也: cũng; 都: đều, tất cả. Cả hai là phó từ.\nCách dùng: Phó từ đứng sau chủ ngữ, trước động từ hoặc tính từ. Khi dùng cùng nhau thì 也 đứng trước 都. 都 nói về chủ ngữ số nhiều đứng trước nó.\nLỗi hay gặp của người Việt: Đặt 也, 都 cuối câu (×我是学生也). Đảo 都也.\nVí dụ:\n1. 我也是学生。 (Wǒ yě shì xuésheng.) — Tôi cũng là học sinh.\n2. 我们都很好。 (Wǒmen dōu hěn hǎo.) — Chúng tôi đều khỏe.\n3. 他们也都不去。 (Tāmen yě dōu bú qù.) — Họ cũng đều không đi.",
+      "level": 1,
+      "order": 13,
+      "lang": "zh",
+      "hsk": 1
+    },
+    {
+      "id": "zh-h1-progress",
+      "name_vi": "在 / 正在 + V：đang làm",
+      "rule_vi": "Cấu trúc: S + (正)在 + V (+ O) (+ 呢)\nÝ nghĩa: Hành động đang diễn ra ngay lúc nói.\nCách dùng: (正)在 đặt trước động từ; 呢 cuối câu làm câu mềm hơn. Không dùng 着 hay 了 để thay cho 在 trong nghĩa “đang”.\nLỗi hay gặp của người Việt: Đặt 在 sau động từ (×他看书在). Nhầm với 在 chỉ nơi chốn.\nVí dụ:\n1. 他在看书。 (Tā zài kàn shū.) — Anh ấy đang đọc sách.\n2. 我正在吃饭呢。 (Wǒ zhèngzài chī fàn ne.) — Tôi đang ăn cơm đây.\n3. 妈妈在做饭。 (Māma zài zuò fàn.) — Mẹ đang nấu cơm.",
+      "level": 1,
+      "order": 14,
+      "lang": "zh",
+      "hsk": 1
+    }
+  ],
+  "grammar_exercises": [
+    {
+      "id": "zh-h1-shi-1",
+      "topic_id": "zh-h1-shi",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "是",
+        "有",
+        "在"
+      ],
+      "tokens": [],
+      "answers": [
+        "是"
+      ],
+      "explanation_vi": "Nối danh từ với danh từ dùng 是.",
+      "tip_vi": "Cấu trúc: A 是 B；phủ định: A 不是 B；hỏi: A 是 B 吗？",
+      "contrast_vi": "Lỗi hay gặp: Thêm 是 trước tính từ (×我是很忙, đúng: 我很忙). Dùng 没是 thay cho 不是.",
+      "prompt": "Chọn từ đúng: 他___老师。（Ông ấy là giáo viên.）"
+    },
+    {
+      "id": "zh-h1-shi-2",
+      "topic_id": "zh-h1-shi",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "不",
+        "没",
+        "很"
+      ],
+      "tokens": [],
+      "answers": [
+        "不"
+      ],
+      "explanation_vi": "Phủ định của 是 là 不是, không phải 没是.",
+      "tip_vi": "Cấu trúc: A 是 B；phủ định: A 不是 B；hỏi: A 是 B 吗？",
+      "contrast_vi": "Lỗi hay gặp: Thêm 是 trước tính từ (×我是很忙, đúng: 我很忙). Dùng 没是 thay cho 不是.",
+      "prompt": "Chọn từ đúng: 我___是中国人。（Tôi không phải người Trung Quốc.）"
+    },
+    {
+      "id": "zh-h1-shi-3",
+      "topic_id": "zh-h1-shi",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我",
+        "是",
+        "学生"
+      ],
+      "answers": [
+        "我是学生。"
+      ],
+      "explanation_vi": "Chủ ngữ + 是 + danh từ.",
+      "tip_vi": "Cấu trúc: A 是 B；phủ định: A 不是 B；hỏi: A 是 B 吗？",
+      "contrast_vi": "Lỗi hay gặp: Thêm 是 trước tính từ (×我是很忙, đúng: 我很忙). Dùng 没是 thay cho 不是.",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi là học sinh."
+    },
+    {
+      "id": "zh-h1-shi-4",
+      "topic_id": "zh-h1-shi",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "这",
+        "不是",
+        "我的",
+        "书"
+      ],
+      "answers": [
+        "这不是我的书。"
+      ],
+      "explanation_vi": "不 đứng ngay trước 是.",
+      "tip_vi": "Cấu trúc: A 是 B；phủ định: A 不是 B；hỏi: A 是 B 吗？",
+      "contrast_vi": "Lỗi hay gặp: Thêm 是 trước tính từ (×我是很忙, đúng: 我很忙). Dùng 没是 thay cho 不是.",
+      "prompt": "Xếp các mảnh thành câu đúng: Đây không phải sách của tôi."
+    },
+    {
+      "id": "zh-h1-shi-5",
+      "topic_id": "zh-h1-shi",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "他不是老师。"
+      ],
+      "explanation_vi": "是 chỉ phủ định bằng 不.",
+      "tip_vi": "Cấu trúc: A 是 B；phủ định: A 不是 B；hỏi: A 是 B 吗？",
+      "contrast_vi": "Lỗi hay gặp: Thêm 是 trước tính từ (×我是很忙, đúng: 我很忙). Dùng 没是 thay cho 不是.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 他没是老师。（Ông ấy không phải giáo viên.）"
+    },
+    {
+      "id": "zh-h1-you-1",
+      "topic_id": "zh-h1-you",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "没有",
+        "不有",
+        "不"
+      ],
+      "tokens": [],
+      "answers": [
+        "没有"
+      ],
+      "explanation_vi": "有 chỉ phủ định bằng 没有.",
+      "tip_vi": "Cấu trúc: A 有 B；phủ định: A 没有 B；hỏi: A 有没有 B？",
+      "contrast_vi": "Lỗi hay gặp: Nói 不有 (×我不有钱, đúng: 我没有钱).",
+      "prompt": "Chọn từ đúng: 我___钱。（Tôi không có tiền.）"
+    },
+    {
+      "id": "zh-h1-you-2",
+      "topic_id": "zh-h1-you",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "没",
+        "不",
+        "吗"
+      ],
+      "tokens": [],
+      "answers": [
+        "没"
+      ],
+      "explanation_vi": "有没有 là dạng hỏi chính phản.",
+      "tip_vi": "Cấu trúc: A 有 B；phủ định: A 没有 B；hỏi: A 有没有 B？",
+      "contrast_vi": "Lỗi hay gặp: Nói 不有 (×我不有钱, đúng: 我没有钱).",
+      "prompt": "Chọn từ đúng: 你有___时间？（Bạn có thời gian không?）"
+    },
+    {
+      "id": "zh-h1-you-3",
+      "topic_id": "zh-h1-you",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我",
+        "有",
+        "一个",
+        "哥哥"
+      ],
+      "answers": [
+        "我有一个哥哥。"
+      ],
+      "explanation_vi": "Chủ ngữ + 有 + số lượng + danh từ.",
+      "tip_vi": "Cấu trúc: A 有 B；phủ định: A 没有 B；hỏi: A 有没有 B？",
+      "contrast_vi": "Lỗi hay gặp: Nói 不有 (×我不有钱, đúng: 我没有钱).",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi có một người anh."
+    },
+    {
+      "id": "zh-h1-you-4",
+      "topic_id": "zh-h1-you",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "他",
+        "没有",
+        "车"
+      ],
+      "answers": [
+        "他没有车。"
+      ],
+      "explanation_vi": "没有 đặt trước tân ngữ.",
+      "tip_vi": "Cấu trúc: A 有 B；phủ định: A 没有 B；hỏi: A 有没有 B？",
+      "contrast_vi": "Lỗi hay gặp: Nói 不有 (×我不有钱, đúng: 我没有钱).",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy không có xe."
+    },
+    {
+      "id": "zh-h1-you-5",
+      "topic_id": "zh-h1-you",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我没有时间。"
+      ],
+      "explanation_vi": "不有 không tồn tại; dùng 没有.",
+      "tip_vi": "Cấu trúc: A 有 B；phủ định: A 没有 B；hỏi: A 有没有 B？",
+      "contrast_vi": "Lỗi hay gặp: Nói 不有 (×我不有钱, đúng: 我没有钱).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我不有时间。（Tôi không có thời gian.）"
+    },
+    {
+      "id": "zh-h1-ma-ne-1",
+      "topic_id": "zh-h1-ma-ne",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "吗",
+        "呢",
+        "了"
+      ],
+      "tokens": [],
+      "answers": [
+        "吗"
+      ],
+      "explanation_vi": "Hỏi có/không: thêm 吗 cuối câu.",
+      "tip_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？",
+      "contrast_vi": "Lỗi hay gặp: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).",
+      "prompt": "Chọn từ đúng: 你是学生___？"
+    },
+    {
+      "id": "zh-h1-ma-ne-2",
+      "topic_id": "zh-h1-ma-ne",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "呢",
+        "吗",
+        "的"
+      ],
+      "tokens": [],
+      "answers": [
+        "呢"
+      ],
+      "explanation_vi": "呢 hỏi lại theo ngữ cảnh đã nêu.",
+      "tip_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？",
+      "contrast_vi": "Lỗi hay gặp: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).",
+      "prompt": "Chọn từ đúng: 我很忙，你___？（Tôi bận, còn bạn?）"
+    },
+    {
+      "id": "zh-h1-ma-ne-3",
+      "topic_id": "zh-h1-ma-ne",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "你",
+        "喝",
+        "茶",
+        "吗"
+      ],
+      "answers": [
+        "你喝茶吗？"
+      ],
+      "explanation_vi": "Giữ trật tự câu trần thuật rồi thêm 吗.",
+      "tip_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？",
+      "contrast_vi": "Lỗi hay gặp: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).",
+      "prompt": "Xếp các mảnh thành câu đúng: Bạn uống trà không?"
+    },
+    {
+      "id": "zh-h1-ma-ne-4",
+      "topic_id": "zh-h1-ma-ne",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我",
+        "很好",
+        "你",
+        "呢"
+      ],
+      "answers": [
+        "我很好，你呢？"
+      ],
+      "explanation_vi": "A，B 呢？ = “A thế này, còn B?”.",
+      "tip_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？",
+      "contrast_vi": "Lỗi hay gặp: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi khỏe, còn bạn?"
+    },
+    {
+      "id": "zh-h1-ma-ne-5",
+      "topic_id": "zh-h1-ma-ne",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "你叫什么名字？"
+      ],
+      "explanation_vi": "已有 từ để hỏi 什么 thì không thêm 吗.",
+      "tip_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？",
+      "contrast_vi": "Lỗi hay gặp: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 你叫什么名字吗？（Bạn tên là gì?）"
+    },
+    {
+      "id": "zh-h1-qword-1",
+      "topic_id": "zh-h1-qword",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "什么",
+        "谁",
+        "哪儿"
+      ],
+      "tokens": [],
+      "answers": [
+        "什么"
+      ],
+      "explanation_vi": "Hỏi về vật dùng 什么.",
+      "tip_vi": "Cấu trúc: S + V + từ hỏi (什么 / 谁 / 哪儿 / 几 / 多少)",
+      "contrast_vi": "Lỗi hay gặp: Đưa từ hỏi lên đầu như tiếng Anh (×什么你喝). Dùng 几 cho giá tiền và số lớn.",
+      "prompt": "Chọn từ đúng: 你想吃___？（Bạn muốn ăn gì?）"
+    },
+    {
+      "id": "zh-h1-qword-2",
+      "topic_id": "zh-h1-qword",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "多少",
+        "几",
+        "什么"
+      ],
+      "tokens": [],
+      "answers": [
+        "多少"
+      ],
+      "explanation_vi": "Hỏi giá tiền dùng 多少.",
+      "tip_vi": "Cấu trúc: S + V + từ hỏi (什么 / 谁 / 哪儿 / 几 / 多少)",
+      "contrast_vi": "Lỗi hay gặp: Đưa từ hỏi lên đầu như tiếng Anh (×什么你喝). Dùng 几 cho giá tiền và số lớn.",
+      "prompt": "Chọn từ đúng: 这个___钱？（Cái này bao nhiêu tiền?）"
+    },
+    {
+      "id": "zh-h1-qword-3",
+      "topic_id": "zh-h1-qword",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "你",
+        "叫",
+        "什么",
+        "名字"
+      ],
+      "answers": [
+        "你叫什么名字？"
+      ],
+      "explanation_vi": "什么 nằm ở vị trí của tên.",
+      "tip_vi": "Cấu trúc: S + V + từ hỏi (什么 / 谁 / 哪儿 / 几 / 多少)",
+      "contrast_vi": "Lỗi hay gặp: Đưa từ hỏi lên đầu như tiếng Anh (×什么你喝). Dùng 几 cho giá tiền và số lớn.",
+      "prompt": "Xếp các mảnh thành câu đúng: Bạn tên là gì?"
+    },
+    {
+      "id": "zh-h1-qword-4",
+      "topic_id": "zh-h1-qword",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "他",
+        "是",
+        "谁"
+      ],
+      "answers": [
+        "他是谁？"
+      ],
+      "explanation_vi": "谁 nằm sau 是, không đảo lên đầu.",
+      "tip_vi": "Cấu trúc: S + V + từ hỏi (什么 / 谁 / 哪儿 / 几 / 多少)",
+      "contrast_vi": "Lỗi hay gặp: Đưa từ hỏi lên đầu như tiếng Anh (×什么你喝). Dùng 几 cho giá tiền và số lớn.",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy là ai?"
+    },
+    {
+      "id": "zh-h1-qword-5",
+      "topic_id": "zh-h1-qword",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "你喝什么？"
+      ],
+      "explanation_vi": "Từ hỏi đứng sau động từ.",
+      "tip_vi": "Cấu trúc: S + V + từ hỏi (什么 / 谁 / 哪儿 / 几 / 多少)",
+      "contrast_vi": "Lỗi hay gặp: Đưa từ hỏi lên đầu như tiếng Anh (×什么你喝). Dùng 几 cho giá tiền và số lớn.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 什么你喝？（Bạn uống gì?）"
+    },
+    {
+      "id": "zh-h1-de-poss-1",
+      "topic_id": "zh-h1-de-poss",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "的",
+        "是",
+        "有"
+      ],
+      "tokens": [],
+      "answers": [
+        "的"
+      ],
+      "explanation_vi": "“của” = 的, đặt sau người sở hữu.",
+      "tip_vi": "Cấu trúc: Định ngữ + 的 + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).",
+      "prompt": "Chọn từ đúng: 这是老师___杯子。（Đây là cốc của thầy giáo.）"
+    },
+    {
+      "id": "zh-h1-de-poss-2",
+      "topic_id": "zh-h1-de-poss",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "我的书",
+        "书我的",
+        "的我书"
+      ],
+      "tokens": [],
+      "answers": [
+        "我的书"
+      ],
+      "explanation_vi": "Người sở hữu + 的 + vật.",
+      "tip_vi": "Cấu trúc: Định ngữ + 的 + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).",
+      "prompt": "Chọn cụm đúng: Sách của tôi"
+    },
+    {
+      "id": "zh-h1-de-poss-3",
+      "topic_id": "zh-h1-de-poss",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "这",
+        "是",
+        "我",
+        "的",
+        "朋友"
+      ],
+      "answers": [
+        "这是我的朋友。"
+      ],
+      "explanation_vi": "我 + 的 + 朋友.",
+      "tip_vi": "Cấu trúc: Định ngữ + 的 + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).",
+      "prompt": "Xếp các mảnh thành câu đúng: Đây là bạn của tôi."
+    },
+    {
+      "id": "zh-h1-de-poss-4",
+      "topic_id": "zh-h1-de-poss",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "这",
+        "是",
+        "老师",
+        "的",
+        "书"
+      ],
+      "answers": [
+        "这是老师的书。"
+      ],
+      "explanation_vi": "Danh từ + 的 + danh từ.",
+      "tip_vi": "Cấu trúc: Định ngữ + 的 + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).",
+      "prompt": "Xếp các mảnh thành câu đúng: Đây là sách của thầy giáo."
+    },
+    {
+      "id": "zh-h1-de-poss-5",
+      "topic_id": "zh-h1-de-poss",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "这是我的书。"
+      ],
+      "explanation_vi": "Người sở hữu đứng trước, kèm 的.",
+      "tip_vi": "Cấu trúc: Định ngữ + 的 + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 这是书我。（Đây là sách của tôi.）"
+    },
+    {
+      "id": "zh-h1-mw-1",
+      "topic_id": "zh-h1-mw",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "本",
+        "杯",
+        "只"
+      ],
+      "tokens": [],
+      "answers": [
+        "本"
+      ],
+      "explanation_vi": "Sách đi với 本.",
+      "tip_vi": "Cấu trúc: Số từ + lượng từ + danh từ ; 这 / 那 / 哪 + (số) + lượng từ + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Bỏ lượng từ (×三书). Nói 二个 thay vì 两个.",
+      "prompt": "Chọn lượng từ đúng: 我有三___书。"
+    },
+    {
+      "id": "zh-h1-mw-2",
+      "topic_id": "zh-h1-mw",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "杯",
+        "本",
+        "件"
+      ],
+      "tokens": [],
+      "answers": [
+        "杯"
+      ],
+      "explanation_vi": "Nước uống đếm bằng 杯.",
+      "tip_vi": "Cấu trúc: Số từ + lượng từ + danh từ ; 这 / 那 / 哪 + (số) + lượng từ + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Bỏ lượng từ (×三书). Nói 二个 thay vì 两个.",
+      "prompt": "Chọn lượng từ đúng: 我要一___水。"
+    },
+    {
+      "id": "zh-h1-mw-3",
+      "topic_id": "zh-h1-mw",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我",
+        "有",
+        "两个",
+        "孩子"
+      ],
+      "answers": [
+        "我有两个孩子。"
+      ],
+      "explanation_vi": "Số từ + lượng từ đứng trước danh từ.",
+      "tip_vi": "Cấu trúc: Số từ + lượng từ + danh từ ; 这 / 那 / 哪 + (số) + lượng từ + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Bỏ lượng từ (×三书). Nói 二个 thay vì 两个.",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi có hai đứa con."
+    },
+    {
+      "id": "zh-h1-mw-4",
+      "topic_id": "zh-h1-mw",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "她",
+        "买了",
+        "三本",
+        "书"
+      ],
+      "answers": [
+        "她买了三本书。"
+      ],
+      "explanation_vi": "三本 = số từ + lượng từ.",
+      "tip_vi": "Cấu trúc: Số từ + lượng từ + danh từ ; 这 / 那 / 哪 + (số) + lượng từ + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Bỏ lượng từ (×三书). Nói 二个 thay vì 两个.",
+      "prompt": "Xếp các mảnh thành câu đúng: Cô ấy mua ba cuốn sách."
+    },
+    {
+      "id": "zh-h1-mw-5",
+      "topic_id": "zh-h1-mw",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我有两个朋友。"
+      ],
+      "explanation_vi": "Trước lượng từ dùng 两, không dùng 二.",
+      "tip_vi": "Cấu trúc: Số từ + lượng từ + danh từ ; 这 / 那 / 哪 + (số) + lượng từ + danh từ",
+      "contrast_vi": "Lỗi hay gặp: Bỏ lượng từ (×三书). Nói 二个 thay vì 两个.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我有二个朋友。（Tôi có hai người bạn.）"
+    },
+    {
+      "id": "zh-h1-bu-mei-1",
+      "topic_id": "zh-h1-bu-mei",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "没",
+        "不",
+        "别"
+      ],
+      "tokens": [],
+      "answers": [
+        "没"
+      ],
+      "explanation_vi": "Việc đã qua không xảy ra: dùng 没.",
+      "tip_vi": "Cấu trúc: 不 + V / adj ; 没(有) + V",
+      "contrast_vi": "Lỗi hay gặp: Dùng 不 cho quá khứ (×昨天我不去). Dùng 没 với tính từ (×今天没冷).",
+      "prompt": "Chọn từ đúng: 昨天他___去学校。（Hôm qua anh ấy không đi học.）"
+    },
+    {
+      "id": "zh-h1-bu-mei-2",
+      "topic_id": "zh-h1-bu-mei",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "不",
+        "没",
+        "别"
+      ],
+      "tokens": [],
+      "answers": [
+        "不"
+      ],
+      "explanation_vi": "Thói quen và ý chí phủ định bằng 不.",
+      "tip_vi": "Cấu trúc: 不 + V / adj ; 没(有) + V",
+      "contrast_vi": "Lỗi hay gặp: Dùng 不 cho quá khứ (×昨天我不去). Dùng 没 với tính từ (×今天没冷).",
+      "prompt": "Chọn từ đúng: 我___喝酒。（Tôi không uống rượu, thói quen.）"
+    },
+    {
+      "id": "zh-h1-bu-mei-3",
+      "topic_id": "zh-h1-bu-mei",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我",
+        "昨天",
+        "没",
+        "去"
+      ],
+      "answers": [
+        "我昨天没去。",
+        "昨天我没去。"
+      ],
+      "explanation_vi": "没 đứng ngay trước động từ.",
+      "tip_vi": "Cấu trúc: 不 + V / adj ; 没(有) + V",
+      "contrast_vi": "Lỗi hay gặp: Dùng 不 cho quá khứ (×昨天我不去). Dùng 没 với tính từ (×今天没冷).",
+      "prompt": "Xếp các mảnh thành câu đúng: Hôm qua tôi không đi."
+    },
+    {
+      "id": "zh-h1-bu-mei-4",
+      "topic_id": "zh-h1-bu-mei",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "今天",
+        "不",
+        "冷"
+      ],
+      "answers": [
+        "今天不冷。"
+      ],
+      "explanation_vi": "Tính từ phủ định bằng 不.",
+      "tip_vi": "Cấu trúc: 不 + V / adj ; 没(有) + V",
+      "contrast_vi": "Lỗi hay gặp: Dùng 不 cho quá khứ (×昨天我不去). Dùng 没 với tính từ (×今天没冷).",
+      "prompt": "Xếp các mảnh thành câu đúng: Hôm nay không lạnh."
+    },
+    {
+      "id": "zh-h1-bu-mei-5",
+      "topic_id": "zh-h1-bu-mei",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我昨天没吃早饭。"
+      ],
+      "explanation_vi": "Việc quá khứ phủ định bằng 没.",
+      "tip_vi": "Cấu trúc: 不 + V / adj ; 没(有) + V",
+      "contrast_vi": "Lỗi hay gặp: Dùng 不 cho quá khứ (×昨天我不去). Dùng 没 với tính từ (×今天没冷).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我昨天不吃早饭。（Hôm qua tôi không ăn sáng.）"
+    },
+    {
+      "id": "zh-h1-time-order-1",
+      "topic_id": "zh-h1-time-order",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "我明天去北京。",
+        "我去北京明天。",
+        "明天北京去我。"
+      ],
+      "tokens": [],
+      "answers": [
+        "我明天去北京。"
+      ],
+      "explanation_vi": "Thời gian đứng trước động từ.",
+      "tip_vi": "Cấu trúc: S + thời gian + V (+ O) ; thời gian + S + V (+ O)",
+      "contrast_vi": "Lỗi hay gặp: Đặt thời gian cuối câu như tiếng Việt (×我去北京明天).",
+      "prompt": "Chọn câu đúng: Ngày mai tôi đi Bắc Kinh."
+    },
+    {
+      "id": "zh-h1-time-order-2",
+      "topic_id": "zh-h1-time-order",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "他每天六点起床。",
+        "他起床每天六点。",
+        "他六点每天起床。"
+      ],
+      "tokens": [],
+      "answers": [
+        "他每天六点起床。"
+      ],
+      "explanation_vi": "Mốc lớn (mỗi ngày) trước mốc nhỏ (sáu giờ), cả hai trước động từ.",
+      "tip_vi": "Cấu trúc: S + thời gian + V (+ O) ; thời gian + S + V (+ O)",
+      "contrast_vi": "Lỗi hay gặp: Đặt thời gian cuối câu như tiếng Việt (×我去北京明天).",
+      "prompt": "Chọn câu đúng: Mỗi ngày anh ấy sáu giờ dậy."
+    },
+    {
+      "id": "zh-h1-time-order-3",
+      "topic_id": "zh-h1-time-order",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我",
+        "明天",
+        "去",
+        "北京"
+      ],
+      "answers": [
+        "我明天去北京。",
+        "明天我去北京。"
+      ],
+      "explanation_vi": "明天 trước 去.",
+      "tip_vi": "Cấu trúc: S + thời gian + V (+ O) ; thời gian + S + V (+ O)",
+      "contrast_vi": "Lỗi hay gặp: Đặt thời gian cuối câu như tiếng Việt (×我去北京明天).",
+      "prompt": "Xếp các mảnh thành câu đúng: Ngày mai tôi đi Bắc Kinh."
+    },
+    {
+      "id": "zh-h1-time-order-4",
+      "topic_id": "zh-h1-time-order",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "现在",
+        "几",
+        "点"
+      ],
+      "answers": [
+        "现在几点？"
+      ],
+      "explanation_vi": "Hỏi giờ: 几点, đặt sau 现在.",
+      "tip_vi": "Cấu trúc: S + thời gian + V (+ O) ; thời gian + S + V (+ O)",
+      "contrast_vi": "Lỗi hay gặp: Đặt thời gian cuối câu như tiếng Việt (×我去北京明天).",
+      "prompt": "Xếp các mảnh thành câu đúng: Bây giờ mấy giờ?"
+    },
+    {
+      "id": "zh-h1-time-order-5",
+      "topic_id": "zh-h1-time-order",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我明天去商店。",
+        "明天我去商店。"
+      ],
+      "explanation_vi": "Đưa 明天 lên trước động từ.",
+      "tip_vi": "Cấu trúc: S + thời gian + V (+ O) ; thời gian + S + V (+ O)",
+      "contrast_vi": "Lỗi hay gặp: Đặt thời gian cuối câu như tiếng Việt (×我去北京明天).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我去商店明天。（Ngày mai tôi đi cửa hàng.）"
+    },
+    {
+      "id": "zh-h1-zai-place-1",
+      "topic_id": "zh-h1-zai-place",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "我在公司工作。",
+        "我工作在公司。",
+        "我公司在工作。"
+      ],
+      "tokens": [],
+      "answers": [
+        "我在公司工作。"
+      ],
+      "explanation_vi": "Nơi chốn đứng trước động từ.",
+      "tip_vi": "Cấu trúc: S + 在 + nơi chốn + V (+ O) ; S + 在 + nơi chốn",
+      "contrast_vi": "Lỗi hay gặp: Đặt nơi chốn sau động từ như tiếng Việt (×我工作在公司). Nhầm 在 (ở) với 有 (có).",
+      "prompt": "Chọn câu đúng: Tôi làm việc ở công ty."
+    },
+    {
+      "id": "zh-h1-zai-place-2",
+      "topic_id": "zh-h1-zai-place",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "在",
+        "有",
+        "去"
+      ],
+      "tokens": [],
+      "answers": [
+        "在"
+      ],
+      "explanation_vi": "“Ở” dùng 在.",
+      "tip_vi": "Cấu trúc: S + 在 + nơi chốn + V (+ O) ; S + 在 + nơi chốn",
+      "contrast_vi": "Lỗi hay gặp: Đặt nơi chốn sau động từ như tiếng Việt (×我工作在公司). Nhầm 在 (ở) với 有 (có).",
+      "prompt": "Chọn từ đúng: 他___家吗？（Anh ấy có ở nhà không?）"
+    },
+    {
+      "id": "zh-h1-zai-place-3",
+      "topic_id": "zh-h1-zai-place",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我",
+        "在",
+        "学校",
+        "学习",
+        "汉语"
+      ],
+      "answers": [
+        "我在学校学习汉语。"
+      ],
+      "explanation_vi": "在学校 đứng trước 学习.",
+      "tip_vi": "Cấu trúc: S + 在 + nơi chốn + V (+ O) ; S + 在 + nơi chốn",
+      "contrast_vi": "Lỗi hay gặp: Đặt nơi chốn sau động từ như tiếng Việt (×我工作在公司). Nhầm 在 (ở) với 有 (có).",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi học tiếng Hán ở trường."
+    },
+    {
+      "id": "zh-h1-zai-place-4",
+      "topic_id": "zh-h1-zai-place",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "妈妈",
+        "在",
+        "家"
+      ],
+      "answers": [
+        "妈妈在家。"
+      ],
+      "explanation_vi": "在 làm động từ “ở”.",
+      "tip_vi": "Cấu trúc: S + 在 + nơi chốn + V (+ O) ; S + 在 + nơi chốn",
+      "contrast_vi": "Lỗi hay gặp: Đặt nơi chốn sau động từ như tiếng Việt (×我工作在公司). Nhầm 在 (ở) với 有 (có).",
+      "prompt": "Xếp các mảnh thành câu đúng: Mẹ ở nhà."
+    },
+    {
+      "id": "zh-h1-zai-place-5",
+      "topic_id": "zh-h1-zai-place",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "他在饭馆吃饭。"
+      ],
+      "explanation_vi": "Đưa 在饭馆 lên trước động từ.",
+      "tip_vi": "Cấu trúc: S + 在 + nơi chốn + V (+ O) ; S + 在 + nơi chốn",
+      "contrast_vi": "Lỗi hay gặp: Đặt nơi chốn sau động từ như tiếng Việt (×我工作在公司). Nhầm 在 (ở) với 有 (có).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 他吃饭在饭馆。（Anh ấy ăn cơm ở nhà hàng.）"
+    },
+    {
+      "id": "zh-h1-le-1-1",
+      "topic_id": "zh-h1-le-1",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "了",
+        "吗",
+        "着"
+      ],
+      "tokens": [],
+      "answers": [
+        "了"
+      ],
+      "explanation_vi": "Hành động đã hoàn thành: V + 了.",
+      "tip_vi": "Cấu trúc: V + 了 (+ số lượng) (+ O) ; câu + 了 (trạng thái mới)",
+      "contrast_vi": "Lỗi hay gặp: Gắn 了 vào mọi câu quá khứ. Giữ 了 khi đã phủ định bằng 没 (×我没买了书).",
+      "prompt": "Chọn từ đúng: 我昨天买___一件衣服。"
+    },
+    {
+      "id": "zh-h1-le-1-2",
+      "topic_id": "zh-h1-le-1",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "他没来。",
+        "他没来了。",
+        "他来没。"
+      ],
+      "tokens": [],
+      "answers": [
+        "他没来。"
+      ],
+      "explanation_vi": "Phủ định quá khứ dùng 没 và bỏ 了.",
+      "tip_vi": "Cấu trúc: V + 了 (+ số lượng) (+ O) ; câu + 了 (trạng thái mới)",
+      "contrast_vi": "Lỗi hay gặp: Gắn 了 vào mọi câu quá khứ. Giữ 了 khi đã phủ định bằng 没 (×我没买了书).",
+      "prompt": "Chọn câu đúng: Anh ấy đã không đến."
+    },
+    {
+      "id": "zh-h1-le-1-3",
+      "topic_id": "zh-h1-le-1",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我",
+        "买了",
+        "一本",
+        "书"
+      ],
+      "answers": [
+        "我买了一本书。"
+      ],
+      "explanation_vi": "V + 了 + số lượng + danh từ.",
+      "tip_vi": "Cấu trúc: V + 了 (+ số lượng) (+ O) ; câu + 了 (trạng thái mới)",
+      "contrast_vi": "Lỗi hay gặp: Gắn 了 vào mọi câu quá khứ. Giữ 了 khi đã phủ định bằng 没 (×我没买了书).",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi đã mua một cuốn sách."
+    },
+    {
+      "id": "zh-h1-le-1-4",
+      "topic_id": "zh-h1-le-1",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "天",
+        "黑",
+        "了"
+      ],
+      "answers": [
+        "天黑了。"
+      ],
+      "explanation_vi": "了 cuối câu báo trạng thái mới.",
+      "tip_vi": "Cấu trúc: V + 了 (+ số lượng) (+ O) ; câu + 了 (trạng thái mới)",
+      "contrast_vi": "Lỗi hay gặp: Gắn 了 vào mọi câu quá khứ. Giữ 了 khi đã phủ định bằng 没 (×我没买了书).",
+      "prompt": "Xếp các mảnh thành câu đúng: Trời tối rồi."
+    },
+    {
+      "id": "zh-h1-le-1-5",
+      "topic_id": "zh-h1-le-1",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我没买书。"
+      ],
+      "explanation_vi": "没 đã phủ định, bỏ 了.",
+      "tip_vi": "Cấu trúc: V + 了 (+ số lượng) (+ O) ; câu + 了 (trạng thái mới)",
+      "contrast_vi": "Lỗi hay gặp: Gắn 了 vào mọi câu quá khứ. Giữ 了 khi đã phủ định bằng 没 (×我没买了书).",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我没买了书。（Tôi không mua sách.）"
+    },
+    {
+      "id": "zh-h1-hen-adj-1",
+      "topic_id": "zh-h1-hen-adj",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "很",
+        "是",
+        "有"
+      ],
+      "tokens": [],
+      "answers": [
+        "很"
+      ],
+      "explanation_vi": "Tính từ vị ngữ đi với 很.",
+      "tip_vi": "Cấu trúc: S + 很 + adj ; S + 不 + adj",
+      "contrast_vi": "Lỗi hay gặp: Thêm 是 (×他是高). Bỏ 很 khiến câu nghe như đang so sánh.",
+      "prompt": "Chọn từ đúng: 今天___热。（Hôm nay rất nóng.）"
+    },
+    {
+      "id": "zh-h1-hen-adj-2",
+      "topic_id": "zh-h1-hen-adj",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "她很漂亮。",
+        "她是漂亮。",
+        "她有漂亮。"
+      ],
+      "tokens": [],
+      "answers": [
+        "她很漂亮。"
+      ],
+      "explanation_vi": "Không dùng 是/有 trước tính từ.",
+      "tip_vi": "Cấu trúc: S + 很 + adj ; S + 不 + adj",
+      "contrast_vi": "Lỗi hay gặp: Thêm 是 (×他是高). Bỏ 很 khiến câu nghe như đang so sánh.",
+      "prompt": "Chọn câu đúng: Cô ấy rất đẹp."
+    },
+    {
+      "id": "zh-h1-hen-adj-3",
+      "topic_id": "zh-h1-hen-adj",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "他",
+        "很",
+        "高"
+      ],
+      "answers": [
+        "他很高。"
+      ],
+      "explanation_vi": "S + 很 + adj.",
+      "tip_vi": "Cấu trúc: S + 很 + adj ; S + 不 + adj",
+      "contrast_vi": "Lỗi hay gặp: Thêm 是 (×他是高). Bỏ 很 khiến câu nghe như đang so sánh.",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy rất cao."
+    },
+    {
+      "id": "zh-h1-hen-adj-4",
+      "topic_id": "zh-h1-hen-adj",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "这个菜",
+        "不",
+        "好吃"
+      ],
+      "answers": [
+        "这个菜不好吃。"
+      ],
+      "explanation_vi": "不 + tính từ.",
+      "tip_vi": "Cấu trúc: S + 很 + adj ; S + 不 + adj",
+      "contrast_vi": "Lỗi hay gặp: Thêm 是 (×他是高). Bỏ 很 khiến câu nghe như đang so sánh.",
+      "prompt": "Xếp các mảnh thành câu đúng: Món này không ngon."
+    },
+    {
+      "id": "zh-h1-hen-adj-5",
+      "topic_id": "zh-h1-hen-adj",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "他很高。"
+      ],
+      "explanation_vi": "Bỏ 是 trước tính từ.",
+      "tip_vi": "Cấu trúc: S + 很 + adj ; S + 不 + adj",
+      "contrast_vi": "Lỗi hay gặp: Thêm 是 (×他是高). Bỏ 很 khiến câu nghe như đang so sánh.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 他是很高。（Anh ấy rất cao.）"
+    },
+    {
+      "id": "zh-h1-modal-1",
+      "topic_id": "zh-h1-modal",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "会",
+        "知道",
+        "在"
+      ],
+      "tokens": [],
+      "answers": [
+        "会"
+      ],
+      "explanation_vi": "Kỹ năng học được dùng 会.",
+      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.",
+      "prompt": "Chọn từ đúng: 她___说汉语。（Cô ấy biết nói tiếng Hán.）"
+    },
+    {
+      "id": "zh-h1-modal-2",
+      "topic_id": "zh-h1-modal",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "想",
+        "会",
+        "是"
+      ],
+      "tokens": [],
+      "answers": [
+        "想"
+      ],
+      "explanation_vi": "Mong muốn dùng 想.",
+      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.",
+      "prompt": "Chọn từ đúng: 我现在___喝茶。（Bây giờ tôi muốn uống trà.）"
+    },
+    {
+      "id": "zh-h1-modal-3",
+      "topic_id": "zh-h1-modal",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我",
+        "想",
+        "喝",
+        "水"
+      ],
+      "answers": [
+        "我想喝水。"
+      ],
+      "explanation_vi": "S + 想 + V + O.",
+      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi muốn uống nước."
+    },
+    {
+      "id": "zh-h1-modal-4",
+      "topic_id": "zh-h1-modal",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "她",
+        "会",
+        "说",
+        "汉语"
+      ],
+      "answers": [
+        "她会说汉语。"
+      ],
+      "explanation_vi": "S + 会 + V + O.",
+      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.",
+      "prompt": "Xếp các mảnh thành câu đúng: Cô ấy biết nói tiếng Hán."
+    },
+    {
+      "id": "zh-h1-modal-5",
+      "topic_id": "zh-h1-modal",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我会说汉语。"
+      ],
+      "explanation_vi": "“Biết” là kỹ năng nên dùng 会.",
+      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我知道说汉语。（Tôi biết nói tiếng Hán.）"
+    },
+    {
+      "id": "zh-h1-ye-dou-1",
+      "topic_id": "zh-h1-ye-dou",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "都",
+        "也",
+        "很"
+      ],
+      "tokens": [],
+      "answers": [
+        "都"
+      ],
+      "explanation_vi": "“Tất cả” dùng 都.",
+      "tip_vi": "Cấu trúc: S + 也 / 都 + V / adj ; S + 也都 + V",
+      "contrast_vi": "Lỗi hay gặp: Đặt 也, 都 cuối câu (×我是学生也). Đảo 都也.",
+      "prompt": "Chọn từ đúng: 他们___是学生。（Tất cả họ đều là học sinh.）"
+    },
+    {
+      "id": "zh-h1-ye-dou-2",
+      "topic_id": "zh-h1-ye-dou",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "我也不去。",
+        "我不也去。",
+        "我不去也。"
+      ],
+      "tokens": [],
+      "answers": [
+        "我也不去。"
+      ],
+      "explanation_vi": "也 đứng trước 不 và động từ.",
+      "tip_vi": "Cấu trúc: S + 也 / 都 + V / adj ; S + 也都 + V",
+      "contrast_vi": "Lỗi hay gặp: Đặt 也, 都 cuối câu (×我是学生也). Đảo 都也.",
+      "prompt": "Chọn câu đúng: Tôi cũng không đi."
+    },
+    {
+      "id": "zh-h1-ye-dou-3",
+      "topic_id": "zh-h1-ye-dou",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我",
+        "也",
+        "是",
+        "学生"
+      ],
+      "answers": [
+        "我也是学生。"
+      ],
+      "explanation_vi": "也 nằm trước 是.",
+      "tip_vi": "Cấu trúc: S + 也 / 都 + V / adj ; S + 也都 + V",
+      "contrast_vi": "Lỗi hay gặp: Đặt 也, 都 cuối câu (×我是学生也). Đảo 都也.",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi cũng là học sinh."
+    },
+    {
+      "id": "zh-h1-ye-dou-4",
+      "topic_id": "zh-h1-ye-dou",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我们",
+        "都",
+        "很好"
+      ],
+      "answers": [
+        "我们都很好。"
+      ],
+      "explanation_vi": "都 đứng sau chủ ngữ.",
+      "tip_vi": "Cấu trúc: S + 也 / 都 + V / adj ; S + 也都 + V",
+      "contrast_vi": "Lỗi hay gặp: Đặt 也, 都 cuối câu (×我是学生也). Đảo 都也.",
+      "prompt": "Xếp các mảnh thành câu đúng: Chúng tôi đều rất khỏe."
+    },
+    {
+      "id": "zh-h1-ye-dou-5",
+      "topic_id": "zh-h1-ye-dou",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "我也是老师。"
+      ],
+      "explanation_vi": "也 phải trước động từ.",
+      "tip_vi": "Cấu trúc: S + 也 / 都 + V / adj ; S + 也都 + V",
+      "contrast_vi": "Lỗi hay gặp: Đặt 也, 都 cuối câu (×我是学生也). Đảo 都也.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我是老师也。（Tôi cũng là giáo viên.）"
+    },
+    {
+      "id": "zh-h1-progress-1",
+      "topic_id": "zh-h1-progress",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "在",
+        "了",
+        "过"
+      ],
+      "tokens": [],
+      "answers": [
+        "在"
+      ],
+      "explanation_vi": "“Đang” đặt 在 trước động từ.",
+      "tip_vi": "Cấu trúc: S + (正)在 + V (+ O) (+ 呢)",
+      "contrast_vi": "Lỗi hay gặp: Đặt 在 sau động từ (×他看书在). Nhầm với 在 chỉ nơi chốn.",
+      "prompt": "Chọn từ đúng: 他___看电视。（Anh ấy đang xem ti vi.）"
+    },
+    {
+      "id": "zh-h1-progress-2",
+      "topic_id": "zh-h1-progress",
+      "kind": "choose",
+      "level": 1,
+      "choices": [
+        "妈妈在做饭。",
+        "妈妈做饭在。",
+        "妈妈做在饭。"
+      ],
+      "tokens": [],
+      "answers": [
+        "妈妈在做饭。"
+      ],
+      "explanation_vi": "在 đứng ngay trước động từ.",
+      "tip_vi": "Cấu trúc: S + (正)在 + V (+ O) (+ 呢)",
+      "contrast_vi": "Lỗi hay gặp: Đặt 在 sau động từ (×他看书在). Nhầm với 在 chỉ nơi chốn.",
+      "prompt": "Chọn câu đúng: Mẹ đang nấu cơm."
+    },
+    {
+      "id": "zh-h1-progress-3",
+      "topic_id": "zh-h1-progress",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "他",
+        "在",
+        "看",
+        "书"
+      ],
+      "answers": [
+        "他在看书。"
+      ],
+      "explanation_vi": "S + 在 + V + O.",
+      "tip_vi": "Cấu trúc: S + (正)在 + V (+ O) (+ 呢)",
+      "contrast_vi": "Lỗi hay gặp: Đặt 在 sau động từ (×他看书在). Nhầm với 在 chỉ nơi chốn.",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy đang đọc sách."
+    },
+    {
+      "id": "zh-h1-progress-4",
+      "topic_id": "zh-h1-progress",
+      "kind": "build",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "我",
+        "正在",
+        "吃饭",
+        "呢"
+      ],
+      "answers": [
+        "我正在吃饭呢。"
+      ],
+      "explanation_vi": "正在 … 呢 nhấn mạnh đang diễn ra.",
+      "tip_vi": "Cấu trúc: S + (正)在 + V (+ O) (+ 呢)",
+      "contrast_vi": "Lỗi hay gặp: Đặt 在 sau động từ (×他看书在). Nhầm với 在 chỉ nơi chốn.",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi đang ăn cơm đây."
+    },
+    {
+      "id": "zh-h1-progress-5",
+      "topic_id": "zh-h1-progress",
+      "kind": "fix",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "他在看书。"
+      ],
+      "explanation_vi": "在 đứng trước động từ.",
+      "tip_vi": "Cấu trúc: S + (正)在 + V (+ O) (+ 呢)",
+      "contrast_vi": "Lỗi hay gặp: Đặt 在 sau động từ (×他看书在). Nhầm với 在 chỉ nơi chốn.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 他看书在。（Anh ấy đang đọc sách.）"
+    }
+  ]
+}

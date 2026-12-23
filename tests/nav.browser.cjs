@@ -41,7 +41,7 @@ test('every language shows the same five primary items', async () => {
 test('tabs per primary item follow the language', async () => {
   const expected = {
     en:{courses:['Hôm nay','Lộ trình'],words:['Học & ôn','Sổ từ vựng','Sổ tay'],practice:['Nghe–Đọc','Viết','Nói','Ngữ pháp','Sổ lỗi sai','Mở rộng']},
-    zh:{words:['Học & ôn','Từ HSK & Chữ Hán','Thanh điệu','Sổ tay'],practice:['Nghe–Đọc','Viết','Nói','Sổ lỗi sai','Mở rộng']},
+    zh:{words:['Học & ôn','Từ HSK & Chữ Hán','Thanh điệu','Sổ tay'],practice:['Nghe–Đọc','Viết','Nói','Ngữ pháp','Sổ lỗi sai','Mở rộng']},
     ja:{words:['Học & ôn','Từ JLPT','Kanji','Kana','Sổ tay'],practice:['Nghe–Đọc','Ngữ pháp','Sổ lỗi sai','Mở rộng']},
   };
   for (const lang of ['en','zh','ja']) {
@@ -71,7 +71,7 @@ test('active primary item and tab follow the route, including deep links and sub
 
 test('every route still opens for every language (menu pages included), no dashboard bounce for shared pages', async () => {
   const shared = ['dashboard','roadmap','courses','srs','vocab','courses/notebook','practice','errors','study','tests','reports','lessons','resources','profile'];
-  const only = {en:['writing','speaking','grammar','reading','topics','youtube'],zh:['writing','speaking','tones'],ja:['grammar','kana','kanji']};
+  const only = {en:['writing','speaking','grammar','reading','topics','youtube'],zh:['writing','speaking','grammar','tones'],ja:['grammar','kana','kanji']};
   for (const lang of ['en','zh','ja']) {
     const {context,page} = await open(lang);
     try {

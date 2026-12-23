@@ -277,6 +277,7 @@ impl Library {
             .collect();
         crate::topics::validate(&lib, &mut rep.errors);
         crate::grammar::validate(&lib, &mut rep.errors);
+        crate::zh::validate::grammar(&lib, &mut rep.errors);
         crate::ja::validate::grammar(&lib, &mut rep.errors);
         for (id, image) in lib
             .items

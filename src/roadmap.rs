@@ -864,13 +864,19 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                 add(skill, activity, minutes, 1, None, extra);
             }
             if follow_m > 0 {
-                // Grammar game, YouTube and extensive reading are English-first; JLPT turns
-                // through grammar (when content exists), dictation, extensive and errors.
+                // YouTube and extensive reading are English-first; JLPT turns through grammar
+                // (when content exists), dictation, extensive and errors; HSK alternates its
+                // grammar hub with error review.
                 let follow = if plan.exam == Exam::Jlpt {
                     follow_n += 1;
                     method::jlpt_follow(follow_n - 1, plan.grammar_ok)
                 } else if hsk {
-                    "error_review"
+                    follow_n += 1;
+                    if plan.grammar_ok && follow_n.is_multiple_of(2) {
+                        "grammar"
+                    } else {
+                        "error_review"
+                    }
                 } else {
                     match phase {
                         Phase::Diagnostic | Phase::Foundation => {
