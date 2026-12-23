@@ -246,6 +246,21 @@ pub fn vocab(lib: &Library, errors: &mut Vec<String>, warnings: &mut Vec<String>
                 continue;
             }
         };
+        // Handwriting deck (scripts/zh/build_handwriting.cjs): one card per character of the
+        // handwriting lists, not an HSK word.
+        if w.is_handwriting() {
+            let listed = lib
+                .zh_chars
+                .iter()
+                .any(|c| c.char == w.term && c.hsk_write.is_some());
+            if w.id != format!("{}{}", crate::courses::HANDWRITING_PREFIX, w.term) || !listed {
+                errors.push(format!(
+                    "{}: thẻ viết tay cần id zhw:<chữ> với chữ có hsk_write trong bảng chữ",
+                    w.id
+                ));
+            }
+            continue;
+        }
         let id_ok =
             w.id.strip_prefix(&format!("zh:{}:", w.term))
                 .is_some_and(|rest| !rest.is_empty() && !rest.contains(char::is_whitespace));

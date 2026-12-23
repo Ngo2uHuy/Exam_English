@@ -1,0 +1,1633 @@
+{
+  "items": [
+    {
+      "id": "jlpt-n4-mock1-l-kadai-1",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "課題理解 1 – N4 Đề 1",
+      "topic": "Công ty",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "すみません、会議の資料、もうコピーしましたか。",
+          "furigana": "すみません、{会議|かいぎ}の{資料|しりょう}、もうコピーしましたか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "いいえ、まだです。今からします。部長の分は何枚ですか。",
+          "furigana": "いいえ、まだです。{今|いま}からします。{部長|ぶちょう}の{分|ぶん}は{何枚|なんまい}ですか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "十枚お願いします。それから、会議室のエアコンもつけておいてください。",
+          "furigana": "{十枚|じゅうまい}お{願|ねが}いします。それから、{会議室|かいぎしつ}のエアコンもつけておいてください。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "はい、わかりました。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人はまず何をしますか。",
+          "furigana": "{女|おんな}の{人|ひと}はまず{何|なに}をしますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人はまず何をしますか。",
+          "prompt_furigana": "{女|おんな}の{人|ひと}はまず{何|なに}をしますか。",
+          "options": [
+            "資料をコピーする",
+            "エアコンをつける",
+            "部長に会う",
+            "会議室をそうじする"
+          ],
+          "options_furigana": [
+            "{資料|しりょう}をコピーする",
+            "エアコンをつける",
+            "{部長|ぶちょう}に{会|あ}う",
+            "{会議室|かいぎしつ}をそうじする"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Cô ấy nói まだです。今からします về việc copy tài liệu; điều hòa là việc sau.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-kadai-2",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "課題理解 2 – N4 Đề 1",
+      "topic": "Gia đình",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "母さん、今から買い物に行くけど、何か買ってくる？",
+          "furigana": "{母|かあ}さん、{今|いま}から{買|か}い{物|もの}に{行|い}くけど、{何|なに}か{買|か}ってくる？"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "そうね、牛乳と卵をお願い。野菜はまだあるから、いらないわ。",
+          "furigana": "そうね、{牛乳|ぎゅうにゅう}と{卵|たまご}をお{願|ねが}い。{野菜|やさい}はまだあるから、いらないわ。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "パンは？"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "昨日買ったから、いいわ。",
+          "furigana": "{昨日|きのう}{買|か}ったから、いいわ。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "男の子は何を買ってきますか。",
+          "furigana": "{男|おとこ}の{子|こ}は{何|なに}を{買|か}ってきますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男の子は何を買ってきますか。",
+          "prompt_furigana": "{男|おとこ}の{子|こ}は{何|なに}を{買|か}ってきますか。",
+          "options": [
+            "牛乳と卵",
+            "牛乳とパン",
+            "卵と野菜",
+            "野菜とパン"
+          ],
+          "options_furigana": [
+            "{牛乳|ぎゅうにゅう}と{卵|たまご}",
+            "{牛乳|ぎゅうにゅう}とパン",
+            "{卵|たまご}と{野菜|やさい}",
+            "{野菜|やさい}とパン"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Cần 牛乳 và 卵; rau còn, bánh mì đã mua hôm qua.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-kadai-3",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "課題理解 3 – N4 Đề 1",
+      "topic": "Trường học",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "先生、宿題を忘れてしまいました。",
+          "furigana": "{先生|せんせい}、{宿題|しゅくだい}を{忘|わす}れてしまいました。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "明日持ってきてもいいですが、今日の授業の後で、私の部屋に来てください。理由を聞きたいですから。",
+          "furigana": "{明日|あした}{持|も}ってきてもいいですが、{今日|きょう}の{授業|じゅぎょう}の{後|あと}で、{私|わたし}の{部屋|へや}に{来|き}てください。{理由|りゆう}を{聞|き}きたいですから。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "はい、わかりました。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "授業のあと、女の学生は何をしますか。",
+          "furigana": "{授業|じゅぎょう}のあと、{女|おんな}の{学生|がくせい}は{何|なに}をしますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "授業のあと、女の学生は何をしますか。",
+          "prompt_furigana": "{授業|じゅぎょう}のあと、{女|おんな}の{学生|がくせい}は{何|なに}をしますか。",
+          "options": [
+            "宿題を取りに帰る",
+            "先生の部屋に行く",
+            "先生に宿題を出す",
+            "友達に聞く"
+          ],
+          "options_furigana": [
+            "{宿題|しゅくだい}を{取|と}りに{帰|かえ}る",
+            "{先生|せんせい}の{部屋|へや}に{行|い}く",
+            "{先生|せんせい}に{宿題|しゅくだい}を{出|だ}す",
+            "{友達|ともだち}に{聞|き}く"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Giáo viên bảo 授業の後で私の部屋に来てください.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-kadai-4",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "課題理解 4 – N4 Đề 1",
+      "topic": "Hỏi đường",
+      "image_description": "Bản đồ: từ ga đi thẳng, có hai đèn tín hiệu; thư viện nằm bên phải sau đèn thứ hai.",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "すみません、図書館へはどうやって行きますか。",
+          "furigana": "すみません、{図書館|としょかん}へはどうやって{行|い}きますか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "駅の前の道をまっすぐ行って、二つ目の信号を右に曲がってください。右に見えます。",
+          "furigana": "{駅|えき}の{前|まえ}の{道|みち}をまっすぐ{行|い}って、{二|ふた}つ{目|め}の{信号|しんごう}を{右|みぎ}に{曲|ま}がってください。{右|みぎ}に{見|み}えます。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "ありがとうございます。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人はこのあとどうしますか。",
+          "furigana": "{女|おんな}の{人|ひと}はこのあとどうしますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人はこのあとどうしますか。",
+          "prompt_furigana": "{女|おんな}の{人|ひと}はこのあとどうしますか。",
+          "options": [
+            "まっすぐ行って、一つ目の信号で右に曲がる",
+            "まっすぐ行って、二つ目の信号で右に曲がる",
+            "二つ目の信号で左に曲がる",
+            "駅の前でバスにのる"
+          ],
+          "options_furigana": [
+            "まっすぐ{行|い}って、{一|ひと}つ{目|め}の{信号|しんごう}で{右|みぎ}に{曲|ま}がる",
+            "まっすぐ{行|い}って、{二|ふた}つ{目|め}の{信号|しんごう}で{右|みぎ}に{曲|ま}がる",
+            "{二|ふた}つ{目|め}の{信号|しんごう}で{左|ひだり}に{曲|ま}がる",
+            "{駅|えき}の{前|まえ}でバスにのる"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Chỉ đường: thẳng, rẽ phải ở đèn thứ hai.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-kadai-5",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "課題理解 5 – N4 Đề 1",
+      "topic": "Nhà hàng",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "いらっしゃいませ。何名様ですか。",
+          "furigana": "いらっしゃいませ。{何名様|なんめいさま}ですか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "三人です。窓の近くの席はありますか。",
+          "furigana": "{三人|さんにん}です。{窓|まど}の{近|ちか}くの{席|せき}はありますか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "窓の席は今いっぱいです。十分ぐらい待てば空きますが、どうしますか。",
+          "furigana": "{窓|まど}の{席|せき}は{今|いま}いっぱいです。{十分|じゅっぷん}ぐらい{待|ま}てば{空|あ}きますが、どうしますか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "待てません。奥の席でいいです。",
+          "furigana": "{待|ま}てません。{奥|おく}の{席|せき}でいいです。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人はどうしますか。",
+          "furigana": "{女|おんな}の{人|ひと}はどうしますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人はどうしますか。",
+          "prompt_furigana": "{女|おんな}の{人|ひと}はどうしますか。",
+          "options": [
+            "窓の席で待つ",
+            "奥の席にすわる",
+            "別の店に行く",
+            "十分後にまた来る"
+          ],
+          "options_furigana": [
+            "{窓|まど}の{席|せき}で{待|ま}つ",
+            "{奥|おく}の{席|せき}にすわる",
+            "{別|べつ}の{店|みせ}に{行|い}く",
+            "{十分後|じゅっぷんご}にまた{来|く}る"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Cô nói 待てません。奥の席でいいです: ngồi ghế phía trong.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-kadai-6",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "課題理解 6 – N4 Đề 1",
+      "topic": "Điện thoại",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "もしもし、山田です。今日のパーティー、何時でしたっけ。",
+          "furigana": "もしもし、{山田|やまだ}です。{今日|きょう}のパーティー、{何時|なんじ}でしたっけ。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "六時だよ。でも、少し早く来て、飲み物の準備を手伝ってくれない？",
+          "furigana": "{六時|ろくじ}だよ。でも、{少|すこ}し{早|はや}く{来|き}て、{飲|の}み{物|もの}の{準備|じゅんび}を{手伝|てつだ}ってくれない？"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "いいよ。じゃあ、五時に行くね。",
+          "furigana": "いいよ。じゃあ、{五時|ごじ}に{行|い}くね。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人は何時に行きますか。",
+          "furigana": "{女|おんな}の{人|ひと}は{何時|なんじ}に{行|い}きますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人は何時に行きますか。",
+          "prompt_furigana": "{女|おんな}の{人|ひと}は{何時|なんじ}に{行|い}きますか。",
+          "options": [
+            "四時",
+            "五時",
+            "六時",
+            "七時"
+          ],
+          "options_furigana": [
+            "{四時|よじ}",
+            "{五時|ごじ}",
+            "{六時|ろくじ}",
+            "{七時|しちじ}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Tiệc 6 giờ nhưng cô hẹn đến sớm lúc 5 giờ.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-kadai-7",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "課題理解 7 – N4 Đề 1",
+      "topic": "Công ty",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "この荷物、郵便局で出してきてくれますか。",
+          "furigana": "この{荷物|にもつ}、{郵便局|ゆうびんきょく}で{出|だ}してきてくれますか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "はい。今日中に届けたいなら、速達で出したほうがいいですよ。",
+          "furigana": "はい。{今日|きょう}{中|じゅう}に{届|とど}けたいなら、{速達|そくたつ}で{出|だ}したほうがいいですよ。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "そうですね。じゃあ、そうしてください。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人は荷物をどうしますか。",
+          "furigana": "{女|おんな}の{人|ひと}は{荷物|にもつ}をどうしますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人は荷物をどうしますか。",
+          "prompt_furigana": "{女|おんな}の{人|ひと}は{荷物|にもつ}をどうしますか。",
+          "options": [
+            "速達で出す",
+            "ふつうの郵便で出す",
+            "持って帰る",
+            "速達の紙を買いに行く"
+          ],
+          "options_furigana": [
+            "{速達|そくたつ}で{出|だ}す",
+            "ふつうの{郵便|ゆうびん}で{出|だ}す",
+            "{持|も}って{帰|かえ}る",
+            "{速達|そくたつ}の{紙|かみ}を{買|か}いに{行|い}く"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Người nam đồng ý gửi bằng 速達 (chuyển phát nhanh).",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-kadai-8",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "課題理解 8 – N4 Đề 1",
+      "topic": "Mua sắm",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "この赤いシャツ、もう少し大きいのはありますか。",
+          "furigana": "この{赤|あか}いシャツ、もう{少|すこ}し{大|おお}きいのはありますか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "はい。大きいサイズは青と白があります。赤はこれだけです。",
+          "furigana": "はい。{大|おお}きいサイズは{青|あお}と{白|しろ}があります。{赤|あか}はこれだけです。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "じゃあ、白をください。青は持っていますから。",
+          "furigana": "じゃあ、{白|しろ}をください。{青|あお}は{持|も}っていますから。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人は何を買いますか。",
+          "furigana": "{女|おんな}の{人|ひと}は{何|なに}を{買|か}いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人は何を買いますか。",
+          "prompt_furigana": "{女|おんな}の{人|ひと}は{何|なに}を{買|か}いますか。",
+          "options": [
+            "赤の小さいシャツ",
+            "青の大きいシャツ",
+            "白の大きいシャツ",
+            "白の小さいシャツ"
+          ],
+          "options_furigana": [
+            "{赤|あか}の{小|ちい}さいシャツ",
+            "{青|あお}の{大|おお}きいシャツ",
+            "{白|しろ}の{大|おお}きいシャツ",
+            "{白|しろ}の{小|ちい}さいシャツ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Muốn cỡ lớn hơn; đỏ không có, đã có áo xanh nên chọn trắng cỡ lớn.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-point-1",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "ポイント理解 1 – N4 Đề 1",
+      "topic": "Công ty",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "どうして遅れたんですか。",
+          "furigana": "どうして{遅|おく}れたんですか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "電車が止まってしまったんです。",
+          "furigana": "{電車|でんしゃ}が{止|と}まってしまったんです。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "連絡してくれればよかったのに。",
+          "furigana": "{連絡|れんらく}してくれればよかったのに。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "すみません。携帯の電池がなくなってしまって。",
+          "furigana": "すみません。{携帯|けいたい}の{電池|でんち}がなくなってしまって。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "男の人はどうして連絡しませんでしたか。",
+          "furigana": "{男|おとこ}の{人|ひと}はどうして{連絡|れんらく}しませんでしたか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男の人はどうして連絡しませんでしたか。",
+          "prompt_furigana": "{男|おとこ}の{人|ひと}はどうして{連絡|れんらく}しませんでしたか。",
+          "options": [
+            "電車が止まったから",
+            "携帯の電池がなかったから",
+            "時間がなかったから",
+            "連絡の仕方がわからなかったから"
+          ],
+          "options_furigana": [
+            "{電車|でんしゃ}が{止|と}まったから",
+            "{携帯|けいたい}の{電池|でんち}がなかったから",
+            "{時間|じかん}がなかったから",
+            "{連絡|れんらく}の{仕方|しかた}がわからなかったから"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Lý do không liên lạc: pin điện thoại hết.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-point-2",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "ポイント理解 2 – N4 Đề 1",
+      "topic": "Du lịch",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "先週の旅行、どうでしたか。",
+          "furigana": "{先週|せんしゅう}の{旅行|りょこう}、どうでしたか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "海はきれいでしたが、ホテルが駅から遠くて大変でした。でも、食べ物が安くておいしかったので、また行きたいです。",
+          "furigana": "{海|うみ}はきれいでしたが、ホテルが{駅|えき}から{遠|とお}くて{大変|たいへん}でした。でも、{食|た}べ{物|もの}が{安|やす}くておいしかったので、また{行|い}きたいです。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人がまた行きたいと思う理由は何ですか。",
+          "furigana": "{女|おんな}の{人|ひと}がまた{行|い}きたいと{思|おも}う{理由|りゆう}は{何|なん}ですか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人がまた行きたいと思う理由は何ですか。",
+          "prompt_furigana": "{女|おんな}の{人|ひと}がまた{行|い}きたいと{思|おも}う{理由|りゆう}は{何|なん}ですか。",
+          "options": [
+            "海がきれいだから",
+            "ホテルが駅に近いから",
+            "食べ物が安くておいしいから",
+            "天気がよかったから"
+          ],
+          "options_furigana": [
+            "{海|うみ}がきれいだから",
+            "ホテルが{駅|えき}に{近|ちか}いから",
+            "{食|た}べ{物|もの}が{安|やす}くておいしいから",
+            "{天気|てんき}がよかったから"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Cô nêu lý do ở câu でも...: đồ ăn rẻ và ngon.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-point-3",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "ポイント理解 3 – N4 Đề 1",
+      "topic": "Thể thao",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "山本さんは何かスポーツをしますか。",
+          "furigana": "{山本|やまもと}さんは{何|なに}かスポーツをしますか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "学生のころはサッカーをしていましたが、今は忙しいので、週末に泳ぐだけです。",
+          "furigana": "{学生|がくせい}のころはサッカーをしていましたが、{今|いま}は{忙|いそが}しいので、{週末|しゅうまつ}に{泳|およ}ぐだけです。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "男の人は今どんなスポーツをしていますか。",
+          "furigana": "{男|おとこ}の{人|ひと}は{今|いま}どんなスポーツをしていますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男の人は今どんなスポーツをしていますか。",
+          "prompt_furigana": "{男|おとこ}の{人|ひと}は{今|いま}どんなスポーツをしていますか。",
+          "options": [
+            "サッカー",
+            "水泳",
+            "テニス",
+            "スポーツはしていない"
+          ],
+          "options_furigana": [
+            "サッカー",
+            "{水泳|すいえい}",
+            "テニス",
+            "スポーツはしていない"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "今は週末に泳ぐだけ: bơi lội.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-point-4",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "ポイント理解 4 – N4 Đề 1",
+      "topic": "Mua sắm",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "この本はいくらですか。",
+          "furigana": "この{本|ほん}はいくらですか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "千二百円ですが、今日は三百円安くなっています。",
+          "furigana": "{千二百円|せんにひゃくえん}ですが、{今日|きょう}は{三百円|さんびゃくえん}{安|やす}くなっています。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "この本はいくらで買えますか。",
+          "furigana": "この{本|ほん}はいくらで{買|か}えますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "この本はいくらで買えますか。",
+          "prompt_furigana": "この{本|ほん}はいくらで{買|か}えますか。",
+          "options": [
+            "三百円",
+            "九百円",
+            "千二百円",
+            "千五百円"
+          ],
+          "options_furigana": [
+            "{三百円|さんびゃくえん}",
+            "{九百円|きゅうひゃくえん}",
+            "{千二百円|せんにひゃくえん}",
+            "{千五百円|せんごひゃくえん}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "1.200 yên trừ 300 yên = 900 yên.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-point-5",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "ポイント理解 5 – N4 Đề 1",
+      "topic": "Thời tiết",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "あしたの天気はどうですか。",
+          "furigana": "あしたの{天気|てんき}はどうですか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "午前は晴れですが、午後から雨になるそうです。",
+          "furigana": "{午前|ごぜん}は{晴|は}れですが、{午後|ごご}から{雨|あめ}になるそうです。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "じゃあ、洗濯は午前中にしたほうがいいですね。",
+          "furigana": "じゃあ、{洗濯|せんたく}は{午前中|ごぜんちゅう}にしたほうがいいですね。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "あしたの天気はどうなりますか。",
+          "furigana": "あしたの{天気|てんき}はどうなりますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "あしたの天気はどうなりますか。",
+          "prompt_furigana": "あしたの{天気|てんき}はどうなりますか。",
+          "options": [
+            "一日中晴れ",
+            "午前は雨で午後は晴れ",
+            "午前は晴れて午後は雨",
+            "一日中雨"
+          ],
+          "options_furigana": [
+            "{一日中|いちにちじゅう}{晴|は}れ",
+            "{午前|ごぜん}は{雨|あめ}で{午後|ごご}は{晴|は}れ",
+            "{午前|ごぜん}は{晴|は}れて{午後|ごご}は{雨|あめ}",
+            "{一日中|いちにちじゅう}{雨|あめ}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "午前は晴れ、午後から雨.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-point-6",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "ポイント理解 6 – N4 Đề 1",
+      "topic": "Công ty",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "来週の会議、月曜日でいいですか。",
+          "furigana": "{来週|らいしゅう}の{会議|かいぎ}、{月曜日|げつようび}でいいですか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "月曜日は出張があるので、火曜日か水曜日がいいです。",
+          "furigana": "{月曜日|げつようび}は{出張|しゅっちょう}があるので、{火曜日|かようび}か{水曜日|すいようび}がいいです。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "火曜日は部長がいませんから、水曜日にしましょう。",
+          "furigana": "{火曜日|かようび}は{部長|ぶちょう}がいませんから、{水曜日|すいようび}にしましょう。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "会議は何曜日にしますか。",
+          "furigana": "{会議|かいぎ}は{何曜日|なんようび}にしますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "会議は何曜日にしますか。",
+          "prompt_furigana": "{会議|かいぎ}は{何曜日|なんようび}にしますか。",
+          "options": [
+            "月曜日",
+            "火曜日",
+            "水曜日",
+            "木曜日"
+          ],
+          "options_furigana": [
+            "{月曜日|げつようび}",
+            "{火曜日|かようび}",
+            "{水曜日|すいようび}",
+            "{木曜日|もくようび}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Thứ Hai bận, thứ Ba trưởng phòng vắng nên chọn thứ Tư.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-point-7",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "ポイント理解 7 – N4 Đề 1",
+      "topic": "Trường học",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "遠足の持ち物は何ですか。",
+          "furigana": "{遠足|えんそく}の{持|も}ち{物|もの}は{何|なん}ですか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "お弁当と水筒です。お菓子は持っていってもいいですが、ゲームはだめです。",
+          "furigana": "お{弁当|べんとう}と{水筒|すいとう}です。お{菓子|かし}は{持|も}っていってもいいですが、ゲームはだめです。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "持っていってはいけないものはどれですか。",
+          "furigana": "{持|も}っていってはいけないものはどれですか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "持っていってはいけないものはどれですか。",
+          "prompt_furigana": "{持|も}っていってはいけないものはどれですか。",
+          "options": [
+            "お弁当",
+            "水筒",
+            "お菓子",
+            "ゲーム"
+          ],
+          "options_furigana": [
+            "お{弁当|べんとう}",
+            "{水筒|すいとう}",
+            "お{菓子|かし}",
+            "ゲーム"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "ゲームはだめです: không được mang trò chơi.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-hatsuwa-1",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_hatsuwa",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "発話表現 1 – N4 Đề 1",
+      "options_audio_only": true,
+      "image_description": "Cổng nhà bạn; một người đang bước vào cửa.",
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "友達の家に入ります。何と言いますか。",
+          "furigana": "{友達|ともだち}の{家|いえ}に{入|はい}ります。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "おじゃまします。",
+            "しつれいしました。",
+            "いらっしゃいませ。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "1",
+          "explanation_vi": "Vào nhà người khác nói おじゃまします.",
+          "skill_tag": "ja_utterance"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-hatsuwa-2",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_hatsuwa",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "発話表現 2 – N4 Đề 1",
+      "options_audio_only": true,
+      "image_description": "Văn phòng; một nhân viên cầm cặp, các đồng nghiệp còn làm việc.",
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "会社で、ほかの人より先に帰ります。何と言いますか。",
+          "furigana": "{会社|かいしゃ}で、ほかの{人|ひと}より{先|さき}に{帰|かえ}ります。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "おさきにどうぞ。",
+            "おさきにしつれいします。",
+            "いってらっしゃい。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "2",
+          "explanation_vi": "Về trước nói お先に失礼します.",
+          "skill_tag": "ja_utterance"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-hatsuwa-3",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_hatsuwa",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "発話表現 3 – N4 Đề 1",
+      "options_audio_only": true,
+      "image_description": "Trong tàu điện đông người; một người vừa giẫm lên chân người bên cạnh.",
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "電車の中で、隣の人の足をふんでしまいました。何と言いますか。",
+          "furigana": "{電車|でんしゃ}の{中|なか}で、{隣|となり}の{人|ひと}の{足|あし}をふんでしまいました。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "すみません、だいじょうぶですか。",
+            "どういたしまして。",
+            "ありがとうございます。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "1",
+          "explanation_vi": "Giẫm chân người khác: xin lỗi và hỏi thăm.",
+          "skill_tag": "ja_utterance"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-hatsuwa-4",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_hatsuwa",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "発話表現 4 – N4 Đề 1",
+      "options_audio_only": true,
+      "image_description": "Bàn ăn vừa dọn xong, hai người ngồi đối diện.",
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "友達の家で食事が終わりました。何と言いますか。",
+          "furigana": "{友達|ともだち}の{家|いえ}で{食事|しょくじ}が{終|お}わりました。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "おじゃましました。",
+            "いただきます。",
+            "ごちそうさまでした。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "3",
+          "explanation_vi": "Ăn xong nói ごちそうさまでした.",
+          "skill_tag": "ja_utterance"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-hatsuwa-5",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_hatsuwa",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "発話表現 5 – N4 Đề 1",
+      "options_audio_only": true,
+      "image_description": "Trong lớp; một học sinh nhìn sang bạn bên cạnh đang cầm bút.",
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "友達にペンを借りたいです。何と言いますか。",
+          "furigana": "{友達|ともだち}にペンを{借|か}りたいです。{何|なん}と{言|い}いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "ペンをかしましょうか。",
+            "ペンをかりてくれない？",
+            "ペンをかしてもらえない？"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "3",
+          "explanation_vi": "Xin mượn: かしてもらえない？ (cho mình mượn được không).",
+          "skill_tag": "ja_utterance"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-sokuji-1",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "即時応答 1 – N4 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "今日は暑いですね。",
+          "furigana": "{今日|きょう}は{暑|あつ}いですね。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "そうですね。",
+            "いいえ、けっこうです。",
+            "はい、どうぞ。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "1",
+          "explanation_vi": "Lời bình thời tiết: đáp そうですね (đúng nhỉ).",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-sokuji-2",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "即時応答 2 – N4 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "コーヒーをもう一杯いかがですか。",
+          "furigana": "コーヒーをもう{一杯|いっぱい}いかがですか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "いいえ、もうけっこうです。",
+            "はい、いただきました。",
+            "いいえ、いかがですか。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "1",
+          "explanation_vi": "Mời thêm: từ chối lịch sự bằng もうけっこうです.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-sokuji-3",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "即時応答 3 – N4 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "来週のパーティー、行けますか。",
+          "furigana": "{来週|らいしゅう}のパーティー、{行|い}けますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "いいえ、あまり行きません。",
+            "すみません、その日はちょっと…。",
+            "はい、行きました。"
+          ],
+          "options_furigana": [
+            "いいえ、あまり{行|い}きません。",
+            "すみません、その{日|ひ}はちょっと…。",
+            "はい、{行|い}きました。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "2",
+          "explanation_vi": "Từ chối nhẹ nhàng bằng その日はちょっと….",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-sokuji-4",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "即時応答 4 – N4 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "この荷物、持ちましょうか。",
+          "furigana": "この{荷物|にもつ}、{持|も}ちましょうか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "すみません、お願いします。",
+            "いいえ、持ちません。",
+            "はい、持っています。"
+          ],
+          "options_furigana": [
+            "すみません、お{願|ねが}いします。",
+            "いいえ、{持|も}ちません。",
+            "はい、{持|も}っています。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "1",
+          "explanation_vi": "Được ngỏ ý giúp: nhận bằng すみません、お願いします.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-sokuji-5",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "即時応答 5 – N4 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "すみません、ここ、座ってもいいですか。",
+          "furigana": "すみません、ここ、{座|すわ}ってもいいですか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "はい、座りました。",
+            "いいえ、座っています。",
+            "はい、どうぞ。"
+          ],
+          "options_furigana": [
+            "はい、{座|すわ}りました。",
+            "いいえ、{座|すわ}っています。",
+            "はい、どうぞ。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "3",
+          "explanation_vi": "Xin phép ngồi: はい、どうぞ.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-sokuji-6",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "即時応答 6 – N4 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "昨日、何をしましたか。",
+          "furigana": "{昨日|きのう}、{何|なに}をしましたか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "友達と映画を見ます。",
+            "友達と映画を見ました。",
+            "友達と映画を見たいです。"
+          ],
+          "options_furigana": [
+            "{友達|ともだち}と{映画|えいが}を{見|み}ます。",
+            "{友達|ともだち}と{映画|えいが}を{見|み}ました。",
+            "{友達|ともだち}と{映画|えいが}を{見|み}たいです。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "2",
+          "explanation_vi": "Hỏi chuyện hôm qua nên đáp ở quá khứ 見ました.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-sokuji-7",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "即時応答 7 – N4 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "先生はもう帰りましたか。",
+          "furigana": "{先生|せんせい}はもう{帰|かえ}りましたか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "はい、帰っていらっしゃいません。",
+            "いいえ、まだ帰りません。",
+            "いいえ、まだいらっしゃいます。"
+          ],
+          "options_furigana": [
+            "はい、{帰|かえ}っていらっしゃいません。",
+            "いいえ、まだ{帰|かえ}りません。",
+            "いいえ、まだいらっしゃいます。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "3",
+          "explanation_vi": "Chưa về: まだいらっしゃいます (kính ngữ cho giáo viên).",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-mock1-l-sokuji-8",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n4-mock1",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "即時応答 8 – N4 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "駅まで歩いてどのくらいかかりますか。",
+          "furigana": "{駅|えき}まで{歩|ある}いてどのくらいかかりますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "五百円ぐらいです。",
+            "一人で行きます。",
+            "十分ぐらいです。"
+          ],
+          "options_furigana": [
+            "{五百円|ごひゃくえん}ぐらいです。",
+            "{一人|ひとり}で{行|い}きます。",
+            "{十分|じゅっぷん}ぐらいです。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "3",
+          "explanation_vi": "Hỏi thời gian đi bộ: 十分ぐらいです.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    }
+  ]
+}

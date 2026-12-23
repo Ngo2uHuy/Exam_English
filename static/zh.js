@@ -63,7 +63,9 @@
   const serverZh = () => serverStatus ||= fetch('/api/speech/status', {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(s => s?.langs?.zh === true, () => false);
   const SERVER_VOICES = {female: ['vivian', 'serena'], male: ['uncle_fu', 'eric', 'aiden', 'ryan']};
   // Same speaker keeps the same voice for the whole dialogue; speakers of one gender rotate through its voices.
+  // An explicit line.voice (the tone drill rotates speakers for high-variability training) wins over the speaker rotation.
   function serverVoice(map, line) {
+    if (SERVER_VOICES.female.includes(line.voice) || SERVER_VOICES.male.includes(line.voice)) return line.voice;
     const key = line.speaker || '';
     if (!map.has(key)) {
       const kind = line.gender === 'female' ? 'female' : 'male', used = [...map.values()].filter(v => SERVER_VOICES[kind].includes(v)).length;

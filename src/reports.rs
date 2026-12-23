@@ -120,17 +120,20 @@ pub(crate) struct LevelWords {
     pub mastered: i64,
 }
 
-/// HSK course words per band (1..=7) and how many this learner has started and mastered.
-pub(crate) fn hsk_words(
+/// Course words of one language per band (1..=7) that `band_of` keeps, and how many this
+/// learner has started and mastered.
+fn tally(
     c: &Connection,
     lib: &Library,
     u: i64,
+    lang: &str,
+    band_of: impl Fn(&crate::courses::CourseWord) -> Option<u8>,
 ) -> rusqlite::Result<[LevelWords; 7]> {
     let mut st = c.prepare_cached(
         "SELECT word_id,state,stability FROM course_cards WHERE user_id=?1 AND lang=?2",
     )?;
     let cards: HashMap<String, (i64, f64)> = st
-        .query_map(params![u, Exam::Hsk.lang()], |r| {
+        .query_map(params![u, lang], |r| {
             Ok((r.get(0)?, (r.get(1)?, r.get(2)?)))
         })?
         .collect::<Result<_, _>>()?;
@@ -139,11 +142,11 @@ pub(crate) fn hsk_words(
         ..LevelWords::default()
     });
     for w in &lib.course_words {
-        let Some(zh) = &w.zh else { continue };
-        if lib.course_word_lang(w) != Exam::Hsk.lang() {
+        let Some(level) = band_of(w) else { continue };
+        if lib.course_word_lang(w) != lang {
             continue;
         }
-        let band = &mut out[usize::from(zh.hsk.clamp(1, 7)) - 1];
+        let band = &mut out[usize::from(level.clamp(1, 7)) - 1];
         band.total += 1;
         if let Some((state, stability)) = cards.get(&w.id) {
             band.learned += 1;
@@ -151,6 +154,53 @@ pub(crate) fn hsk_words(
         }
     }
     Ok(out)
+}
+
+/// Words per level of a CJK language: HSK band (zh, handwriting cards excluded) or JLPT N
+/// (ja, kanji cards excluded; index 4 is N5).
+pub(crate) fn level_words(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    lang: &str,
+) -> rusqlite::Result<[LevelWords; 7]> {
+    match lang {
+        "ja" => tally(c, lib, u, lang, |w| {
+            w.ja.as_ref().filter(|j| !j.is_kanji()).map(|j| j.jlpt)
+        }),
+        _ => tally(c, lib, u, lang, |w| {
+            w.zh.as_ref().filter(|_| !w.is_handwriting()).map(|z| z.hsk)
+        }),
+    }
+}
+
+/// JLPT kanji cards (`jak:`) per N level.
+pub(crate) fn level_kanji(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+) -> rusqlite::Result<[LevelWords; 7]> {
+    tally(c, lib, u, "ja", |w| {
+        w.ja.as_ref().filter(|j| j.is_kanji()).map(|j| j.jlpt)
+    })
+}
+
+/// HSK course words per band (1..=7) and how many this learner has started and mastered.
+pub(crate) fn hsk_words(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+) -> rusqlite::Result<[LevelWords; 7]> {
+    level_words(c, lib, u, Exam::Hsk.lang())
+}
+
+/// JLPT words (or kanji) of N5 down to the target N that the learner has not started.
+pub(crate) fn jlpt_missing(words: &[LevelWords; 7], n: u8) -> i64 {
+    words
+        .iter()
+        .filter(|w| w.level <= 5 && w.level >= n)
+        .map(|w| w.total - w.learned)
+        .sum()
 }
 
 /// Words of all bands up to the target level that the learner has not started yet.
@@ -165,6 +215,51 @@ pub(crate) fn hsk_missing(words: &[LevelWords; 7], target: f64) -> i64 {
 
 fn share(part: i64, total: i64) -> Value {
     json!((total > 0).then(|| round1(part as f64 * 100.0 / total as f64)))
+}
+
+/// JLPT words and kanji per N level, N5 first; the target covers N5 down to N`target`.
+fn jlpt_coverage_json(words: &[LevelWords; 7], kanji: &[LevelWords; 7], target: f64) -> Value {
+    let n = target.round().clamp(1.0, 5.0) as u8;
+    let part = |rows: &[LevelWords; 7]| {
+        let levels: Vec<Value> = rows[..5]
+            .iter()
+            .rev()
+            .filter(|w| w.level >= n || w.total > 0)
+            .map(|w| {
+                json!({
+                    "level": w.level,
+                    "label_vi": format!("N{}", w.level),
+                    "total": w.total,
+                    "learned": w.learned,
+                    "mastered": w.mastered,
+                    "learned_pct": share(w.learned, w.total),
+                    "mastered_pct": share(w.mastered, w.total),
+                    "syllabus_words": Value::Null,
+                    "in_target": w.level >= n,
+                })
+            })
+            .collect();
+        let (total, learned, mastered) = rows[..5]
+            .iter()
+            .filter(|w| w.level >= n)
+            .fold((0, 0, 0), |a, w| {
+                (a.0 + w.total, a.1 + w.learned, a.2 + w.mastered)
+            });
+        (
+            levels,
+            json!({"total": total, "learned": learned, "mastered": mastered, "missing": total - learned,
+            "learned_pct": share(learned, total), "mastered_pct": share(mastered, total), "syllabus_words": Value::Null}),
+        )
+    };
+    let (levels, to_target) = part(words);
+    let (kanji_levels, kanji_target) = part(kanji);
+    json!({
+        "target_level": n,
+        "levels": levels,
+        "to_target": to_target,
+        "kanji": {"levels": kanji_levels, "to_target": kanji_target},
+        "note_vi": "Đã học = đã mở thẻ trong khóa từ/kanji JLPT; đã thuộc = thẻ ở mức ôn cao nhất (độ ổn định FSRS ≥ 21 ngày). JLPT không công bố danh sách từ từ 2010, tổng lấy theo kho từ của ứng dụng (danh sách cộng đồng).",
+    })
 }
 
 fn coverage_json(words: &[LevelWords; 7], target: f64) -> Value {
@@ -666,13 +761,23 @@ pub(crate) fn skill_status(
             accuracy,
         });
     }
-    if p.exam == Exam::Hsk {
-        // Word coverage up to the target level drives the vocabulary share of an HSK roadmap.
-        let words = hsk_words(c, lib, u)?;
-        let band = hsk_level(p.target).min(7);
+    // Word coverage up to the target level drives the vocabulary share of an HSK roadmap and
+    // of a JLPT N5–N4 one (words are a main skill there).
+    let coverage = match p.exam {
+        Exam::Hsk => {
+            let band = hsk_level(p.target).min(7);
+            Some((hsk_words(c, lib, u)?, 1, band))
+        }
+        Exam::Jlpt if p.target >= 3.5 => {
+            let n = p.target.round().clamp(1.0, 5.0) as u8;
+            Some((level_words(c, lib, u, "ja")?, n, 5))
+        }
+        _ => None,
+    };
+    if let Some((words, low, high)) = coverage {
         let (total, learned) = words
             .iter()
-            .filter(|w| w.level <= band)
+            .filter(|w| (low..=high).contains(&w.level))
             .fold((0, 0), |a, w| (a.0 + w.total, a.1 + w.learned));
         let current = (total > 0).then(|| round1(learned as f64 * 100.0 / total as f64));
         let gap = current.map(|c| (100.0 - c).max(0.0));
@@ -784,20 +889,57 @@ fn prediction(p: &Prof, status: &[SkillStatus]) -> Value {
         });
     }
     if p.exam == Exam::Jlpt {
-        // Without this branch JLPT would fall into the IELTS overall below. Pass/fail per
-        // 得点区分 lands with the JLPT mock wave; until then only the inputs are reported.
-        let parts = ["listening", "reading"];
+        // Without this branch JLPT would fall into the IELTS overall below. Each 得点区分 takes
+        // the share correct of its skill (listening estimate on 0–60, reading on 0–120), so N3–N1
+        // 言語知識 and 読解 share the reading share.
+        let level = p.target.round().clamp(1.0, 5.0) as u8;
+        let paper = crate::ja::blueprint::paper(level);
+        let share = |skill: Skill| {
+            let (name, max) = if skill == Skill::Listening {
+                ("listening", 60.0)
+            } else {
+                ("reading", 120.0)
+            };
+            get(name).and_then(|s| s.current).map(|v| v / max)
+        };
+        let values: Vec<Option<f64>> = paper
+            .sections
+            .iter()
+            .map(|sc| share(sc.skill).map(|r| (r * f64::from(sc.max)).round()))
+            .collect();
+        let complete = values.iter().all(Option::is_some);
+        let total = complete.then(|| {
+            scoring::jlpt_total(level, &values.iter().flatten().copied().collect::<Vec<_>>())
+        });
+        let rows: Vec<Value> = paper
+            .sections
+            .iter()
+            .zip(&values)
+            .map(|(sc, v)| {
+                json!({"code": sc.code, "skill": sc.skill, "label_vi": sc.label, "value": v, "max": sc.max,
+                    "min": sc.min, "below_min": v.map(|v| v < f64::from(sc.min))})
+            })
+            .collect();
+        let lr = ["listening", "reading"];
+        let (conf, conf_vi) = confidence(
+            &lr.iter()
+                .filter_map(|s| get(s))
+                .map(level_lr)
+                .collect::<Vec<_>>(),
+        );
         return json!({
-            "value": null,
-            "scale": "JLPT (dự đoán đỗ/trượt sẽ có khi có đề thi thử JLPT)",
-            "target": p.target,
-            "gap": null,
-            "parts": [],
-            "missing": parts.iter().filter(|s| get(s).and_then(|s| s.current).is_none()).collect::<Vec<_>>(),
-            "confidence": "low",
-            "confidence_vi": "Thấp",
+            "value": total.as_ref().map(|t| t.value),
+            "scale": format!("JLPT N{level} tổng 0–{} (đạt {}, mỗi phần ≥ 基準点)", paper.max_score, paper.pass_score),
+            "jlpt_level": level,
+            "target": paper.pass_score,
+            "gap": total.as_ref().map(|t| (f64::from(paper.pass_score) - t.value).max(0.0)),
+            "passed": total.as_ref().map(|t| t.passed),
+            "parts": rows,
+            "missing": lr.iter().filter(|s| get(s).and_then(|s| s.current).is_none()).collect::<Vec<_>>(),
+            "confidence": if complete {conf} else {"low"},
+            "confidence_vi": if complete {conf_vi} else {"Thấp"},
             "samples": samples,
-            "note_vi": "JLPT không thi Nói/Viết; điểm Nghe/Đọc hiện chỉ là tỉ lệ đúng quy đổi."
+            "note_vi": "Ước tính: mỗi phần = điểm tối đa × tỉ lệ đúng 60 câu gần nhất của kỹ năng (N3–N1: 言語知識 và 読解 cùng lấy tỉ lệ Đọc); JLPT dùng 尺度得点 nên chỉ tham khảo. Đỗ khi tổng ≥ mốc đạt và mọi phần ≥ 基準点 (theo JAPANESE_PLAN.md §2.6, chưa đối chiếu lại jlpt.jp). JLPT không thi Nói/Viết."
         });
     }
     if p.exam == Exam::Toeic {
@@ -1021,13 +1163,15 @@ fn weaknesses(
         "question_types": question_types,
         "grammar": grammar,
         "words": words.into_iter().map(|(word, meaning_vi, lapses, page)| json!({"word":word,"meaning_vi":meaning_vi,"lapses":lapses,"action":{"page":page,"params":{}}})).collect::<Vec<_>>(),
+        // Cards out of review until reset (srs.rs): repetition alone has not helped them.
+        "leeches": crate::srs::leech_list(c, lib, u, Some(exam.lang()))?,
         "errors_due": errors_due,
         "actions": actions,
     }))
 }
 
 fn mock_timeline(c: &Connection, u: i64, exam: Exam) -> rusqlite::Result<Vec<Value>> {
-    let mut st = c.prepare_cached("SELECT id,kind,skill,finished_at,correct,total,json_extract(score_json,'$.score.value'),json_extract(score_json,'$.scores.listening.score.value'),json_extract(score_json,'$.scores.reading.score.value'),json_extract(score_json,'$.scores.writing.score.value'),json_extract(score_json,'$.scores.speaking.score.value'),json_extract(score_json,'$.score.passed'),json_extract(score_json,'$.hsk_level'),json_extract(score_json,'$.score.max') FROM attempts WHERE user_id=?1 AND exam=?2 AND kind IN ('diagnostic','mock_mini','mock_full') AND finished_at IS NOT NULL ORDER BY finished_at DESC,id DESC LIMIT 30")?;
+    let mut st = c.prepare_cached("SELECT id,kind,skill,finished_at,correct,total,json_extract(score_json,'$.score.value'),json_extract(score_json,'$.scores.listening.score.value'),json_extract(score_json,'$.scores.reading.score.value'),json_extract(score_json,'$.scores.writing.score.value'),json_extract(score_json,'$.scores.speaking.score.value'),json_extract(score_json,'$.score.passed'),json_extract(score_json,'$.hsk_level'),json_extract(score_json,'$.score.max'),json_extract(score_json,'$.jlpt_level') FROM attempts WHERE user_id=?1 AND exam=?2 AND kind IN ('diagnostic','mock_mini','mock_full') AND finished_at IS NOT NULL ORDER BY finished_at DESC,id DESC LIMIT 30")?;
     let mut rows = st
         .query_map(params![u, exam.as_str()], |r| {
             let finished: String = r.get(3)?;
@@ -1051,6 +1195,12 @@ fn mock_timeline(c: &Connection, u: i64, exam: Exam) -> rusqlite::Result<Vec<Val
                 row["passed"] = json!(r.get::<_, Option<bool>>(11)?);
                 row["hsk_level"] = json!(r.get::<_, Option<i64>>(12)?);
                 row["max"] = json!(r.get::<_, Option<f64>>(13)?);
+            }
+            // JLPT mocks: total 0–180 and pass/fail (total and every 基準点).
+            if exam == Exam::Jlpt {
+                row["passed"] = json!(r.get::<_, Option<bool>>(11)?);
+                row["max"] = json!(r.get::<_, Option<f64>>(13)?);
+                row["jlpt_level"] = json!(r.get::<_, Option<i64>>(14)?);
             }
             Ok(row)
         })?
@@ -1214,10 +1364,14 @@ pub(crate) fn summary_json(
             "streak_longest": streak_longest,
             "by_lang": lang_minutes(c, u, from, today)?,
         },
-        "vocab_coverage": if p.exam == Exam::Hsk {
-            coverage_json(&hsk_words(c, lib, u)?, p.target)
-        } else {
-            Value::Null
+        "vocab_coverage": match p.exam {
+            Exam::Hsk => coverage_json(&hsk_words(c, lib, u)?, p.target),
+            Exam::Jlpt => jlpt_coverage_json(
+                &level_words(c, lib, u, "ja")?,
+                &level_kanji(c, lib, u)?,
+                p.target,
+            ),
+            Exam::Toeic | Exam::Ielts => Value::Null,
         },
         "heatmap": {"from": heat_from.to_string(), "to": today.to_string(), "weeks": 12, "days": heat_days},
         "skills": skills,

@@ -20,6 +20,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/014_multilang.sql"),
     include_str!("../migrations/015_mock_links.sql"),
     include_str!("../migrations/016_ja_drill.sql"),
+    include_str!("../migrations/017_srs_params.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.
@@ -265,7 +266,7 @@ mod tests {
         let version: i64 = c
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(version, 16);
+        assert_eq!(version, MIGRATIONS.len() as i64);
         // A JLPT profile joins the others; switching back and forth keeps every row.
         set_profile(&c, 1, "jlpt", 3.0, 30);
         let rows: Vec<(String, f64, Option<f64>)> = c
@@ -309,6 +310,58 @@ mod tests {
         c.execute("DELETE FROM users WHERE id=1", []).unwrap();
         let left: i64 = c
             .query_row("SELECT COUNT(*) FROM ja_drill_log", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(left, 0);
+    }
+
+    #[test]
+    fn upgrade_from_16_adds_srs_params_leech_base_and_dictation_lang() {
+        let conn = Connection::open_in_memory().unwrap();
+        for sql in &MIGRATIONS[..16] {
+            conn.execute_batch(sql).unwrap();
+        }
+        conn.execute_batch(
+            "PRAGMA user_version=16;
+             INSERT INTO users(id,username,display_name,password_hash) VALUES(1,'a','A','x'),(2,'b','B','x');
+             INSERT INTO course_cards(user_id,word_id,stability,difficulty,state,learning_step,reps,lapses,correct_count,wrong_count,last_review,due_at,version,lang) VALUES(1,'zh:我:wo3',3,5,2,0,12,9,3,9,10,20,12,'zh');
+             INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json) VALUES
+               (1,'zh-hsk1-l-001',0,'x','{\"lang\":\"zh\"}'),(1,'jlpt-n5-l-001',0,'x','not json'),
+               (1,'toeic-l-001',0,'x','{\"accuracy\":1}'),(2,'hsk2-old',0,'x','{}');",
+        )
+        .unwrap();
+        let db = Db::init(conn).unwrap();
+        let c = db.conn();
+        let version: i64 = c
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(version, 17);
+        // Existing card keeps its schedule; 9 lapses since a zero base make it a leech.
+        let card: (i64, i64, i64, i64) = c
+            .query_row(
+                "SELECT lapses,leech_base,due_at,version FROM course_cards WHERE user_id=1",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+            )
+            .unwrap();
+        assert_eq!(card, (9, 0, 20, 12));
+        assert_eq!(crate::srs::leech_ids(&c, 1, "zh").unwrap().len(), 1);
+        assert!(crate::srs::leech_ids(&c, 2, "zh").unwrap().is_empty());
+        let langs: Vec<String> = c
+            .prepare("SELECT lang FROM dictation_logs ORDER BY id")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap();
+        assert_eq!(langs, ["zh", "ja", "en", "zh"]);
+        c.execute(
+            "INSERT INTO srs_params(user_id,lang,params_json,review_count,trained_at) VALUES(1,'zh',NULL,400,0)",
+            [],
+        )
+        .unwrap();
+        c.execute("DELETE FROM users WHERE id=1", []).unwrap();
+        let left: i64 = c
+            .query_row("SELECT COUNT(*) FROM srs_params", [], |r| r.get(0))
             .unwrap();
         assert_eq!(left, 0);
     }

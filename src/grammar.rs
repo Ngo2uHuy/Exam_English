@@ -8,7 +8,7 @@ use crate::{
 };
 use axum::{
     Json, Router,
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::StatusCode,
     routing::{get, post},
 };
@@ -52,6 +52,21 @@ pub struct Exercise {
     #[serde(default)]
     pub contrast_vi: String,
 }
+/// Answer comparison key per language: Japanese ignores spaces, 。 and kana script/width
+/// (§3.3); every other language keeps the English typography rules.
+fn norm_lang(lang: &str, s: &str) -> String {
+    if lang == "ja" {
+        crate::ja::kana::to_hiragana(&crate::ja::text::normalize_ja(s))
+    } else {
+        norm(s)
+    }
+}
+fn topic_lang<'a>(topics: &'a [Topic], id: &str) -> &'a str {
+    topics
+        .iter()
+        .find(|t| t.id == id)
+        .map_or("en", |t| t.lang.as_str())
+}
 fn norm(s: &str) -> String {
     normalize_answer(s)
         .replace(['\u{2018}', '\u{2019}'], "'")
@@ -78,6 +93,17 @@ mod tests {
         assert_ne!(
             norm("You must not park here."),
             norm("You do not have to park here.")
+        );
+    }
+    #[test]
+    fn japanese_answers_ignore_script_width_spaces_and_full_stop() {
+        assert_eq!(
+            norm_lang("ja", "ワタシハ　がくせい です。"),
+            norm_lang("ja", "わたしはがくせいです")
+        );
+        assert_ne!(
+            norm_lang("ja", "がくせいです"),
+            norm_lang("ja", "がくせいます")
         );
     }
     #[test]
@@ -137,9 +163,10 @@ pub fn validate(lib: &Library, errors: &mut Vec<String>) {
         }
         if e.kind == "build" {
             valid &= (3..=14).contains(&e.tokens.len())
-                && e.answers
-                    .iter()
-                    .any(|a| norm(a) == norm(&e.tokens.join(" ")));
+                && e.answers.iter().any(|a| {
+                    let lang = topic_lang(&lib.grammar_topics, &e.topic_id);
+                    norm_lang(lang, a) == norm_lang(lang, &e.tokens.join(" "))
+                });
         }
         if !valid {
             errors.push(format!(
@@ -217,11 +244,34 @@ pub fn routes() -> Router<AppState> {
         .route("/api/grammar/sessions/{id}", get(session))
         .route("/api/grammar/sessions/{id}/answer", post(answer))
 }
+#[derive(Deserialize)]
+struct HubQuery {
+    /// en/zh/ja; default the language of the active profile.
+    lang: Option<String>,
+}
+/// Language of the grammar shown: the request's, else the active profile's, else English; a
+/// language without any topic falls back to English so its learners are not left empty-handed.
+fn effective_lang(s: &AppState, c: &rusqlite::Connection, u: i64, asked: Option<&str>) -> String {
+    let lang = asked.map(str::to_string).unwrap_or_else(|| {
+        crate::api::active_exam(c, u)
+            .ok()
+            .flatten()
+            .map_or("en", |e| e.lang())
+            .to_string()
+    });
+    if s.library.grammar_topics.iter().any(|t| t.lang == lang) {
+        lang
+    } else {
+        "en".into()
+    }
+}
 async fn hub(
     State(s): State<AppState>,
     CurrentUser(u): CurrentUser,
+    Query(q): Query<HubQuery>,
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
+    let lang = effective_lang(&s, &c, u, q.lang.as_deref());
     let today = db::today();
     let mut query=c.prepare("SELECT exercise_id,attempts,correct,streak,last_correct,due_at FROM grammar_progress WHERE user_id=?1")?;
     let records: HashMap<String, (i64, i64, i64, bool, String)> = query
@@ -232,10 +282,21 @@ async fn hub(
             ))
         })?
         .collect::<Result<_, _>>()?;
-    let topics:Vec<_>=s.library.grammar_topics.iter().map(|t|{let ids:Vec<_>=s.library.grammar_exercises.iter().filter(|e|e.topic_id==t.id).map(|e|&e.id).collect();let p:Vec<_>=ids.iter().filter_map(|id|records.get(id.as_str())).collect();json!({"topic":t,"total":ids.len(),"practised":p.len(),"attempts":p.iter().map(|r|r.0).sum::<i64>(),"correct":p.iter().map(|r|r.1).sum::<i64>(),"mistakes":p.iter().filter(|r|!r.3).count(),"due":p.iter().filter(|r|r.4<=today).count()})}).collect();
+    let mine: HashSet<&str> = s
+        .library
+        .grammar_exercises
+        .iter()
+        .filter(|e| topic_lang(&s.library.grammar_topics, &e.topic_id) == lang)
+        .map(|e| e.id.as_str())
+        .collect();
+    let records: HashMap<String, (i64, i64, i64, bool, String)> = records
+        .into_iter()
+        .filter(|(id, _)| mine.contains(id.as_str()))
+        .collect();
+    let topics:Vec<_>=s.library.grammar_topics.iter().filter(|t|t.lang==lang).map(|t|{let ids:Vec<_>=s.library.grammar_exercises.iter().filter(|e|e.topic_id==t.id).map(|e|&e.id).collect();let p:Vec<_>=ids.iter().filter_map(|id|records.get(id.as_str())).collect();json!({"topic":t,"total":ids.len(),"practised":p.len(),"attempts":p.iter().map(|r|r.0).sum::<i64>(),"correct":p.iter().map(|r|r.1).sum::<i64>(),"mistakes":p.iter().filter(|r|!r.3).count(),"due":p.iter().filter(|r|r.4<=today).count()})}).collect();
     let resume:Option<i64>=c.query_row("SELECT id FROM grammar_sessions WHERE user_id=?1 AND finished_at IS NULL AND started_at>=?2 ORDER BY id DESC LIMIT 1",params![u,chrono::Utc::now().timestamp()-86400],|r|r.get(0)).optional()?;
     Ok(Json(
-        json!({"topics":topics,"total":s.library.grammar_exercises.len(),"due":records.values().filter(|r|r.4<=today).count(),"mistakes":records.values().filter(|r|!r.3).count(),"resume_id":resume}),
+        json!({"topics":topics,"lang":lang,"total":mine.len(),"due":records.values().filter(|r|r.4<=today).count(),"mistakes":records.values().filter(|r|!r.3).count(),"resume_id":resume}),
     ))
 }
 #[derive(Deserialize)]
@@ -243,6 +304,9 @@ async fn hub(
 struct Start {
     mode: String,
     topic_id: Option<String>,
+    /// Default: language of the active profile.
+    #[serde(default)]
+    lang: Option<String>,
 }
 async fn start(
     State(s): State<AppState>,
@@ -260,6 +324,12 @@ async fn start(
         return Err(ApiError::not_found());
     }
     let c = s.db.conn();
+    // A named topic fixes the language itself.
+    let named = input
+        .topic_id
+        .as_deref()
+        .map(|id| topic_lang(&s.library.grammar_topics, id));
+    let lang = effective_lang(&s, &c, u, named.or(input.lang.as_deref()));
     let mut query =
         c.prepare("SELECT exercise_id,last_correct,due_at FROM grammar_progress WHERE user_id=?1")?;
     let progress: HashMap<String, (bool, String)> = query
@@ -272,6 +342,7 @@ async fn start(
         .iter()
         .filter(|e| {
             input.topic_id.as_ref().is_none_or(|id| &e.topic_id == id)
+                && topic_lang(&s.library.grammar_topics, &e.topic_id) == lang
                 && (input.mode == "mix" || input.mode == "review" || input.mode == e.kind)
                 && (input.mode != "review"
                     || progress
@@ -407,7 +478,11 @@ async fn answer(
         }
         response.to_string()
     };
-    let correct = e.answers.iter().any(|a| norm(a) == norm(&response));
+    let lang = topic_lang(&s.library.grammar_topics, &e.topic_id);
+    let correct = e
+        .answers
+        .iter()
+        .any(|a| norm_lang(lang, a) == norm_lang(lang, &response));
     let first = state.seen.insert(e.id.clone());
     if first {
         state.first_correct += usize::from(correct);

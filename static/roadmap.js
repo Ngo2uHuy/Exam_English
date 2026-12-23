@@ -59,7 +59,12 @@ function rmWizard(body, defaults, onCancel) {
   const sw = el('input'); sw.type = 'checkbox'; sw.checked = !!avail.include_speaking_writing;
   const swRow = el('label',undefined,'option'), hskk = profile.exam === 'hsk' && Math.round(profile.target) >= 3, swOffered = profile.exam === 'toeic' || hskk;
   swRow.append(sw,el('span',hskk ? 'Xếp thêm buổi luyện Nói HSKK (kỳ thi riêng, không tính vào điểm HSK)' : 'Xếp thêm buổi TOEIC Speaking/Writing (luyện riêng, không tính vào điểm Listening & Reading)'));
+  // handwriting is null unless HSK2–3 (the server decides); the default comes from the roadmap or the profile defaults.
+  const hw = el('input'), hwRow = el('label',undefined,'option'), hwOffered = avail.handwriting != null;
+  hw.type = 'checkbox'; hw.checked = avail.handwriting !== false; hw.dataset.handwriting = '';
+  hwRow.append(hw,el('span','Luyện viết tay chữ Hán (5–10 phút/ngày)'));
   form.append(days,field('Giờ bắt đầu học',start));
+  if (hwOffered) form.append(hwRow);
   if (swOffered) form.append(swRow);
   form.append(restRow,restList,error,actions);
   form.addEventListener('submit',async event => {
@@ -69,6 +74,7 @@ function rmWizard(body, defaults, onCancel) {
     const availability = Object.fromEntries(rows.map(r => [r.key,r.tick.checked ? Math.min(240,Math.max(10,Math.round(Number(r.minutes.value)) || 10)) : 0]));
     const payload = {availability,start_time:start.value || '19:00',rest_dates:[...rest]};
     if (swOffered) payload.include_speaking_writing = sw.checked;
+    if (hwOffered) payload.handwriting = hw.checked;
     if (exam.value) payload.exam_date = exam.value; else if (weeks.value) payload.weeks = Math.min(52,Math.max(1,Math.round(Number(weeks.value))));
     submit.disabled = true;
     try {
@@ -89,9 +95,16 @@ function rmStatusChip(session) {
   const chip = el('span',`${icon} ${text}${session.status === 'done' && session.done_source ? ` (${session.done_source === 'auto' ? 'tự động' : 'thủ công'})` : ''}`,`status-chip st-${session.status}`);
   return chip;
 }
+// Per-session extras the server puts in action.params: new kanji / handwriting characters.
+function rmExtras(session) {
+  const p = session.action?.params || {}, out = [];
+  if (p.new_kanji) out.push(`+${p.new_kanji} kanji`);
+  if (p.new_chars) out.push(`+${p.new_chars} chữ viết tay`);
+  return out.join(' · ');
+}
 function rmSessionLine(session, after) {
   const row = el('div',undefined,`row rm-line ${rmSkillClass(session.skill)}`), info = el('span'), actions = el('div',undefined,'actions');
-  info.append(el('span',undefined,'rm-bar'),el('strong',session.title),el('small',` ${session.skill_vi} · ${session.minutes} phút `,'muted'),rmStatusChip(session));
+  info.append(el('span',undefined,'rm-bar'),el('strong',session.title),el('small',` ${session.skill_vi} · ${session.minutes} phút${rmExtras(session) ? ` · ${rmExtras(session)}` : ''} `,'muted'),rmStatusChip(session));
   if (rmOpen(session.status)) {
     const startBtn = button('Bắt đầu',() => runAction(session.action),true); startBtn.setAttribute('aria-label',`Bắt đầu: ${session.title}`);
     const doneBtn = button('Đánh dấu xong',async () => { await api(`/roadmap/sessions/${session.id}`,'PATCH',{action:'done'}); experience?.feedback('correct','Thêm một buổi học hoàn thành. Làm tốt lắm!',`roadmap:session:${session.id}`); await after(); },true); doneBtn.setAttribute('aria-label',`Đánh dấu xong: ${session.title}`);
@@ -118,15 +131,30 @@ async function rmRefresh(summary, body, full = false) {
 }
 const rmDoneGoals = data => (data?.weeks || []).filter(w => w.current).flatMap(w => w.goals || []).filter(g => g.done).map(g => g.id);
 
+// Vocabulary quota card: words/day against the cap set by the card minutes, plus kanji, handwriting or recommended courses.
+function rmQuotaCard(quota) {
+  const card = el('section',undefined,'card rm-quota'), target = profile.exam === 'jlpt' ? `N${quota.target_level}` : profile.exam === 'hsk' ? `HSK ${quota.target_level}` : null;
+  card.dataset.quota = ''; card.append(el('h2','Từ mới mỗi ngày'));
+  const missing = quota.missing_words ?? quota.missing;
+  card.append(el('p',quota.per_day > 0 ? `${quota.per_day} từ/ngày để học nốt ${missing} từ${target ? ` tới ${target}` : ''}${quota.days_remaining != null ? ` trong ${quota.days_remaining} ngày` : ''}.` : target ? `Đã mở đủ từ của kho tới ${target}; tập trung ôn thẻ.` : 'Không còn từ mới cần mở trong các khóa khuyến nghị; tập trung ôn thẻ.'));
+  const facts = [];
+  if (quota.needed_per_day != null) facts.push(`Cần ${quota.needed_per_day} từ/ngày`);
+  if (quota.new_cap != null) facts.push(`sức gánh ${quota.new_cap} từ/ngày với ${quota.card_minutes} phút thẻ`);
+  if (quota.ceiling != null) facts.push(`trần ${quota.ceiling} từ/ngày`);
+  if (facts.length) card.append(el('small',facts.join(' · '),'muted'));
+  if (quota.missing_kanji != null) card.append(el('p',quota.missing_kanji > 0 ? `Kanji: ${quota.kanji_per_day} chữ/ngày để học nốt ${quota.missing_kanji} chữ.` : 'Đã mở đủ kanji của kho tới cấp mục tiêu.'));
+  if (quota.handwriting) card.append(el('p',quota.handwriting.missing > 0 ? `Viết tay chữ Hán: ${quota.handwriting.per_day} chữ/ngày, còn ${quota.handwriting.missing} chữ.` : 'Đã luyện viết tay hết chữ Hán của kho.'));
+  if (quota.courses?.length) card.append(el('small',`Khóa khuyến nghị: ${(quota.courses_detail?.length ? quota.courses_detail.map(c => c.title || c.id) : quota.courses).join(', ')}`,'muted'));
+  if (quota.warning_vi) { const warn = el('p',quota.warning_vi,'banner warn'); warn.setAttribute('role','status'); card.append(warn); }
+  return card;
+}
+
 function rmDrawSummary(box, data, body) {
   box.rmData = data;
   const r = data.roadmap, st = data.stats, out = [];
   const head = el('section',undefined,'card rm-head');
   head.append(el('p',r.exam === 'hsk' ? `HSK · Mục tiêu cấp ${r.target}` : r.exam === 'jlpt' ? `JLPT · Mục tiêu N${r.target}` : `${r.exam.toUpperCase()} · Mục tiêu ${r.target}`,'eyebrow'),el('h2',`Thi ngày ${rmFull(r.exam_date)} · còn ${r.days_remaining} ngày`),el('p',`${r.weeks_total} tuần · ${st.sessions_done}/${st.sessions_total} buổi đã hoàn thành (${Math.round(st.completion_pct)}%) · ${st.minutes_done}/${st.minutes_planned} phút`,'muted'));
   const total = el('progress',undefined,'goal-bar'); total.max = Math.max(1,st.sessions_total); total.value = st.sessions_done; total.setAttribute('aria-label','Tiến độ toàn lộ trình'); head.append(total);
-  const quota = data.vocab_quota;
-  if (quota) head.append(el('p',quota.per_day > 0 ? `Từ mới: ${quota.per_day} từ/ngày để học nốt ${quota.missing_words ?? quota.missing} từ tới ${profile.exam === 'jlpt' ? `N${quota.target_level}` : `HSK ${quota.target_level}`}${quota.days_remaining != null ? ` trong ${quota.days_remaining} ngày` : ""}.` : `Đã mở đủ từ của kho tới ${profile.exam === 'jlpt' ? `N${quota.target_level}` : `HSK ${quota.target_level}`}; tập trung ôn thẻ.`,'muted'));
-  if (quota?.warning_vi) head.append(el('p',quota.warning_vi,'banner warn'));
   if (data.combined?.warning_vi) { const warn = el('p',`⚠ ${data.combined.warning_vi}`,'banner warn'); warn.setAttribute('role','status'); head.append(warn); }
   const confirm = el('div',undefined,'rm-confirm'); confirm.hidden = true;
   const again = el('button','Tạo lại lộ trình','btn secondary'); again.type = 'button';
@@ -140,6 +168,8 @@ function rmDrawSummary(box, data, body) {
   actions.append(button('Cân lại lộ trình',async () => { const fresh = await api('/roadmap/rebalance','POST',{}); if (!box.isConnected) return; platform?.say('Đã cân lại lộ trình'); rmOverview(body,fresh); },true),again,ics);
   head.append(actions,confirm,el('small','Tải file .ics rồi nhập vào Google Calendar (Cài đặt → Nhập & xuất) hoặc Outlook (Thêm lịch → Tải lên từ tệp). Lịch không tự đồng bộ: tải lại sau khi cân hoặc tạo lại lộ trình.','muted'));
   out.push(head);
+  if (data.vocab_quota) out.push(rmQuotaCard(data.vocab_quota));
+  if (data.gate_progress) out.push(gateBanner(data.gate_progress.kind === 'tone' ? 'tones' : 'kana',[],data.gate_progress));
 
   // phase strip with a "today" marker
   const strip = el('section',undefined,'card'), track = el('div',undefined,'phase-track'), list = el('ol',undefined,'phase-strip'), today = rmToday();
@@ -223,7 +253,7 @@ function rmCalendar(box, roadmap, onChange) {
   }
   function sessionButton(session) {
     const node = el('button',undefined,`rm-session ${rmSkillClass(session.skill)}${state.session === session.id ? ' selected' : ''}`); node.type = 'button';
-    node.append(el('span',undefined,'rm-bar'),el('strong',session.title),el('small',`${session.skill_vi} · ${session.activity_vi} · ${session.minutes} phút`,'muted'),rmStatusChip(session));
+    node.append(el('span',undefined,'rm-bar'),el('strong',session.title),el('small',`${session.skill_vi} · ${session.activity_vi} · ${session.minutes} phút${rmExtras(session) ? ` · ${rmExtras(session)}` : ''}`,'muted'),rmStatusChip(session));
     node.setAttribute('aria-pressed',String(state.session === session.id));
     node.setAttribute('aria-label',`${session.title}, ${session.skill_vi}, ${session.minutes} phút, ${(RM_STATUS[session.status] || [session.status])[0]}`);
     node.addEventListener('click',() => { state.session = session.id; state.day = session.day; warning = ''; draw(); box.querySelector('.rm-detail h3')?.focus(); });
@@ -265,7 +295,7 @@ function rmCalendar(box, roadmap, onChange) {
     const card = el('section',undefined,'card rm-detail'), title = el('h3',session.title); title.tabIndex = -1;
     card.append(title,rmStatusChip(session));
     const dl = el('dl',undefined,'rm-facts');
-    for (const [k,v] of [['Ngày',`${rmLabel(session.day)}${session.original_day && session.original_day !== session.day ? ` (dời từ ${rmShort(session.original_day)})` : ''}`],['Kỹ năng',session.skill_vi],['Hoạt động',session.activity_vi],['Thời lượng',`${session.minutes} phút${session.timed ? ' · có tính giờ' : ''}`],['Ưu tiên',RM_PRIORITY[session.priority] || '—'],['Giai đoạn',`Tuần ${session.week_index} · ${session.phase_vi || ''}`]]) dl.append(el('dt',k),el('dd',v));
+    for (const [k,v] of [['Ngày',`${rmLabel(session.day)}${session.original_day && session.original_day !== session.day ? ` (dời từ ${rmShort(session.original_day)})` : ''}`],['Kỹ năng',session.skill_vi],['Hoạt động',session.activity_vi],['Thời lượng',`${session.minutes} phút${session.timed ? ' · có tính giờ' : ''}`],...(rmExtras(session) ? [['Nội dung mới',rmExtras(session)]] : []),['Ưu tiên',RM_PRIORITY[session.priority] || '—'],['Giai đoạn',`Tuần ${session.week_index} · ${session.phase_vi || ''}`]]) dl.append(el('dt',k),el('dd',v));
     card.append(dl);
     if (warning) { const w = el('p',warning,'banner warn'); w.setAttribute('role','status'); card.append(w); }
     const act = async (action, extra = {}) => {

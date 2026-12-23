@@ -11,6 +11,8 @@ const vocab=['vocab/n5.json','vocab/n4.json'].map(read);
 const kanjiCourses=read('kanji/courses.json');
 const kanjiTable=read('kanji/kanji.json').ja_kanji;
 const jaCourses=[...vocab,kanjiCourses].flatMap(f=>f.courses).sort((x,y)=>x.order-y.order);
+// Sample items are the only reviewed JLPT items; the other ~250 are draft, so tests name them.
+const sample=id=>'jlpt-n5-'+id+'-sample-01';
 const n5Lesson=vocab[0].course_lessons.find(l=>l.order===1);
 let server,a,b;
 before(async()=>{
@@ -80,21 +82,23 @@ test('JLPT practice, reading speed in characters, dictation and no mock yet',asy
   assert.deepEqual([yomi.skill,yomi.practice,yomi.items>=1,yomi.levels['5']>=1],['reading',true,true,true]);
   await a.request('/catalog?exam=jlpt&jlpt_level=0','GET',undefined,400);
   await a.request('/catalog?exam=toeic&jlpt_level=5','GET',undefined,400);
-  const star=await a.request('/practice','POST',{exam:'jlpt',skill:'reading',section:'g_kumitate'});
+  const star=await a.request('/practice','POST',{exam:'jlpt',skill:'reading',section:'g_kumitate',item_id:sample('g-kumitate')});
   assert.equal(star.item.questions[0].star_order,undefined);
   assert.deepEqual(star.item.questions[0].labels,['1','2','3','4']);
   await a.request('/practice','POST',{exam:'jlpt',skill:'writing',section:'v_yomi'},400);
-  const reading=await a.request('/practice','POST',{exam:'jlpt',skill:'reading',section:'r_tanbun'});
+  const reading=await a.request('/practice','POST',{exam:'jlpt',skill:'reading',section:'r_tanbun',item_id:sample('r-tanbun')});
   const result=await a.request(`/practice/${reading.attempt_id}/submit`,'POST',{answers:{q1:'2'},evidence:{q1:'こうえんで　ごはんを　食べました。'}});
   assert.deepEqual([result.correct,result.reading_unit],[1,'char']);
-  const listening=await a.request('/practice','POST',{exam:'jlpt',skill:'listening',section:'l_point'});
+  const listening=await a.request('/practice','POST',{exam:'jlpt',skill:'listening',section:'l_point',item_id:sample('l-point')});
   const line=listening.item.audio_script[1];
   assert.ok(line.voice.startsWith('ja')&&line.furigana.includes('{'));
   const dict=await a.request('/dictation','POST',{item_id:listening.item.id,line_index:1,text:'ひとつ百円です。ミッツで二百五十円です'});
   assert.deepEqual([dict.lang,dict.accuracy],['ja',1]);
   const wrong=await a.request('/dictation','POST',{item_id:listening.item.id,line_index:1,text:'ひとつ百円'});
   assert.ok(wrong.accuracy<1&&wrong.diff.some(d=>d.category==='missing'));
-  await a.request('/tests','POST',{exam:'jlpt',skill:'general',mode:'mini'},400);
+  const mini=await a.request('/tests','POST',{exam:'jlpt',skill:'general',mode:'mini'});
+  assert.equal(mini.paper.kind,'jlpt');
+  await a.request(`/tests/${mini.attempt_id}/submit`,'POST',{answers:{}});
   const summary=await a.request('/reports/summary');
   assert.match(summary.prediction.scale,/^JLPT/);
   assert.deepEqual(summary.time.by_lang.map(l=>l.lang),['en','zh','ja']);
@@ -115,7 +119,7 @@ test('a version 15 database upgrades to 16 without losing profiles or cards',asy
   const old=await startServer({env:{DB_PATH:dbPath}});
   try{
     const up=new DatabaseSync(dbPath);
-    assert.equal(up.prepare('PRAGMA user_version').get().user_version,16);
+    assert.equal(up.prepare('PRAGMA user_version').get().user_version,17);
     assert.deepEqual(up.prepare('SELECT exam,target,est_listening FROM exam_profiles ORDER BY exam').all().map(r=>({...r})),[{exam:'hsk',target:3,est_listening:55},{exam:'toeic',target:700,est_listening:300}]);
     assert.equal(up.prepare('SELECT COUNT(*) n FROM course_cards').get().n,1);
     assert.equal(up.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE name='ja_drill_log'").get().n,1);

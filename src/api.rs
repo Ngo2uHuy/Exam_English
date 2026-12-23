@@ -223,6 +223,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/lessons", get(lessons))
         .route("/api/vocab", get(vocab))
         .merge(crate::courses::routes())
+        .merge(crate::srs::routes())
         .merge(crate::topics::routes())
         .merge(crate::speech::routes())
         .merge(crate::grammar::routes())
@@ -666,7 +667,7 @@ async fn catalog(
             qtypes.extend(it.questions.iter().map(|q| serde_json::to_value(q.kind).ok().and_then(|v| v.as_str().map(String::from)).unwrap_or_default()));
         }
         json!({"skill":s.skill,"section":s.code,"name_vi":s.name_vi,"items":items.len(),"questions":items.iter().map(|it| it.questions.len()).sum::<usize>(),"tasks":tasks,
-            "practice":content::is_item_section(s.exam,s.skill,s.code),"levels":levels,"qtypes":qtypes})
+            "practice":content::is_item_section(s.exam,s.skill,s.code),"drafts":items.iter().filter(|it| it.status.as_deref()==Some("draft")).count(),"levels":levels,"qtypes":qtypes})
     }).collect();
     Ok(Json(json!({"sections":sections})))
 }
@@ -1004,7 +1005,7 @@ async fn practice_submit(
             question.zh_feedback(response, &readings)
         };
         let answer_option = question.answer_option();
-        feedback.push(json!({"zh":zh_detail,"answer_text":answer_option.as_ref().map(|o| &o.0),"answer_pinyin":answer_option.as_ref().and_then(|o| o.1.as_ref()),"id":question.id,"response":response,"correct":ok,"answer":question.answer_display(),"explanation_vi":question.explanation_vi,"evidence":question.evidence,"selected_evidence":selected,"evidence_match":evidence_match,"trap_vi":question.trap_vi,"skill_tag":question.skill_tag}));
+        feedback.push(json!({"zh":zh_detail,"answer_text":answer_option.as_ref().map(|o| &o.0),"answer_pinyin":answer_option.as_ref().and_then(|o| o.1.as_ref()),"id":question.id,"response":response,"correct":ok,"answer":question.answer_display(),"explanation_vi":question.explanation_vi,"evidence":question.evidence,"selected_evidence":selected,"evidence_match":evidence_match,"trap_vi":question.trap_vi,"skill_tag":question.skill_tag,"star_order":question.star_order}));
     }
     let reading_wpm = (item.skill == Skill::Reading && seconds > 0).then(|| {
         item.passages

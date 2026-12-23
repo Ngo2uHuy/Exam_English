@@ -79,6 +79,7 @@ pub async fn words(
         .iter()
         .filter(|w| {
             s.library.course_word_lang(w) == "zh"
+                && !w.is_handwriting()
                 && q.level
                     .is_none_or(|l| w.zh.as_ref().is_some_and(|z| z.hsk == l))
                 && matches(w, &q.q)
@@ -116,7 +117,7 @@ pub async fn hanzi(
         .library
         .course_words
         .iter()
-        .filter(|w| w.zh.is_some() && w.term.contains(&ch))
+        .filter(|w| w.zh.is_some() && !w.is_handwriting() && w.term.contains(&ch))
         .collect();
     used.sort_by_key(|w| w.zh.as_ref().map_or(9, |z| z.hsk));
     Ok(Json(json!({

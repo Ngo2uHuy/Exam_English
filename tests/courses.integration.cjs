@@ -16,7 +16,7 @@ before(async()=>{
 after(async()=>{await server?.stop();});
 async function question(c,id){return c.request(`/course-sessions/${id}`);}
 const correctAnswer=q=>{const w=wordMap.get(q.word_id);return q.kind==='en2vi'?w.meaning_vi:w.term;};
-function expireTiming(id){const row=server.db.prepare('SELECT state_json FROM course_sessions WHERE id=?').get(id);const state=JSON.parse(row.state_json);state.question.shown_at=Date.now()-11000;server.db.prepare('UPDATE course_sessions SET state_json=? WHERE id=?').run(JSON.stringify(state),id);}
+function expireTiming(id,ms=11000){const row=server.db.prepare('SELECT state_json FROM course_sessions WHERE id=?').get(id);const state=JSON.parse(row.state_json);state.question.shown_at=Date.now()-ms;server.db.prepare('UPDATE course_sessions SET state_json=? WHERE id=?').run(JSON.stringify(state),id);}
 
 test('migration preserves every course/lesson/word field and all archived source checksums',()=>{
   const manifest=require('../legacy/englishmomo/manifest.json');
@@ -121,9 +121,10 @@ test('FSRS uses first review only, grades slow answers Hard and rejects stale pa
   assert.equal(card.state,3);assert.equal(card.lapses,1);assert.equal(card.wrong_count,1);assert.equal(card.due_at-card.last_review,600);
   const stale=await question(a,parallel.id);
   await a.request(`/course-sessions/${parallel.id}/answer`,'POST',{turn:stale.turn,answer:correctAnswer(stale.question)},409);
+  // Typed answers (vi2en) get 20 s before Hard, taps 10 s (method.rs), so wait past both.
   let slow=false;
   while((state=await question(a,first.id)).question) {
-    if(!slow&&state.question.word_id!==q.word_id){expireTiming(first.id);slow=true;const result=await a.request(`/course-sessions/${first.id}/answer`,'POST',{turn:state.turn,answer:correctAnswer(state.question)});assert.equal(result.rating,2);}
+    if(!slow&&state.question.word_id!==q.word_id){expireTiming(first.id,21000);slow=true;const result=await a.request(`/course-sessions/${first.id}/answer`,'POST',{turn:state.turn,answer:correctAnswer(state.question)});assert.equal(result.rating,2);}
     else {await a.request(`/course-sessions/${first.id}/answer`,'POST',{turn:state.turn,answer:correctAnswer(state.question)});}
   }
   assert.ok(slow);assert.equal(expected,wordMap.get(q.word_id).term);

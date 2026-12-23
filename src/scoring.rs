@@ -158,6 +158,53 @@ pub fn jlpt(correct: usize, total: usize, skill: Skill) -> f64 {
     (max * correct.min(total) as f64 / total as f64).round()
 }
 
+/// JLPT 得点区分 estimate: `max` × share correct (JAPANESE_PLAN.md §3.5). JEES equates scores
+/// (尺度得点), so this is only an estimate.
+pub fn jlpt_section(correct: usize, total: usize, max: u32) -> f64 {
+    if total == 0 {
+        return 0.0;
+    }
+    (f64::from(max) * correct.min(total) as f64 / total as f64).round()
+}
+
+pub struct JlptTotal {
+    pub value: f64,
+    /// Total ≥ the level's pass mark and every section ≥ its 基準点.
+    pub passed: bool,
+    /// Per section of the level's paper, in order: below its 基準点.
+    pub below_min: Vec<bool>,
+}
+
+/// Total of the section scores of an N level, given in `ja::blueprint` section order. A
+/// missing section counts as 0, so it fails its 基準点.
+pub fn jlpt_total(level: u8, sections: &[f64]) -> JlptTotal {
+    let paper = crate::ja::blueprint::paper(level);
+    let values: Vec<f64> = paper
+        .sections
+        .iter()
+        .enumerate()
+        .map(|(i, s)| {
+            sections
+                .get(i)
+                .copied()
+                .unwrap_or(0.0)
+                .clamp(0.0, f64::from(s.max))
+        })
+        .collect();
+    let below_min: Vec<bool> = paper
+        .sections
+        .iter()
+        .zip(&values)
+        .map(|(s, v)| *v < f64::from(s.min))
+        .collect();
+    let value = values.iter().sum::<f64>();
+    JlptTotal {
+        value,
+        passed: value >= f64::from(paper.pass_score) && !below_min.contains(&true),
+        below_min,
+    }
+}
+
 pub fn overall(bands: [f64; 4]) -> f64 {
     (bands.iter().sum::<f64>() / 4.0 * 2.0).round() / 2.0
 }
@@ -224,5 +271,33 @@ mod tests {
         assert_eq!(hsk_total(3, &[120.0, 60.0, 0.0]).value, 160.0);
         // 7–9 reports part scores only.
         assert_eq!(hsk_total(9, &[90.0, 90.0, 90.0]).passed, None);
+    }
+
+    #[test]
+    fn jlpt_needs_the_pass_mark_and_every_section_minimum() {
+        // N5: pass 80/180; 言語知識・読解 ≥ 38/120, 聴解 ≥ 19/60.
+        let t = jlpt_total(5, &[50.0, 30.0]);
+        assert_eq!((t.value, t.passed), (80.0, true));
+        assert!(!jlpt_total(5, &[50.0, 29.0]).passed, "79 is one short");
+        let t = jlpt_total(5, &[110.0, 18.0]);
+        assert_eq!(
+            (t.value, t.passed, t.below_min),
+            (128.0, false, vec![false, true])
+        );
+        assert!(jlpt_total(5, &[38.0, 60.0]).passed);
+        assert!(!jlpt_total(5, &[37.0, 60.0]).passed, "基準点 38");
+        assert!(!jlpt_total(5, &[120.0]).passed, "missing 聴解 counts as 0");
+        // N4 passes at 90.
+        assert!(!jlpt_total(4, &[60.0, 29.0]).passed);
+        assert!(jlpt_total(4, &[60.0, 30.0]).passed);
+        // N3: 95 reached but 読解 under 19.
+        let t = jlpt_total(3, &[60.0, 18.0, 60.0]);
+        assert_eq!((t.value, t.passed), (138.0, false));
+        assert!(jlpt_total(3, &[38.0, 19.0, 38.0]).passed);
+        assert!(!jlpt_total(3, &[38.0, 19.0, 37.0]).passed, "94 < 95");
+        assert_eq!(jlpt_section(0, 0, 60), 0.0);
+        assert_eq!(jlpt_section(43, 43, 120), 120.0);
+        assert_eq!(jlpt_section(12, 24, 60), 30.0);
+        assert_eq!(jlpt_section(30, 24, 60), 60.0);
     }
 }

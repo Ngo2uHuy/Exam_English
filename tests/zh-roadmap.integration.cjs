@@ -23,21 +23,33 @@ test('HSK roadmap: level skills, word quota, no English-only activities, own cal
   await a.request('/profile','PUT',{exam:'hsk',target:3,daily_minutes:45});
   const none=await a.request('/roadmap');
   assert.equal(none.roadmap,null);
-  assert.ok(!none.defaults.phases.includes('diagnostic'),'HSK diagnostics wait for the blueprint');
+  // HSK3 has a full paper in the library, so a diagnostic week and mocks are scheduled.
+  const diag=none.defaults.phases.includes('diagnostic');
   const r=await a.request('/roadmap','POST',{weeks:6,availability:everyDay(60),include_speaking_writing:true});
   assert.equal(r.roadmap.exam,'hsk');assert.equal(r.roadmap.availability.include_speaking_writing,true);
-  assert.ok(!r.phases.some(p=>p.key==='diagnostic'));
+  assert.equal(r.phases.some(p=>p.key==='diagnostic'),diag);
   assert.ok(r.method_note_vi.some(n=>n.includes('HSKK')));
   const q=r.vocab_quota;
   assert.equal(q.target_level,3);assert.ok(q.missing>0);
-  assert.equal(q.per_day,Math.ceil(q.missing/q.days_remaining));
+  // Needed = missing ÷ days; scheduled = capped by the review load of the daily card time.
+  assert.equal(q.needed_per_day,Math.ceil(q.missing/q.days_remaining));
+  assert.equal(q.per_day,Math.min(q.needed_per_day,q.new_cap,q.ceiling));assert.equal(q.ceiling,20);
+  if(q.needed_per_day>q.per_day)assert.match(q.warning_vi,/phút|lùi ngày thi/);
+  // HSK3: handwriting on by default, at most 10 new characters a day.
+  assert.equal(r.roadmap.availability.handwriting,true);
+  assert.ok(q.handwriting.missing>0&&q.handwriting.per_day>0&&q.handwriting.per_day<=10);
   // Two languages at 60 + 60 minutes a day against a 60-minute budget.
   assert.deepEqual(r.combined.other_exams,['toeic']);assert.equal(r.combined.budget_minutes,60);
   assert.ok(r.combined.overloaded_days>0);assert.match(r.combined.warning_vi,/TOEIC/);
   const cal=await a.request(`/roadmap/calendar?from=${day(0)}&to=${day(41)}`);
   assert.equal(cal.budget_minutes,60);assert.ok(cal.days.some(d=>d.other_minutes>0));
   const sessions=cal.days.flatMap(d=>d.sessions);
-  assert.ok(!sessions.some(s=>/youtube|extensive|grammar|mock|diagnostic/.test(s.activity)),JSON.stringify([...new Set(sessions.map(s=>s.activity))]));
+  assert.ok(!sessions.some(s=>/youtube|extensive|grammar/.test(s.activity)),JSON.stringify([...new Set(sessions.map(s=>s.activity))]));
+  assert.equal(sessions.some(s=>s.activity==='diagnostic'),diag);
+  assert.ok(sessions.filter(s=>/mock|diagnostic/.test(s.activity)).every(s=>s.action.page==='tests'));
+  const hw=sessions.filter(s=>s.activity==='handwriting');
+  assert.ok(hw.length>0&&hw.every(s=>s.skill==='writing'&&s.minutes<=10&&s.action.params.course_id==='zh-handwriting'),'handwriting sessions');
+  assert.match(hw[0].title,/chữ\)/);
   const main=new Set(sessions.filter(s=>s.priority===2).map(s=>s.skill));
   for(const skill of ['listening','reading','writing','vocabulary'])assert.ok(main.has(skill),skill);
   const words=sessions.filter(s=>s.activity==='new_words');
@@ -52,7 +64,8 @@ test('HSK roadmap: level skills, word quota, no English-only activities, own cal
   // Switching back shows the English roadmap with the same warning from its side.
   await a.request('/profile/active','POST',{exam:'toeic'});
   const en=await a.request('/roadmap');
-  assert.equal(en.roadmap.exam,'toeic');assert.equal(en.vocab_quota,null);assert.deepEqual(en.combined.other_exams,['hsk']);
+  assert.equal(en.roadmap.exam,'toeic');assert.deepEqual(en.vocab_quota.courses,['mochi-course-10']);
+  assert.ok(en.vocab_quota.per_day<=en.vocab_quota.new_cap&&en.vocab_quota.per_day<=20);assert.deepEqual(en.combined.other_exams,['hsk']);
   await a.request('/profile/active','POST',{exam:'hsk'});
   // A learner with one roadmap has nothing to combine, and never sees another learner's plan.
   await b.request('/profile','PUT',{exam:'hsk',target:1,daily_minutes:30});
@@ -61,6 +74,11 @@ test('HSK roadmap: level skills, word quota, no English-only activities, own cal
   assert.ok(!(await b.request(`/roadmap/calendar?from=${day(0)}&to=${day(13)}`)).days.some(d=>d.other_minutes>0));
   const bSessions=(await b.request(`/roadmap/calendar?from=${day(0)}&to=${day(27)}`)).days.flatMap(d=>d.sessions);
   assert.ok(!bSessions.some(s=>s.skill==='writing'||s.skill==='speaking'),'HSK1 has no writing part and no HSKK');
+  assert.equal(rb.roadmap.availability.handwriting,null,'handwriting is an HSK2–3 option');
+  // Tone gate: no tone log yet, so each of the first 14 days opens with a tone drill.
+  const gateDays=(await b.request(`/roadmap/calendar?from=${day(0)}&to=${day(13)}`)).days.filter(d=>d.sessions.length);
+  assert.ok(gateDays.length>=12);
+  for(const d of gateDays)assert.ok(d.sessions.some(s=>s.activity==="tones"),d.date+JSON.stringify(d.sessions.map(s=>[s.activity,s.minutes,s.phase])));
   await b.request(`/roadmap/sessions/${sessions[0].id}`,'PATCH',{action:'done'},404);
 });
 
@@ -101,6 +119,39 @@ test('HSK reports: 0–100 parts, word coverage per level, time per language, po
   assert.ok(other.time.by_lang.every(l=>l.minutes===0));
   assert.equal(other.vocab_coverage.to_target.learned,0);
   assert.deepEqual(other.prediction.parts.map(p=>p.skill),['listening','reading']);
+});
+
+test('tone gate passed: the warm-up days drop at the next rebalance',async()=>{
+  const ins=server.db.prepare("INSERT INTO zh_tone_log(user_id,word_id,expected,answered,mode,correct) VALUES(?,?,?,?,?,1)");
+  for(let i=0;i<100;i++)ins.run(bId,'zh:x','43','43','listen');
+  for(let i=0;i<30;i++)ins.run(bId,'zh:x','43','43','type');
+  await b.request('/roadmap/rebalance','POST',{});
+  const week=(await b.request(`/roadmap/calendar?from=${day(1)}&to=${day(7)}`)).days.flatMap(d=>d.sessions);
+  assert.ok(week.filter(s=>s.activity==='tones').length<=2,JSON.stringify(week.map(s=>s.activity)));
+  const gp=(await b.request('/roadmap')).gate_progress;
+  assert.equal(gp.kind,'tone');assert.equal(gp.passed,true);assert.equal(gp.window,100);
+  assert.deepEqual(gp.metrics,{listen_acc:1,typing_acc:1,listen_attempts:100,typing_attempts:30});
+  assert.deepEqual(gp.thresholds,{listen_acc:0.85,typing_acc:0.8,listen_min:50,typing_min:20});
+  const t=await b.request('/zh/tones');
+  assert.deepEqual(t.gate,gp);
+  assert.ok(['vivian','serena','uncle_fu','eric','aiden','ryan'].includes(t.voice));
+});
+
+test('handwriting cards are self-rated and only come from the handwriting deck',async()=>{
+  const deck=require('../content/zh/writing/handwriting.json');
+  assert.equal(deck.course_words.length,250);
+  assert.ok(deck.course_words.every(w=>/^zhw:/.test(w.id)&&[...w.term].length===1));
+  const s=await a.request('/course-sessions','POST',{mode:'learn',lesson_id:'zhw-l01'});
+  assert.ok(s.preview.every(w=>w.id.startsWith('zhw:')&&typeof w.show_pinyin==='boolean'));
+  const q=(await a.request(`/course-sessions/${s.id}`)).question;
+  assert.equal(q.kind,'write');assert.equal(q.self_rated,true);assert.deepEqual(q.answers,['again','good']);
+  assert.ok(q.prompt&&q.hint&&q.reveal.term);
+  await a.request(`/course-sessions/${s.id}/answer`,'POST',{turn:0,answer:q.reveal.term},400);
+  const r=await a.request(`/course-sessions/${s.id}/answer`,'POST',{turn:0,answer:'good'});
+  assert.equal(r.correct,true);assert.equal(r.rating,3);
+  // The deck is not HSK vocabulary: word lists stay as they were.
+  const words=await a.request('/zh/words?level=1&limit=200');
+  assert.ok(!words.words.some(w=>w.id.startsWith('zhw:')));
 });
 
 test('reading cards never attach English words to the HSK exam',async()=>{

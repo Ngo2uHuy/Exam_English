@@ -1,0 +1,749 @@
+{
+  "items": [
+    {
+      "id": "jlpt-n4-bank-v-yomi",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_yomi",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "漢字読み – N4 Kho luyện",
+      "topic": "Cách đọc kanji",
+      "context": "Từ trong 「」 là từ cần đọc (tương ứng chữ gạch chân trong đề thật).",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "駅の前の「銀行」でお金をおろしました。",
+          "prompt_furigana": "{駅|えき}の{前|まえ}の「銀行」でお{金|かね}をおろしました。",
+          "options": [
+            "ぎんこお",
+            "ぎんこう",
+            "ぎんごう",
+            "きんこう"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "銀行 đọc là ぎんこう (ngân hàng).",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "「野菜」をたくさん食べましょう。",
+          "prompt_furigana": "「野菜」をたくさん{食|た}べましょう。",
+          "options": [
+            "のさい",
+            "やせい",
+            "やさい",
+            "やざい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "野菜 đọc là やさい (rau). 野 ở đây đọc や, không phải の.",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "この言葉の「意味」がわかりません。",
+          "prompt_furigana": "この{言葉|ことば}の「意味」がわかりません。",
+          "options": [
+            "いめ",
+            "いび",
+            "いい",
+            "いみ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "意味 đọc là いみ (ý nghĩa).",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "「昼」ごはんは友達と食べます。",
+          "prompt_furigana": "「昼」ごはんは{友達|ともだち}と{食|た}べます。",
+          "options": [
+            "ひる",
+            "ひろ",
+            "じる",
+            "ちゅう"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "昼 đọc là ひる (buổi trưa); 昼ごはん = bữa trưa.",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "財布を取りに家へ「戻り」ました。",
+          "prompt_furigana": "{財布|さいふ}を{取|と}りに{家|いえ}へ「戻り」ました。",
+          "options": [
+            "とどり",
+            "もどり",
+            "もとり",
+            "もどし"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "戻る đọc là もどる (quay lại); 戻りました = もどりました.",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "待ち「場所」を教えてください。",
+          "prompt_furigana": "{待|ま}ち「場所」を{教|おし}えてください。",
+          "options": [
+            "ばじょ",
+            "じょうしょ",
+            "ばしょ",
+            "ばしょう"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "場所 đọc là ばしょ (địa điểm).",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "毎日ピアノを「練習」しています。",
+          "prompt_furigana": "{毎日|まいにち}ピアノを「練習」しています。",
+          "options": [
+            "れんしゅ",
+            "れんじゅう",
+            "りんしゅう",
+            "れんしゅう"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "練習 đọc là れんしゅう (luyện tập).",
+          "skill_tag": "ja_kanji_reading"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-bank-v-hyoki",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_hyoki",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "表記 – N4 Kho luyện",
+      "topic": "Chữ viết",
+      "context": "Từ trong 「」 là từ viết bằng hiragana (tương ứng chữ gạch chân trong đề thật); chọn cách viết đúng.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "夏は「うみ」で泳ぎます。",
+          "prompt_furigana": "{夏|なつ}は「うみ」で{泳|およ}ぎます。",
+          "options": [
+            "梅",
+            "海",
+            "毎",
+            "洋"
+          ],
+          "options_furigana": [
+            "梅",
+            "海",
+            "毎",
+            "洋"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "うみ (biển) viết là 海. 梅 đọc うめ, 毎 đọc まい.",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "時間がないので、「いそぐ」。",
+          "prompt_furigana": "{時間|じかん}がないので、「いそぐ」。",
+          "options": [
+            "急ぐ",
+            "忙ぐ",
+            "怠ぐ",
+            "気ぐ"
+          ],
+          "options_furigana": [
+            "急ぐ",
+            "忙ぐ",
+            "怠ぐ",
+            "気ぐ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "いそぐ (vội) viết là 急ぐ.",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "この果物は「あまい」です。",
+          "prompt_furigana": "この{果物|くだもの}は「あまい」です。",
+          "options": [
+            "廿い",
+            "甘い",
+            "苦い",
+            "酸い"
+          ],
+          "options_furigana": [
+            "廿い",
+            "甘い",
+            "苦い",
+            "酸い"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "あまい (ngọt) viết là 甘い. 苦い đọc にがい.",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "毎晩日本語を「べんきょう」します。",
+          "prompt_furigana": "{毎晩|まいばん}{日本語|にほんご}を「べんきょう」します。",
+          "options": [
+            "免強",
+            "勉協",
+            "勉強",
+            "勉弱"
+          ],
+          "options_furigana": [
+            "免強",
+            "勉協",
+            "勉強",
+            "勉弱"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "べんきょう viết là 勉強 (học).",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "家から駅まで「ちかい」です。",
+          "prompt_furigana": "{家|いえ}から{駅|えき}まで「ちかい」です。",
+          "options": [
+            "折い",
+            "近い",
+            "斤い",
+            "迫い"
+          ],
+          "options_furigana": [
+            "折い",
+            "近い",
+            "斤い",
+            "迫い"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "ちかい (gần) viết là 近い.",
+          "skill_tag": "ja_orthography"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-bank-v-bunmyaku",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_bunmyaku",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "文脈規定 – N4 Kho luyện",
+      "topic": "Từ vựng theo ngữ cảnh",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "友達の名前を（　　　）しまいました。",
+          "prompt_furigana": "{友達|ともだち}の{名前|なまえ}を（　　　）しまいました。",
+          "options": [
+            "かえして",
+            "わすれて",
+            "おぼえて",
+            "おとして"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "忘れてしまいました = lỡ quên mất tên bạn.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "写真を（　　　）とき、きれいな景色を見つけました。",
+          "prompt_furigana": "{写真|しゃしん}を（　　　）とき、きれいな{景色|けしき}を{見|み}つけました。",
+          "options": [
+            "はる",
+            "つく",
+            "とる",
+            "なる"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "写真をとる = chụp ảnh.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "この荷物は（　　　）ので、一人では持てません。",
+          "prompt_furigana": "この{荷物|にもつ}は（　　　）ので、{一人|ひとり}では{持|も}てません。",
+          "options": [
+            "かるい",
+            "あまい",
+            "せまい",
+            "おもい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "Không mang nổi vì nặng (重い).",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "隣の部屋の音が（　　　）、眠れませんでした。",
+          "prompt_furigana": "{隣|となり}の{部屋|へや}の{音|おと}が（　　　）、{眠|ねむ}れませんでした。",
+          "options": [
+            "うるさくて",
+            "あかるくて",
+            "ほそくて",
+            "かたくて"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Ồn (うるさい) nên không ngủ được.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "もう一度、会議の時間を（　　　）ください。",
+          "prompt_furigana": "もう{一度|いちど}、{会議|かいぎ}の{時間|じかん}を（　　　）ください。",
+          "options": [
+            "運動して",
+            "確認して",
+            "注意して",
+            "予約して"
+          ],
+          "options_furigana": [
+            "{運動|うんどう}して",
+            "{確認|かくにん}して",
+            "{注意|ちゅうい}して",
+            "{予約|よやく}して"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "時間を確認する = xác nhận giờ.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "A「宿題は？」B「（　　　）終わりました。」",
+          "prompt_furigana": "A「{宿題|しゅくだい}は？」B「（　　　）{終|お}わりました。」",
+          "options": [
+            "ぜんぜん",
+            "あまり",
+            "もう",
+            "まだ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "もう + Vました = đã xong rồi. まだ đi với phủ định.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "この靴は私には（　　　）です。もう少し大きいのがほしいです。",
+          "prompt_furigana": "この{靴|くつ}は{私|わたし}には（　　　）です。もう{少|すこ}し{大|おお}きいのがほしいです。",
+          "options": [
+            "広い",
+            "長い",
+            "細い",
+            "小さい"
+          ],
+          "options_furigana": [
+            "{広|ひろ}い",
+            "{長|なが}い",
+            "{細|ほそ}い",
+            "{小|ちい}さい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "Muốn cái lớn hơn nghĩa là đôi này nhỏ.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q8",
+          "type": "mcq",
+          "prompt": "天気が悪くなりそうなので、旅行を（　　　）ことにしました。",
+          "prompt_furigana": "{天気|てんき}が{悪|わる}くなりそうなので、{旅行|りょこう}を（　　　）ことにしました。",
+          "options": [
+            "やめる",
+            "とめる",
+            "なくす",
+            "やぶる"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "旅行をやめる = hủy chuyến đi.",
+          "skill_tag": "vocabulary_in_context"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-bank-v-iikae",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_iikae",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "言い換え類義 – N4 Kho luyện",
+      "topic": "Từ đồng nghĩa",
+      "context": "Chọn câu có nghĩa gần nhất với câu cho sẵn; từ trong 「」 là chỗ cần diễn đạt lại.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "あの人は「うそ」をつきました。",
+          "prompt_furigana": "あの{人|ひと}は「うそ」をつきました。",
+          "options": [
+            "何も言いませんでした。",
+            "ほんとうのことを言いませんでした。",
+            "大きい声で言いました。",
+            "小さい声で言いました。"
+          ],
+          "options_furigana": [
+            "{何|なに}も{言|い}いませんでした。",
+            "ほんとうのことを{言|い}いませんでした。",
+            "{大|おお}きい{声|こえ}で{言|い}いました。",
+            "{小|ちい}さい{声|こえ}で{言|い}いました。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "うそをつく = nói dối = không nói sự thật.",
+          "skill_tag": "paraphrase"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "先生は「さっき」帰りました。",
+          "prompt_furigana": "{先生|せんせい}は「さっき」{帰|かえ}りました。",
+          "options": [
+            "もうすぐ帰ります。",
+            "昨年帰りました。",
+            "少し前に帰りました。",
+            "明日帰ります。"
+          ],
+          "options_furigana": [
+            "もうすぐ{帰|かえ}ります。",
+            "{昨年|さくねん}{帰|かえ}りました。",
+            "{少|すこ}し{前|まえ}に{帰|かえ}りました。",
+            "{明日|あした}{帰|かえ}ります。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "さっき = vừa nãy, cách đây không lâu.",
+          "skill_tag": "paraphrase"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "彼は「いつも」遅れます。",
+          "prompt_furigana": "{彼|かれ}は「いつも」{遅|おく}れます。",
+          "options": [
+            "時々遅れます。",
+            "今日だけ遅れました。",
+            "一度も遅れません。",
+            "毎回遅れます。"
+          ],
+          "options_furigana": [
+            "{時々|ときどき}{遅|おく}れます。",
+            "{今日|きょう}だけ{遅|おく}れました。",
+            "{一度|いちど}も{遅|おく}れません。",
+            "{毎回|まいかい}{遅|おく}れます。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "いつも = lần nào cũng (毎回).",
+          "skill_tag": "paraphrase"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "この道は「あぶない」です。",
+          "prompt_furigana": "この{道|みち}は「あぶない」です。",
+          "options": [
+            "けがをするかもしれません。",
+            "とても長いです。",
+            "人が多いです。",
+            "暗くありません。"
+          ],
+          "options_furigana": [
+            "けがをするかもしれません。",
+            "とても{長|なが}いです。",
+            "{人|ひと}が{多|おお}いです。",
+            "{暗|くら}くありません。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "危ない = có thể bị thương.",
+          "skill_tag": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-bank-v-yoho",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_yoho",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "用法 – N4 Kho luyện",
+      "topic": "Cách dùng từ",
+      "context": "Chọn câu dùng từ ở đầu bài đúng và tự nhiên nhất.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "決める",
+          "prompt_furigana": "{決|き}める",
+          "options": [
+            "電気を決めました。",
+            "顔を決めてください。",
+            "旅行の日を決めました。",
+            "天気が決めました。"
+          ],
+          "options_furigana": [
+            "{電気|でんき}を{決|き}めました。",
+            "{顔|かお}を{決|き}めてください。",
+            "{旅行|りょこう}の{日|ひ}を{決|き}めました。",
+            "{天気|てんき}が{決|き}めました。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "決める = quyết định (ngày, kế hoạch).",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "だんだん",
+          "options": [
+            "だんだん起きてください。",
+            "だんだん宿題を出しました。",
+            "だんだん食べました。",
+            "春になって、だんだん暖かくなりました。"
+          ],
+          "options_furigana": [
+            "だんだん{起|お}きてください。",
+            "だんだん{宿題|しゅくだい}を{出|だ}しました。",
+            "だんだん{食|た}べました。",
+            "{春|はる}になって、だんだん{暖|あたた}かくなりました。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "だんだん = dần dần, đi với sự thay đổi trạng thái.",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "届く",
+          "prompt_furigana": "{届|とど}く",
+          "options": [
+            "電車が駅に届きました。",
+            "風邪が届いています。",
+            "山に友達が届きます。",
+            "注文した本が届きました。"
+          ],
+          "options_furigana": [
+            "{電車|でんしゃ}が{駅|えき}に{届|とど}きました。",
+            "{風邪|かぜ}が{届|とど}いています。",
+            "{山|やま}に{友達|ともだち}が{届|とど}きます。",
+            "{注文|ちゅうもん}した{本|ほん}が{届|とど}きました。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "届く = (đồ, thư) được chuyển tới nơi.",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "さびしい",
+          "options": [
+            "このカレーはさびしいです。",
+            "家族が旅行に行って、一人でさびしいです。",
+            "さびしい電車にのりました。",
+            "さびしく走ります。"
+          ],
+          "options_furigana": [
+            "このカレーはさびしいです。",
+            "{家族|かぞく}が{旅行|りょこう}に{行|い}って、{一人|ひとり}でさびしいです。",
+            "さびしい{電車|でんしゃ}にのりました。",
+            "さびしく{走|はし}ります。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "さびしい = cô đơn, buồn vì thiếu người.",
+          "skill_tag": "collocation"
+        }
+      ]
+    }
+  ]
+}

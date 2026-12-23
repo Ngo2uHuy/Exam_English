@@ -240,7 +240,7 @@ async fn review_error(
     tx.execute("UPDATE error_log SET stage=?1,due_at=?2,resolved=?3,last_response=?4,wrong_count=wrong_count+?5,updated_at=datetime('now') WHERE user_id=?6 AND item_id=?7 AND question_id=?8",params![next,due,next>=3,i.response,!correct,u,i.item_id,i.question_id])?;
     tx.commit()?;
     Ok(Json(
-        json!({"correct":correct,"answer":q.answer_display(),"explanation_vi":q.explanation_vi,"evidence":q.evidence,"stage":next,"due_at":due,"resolved":next>=3}),
+        json!({"correct":correct,"answer":q.answer_display(),"explanation_vi":q.explanation_vi,"evidence":q.evidence,"stage":next,"due_at":due,"resolved":next>=3,"star_order":q.star_order}),
     ))
 }
 
@@ -326,38 +326,6 @@ fn zh_dictation(lib: &content::Library, line: &content::AudioLine, typed: &str) 
         "expected":line.text,"pinyin":line.pinyin,"chars":expected.chars().count(),"traditional_typed":traditional,
         "note_vi":"So khớp theo ký tự; bỏ qua dấu câu, khoảng trắng và phồn/giản. Nhãn homophone/tone_only chỉ gợi ý lỗi chữ cùng âm, không đo phát âm."})
 }
-/// Japanese dictation (J0 baseline): character LCS after width folding, with punctuation and
-/// spacing ignored and katakana compared as hiragana. Kana typed for kanji still counts as
-/// wrong until the reading-aware grader (JAPANESE_PLAN.md §3.3) lands.
-fn ja_dictation(line: &content::AudioLine, typed: &str) -> Value {
-    use crate::cjk::text::{Align, accuracy, align, fold_fullwidth};
-    let norm = |s: &str| -> String {
-        crate::ja::kana::to_hiragana(&fold_fullwidth(s))
-            .chars()
-            .filter(|c| c.is_alphanumeric())
-            .flat_map(char::to_lowercase)
-            .collect()
-    };
-    let expected = norm(&line.text);
-    let steps = align(&expected, &norm(typed));
-    let rows: Vec<Value> = steps
-        .iter()
-        .map(|a| match *a {
-            Align::Same(c) => json!({"expected":c,"actual":c,"category":"ok"}),
-            Align::Sub(e, g) => json!({"expected":e,"actual":g,"category":"substitution"}),
-            Align::Missing(c) => json!({"expected":c,"actual":"","category":"missing"}),
-            Align::Extra(c) => json!({"expected":"","actual":c,"category":"extra"}),
-        })
-        .collect();
-    let same = steps.iter().filter(|a| matches!(a, Align::Same(_))).count();
-    let want = steps
-        .iter()
-        .filter(|a| !matches!(a, Align::Extra(_)))
-        .count();
-    json!({"lang":"ja","accuracy":accuracy(same, want, steps.len()),"diff":rows,"expected":line.text,
-        "furigana":line.furigana,"chars":expected.chars().count(),
-        "note_vi":"So khớp theo ký tự; bỏ qua dấu câu, khoảng trắng; katakana so như hiragana."})
-}
 #[derive(Deserialize)]
 struct DictationInput {
     item_id: String,
@@ -383,11 +351,11 @@ async fn dictation(
     let result = if item.exam.lang() == "zh" {
         zh_dictation(&s.library, line, &i.text)
     } else if item.exam == Exam::Jlpt {
-        ja_dictation(line, &i.text)
+        crate::ja::dictation::grade(&line.text, line.furigana.as_deref(), &i.text)
     } else {
         word_diff(&line.text, &i.text)
     };
-    c.execute("INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json) VALUES(?1,?2,?3,?4,?5)",params![u,i.item_id,i.line_index as i64,i.text,result.to_string()])?;
+    c.execute("INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json,lang) VALUES(?1,?2,?3,?4,?5,?6)",params![u,i.item_id,i.line_index as i64,i.text,result.to_string(),item.exam.lang()])?;
     Ok(Json(result))
 }
 #[derive(Deserialize)]
@@ -654,9 +622,10 @@ async fn dashboard(
             p["speaking"].as_f64()?,
         ]))
     });
-    let mut st = c.prepare("SELECT json_extract(j.value,'$.category'),COUNT(*) FROM dictation_logs d,json_each(d.result_json,'$.diff') j WHERE d.user_id=?1 AND json_extract(j.value,'$.category')<>'correct' GROUP BY json_extract(j.value,'$.category') ORDER BY COUNT(*) DESC")?;
+    let mut st = c.prepare("SELECT json_extract(j.value,'$.category'),COUNT(*) FROM dictation_logs d,json_each(d.result_json,'$.diff') j WHERE d.user_id=?1 AND d.lang=?2 AND json_extract(j.value,'$.category')<>'correct' GROUP BY json_extract(j.value,'$.category') ORDER BY COUNT(*) DESC")?;
+    let lang = current_exam.map_or("en", Exam::lang);
     let dictation_errors = st
-        .query_map([u], |r| {
+        .query_map(params![u, lang], |r| {
             Ok(json!({"category":r.get::<_,String>(0)?,"count":r.get::<_,i64>(1)?}))
         })?
         .collect::<Result<Vec<_>, _>>()?;
@@ -670,15 +639,20 @@ async fn dashboard(
         .collect::<Result<Vec<_>, _>>()?;
     let mut st = c.prepare("SELECT item_id,mode,seconds,words,finished_at FROM study_sessions WHERE user_id=?1 AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 20")?;
     let study = st.query_map([u],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"mode":r.get::<_,String>(1)?,"seconds":r.get::<_,i64>(2)?,"words":r.get::<_,i64>(3)?,"finished_at":r.get::<_,String>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
-    let courses = c.query_row(
-        "SELECT COUNT(*),COALESCE(SUM(due_at<=?2),0) FROM course_cards WHERE user_id=?1 AND lang=?3",
-        params![
-            u,
-            chrono::Utc::now().timestamp(),
-            current_exam.map_or("en", Exam::lang)
-        ],
-        |r| Ok(json!({"learned":r.get::<_,i64>(0)?,"due":r.get::<_,i64>(1)?})),
-    )?;
+    // Leeches sit outside review rotation, so they are not "due" (as in /api/courses).
+    let leeches = crate::srs::leech_ids(&c, u, lang)?;
+    let mut st =
+        c.prepare("SELECT word_id,due_at FROM course_cards WHERE user_id=?1 AND lang=?2")?;
+    let (mut learned, mut due) = (0, 0);
+    let now = chrono::Utc::now().timestamp();
+    for row in st.query_map(params![u, lang], |r| {
+        Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?))
+    })? {
+        let (word, due_at) = row?;
+        learned += 1;
+        due += i64::from(due_at <= now && !leeches.contains(&word));
+    }
+    let courses = json!({"learned":learned,"due":due});
     Ok(Json(
         json!({"profile":profile,"overall_estimate":overall,"estimate_scales":{"listening":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","reading":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","writing":"0–9 text proxy; không phải TOEIC0–200 hoặc band giám khảo","speaking":"0–9 text proxy; thiếu đo phát âm, không phải band Speaking đầy đủ"},"overall_note_vi":"IELTS overall tham khảo kết hợp L/R và hai text proxy W/S; chưa đo phát âm, không thay thế chấm thi.","estimated":true,"streak":streak,"activity":activity,"weak_tags":weak,"srs_due":srs,"errors_due":errors,"plan":plan,"reflections":reflections,"error_profile":error_profile,"dictation_errors":dictation_errors,"study":study,"courses":courses}),
     ))

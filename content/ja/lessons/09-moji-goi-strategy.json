@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-ja-moji-goi-strategy",
+      "exam": "jlpt",
+      "skill": "general",
+      "section": null,
+      "title": "Chiến lược phần Chữ và Từ vựng (文字・語彙)",
+      "level_min": 1,
+      "order": 9,
+      "body_md": "## Các dạng câu\n- **漢字読み**: chọn cách đọc của kanji gạch chân. Dựa vào từ, không đoán theo kanji lẻ.\n- **表記**: chọn kanji đúng của từ hiragana. Loại những chữ không hợp nghĩa.\n- **文脈規定**: chọn từ hợp ngữ cảnh. Đọc cả câu, dịch ngầm, rồi so với từng đáp án.\n- **言い換え**: chọn câu có nghĩa gần nhất với câu cho. Tìm từ đồng nghĩa.\n\n## Chiến lược chung\n1. **Đọc cả câu** trước khi nhìn đáp án.\n2. Với 漢字読み, chú ý các cặp đọc dễ sai: trường âm, っ, âm đục (ví dụ しゅくだい, がっこう, いっぷん).\n3. Loại trừ đáp án vô lý về nghĩa trước, sau đó chọn đáp án đúng.\n4. Gặp từ không biết, đoán nghĩa theo Hán Việt nhưng nhớ kiểm tra bằng ngữ cảnh (có bẫy).\n5. Giữ nhịp: mỗi câu không quá một phút.\n\n## Cách luyện\n- Học từ kèm kanji và câu ví dụ, không chỉ học nghĩa.\n- Tự làm thẻ cho các từ đồng nghĩa để luyện 言い換え.\n- Ôn lỗi sai theo nhóm: đọc sai, viết sai, chọn nhầm ngữ cảnh."
+    }
+  ]
+}

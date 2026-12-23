@@ -3,13 +3,24 @@
 //! J0A: kana, ruby, kanji, text (char count), validate + `/api/ja/levels`. Later waves add
 //! reading, conjugate, vocab_api, kana_drill, lookup, blueprint and grade next to them.
 
+pub mod blueprint;
+pub mod conjugate;
+pub mod dictation;
 pub mod kana;
+pub mod kana_drill;
 pub mod kanji;
+pub mod lookup;
+pub mod reading;
 pub mod ruby;
 pub mod text;
 pub mod validate;
+pub mod vocab_api;
 
-use axum::{Json, Router, extract::State, routing::get};
+use axum::{
+    Json, Router,
+    extract::State,
+    routing::{get, post},
+};
 use serde_json::{Map, Value, json};
 
 use crate::api::{ApiError, AppState};
@@ -22,7 +33,13 @@ pub fn rank(n: u8) -> u8 {
 }
 
 pub fn routes() -> Router<AppState> {
-    Router::new().route("/api/ja/levels", get(levels))
+    Router::new()
+        .route("/api/ja/levels", get(levels))
+        .route("/api/ja/words", get(vocab_api::words))
+        .route("/api/ja/lookup", get(lookup::lookup))
+        .route("/api/ja/kanji/{ch}", get(kanji::kanji))
+        .route("/api/ja/kana", get(kana_drill::drill))
+        .route("/api/ja/kana/answer", post(kana_drill::answer))
 }
 
 /// `{kanji:{"食":5,…}}` for the "only above my level" furigana mode.

@@ -1,0 +1,32 @@
+{
+  "to_kana": [
+    ["shinbun", ["しんぶん"]],
+    ["sinbun", ["しんぶん"]],
+    ["tsukue", ["つくえ"]],
+    ["tukue", ["つくえ"]],
+    ["fuji", ["ふじ"]],
+    ["huzi", ["ふじ"]],
+    ["konnichiwa", ["こんにちわ"]],
+    ["kan'i", ["かんい"]],
+    ["kanni", ["かんに"]],
+    ["gakkou", ["がっこう"]],
+    ["matcha", ["まっちゃ"]],
+    ["kyou", ["きょう"]],
+    ["zyosei", ["じょせい"]],
+    ["hanadi", ["はなぢ"]],
+    ["kodu", ["こづ"]],
+    ["kōhī", ["こおひい", "こうひい"]],
+    ["tōkyō", ["とおきょお", "とおきょう", "とうきょお", "とうきょう"]],
+    ["chi-zu", ["ちーず"]],
+    ["wo", ["を"]],
+    ["xtu", ["っ"]]
+  ],
+  "from_kana": [
+    ["しんぶん", {"hepburn": "shinbun", "kunrei": "sinbun", "wapuro": "shinbun"}],
+    ["ちぢむ", {"hepburn": "chijimu", "kunrei": "tizimu", "wapuro": "chidimu"}],
+    ["つづく", {"hepburn": "tsuzuku", "kunrei": "tuzuku", "wapuro": "tsuduku"}],
+    ["まっちゃ", {"hepburn": "matcha", "kunrei": "mattya", "wapuro": "matcha"}],
+    ["きんえん", {"hepburn": "kin'en", "kunrei": "kin'en", "wapuro": "kinnen"}],
+    ["コーヒー", {"hepburn": "koohii", "kunrei": "koohii", "wapuro": "koohii"}]
+  ]
+}

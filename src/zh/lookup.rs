@@ -36,7 +36,11 @@ struct Dict<'a> {
 
 fn lexicon(lib: &crate::content::Library) -> Dict<'_> {
     let mut by_text: HashMap<&str, Vec<&CourseWord>> = HashMap::new();
-    for w in lib.course_words.iter().filter(|w| w.zh.is_some()) {
+    for w in lib
+        .course_words
+        .iter()
+        .filter(|w| w.zh.is_some() && !w.is_handwriting())
+    {
         by_text.entry(w.term.as_str()).or_default().push(w);
         if let Some(t) = w.zh.as_ref().and_then(|z| z.trad.as_deref()) {
             by_text.entry(t).or_default().push(w);

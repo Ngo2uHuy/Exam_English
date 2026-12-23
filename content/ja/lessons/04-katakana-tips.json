@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-ja-katakana-tips",
+      "exam": "jlpt",
+      "skill": "general",
+      "section": null,
+      "title": "Katakana: chữ nhầm lẫn và âm mở rộng",
+      "level_min": 1,
+      "order": 4,
+      "body_md": "## Dùng khi nào\nTừ mượn (コーヒー, テレビ), tên nước ngoài, tên động vật, thực vật hay từ nhấn mạnh. Đây là phần dễ bỏ quên vì ít đọc, nhưng JLPT vẫn hỏi.\n\n## Cặp dễ nhầm\n- **シ (shi) và ツ (tsu)**: nét của シ chạy ngang, nét của ツ chạy dọc xuống.\n- **ソ (so) và ン (n)**: ソ có nét ngắn xiên trái, ン nét dài hơn và nằm gần hơn.\n- **ク (ku) và ワ (wa)**, **ウ (u) và ワ (wa)**: nhìn kỹ nét đầu.\n- **ノ, メ, ヌ** và **ナ, メ** cũng hay nhầm.\n\n## Âm mở rộng thường gặp\nCác âm để ghi từ nước ngoài: ティ (ti), ディ (di), ファ (fa), フィ (fi), フェ (fe), フォ (fo), ウィ (wi), ヴ (vu). Ví dụ: パーティー (bữa tiệc), ファイル (tệp), ヴァイオリン (vi-ô-lông).\n\n## Quy tắc trường âm trong katakana\nLuôn dùng **ー** để kéo dài: ケーキ (bánh), スーパー (siêu thị). Đừng viết thêm う hay い như trong hiragana.\n\n## Cách nhớ\nKatakana nhiều khi là một phần của kanji: カ (từ 力), タ (từ 夕), ミ (từ 三). Biết gốc kanji giúp nhớ hình.\n\n## Luyện\nĐọc to danh sách từ mượn (パン, ホテル, レストラン, バス) và đoán nghĩa theo tiếng Anh, vì nhiều từ mượn gần với âm gốc."
+    }
+  ]
+}

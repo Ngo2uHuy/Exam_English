@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-ja-jlpt-structure",
+      "exam": "jlpt",
+      "skill": "general",
+      "section": null,
+      "title": "Cấu trúc kỳ thi JLPT N5 và N4",
+      "level_min": 1,
+      "order": 8,
+      "body_md": "## Tổng quan\nJLPT thi một ngày, gồm ba phần cho N5 và N4. Thông tin dưới đây tóm tắt để lên kế hoạch ôn, hãy kiểm tra lại thông báo mới nhất của ban tổ chức khi đăng ký thi.\n\n## Các phần thi\n1. **文字・語彙** (chữ và từ vựng): đọc kanji, viết kanji, chọn từ theo ngữ cảnh, đổi cách nói.\n2. **文法・読解** (ngữ pháp và đọc hiểu): chọn dạng ngữ pháp đúng, sắp xếp câu (có dấu ★), đọc đoạn ngắn, tìm thông tin.\n3. **聴解** (nghe hiểu): hiểu nhiệm vụ, hiểu điểm chính, nói biểu đạt, hồi đáp nhanh.\n\n## Cách tính điểm\nTổng điểm 180, chia thành hai khối: **言語知識・読解** (0 đến 120) và **聴解** (0 đến 60). Cần đạt điểm tổng tối thiểu **và** điểm sàn ở từng khối (khoảng 38 và 19 theo thang này), nếu một khối thấp hơn điểm sàn thì vẫn trượt dù tổng đủ.\n\n## Lập kế hoạch\n- Nghe nặng gần ngang đọc, vì điểm liệt ở nghe không thể bù bằng điểm cao ở phần khác.\n- Luyện cả ba phần mỗi tuần, không chỉ ngữ pháp và từ vựng.\n- Làm đề mẫu bấm giờ để làm quen áp lực thời gian.\n\n## Việc nên làm\n1. Xác định cấp mục tiêu (N5 hay N4) và ngày thi.\n2. Phân bổ thời gian gần với tỷ lệ trong ứng dụng: từ và kanji, ngữ pháp, đọc, nghe, kana.\n3. Theo dõi điểm yếu theo từng mondai ở trang báo cáo."
+    }
+  ]
+}

@@ -9,6 +9,7 @@ mod db;
 mod grammar;
 mod ja;
 mod learning;
+mod method;
 mod production;
 mod reading;
 #[cfg(test)]
@@ -17,6 +18,7 @@ mod reports;
 mod roadmap;
 mod scoring;
 mod speech;
+mod srs;
 mod tests_api;
 mod timer;
 mod topics;
@@ -96,6 +98,7 @@ async fn run() -> anyhow::Result<()> {
         let zh_words: Vec<_> = library
             .course_words
             .iter()
+            .filter(|w| !w.is_handwriting())
             .filter_map(|w| w.zh.as_ref())
             .collect();
         println!(
@@ -112,7 +115,7 @@ async fn run() -> anyhow::Result<()> {
         let (ja_kanji_cards, ja_words): (Vec<&courses::JaWord>, Vec<&courses::JaWord>) =
             ja_blocks.into_iter().partition(|j| j.is_kanji());
         println!(
-            "Tiếng Nhật: {} từ JLPT ({} draft chưa rà soát); {} thẻ kanji; {} chữ trong bảng kanji ({} draft, thiếu {} chữ dùng trong từ N5–N3); {} item JLPT",
+            "Tiếng Nhật: {} từ JLPT ({} draft chưa rà soát); {} thẻ kanji; {} chữ trong bảng kanji ({} draft, thiếu {} chữ dùng trong từ N5–N3); {} item JLPT ({} draft chưa rà soát)",
             ja_words.len(),
             ja_words
                 .iter()
@@ -130,6 +133,11 @@ async fn run() -> anyhow::Result<()> {
                 .items
                 .iter()
                 .filter(|i| i.exam == content::Exam::Jlpt)
+                .count(),
+            library
+                .items
+                .iter()
+                .filter(|i| i.exam == content::Exam::Jlpt && i.status.as_deref() == Some("draft"))
                 .count()
         );
         for (section, count, questions) in library.stats() {

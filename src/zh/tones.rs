@@ -98,6 +98,73 @@ fn stats(c: &rusqlite::Connection, user: i64) -> Result<Value, ApiError> {
     )
 }
 
+/// (attempts, correct) of the last `window` answers in one mode.
+fn recent(
+    c: &rusqlite::Connection,
+    user: i64,
+    mode: &str,
+    window: u32,
+) -> rusqlite::Result<(i64, i64)> {
+    c.query_row(
+        "SELECT COUNT(*),COALESCE(SUM(correct),0) FROM (SELECT correct FROM zh_tone_log WHERE user_id=?1 AND mode=?2 ORDER BY id DESC LIMIT ?3)",
+        params![user, mode, window],
+        |r| Ok((r.get(0)?, r.get(1)?)),
+    )
+}
+
+/// Tone gate (CHINESE_PLAN.md §10.1 #1): recent listening and typed tones both above threshold.
+pub(crate) fn gate_passed(c: &rusqlite::Connection, user: i64) -> rusqlite::Result<bool> {
+    let g = &crate::method::TONE_GATE;
+    Ok(crate::method::gate_passed(
+        g,
+        recent(c, user, "listen", g.window)?,
+        recent(c, user, "type", g.window)?,
+    ))
+}
+
+/// Gate progress shown by the roadmap and the drill: accuracies (0–1, null without attempts)
+/// over the same window as `gate_passed`.
+pub(crate) fn gate_progress(c: &rusqlite::Connection, user: i64) -> rusqlite::Result<Value> {
+    let g = &crate::method::TONE_GATE;
+    let (la, lc) = recent(c, user, "listen", g.window)?;
+    let (ta, tc) = recent(c, user, "type", g.window)?;
+    let acc = |n: i64, ok: i64| (n > 0).then(|| ok as f64 / n as f64);
+    Ok(json!({
+        "kind":"tone",
+        "passed":crate::method::gate_passed(g,(la,lc),(ta,tc)),
+        "window":g.window,
+        "metrics":{"listen_acc":acc(la,lc),"typing_acc":acc(ta,tc),"listen_attempts":la,"typing_attempts":ta},
+        "thresholds":{"listen_acc":f64::from(g.main_pct)/100.0,"typing_acc":f64::from(g.second_pct)/100.0,"listen_min":g.main_min,"typing_min":g.second_min},
+    }))
+}
+
+/// Answers per tone pair counted for drill weights; older mistakes stop counting.
+const RECENT_PER_COMBO: i64 = 50;
+/// Attempts during which pairs with tone 1 or 4 weigh double: the hard tones for Vietnamese
+/// learners [NC] Pelzl 2022.
+const EARLY_ATTEMPTS: i64 = 100;
+
+/// Drill weight of a tone pair from its last 50 answers: wrong answers and unseen pairs first.
+pub(crate) fn combo_weight(combo: &str, recent: Option<(i64, i64)>, total: i64) -> u32 {
+    let (a, ok) = recent.unwrap_or((0, 0));
+    let mut w = 1 + 3 * (a - ok).max(0) as u32 + if a == 0 { 4 } else { 0 };
+    if total < EARLY_ATTEMPTS && combo.contains(['1', '4']) {
+        w *= 2;
+    }
+    w
+}
+
+fn recent_by_combo(
+    c: &rusqlite::Connection,
+    user: i64,
+) -> rusqlite::Result<HashMap<String, (i64, i64)>> {
+    let mut st = c.prepare("SELECT expected,COUNT(*),COALESCE(SUM(correct),0) FROM (SELECT expected,correct,ROW_NUMBER() OVER (PARTITION BY expected ORDER BY id DESC) rn FROM zh_tone_log WHERE user_id=?1) WHERE rn<=?2 GROUP BY expected")?;
+    st.query_map(params![user, RECENT_PER_COMBO], |r| {
+        Ok((r.get(0)?, (r.get(1)?, r.get(2)?)))
+    })?
+    .collect()
+}
+
 fn word_json(w: &CourseWord) -> Value {
     let z = w.zh.as_ref();
     json!({"word_id":w.id,"term":w.term,"pinyin":z.map(|z|&z.pinyin),"hanviet":z.and_then(|z|z.hanviet.as_ref()),"meaning_vi":w.meaning_vi})
@@ -129,20 +196,13 @@ pub async fn drill(
     if q.combo.as_ref().is_some_and(|k| !combos.contains(k)) {
         return Err(ApiError::bad_request("combo phải gồm 2 thanh, vd 43"));
     }
-    let stats = stats(&s.db.conn(), u)?;
-    let cands = candidates(&s.library);
-    let weight = |k: &str| -> u32 {
-        stats["combos"]
-            .as_array()
-            .and_then(|a| a.iter().find(|c| c["combo"] == k))
-            .map_or(1, |c| {
-                let (a, ok) = (
-                    c["attempts"].as_i64().unwrap_or(0),
-                    c["correct"].as_i64().unwrap_or(0),
-                );
-                1 + 3 * (a - ok) as u32 + if a == 0 { 4 } else { 0 }
-            })
+    let (stats, recent) = {
+        let c = s.db.conn();
+        (stats(&c, u)?, recent_by_combo(&c, u)?)
     };
+    let total_attempts = stats["total"].as_i64().unwrap_or(0);
+    let cands = candidates(&s.library);
+    let weight = |k: &str| -> u32 { combo_weight(k, recent.get(k).copied(), total_attempts) };
     let mut rng = rand::rng();
     let pool: Vec<&str> = combos
         .iter()
@@ -206,7 +266,11 @@ pub async fn drill(
         Vec::new()
     });
     out["pair"] = pair.unwrap_or(Value::Null);
+    // Many voices help tone categories generalise (HVPT); the frontend speaks with this one.
+    let voices = &crate::speech::ZH_VOICES;
+    out["voice"] = json!(voices[usize::try_from(total_attempts).unwrap_or(0) % voices.len()]);
     out["stats"] = stats;
+    out["gate"] = gate_progress(&s.db.conn(), u)?;
     Ok(Json(out))
 }
 
@@ -314,6 +378,16 @@ mod tests {
         assert_eq!(f("aihao"), "wrong_tone");
         assert_eq!(f("ài háo"), "wrong_tone");
         assert_eq!(f("ài hǎn"), "wrong");
+    }
+
+    #[test]
+    fn recent_errors_weigh_and_early_t1_t4_pairs_double() {
+        // A pair missed often long ago but right in its last 50 answers is back to base.
+        assert_eq!(combo_weight("32", Some((50, 50)), 500), 1);
+        assert_eq!(combo_weight("32", Some((50, 45)), 500), 16);
+        assert_eq!(combo_weight("32", None, 500), 5);
+        assert_eq!(combo_weight("41", Some((10, 10)), 50), 2);
+        assert_eq!(combo_weight("32", Some((10, 10)), 50), 1);
     }
 
     #[test]

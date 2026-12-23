@@ -70,7 +70,8 @@ pub fn item(it: &Item, warnings: &mut Vec<String>) -> Vec<String> {
     }
     match it.status.as_deref() {
         Some("reviewed") => {}
-        Some("draft") => warnings.push(format!("{id}: status draft (chưa rà soát)")),
+        // Counted by `validate` like draft words, not one warning per item.
+        Some("draft") => {}
         _ => e.push("status phải là draft/reviewed".into()),
     }
     if it.section.starts_with("r_") && it.passages.is_empty() {
@@ -360,6 +361,57 @@ pub fn kanji(lib: &Library, errors: &mut Vec<String>) {
     }
 }
 
+/// Grammar rules for `lang:"ja"` topics and their exercises: JLPT level on the topic, ruby syntax in
+/// `rule_vi`, and kana-only answers/pieces (the typed answer is compared after kana folding, so
+/// kanji in an answer key would make every kana answer wrong).
+pub fn grammar(lib: &Library, errors: &mut Vec<String>) {
+    let mut ja_topics: HashSet<&str> = HashSet::new();
+    for t in &lib.grammar_topics {
+        if t.lang != "ja" {
+            if t.jlpt.is_some() {
+                errors.push(format!("{}: jlpt chỉ dùng cho chủ điểm tiếng Nhật", t.id));
+            }
+            continue;
+        }
+        ja_topics.insert(t.id.as_str());
+        if !t.jlpt.is_some_and(|n| (1..=5).contains(&n)) {
+            errors.push(format!("{}: chủ điểm ja cần jlpt 1..5", t.id));
+        }
+        if let Err(why) = ruby::parse(&t.rule_vi) {
+            errors.push(format!("{}: rule_vi furigana {why}", t.id));
+        }
+    }
+    let kana_only = |s: &str| {
+        let core: String = s
+            .chars()
+            .filter(|c| !c.is_whitespace() && !"。、？！ー〜".contains(*c))
+            .collect();
+        !core.is_empty() && kana::all_kana(&core)
+    };
+    for e in lib
+        .grammar_exercises
+        .iter()
+        .filter(|e| ja_topics.contains(e.topic_id.as_str()))
+    {
+        // choose answers are picked from the choices, not typed, so they may be prose.
+        let bad_answer = e.kind != "choose" && e.answers.iter().any(|a| !kana_only(a));
+        let bad_tokens = e.kind == "build" && e.tokens.iter().any(|t| !kana_only(t));
+        if bad_answer || bad_tokens {
+            errors.push(format!(
+                "{}: bài ja phải có đáp án/mảnh ghép chỉ gồm kana",
+                e.id
+            ));
+        }
+        if e.kind != "choose" && !e.choices.is_empty() || e.kind != "build" && !e.tokens.is_empty()
+        {
+            errors.push(format!(
+                "{}: choices/tokens không khớp kind {}",
+                e.id, e.kind
+            ));
+        }
+    }
+}
+
 /// Kanji used in N5–N3 words but absent from the table. The table follows the per-level kanji
 /// lists while words of a level freely use higher-level kanji, so this is a count `validate`
 /// prints, not a warning.
@@ -397,6 +449,28 @@ mod tests {
         kumitate(&q("あの ＿＿ ＿★＿ ＿＿ です。", "2413", "1"), &mut e);
         kumitate(&q("あの ＿＿ ＿＿ ＿★＿ ＿＿ です。", "2213", "1"), &mut e);
         assert_eq!(e.len(), 3);
+    }
+
+    #[test]
+    fn grammar_checks_level_ruby_and_kana_answers() {
+        let mut lib = Library::default();
+        lib.grammar_topics = serde_json::from_value(serde_json::json!([
+            {"id":"ja-n5-a","name_vi":"a","rule_vi":"{私|わたし}は","level":1,"order":1,"lang":"ja","jlpt":5},
+            {"id":"ja-n5-b","name_vi":"b","rule_vi":"{私|わたし","level":1,"order":2,"lang":"ja"}
+        ]))
+        .unwrap();
+        let ex = |id: &str, topic: &str, answer: &str| {
+            serde_json::json!({"id":id,"topic_id":topic,"kind":"fix","prompt":"p","level":1,
+                "answers":[answer],"explanation_vi":"e","tip_vi":"t"})
+        };
+        lib.grammar_exercises = serde_json::from_value(serde_json::json!([
+            ex("ok", "ja-n5-a", "わたしは がくせいです。"),
+            ex("kanji", "ja-n5-a", "私はがくせいです")
+        ]))
+        .unwrap();
+        let mut e = Vec::new();
+        grammar(&lib, &mut e);
+        assert_eq!(e.len(), 3, "{e:?}");
     }
 
     #[test]

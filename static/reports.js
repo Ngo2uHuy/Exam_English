@@ -136,7 +136,7 @@ function rpMocks(data) {
   if (!list.length) return rpCard('Điểm thi thử & chẩn đoán',el('p','Chưa có bài thi thử hoặc chẩn đoán nào. Làm một bài chẩn đoán để biết điểm xuất phát.','empty'),button('Làm chẩn đoán đầu vào',() => navigate('tests'),true));
   const useScore = list.every(m => m.score != null);
   // HSK partial scores are on a 0-100 scale like accuracy.
-  const [lo,hi] = useScore ? ({toeic:[0,990],ielts:[0,9],hsk:[0,100]}[profile.exam] || [0,100]) : [0,100], value = m => useScore ? (profile.exam === 'hsk' && m.max > 100 ? Math.round(100 * m.score / m.max) : m.score) : m.accuracy, target = useScore && profile.exam !== 'hsk' ? data.prediction?.target ?? profile.target : null;
+  const [lo,hi] = useScore ? ({toeic:[0,990],ielts:[0,9],hsk:[0,100],jlpt:[0,180]}[profile.exam] || [0,100]) : [0,100], value = m => useScore ? (profile.exam === 'hsk' && m.max > 100 ? Math.round(100 * m.score / m.max) : m.score) : m.accuracy, target = useScore && !['hsk','jlpt'].includes(profile.exam) ? data.prediction?.target ?? profile.target : null;
   const left = 40, top = 14, plot = 140, count = Math.max(list.length,2), width = Math.max(420,left + count * 56), step = (width - left) / count, height = top + plot + 24;
   const yOf = v => top + plot - plot * (v - lo) / (hi - lo), xOf = i => left + step / 2 + i * step;
   const chart = rpSvg('svg',{viewBox:`0 0 ${width} ${height}`,class:'rp-svg lines',role:'img','aria-label':`Điểm ${list.length} bài thi thử/chẩn đoán theo thời gian${target != null ? `, mục tiêu ${target}` : ''}`});
@@ -174,7 +174,7 @@ function rpSkillTable(skills) {
 
 function rpWeakness(weak) {
   const box = rpCard('Điểm yếu cần luyện');
-  const none = !weak.question_types?.length && !weak.grammar?.length && !weak.words?.length && !weak.errors_due && !weak.actions?.length;
+  const none = !weak.leeches?.length && !weak.question_types?.length && !weak.grammar?.length && !weak.words?.length && !weak.errors_due && !weak.actions?.length;
   if (none) { box.append(el('p','Chưa phát hiện điểm yếu rõ ràng. Hãy làm thêm bài luyện để hệ thống nhận ra dạng câu bạn hay sai.','empty')); return box; }
   const group = (title, rows) => {
     if (!rows.length) return;
@@ -185,6 +185,7 @@ function rpWeakness(weak) {
   group('Gợi ý hành động',(weak.actions || []).map(a => [`${a.title_vi} — ${a.reason_vi}`,{page:a.page,params:a.params},'Bắt đầu']));
   group('Dạng câu hay sai',(weak.question_types || []).map(t => [`${t.section_vi} · ${tagLabel(t.skill_tag)}: đúng ${t.accuracy == null ? '—' : `${Math.round(t.accuracy)}%`} (sai ${t.wrong}/${t.questions} câu)`,t.action,'Luyện dạng này']));
   group('Lỗi ngữ pháp thường gặp',(weak.grammar || []).map(g => [`${g.label_vi}: ${g.count} lần`,g.action,'Ôn ngữ pháp']));
+  group('Thẻ hay quên cần học lại',(weak.leeches || []).map(l => [`${l.term} — ${l.meaning_vi || ''} (quên ${l.lapses} lần)`,{page:'srs',params:{}},'Mở thẻ ôn']));
   group('Từ hay quên',(weak.words || []).map(w => [`${w.word} — ${w.meaning_vi} (quên ${w.lapses} lần)`,w.action,'Ôn từ']));
   if (weak.errors_due) group('Sổ lỗi sai',[[`${weak.errors_due} câu sai đã đến hạn ôn lại`,{page:'errors',params:{}},'Mở sổ lỗi']]);
   return box;
@@ -207,7 +208,18 @@ function rpCoverage(cov) {
     const row = el('div',undefined,'rm-goal'), bar = el('progress',undefined,'goal-bar'); bar.max = Math.max(1,l.total); bar.value = l.learned; bar.setAttribute('aria-label',`${l.label_vi}: đã học ${l.learned}/${l.total}`);
     row.append(el('span',`${l.label_vi}${l.in_target ? '' : ' (ngoài mục tiêu)'}`),el('small',`học ${l.learned}/${l.total} · thuộc ${l.mastered}`,'muted'),bar); box.append(row);
   }
-  box.append(rpTable('Độ phủ từ theo cấp',['Cấp','Tổng (kho)','Đã học','Đã thuộc','Đại cương 2025'],cov.levels.map(l => [l.label_vi,l.total,`${l.learned} (${rpNum(l.learned_pct)}%)`,`${l.mastered} (${rpNum(l.mastered_pct)}%)`,l.syllabus_words])),el('small',cov.note_vi,'muted'));
+  // JLPT publishes no word list (syllabus_words null): drop that column instead of showing empty cells.
+  const syllabus = cov.levels.some(l => l.syllabus_words != null);
+  box.append(rpTable('Độ phủ từ theo cấp',['Cấp','Tổng (kho)','Đã học','Đã thuộc',...(syllabus ? ['Đại cương 2025'] : [])],cov.levels.map(l => [l.label_vi,l.total,`${l.learned} (${rpNum(l.learned_pct)}%)`,`${l.mastered} (${rpNum(l.mastered_pct)}%)`,...(syllabus ? [l.syllabus_words] : [])])),el('small',cov.note_vi,'muted'));
+  const k = cov.kanji;
+  if (k?.levels?.length) {
+    const kt = k.to_target; box.append(el('h3','Độ phủ kanji'));
+    box.append(el('p',`Đã học ${kt.learned}/${kt.total} kanji (${rpNum(kt.learned_pct)}%) · đã thuộc ${kt.mastered} (${rpNum(kt.mastered_pct)}%) · còn ${kt.missing} chữ chưa học.`));
+    for (const l of k.levels) {
+      const row = el('div',undefined,'rm-goal'), bar = el('progress',undefined,'goal-bar'); row.dataset.kanji = l.label_vi; bar.max = Math.max(1,l.total); bar.value = l.learned; bar.setAttribute('aria-label',`Kanji ${l.label_vi}: đã học ${l.learned}/${l.total}`);
+      row.append(el('span',`Kanji ${l.label_vi}${l.in_target ? '' : ' (ngoài mục tiêu)'}`),el('small',`học ${l.learned}/${l.total} · thuộc ${l.mastered}`,'muted'),bar); box.append(row);
+    }
+  }
   return box;
 }
 
@@ -252,10 +264,11 @@ async function rpOverview(body) {
   kpi('Ngày đạt mục tiêu',`${rpNum(t.goal_met_pct)}%`,`${t.goal_met_days}/${t.days} ngày · mục tiêu ${t.goal_minutes} phút/ngày`,rpDelta(prevPct == null ? null : t.goal_met_pct - prevPct,'điểm %'));
   kpi('Chuỗi ngày học',`${t.streak_current} ngày`,`Dài nhất ${t.streak_longest} ngày`);
   kpi('Độ chính xác Nghe/Đọc',cur.accuracy == null ? '—' : `${rpNum(cur.accuracy)}%`,`${cur.questions} câu trong ${cur.exercises} bài`,rpDelta(cmp.delta?.accuracy,'điểm %'));
-  const card = kpi('Điểm dự đoán',pred.value == null ? 'Chưa đủ dữ liệu' : rpNum(pred.value),pred.value == null ? pred.note_vi : `Mục tiêu ${rpNum(pred.target)}${pred.gap > 0 ? ` · còn thiếu ${rpNum(pred.gap)}` : ' · đã đạt'}`);
+  const jl = profile.exam === 'jlpt' && pred.scale != null, scaleOf = jl ? `/${pred.scale}` : '';
+  const card = kpi('Điểm dự đoán',pred.value == null ? 'Chưa đủ dữ liệu' : `${rpNum(pred.value)}${scaleOf}`,pred.value == null ? pred.note_vi : jl ? `Mục tiêu N${pred.jlpt_level || pred.target}${pred.passed == null ? '' : pred.passed ? ' · đủ điểm đạt (ước tính)' : pred.gap > 0 ? ` · còn thiếu ${rpNum(pred.gap)} điểm` : ' · chưa đạt điểm sàn'}` : `Mục tiêu ${rpNum(pred.target)}${pred.gap > 0 ? ` · còn thiếu ${rpNum(pred.gap)}` : ' · đã đạt'}`);
   card.append(el('span',`Độ tin cậy ${pred.confidence_vi?.toLowerCase() || ''} · ${typeof pred.samples === 'object' ? Object.values(pred.samples).reduce((sum,n) => sum + n,0) : pred.samples} mẫu`,`badge confidence ${pred.confidence || ''}`));
   if (pred.missing?.length) card.append(el('small',`Thiếu dữ liệu: ${pred.missing.map(s => RP_SKILLS[s] || s).join(', ')}`,'muted'));
-  if (pred.parts?.length) card.append(el('small',pred.parts.map(p => `${p.label_vi} ${rpNum(p.value)}/100`).join(' · '),'muted'));
+  if (pred.parts?.length) card.append(el('small',pred.parts.map(p => `${p.label_vi} ${rpNum(p.value)}/${p.max || 100}${p.below_min ? ' (dưới điểm sàn)' : ''}`).join(' · '),'muted'));
   out.push(kpis,el('p',pred.note_vi || '','muted'));
   if (data.vocab_coverage) out.push(rpCoverage(data.vocab_coverage));
   const langTime = rpLangTime(t.by_lang); if (langTime) out.push(langTime);

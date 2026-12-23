@@ -211,7 +211,7 @@
     ];
     // Shown only while studying Chinese; the vocabulary/tone handlers that use these keys arrive with their own waves.
     const ZH_HELP = [['Tiếng Trung', 'P', 'Bật / tắt pinyin'], ['Tiếng Trung', 'H', 'Bật / tắt Hán Việt'], ['Tiếng Trung', 'R', 'Nghe lại'], ['Tiếng Trung', 'A–F', 'Chọn đáp án câu ghép (câu hiện tại)'], ['Tiếng Trung', '1–5', 'Chọn thanh điệu khi luyện thanh']];
-    const JA_HELP = [['Tiếng Nhật', 'P', 'Đổi chế độ furigana (tất cả / chỉ chữ vượt cấp / tắt)'], ['Tiếng Nhật', 'R', 'Nghe lại']];
+    const JA_HELP = [['Tiếng Nhật', 'P', 'Đổi chế độ furigana (tất cả / chỉ chữ vượt cấp / tắt)'], ['Tiếng Nhật', 'H', 'Bật / tắt Hán Việt'], ['Tiếng Nhật', 'O', 'Bật / tắt romaji'], ['Tiếng Nhật', 'R', 'Nghe lại'], ['Tiếng Nhật', '1–4', 'Chọn đáp án hoặc chọn kana']];
     function register(list) { lists.add(list); return () => lists.delete(list); }
     function closeHelp() { if (dialog?.open) dialog.close(); }
     function openHelp() {

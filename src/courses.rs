@@ -7,7 +7,7 @@ use axum::{
     routing::{get, post},
 };
 use chrono::Utc;
-use fsrs::{FSRS, FSRS6_DEFAULT_PARAMETERS, MemoryState};
+use fsrs::MemoryState;
 use rand::{RngExt, seq::SliceRandom};
 use rusqlite::{OptionalExtension, params};
 use serde::{Deserialize, Serialize};
@@ -17,7 +17,15 @@ use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
     content::{Exam, LANGS, Library},
+    method::{self, Learner},
+    srs::Scheduling,
 };
+
+/// Ids of the generated handwriting deck (CHINESE_PLAN.md §10.3): one card per character of
+/// the HSK handwriting lists, self-rated after writing on paper.
+pub const HANDWRITING_PREFIX: &str = "zhw:";
+/// Course of the handwriting deck, opened by the roadmap's `handwriting` sessions.
+pub const HANDWRITING_COURSE: &str = "zh-handwriting";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -107,6 +115,12 @@ pub struct JaWord {
 impl JaWord {
     pub fn is_kanji(&self) -> bool {
         self.kind.as_deref() == Some("kanji")
+    }
+}
+impl CourseWord {
+    /// Handwriting card of the generated deck, not an HSK word.
+    pub fn is_handwriting(&self) -> bool {
+        self.id.starts_with(HANDWRITING_PREFIX)
     }
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -254,10 +268,20 @@ fn level(card: &Card) -> u8 {
     }
 }
 
-// Same FSRS-6 weights, 90% retention and 1m/10m learning, 10m relearning
+// Defaults: same FSRS-6 weights, 90% retention and 1m/10m learning, 10m relearning
 // as ts-fsrs 5.4.2 in the original app. Intervals are deterministic (no fuzz).
+#[cfg(test)]
 fn schedule(old: Option<&Card>, rating: u8, now: i64) -> Result<Card, ApiError> {
-    let fsrs = FSRS::new(&FSRS6_DEFAULT_PARAMETERS).map_err(ApiError::internal)?;
+    schedule_with(old, rating, now, &Scheduling::default())
+}
+/// `srs`: the learner's personal weights and exam-date retention (srs.rs).
+fn schedule_with(
+    old: Option<&Card>,
+    rating: u8,
+    now: i64,
+    srs: &Scheduling,
+) -> Result<Card, ApiError> {
+    let fsrs = srs.fsrs().map_err(ApiError::internal)?;
     let elapsed = old.map_or(0, |c| ((now - c.last_review).max(0) / 86400) as u32);
     let memory = old.map(|c| MemoryState {
         stability: c.stability,
@@ -265,7 +289,7 @@ fn schedule(old: Option<&Card>, rating: u8, now: i64) -> Result<Card, ApiError> 
         stability_fast: c.stability,
     });
     let states = fsrs
-        .next_states(memory, 0.9, elapsed)
+        .next_states(memory, srs.retention, elapsed)
         .map_err(ApiError::internal)?;
     let next = match rating {
         1 => states.again,
@@ -337,7 +361,7 @@ struct LangQuery {
 }
 /// Explicit `lang`, else the language of `exam` (offline caches are keyed by it), else the
 /// active profile's language. English when the learner has no profile yet.
-fn scope_lang(
+pub(crate) fn scope_lang(
     c: &rusqlite::Connection,
     u: i64,
     lang: Option<&str>,
@@ -360,16 +384,22 @@ async fn courses(
     CurrentUser(u): CurrentUser,
     Query(q): Query<LangQuery>,
 ) -> Result<Json<Value>, ApiError> {
-    let (lang, cards) = {
+    let (lang, cards, leeches) = {
         let c = s.db.conn();
         let lang = scope_lang(&c, u, q.lang.as_deref(), q.exam)?;
-        (lang, cards(&c, u, Some(lang))?)
+        (
+            lang,
+            cards(&c, u, Some(lang))?,
+            crate::srs::leech_ids(&c, u, lang)?,
+        )
     };
     let now = Utc::now().timestamp();
+    // Leeches wait for a reset (srs.rs), so they are not counted as due.
+    let due = |id: &String, c: &Card| c.due_at <= now && !leeches.contains(id);
     let rows:Vec<_>=s.library.courses.iter().filter(|c| c.lang == lang).map(|c| {
         let lessons:HashSet<_>=s.library.course_lessons.iter().filter(|l|l.course_id==c.id).map(|l|&l.id).collect();
         let words:Vec<_>=s.library.course_words.iter().filter(|w|lessons.contains(&w.lesson_id)).collect();
-        let mut row = json!({"course":c,"lessons":lessons.len(),"words":words.len(),"learned":words.iter().filter(|w|cards.contains_key(&w.id)).count(),"due":words.iter().filter(|w|cards.get(&w.id).is_some_and(|c|c.due_at<=now)).count()});
+        let mut row = json!({"course":c,"lessons":lessons.len(),"words":words.len(),"learned":words.iter().filter(|w|cards.contains_key(&w.id)).count(),"due":words.iter().filter(|w|cards.get(&w.id).is_some_and(|c|due(&w.id,c))).count()});
         // Japanese has word and kanji courses; en/zh rows keep their shape.
         if c.lang == "ja" {
             let kanji = words.iter().any(|w| w.ja.as_ref().is_some_and(JaWord::is_kanji));
@@ -378,7 +408,7 @@ async fn courses(
         row
     }).collect();
     Ok(Json(
-        json!({"lang":lang,"courses":rows,"learned":cards.len(),"due":cards.values().filter(|c|c.due_at<=now).count()}),
+        json!({"lang":lang,"courses":rows,"learned":cards.len(),"due":cards.iter().filter(|(id,c)|due(id,c)).count()}),
     ))
 }
 async fn course(
@@ -490,6 +520,9 @@ struct Session {
     completed: usize,
     turn: u32,
     question: Option<Question>,
+    /// Exam context for card kinds; sessions saved before it existed use the uniform ladder.
+    #[serde(default)]
+    learner: Learner,
 }
 #[derive(Serialize, Deserialize)]
 struct Question {
@@ -497,6 +530,47 @@ struct Question {
     kind: String,
     options: Vec<String>,
     shown_at: i64,
+    /// Card stability level when asked (furigana/pinyin display).
+    #[serde(default)]
+    level: u8,
+}
+/// Exam context of a learner for one language: the HSK/JLPT profile, the English profile that
+/// is active (else the latest one), the tone gate and the handwriting option.
+fn learner_for(c: &rusqlite::Connection, u: i64, lang: &str) -> Result<Learner, ApiError> {
+    let exam = match lang {
+        "zh" => Some(Exam::Hsk),
+        "ja" => Some(Exam::Jlpt),
+        _ => c
+            .query_row(
+                "SELECT exam FROM exam_profiles WHERE user_id=?1 AND exam IN ('toeic','ielts') ORDER BY exam=(SELECT active_exam FROM users WHERE id=?1) DESC,updated_at DESC LIMIT 1",
+                [u],
+                |r| r.get::<_, String>(0),
+            )
+            .optional()?
+            .and_then(|e| Exam::parse(&e)),
+    };
+    let Some(exam) = exam else {
+        return Ok(Learner::default());
+    };
+    let target: Option<f64> = c
+        .query_row(
+            "SELECT target FROM exam_profiles WHERE user_id=?1 AND exam=?2",
+            params![u, exam.as_str()],
+            |r| r.get(0),
+        )
+        .optional()?;
+    let level = match (exam, target) {
+        (Exam::Hsk, Some(t)) => crate::reports::hsk_level(t),
+        (Exam::Jlpt, Some(t)) => t.round().clamp(1.0, 5.0) as u8,
+        _ => 0,
+    };
+    let zh = exam == Exam::Hsk;
+    Ok(Learner {
+        exam: Some(exam),
+        level,
+        tone_gate: zh && crate::zh::tones::gate_passed(c, u)?,
+        handwriting: zh && crate::roadmap::handwriting_on(c, u, level)?,
+    })
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -530,6 +604,10 @@ async fn start(
         (None, None) => scope_lang(&c, u, input.lang.as_deref(), None)?,
     };
     let cards = cards(&c, u, Some(lang))?;
+    let leeches = crate::srs::leech_ids(&c, u, lang)?;
+    // Background re-training; this session keeps the parameters stored now.
+    crate::srs::retrain_if_due(&s.db, &c, u, lang)?;
+    let learner = learner_for(&c, u, lang)?;
     let now = Utc::now().timestamp();
     if input.lesson_id.is_some() && input.topic_id.is_some() {
         return Err(ApiError::bad_request(
@@ -573,6 +651,7 @@ async fn start(
             } else {
                 topic_words.as_ref().is_none_or(|ids| ids.contains(&w.id))
                     && cards.get(&w.id).is_some_and(|c| c.due_at <= now)
+                    && !leeches.contains(&w.id)
             }
         })
         .collect();
@@ -580,6 +659,16 @@ async fn start(
         words.sort_by_key(|w| cards[&w.id].due_at);
     }
     words.truncate(if input.mode == "learn" { 5 } else { 30 });
+    if input.mode == "learn" && lang == "ja" {
+        let today = crate::reports::unix_at(crate::reports::today());
+        let kanji = attach_kanji(
+            &s.library,
+            &words,
+            &cards,
+            kanji_learned_since(&c, u, today)?,
+        );
+        words.extend(kanji);
+    }
     if words.is_empty() {
         return Err(ApiError::bad_request(if input.mode == "learn" {
             "Đã học hết từ mới trong bài này"
@@ -599,6 +688,7 @@ async fn start(
         completed: 0,
         turn: 0,
         question: None,
+        learner,
     };
     make_question(&mut state, &s.library, &cards)?;
     c.execute(
@@ -606,9 +696,62 @@ async fn start(
         params![u, serde_json::to_string(&state)?, now],
     )?;
     let id = c.last_insert_rowid();
-    Ok(Json(
-        json!({"id":id,"mode":state.mode,"preview":words.iter().map(|w|word_view(w,cards.get(&w.id))).collect::<Vec<_>>()}),
-    ))
+    let preview: Vec<_> = words
+        .iter()
+        .map(|w| {
+            let card = cards.get(&w.id);
+            let mut v = word_view(w, card);
+            display_flags(&mut v, w, &learner, card.map_or(1, level));
+            v
+        })
+        .collect();
+    Ok(Json(json!({"id":id,"mode":state.mode,"preview":preview})))
+}
+/// Kanji learned since `since` (first review of a `jak:` card).
+fn kanji_learned_since(c: &rusqlite::Connection, u: i64, since: i64) -> Result<u32, ApiError> {
+    Ok(c.query_row(
+        "SELECT COUNT(*) FROM (SELECT MIN(reviewed_at) f FROM course_reviews WHERE user_id=?1 AND lang='ja' AND word_id LIKE 'jak:%' GROUP BY word_id) WHERE f>=?2",
+        params![u, since],
+        |r| r.get(0),
+    )?)
+}
+/// Kanji cards for the characters of words being learned that the learner has no card for
+/// yet: at most `KANJI_PER_ROUND` a round and `KANJI_CEILING` a day (JAPANESE_PLAN.md §10.1 #3).
+fn attach_kanji<'a>(
+    lib: &'a Library,
+    words: &[&'a CourseWord],
+    cards: &HashMap<String, Card>,
+    today: u32,
+) -> Vec<&'a CourseWord> {
+    let room = (method::KANJI_CEILING.saturating_sub(today) as usize).min(method::KANJI_PER_ROUND);
+    let mut out: Vec<&CourseWord> = Vec::new();
+    for ch in words
+        .iter()
+        .filter(|w| w.ja.as_ref().is_some_and(|j| !j.is_kanji()))
+        .flat_map(|w| w.term.chars())
+    {
+        if out.len() >= room {
+            break;
+        }
+        let Some(k) = lib.course_word(&format!("jak:{ch}")) else {
+            continue;
+        };
+        if !cards.contains_key(&k.id)
+            && !out.iter().any(|o| o.id == k.id)
+            && !words.iter().any(|w| w.id == k.id)
+        {
+            out.push(k);
+        }
+    }
+    out
+}
+/// Reading aids by method: furigana until stability 3 (ja), pinyin by HSK level (zh).
+fn display_flags(v: &mut Value, w: &CourseWord, l: &Learner, card_level: u8) {
+    if w.ja.is_some() {
+        v["show_furigana"] = json!(method::show_furigana(card_level));
+    } else if w.zh.is_some() {
+        v["show_pinyin"] = json!(method::show_pinyin(l.level, card_level));
+    }
 }
 fn make_question(
     state: &mut Session,
@@ -638,24 +781,50 @@ fn make_question(
     let lv = cards.get(id).map_or(1, level);
     let zh = w.zh.is_some();
     let ja = w.ja.as_ref();
-    // Japanese gets its own kinds so it never falls into the English typing branch; the
-    // reading/hyoki/cloze kinds come with the ja vocabulary wave.
-    let types: &[&str] = match (zh, ja, lv) {
-        (_, Some(j), _) if j.is_kanji() => &["kanji2vi"],
-        (_, Some(_), 1 | 2) => &["ja2vi", "listen"],
-        (_, Some(_), 3) => &["ja2vi", "listen", "vi2ja"],
-        (_, Some(_), _) => &["listen", "vi2ja"],
-        (false, None, 1 | 2) => &["en2vi", "listen"],
-        (false, None, 3) => &["en2vi", "listen", "vi2en"],
-        (false, None, _) => &["listen", "vi2en"],
-        (true, None, 1 | 2) => &["zh2vi", "listen"],
-        (true, None, 3) => &["zh2vi", "listen", "vi2zh", "pinyin"],
-        (true, None, _) => &["listen", "vi2zh", "pinyin", "cloze"],
-    };
+    // Japanese gets its own kinds so it never falls into the English typing branch. Weights
+    // follow the learner's exam (method.rs); kinds without content fall back below.
+    let kinds = method::card_kinds(
+        lib.course_word_lang(w),
+        &state.learner,
+        lv,
+        ja.is_some_and(JaWord::is_kanji),
+        w.is_handwriting(),
+    );
     let mut rng = rand::rng();
-    let mut kind = types[rng.random_range(0..types.len())];
-    if kind == "cloze" && cloze_example(w).is_none() {
+    let mut kind = method::pick(&kinds, rng.random_range(0.0f32..1.0));
+    if kind == "write" {
+        state.question = Some(Question {
+            word_id: w.id.clone(),
+            kind: kind.into(),
+            options: vec![],
+            shown_at: 0,
+            level: lv,
+        });
+        return Ok(());
+    }
+    let mut reading_options = None;
+    if let Some(j) = ja {
+        let han = crate::cjk::text::has_han(&w.term);
+        kind = match kind {
+            "reading" if !han || j.kana.is_empty() => "ja2vi",
+            "hyoki" if !han => "ja2vi",
+            "cloze" if ja_cloze_example(w).is_none() => "vi2ja",
+            "kanji_reading" => match crate::ja::kanji::reading_choices(&lib.ja_kanji, &w.term) {
+                Some((own, mut others)) => {
+                    let mut options = vec![own[rng.random_range(0..own.len())].clone()];
+                    others.shuffle(&mut rng);
+                    options.extend(others.into_iter().take(3));
+                    reading_options = Some(options);
+                    kind
+                }
+                None => "kanji2vi",
+            },
+            k => k,
+        };
+    } else if kind == "cloze" && zh && cloze_example(w).is_none() {
         kind = "zh2vi";
+    } else if kind == "cloze" && !zh && en_cloze(w).is_none() {
+        kind = "en2vi";
     }
     let by_meaning = matches!(kind, "en2vi" | "zh2vi" | "ja2vi" | "kanji2vi");
     let mut candidates: Vec<_> = lib
@@ -668,6 +837,9 @@ fn make_question(
                 && p.meaning_vi.to_lowercase() != w.meaning_vi.to_lowercase()
         })
         .collect();
+    if kind == "hyoki" {
+        candidates.retain(|p| crate::cjk::text::has_han(&p.term));
+    }
     candidates.shuffle(&mut rng);
     let mut options = vec![if by_meaning {
         w.meaning_vi.clone()
@@ -686,7 +858,10 @@ fn make_question(
             break;
         }
     }
-    if options.len() < 2 {
+    if let Some(o) = reading_options {
+        options = o;
+    }
+    if options.len() < 2 && kind != "reading" {
         kind = if zh {
             "pinyin"
         } else if ja.is_some() {
@@ -695,7 +870,7 @@ fn make_question(
             "vi2en"
         };
     }
-    if matches!(kind, "vi2en" | "pinyin" | "vi2ja") {
+    if matches!(kind, "vi2en" | "pinyin" | "vi2ja" | "reading") {
         options.clear();
     } else {
         options.shuffle(&mut rng);
@@ -705,6 +880,7 @@ fn make_question(
         kind: kind.into(),
         options,
         shown_at: 0,
+        level: lv,
     });
     Ok(())
 }
@@ -747,7 +923,7 @@ async fn session(
             .course_words
             .iter()
             .find(|w| w.id == q.word_id)
-            .map(|w| question_view(&s.library, q, w))
+            .map(|w| question_view(&s.library, q, w, &state.learner))
     });
     Ok(Json(
         json!({"id":id,"mode":state.mode,"total":state.total,"completed":state.completed,"turn":state.turn,"question":question}),
@@ -760,18 +936,74 @@ fn cloze_example(w: &CourseWord) -> Option<&ZhExample> {
         .iter()
         .find(|e| e.zh.contains(&w.term))
 }
-fn question_view(lib: &Library, q: &Question, w: &CourseWord) -> Value {
+/// First Japanese example sentence that contains the term, for the cloze kind.
+fn ja_cloze_example(w: &CourseWord) -> Option<&JaExample> {
+    w.ja.as_ref()?
+        .examples
+        .iter()
+        .find(|e| e.ja.contains(&w.term))
+}
+/// Byte range of the first whole-word, case-insensitive match of `term` in an English sentence.
+fn en_gap(sentence: &str, term: &str) -> Option<(usize, usize)> {
+    let (hay, needle) = (
+        sentence.to_ascii_lowercase(),
+        term.trim().to_ascii_lowercase(),
+    );
+    if needle.is_empty() {
+        return None;
+    }
+    let word = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || c == '\'' || c == '-');
+    hay.match_indices(&needle)
+        .map(|(i, m)| (i, i + m.len()))
+        .find(|(a, b)| !word(hay[..*a].chars().next_back()) && !word(hay[*b..].chars().next()))
+}
+/// English fill-in-the-blank (TOEIC Part 5/6): the example sentence when it holds the term.
+fn en_cloze(w: &CourseWord) -> Option<(String, String)> {
+    if w.zh.is_some() || w.ja.is_some() {
+        return None;
+    }
+    let (a, b) = en_gap(&w.example_en, &w.term)?;
+    Some((
+        format!("{}_____{}", &w.example_en[..a], &w.example_en[b..]),
+        w.example_vi.clone(),
+    ))
+}
+fn question_view(lib: &Library, q: &Question, w: &CourseWord, l: &Learner) -> Value {
+    if q.kind == "write" {
+        let z = w.zh.as_ref();
+        let ch = lib.zh_chars.iter().find(|c| c.char == w.term);
+        // A word that holds the character, with the character hidden.
+        let context = z
+            .and_then(|z| z.examples.first())
+            .map(|e| json!({"text":e.zh.replace(&w.term, "＿"),"pinyin":e.pinyin,"vi":e.vi}));
+        return json!({"word_id":w.id,"kind":q.kind,"lang":lib.course_word_lang(w),"options":q.options,
+            "prompt":z.map_or("", |z| z.pinyin.as_str()),"hint":w.meaning_vi,"audio_text":Value::Null,
+            "context":context,"self_rated":true,"answers":["again","good"],
+            "reveal":{"term":w.term,"strokes":ch.map(|c| c.strokes),"radical_vi":ch.and_then(|c| c.radical_vi.as_ref()),"hanviet":z.and_then(|z| z.hanviet.as_ref())}});
+    }
     let (prompt, hint) = match q.kind.as_str() {
+        "reading" | "kanji_reading" => (w.term.clone(), Some(w.meaning_vi.clone())),
+        "hyoki" => (
+            w.ja.as_ref().map_or(w.term.clone(), |j| j.kana.clone()),
+            Some(w.meaning_vi.clone()),
+        ),
+        "cloze" if w.ja.is_some() => ja_cloze_example(w).map_or_else(
+            || (w.term.clone(), None),
+            |e| (e.ja.replacen(&w.term, "＿＿", 1), Some(e.vi.clone())),
+        ),
         "en2vi" | "zh2vi" | "ja2vi" | "kanji2vi" => (w.term.clone(), None),
         "listen" => ("Nghe và chọn từ đúng".to_string(), None),
         "pinyin" => (w.term.clone(), Some(w.meaning_vi.clone())),
-        "cloze" => cloze_example(w).map_or_else(
+        "cloze" if w.zh.is_some() => cloze_example(w).map_or_else(
             || (w.term.clone(), None),
             |e| (e.zh.replacen(&w.term, "＿＿", 1), Some(e.vi.clone())),
         ),
+        "cloze" => en_cloze(w).map_or_else(|| (w.term.clone(), None), |(p, h)| (p, Some(h))),
         _ => (w.meaning_vi.clone(), None),
     };
-    json!({"word_id":w.id,"kind":q.kind,"lang":lib.course_word_lang(w),"options":q.options,"prompt":prompt,"hint":hint,"audio_text":if q.kind=="listen"{Some(&w.term)}else{None}})
+    let mut v = json!({"word_id":w.id,"kind":q.kind,"lang":lib.course_word_lang(w),"options":q.options,"prompt":prompt,"hint":hint,"audio_text":if q.kind=="listen"{Some(&w.term)}else{None}});
+    display_flags(&mut v, w, l, q.level.max(1));
+    v
 }
 /// Chinese answers ignore spacing and full-width forms; traditional is accepted for the term.
 fn zh_term_eq(w: &CourseWord, given: &str) -> bool {
@@ -792,25 +1024,48 @@ fn zh_term_eq(w: &CourseWord, given: &str) -> bool {
 /// Japanese answers: the written form, its kana or an accepted variant, ignoring spacing and
 /// full-width forms. Kana-only typing is accepted because IMEs and learners often skip kanji.
 fn ja_term_eq(w: &CourseWord, given: &str) -> bool {
-    let norm = |s: &str| -> String {
-        crate::cjk::text::fold_fullwidth(s)
-            .chars()
-            .filter(|c| !c.is_whitespace())
-            .flat_map(char::to_lowercase)
-            .collect()
+    use crate::ja::{kana, reading::grade_reading, text::normalize_ja};
+    let g = normalize_ja(given);
+    if g.is_empty() {
+        return false;
+    }
+    let Some(j) = w.ja.as_ref() else {
+        return g == normalize_ja(&w.term);
     };
-    let g = norm(given);
-    !g.is_empty()
-        && (g == norm(&w.term)
-            || w.ja.as_ref().is_some_and(|j| {
-                (!j.kana.is_empty() && g == norm(&j.kana)) || j.alt.iter().any(|a| g == norm(a))
-            }))
+    g == normalize_ja(&w.term)
+        || j.alt.iter().any(|a| g == normalize_ja(a))
+        || (!j.kana.is_empty()
+            && (kana::to_hiragana(&g) == kana::to_hiragana(&normalize_ja(&j.kana))
+                || (g.chars().all(|c| c.is_ascii_alphabetic() || c == '-')
+                    && grade_reading(&g, &j.kana).is_correct())))
 }
 /// (correct, feedback) for one answer; feedback only distinguishes pinyin tone slips.
-fn grade(kind: &str, w: &CourseWord, given: &str) -> (bool, Option<&'static str>) {
+fn grade(lib: &Library, kind: &str, w: &CourseWord, given: &str) -> (bool, Option<&'static str>) {
     use crate::zh::pinyin::{PinyinGrade, grade_pinyin};
     match kind {
+        // Self-rated after writing on paper: the learner says whether it came back.
+        "write" => (given.trim() == "good", None),
         "zh2vi" | "ja2vi" | "kanji2vi" => (typed(given) == typed(&w.meaning_vi), None),
+        "reading" if w.ja.is_some() => {
+            let g =
+                w.ja.as_ref()
+                    .map_or(crate::ja::reading::ReadingGrade::Wrong, |j| {
+                        crate::ja::reading::grade_reading(given, &j.kana)
+                    });
+            (g.is_correct(), Some(g.feedback()))
+        }
+        "kanji_reading" => {
+            let key = crate::ja::kanji::reading_key(given);
+            let ok = lib
+                .ja_kanji
+                .iter()
+                .find(|k| k.char == w.term)
+                .is_some_and(|k| {
+                    crate::ja::kanji::readings(k).any(|r| crate::ja::kanji::reading_key(r) == key)
+                });
+            (ok, None)
+        }
+        "cloze" if w.ja.is_some() => (ja_term_eq(w, given), None),
         "vi2zh" | "listen" | "cloze" if w.zh.is_some() => (zh_term_eq(w, given), None),
         "vi2ja" | "listen" if w.ja.is_some() => (ja_term_eq(w, given), None),
         "pinyin" => match w.zh.as_ref().map_or(PinyinGrade::Wrong, |z| {
@@ -871,11 +1126,20 @@ async fn answer(
         .iter()
         .find(|w| w.id == q.word_id)
         .ok_or_else(ApiError::not_found)?;
-    let (correct, feedback) = grade(&q.kind, word, &input.answer);
+    if q.kind == "write" && !matches!(input.answer.trim(), "again" | "good") {
+        return Err(ApiError::bad_request(
+            "Thẻ viết tay trả lời again hoặc good",
+        ));
+    }
+    let (correct, feedback) = grade(&s.library, &q.kind, word, &input.answer);
+    let expected_kana = (q.kind == "reading")
+        .then(|| word.ja.as_ref().map(|j| j.kana.clone()))
+        .flatten();
     let elapsed = (Utc::now().timestamp_millis() - q.shown_at).clamp(0, 600000);
+    // Typing (IME, pinyin) gets more time before an answer counts as Hard (method.rs).
     let rating = if !correct {
         1
-    } else if elapsed > 10000 {
+    } else if method::hard_after_ms(&q.kind).is_some_and(|limit| elapsed > limit) {
         2
     } else {
         3
@@ -888,6 +1152,7 @@ async fn answer(
     } else {
         correct && !cards.contains_key(&word.id)
     };
+    let mut leech = false;
     if should_schedule {
         let old = cards.get(&word.id);
         if state.mode == "review" && old.map(|c| c.version) != state.versions.get(&word.id).copied()
@@ -898,9 +1163,13 @@ async fn answer(
             ));
         }
         let now = Utc::now().timestamp();
-        let card = schedule(old, rating, now)?;
+        let srs = crate::srs::scheduling(&tx, u, lang)?;
+        let card = schedule_with(old, rating, now, &srs)?;
         save_card(&tx, u, &word.id, lang, &card)?;
         tx.execute("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at,lang) VALUES(?1,?2,?3,?4,?5,?6,?7)",params![u,word.id,id,rating,elapsed,now,lang])?;
+        // Only a lapse can make a leech; it leaves review rotation from the next session.
+        leech = card.lapses > old.map_or(0, |c| c.lapses)
+            && crate::srs::leech_ids(&tx, u, lang)?.contains(&word.id);
         cards.insert(word.id.clone(), card);
     }
     if first {
@@ -929,7 +1198,7 @@ async fn answer(
     )?;
     tx.commit()?;
     Ok(Json(
-        json!({"correct":correct,"feedback":feedback,"entry":word,"rating":if should_schedule{Some(rating)}else{None},"completed":state.completed,"total":state.total,"done":state.queue.is_empty()}),
+        json!({"correct":correct,"feedback":feedback,"expected_kana":expected_kana,"entry":word,"rating":if should_schedule{Some(rating)}else{None},"leech":leech,"completed":state.completed,"total":state.total,"done":state.queue.is_empty()}),
     ))
 }
 
@@ -983,6 +1252,73 @@ mod tests {
         assert_eq!(restored.reps, 4);
         assert_eq!(level(&forgotten), 1);
     }
+    fn en_word(term: &str, example: &str) -> CourseWord {
+        CourseWord {
+            id: format!("t-{term}"),
+            lesson_id: "l".into(),
+            term: term.into(),
+            ipa: String::new(),
+            part_of_speech: String::new(),
+            meaning_vi: "nghĩa".into(),
+            example_en: example.into(),
+            example_vi: "câu Việt".into(),
+            image_url: None,
+            zh: None,
+            ja: None,
+        }
+    }
+
+    #[test]
+    fn english_cloze_needs_the_whole_word_in_the_example() {
+        let w = en_word("Book", "Please book a table for two.");
+        let (prompt, hint) = en_cloze(&w).unwrap();
+        assert_eq!(prompt, "Please _____ a table for two.");
+        assert_eq!(hint, "câu Việt");
+        assert!(en_cloze(&en_word("book", "She has three notebooks.")).is_none());
+        assert!(en_cloze(&en_word("book", "")).is_none());
+        let phrase = en_word("break someone's heart", "Don't break someone's heart, Tom.");
+        assert_eq!(en_cloze(&phrase).unwrap().0, "Don't _____, Tom.");
+    }
+
+    #[test]
+    fn handwriting_cards_are_self_rated_and_kanji_ride_on_new_words() {
+        let (lib, _) =
+            Library::load(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("content"));
+        let w = lib.course_word("zhw:一").expect("handwriting deck");
+        assert!(w.is_handwriting());
+        assert_eq!(grade(&lib, "write", w, "good"), (true, None));
+        assert_eq!(grade(&lib, "write", w, "again"), (false, None));
+        let l = Learner {
+            exam: Some(Exam::Hsk),
+            level: 2,
+            ..Learner::default()
+        };
+        assert_eq!(
+            method::card_kinds("zh", &l, 3, false, true),
+            vec![("write", 1.0)]
+        );
+        // Words of a learning round bring at most 3 new kanji, fewer near the daily ceiling.
+        let words: Vec<&CourseWord> = lib
+            .course_words
+            .iter()
+            .filter(|w| {
+                w.ja.as_ref().is_some_and(|j| !j.is_kanji())
+                    && w.term
+                        .chars()
+                        .any(|c| lib.course_word(&format!("jak:{c}")).is_some())
+            })
+            .take(5)
+            .collect();
+        assert_eq!(words.len(), 5);
+        let none = HashMap::new();
+        let kanji = attach_kanji(&lib, &words, &none, 0);
+        assert!(!kanji.is_empty() && kanji.len() <= method::KANJI_PER_ROUND);
+        assert!(kanji.iter().all(|k| k.id.starts_with("jak:")
+            && words.iter().any(|w| w.term.contains(&k.term))));
+        assert!(attach_kanji(&lib, &words, &none, method::KANJI_CEILING).is_empty());
+        assert_eq!(attach_kanji(&lib, &words, &none, 4).len(), 1);
+    }
+
     #[test]
     fn typed_answers_accept_curly_apostrophes_and_spacing() {
         assert_eq!(
@@ -1027,7 +1363,7 @@ async fn known(
     let mut cards = cards(&tx, u, Some(lang))?;
     if !cards.contains_key(&input.word_id) {
         let now = Utc::now().timestamp();
-        let card = schedule(None, 4, now)?;
+        let card = schedule_with(None, 4, now, &crate::srs::scheduling(&tx, u, lang)?)?;
         save_card(&tx, u, &input.word_id, lang, &card)?;
         tx.execute("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at,lang) VALUES(?1,?2,?3,4,0,?4,?5)",params![u,input.word_id,id,now,lang])?;
         cards.insert(input.word_id.clone(), card);

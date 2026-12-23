@@ -520,3 +520,99 @@ Không cần dependency Rust/npm mới.
   - [KanjiVG](https://kanjivg.tagaini.net/)
   - [Tatoeba](https://tatoeba.org/)
 - **Máy cục bộ:** `D:\SuperData\Tools\audiocpp_v0.9.8_cpu\model_specs\{supertonic,qwen3_tts,irodori_tts,omnivoice,chatterbox,cosyvoice3,kokoro_tts,qwen3_asr}.json`. Số đo TTS lấy bằng script tạm, không nằm trong repo.
+
+## 10. Phương pháp đào tạo (đã tra cứu 23/12/2026)
+
+Phần dùng chung (PA1 `src/method.rs`, hạn mức thẻ mới theo tải ôn, ngưỡng Hard theo loại thẻ, các nhãn [NC]/[SL]/[GĐ]) ở `PLAN.md`, mục "Phương pháp đào tạo". J1C đang thêm các thẻ `reading`/`hyoki`/`cloze`/`kanji_reading` vào `src/courses.rs` (chưa commit). Mục này điều chỉnh thứ tự và trọng số các thẻ đó, và bổ sung phần lộ trình.
+
+**Hiện trạng**
+- Lộ trình JLPT chỉ xoay Nghe/Đọc, buổi phụ luôn là `error_review`. Chưa có buổi kana, hạn mức từ + kanji hay buổi ngữ pháp.
+- `vi2ja` xuất hiện từ độ bền 3 với trọng số ngang các thẻ khác, dù JLPT không thi sản sinh.
+- Kanji học thành khóa riêng (245 thẻ `jak:`), không gắn với lúc gặp từ chứa nó.
+- **Lỗi chặn:** `static/app.js::runCourseQuiz` chỉ có ô nhập cho `vi2en`/`pinyin` (static/app.js:2141). Thẻ `vi2ja` trả `options` rỗng nên người học không có cách trả lời khi từ đạt độ bền 3. Nhãn thẻ tiếng Nhật đang rơi về "Gõ từ tiếng Anh".
+
+### 10.1 Phương pháp chọn
+| # | Nguyên tắc | Áp dụng | Cơ sở |
+|---|---|---|---|
+| 1 | Học kana trước, có hạn thời gian và có cổng | Khởi động tối đa 14 ngày. Tuần 1: hiragana (âm cơ bản, âm đục/bán đục, âm ghép). Tuần 2: katakana + âm đặc biệt. Dùng móc nhớ hình–âm; romaji chỉ là trợ giúp bật tay trong giai đoạn này (§8 #8). Cổng: ≥ 90% đúng trong 100 lượt kana gần nhất (đọc + nghe) và ≥ 85% ở các cặp âm đặc biệt | [NC] 認定の目安 N5: đọc được hiragana, katakana và kanji cơ bản · móc nhớ hình–âm (ERIC ED421397, mẫu nhỏ) · [GĐ] ngưỡng cổng |
+| 2 | Âm đặc biệt là điểm yếu dai dẳng của người Việt | Luyện cặp tối thiểu 長音/促音/拗音/âm đục suốt N5–N4, không dừng sau khởi động. Thẻ `reading` báo lỗi theo loại: trường âm, っ, âm đục, âm ghép | [NC] Đỗ Hoàng Ngân 2012/2015: 533 SV ở 4 ĐH; nghe đúng 促音 > 短音 > 長音; lên năm trên vẫn không cải thiện rõ |
+| 3 | Học từ trước, kanji đi kèm | Kanji vào SRS khi người học gặp từ đầu tiên chứa nó (≤ 3 kanji/lượt). Thẻ kanji nối chữ với Hán Việt + nghĩa. Âm On học qua từ ghép, âm Kun qua từ thuần Nhật có okurigana | [SL] JLPT hỏi cách đọc và cách viết của từ (漢字読み, 表記), không hỏi kanji đứng riêng |
+| 4 | Dạy tường minh quy tắc Hán Việt → âm On, từ N4 | Ở N5, Hán Việt chỉ dùng làm móc nhớ nghĩa. Từ N4 có bài "Hán Việt → On" kèm bẫy `hv_trap`:<br>-c → ク/キ (学 gaku)<br>-ch → キ/ク (石 seki)<br>-t → ツ/チ (一 ichi)<br>-p → trường âm (十 jū)<br>-ng → ウ/イ (東 tō)<br>-nh → イ/ョウ (明 mei)<br>-m/-n → ン (心 shin)<br>Thẻ `kanji_reading` có gợi ý Hán Việt | [NC] Matsuda 2012: người mới gần như không dùng Hán Việt; từ trung cấp, biết tương ứng Hán Việt–On giúp đoán nghĩa và học từ nhanh hơn · Hoàng & Tamaoka 2021: âm giống nhau có lúc gây nhiễu, nên phải học cả bẫy · Bảng tương ứng tự tổng hợp từ Wikipedia (Sino-Japanese) |
+| 5 | Furigana rút dần | Bài đọc: N5–N4 hiện đủ (như mặc định hiện có); N3 chỉ hiện ở chữ vượt cấp. Thẻ SRS: hiện furigana ở thẻ độ bền 1–2, ẩn từ độ bền 3 để người học tự nhớ cách đọc (đúng dạng 漢字読み) | [NC] luận án UQ: furigana giúp người mới nhưng cản nhẹ người đã khá · Unesa: thói quen dựa furigana tương quan âm (r = −0,345) với khả năng đọc kanji |
+| 6 | Dạy ngữ pháp tường minh rồi luyện theo mẫu | Mỗi ngày 1 mẫu: giải thích bằng tiếng Việt → 6 bài (chọn hình thức, xếp ★, chia động từ) → ôn sau 1–3–7–14–30 ngày (dùng lại lịch của game ngữ pháp) | [NC] Norris & Ortega 2000: dạy tường minh d = 1,13, dạy ngầm d = 0,54 |
+| 7 | Nghe chậm trước; đọc mở rộng có furigana | N5–N4: hội thoại chậm + chép chính tả câu ngắn (`ja_dictation` đã có); đọc mở rộng (tadoku) 2 buổi/tuần | [NC] 認定の目安 N5/N4 ghi "ゆっくり" / "ややゆっくり" · tadoku: bằng chứng cho người học tiếng Nhật còn ít, phần lớn là tự đánh giá |
+
+### 10.2 Phân bổ thời gian
+| Giai đoạn / cấp | Từ + kanji | Ngữ pháp | Đọc hiểu | Nghe | Kana, âm đặc biệt |
+|---|---|---|---|---|---|
+| Khởi động (chưa qua cổng) | 30% (chỉ từ viết bằng kana) | – | – | 20% | 50% |
+| N5 | 35% | 15% | 20% | 30% | 5 phút × 3 buổi/tuần, tới khi lỗi âm đặc biệt < 10% |
+| N4 | 30% | 20% | 20% | 30% | 2 buổi/tuần |
+| N3 (v1.1) | 25% | 15% | 25% | 35% | – |
+
+- Hướng phân bổ [SL]: N4–N5 chấm 言語知識・読解 0–120 và 聴解 0–60 (điểm liệt 38/19); N3 có 3 phần, mỗi phần 0–60, nên Nghe và Đọc nặng dần. Con số cụ thể là [GĐ].
+- Ngữ pháp và 文字・語彙 luyện trong buổi Đọc với section `g_*`/`v_*` (skill `reading`, §2.5), không thêm skill mới.
+- Tham khảo số giờ ◐ (bảng khảo sát 2010–2015 trên Wikipedia): N5 cần 325–600 giờ với người không có nền chữ Hán, 250–450 giờ với người có nền; N4 cần 575–1.000 / 400–700 giờ. Người Việt nằm giữa hai mức: có Hán Việt nhưng không đọc được chữ. Chỉ dùng để cảnh báo mềm khi tổng giờ của lộ trình thấp hơn cận dưới.
+
+### 10.3 Loại thẻ và hạn mức
+| Độ bền | J1C đang làm (bốc đều) | Đề xuất (trọng số) |
+|---|---|---|
+| 1–2 | ja2vi, listen, reading | ja2vi 2 (có furigana) · listen 2 · reading 1 |
+| 3 | ja2vi, listen, vi2ja, reading, hyoki | reading 2 (ẩn furigana) · hyoki 1 · ja2vi 1 · listen 1 |
+| 4–5 | listen, vi2ja, reading, hyoki, cloze | reading 1 · hyoki 2 · cloze 2 · listen 1 · vi2ja 0,5 |
+| Kanji (`jak:`) | kanji2vi, kanji_reading | Độ bền 1–2: kanji2vi. Từ độ bền 3, và chỉ từ mục tiêu N4: kanji_reading có gợi ý Hán Việt |
+
+- Từ chỉ viết bằng kana không có `reading`/`hyoki`; J1C đã đổi các thẻ này sang `ja2vi`.
+- Từ mới/ngày = min(15, `new_cap`, số từ còn thiếu tới cấp N mục tiêu ÷ số ngày).
+- Kanji ≤ 5/ngày, tính cả kanji đi kèm từ mới.
+
+### 10.4 Thay đổi code
+| Ưu tiên | File → hàm | Hành vi mới |
+|---|---|---|
+| 0 (chặn) | `static/app.js::runCourseQuiz` (J1E) | Thêm ô nhập cho `vi2ja`/`reading` (bật chặn IME khi Enter); đổi nhãn thẻ tiếng Nhật |
+| 1 | `src/method.rs` | Trọng số JLPT theo cấp N, `day_mix`, thang thẻ ja, ngưỡng cổng kana |
+| 2 | `src/roadmap.rs::plan_of`, `generate` | Tính cổng kana từ `ja_drill_log` (`kind='kana'`, 100 lượt gần nhất), ra `script_days`. Thêm activity `kana`: action mở trang Kana; bằng chứng hoàn thành là `ja_drill_log` trong ngày; chỉ tiêu tuần kind `kana` |
+| 3 | `src/roadmap.rs::main_skills`, `generate` | JLPT N5–N4 học `listening`, `reading`, `vocabulary`. Buổi Đọc xoay giữa nhóm 言語知識 (`v_*`, `g_*`) và 読解 (`r_*`): 60 : 40 ở N5–N4, 50 : 50 ở N3 |
+| 4 | `src/roadmap.rs::vocab_quota`, cùng `reports::level_words` của J1F | Hạn mức từ + kanji tới cấp N mục tiêu; cảnh báo theo `new_cap` |
+| 5 | `src/courses.rs::start` (chế độ learn, ja) | Thêm thẻ `jak:<chữ>` cho các kanji trong những từ vừa chọn mà người học chưa có thẻ (≤ 3/lượt, tính vào hạn mức kanji) |
+| 6 | `src/courses.rs::make_question`, `question_view` | Chọn loại thẻ theo bảng 10.3 có trọng số; thêm `show_furigana = level < 3` |
+| 7 | `src/ja/kana_drill.rs` | Trọng số các cặp âm đặc biệt theo lỗi gần đây; `stats` tách theo loại 長音, 促音, 拗音, âm đục |
+| 8 | `content/ja/lessons/**` | Bài "Hán Việt → On" (bảng quy tắc + bẫy), là một trong 16 bài chiến lược đã dự kiến |
+| 9 | `src/roadmap.rs::generate` (buổi phụ JLPT) | Bỏ `error_review` cố định, xoay vòng `grammar` (khi đã có `content/ja/grammar`, J2B) → `dictation` → `extensive` → `error_review` |
+| 10 | `src/roadmap.rs::JLPT_METHOD_NOTES` | Viết lại theo phương pháp mới |
+
+**Test thêm**
+- `method`: N5 không có `vi2ja` trước độ bền 4; `show_furigana` đổi đúng ở ngưỡng.
+- `roadmap`:
+  - N5 bắt đầu từ 0: 14 ngày đầu có `kana`. Log kana ≥ 90%: không có buổi khởi động.
+  - Buổi Đọc N5 có cả `v_*`/`g_*` và `r_*` đúng tỷ lệ.
+  - Hạn mức từ + kanji không vượt trần.
+- `courses`: học 食べる khi chưa có thẻ 食 thì lượt học có `jak:食`; không quá 3 kanji mỗi lượt.
+- `ja::kana_drill`: cặp âm đặc biệt hay sai được bốc nhiều hơn.
+- Browser: `tests/ja-vocab.browser.cjs` trả lời `reading` và `vi2ja` bằng ô nhập ở màn 360 px.
+
+### 10.5 Cần người dùng quyết định
+Không có quyết định mới. Romaji, phạm vi N5–N4 và trọng âm giữ như §8.
+
+### 10.6 Nguồn
+- [JLPT, N1～N5 認定の目安](https://www.jlpt.jp/about/levelsummary.html) · [Danh sách can-do JLPT (PDF)](https://www.jlpt.jp/about/pdf/cdslist_all_2020.pdf)
+- Âm đặc biệt:
+  - [Đỗ Hoàng Ngân, nghe trường âm và âm ngắt (VNU)](https://jfs.ulis.vnu.edu.vn/index.php/fs/article/view/11)
+  - [Ảnh hưởng của vị trí trường âm và trọng âm](https://jfs.ulis.vnu.edu.vn/index.php/fs/article/view/1069)
+  - [田中, người Việt học trường âm/âm ngắn](https://www.jstage.jst.go.jp/article/jaflebulletin/26/0/26_20/_pdf/-char/en)
+- Hán Việt và kanji:
+  - [Matsuda 2012, trích qua ĐH Kyushu](https://catalog.lib.kyushu-u.ac.jp/opac_download_md/4784713/isgs0072.pdf)
+  - [Hoàng & Tamaoka 2021](https://tamaoka.org/scholarly/sadokuari/2021/189.pdf)
+  - [Đoán nghĩa từ kanji chưa biết (J-STAGE)](https://www.jstage.jst.go.jp/article/jslk/11/0/11_70/_article/-char/ja/)
+  - [ĐH Osaka, cách người học trung–cao cấp dùng Hán Việt](https://ir.library.osaka-u.ac.jp/repo/ouka/all/87567/ffle_05_055.pdf)
+  - [Bảng tương ứng âm Hán–Nhật](https://en.wikipedia.org/wiki/Sino-Japanese_vocabulary)
+- Furigana và romaji:
+  - [Luận án UQ](https://espace.library.uq.edu.au/view/UQ:106481)
+  - [Luận án Oxford, romaji và furigana](https://ora.ox.ac.uk/objects/uuid:73e229a0-5aaa-4f15-9a90-66dbc125c943)
+  - [Unesa, tương quan với thói quen dùng furigana](https://ejournal.unesa.ac.id/index.php/hikari/article/view/67748)
+- Kana, ngữ pháp, đọc:
+  - [Móc nhớ hiragana, ERIC ED421397](https://files.eric.ed.gov/fulltext/ED421397.pdf)
+  - [Norris & Ortega 2000](https://onlinelibrary.wiley.com/doi/abs/10.1111/0023-8333.00136)
+  - [Tadoku (NCC)](https://guides.nccjapan.org/tadoku-extensive-reading)
+- Số giờ học ◐: [Wikipedia JLPT](https://en.wikipedia.org/wiki/Japanese-Language_Proficiency_Test)
+- Tải ôn: [Anki manual](https://docs.ankiweb.net/deck-options.html)

@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-ja-dakuon-youon",
+      "exam": "jlpt",
+      "skill": "general",
+      "section": null,
+      "title": "Âm đục, bán đục và âm ghép: quy tắc và chỗ người Việt hay sai",
+      "level_min": 1,
+      "order": 2,
+      "body_md": "## Âm đục và bán đục\nThêm hai dấu chấm (゛) hoặc một vòng tròn (゜) lên chữ gốc.\n- か → が, さ → ざ, た → だ, は → ば (đục), は → ぱ (bán đục).\n- Cặp **じ/ぢ** và **ず/づ** đọc giống nhau (ji và zu). Khi gõ, chữ ぢ và づ ít gặp, thường chỉ có trong một số từ như はなぢ (chảy máu cam), つづく (tiếp tục).\n- Người Việt hay nhầm **ざ/じゃ/ちゃ** và **だ/ら**. Hãy đọc to và ghi âm lại để so sánh.\n\n## Âm ghép (拗音)\nChữ hàng い + や, ゆ, よ nhỏ: きゃ, きゅ, きょ, しゃ, しゅ, しょ, ちゃ, ちゅ, ちょ, にゃ, ひゃ, みゃ, りゃ, ぎゃ, じゃ, びゃ, ぴゃ…\n- Đây là **một âm tiết**, không phải hai. Ví dụ: きょう (hôm nay) đọc là kyo-u, không đọc ki-yo-u.\n- ゃ ゅ ょ phải nhỏ và đứng nhỏ bên phải. Nếu viết to thì thành âm khác: きや (ki-ya) khác きゃ (kya).\n\n## Cặp tối thiểu nên luyện\n| Cặp | Nghĩa |\n|---|---|\n| きょう (今日) / きよう (器用) | hôm nay / khéo tay |\n| びょういん (病院) / びよういん (美容院) | bệnh viện / thẩm mỹ viện |\n| しゅじん (主人) / しじん (詩人) | chồng, chủ / nhà thơ |\n| ひゃく (百) / ひやく (飛躍) | một trăm / bước nhảy vọt |\n\nTập đọc cả hai từ trong mỗi cặp liên tục, và nghe bản phát âm của ứng dụng để phân biệt.\n\n## Mẹo\n- Khi không chắc, tách ra: **ki + ya** thì có hai nhịp, **kya** chỉ có một nhịp.\n- Nghe chính mình bằng cách ghi âm điện thoại rồi so sánh với mẫu."
+    }
+  ]
+}

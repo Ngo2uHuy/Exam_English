@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-ja-verb-groups",
+      "exam": "jlpt",
+      "skill": "general",
+      "section": null,
+      "title": "Chia động từ: nhóm I, nhóm II, nhóm III và thể て",
+      "level_min": 1,
+      "order": 13,
+      "body_md": "## Ba nhóm động từ\n- **Nhóm I (động từ 5 đoạn, godan):** đuôi -u (かく, のむ, はなす, まつ, あう, あそぶ).\n- **Nhóm II (động từ 1 đoạn, ichidan):** đuôi -iru hoặc -eru (みる, たべる, おきる, ねる).\n- **Nhóm III (bất quy tắc):** する, くる.\n- Ngoại lệ: vài động từ đuôi -iru/-eru thuộc nhóm I (かえる, はいる, しる, きる(cắt), はしる).\n\n## Chia sang dạng ます và ない\n- Nhóm I: u → i + ます (かく → かきます); u → a + ない (かく → かかない; あう → あわない).\n- Nhóm II: bỏ る + ます/ない (たべる → たべます, たべない).\n- Nhóm III: します/しない, きます/こない.\n\n## Thể て và thể た\n| Đuôi | Chuyển thành | Ví dụ |\n|---|---|---|\n| く | いて (ぐ → いで) | かく → かいて; およぐ → およいで |\n| む, ぶ, ぬ | んで | のむ → のんで; あそぶ → あそんで |\n| う, つ, る (nhóm I) | って | あう → あって; まつ → まって; とる → とって |\n| す | して | はなす → はなして |\n| ngoại lệ | | いく → いって |\n- Nhóm II: bỏ る + て (たべて). Nhóm III: して, きて.\n- Thể た: đổi て → た, で → だ.\n\n## Lỗi hay gặp\n1. Dùng ない với đuôi う: あう → あわない (không phải ああない).\n2. Chia いく thành いいて.\n3. Nhầm nhóm của かえる (nhóm I), là かえって chứ không phải かえて.\n\n## Luyện\nÔn nhóm và quy tắc mỗi ngày trên thẻ chia động từ, sau đó dùng chúng trong các mẫu ngữ pháp (てください, たい, ないでください)."
+    }
+  ]
+}

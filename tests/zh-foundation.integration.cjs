@@ -49,7 +49,8 @@ test('courses, notebook and ranking are filtered by the active language',async()
   assert.ok(en.courses.every(c=>c.course.lang==='en'));
   await a.request('/profile/active','POST',{exam:'hsk'});
   const zh=await a.request('/courses');
-  assert.equal(zh.lang,'zh');assert.deepEqual(zh.courses.map(c=>c.course.id),zhCourses.map(c=>c.id));
+  // The generated handwriting deck (content/zh/writing) follows the HSK word courses.
+  assert.equal(zh.lang,'zh');assert.deepEqual(zh.courses.map(c=>c.course.id),[...zhCourses.map(c=>c.id),'zh-handwriting']);
   assert.ok(zh.courses.every(c=>c.course.lang==='zh'));
   assert.equal((await a.request('/courses?exam=toeic')).courses.length,27);
   assert.equal((await a.request('/courses?lang=en')).courses.length,27);
@@ -100,11 +101,11 @@ test('HSK catalog, practice codes, legacy plan, mocks and study time stay per la
 test('every exam-scoped GET accepts ?exam=hsk and refuses a stale exam',async()=>{
   await a.request('/profile/active','POST',{exam:'hsk'});
   await a.request('/roadmap/calendar?exam=hsk','GET',undefined,404);
-  // HSK mocks and diagnostics wait for the blueprint, so the roadmap must not schedule them yet.
+  // HSK mocks and diagnostics are scheduled once the library holds a full paper of the level.
   const plan=await a.request('/roadmap','POST',{weeks:6});
   const calendar=await a.request('/roadmap/calendar?exam=hsk');
   const sessions=[...plan.today,...(calendar.sessions||calendar.days?.flatMap(d=>d.sessions)||[])];
-  assert.ok(!sessions.some(x=>/diagnostic|mock/.test(x.activity)),JSON.stringify(sessions.map(x=>x.activity)));
+  assert.ok(sessions.filter(x=>/diagnostic|mock/.test(x.activity)).every(x=>x.action.page==='tests'),JSON.stringify(sessions.map(x=>x.activity)));
   for(const path of ['/dashboard','/progress','/roadmap','/reports/summary','/reports/weekly','/errors','/submissions','/grammar','/srs','/courses','/courses/'+zhCourses[0].id,'/courses/notebook','/courses/ranking','/course-lessons/'+encodeURIComponent(zhLesson.id)])
     await a.request(path+'?exam=hsk');
   for(const path of ['/dashboard','/reports/summary','/errors','/submissions'])await a.request(path+'?exam=toeic','GET',undefined,409);

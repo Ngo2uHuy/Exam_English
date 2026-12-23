@@ -63,7 +63,7 @@ test('switcher lists en/zh/ja, switching to Japanese posts jlpt, hides English-o
     assert.equal(await page.getByRole('button',{name:'+ Thêm ngôn ngữ'}).count(),0,'all three languages have profiles');
     await switchTo(page,'ja');
     assert.deepEqual(state.calls.filter(c => c.api === '/profile/active').map(c => c.body),[{exam:'jlpt'}]);
-    for (const name of ['YouTube','Chủ đề & lĩnh vực','Tin tức & sách','Tài liệu web','Game ngữ pháp','Bài học','Luyện Viết','Luyện Nói','Luyện thanh điệu']) assert.equal(await nav(page).getByRole('button',{name,exact:true}).count(),0,name);
+    for (const name of ['YouTube','Chủ đề & lĩnh vực','Tin tức & sách','Tài liệu web','Bài học','Luyện Viết','Luyện Nói','Luyện thanh điệu']) assert.equal(await nav(page).getByRole('button',{name,exact:true}).count(),0,name);
     assert.ok(await nav(page).getByRole('button',{name:'Luyện tập',exact:true}).isVisible());
     assert.match(await page.locator('.nav-note').innerText(),/chỉ có tiếng Anh/);
     assert.match(await page.locator('.badge').innerText(),/JLPT · Mục tiêu N4/);

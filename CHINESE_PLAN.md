@@ -550,3 +550,100 @@ Không cần dependency Rust/npm mới.
 - CTI: [thông báo thi thử HSK 3.0 vòng 2](https://www.chinesetest.cn/notice) (thời lượng các cấp) · [HSK cấp 4](https://www.chinesetest.cn/HSK/4) · [đại cương PDF](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf) · [đề mẫu HSK3.0.zip](https://hsk-sample-1409982902.cos.ap-beijing.myqcloud.com/HSK3.0.zip) · [demo](https://hsk3demo.chinesetest.cn) · [mô tả năng lực](https://hsk.cn-bj.ufileos.com/3.0/HSK3.0%E8%80%83%E8%AF%95%E8%83%BD%E5%8A%9B%E6%8F%8F%E8%BF%B0.pdf)
 - Bên thứ ba (◐/❓): [hsk3prep.com](https://hsk3prep.com/hsk-3-0-exam-format/) · [hsk1.org 7–9](https://hsk1.org/hsk/7-9) · [hsktest.ai](https://hsktest.ai/hsk/news/163) · [chinaeducenter (98 câu)](https://www.chinaeducenter.com/en/hsk/newhskband7.php) · [studycli](https://studycli.org/hsk/the-new-hsk/)
 - Dữ liệu: [harukicoder/hsk30](https://github.com/harukicoder/hsk30) · [ivankra/hsk30](https://github.com/ivankra/hsk30) · [elkmovie/hsk30](https://github.com/elkmovie/hsk30) · [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) · [UAX #38 Unihan](https://www.unicode.org/reports/tr38/) · [Unicode License](https://www.unicode.org/license.txt)
+
+## 10. Phương pháp đào tạo (đã tra cứu 23/12/2026)
+
+Phần dùng chung cho cả 3 ngôn ngữ nằm ở `PLAN.md`, mục "Phương pháp đào tạo": cách đưa phương pháp vào code (PA1 `src/method.rs`), hạn mức thẻ mới theo tải ôn, ngưỡng Hard theo loại thẻ, và các nhãn [NC]/[SL]/[GĐ]. Mục này chỉ ghi phần riêng của tiếng Trung.
+
+**Hiện trạng**
+- Buổi `tones` chỉ được xếp ở tuần Nền tảng, vào ngày học chẵn, và chỉ khi có buổi phụ. Lộ trình dưới 8 tuần không có tuần Nền tảng; ngày học dưới 50 phút không có buổi phụ. Trong hai trường hợp này người học **không có buổi luyện thanh nào**.
+- Thẻ `pinyin` (gõ có thanh) xuất hiện từ độ bền 3 dù người học chưa qua luyện thanh.
+- Từ độ bền 4 trở lên bỏ `zh2vi`, nên mất dạng nhận diện chữ là dạng phần Đọc dùng.
+- Chưa có thẻ viết tay. Bảng `chars.json` đã có `hsk_write`: 100 chữ cho HSK1–2, 150 chữ thêm ở HSK3.
+- Lộ trình HSK chưa xếp thi thử/chẩn đoán (`no_mock`), dù Đợt 4 đã có `tests_api` cho HSK và bộ đề `content/zh/hsk{1,2,3}`.
+
+### 10.1 Phương pháp chọn
+| # | Nguyên tắc | Áp dụng | Cơ sở |
+|---|---|---|---|
+| 1 | Phát âm trước, qua cổng mới thôi | Giai đoạn khởi động tối đa 14 ngày khi chưa qua cổng: pinyin, 4 thanh + thanh nhẹ, biến điệu 3-3/一/不. Cổng: ≥ 85% đúng trong 100 lượt `listen` gần nhất và ≥ 80% ở `type` | [NC] Wang và cộng sự 1999: 8 buổi trong 2 tuần, nhận diện thanh tăng 21%, áp dụng được với giọng và từ mới · [GĐ] ngưỡng cổng |
+| 2 | Luyện thanh kiểu HVPT, theo cặp 2 âm tiết | Nhiều từ, nhiều giọng, phản hồi ngay. Không luyện T3 đứng một mình. Ưu tiên tổ hợp có T1/T4 | [NC] Thomson 2018 (HVPT) · Pelzl 2022: người Việt nghe T3 đơn lẻ thành T2 (78% lỗi T3), lỗi này hết khi T3 nằm trong từ 2 âm tiết; khó thật sự với người Việt là T1 và T4 |
+| 3 | Phụ âm theo lỗi đặc trưng của người Việt | Cặp tối thiểu: bật hơi/không bật hơi (b/p, d/t, g/k, j/q, zh/ch, z/c); zh/ch/sh với z/c/s; j/q/x | [NC] nghiên cứu lỗi phát âm của SV Việt: ở trình độ trung–cao vẫn sai c 22%, zh 23%, ch 32% |
+| 4 | Học theo từ, tách chữ ngay lần đầu gặp | Đơn vị SRS là từ (đề thi hỏi từ). Khi học từ mới, hiện từng chữ kèm bộ thủ, Hán Việt và bẫy Hán Việt | [NC] Taft & Chung 1999: giải thích bộ thủ ngay lần gặp đầu cho kết quả tốt nhất · Hán Việt giúp học nhưng có bẫy (luận văn NTNU; ĐH Hồng Bàng) |
+| 5 | Pinyin rút dần theo cấp | HSK1: bật. HSK2: chỉ hiện trên từ chưa thuộc (thẻ độ bền < 3). HSK3: tắt (đề HSK3 không in pinyin), chạm để xem. Đề bài thẻ SRS không hiện pinyin (hiện đã đúng) | [NC] Lee & Kalyuga 2011: pinyin đầy đủ giúp người mới, còn người đã có nền học tốt hơn với pinyin một phần (expertise reversal) |
+| 6 | Tách nhận diện chữ và viết tay | Nhận diện mọi chữ của cấp (655 chữ tới HSK3). Viết tay chỉ theo danh sách viết: 100 chữ (HSK1–2) + 150 chữ (HSK3) | [NC] chuẩn 2021: "认读与手写适度分离" · đại cương 2025 |
+| 7 | Trọng số kỹ năng theo đề | Trọng số khởi đầu theo thời lượng từng phần đề, sau đó `compute_weights` chỉnh theo khoảng cách điểm như hiện nay | [SL] HSK1 15'+20' · HSK2 20'+25'+10' · HSK3 28'+30'+20' |
+
+### 10.2 Phân bổ thời gian
+| Giai đoạn / cấp | Từ (mới + ôn) | Nghe | Đọc | Viết | Thanh điệu, phát âm |
+|---|---|---|---|---|---|
+| Khởi động (chưa qua cổng) | 40% (≤ 8 từ mới/ngày) | 20% (nghe chậm) | – | – | 40% |
+| HSK1 | 40% | 35% | 25% | – | 10 phút/ngày tới khi qua cổng, sau đó 2 buổi/tuần |
+| HSK2 | 30% | 30% | 25% | 15%: chọn bộ phận chữ, nhìn pinyin viết chữ, thẻ viết tay | 2 buổi/tuần |
+| HSK3 | 25% | 30% | 25% | 20%: viết tay 250 chữ, đặt câu `w_sentence` | 1 buổi/tuần |
+
+Hướng phân bổ là [SL] theo cấu trúc đề; con số cụ thể là [GĐ]. HSKK (thi Nói) vẫn là phần tùy chọn từ cấp 3, không đổi.
+
+### 10.3 Loại thẻ và hạn mức
+| Độ bền thẻ | Hiện tại (bốc đều) | Đề xuất (trọng số) |
+|---|---|---|
+| 1–2 | zh2vi, listen | zh2vi 2 · listen 2 |
+| 3 | zh2vi, listen, vi2zh, pinyin | zh2vi 1 · listen 1 · pinyin 1 (chỉ khi đã qua cổng thanh) · vi2zh 1 (HSK1: 0,5) |
+| 4–5 | listen, vi2zh, pinyin, cloze | zh2vi 1 (giữ cho phần Đọc) · listen 1 · pinyin 1 · vi2zh 1 · cloze 2 |
+| Khóa "Chữ viết tay HSK" (id `zhw:<chữ>`) | – | `write`: nhìn pinyin + nghĩa + một từ chứa chữ → viết ra giấy → lật thẻ → tự chấm Nhớ/Quên |
+
+- Từ mới/ngày = min(20, `new_cap`, số từ còn thiếu ÷ số ngày tới kỳ thi).
+- Chữ viết tay/ngày = min(10, số chữ còn thiếu ÷ số ngày). Chỉ áp dụng cho HSK2–3 và khi bật luyện viết tay (mục 10.5).
+
+### 10.4 Thay đổi code
+| Ưu tiên | File → hàm | Hành vi mới |
+|---|---|---|
+| 1 | `src/method.rs` | Trọng số HSK theo cấp, `day_mix`, thang thẻ zh, ngưỡng cổng thanh |
+| 2 | `src/roadmap.rs::plan_of` + `Plan` | Tính cổng từ `zh_tone_log` (100 lượt gần nhất), ra `Plan.script_days` (= 0 nếu đã qua). Mỗi lần duyệt tuần (`review_weeks` → `regenerate`) tính lại, nên qua cổng sớm thì các buổi khởi động còn lại tự bỏ |
+| 3 | `src/roadmap.rs::generate` | `tones` không còn phụ thuộc tuần Nền tảng hay buổi phụ. Trong `script_days`: buổi chính cách ngày + buổi ngắn mỗi ngày. Sau đó theo tần suất ở bảng 10.2 |
+| 4 | `src/roadmap.rs::generate`, `diagnostic_settled` | Bật thi thử HSK khi `lib.test_ids(Exam::Hsk)` có bộ đề đủ cho cấp mục tiêu. Chỉ xếp chẩn đoán khi mục tiêu ≥ 3 hoặc người học đã có ≥ 100 thẻ zh (chẩn đoán người bắt đầu từ 0 là vô nghĩa) |
+| 5 | `src/roadmap.rs::vocab_quota`, `vocab_quota_json`, `HEAVY_NEW_WORDS` | Cảnh báo theo `new_cap`. Thêm `write_quota` (số chữ có `hsk_write ≤ cấp` mà chưa có thẻ, chia cho số ngày) và activity `handwriting` (bằng chứng hoàn thành: `course_reviews` có `word_id LIKE 'zhw:%'` trong ngày) |
+| 6 | `src/courses.rs::make_question`, `question_view`, `grade` | Chọn loại thẻ theo bảng 10.3 có trọng số; chỉ ra `pinyin` khi đã qua cổng; thêm kind `write` (đáp án `again`/`good`, không so khớp chữ) |
+| 7 | `scripts/zh/**`, `content/zh/vocab/handwriting.json`, `src/zh/validate.rs` | Sinh khóa "Chữ viết tay HSK 1–3" từ `chars.json`: 10 chữ/bài, xếp theo `hsk_write` rồi số nét. Validator kiểm mỗi id `zhw:` có trong bảng chữ |
+| 8 | `src/zh/tones.rs::drill` | Trọng số theo lỗi gần đây (50 lượt gần nhất mỗi tổ hợp) thay cho lỗi cộng dồn mãi mãi. Trong 100 lượt đầu, tổ hợp có T1/T4 được nhân đôi trọng số. Trả thêm `voice` xoay vòng để frontend đổi giọng (HVPT cần nhiều giọng) |
+| 9 | `static/app.js` (`zhApplyPrefs`, `runCourseQuiz`, `ZH_KIND_LABELS`) | Mặc định pinyin theo cấp hồ sơ (10.1 #5). Giao diện thẻ `write`. Khi học từ mới, hiện bộ thủ + Hán Việt từng chữ (lấy từ `/api/zh/hanzi`) |
+| 10 | `src/roadmap.rs::HSK_METHOD_NOTES` | Viết lại theo phương pháp mới: cổng thanh, cặp 2 âm tiết, pinyin rút dần, tách viết tay |
+
+**Test thêm**
+- `method`: trọng số HSK1 có Nghe : Đọc ≈ 15 : 20 và không có Viết; khi chưa qua cổng thì thang thẻ zh không có `pinyin`.
+- `roadmap`:
+  - HSK1 lộ trình 6 tuần (không có tuần Nền tảng), chưa có log thanh: 14 ngày đầu có `tones` mỗi ngày học. Fixture có log ≥ 85%: không có buổi khởi động.
+  - HSK3: có buổi `handwriting`; tổng `write_quota` trên các ngày ≥ số chữ viết tay còn thiếu.
+  - Có `mock_full` khi bộ đề đủ cấp, không có khi thiếu.
+- `courses`: `write` chỉ áp cho id `zhw:`; `grade("write", "good")` tính đúng; `zh2vi` vẫn xuất hiện ở độ bền 4–5.
+- `zh::tones`: tổ hợp từng sai nhiều nhưng 50 lượt gần nhất đúng hết thì trọng số về mức nền.
+- Node: `tests/zh-vocab.integration.cjs` thêm luồng thẻ viết tay; `tests/zh-roadmap.integration.cjs` thêm cổng thanh.
+
+### 10.5 Cần người dùng quyết định
+- **Người học thi HSK trên giấy hay trên máy.**
+  - Đề mẫu giấy yêu cầu viết tay chữ Hán từ HSK2.
+  - Bài thi máy được cho là gõ pinyin, nhưng chưa thấy văn bản chính thức của CTI xác nhận ❓.
+  - Khuyến nghị: thêm lựa chọn "Luyện viết tay" vào form lộ trình, lưu trong `availability_json` giống `include_speaking_writing` nên không cần migration. Mặc định **bật** cho HSK2–3, tốn khoảng 5–10 phút/ngày.
+  - Nếu tắt: bỏ `handwriting`, tăng trọng số `vi2zh` (chọn đúng chữ trong các chữ đồng âm).
+
+### 10.6 Nguồn
+- Thanh điệu:
+  - [Pelzl, Jiang & Qi 2022, người Việt học thanh điệu tiếng Trung](https://sites.psu.edu/bildlab/files/2023/02/Pelzl-Jiang-Qi-2022.pdf)
+  - [Wang và cộng sự 1999, luyện nghe thanh điệu](https://kuppl.ku.edu/sites/kuppl/files/documents/publications/Wang_Spence_Jongman_Sereno_training_JASA_1999.pdf)
+  - [Thomson 2018, HVPT](https://benjamins.com/catalog/jslp.17038.tho)
+  - [Cui & Zhao, tổng hợp định lượng về cảm nhận thanh điệu tiếng Trung](https://pmc.ncbi.nlm.nih.gov/articles/PMC13008972/)
+- Phụ âm của người Việt:
+  - [越南学生汉语习得中的声母偏误分析](https://www.researchgate.net/publication/412722829_yuenanxueshenghanyuxidezhongdeshengmupianwufenxi)
+  - [Lỗi ngữ âm của người học ở Huế (HCMUE)](https://journal.hcmue.edu.vn/index.php/hcmuejos/article/view/6083)
+- Chữ và pinyin:
+  - [Taft & Chung 1999, dạy bộ thủ](https://repository.eduhk.hk/en/publications/using-radicals-in-teaching-chinese-characters-to-second-language-/)
+  - Lee & Kalyuga 2011, *Computers in Human Behavior* 27: 11–15, được trích trong [The Expertise Reversal Effect](https://link.springer.com/chapter/10.1007/978-1-4419-8126-4_12)
+- Hán Việt:
+  - [Luận văn NTNU: dạy chữ Hán cho người Việt dựa trên từ Hán Việt](http://rportal.lib.ntnu.edu.tw/items/890d2492-aea4-45be-af63-b92c019992f3)
+  - [ĐH Hồng Bàng: chuyển dịch tích cực/tiêu cực của từ Hán Việt](https://tapchikhoahochongbang.vn/js/article/download/1446/1178/11875)
+- Chuẩn và viết tay:
+  - [Chuẩn 2021: tách nhận diện và viết tay](http://sl.china.com.cn/2023/0324/188433.shtml)
+  - [汉字书写手册（初等）, BLCUP](https://www.blcup.com/PInfo/index/11288)
+  - [Danh sách viết tay HSK 3.0 ◐](https://hsk3prep.com/hsk-3-0-handwriting-characters/)
+  - [Thi giấy và thi máy ◐](https://strokie.app/learn/do-you-need-to-learn-to-write-chinese-characters)
+  - [hsklord ◐](https://hsklord.com/blog/hsk-3-2026-complete-guide)
+- Tải ôn: [Anki manual](https://docs.ankiweb.net/deck-options.html)

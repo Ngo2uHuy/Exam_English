@@ -73,6 +73,15 @@ pub fn plain(segments: &[Segment]) -> String {
     segments.iter().map(|s| s.base.as_str()).collect()
 }
 
+/// Full kana reading of the markup: ruby groups read as their furigana, plain text as itself.
+#[allow(dead_code)] // used by dictation grading (J1F)
+pub fn reading(segments: &[Segment]) -> String {
+    segments
+        .iter()
+        .map(|s| s.reading.as_deref().unwrap_or(&s.base))
+        .collect()
+}
+
 /// Reading of `plain[start..start+len]` (char offsets) when the span starts and ends on
 /// segment boundaries, plain text reading as itself; None when it cuts a ruby group.
 pub fn reading_of_span(segments: &[Segment], start: usize, len: usize) -> Option<String> {
@@ -139,5 +148,9 @@ mod tests {
             assert!(parse(bad).is_err(), "{bad}");
         }
         assert_eq!(plain(&parse("ありがとう").unwrap()), "ありがとう");
+        assert_eq!(
+            reading(&parse("{勉強|べんきょう}する").unwrap()),
+            "べんきょうする"
+        );
     }
 }

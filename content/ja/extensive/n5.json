@@ -1,0 +1,949 @@
+{
+  "items": [
+    {
+      "id": "extensive-ja-n5-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "わたしの　かぞく",
+      "topic": "family",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Giới thiệu gia đình 5 người; chủ nhật cả nhà ăn trưa cùng nhau.",
+      "passages": [
+        {
+          "text": "私の　家族は　五人です。父と　母と　兄と　妹と　私です。父は　会社で　働いて　います。母は　学校の　先生です。兄は　大学生で、妹は　中学生です。日曜日は　みんなで　昼ごはんを　食べます。母の　料理は　とても　おいしいです。私は　家族が　大好きです。",
+          "label": "Đọc mở rộng",
+          "furigana": "{私|わたし}の　{家族|かぞく}は　{五人|ごにん}です。{父|ちち}と　{母|はは}と　{兄|あに}と　{妹|いもうと}と　{私|わたし}です。{父|ちち}は　{会社|かいしゃ}で　{働|はたら}いて　います。{母|はは}は　{学校|がっこう}の　{先生|せんせい}です。{兄|あに}は　{大学生|だいがくせい}で、{妹|いもうと}は　{中学生|ちゅうがくせい}です。{日曜日|にちようび}は　みんなで　{昼|ひる}ごはんを　{食|た}べます。{母|はは}の　{料理|りょうり}は　とても　おいしいです。{私|わたし}は　{家族|かぞく}が　{大好|だいす}きです。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "母の　仕事は　何ですか。",
+          "prompt_furigana": "{母|はは}の　{仕事|しごと}は　{何|なん}ですか。",
+          "options": [
+            "会社の　人",
+            "先生",
+            "大学生",
+            "いしゃ"
+          ],
+          "options_furigana": [
+            "{会社|かいしゃ}の　{人|ひと}",
+            "{先生|せんせい}",
+            "{大学生|だいがくせい}",
+            "いしゃ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Bài viết: 母は 学校の 先生です.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "家族",
+          "meaning_vi": "gia đình"
+        },
+        {
+          "word": "働く",
+          "meaning_vi": "làm việc"
+        },
+        {
+          "word": "料理",
+          "meaning_vi": "món ăn, nấu ăn"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-02",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "私の　まいにち",
+      "topic": "daily_life",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Thói quen hằng ngày: dậy 6 giờ, đi tàu đến công ty, làm 9-5, ngủ 11 giờ.",
+      "passages": [
+        {
+          "text": "私は　毎朝　六時に　起きます。朝ごはんを　食べて、七時に　家を　出ます。電車で　会社へ　行きます。会社は　九時から　五時までです。夜は　家で　テレビを　見たり、本を　読んだり　します。十一時に　寝ます。休みの　日は　友達と　出かけます。とても　忙しいですが、楽しいです。",
+          "label": "Đọc mở rộng",
+          "furigana": "{私|わたし}は　{毎朝|まいあさ}　{六時|ろくじ}に　{起|お}きます。{朝|あさ}ごはんを　{食|た}べて、{七時|しちじ}に　{家|いえ}を　{出|で}ます。{電車|でんしゃ}で　{会社|かいしゃ}へ　{行|い}きます。{会社|かいしゃ}は　{九時|くじ}から　{五時|ごじ}までです。{夜|よる}は　{家|いえ}で　テレビを　{見|み}たり、{本|ほん}を　{読|よ}んだり　します。{十一時|じゅういちじ}に　{寝|ね}ます。{休|やす}みの　{日|ひ}は　{友達|ともだち}と　{出|で}かけます。とても　{忙|いそが}しいですが、{楽|たの}しいです。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "会社は　何時から　ですか。",
+          "prompt_furigana": "{会社|かいしゃ}は　{何時|なんじ}から　ですか。",
+          "options": [
+            "六時",
+            "七時",
+            "九時",
+            "五時"
+          ],
+          "options_furigana": [
+            "{六時|ろくじ}",
+            "{七時|しちじ}",
+            "{九時|くじ}",
+            "{五時|ごじ}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Bài viết: 会社は 九時から 五時までです.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "起きる",
+          "meaning_vi": "thức dậy"
+        },
+        {
+          "word": "寝る",
+          "meaning_vi": "đi ngủ"
+        },
+        {
+          "word": "毎朝",
+          "meaning_vi": "mỗi sáng"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-03",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "週末",
+      "topic": "weekend",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Cuối tuần: thứ bảy đi mua sắm với bạn, chủ nhật mưa nên ở nhà dọn phòng, nấu ăn cùng mẹ.",
+      "passages": [
+        {
+          "text": "土曜日は　友達と　買い物に　行きました。デパートで　くつを　買いました。日曜日は　雨でしたから、家に　いました。部屋を　そうじして、音楽を　聞きました。夜は　母と　いっしょに　ごはんを　作りました。楽しい　週末でした。来週も　友達と　出かけたいです。",
+          "label": "Đọc mở rộng",
+          "furigana": "{土曜日|どようび}は　{友達|ともだち}と　{買|か}い{物|もの}に　{行|い}きました。デパートで　くつを　{買|か}いました。{日曜日|にちようび}は　{雨|あめ}でしたから、{家|いえ}に　いました。{部屋|へや}を　そうじして、{音楽|おんがく}を　{聞|き}きました。{夜|よる}は　{母|はは}と　いっしょに　ごはんを　{作|つく}りました。{楽|たの}しい　{週末|しゅうまつ}でした。{来週|らいしゅう}も　{友達|ともだち}と　{出|で}かけたいです。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "日曜日は　どうして　家に　いましたか。",
+          "prompt_furigana": "{日曜日|にちようび}は　どうして　{家|いえ}に　いましたか。",
+          "options": [
+            "病気だったから",
+            "雨だったから",
+            "お金が　なかったから",
+            "友達が　来たから"
+          ],
+          "options_furigana": [
+            "{病気|びょうき}だったから",
+            "{雨|あめ}だったから",
+            "お{金|かね}が　なかったから",
+            "{友達|ともだち}が　{来|き}たから"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Bài viết: 日曜日は 雨でしたから、家に いました.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "買い物",
+          "meaning_vi": "mua sắm"
+        },
+        {
+          "word": "そうじ",
+          "meaning_vi": "dọn dẹp"
+        },
+        {
+          "word": "週末",
+          "meaning_vi": "cuối tuần"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-04",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "私の　部屋",
+      "topic": "home",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Phòng nhỏ nhưng sáng: giường cạnh cửa sổ, bàn ghế, sách, từ điển và bản đồ trên tường.",
+      "passages": [
+        {
+          "text": "私の　部屋は　小さいですが、明るくて　いい　部屋です。窓の　近くに　ベッドが　あります。ベッドの　隣に　机と　いすが　あります。机の　上に　本と　辞書が　あります。壁に　大きい　地図が　あります。私は　この　部屋で　勉強します。夜は　電気を　つけて、本を　読みます。",
+          "label": "Đọc mở rộng",
+          "furigana": "{私|わたし}の　{部屋|へや}は　{小|ちい}さいですが、{明|あか}るくて　いい　{部屋|へや}です。{窓|まど}の　{近|ちか}くに　ベッドが　あります。ベッドの　{隣|となり}に　{机|つくえ}と　いすが　あります。{机|つくえ}の　{上|うえ}に　{本|ほん}と　{辞書|じしょ}が　あります。{壁|かべ}に　{大|おお}きい　{地図|ちず}が　あります。{私|わたし}は　この　{部屋|へや}で　{勉強|べんきょう}します。{夜|よる}は　{電気|でんき}を　つけて、{本|ほん}を　{読|よ}みます。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "辞書は　どこに　ありますか。",
+          "prompt_furigana": "{辞書|じしょ}は　どこに　ありますか。",
+          "options": [
+            "ベッドの　上",
+            "机の　上",
+            "窓の　近く",
+            "壁"
+          ],
+          "options_furigana": [
+            "ベッドの　{上|うえ}",
+            "{机|つくえ}の　{上|うえ}",
+            "{窓|まど}の　{近|ちか}く",
+            "{壁|かべ}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Bài viết: 机の 上に 本と 辞書が あります.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "窓",
+          "meaning_vi": "cửa sổ"
+        },
+        {
+          "word": "机",
+          "meaning_vi": "cái bàn"
+        },
+        {
+          "word": "地図",
+          "meaning_vi": "bản đồ"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-05",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "すきな　食べ物",
+      "topic": "food",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Người viết rất thích cà ri (ăn mỗi tuần một lần), không thích cá lắm trong khi bạn thích.",
+      "passages": [
+        {
+          "text": "私は　カレーが　大好きです。毎週　一回　食べます。肉と　野菜を　たくさん　入れます。少し　辛いですが、とても　おいしいです。友達は　魚の　料理が　好きです。でも、私は　魚が　あまり　好きじゃ　ありません。今度、友達に　カレーを　作りたいです。",
+          "label": "Đọc mở rộng",
+          "furigana": "{私|わたし}は　カレーが　{大好|だいす}きです。{毎週|まいしゅう}　{一回|いっかい}　{食|た}べます。{肉|にく}と　{野菜|やさい}を　たくさん　{入|い}れます。{少|すこ}し　{辛|から}いですが、とても　おいしいです。{友達|ともだち}は　{魚|さかな}の　{料理|りょうり}が　{好|す}きです。でも、{私|わたし}は　{魚|さかな}が　あまり　{好|す}きじゃ　ありません。{今度|こんど}、{友達|ともだち}に　カレーを　{作|つく}りたいです。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "私は　何が　あまり　好きじゃ　ありませんか。",
+          "prompt_furigana": "{私|わたし}は　{何|なに}が　あまり　{好|す}きじゃ　ありませんか。",
+          "options": [
+            "カレー",
+            "肉",
+            "魚",
+            "野菜"
+          ],
+          "options_furigana": [
+            "カレー",
+            "{肉|にく}",
+            "{魚|さかな}",
+            "{野菜|やさい}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Bài viết: 魚が あまり 好きじゃ ありません.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "大好き",
+          "meaning_vi": "rất thích"
+        },
+        {
+          "word": "辛い",
+          "meaning_vi": "cay"
+        },
+        {
+          "word": "野菜",
+          "meaning_vi": "rau"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-06",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "クラスの　友達",
+      "topic": "school",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Lớp có học sinh nhiều nước: An đến từ Việt Nam, John người Mỹ; giờ nghỉ cùng nói tiếng Nhật.",
+      "passages": [
+        {
+          "text": "私の　クラスには　いろいろな　国の　学生が　います。アンさんは　ベトナムから　来ました。ジョンさんは　アメリカの　人です。二人は　日本語が　じょうずです。休みの　時間に、みんなで　日本語で　話します。クラスは　とても　楽しいです。私は　クラスの　みんなが　好きです。",
+          "label": "Đọc mở rộng",
+          "furigana": "{私|わたし}の　クラスには　いろいろな　{国|くに}の　{学生|がくせい}が　います。アンさんは　ベトナムから　{来|き}ました。ジョンさんは　アメリカの　{人|ひと}です。{二人|ふたり}は　{日本語|にほんご}が　じょうずです。{休|やす}みの　{時間|じかん}に、みんなで　{日本語|にほんご}で　{話|はな}します。クラスは　とても　{楽|たの}しいです。{私|わたし}は　クラスの　みんなが　{好|す}きです。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "アンさんは　どこから　来ましたか。",
+          "prompt_furigana": "アンさんは　どこから　{来|き}ましたか。",
+          "options": [
+            "アメリカ",
+            "ベトナム",
+            "日本",
+            "中国"
+          ],
+          "options_furigana": [
+            "アメリカ",
+            "ベトナム",
+            "{日本|にほん}",
+            "{中国|ちゅうごく}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Bài viết: アンさんは ベトナムから 来ました.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "国",
+          "meaning_vi": "đất nước"
+        },
+        {
+          "word": "休みの　時間",
+          "meaning_vi": "giờ nghỉ"
+        },
+        {
+          "word": "いろいろな",
+          "meaning_vi": "nhiều loại"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-07",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "スーパーで",
+      "topic": "shopping",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Đi siêu thị mua sữa, trứng, bánh mì, tổng cộng 450 yên.",
+      "passages": [
+        {
+          "text": "昨日、スーパーへ　行きました。牛乳と　卵と　パンを　買いました。牛乳は　百五十円、卵は　二百円、パンは　百円でした。全部で　四百五十円です。家に　帰って、すぐに　朝ごはんの　準備を　しました。私は　いつも　同じ　スーパーで　買い物を　します。",
+          "label": "Đọc mở rộng",
+          "furigana": "{昨日|きのう}、スーパーへ　{行|い}きました。{牛乳|ぎゅうにゅう}と　{卵|たまご}と　パンを　{買|か}いました。{牛乳|ぎゅうにゅう}は　{百五十円|ひゃくごじゅうえん}、{卵|たまご}は　{二百円|にひゃくえん}、パンは　{百円|ひゃくえん}でした。{全部|ぜんぶ}で　{四百五十円|よんひゃくごじゅうえん}です。{家|いえ}に　{帰|かえ}って、すぐに　{朝|あさ}ごはんの　{準備|じゅんび}を　しました。{私|わたし}は　いつも　{同|おな}じ　スーパーで　{買|か}い{物|もの}を　します。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "全部で　いくらでしたか。",
+          "prompt_furigana": "{全部|ぜんぶ}で　いくらでしたか。",
+          "options": [
+            "三百円",
+            "四百五十円",
+            "五百円",
+            "二百円"
+          ],
+          "options_furigana": [
+            "{三百円|さんびゃくえん}",
+            "{四百五十円|よんひゃくごじゅうえん}",
+            "{五百円|ごひゃくえん}",
+            "{二百円|にひゃくえん}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "150 + 200 + 100 = 450 yên.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "全部で",
+          "meaning_vi": "tổng cộng"
+        },
+        {
+          "word": "牛乳",
+          "meaning_vi": "sữa bò"
+        },
+        {
+          "word": "準備",
+          "meaning_vi": "chuẩn bị"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-08",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "春と　夏",
+      "topic": "weather",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Mùa xuân ấm, hoa anh đào đẹp; mùa hè rất nóng đi biển; người viết thích xuân nhất.",
+      "passages": [
+        {
+          "text": "日本の　春は　あたたかくて、桜が　きれいです。夏は　とても　暑いです。私は　夏に　海へ　行って、およぎます。冬は　寒いですが、北の　まちでは　雪が　たくさん　降ります。私は　春が　いちばん　好きです。秋も　涼しくて　いい　きせつです。日本の　きせつは　四つ　あります。",
+          "label": "Đọc mở rộng",
+          "furigana": "{日本|にほん}の　{春|はる}は　あたたかくて、{桜|さくら}が　きれいです。{夏|なつ}は　とても　{暑|あつ}いです。{私|わたし}は　{夏|なつ}に　{海|うみ}へ　{行|い}って、およぎます。{冬|ふゆ}は　{寒|さむ}いですが、{北|きた}の　まちでは　{雪|ゆき}が　たくさん　{降|ふ}ります。{私|わたし}は　{春|はる}が　いちばん　{好|す}きです。{秋|あき}も　{涼|すず}しくて　いい　きせつです。{日本|にほん}の　きせつは　{四|よっ}つ　あります。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "私が　いちばん　好きな　きせつは　いつですか。",
+          "prompt_furigana": "{私|わたし}が　いちばん　{好|す}きな　きせつは　いつですか。",
+          "options": [
+            "春",
+            "夏",
+            "秋",
+            "冬"
+          ],
+          "options_furigana": [
+            "{春|はる}",
+            "{夏|なつ}",
+            "{秋|あき}",
+            "{冬|ふゆ}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Bài viết: 私は 春が いちばん 好きです.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "桜",
+          "meaning_vi": "hoa anh đào"
+        },
+        {
+          "word": "暑い",
+          "meaning_vi": "nóng (thời tiết)"
+        },
+        {
+          "word": "雪",
+          "meaning_vi": "tuyết"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-09",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "京都りょこう",
+      "topic": "travel",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Chuyến đi Kyoto cùng gia đình mùa thu năm ngoái bằng tàu cao tốc, thăm chùa, nghỉ khách sạn.",
+      "passages": [
+        {
+          "text": "去年の　秋、家族と　京都へ　行きました。新幹線で　二時間ぐらい　かかりました。京都には　古い　おてらが　たくさん　あります。私たちは　おてらを　見て、写真を　撮りました。夕方、おいしい　料理を　食べて、ホテルに　泊まりました。来年も　また　行きたいです。",
+          "label": "Đọc mở rộng",
+          "furigana": "{去年|きょねん}の　{秋|あき}、{家族|かぞく}と　{京都|きょうと}へ　{行|い}きました。{新幹線|しんかんせん}で　{二時間|にじかん}ぐらい　かかりました。{京都|きょうと}には　{古|ふる}い　おてらが　たくさん　あります。{私|わたし}たちは　おてらを　{見|み}て、{写真|しゃしん}を　{撮|と}りました。{夕方|ゆうがた}、おいしい　{料理|りょうり}を　{食|た}べて、ホテルに　{泊|と}まりました。{来年|らいねん}も　また　{行|い}きたいです。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "京都まで　どのくらい　かかりましたか。",
+          "prompt_furigana": "{京都|きょうと}まで　どのくらい　かかりましたか。",
+          "options": [
+            "二時間ぐらい",
+            "二日",
+            "二十分",
+            "一週間"
+          ],
+          "options_furigana": [
+            "{二時間|にじかん}ぐらい",
+            "{二日|ふつか}",
+            "{二十分|にじゅっぷん}",
+            "{一週間|いっしゅうかん}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Bài viết: 新幹線で 二時間ぐらい かかりました.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "新幹線",
+          "meaning_vi": "tàu cao tốc Shinkansen"
+        },
+        {
+          "word": "泊まる",
+          "meaning_vi": "nghỉ lại (qua đêm)"
+        },
+        {
+          "word": "おてら",
+          "meaning_vi": "chùa"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-10",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "かぜを　ひきました",
+      "topic": "health",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Bị cảm tuần trước, đau đầu, sốt; nghỉ làm đi khám, bác sĩ dặn uống thuốc và ngủ sớm; nghỉ 3 ngày thì khỏe.",
+      "passages": [
+        {
+          "text": "先週、かぜを　ひきました。頭が　痛くて、熱も　ありました。会社を　休んで、病院へ　行きました。医者は　「薬を　飲んで、早く　寝て　ください」と　言いました。三日　休んで、元気に　なりました。今は　元気ですから、心配しないで　ください。",
+          "label": "Đọc mở rộng",
+          "furigana": "{先週|せんしゅう}、かぜを　ひきました。{頭|あたま}が　{痛|いた}くて、{熱|ねつ}も　ありました。{会社|かいしゃ}を　{休|やす}んで、{病院|びょういん}へ　{行|い}きました。{医者|いしゃ}は　「{薬|くすり}を　{飲|の}んで、{早|はや}く　{寝|ね}て　ください」と　{言|い}いました。{三日|みっか}　{休|やす}んで、{元気|げんき}に　なりました。{今|いま}は　{元気|げんき}ですから、{心配|しんぱい}しないで　ください。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "医者は　何と　言いましたか。",
+          "prompt_furigana": "{医者|いしゃ}は　{何|なん}と　{言|い}いましたか。",
+          "options": [
+            "薬を　飲んで、早く　寝て　ください",
+            "会社へ　行って　ください",
+            "お風呂に　入って　ください",
+            "外で　遊んで　ください"
+          ],
+          "options_furigana": [
+            "{薬|くすり}を　{飲|の}んで、{早|はや}く　{寝|ね}て　ください",
+            "{会社|かいしゃ}へ　{行|い}って　ください",
+            "お{風呂|ふろ}に　{入|はい}って　ください",
+            "{外|そと}で　{遊|あそ}んで　ください"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Bác sĩ dặn uống thuốc và ngủ sớm.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "熱",
+          "meaning_vi": "sốt"
+        },
+        {
+          "word": "薬",
+          "meaning_vi": "thuốc"
+        },
+        {
+          "word": "医者",
+          "meaning_vi": "bác sĩ"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-11",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "たんじょうび",
+      "topic": "birthday",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Sinh nhật 5/10: bạn đến nhà dự tiệc, mẹ làm bánh, bạn tặng hoa và sách, cả nhóm hát.",
+      "passages": [
+        {
+          "text": "十月　五日は　私の　誕生日です。友達が　家へ　来て、パーティーを　しました。母が　ケーキを　作って　くれました。友達は　花と　本を　くれました。みんなで　歌を　歌いました。とても　うれしい　一日でした。みんな　ありがとう。また　来年も　パーティーを　したいです。",
+          "label": "Đọc mở rộng",
+          "furigana": "{十月|じゅうがつ}　{五日|いつか}は　{私|わたし}の　{誕生日|たんじょうび}です。{友達|ともだち}が　{家|いえ}へ　{来|き}て、パーティーを　しました。{母|はは}が　ケーキを　{作|つく}って　くれました。{友達|ともだち}は　{花|はな}と　{本|ほん}を　くれました。みんなで　{歌|うた}を　{歌|うた}いました。とても　うれしい　{一日|いちにち}でした。みんな　ありがとう。また　{来年|らいねん}も　パーティーを　したいです。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "誕生日は　いつですか。",
+          "prompt_furigana": "{誕生日|たんじょうび}は　いつですか。",
+          "options": [
+            "十月　一日",
+            "十月　五日",
+            "五月　十日",
+            "五月　五日"
+          ],
+          "options_furigana": [
+            "{十月|じゅうがつ}　{一日|ついたち}",
+            "{十月|じゅうがつ}　{五日|いつか}",
+            "{五月|ごがつ}　{十日|とおか}",
+            "{五月|ごがつ}　{五日|いつか}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Bài viết: 十月五日は 私の 誕生日です.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "誕生日",
+          "meaning_vi": "sinh nhật"
+        },
+        {
+          "word": "うれしい",
+          "meaning_vi": "vui mừng"
+        },
+        {
+          "word": "歌う",
+          "meaning_vi": "hát"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-12",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "駅まで　行き方",
+      "topic": "directions",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Chỉ đường từ nhà đến ga: rẽ phải, đi thẳng, ngân hàng ở bên phải, rẽ trái cạnh ngân hàng thì tới ga.",
+      "passages": [
+        {
+          "text": "私の　家から　駅まで　歩いて　十分です。家を　出て、右へ　曲がります。大きい　道を　まっすぐ　行くと、右に　銀行が　あります。銀行の　隣の　道を　左へ　曲がると、駅が　あります。駅の　前には　本屋と　喫茶店が　あります。道は　難しくありません。",
+          "label": "Đọc mở rộng",
+          "furigana": "{私|わたし}の　{家|いえ}から　{駅|えき}まで　{歩|ある}いて　{十分|じゅっぷん}です。{家|いえ}を　{出|で}て、{右|みぎ}へ　{曲|ま}がります。{大|おお}きい　{道|みち}を　まっすぐ　{行|い}くと、{右|みぎ}に　{銀行|ぎんこう}が　あります。{銀行|ぎんこう}の　{隣|となり}の　{道|みち}を　{左|ひだり}へ　{曲|ま}がると、{駅|えき}が　あります。{駅|えき}の　{前|まえ}には　{本屋|ほんや}と　{喫茶店|きっさてん}が　あります。{道|みち}は　{難|むずか}しくありません。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "銀行の　隣の　道で　どう　しますか。",
+          "prompt_furigana": "{銀行|ぎんこう}の　{隣|となり}の　{道|みち}で　どう　しますか。",
+          "options": [
+            "右へ　曲がる",
+            "左へ　曲がる",
+            "まっすぐ　行く",
+            "止まる"
+          ],
+          "options_furigana": [
+            "{右|みぎ}へ　{曲|ま}がる",
+            "{左|ひだり}へ　{曲|ま}がる",
+            "まっすぐ　{行|い}く",
+            "{止|と}まる"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Bài viết: 銀行の 隣の 道を 左へ 曲がると、駅が あります.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "曲がる",
+          "meaning_vi": "rẽ"
+        },
+        {
+          "word": "まっすぐ",
+          "meaning_vi": "thẳng"
+        },
+        {
+          "word": "銀行",
+          "meaning_vi": "ngân hàng"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-13",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "わたしの　しゅみ",
+      "topic": "hobby",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Sở thích chụp ảnh: ngày nghỉ mang máy ảnh đi công viên, núi chụp hoa và chim rồi cho bạn xem.",
+      "passages": [
+        {
+          "text": "私の　趣味は　写真です。休みの　日に、小さい　カメラを　持って　公園や　山へ　行きます。花や　鳥の　写真を　たくさん　撮ります。撮った　写真は　友達に　見せます。友達は　「きれいですね」と　言って　くれます。来月は　山へ　行く　つもりです。早く　朝　起きるのは　大変ですが、楽しみです。",
+          "label": "Đọc mở rộng",
+          "furigana": "{私|わたし}の　{趣味|しゅみ}は　{写真|しゃしん}です。{休|やす}みの　{日|ひ}に、{小|ちい}さい　カメラを　{持|も}って　{公園|こうえん}や　{山|やま}へ　{行|い}きます。{花|はな}や　{鳥|とり}の　{写真|しゃしん}を　たくさん　{撮|と}ります。{撮|と}った　{写真|しゃしん}は　{友達|ともだち}に　{見|み}せます。{友達|ともだち}は　「きれいですね」と　{言|い}って　くれます。{来月|らいげつ}は　{山|やま}へ　{行|い}く　つもりです。{早|はや}く　{朝|あさ}　{起|お}きるのは　{大変|たいへん}ですが、{楽|たの}しみです。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "私は　何の　写真を　撮りますか。",
+          "prompt_furigana": "{私|わたし}は　{何|なに}の　{写真|しゃしん}を　{撮|と}りますか。",
+          "options": [
+            "車と　電車",
+            "花と　鳥",
+            "友達と　家族",
+            "料理"
+          ],
+          "options_furigana": [
+            "{車|くるま}と　{電車|でんしゃ}",
+            "{花|はな}と　{鳥|とり}",
+            "{友達|ともだち}と　{家族|かぞく}",
+            "{料理|りょうり}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Bài viết: 花や 鳥の 写真を たくさん 撮ります.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "趣味",
+          "meaning_vi": "sở thích"
+        },
+        {
+          "word": "撮る",
+          "meaning_vi": "chụp (ảnh)"
+        },
+        {
+          "word": "鳥",
+          "meaning_vi": "con chim"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-14",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "猫と　犬",
+      "topic": "animals",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Nhà có một con mèo trắng mắt xanh tên Mimi; Mimi không ưa chó to nhà bên cạnh nên chạy vào phòng.",
+      "passages": [
+        {
+          "text": "私の　家には　猫が　一匹　います。名前は　ミミです。ミミは　白くて、目が　青いです。隣の　家には　大きい　犬が　います。ミミは　その　犬が　あまり　好きじゃ　ありません。犬が　来ると、私の　部屋に　逃げます。ミミは　私の　大切な　家族です。毎日　一緒に　遊びます。",
+          "label": "Đọc mở rộng",
+          "furigana": "{私|わたし}の　{家|いえ}には　{猫|ねこ}が　{一匹|いっぴき}　います。{名前|なまえ}は　ミミです。ミミは　{白|しろ}くて、{目|め}が　{青|あお}いです。{隣|となり}の　{家|いえ}には　{大|おお}きい　{犬|いぬ}が　います。ミミは　その　{犬|いぬ}が　あまり　{好|す}きじゃ　ありません。{犬|いぬ}が　{来|く}ると、{私|わたし}の　{部屋|へや}に　{逃|に}げます。ミミは　{私|わたし}の　{大切|たいせつ}な　{家族|かぞく}です。{毎日|まいにち}　{一緒|いっしょ}に　{遊|あそ}びます。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "ミミは　どんな　猫ですか。",
+          "prompt_furigana": "ミミは　どんな　{猫|ねこ}ですか。",
+          "options": [
+            "黒くて　大きい",
+            "白くて　目が　青い",
+            "小さくて　赤い",
+            "茶色くて　長い"
+          ],
+          "options_furigana": [
+            "{黒|くろ}くて　{大|おお}きい",
+            "{白|しろ}くて　{目|め}が　{青|あお}い",
+            "{小|ちい}さくて　{赤|あか}い",
+            "{茶色|ちゃいろ}くて　{長|なが}い"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Bài viết: ミミは 白くて、目が 青いです.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "猫",
+          "meaning_vi": "con mèo"
+        },
+        {
+          "word": "逃げる",
+          "meaning_vi": "chạy trốn"
+        },
+        {
+          "word": "隣",
+          "meaning_vi": "bên cạnh"
+        }
+      ]
+    },
+    {
+      "id": "extensive-ja-n5-15",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "日本語の　勉強",
+      "topic": "study",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn. Tóm tắt: Học tiếng Nhật mỗi ngày 30 phút luyện kanji, nghe nhạc Nhật; muốn sang Nhật năm sau và nói chuyện bằng tiếng Nhật.",
+      "passages": [
+        {
+          "text": "私は　日本語を　勉強して　います。毎日　三十分　漢字を　練習します。日本語の　歌も　聞きます。漢字は　難しいですが、おもしろいです。来年、日本へ　行きたいです。その　時、日本の　人と　日本語で　話したいです。毎日　がんばります。日本語の　先生も　やさしいです。",
+          "label": "Đọc mở rộng",
+          "furigana": "{私|わたし}は　{日本語|にほんご}を　{勉強|べんきょう}して　います。{毎日|まいにち}　{三十分|さんじゅっぷん}　{漢字|かんじ}を　{練習|れんしゅう}します。{日本語|にほんご}の　{歌|うた}も　{聞|き}きます。{漢字|かんじ}は　{難|むずか}しいですが、おもしろいです。{来年|らいねん}、{日本|にほん}へ　{行|い}きたいです。その　{時|とき}、{日本|にほん}の　{人|ひと}と　{日本語|にほんご}で　{話|はな}したいです。{毎日|まいにち}　がんばります。{日本語|にほんご}の　{先生|せんせい}も　やさしいです。"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "私は　来年　何を　したいですか。",
+          "prompt_furigana": "{私|わたし}は　{来年|らいねん}　{何|なに}を　したいですか。",
+          "options": [
+            "日本へ　行きたい",
+            "日本語の　先生に　なりたい",
+            "歌を　歌いたい",
+            "会社を　休みたい"
+          ],
+          "options_furigana": [
+            "{日本|にほん}へ　{行|い}きたい",
+            "{日本語|にほんご}の　{先生|せんせい}に　なりたい",
+            "{歌|うた}を　{歌|うた}いたい",
+            "{会社|かいしゃ}を　{休|やす}みたい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Bài viết: 来年、日本へ 行きたいです.",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "練習",
+          "meaning_vi": "luyện tập"
+        },
+        {
+          "word": "難しい",
+          "meaning_vi": "khó"
+        },
+        {
+          "word": "来年",
+          "meaning_vi": "năm sau"
+        }
+      ]
+    }
+  ]
+}

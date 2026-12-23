@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-ja-choon-sokuon",
+      "exam": "jlpt",
+      "skill": "general",
+      "section": null,
+      "title": "Trường âm và âm ngắt っ: nhịp quyết định nghĩa",
+      "level_min": 1,
+      "order": 3,
+      "body_md": "## Vì sao quan trọng\nTiếng Nhật đếm theo **nhịp (mora)**. Kéo dài hay ngắt sai một nhịp có thể đổi từ. Nghiên cứu trên sinh viên Việt Nam cho thấy phân biệt âm ngắt (促音) và trường âm (長音) là điểm khó dai dẳng, nên luyện thường xuyên ngay từ đầu.\n\n## Trường âm (長音)\n- Với **a, i, u**: thêm chữ cùng hàng: おかあさん, おにいさん, すうじ.\n- Với **e**: thêm い (せんせい) hoặc え (おねえさん).\n- Với **o**: thêm う (ありがとう, おとうさん); một số từ dùng お (おおきい, とおい).\n- Với **katakana** dùng dấu **ー**: コーヒー, ケーキ.\n\n## Âm ngắt っ nhỏ (促音)\nChữ っ nhỏ báo hiệu dừng một nhịp trước phụ âm kế tiếp: きって (tem), ざっし (tạp chí), いっぱい. Khi gõ, nhân đôi phụ âm: kitte, zasshi.\n\n## Cặp tối thiểu nên luyện\n| Ngắn | Dài / có ngắt |\n|---|---|\n| おばさん (cô, dì) | おばあさん (bà) |\n| おじさん (chú, bác) | おじいさん (ông) |\n| ゆき (雪, tuyết) | ゆうき (勇気, dũng khí) |\n| とる (取る, lấy) | とおる (通る, đi qua) |\n| きて (来て, đến rồi) | きって (切手, tem) |\n| さか (坂, dốc) | さっか (作家, tác giả) |\n| ビル (tòa nhà) | ビール (bia) |\n\n## Cách luyện\n1. Vỗ tay theo từng nhịp: ゆうき = yu-u-ki (3 nhịp), ゆき = yu-ki (2 nhịp).\n2. Nghe cặp từ bằng chế độ nghe của ứng dụng và chọn từ đúng.\n3. Khi đọc to, tránh rút ngắn trường âm vì tiếng Việt không có độ dài nguyên âm rõ ràng như vậy."
+    }
+  ]
+}

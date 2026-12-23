@@ -173,6 +173,91 @@ Người Việt thường biết từ nhưng không nghe ra từ khi nói liền
 - DB thêm: `submissions.parent_id` (chuỗi phiên bản bài viết sửa lại), `dictation_logs` (lỗi theo loại âm), `reflections` (nguyên nhân sai do người học tự ghi), `error_profile` (nhóm lỗi viết/nói theo từng user).
 - `src/learning.rs::make_plan` phân bổ thời gian trong ngày theo vòng học của từng kỹ năng (ví dụ ngày nghe = 1 bài đề + chép chính tả câu sai + 5 phút shadowing), không chỉ "làm N câu".
 
+## Phương pháp đào tạo (đã tra cứu 23/12/2026)
+Mỗi ngôn ngữ dạy theo cách riêng. Mục này ghi phần chung và tiếng Anh; tiếng Trung ở `CHINESE_PLAN.md` §10, tiếng Nhật ở `JAPANESE_PLAN.md` §10. Nhãn cơ sở: **[NC]** nghiên cứu hoặc nguồn chính thức · **[SL]** suy ra từ cấu trúc đề · **[GĐ]** giả định của app, cần đo lại bằng dữ liệu người dùng.
+
+### Hiện trạng chung
+- `roadmap::generate` dùng một khung cho mọi kỳ thi: 5 giai đoạn; ngày học gồm thẻ từ 20% (10–30 phút), kỹ năng chính 65% phần còn lại, buổi phụ 35%. Chỉ buổi phụ khác nhau: tiếng Anh grammar/youtube/extensive, HSK `tones`, JLPT `error_review`. Buổi phụ chỉ có khi ngày học ≥ 50 phút.
+- `courses::make_question` bốc **ngẫu nhiên đều** một loại thẻ theo độ bền thẻ và không biết người học thi gì. `answer` tính Hard khi trả lời quá 10 giây, áp cho mọi loại thẻ.
+- Hạn mức từ mới chỉ có ở HSK (`vocab_quota`), cảnh báo ở mức cố định 30 từ/ngày (`HEAVY_NEW_WORDS`) và không tính tải ôn do chính hạn mức đó sinh ra.
+
+### Cách đưa phương pháp vào code
+| | **PA1: `src/method.rs`, bảng dữ liệu theo (kỳ thi, cấp). Khuyến nghị** | PA2: thêm `match exam` tại chỗ | PA3: `content/methods/*.json` |
+|---|---|---|---|
+| Cách làm | Hàm thuần `base_weights`, `day_mix`, `follow_for`, `card_kinds` (có trọng số), `new_cap`, `gate`; `roadmap` và `courses` chỉ gọi | Rẽ nhánh ngay trong `generate`, `make_question`, `answer` | Thêm loader, schema và validator |
+| Diff | 1 file mới khoảng 250 dòng + điểm nối | Lúc đầu nhỏ, sau phình theo ngôn ngữ × cấp | Lớn nhất |
+| Test | Unit test trên bảng, không cần DB | Chỉ test được qua `generate` | Thêm test validator |
+| Rủi ro | Phải giữ hành vi cũ của tiếng Anh (cần test hồi quy) | Logic rải rác, roadmap và courses dễ lệch nhau | Dữ liệu sai gây lỗi lúc chạy; quá mức cần cho v1 |
+
+Chọn PA1, theo tiền lệ `src/zh/blueprint.rs` (cấu trúc đề là bảng dữ liệu). Không cần migration: `Session` của courses thêm trường `exam` (serde default) lưu trong `state_json`.
+
+### Quy tắc chung cho 3 ngôn ngữ
+| Quy tắc | Nội dung | Cơ sở |
+|---|---|---|
+| Tải ôn của từ mới | Ở trạng thái ổn định, mỗi từ mới/ngày kéo theo khoảng 10 lượt ôn/ngày, tức khoảng 2 phút/ngày. `new_cap(phút thẻ/ngày) = ⌊phút × 5 ÷ 10⌋`; 20 phút → 10 từ/ngày | [NC] Anki: 20 thẻ mới/ngày → khoảng 200 lượt ôn/ngày · [GĐ] 5 thẻ/phút |
+| Trần từ mới/ngày | Anh 20 · Trung 20 từ + tối đa 10 chữ viết tay · Nhật 15 từ + tối đa 5 kanji | [GĐ], theo mặc định 20 của Anki |
+| Cảnh báo hạn mức | Bỏ ngưỡng cố định 30. Báo khi (số từ còn thiếu ÷ số ngày) > `new_cap`, kèm số phút/ngày cần thêm hoặc gợi ý lùi ngày thi | [NC] như dòng đầu |
+| Tỷ lệ nhớ | Giữ FSRS-6, mục tiêu 90% | [NC] Anki: 90% cân bằng giữa độ nhớ và khối lượng ôn |
+| Hướng thẻ | Thẻ mới: nhận diện (ngoại ngữ → Việt) vì nhanh. Thẻ đã bền: thêm sản sinh (Việt → ngoại ngữ), nhiều hay ít tùy đề có thi sản sinh không | [NC] Webb 2009; Nakata 2020 |
+| Ngưỡng Hard | Thẻ chọn > 10 giây, thẻ gõ > 20 giây mới tính Hard | [GĐ] Gõ IME chậm hơn, hiện bị tính Hard oan nên khoảng ôn bị rút ngắn |
+| Cân bằng 4 nhánh | Mỗi tuần dành thời gian xấp xỉ bằng nhau cho input có nghĩa, output có nghĩa, học hình thức ngôn ngữ và luyện trôi chảy; tổng kết tuần nêu nhánh nào dưới 15% | [NC] Nation 2007 |
+
+### Tiếng Anh (TOEIC/IELTS): phương pháp chọn
+1. **Giữ khung luyện thi 5 giai đoạn.** Chỉ đổi nội dung buổi học bên trong.
+2. **Nghe: chữa phần giải mã âm.** Sau bài nghe làm chép chính tả + shadowing các câu sai, 2–3 buổi/tuần × 10–15 phút ở giai đoạn Nền tảng và Kỹ năng.
+   - Cơ sở [NC] Hamada 2016: shadowing hiệu quả nhất với người trình độ thấp; làm sau bài nghe (d = 0,41) tốt hơn làm trước (d = 0,22); thấy thay đổi sau 1 tháng × 2 buổi/tuần.
+   - Hộp "Nghe lại → chép → shadowing" đã có (static/app.js:1183) nhưng lộ trình chưa xếp lịch cho nó.
+3. **Từ vựng theo tần suất và theo đề.** NGSL (2.809 từ) + TSL (1.250 từ) phủ 98,5% đề TOEIC. IELTS 5.5–6.5 ≈ B2 ≈ 3.250–3.750 lemma; 7–8 ≈ C1 ≈ 3.750–4.500+ (Milton 2010). Không đóng gói NGSL/TSL; dùng các khóa có sẵn theo kỳ thi:
+   - TOEIC: `mochi-course-1` (1000 từ cơ bản) khi mục tiêu < 600, sau đó `mochi-course-10` (NEW TOEIC, 848 từ).
+   - IELTS: `mochi-course-6` (1.063 từ) → `mochi-course-12` (cụm từ Viết/Nói, 389) → `mochi-course-13` (nâng cao, 447) khi mục tiêu ≥ 7.
+4. **TOEIC Part 5/6 là dạng điền từ.** Thêm thẻ `cloze` tiếng Anh lấy từ `example_en`. TOEIC L&R chỉ thi nhận diện nên thẻ gõ `vi2en` nhận trọng số thấp.
+5. **IELTS Viết/Nói.** Giữ process writing + sửa lỗi có trọng tâm. Lộ trình thêm **buổi viết lại** sau mỗi bài Viết; mỗi tuần 1 buổi Nói 120/90/60 giây (kỹ thuật 4/3/2, luyện trôi chảy).
+
+| Phân bổ một ngày (≥ 45 phút) | Thẻ từ | Kỹ năng chính | Buổi phụ theo kỹ năng chính |
+|---|---|---|---|
+| TOEIC | 15–20% | 50–55% | Nghe → chép + shadowing câu sai · Đọc → drill Part 5 hoặc đọc có giờ Part 7 |
+| IELTS | 15% | 50% | Viết → viết lại bản sửa · Nói → 120/90/60 giây · Nghe → chép + shadowing · Đọc → ngân hàng paraphrase |
+
+Ngày dưới 30 phút giữ như hiện tại (không có buổi phụ). [GĐ] cho các tỷ lệ cụ thể.
+
+| Độ bền thẻ (`level`) | TOEIC (trọng số) | IELTS (trọng số) |
+|---|---|---|
+| 1–2 | en2vi 2 · listen 1 | en2vi 2 · listen 1 |
+| 3  | en2vi 1 · listen 1 · cloze 2 | listen 1 · cloze 1 · vi2en 2 |
+| 4–5 | listen 1 · cloze 2 · vi2en 1 | cloze 1 · vi2en 2 · listen 1 |
+
+Học từ mới vẫn theo nhóm 5 từ. Hạn mức/ngày = min(20, `new_cap`, số từ còn thiếu của khóa khuyến nghị ÷ số ngày tới kỳ thi).
+
+#### Thay đổi code (phần chung + tiếng Anh)
+| Ưu tiên | File → hàm | Hành vi mới |
+|---|---|---|
+| P1 | `src/method.rs` (mới) | Chứa các bảng ở mục này và §10 của hai file kia; hàm thuần, có unit test |
+| P2 | `src/courses.rs::make_question`, `Session`, `start` | Chọn loại thẻ theo trọng số từ `method::card_kinds(lang, exam, cấp đề, level)`; `Session.exam` lấy từ hồ sơ đang dùng |
+| P3 | `src/courses.rs::make_question`, `question_view`, `grade` | `cloze` tiếng Anh: chọn câu `example_en` chứa từ (khớp nguyên từ, không phân biệt hoa thường), hint = `example_vi`; không có câu phù hợp thì dùng `en2vi` |
+| P4 | `src/courses.rs::answer` | Ngưỡng Hard theo loại thẻ (chọn 10 giây, gõ 20 giây) |
+| P5 | `src/roadmap.rs::generate`, `activity_vi`, `action`, `evidence_class`, `goals_for` | Activity mới `dictation` (mở Sổ lỗi lọc phần Nghe với hộp chép/shadowing; bằng chứng hoàn thành: có dòng `dictation_logs` trong ngày), ≥ 2 buổi/tuần ở Nền tảng/Kỹ năng. IELTS thêm `revision` trong 2 ngày sau mỗi `writing_task` (bằng chứng: bài nộp có `parent_id`). Mỗi tuần 1 `speaking_task` mang `fluency:true` |
+| P6 | `src/roadmap.rs::vocab_quota`, `vocab_quota_json`, `HEAVY_NEW_WORDS` | Mở hạn mức từ cho TOEIC/IELTS (còn thiếu = từ chưa có thẻ trong khóa khuyến nghị); cảnh báo theo `new_cap`; khi còn thiếu từ thì khối thẻ từ hằng ngày dùng `new_words` |
+| P7 | `src/roadmap.rs::METHOD_NOTES` | Viết lại theo phương pháp mới (chép/shadowing, cloze, hạn mức từ theo tải ôn) |
+| P8 | `static/app.js::runCourseQuiz` | Nhãn cho `cloze` tiếng Anh |
+
+**Test thêm**
+- `method`: mọi bảng có tổng trọng số > 0; TOEIC level 3 không có `vi2en`; `new_cap(20) = 10`.
+- `roadmap`:
+  - TOEIC 60 phút/ngày × 8 tuần có ≥ 2 `dictation` mỗi tuần Nền tảng/Kỹ năng.
+  - IELTS có `revision` sau `writing_task`.
+  - Hạn mức `new_words` ≤ `new_cap`.
+  - Hồi quy: tổng phút/ngày và số buổi thi thử tiếng Anh không đổi.
+- `courses`: `cloze` chỉ xuất hiện khi câu ví dụ chứa từ; ngưỡng Hard đúng theo loại thẻ.
+- `tests/courses.integration.cjs`: thêm luồng trả lời `cloze`.
+
+**Nguồn**
+- [Hamada 2016, Shadowing: Who benefits and how?](https://www.researchgate.net/publication/283911163_Shadowing_Who_benefits_and_how_Uncovering_a_booming_EFL_teaching_technique_for_listening_comprehension) · [Hamada, tóm tắt cho giáo viên (TESL Ontario)](http://contact.teslontario.org/wp-content/uploads/2018/08/Hamada-Shadowing.pdf)
+- [Nation 2007, The Four Strands](https://www.tandfonline.com/doi/abs/10.2167/illt039.0)
+- [TOEIC Service List + NGSL: độ phủ 98,5%](https://www.newgeneralservicelist.com/toeic-service-list) · [Milton 2010, vốn từ theo bậc CEFR](https://eurosla.org/monographs/EM02/Milton.pdf) · [Cambridge: khoảng 200 giờ có hướng dẫn cho mỗi bậc CEFR](https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours)
+- [Webb 2009, học cặp từ theo hướng tiếp nhận/sản sinh](https://www.researchgate.net/publication/249769008_The_Effects_of_Receptive_and_Productive_Learning_of_Word_Pairs_on_Vocabulary_Knowledge) · [Nakata 2020, Routledge Handbook of Vocabulary Studies](https://howtoeigo.net/research/wp-content/uploads/2021/03/Nakata-2020-The-Routledge-Handbook-of-Vocabulary-Studies_Part2.pdf)
+- [Anki manual, deck options (thẻ mới/ngày, tỷ lệ nhớ 90%)](https://docs.ankiweb.net/deck-options.html)
+- [Wei & Low 2017, ETS: biến động điểm TOEIC L&R](https://onlinelibrary.wiley.com/doi/full/10.1002/ets2.12186)
+
 ## Chấm điểm
 - **TOEIC LR**: bảng quy đổi raw → 5–495 cho mỗi phần (ETS không công bố bảng cố định nên dùng bảng ước tính, giao diện ghi rõ "ước tính"). Bài mini mock quy đổi theo tỷ lệ.
 - **IELTS L/R**: bảng quy đổi 40 câu → band phổ biến (Academic). Điểm overall = trung bình 4 kỹ năng, làm tròn theo luật .25 / .75.

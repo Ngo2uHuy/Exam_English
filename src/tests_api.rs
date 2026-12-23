@@ -2,7 +2,9 @@ use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
     content::{self, Exam, Item, Skill, Task},
-    db, scoring,
+    db,
+    ja::blueprint as jlpt_bp,
+    scoring,
     zh::blueprint::{self, Part},
 };
 use axum::{
@@ -49,6 +51,9 @@ struct Start {
     #[serde(default = "combined_skill")]
     skill: Skill,
     mode: String,
+    /// JLPT full mock: sit this authored set; without it the paper is drawn from the level pool.
+    #[serde(default)]
+    test_id: Option<String>,
 }
 fn combined_skill() -> Skill {
     Skill::General
@@ -98,6 +103,7 @@ fn select_items<'a>(
                 exam: i.exam,
                 skill,
                 mode: i.mode.clone(),
+                test_id: None,
             };
             items.extend(select_items(s, &part, hsk)?);
         }
@@ -225,11 +231,6 @@ async fn start(
         (Exam::Hsk, Skill::Speaking) => i.mode == "full",
         _ => false,
     };
-    // JLPT papers are built per level from ja::blueprint (J3); until then the English builder
-    // and its durations must not serve a JLPT mock.
-    if i.exam == Exam::Jlpt {
-        return Err(ApiError::bad_request("Thi thử JLPT chưa có"));
-    }
     if !skill_ok || !["mini", "full", "diagnostic"].contains(&i.mode.as_str()) {
         return Err(ApiError::bad_request(
             "Mode mini/full/diagnostic và kỹ năng listening/reading (HSK thêm writing; speaking = thi thử HSKK full)",
@@ -248,6 +249,8 @@ async fn start(
     };
     let built = if exam == Exam::Hsk.as_str() {
         build_hsk(&s, u, &i, crate::reports::hsk_level(target))?
+    } else if exam == Exam::Jlpt.as_str() {
+        build_jlpt(&s, &i, target.round().clamp(1.0, 5.0) as u8)?
     } else {
         let mut items = select_items(&s, &i, None)?;
         items.sort_by_key(|it| exam_order(it));
@@ -337,6 +340,31 @@ fn pick_tasks(
 /// Fills every item part of a paper from one `test_id` set: each part takes whole items of
 /// its section(s) summing to exactly its question count, in paper order. Returns the set
 /// closest to complete as the reason when none fits.
+/// A full HSK paper of `level` (item parts of the scored skills) can be assembled from the
+/// library; the roadmap schedules HSK mocks only then.
+pub(crate) fn hsk_full_ready(lib: &crate::content::Library, level: u8) -> bool {
+    let paper = blueprint::paper(level);
+    if paper.parts.is_empty() {
+        return false;
+    }
+    let skills = paper.skills();
+    let parts: Vec<&'static Part> = paper
+        .parts
+        .iter()
+        .filter(|p| skills.contains(&p.skill))
+        .collect();
+    let pool: Vec<&Item> = lib
+        .items
+        .iter()
+        .filter(|it| it.exam == Exam::Hsk && hsk_band(it.hsk_level) == Some(paper.level))
+        .collect();
+    let groups: Vec<String> = lib
+        .test_ids(Exam::Hsk)
+        .into_iter()
+        .filter(|g| pool.iter().any(|it| it.test_id.as_deref() == Some(g)))
+        .collect();
+    assemble_paper(&parts, &pool, &groups).is_ok()
+}
 fn assemble_paper<'a>(
     parts: &[&'static Part],
     pool: &[&'a Item],
@@ -347,53 +375,67 @@ fn assemble_paper<'a>(
     }
     let mut best: Option<(usize, String)> = None;
     for group in groups {
-        let mut left: Vec<&Item> = pool
+        let left: Vec<&Item> = pool
             .iter()
             .copied()
             .filter(|it| it.test_id.as_deref() == Some(group))
             .collect();
-        left.shuffle(&mut rand::rng());
-        let (mut picked, mut missing, mut short) = (vec![], vec![], 0);
-        for part in parts.iter().filter(|p| !p.task) {
-            let mut candidates: Vec<&Item> =
-                left.iter().copied().filter(|x| part.fits(x)).collect();
-            // Items pinned to this part go first, so an unpinned item cannot crowd them out
-            // and leave a later part sharing the form short.
-            candidates.sort_by_key(|x| x.paper_part != Some(part.no));
-            if let Some(sel) = select_exact(&candidates, part.count) {
-                left.retain(|x| !sel.iter().any(|y| y.id == x.id));
-                picked.push((*part, sel));
-            } else {
-                let have: usize = candidates.iter().map(|x| x.questions.len()).sum();
-                short += part.count.abs_diff(have).max(1);
-                let qtypes: Vec<String> = part
-                    .qtypes
-                    .iter()
-                    .map(|q| json!(q).as_str().unwrap_or_default().to_string())
-                    .collect();
-                missing.push(format!(
-                    "{} phần {} ({}, {} {}) cần {} câu, có {}",
-                    crate::reports::skill_vi(part.skill.as_str()),
-                    part.no,
-                    part.label_vi,
-                    part.sections.join("/"),
-                    qtypes.join("/"),
-                    part.count,
-                    have
-                ));
+        match fill_parts(parts, left) {
+            Ok(picked) => return Ok(picked),
+            Err((short, missing)) => {
+                if best.as_ref().is_none_or(|(n, _)| short < *n) {
+                    best = Some((short, format!("{group}: {missing}")));
+                }
             }
-        }
-        if missing.is_empty() {
-            return Ok(picked);
-        }
-        if best.as_ref().is_none_or(|(n, _)| short < *n) {
-            best = Some((short, format!("{group}: {}", missing.join("; "))));
         }
     }
     Err(best.map_or_else(
         || "chưa có bộ câu nào của cấp này gom bằng test_id".to_string(),
         |(_, m)| m,
     ))
+}
+/// Fills every item part with whole items from `left` summing to exactly its question count,
+/// in paper order; on failure returns how short it fell and which parts are missing.
+#[allow(clippy::type_complexity)]
+fn fill_parts<'a>(
+    parts: &[&'static Part],
+    mut left: Vec<&'a Item>,
+) -> Result<Vec<(&'static Part, Vec<&'a Item>)>, (usize, String)> {
+    left.shuffle(&mut rand::rng());
+    let (mut picked, mut missing, mut short) = (vec![], vec![], 0);
+    for part in parts.iter().filter(|p| !p.task) {
+        let mut candidates: Vec<&Item> = left.iter().copied().filter(|x| part.fits(x)).collect();
+        // Items pinned to this part go first, so an unpinned item cannot crowd them out
+        // and leave a later part sharing the form short.
+        candidates.sort_by_key(|x| x.paper_part != Some(part.no));
+        if let Some(sel) = select_exact(&candidates, part.count) {
+            left.retain(|x| !sel.iter().any(|y| y.id == x.id));
+            picked.push((*part, sel));
+        } else {
+            let have: usize = candidates.iter().map(|x| x.questions.len()).sum();
+            short += part.count.abs_diff(have).max(1);
+            let qtypes: Vec<String> = part
+                .qtypes
+                .iter()
+                .map(|q| json!(q).as_str().unwrap_or_default().to_string())
+                .collect();
+            missing.push(format!(
+                "{} phần {} ({}, {} {}) cần {} câu, có {}",
+                crate::reports::skill_vi(part.skill.as_str()),
+                part.no,
+                part.label_vi,
+                part.sections.join("/"),
+                qtypes.join("/"),
+                part.count,
+                have
+            ));
+        }
+    }
+    if missing.is_empty() {
+        Ok(picked)
+    } else {
+        Err((short, missing.join("; ")))
+    }
 }
 fn part_json(part: &Part, ids: &[String], substituted: bool) -> Value {
     json!({"skill":part.skill,"no":part.no,"label_vi":part.label_vi,"sections":part.sections,"qtypes":part.qtypes,"count":part.count,"task":part.task,"ids":ids,"substituted":substituted})
@@ -443,6 +485,7 @@ fn build_hsk<'a>(s: &'a AppState, u: i64, i: &Start, target: u8) -> Result<Built
                 exam: i.exam,
                 skill: Skill::Writing,
                 mode: i.mode.clone(),
+                test_id: None,
             };
             // Objective writing items are optional here; levels without them still diagnose L/R.
             if let Ok(found) = select_items(s, &w, Some(level)) {
@@ -547,6 +590,145 @@ fn build_hsk<'a>(s: &'a AppState, u: i64, i: &Start, target: u8) -> Result<Built
         duration,
     })
 }
+/// A paper cut to `1/divisor` of every mondai (at least one question), whole items only: when the
+/// exact size does not fit, the next smaller one does. Mondai the pool cannot serve are skipped.
+#[allow(clippy::type_complexity)]
+fn fill_short<'a>(
+    parts: &[&'static Part],
+    pool: &[&'a Item],
+    divisor: usize,
+) -> Vec<(&'static Part, Vec<&'a Item>)> {
+    let mut left = pool.to_vec();
+    left.shuffle(&mut rand::rng());
+    let mut picked = vec![];
+    for part in parts {
+        let want = (part.count / divisor).max(1);
+        let candidates: Vec<&Item> = left.iter().copied().filter(|x| part.fits(x)).collect();
+        if let Some(sel) = (1..=want).rev().find_map(|n| select_exact(&candidates, n)) {
+            left.retain(|x| !sel.iter().any(|y| y.id == x.id));
+            picked.push((*part, sel));
+        }
+    }
+    picked
+}
+/// A full JLPT paper of `level` can be assembled from the level's pool; the roadmap schedules
+/// JLPT mocks only then.
+pub(crate) fn jlpt_full_ready(lib: &crate::content::Library, level: u8) -> bool {
+    let paper = jlpt_bp::paper(level);
+    if !paper.checked() {
+        return false;
+    }
+    let parts: Vec<&'static Part> = paper.blocks.iter().flat_map(|b| b.parts.iter()).collect();
+    let pool: Vec<&Item> = lib
+        .items_in(Exam::Jlpt, None, None)
+        .filter(|it| it.jlpt_level == Some(paper.level) && !it.id.starts_with("extensive-"))
+        .collect();
+    fill_parts(&parts, pool).is_ok()
+}
+/// JLPT full papers follow `ja::blueprint` mondai by mondai for the blocks of the chosen skill:
+/// from one authored `test_id` set when asked, otherwise from the level's whole pool (mock sets
+/// and practice banks), so repeated mocks vary.
+fn build_jlpt<'a>(s: &'a AppState, i: &Start, level: u8) -> Result<Built<'a>, ApiError> {
+    let paper = jlpt_bp::paper(level);
+    let level = paper.level;
+    if !paper.checked() {
+        return Err(conflict(format!(
+            "Cấu trúc đề JLPT N{level} chưa được đối chiếu số câu từng mondai nên chưa có đề full; hiện có N5 và N4."
+        )));
+    }
+    let blocks: Vec<&jlpt_bp::Block> = paper.blocks_for(i.skill).collect();
+    let parts: Vec<&'static Part> = blocks.iter().flat_map(|b| b.parts.iter()).collect();
+    let pool: Vec<&Item> = s
+        .library
+        .items_in(Exam::Jlpt, None, None)
+        .filter(|it| it.jlpt_level == Some(level) && !it.id.starts_with("extensive-"))
+        .collect();
+    // Mini and diagnostic keep every mondai in proportion at a third / a fifth of the questions.
+    let divisor = match i.mode.as_str() {
+        "mini" => 3,
+        "diagnostic" => 5,
+        _ => 1,
+    };
+    let chosen = if divisor > 1 {
+        let short = fill_short(&parts, &pool, divisor);
+        if short.is_empty() {
+            Err("kho câu của cấp này không ghép được mondai nào".to_string())
+        } else {
+            Ok(short)
+        }
+    } else {
+        match &i.test_id {
+            Some(t) => {
+                if !pool.iter().any(|it| it.test_id.as_ref() == Some(t)) {
+                    return Err(ApiError::bad_request(format!(
+                        "Không có bộ đề JLPT N{level} với test_id này"
+                    )));
+                }
+                assemble_paper(&parts, &pool, std::slice::from_ref(t))
+            }
+            None => fill_parts(&parts, pool.clone())
+                .map_err(|(_, m)| format!("kho câu N{level}: {m}")),
+        }
+    }
+    .map_err(|why| {
+        conflict(format!(
+            "Chưa ghép đủ đề {} JLPT N{level} ({why}). Chọn bộ đề khác hoặc bổ sung câu hỏi rồi validate.",
+            i.mode
+        ))
+    })?;
+    // Library (file) order inside a mondai, as authored; the pool still mixes sets.
+    let rank = |it: &Item| {
+        s.library
+            .items
+            .iter()
+            .position(|x| std::ptr::eq(x, it))
+            .unwrap_or(usize::MAX)
+    };
+    let (mut items, mut layout) = (vec![], vec![]);
+    for b in &blocks {
+        for part in b.parts {
+            if let Some((_, sel)) = chosen.iter().find(|(p, _)| std::ptr::eq(*p, part)) {
+                let mut sel = sel.clone();
+                sel.sort_by_key(|x| rank(x));
+                let ids: Vec<String> = sel.iter().map(|x| x.id.clone()).collect();
+                let mut v = part_json(part, &ids, false);
+                v["block"] = json!(b.code);
+                v["count"] = json!(sel.iter().map(|x| x.questions.len()).sum::<usize>());
+                layout.push(v);
+                items.extend(sel);
+            }
+        }
+    }
+    let drafts = items
+        .iter()
+        .filter(|it| it.status.as_deref() != Some("reviewed"))
+        .count();
+    let block_rows: Vec<Value> = blocks
+        .iter()
+        .map(|b| json!({"code":b.code,"label":b.label,"skill":b.skill,"minutes":b.minutes}))
+        .collect();
+    let sections: Vec<Value> = paper
+        .sections
+        .iter()
+        .filter(|sc| i.skill == Skill::General || sc.skill == i.skill)
+        .map(|sc| json!({"code":sc.code,"label":sc.label,"skill":sc.skill,"max":sc.max,"min":sc.min}))
+        .collect();
+    let full: i64 = blocks.iter().map(|b| i64::from(b.minutes) * 60).sum();
+    let duration = if divisor > 1 {
+        (full / divisor as i64).max(600)
+    } else {
+        full
+    };
+    Ok(Built {
+        items,
+        tasks: vec![],
+        paper: Some(
+            json!({"jlpt_level":level,"kind":"jlpt","test_id":i.test_id,"blocks":block_rows,"parts":layout,
+            "sections":sections,"max_score":paper.max_score,"pass_score":paper.pass_score,"play_once":true,"unreviewed_items":drafts}),
+        ),
+        duration,
+    })
+}
 /// Items in a test the learner is still sitting. Practice, study, dictation and the error
 /// notebook would otherwise reveal their transcripts and answers mid-test.
 pub fn locked_items(
@@ -647,11 +829,51 @@ impl Record {
                     .map(|s| (s, i64::from(p.minutes(s)) * 60))
                     .collect()
             }
-            // Never built until the JLPT mock wave (start() rejects it); one window keeps
-            // stray records timed as a whole.
-            Exam::Jlpt => vec![(Skill::Reading, self.duration)],
+            // Reading-side blocks (文字・語彙, 文法・読解) come first, then 聴解.
+            Exam::Jlpt => {
+                let p = jlpt_bp::paper(self.jlpt_level());
+                [Skill::Reading, Skill::Listening]
+                    .into_iter()
+                    .map(|s| (s, i64::from(p.minutes(s)) * 60))
+                    .filter(|(_, len)| *len > 0)
+                    .collect()
+            }
         }
     }
+    fn jlpt_level(&self) -> u8 {
+        self.paper
+            .as_ref()
+            .and_then(|p| p["jlpt_level"].as_u64())
+            .map_or(5, |l| l.clamp(1, 5) as u8)
+    }
+}
+/// Timed blocks of a JLPT full mock with their windows, sat back to back from the start.
+fn jlpt_windows(r: &Record) -> Vec<(&'static jlpt_bp::Block, i64, i64)> {
+    let mut at = r.deadline - r.duration;
+    jlpt_bp::paper(r.jlpt_level())
+        .blocks_for(r.skill)
+        .map(|b| {
+            let start = at;
+            at += i64::from(b.minutes) * 60;
+            (b, start, at)
+        })
+        .collect()
+}
+/// Window in which an item may be answered (and its audio claimed). A JLPT full mock opens one
+/// block at a time, so 文字・語彙 and 文法・読解 lock each other although both are reading.
+fn item_window(r: &Record, it: &Item) -> (i64, i64) {
+    if r.exam == Exam::Jlpt && r.kind == "mock_full" {
+        let code = jlpt_bp::paper(r.jlpt_level())
+            .block_of(&it.section)
+            .map(|b| b.code);
+        if let Some((_, start, end)) = jlpt_windows(r)
+            .into_iter()
+            .find(|(b, ..)| Some(b.code) == code)
+        {
+            return (start, end);
+        }
+    }
+    section_window(r, it.skill)
 }
 // Combined full mocks have fixed consecutive windows (listening, reading, then HSK writing).
 // Derive windows from persisted timestamps so reloads cannot reset any clock.
@@ -679,7 +901,7 @@ fn active_answers(
     let mut result = r.draft.clone();
     for id in &r.ids {
         let item = s.library.item(id).ok_or_else(ApiError::not_found)?;
-        let (start, end) = section_window(r, item.skill);
+        let (start, end) = item_window(r, item);
         if now >= start
             && now < end
             && let Some(answers) = input.get(id)
@@ -775,13 +997,21 @@ fn view(s: &AppState, u: i64, id: i64) -> Result<Json<Value>, ApiError> {
             .filter(|skill| r.skill == Skill::General || r.skill == *skill)
             .collect()
     };
-    let windows: Vec<_> = skills
-        .into_iter()
-        .map(|skill| {
-            let (start, end) = section_window(&r, skill);
-            json!({"skill":skill,"starts_at":start,"deadline":end})
-        })
-        .collect();
+    let windows: Vec<_> = if r.exam == Exam::Jlpt && r.kind == "mock_full" {
+        // One window per timed block; two reading blocks share `skill`, so key on `block`.
+        jlpt_windows(&r)
+            .into_iter()
+            .map(|(b, start, end)| json!({"skill":b.skill,"block":b.code,"label":b.label,"starts_at":start,"deadline":end}))
+            .collect()
+    } else {
+        skills
+            .into_iter()
+            .map(|skill| {
+                let (start, end) = section_window(&r, skill);
+                json!({"skill":skill,"starts_at":start,"deadline":end})
+            })
+            .collect()
+    };
     let mut result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"deadline":r.deadline,"server_now":chrono::Utc::now().timestamp(),"duration_sec":r.duration,"section_windows":windows,"answers":r.draft,"audio_claimed":claimed,"items":r.ids.iter().filter_map(|id|s.library.item(id)).map(|it|public_item(it,r.score.is_some())).collect::<Vec<_>>(),"result":r.score});
     if r.exam == Exam::Hsk {
         let submitted: HashMap<String, i64> = {
@@ -803,6 +1033,19 @@ fn view(s: &AppState, u: i64, id: i64) -> Result<Json<Value>, ApiError> {
                 })
                 .collect::<Vec<_>>()
         );
+    }
+    if r.exam == Exam::Jlpt {
+        let paper = jlpt_bp::paper(r.jlpt_level());
+        result["jlpt_level"] = json!(r.jlpt_level());
+        result["paper"] = r.paper.clone().unwrap_or(Value::Null);
+        // JLPT listening is heard once (the audio endpoint grants one claim per item).
+        if let Some(items) = result["items"].as_array_mut() {
+            for v in items {
+                let section = v["section"].as_str().unwrap_or_default();
+                v["block"] = json!(paper.block_of(section).map(|b| b.code));
+                v["play_once"] = json!(v["skill"] == json!("listening"));
+            }
+        }
     }
     tx.commit()?;
     Ok(Json(result))
@@ -862,7 +1105,7 @@ async fn audio(
     if it.skill != Skill::Listening {
         return Err(ApiError::bad_request("Item không có audio"));
     }
-    let (start, end) = section_window(&r, it.skill);
+    let (start, end) = item_window(&r, it);
     let now = chrono::Utc::now().timestamp();
     if now < start || now >= end {
         return Err(ApiError(
@@ -952,6 +1195,9 @@ fn finish(
     if r.exam == Exam::Hsk {
         return finish_hsk(s, c, u, id, r, answers, expired, raw, per_item, feedback);
     }
+    if r.exam == Exam::Jlpt {
+        return finish_jlpt(s, c, u, id, r, answers, expired, raw, per_item, feedback);
+    }
     let mut scores = serde_json::Map::new();
     for (skill, (correct, total)) in &raw {
         scores.insert(skill.as_str().into(),json!({"correct":correct,"total":total,"score":scoring::estimate(r.exam,*skill,*correct,*total)}));
@@ -995,6 +1241,129 @@ fn set_estimate(
     };
     c.execute(sql, params![value, u, exam.as_str()])?;
     Ok(())
+}
+/// JLPT scoring (JAPANESE_PLAN.md §3.5): each 得点区分 = its max × share correct, the total
+/// passes at the level's pass mark only when every section reaches its 基準点; 参考情報 areas
+/// get A/B/C. Sections the attempt did not hold are `missing` and leave pass/fail open.
+#[allow(clippy::too_many_arguments)]
+fn finish_jlpt(
+    s: &AppState,
+    c: &rusqlite::Connection,
+    u: i64,
+    id: i64,
+    r: &Record,
+    answers: &Answers,
+    expired: bool,
+    raw: HashMap<Skill, (usize, usize)>,
+    per_item: HashMap<&str, usize>,
+    feedback: Vec<Value>,
+) -> Result<Value, ApiError> {
+    let level = r.jlpt_level();
+    let paper = jlpt_bp::paper(level);
+    let mut sec: HashMap<&str, (usize, usize)> = HashMap::new();
+    let mut area: HashMap<&str, (usize, usize)> = HashMap::new();
+    let mut drafts = 0;
+    for item_id in &r.ids {
+        let it = s.library.item(item_id).ok_or_else(ApiError::not_found)?;
+        let (k, n) = (
+            per_item.get(it.id.as_str()).copied().unwrap_or(0),
+            it.questions.len(),
+        );
+        drafts += usize::from(it.status.as_deref() != Some("reviewed"));
+        for (map, code) in [
+            (&mut sec, paper.section_of(&it.section).map(|x| x.code)),
+            (&mut area, paper.area_of(&it.section).map(|x| x.code)),
+        ] {
+            if let Some(code) = code {
+                let e = map.entry(code).or_default();
+                e.0 += k;
+                e.1 += n;
+            }
+        }
+    }
+    let note = "Ước tính: điểm phần = điểm tối đa × đúng/tổng; JLPT dùng 尺度得点 (thang cân bằng) nên chỉ tham khảo. Mốc đỗ và 基準点 theo JAPANESE_PLAN.md §2.6, chưa đối chiếu lại jlpt.jp (trang bảo trì 23/12/2026).";
+    let mut values = vec![];
+    let mut rows = vec![];
+    let mut missing = vec![];
+    let mut max = 0;
+    for sc in paper.sections {
+        match sec.get(sc.code) {
+            Some(&(k, n)) => {
+                let v = scoring::jlpt_section(k, n, sc.max);
+                values.push(v);
+                max += sc.max;
+                rows.push(json!({"code":sc.code,"label":sc.label,"skill":sc.skill,"correct":k,"total":n,"value":v,"max":sc.max,"min":sc.min,"below_min":v < f64::from(sc.min)}));
+            }
+            None => {
+                values.push(0.0);
+                missing.push(sc.code);
+            }
+        }
+    }
+    let t = scoring::jlpt_total(level, &values);
+    let failed: Vec<&str> = paper
+        .sections
+        .iter()
+        .zip(&t.below_min)
+        .filter(|(sc, below)| **below && !missing.contains(&sc.code))
+        .map(|(sc, _)| sc.code)
+        .collect();
+    let score = json!({"value":t.value,"max":max,"pass":paper.pass_score,"passed":(missing.is_empty()&&r.kind=="mock_full").then_some(t.passed),
+        "sections":rows,"failed_sections":failed,"missing":missing,
+        "scale":format!("JLPT N{level} tổng 0–{} ({})", paper.max_score, paper.sections.iter().map(|x| format!("{} 0–{}", x.label, x.max)).collect::<Vec<_>>().join(", ")),
+        "estimated":true,"note_vi":note});
+    let reference: Vec<Value> = paper
+        .areas
+        .iter()
+        .filter_map(|a| {
+            area.get(a.code).map(|&(k, n)| {
+                json!({"code":a.code,"label":a.label,"correct":k,"total":n,"grade":jlpt_bp::grade(k, n)})
+            })
+        })
+        .collect();
+    // Per skill so reports read listening/reading like the other exams; reading sums 言語知識・読解.
+    let mut scores = serde_json::Map::new();
+    let (mut correct, mut total) = (0, 0);
+    for (skill, (k, n)) in &raw {
+        correct += k;
+        total += n;
+        let value: f64 = rows
+            .iter()
+            .filter(|x| x["skill"] == json!(skill))
+            .filter_map(|x| x["value"].as_f64())
+            .sum();
+        scores.insert(skill.as_str().into(), json!({"correct":k,"total":n,"score":scoring::Score{value,estimated:true,note_vi:note}}));
+    }
+    let layout: Vec<Value> = r
+        .paper
+        .as_ref()
+        .and_then(|p| p["parts"].as_array())
+        .map(|parts| {
+            parts
+                .iter()
+                .map(|p| {
+                    let ids: Vec<&str> = p["ids"].as_array().map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
+                    let k: usize = ids.iter().map(|i| per_item.get(i).copied().unwrap_or(0)).sum();
+                    let n: usize = ids.iter().filter_map(|i| s.library.item(i)).map(|i| i.questions.len()).sum();
+                    json!({"block":p["block"],"skill":p["skill"],"no":p["no"],"label_vi":p["label_vi"],"correct":k,"total":n})
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let elapsed = elapsed_sec(r);
+    let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"jlpt_level":level,"correct":correct,"total":total,"score":score,"scores":scores,
+        "reference":reference,"parts":layout,"feedback":feedback,"expired":expired,"elapsed_sec":elapsed,"unreviewed_items":drafts,
+        "note_vi":if drafts > 0 {"Điểm ước tính từ bộ tự biên soạn; đề có câu do AI soạn chưa được người rà (draft) nên có thể còn lỗi. Không phải điểm thi chính thức."} else {"Điểm ước tính từ bộ tự biên soạn; không phải điểm thi chính thức."}});
+    c.execute("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3,draft_json=?4 WHERE id=?5 AND user_id=?6",params![total as i64,correct as i64,result.to_string(),json!(answers).to_string(),id,u])?;
+    if r.kind == "diagnostic" {
+        for (skill, (correct, total)) in &raw {
+            let value = scoring::estimate(r.exam, *skill, *correct, *total).value;
+            set_estimate(c, u, r.exam, *skill, value)?;
+        }
+        crate::production::update_diagnostic(c, u)?;
+    }
+    c.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),elapsed])?;
+    Ok(result)
 }
 /// HSK scoring: every part is 0..100 (objective questions plus essay/speaking tasks, a task
 /// counting as one question worth its estimate), the total uses the level's paper and pass
@@ -1382,6 +1751,122 @@ mod tests {
             }
         }
         assert!(assemble_paper(&parts, &pool, &[]).is_err());
+    }
+
+    /// A JLPT set laid out like the authored content: a reading mondai is one item holding all
+    /// its questions, listening is one item per question.
+    fn jlpt_set(level: u8, test_id: &str) -> Vec<Item> {
+        let mut items = vec![];
+        for b in jlpt_bp::paper(level).blocks {
+            for part in b.parts {
+                let size = if b.skill == Skill::Listening {
+                    1
+                } else {
+                    part.count
+                };
+                for n in 0..part.count / size {
+                    let qs: Vec<Value> = (0..size).map(|q| json!({"id":format!("q{q}"),"type":"mcq","options":["1","2","3","4"],"answer":"1"})).collect();
+                    items.push(serde_json::from_value(json!({"id":format!("{test_id}-{}-{n}",part.sections[0]),"exam":"jlpt","skill":b.skill,"section":part.sections[0],"level":1,"jlpt_level":level,"test_id":test_id,"title":"t","questions":qs})).unwrap());
+                }
+            }
+        }
+        items
+    }
+
+    #[test]
+    fn jlpt_full_paper_has_exact_counts_per_mondai_and_refuses_when_short() {
+        for (level, expect) in [(5u8, 67usize), (4, 85)] {
+            let paper = jlpt_bp::paper(level);
+            let parts: Vec<&'static Part> = paper
+                .blocks_for(Skill::General)
+                .flat_map(|b| b.parts.iter())
+                .collect();
+            let items = jlpt_set(level, "a");
+            let pool: Vec<&Item> = items.iter().collect();
+            for _ in 0..20 {
+                let got = assemble_paper(&parts, &pool, &["a".into()]).unwrap();
+                assert_eq!(got.len(), parts.len());
+                for (part, sel) in &got {
+                    assert_eq!(
+                        sel.iter().map(|i| i.questions.len()).sum::<usize>(),
+                        part.count
+                    );
+                    assert!(
+                        sel.iter()
+                            .all(|i| part.sections.contains(&i.section.as_str()))
+                    );
+                }
+                let n: usize = got
+                    .iter()
+                    .flat_map(|(_, s)| s.iter())
+                    .map(|i| i.questions.len())
+                    .sum();
+                assert_eq!(n, expect, "N{level}");
+            }
+            // Pool mode takes the same items without a test_id filter.
+            assert!(fill_parts(&parts, pool.clone()).is_ok());
+            // One 即時応答 question short: refused with the mondai named.
+            let short: Vec<&Item> = pool
+                .iter()
+                .copied()
+                .filter(|i| i.id != "a-l_sokuji-0")
+                .collect();
+            let why = assemble_paper(&parts, &short, &["a".into()]).err().unwrap();
+            assert!(
+                why.contains("聴解 もんだい4 即時応答") && why.contains("có"),
+                "{why}"
+            );
+            assert!(fill_parts(&parts, short).is_err());
+        }
+        // An N4 set cannot fill an N5 paper (用法 is not on it, counts differ).
+        let n5: Vec<&'static Part> = jlpt_bp::paper(5)
+            .blocks_for(Skill::General)
+            .flat_map(|b| b.parts.iter())
+            .collect();
+        let n4 = jlpt_set(4, "x");
+        assert!(assemble_paper(&n5, &n4.iter().collect::<Vec<_>>(), &["x".into()]).is_err());
+    }
+
+    #[test]
+    fn jlpt_blocks_open_one_at_a_time() {
+        let mut r = Record {
+            ids: vec![],
+            score: None,
+            deadline: 10000 + 90 * 60,
+            draft: Answers::new(),
+            exam: Exam::Jlpt,
+            skill: Skill::General,
+            kind: "mock_full".into(),
+            duration: 90 * 60,
+            tasks: vec![],
+            paper: Some(json!({"jlpt_level":5})),
+        };
+        let item = |section: &str, skill: &str| -> Item {
+            serde_json::from_value(json!({"id":section,"exam":"jlpt","skill":skill,"section":section,"level":1,"jlpt_level":5,"title":"t","questions":[]})).unwrap()
+        };
+        // N5: 文字・語彙 20', 文法・読解 40', 聴解 30'.
+        assert_eq!(item_window(&r, &item("v_yomi", "reading")), (10000, 11200));
+        assert_eq!(item_window(&r, &item("r_joho", "reading")), (11200, 13600));
+        assert_eq!(
+            item_window(&r, &item("l_kadai", "listening")),
+            (13600, 15400)
+        );
+        assert_eq!(section_window(&r, Skill::Listening), (13600, 15400));
+        assert_eq!(
+            jlpt_windows(&r)
+                .iter()
+                .map(|(b, ..)| b.code)
+                .collect::<Vec<_>>(),
+            ["moji_goi", "bunpo_dokkai", "choukai"]
+        );
+        // A listening-only full mock is one 聴解 window.
+        r.skill = Skill::Listening;
+        r.duration = 30 * 60;
+        r.deadline = 10000 + 30 * 60;
+        assert_eq!(
+            item_window(&r, &item("l_kadai", "listening")),
+            (10000, 11800)
+        );
     }
 
     #[test]

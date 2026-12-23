@@ -30,6 +30,7 @@
         if (rest[1] === 'n') { out += 'ん'; i += /^nn[aiueoy]/.test(rest) ? 1 : 2; continue; }
         if (!/^n[aiueoy]/.test(rest)) { out += 'ん'; i += 1; continue; }
       }
+      if (rest.startsWith('tch')) { out += 'っ'; i += 1; continue; }
       if (two.length === 2 && two[0] === two[1] && /[bcdfghjklmpqrstvwxyz]/.test(two[0])) { out += 'っ'; i += 1; continue; }
       const hit = KEYS.find(k => rest.startsWith(k));
       if (hit) { out += BASE[hit]; i += hit.length; continue; }
@@ -71,6 +72,17 @@
     }
     return wrap;
   }
+  // Like ruby(), but 「target」 pieces (vocabulary mondai) are underlined, brackets kept; options.underline switches that on.
+  function rich(text, options = {}) {
+    const wrap = document.createElement('span');
+    wrap.lang = 'ja'; wrap.className = 'ja-text';
+    for (const piece of String(text || '').split(/(「[^」]*」)/u)) {
+      if (!piece) continue;
+      const nodes = [...ruby(piece, options).childNodes];
+      if (options.underline && piece.startsWith('「')) { const u = document.createElement('u'); u.className = 'ja-target'; u.append(...nodes); wrap.append(u); } else wrap.append(...nodes);
+    }
+    return wrap;
+  }
   // mode: 'all' | 'over' (only kanji beyond the target level) | 'off'. rt keeps its space, so lines do not jump when it changes.
   const MODES = ['all', 'over', 'off'];
   const setFurigana = (container, mode) => { if (container) container.dataset.furigana = MODES.includes(mode) ? mode : 'all'; };
@@ -101,12 +113,14 @@
     }
     return map.get(key);
   }
+  // Kana for the server (JA_TTS_INPUT=kana): an explicit reading, else the furigana marks of the text.
+  const reading = line => line.reading || (/\{[^|{}]+\|[^{}]+\}/.test(String(line.text || '')) ? kana(line.text) : '');
   function stop() { current?.abort(); window.speechSynthesis?.cancel?.(); }
 
   async function speakServer(lines, options) {
     const {rate = .9, onLine = () => {}, isCancelled = () => false} = options, control = new AbortController(), {signal} = control, map = new Map();
     current = control;
-    const request = line => fetch('/api/speech', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify({text: plain(line.text).slice(0, 200), lang: 'ja', voice_id: serverVoice(map, line), gender: line.gender === 'female' ? 'female' : 'male', ...(line.reading ? {reading: line.reading} : {})})})
+    const request = line => fetch('/api/speech', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify({text: plain(line.text).slice(0, 200), lang: 'ja', voice_id: serverVoice(map, line), gender: line.gender === 'female' ? 'female' : 'male', ...(reading(line) ? {reading: reading(line).slice(0, 200)} : {})})})
       .then(r => { if (!r.ok) throw new Error('speech ' + r.status); return r.json(); }).then(d => d.url);
     let index = 0, pending = null;
     try {
@@ -162,5 +176,8 @@
     window.speechSynthesis.addEventListener?.('voiceschanged', done, {once: true}); setTimeout(done, 1000);
   });
 
-  window.EnglishPathJa = {LANG, composing, onEnter, hasKanji, hasJa, looksLatin, toKana, toHira, toKata, parse, plain, kana, ruby, setFurigana, nextFurigana, markLang, watch, chunks, rateFor, voices, hasVoice, ready, speak, stop};
+  // True when a ja-JP browser voice or the local ja engine can speak; timed listening needs it before the one-time audio is claimed.
+  const canSpeak = async () => (await ready()) || await serverJa();
+
+  window.EnglishPathJa = {LANG, composing, onEnter, hasKanji, hasJa, looksLatin, toKana, toHira, toKata, parse, plain, kana, ruby, rich, setFurigana, nextFurigana, markLang, watch, chunks, rateFor, voices, hasVoice, ready, canSpeak, speak, stop};
 })();

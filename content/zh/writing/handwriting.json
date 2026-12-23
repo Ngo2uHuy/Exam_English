@@ -1,0 +1,5243 @@
+{
+  "source": "Danh sách chữ viết tay (hsk_write) trích từ content/zh/hanzi/chars.json; pinyin, nghĩa và từ ví dụ lấy từ content/zh/vocab/hsk{1,2,3}.json. Sinh bằng scripts/zh/build_handwriting.cjs. Chỉ dùng nội bộ.",
+  "courses": [
+    {
+      "id": "zh-handwriting",
+      "slug": "zh-handwriting",
+      "title": "Chữ viết tay HSK 1–3",
+      "goal": "Viết tay các chữ trong danh sách viết HSK 1–3",
+      "description": "250 chữ: 100 chữ HSK 1–2 và 150 chữ HSK 3. Nhìn pinyin, nghĩa và từ chứa chữ, viết ra giấy rồi lật thẻ tự chấm Nhớ/Quên.",
+      "order": 40,
+      "lang": "zh"
+    }
+  ],
+  "course_lessons": [
+    {
+      "id": "zhw-l01",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 1 · HSK 1–2",
+      "subtitle": "一 七 九 了 二 人 儿 八 几 十",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 1
+    },
+    {
+      "id": "zhw-l02",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 2 · HSK 1–2",
+      "subtitle": "三 上 下 个 么 也 习 口 大 女",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 2
+    },
+    {
+      "id": "zhw-l03",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 3 · HSK 1–2",
+      "subtitle": "子 小 工 不 中 为 书 五 什 今",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 3
+    },
+    {
+      "id": "zhw-l04",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 4 · HSK 1–2",
+      "subtitle": "六 分 午 天 少 文 日 月 比 长",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 4
+    },
+    {
+      "id": "zhw-l05",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 5 · HSK 1–2",
+      "subtitle": "他 以 们 写 半 去 叫 可 四 对",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 5
+    },
+    {
+      "id": "zhw-l06",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 6 · HSK 1–2",
+      "subtitle": "打 汉 生 会 同 名 后 吗 在 地",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 6
+    },
+    {
+      "id": "zhw-l07",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 7 · HSK 1–2",
+      "subtitle": "多 她 好 妈 字 岁 年 有 百 边",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 7
+    },
+    {
+      "id": "zhw-l08",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 8 · HSK 1–2",
+      "subtitle": "两 作 你 我 时 来 没 男 过 那",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 8
+    },
+    {
+      "id": "zhw-l09",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 9 · HSK 1–2",
+      "subtitle": "间 和 国 姐 学 爸 现 的 还 这",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 9
+    },
+    {
+      "id": "zhw-l10",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 10 · HSK 1–2",
+      "subtitle": "很 是 点 要 语 说 哥 家 爱 茶",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 10
+    },
+    {
+      "id": "zhw-l11",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 11 · HSK 3",
+      "subtitle": "力 又 久 于 勺 山 干 才 马 办",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 11
+    },
+    {
+      "id": "zhw-l12",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 12 · HSK 3",
+      "subtitle": "化 区 心 斤 方 毛 片 牙 风 且",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 12
+    },
+    {
+      "id": "zhw-l13",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 13 · HSK 3",
+      "subtitle": "业 主 冬 加 北 卡 发 句 处 平",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 13
+    },
+    {
+      "id": "zhw-l14",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 14 · HSK 3",
+      "subtitle": "必 瓜 用 目 丢 伞 全 共 冰 刚",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 14
+    },
+    {
+      "id": "zhw-l15",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 15 · HSK 3",
+      "subtitle": "务 合 向 如 安 当 收 灯 礼 级",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 15
+    },
+    {
+      "id": "zhw-l16",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 16 · HSK 3",
+      "subtitle": "羊 而 耳 节 行 讲 阳 页 助 努",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 16
+    },
+    {
+      "id": "zhw-l17",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 17 · HSK 3",
+      "subtitle": "声 层 应 张 成 把 护 报 更 李",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 17
+    },
+    {
+      "id": "zhw-l18",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 18 · HSK 3",
+      "subtitle": "求 汽 纸 角 言 饮 其 典 净 刻",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 18
+    },
+    {
+      "id": "zhw-l19",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 19 · HSK 3",
+      "subtitle": "单 参 受 变 图 定 实 怕 或 放",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 19
+    },
+    {
+      "id": "zhw-l20",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 20 · HSK 3",
+      "subtitle": "板 河 法 物 直 空 练 育 该 饱",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 20
+    },
+    {
+      "id": "zhw-l21",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 21 · HSK 3",
+      "subtitle": "信 养 南 咱 响 城 复 带 急 总",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 21
+    },
+    {
+      "id": "zhw-l22",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 22 · HSK 3",
+      "subtitle": "挺 故 春 查 树 段 活 相 秋 种",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 22
+    },
+    {
+      "id": "zhw-l23",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 23 · HSK 3",
+      "subtitle": "结 者 胖 轻 重 闻 音 须 饺 香",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 23
+    },
+    {
+      "id": "zhw-l24",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 24 · HSK 3",
+      "subtitle": "借 凉 哭 夏 差 换 海 特 瓶 般",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 24
+    },
+    {
+      "id": "zhw-l25",
+      "course_id": "zh-handwriting",
+      "title": "Viết tay 25 · HSK 3",
+      "subtitle": "草 调 适 选 除 难 假 被 渴 答",
+      "emoji": "✍️",
+      "image_url": null,
+      "order": 25
+    }
+  ],
+  "course_words": [
+    {
+      "id": "zhw:一",
+      "lesson_id": "zhw-l01",
+      "term": "一",
+      "meaning_vi": "một",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yī",
+        "hanviet": "nhất",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "一下",
+            "pinyin": "yīxià",
+            "vi": "một chút; thử"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:七",
+      "lesson_id": "zhw-l01",
+      "term": "七",
+      "meaning_vi": "bảy",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qī",
+        "hanviet": "thất",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "七",
+            "pinyin": "qī",
+            "vi": "bảy"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:九",
+      "lesson_id": "zhw-l01",
+      "term": "九",
+      "meaning_vi": "chín",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiǔ",
+        "hanviet": "cửu",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "九",
+            "pinyin": "jiǔ",
+            "vi": "chín"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:了",
+      "lesson_id": "zhw-l01",
+      "term": "了",
+      "meaning_vi": "(trợ từ hoàn thành, thay đổi trạng thái)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "le",
+        "hanviet": "liễu",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "为了",
+            "pinyin": "wèile",
+            "vi": "để; vì"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:二",
+      "lesson_id": "zhw-l01",
+      "term": "二",
+      "meaning_vi": "hai",
+      "image_url": null,
+      "zh": {
+        "pinyin": "èr",
+        "hanviet": "nhị",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "二",
+            "pinyin": "èr",
+            "vi": "hai"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:人",
+      "lesson_id": "zhw-l01",
+      "term": "人",
+      "meaning_vi": "người",
+      "image_url": null,
+      "zh": {
+        "pinyin": "rén",
+        "hanviet": "nhân",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "家人",
+            "pinyin": "jiārén",
+            "vi": "người nhà"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:儿",
+      "lesson_id": "zhw-l01",
+      "term": "儿",
+      "meaning_vi": "«nhi» trong 儿子: con trai",
+      "image_url": null,
+      "zh": {
+        "pinyin": "r",
+        "hanviet": "nhi",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "儿子",
+            "pinyin": "érzi",
+            "vi": "con trai"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:八",
+      "lesson_id": "zhw-l01",
+      "term": "八",
+      "meaning_vi": "tám",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bā",
+        "hanviet": "bát",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "八",
+            "pinyin": "bā",
+            "vi": "tám"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:几",
+      "lesson_id": "zhw-l01",
+      "term": "几",
+      "meaning_vi": "mấy; vài",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jǐ",
+        "hanviet": "cơ",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "几乎",
+            "pinyin": "jīhū",
+            "vi": "hầu như; gần như"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:十",
+      "lesson_id": "zhw-l01",
+      "term": "十",
+      "meaning_vi": "mười",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shí",
+        "hanviet": "thập",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "十",
+            "pinyin": "shí",
+            "vi": "mười"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:三",
+      "lesson_id": "zhw-l02",
+      "term": "三",
+      "meaning_vi": "ba",
+      "image_url": null,
+      "zh": {
+        "pinyin": "sān",
+        "hanviet": "tam",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "三",
+            "pinyin": "sān",
+            "vi": "ba"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:上",
+      "lesson_id": "zhw-l02",
+      "term": "上",
+      "meaning_vi": "trên; lên",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shàng",
+        "hanviet": "thượng",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "上午",
+            "pinyin": "shàngwǔ",
+            "vi": "buổi sáng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:下",
+      "lesson_id": "zhw-l02",
+      "term": "下",
+      "meaning_vi": "dưới; xuống",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xià",
+        "hanviet": "hạ",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "一下",
+            "pinyin": "yīxià",
+            "vi": "một chút; thử"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:个",
+      "lesson_id": "zhw-l02",
+      "term": "个",
+      "meaning_vi": "cái; con; người (lượng từ chung)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gè",
+        "hanviet": "cá",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "哪个",
+            "pinyin": "nǎge",
+            "vi": "cái nào; người nào"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:么",
+      "lesson_id": "zhw-l02",
+      "term": "么",
+      "meaning_vi": "«ma» trong 什么: cái gì; gì",
+      "image_url": null,
+      "zh": {
+        "pinyin": "me",
+        "hanviet": "ma",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "什么",
+            "pinyin": "shénme",
+            "vi": "cái gì; gì"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:也",
+      "lesson_id": "zhw-l02",
+      "term": "也",
+      "meaning_vi": "cũng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yě",
+        "hanviet": "dã",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "也",
+            "pinyin": "yě",
+            "vi": "cũng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:习",
+      "lesson_id": "zhw-l02",
+      "term": "习",
+      "meaning_vi": "«tập» trong 学习: học tập",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xí",
+        "hanviet": "tập",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "学习",
+            "pinyin": "xuéxí",
+            "vi": "học tập"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:口",
+      "lesson_id": "zhw-l02",
+      "term": "口",
+      "meaning_vi": "miệng; (lượng từ) người trong nhà",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kǒu",
+        "hanviet": "khẩu",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "门口",
+            "pinyin": "ménkǒu",
+            "vi": "cửa ra vào; cổng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:大",
+      "lesson_id": "zhw-l02",
+      "term": "大",
+      "meaning_vi": "to; lớn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dà",
+        "hanviet": "đại",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "大学",
+            "pinyin": "dàxué",
+            "vi": "đại học"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:女",
+      "lesson_id": "zhw-l02",
+      "term": "女",
+      "meaning_vi": "nữ; gái",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nǚ",
+        "hanviet": "nữ",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "女儿",
+            "pinyin": "nǚ'ér",
+            "vi": "con gái"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:子",
+      "lesson_id": "zhw-l03",
+      "term": "子",
+      "meaning_vi": "(hậu tố danh từ); con",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zi",
+        "hanviet": "tử",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "儿子",
+            "pinyin": "érzi",
+            "vi": "con trai"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:小",
+      "lesson_id": "zhw-l03",
+      "term": "小",
+      "meaning_vi": "nhỏ; bé",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiǎo",
+        "hanviet": "tiểu",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "小学",
+            "pinyin": "xiǎoxué",
+            "vi": "tiểu học"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:工",
+      "lesson_id": "zhw-l03",
+      "term": "工",
+      "meaning_vi": "«công» trong 工作: làm việc; công việc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gōng",
+        "hanviet": "công",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "工作",
+            "pinyin": "gōngzuò",
+            "vi": "làm việc; công việc"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:不",
+      "lesson_id": "zhw-l03",
+      "term": "不",
+      "meaning_vi": "không",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bù",
+        "hanviet": "bất",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "不要",
+            "pinyin": "bùyào",
+            "vi": "đừng; không cần; không muốn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:中",
+      "lesson_id": "zhw-l03",
+      "term": "中",
+      "meaning_vi": "giữa; trong",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhōng",
+        "hanviet": "trung",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "中午",
+            "pinyin": "zhōngwǔ",
+            "vi": "buổi trưa"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:为",
+      "lesson_id": "zhw-l03",
+      "term": "为",
+      "meaning_vi": "vì; cho",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wèi",
+        "hanviet": "vị",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "因为",
+            "pinyin": "yīnwèi",
+            "vi": "bởi vì"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:书",
+      "lesson_id": "zhw-l03",
+      "term": "书",
+      "meaning_vi": "sách",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shū",
+        "hanviet": "thư",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "书店",
+            "pinyin": "shūdiàn",
+            "vi": "hiệu sách"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:五",
+      "lesson_id": "zhw-l03",
+      "term": "五",
+      "meaning_vi": "năm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wǔ",
+        "hanviet": "ngũ",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "五",
+            "pinyin": "wǔ",
+            "vi": "năm"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:什",
+      "lesson_id": "zhw-l03",
+      "term": "什",
+      "meaning_vi": "«thập» trong 什么: cái gì; gì",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shén",
+        "hanviet": "thập",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "什么",
+            "pinyin": "shénme",
+            "vi": "cái gì; gì"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:今",
+      "lesson_id": "zhw-l03",
+      "term": "今",
+      "meaning_vi": "«kim» trong 今天: hôm nay",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jīn",
+        "hanviet": "kim",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "今天",
+            "pinyin": "jīntiān",
+            "vi": "hôm nay"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:六",
+      "lesson_id": "zhw-l04",
+      "term": "六",
+      "meaning_vi": "sáu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "liù",
+        "hanviet": "lục",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "六",
+            "pinyin": "liù",
+            "vi": "sáu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:分",
+      "lesson_id": "zhw-l04",
+      "term": "分",
+      "meaning_vi": "phút (đồng hồ); xu; điểm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "fēn",
+        "hanviet": "phân",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "分钟",
+            "pinyin": "fēnzhōng",
+            "vi": "phút"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:午",
+      "lesson_id": "zhw-l04",
+      "term": "午",
+      "meaning_vi": "«ngọ» trong 上午: buổi sáng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wǔ",
+        "hanviet": "ngọ",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "上午",
+            "pinyin": "shàngwǔ",
+            "vi": "buổi sáng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:天",
+      "lesson_id": "zhw-l04",
+      "term": "天",
+      "meaning_vi": "ngày; trời",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tiān",
+        "hanviet": "thiên",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "今天",
+            "pinyin": "jīntiān",
+            "vi": "hôm nay"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:少",
+      "lesson_id": "zhw-l04",
+      "term": "少",
+      "meaning_vi": "ít; thiếu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shǎo",
+        "hanviet": "thiểu",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "多少",
+            "pinyin": "duōshao",
+            "vi": "bao nhiêu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:文",
+      "lesson_id": "zhw-l04",
+      "term": "文",
+      "meaning_vi": "«văn» trong 中文: tiếng Trung",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wén",
+        "hanviet": "văn",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "中文",
+            "pinyin": "zhōngwén",
+            "vi": "tiếng Trung"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:日",
+      "lesson_id": "zhw-l04",
+      "term": "日",
+      "meaning_vi": "ngày (trong tháng); nhật",
+      "image_url": null,
+      "zh": {
+        "pinyin": "rì",
+        "hanviet": "nhật",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "星期日",
+            "pinyin": "xīngqīrì",
+            "vi": "Chủ nhật"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:月",
+      "lesson_id": "zhw-l04",
+      "term": "月",
+      "meaning_vi": "tháng; trăng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yuè",
+        "hanviet": "nguyệt",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "月亮",
+            "pinyin": "yuèliang",
+            "vi": "mặt trăng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:比",
+      "lesson_id": "zhw-l04",
+      "term": "比",
+      "meaning_vi": "so sánh; hơn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bǐ",
+        "hanviet": "tỉ",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "比如",
+            "pinyin": "bǐrú",
+            "vi": "ví dụ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:长",
+      "lesson_id": "zhw-l04",
+      "term": "长",
+      "meaning_vi": "dài",
+      "image_url": null,
+      "zh": {
+        "pinyin": "cháng",
+        "hanviet": "trường",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "校长",
+            "pinyin": "xiàozhǎng",
+            "vi": "hiệu trưởng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:他",
+      "lesson_id": "zhw-l05",
+      "term": "他",
+      "meaning_vi": "anh ấy; ông ấy",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tā",
+        "hanviet": "tha",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "他们",
+            "pinyin": "tāmen",
+            "vi": "họ; các anh ấy"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:以",
+      "lesson_id": "zhw-l05",
+      "term": "以",
+      "meaning_vi": "«dĩ» trong 可以: có thể; được phép",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yǐ",
+        "hanviet": "dĩ",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "可以",
+            "pinyin": "kěyǐ",
+            "vi": "có thể; được phép"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:们",
+      "lesson_id": "zhw-l05",
+      "term": "们",
+      "meaning_vi": "(hậu tố chỉ số nhiều của người)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "men",
+        "hanviet": "môn",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "他们",
+            "pinyin": "tāmen",
+            "vi": "họ; các anh ấy"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:写",
+      "lesson_id": "zhw-l05",
+      "term": "写",
+      "meaning_vi": "viết",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiě",
+        "hanviet": "tả",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "写",
+            "pinyin": "xiě",
+            "vi": "viết"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:半",
+      "lesson_id": "zhw-l05",
+      "term": "半",
+      "meaning_vi": "nửa; một nửa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bàn",
+        "hanviet": "bán",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "一半",
+            "pinyin": "yībàn",
+            "vi": "một nửa"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:去",
+      "lesson_id": "zhw-l05",
+      "term": "去",
+      "meaning_vi": "đi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qù",
+        "hanviet": "khứ",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "去年",
+            "pinyin": "qùnián",
+            "vi": "năm ngoái"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:叫",
+      "lesson_id": "zhw-l05",
+      "term": "叫",
+      "meaning_vi": "gọi; tên là; bảo",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiào",
+        "hanviet": "khiếu",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "叫",
+            "pinyin": "jiào",
+            "vi": "gọi; tên là; bảo"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:可",
+      "lesson_id": "zhw-l05",
+      "term": "可",
+      "meaning_vi": "nhưng; (nhấn mạnh)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kě",
+        "hanviet": "khả",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "可以",
+            "pinyin": "kěyǐ",
+            "vi": "có thể; được phép"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:四",
+      "lesson_id": "zhw-l05",
+      "term": "四",
+      "meaning_vi": "bốn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "sì",
+        "hanviet": "tứ",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "四季",
+            "pinyin": "sìjì",
+            "vi": "bốn mùa"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:对",
+      "lesson_id": "zhw-l05",
+      "term": "对",
+      "meaning_vi": "đúng; đối với",
+      "image_url": null,
+      "zh": {
+        "pinyin": "duì",
+        "hanviet": "đối",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "对不起",
+            "pinyin": "duìbùqǐ",
+            "vi": "xin lỗi"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:打",
+      "lesson_id": "zhw-l06",
+      "term": "打",
+      "meaning_vi": "đánh; chơi (bóng); gọi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dǎ",
+        "hanviet": "đả",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "打电话",
+            "pinyin": "dǎdiànhuà",
+            "vi": "gọi điện thoại"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:汉",
+      "lesson_id": "zhw-l06",
+      "term": "汉",
+      "meaning_vi": "«hán» trong 汉字: chữ Hán",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hàn",
+        "hanviet": "hán",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "汉字",
+            "pinyin": "hànzì",
+            "vi": "chữ Hán"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:生",
+      "lesson_id": "zhw-l06",
+      "term": "生",
+      "meaning_vi": "«sinh» trong 先生: ông; ngài; chồng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shēng",
+        "hanviet": "sinh",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "先生",
+            "pinyin": "xiānsheng",
+            "vi": "ông; ngài; chồng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:会",
+      "lesson_id": "zhw-l06",
+      "term": "会",
+      "meaning_vi": "biết (đã học được); sẽ; có thể",
+      "image_url": null,
+      "zh": {
+        "pinyin": "huì",
+        "hanviet": "hội",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "一会儿",
+            "pinyin": "yīhuìr",
+            "vi": "một lúc; lát nữa"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:同",
+      "lesson_id": "zhw-l06",
+      "term": "同",
+      "meaning_vi": "«đồng» trong 同学: bạn học",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tóng",
+        "hanviet": "đồng",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "同学",
+            "pinyin": "tóngxué",
+            "vi": "bạn học"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:名",
+      "lesson_id": "zhw-l06",
+      "term": "名",
+      "meaning_vi": "tên; (lượng từ) người",
+      "image_url": null,
+      "zh": {
+        "pinyin": "míng",
+        "hanviet": "danh",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "名字",
+            "pinyin": "míngzi",
+            "vi": "tên"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:后",
+      "lesson_id": "zhw-l06",
+      "term": "后",
+      "meaning_vi": "sau; phía sau",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hòu",
+        "hanviet": "hậu",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "后面",
+            "pinyin": "hòumiàn",
+            "vi": "phía sau"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:吗",
+      "lesson_id": "zhw-l06",
+      "term": "吗",
+      "meaning_vi": "(trợ từ nghi vấn)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "ma",
+        "hanviet": "ma",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "吗",
+            "pinyin": "ma",
+            "vi": "(trợ từ nghi vấn)"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:在",
+      "lesson_id": "zhw-l06",
+      "term": "在",
+      "meaning_vi": "ở; tại; đang",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zài",
+        "hanviet": "tại",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "正在",
+            "pinyin": "zhèngzài",
+            "vi": "đang"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:地",
+      "lesson_id": "zhw-l06",
+      "term": "地",
+      "meaning_vi": "(trợ từ đứng sau trạng ngữ)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "de",
+        "hanviet": "địa",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "地铁",
+            "pinyin": "dìtiě",
+            "vi": "tàu điện ngầm"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:多",
+      "lesson_id": "zhw-l07",
+      "term": "多",
+      "meaning_vi": "nhiều; đông",
+      "image_url": null,
+      "zh": {
+        "pinyin": "duō",
+        "hanviet": "đa",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "多少",
+            "pinyin": "duōshao",
+            "vi": "bao nhiêu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:她",
+      "lesson_id": "zhw-l07",
+      "term": "她",
+      "meaning_vi": "cô ấy; bà ấy",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tā",
+        "hanviet": "tha",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "她们",
+            "pinyin": "tāmen",
+            "vi": "họ (nữ)"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:好",
+      "lesson_id": "zhw-l07",
+      "term": "好",
+      "meaning_vi": "tốt; hay; khoẻ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hǎo",
+        "hanviet": "hiếu",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "你好",
+            "pinyin": "nǐhǎo",
+            "vi": "xin chào"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:妈",
+      "lesson_id": "zhw-l07",
+      "term": "妈",
+      "meaning_vi": "«ma» trong 妈妈: mẹ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "mā",
+        "hanviet": "ma",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "妈妈",
+            "pinyin": "māma",
+            "vi": "mẹ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:字",
+      "lesson_id": "zhw-l07",
+      "term": "字",
+      "meaning_vi": "chữ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zì",
+        "hanviet": "tự",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "名字",
+            "pinyin": "míngzi",
+            "vi": "tên"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:岁",
+      "lesson_id": "zhw-l07",
+      "term": "岁",
+      "meaning_vi": "tuổi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "suì",
+        "hanviet": "tuế",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "岁",
+            "pinyin": "suì",
+            "vi": "tuổi"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:年",
+      "lesson_id": "zhw-l07",
+      "term": "年",
+      "meaning_vi": "năm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nián",
+        "hanviet": "niên",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "今年",
+            "pinyin": "jīnnián",
+            "vi": "năm nay"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:有",
+      "lesson_id": "zhw-l07",
+      "term": "有",
+      "meaning_vi": "có",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yǒu",
+        "hanviet": "hữu",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "有些",
+            "pinyin": "yǒuxiē",
+            "vi": "có một số; hơi"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:百",
+      "lesson_id": "zhw-l07",
+      "term": "百",
+      "meaning_vi": "trăm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bǎi",
+        "hanviet": "bách",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "百",
+            "pinyin": "bǎi",
+            "vi": "trăm"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:边",
+      "lesson_id": "zhw-l07",
+      "term": "边",
+      "meaning_vi": "bên; phía (hậu tố chỉ phương hướng)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "biān",
+        "hanviet": "biên",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "外边",
+            "pinyin": "wàibian",
+            "vi": "bên ngoài"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:两",
+      "lesson_id": "zhw-l08",
+      "term": "两",
+      "meaning_vi": "hai (dùng trước lượng từ)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "liǎng",
+        "hanviet": "lưỡng",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "两",
+            "pinyin": "liǎng",
+            "vi": "hai (dùng trước lượng từ)"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:作",
+      "lesson_id": "zhw-l08",
+      "term": "作",
+      "meaning_vi": "«tác» trong 工作: làm việc; công việc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zuò",
+        "hanviet": "tác",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "工作",
+            "pinyin": "gōngzuò",
+            "vi": "làm việc; công việc"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:你",
+      "lesson_id": "zhw-l08",
+      "term": "你",
+      "meaning_vi": "bạn; anh; chị (ngôi thứ hai)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nǐ",
+        "hanviet": "nễ",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "你们",
+            "pinyin": "nǐmen",
+            "vi": "các bạn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:我",
+      "lesson_id": "zhw-l08",
+      "term": "我",
+      "meaning_vi": "tôi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wǒ",
+        "hanviet": "ngã",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "我们",
+            "pinyin": "wǒmen",
+            "vi": "chúng tôi; chúng ta"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:时",
+      "lesson_id": "zhw-l08",
+      "term": "时",
+      "meaning_vi": "lúc; khi; giờ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shí",
+        "hanviet": "thời",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "小时",
+            "pinyin": "xiǎoshí",
+            "vi": "giờ; tiếng (đơn vị thời gian)"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:来",
+      "lesson_id": "zhw-l08",
+      "term": "来",
+      "meaning_vi": "đến; tới; lại",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lái",
+        "hanviet": "lai",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "上来",
+            "pinyin": "shànglái",
+            "vi": "lên đây"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:没",
+      "lesson_id": "zhw-l08",
+      "term": "没",
+      "meaning_vi": "«một» trong 没事: không sao; rảnh",
+      "image_url": null,
+      "zh": {
+        "pinyin": "méi",
+        "hanviet": "một",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "没事",
+            "pinyin": "méishì",
+            "vi": "không sao; rảnh"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:男",
+      "lesson_id": "zhw-l08",
+      "term": "男",
+      "meaning_vi": "nam; trai",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nán",
+        "hanviet": "nam",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "男朋友",
+            "pinyin": "nánpéngyou",
+            "vi": "bạn trai"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:过",
+      "lesson_id": "zhw-l08",
+      "term": "过",
+      "meaning_vi": "qua; trải qua",
+      "image_url": null,
+      "zh": {
+        "pinyin": "guò",
+        "hanviet": "quá",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "过去",
+            "pinyin": "guòqù",
+            "vi": "đi qua; đi sang"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:那",
+      "lesson_id": "zhw-l08",
+      "term": "那",
+      "meaning_vi": "đó; kia; vậy thì",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nà",
+        "hanviet": "na",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "那个",
+            "pinyin": "nàge",
+            "vi": "cái kia; người kia"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:间",
+      "lesson_id": "zhw-l09",
+      "term": "间",
+      "meaning_vi": "gian; căn (phòng)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiān",
+        "hanviet": "gian",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "房间",
+            "pinyin": "fángjiān",
+            "vi": "phòng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:和",
+      "lesson_id": "zhw-l09",
+      "term": "和",
+      "meaning_vi": "và; với; cùng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hé",
+        "hanviet": "hoà",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "和",
+            "pinyin": "hé",
+            "vi": "và; với; cùng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:国",
+      "lesson_id": "zhw-l09",
+      "term": "国",
+      "meaning_vi": "nước; quốc gia",
+      "image_url": null,
+      "zh": {
+        "pinyin": "guó",
+        "hanviet": "quốc",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "中国",
+            "pinyin": "zhōngguó",
+            "vi": "Trung Quốc"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:姐",
+      "lesson_id": "zhw-l09",
+      "term": "姐",
+      "meaning_vi": "«thư» trong 姐姐: chị gái",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiě",
+        "hanviet": "thư",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "姐姐",
+            "pinyin": "jiějie",
+            "vi": "chị gái"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:学",
+      "lesson_id": "zhw-l09",
+      "term": "学",
+      "meaning_vi": "học",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xué",
+        "hanviet": "học",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "上学",
+            "pinyin": "shàngxué",
+            "vi": "đi học"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:爸",
+      "lesson_id": "zhw-l09",
+      "term": "爸",
+      "meaning_vi": "«bả» trong 爸爸: bố; ba; cha",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bà",
+        "hanviet": "bả",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "爸爸",
+            "pinyin": "bàba",
+            "vi": "bố; ba; cha"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:现",
+      "lesson_id": "zhw-l09",
+      "term": "现",
+      "meaning_vi": "«hiện» trong 现在: bây giờ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiàn",
+        "hanviet": "hiện",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "现在",
+            "pinyin": "xiànzài",
+            "vi": "bây giờ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:的",
+      "lesson_id": "zhw-l09",
+      "term": "的",
+      "meaning_vi": "(trợ từ chỉ sở hữu, định ngữ)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "de",
+        "hanviet": "đích",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "有的",
+            "pinyin": "yǒude",
+            "vi": "có (người, cái); một số"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:还",
+      "lesson_id": "zhw-l09",
+      "term": "还",
+      "meaning_vi": "còn; vẫn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hái",
+        "hanviet": "hoàn",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "还是",
+            "pinyin": "háishi",
+            "vi": "hay là; vẫn là"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:这",
+      "lesson_id": "zhw-l09",
+      "term": "这",
+      "meaning_vi": "này; đây",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhè",
+        "hanviet": "giá",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "这个",
+            "pinyin": "zhège",
+            "vi": "cái này; người này"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:很",
+      "lesson_id": "zhw-l10",
+      "term": "很",
+      "meaning_vi": "rất",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hěn",
+        "hanviet": "ngận",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "很",
+            "pinyin": "hěn",
+            "vi": "rất"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:是",
+      "lesson_id": "zhw-l10",
+      "term": "是",
+      "meaning_vi": "là; phải",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shì",
+        "hanviet": "thị",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "但是",
+            "pinyin": "dànshì",
+            "vi": "nhưng; tuy nhiên"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:点",
+      "lesson_id": "zhw-l10",
+      "term": "点",
+      "meaning_vi": "giờ; điểm; chấm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "diǎn",
+        "hanviet": "điểm",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "一点儿",
+            "pinyin": "yīdiǎnr",
+            "vi": "một chút"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:要",
+      "lesson_id": "zhw-l10",
+      "term": "要",
+      "meaning_vi": "muốn; cần; sắp",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yào",
+        "hanviet": "yếu",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "不要",
+            "pinyin": "bùyào",
+            "vi": "đừng; không cần; không muốn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:语",
+      "lesson_id": "zhw-l10",
+      "term": "语",
+      "meaning_vi": "«ngữ» trong 汉语: tiếng Hán; tiếng Trung",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yǔ",
+        "hanviet": "ngữ",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "汉语",
+            "pinyin": "hànyǔ",
+            "vi": "tiếng Hán; tiếng Trung"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:说",
+      "lesson_id": "zhw-l10",
+      "term": "说",
+      "meaning_vi": "nói",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shuō",
+        "hanviet": "thuyết",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "说话",
+            "pinyin": "shuōhuà",
+            "vi": "nói chuyện"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:哥",
+      "lesson_id": "zhw-l10",
+      "term": "哥",
+      "meaning_vi": "«ca» trong 哥哥: anh trai",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gē",
+        "hanviet": "ca",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "哥哥",
+            "pinyin": "gēge",
+            "vi": "anh trai"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:家",
+      "lesson_id": "zhw-l10",
+      "term": "家",
+      "meaning_vi": "nhà; gia đình",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiā",
+        "hanviet": "gia",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "大家",
+            "pinyin": "dàjiā",
+            "vi": "mọi người"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:爱",
+      "lesson_id": "zhw-l10",
+      "term": "爱",
+      "meaning_vi": "yêu; thích; yêu mến",
+      "image_url": null,
+      "zh": {
+        "pinyin": "ài",
+        "hanviet": "ái",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "爱好",
+            "pinyin": "àihào",
+            "vi": "sở thích; yêu thích"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:茶",
+      "lesson_id": "zhw-l10",
+      "term": "茶",
+      "meaning_vi": "trà",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chá",
+        "hanviet": "trà",
+        "hsk": 1,
+        "examples": [
+          {
+            "zh": "奶茶",
+            "pinyin": "nǎichá",
+            "vi": "trà sữa"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:力",
+      "lesson_id": "zhw-l11",
+      "term": "力",
+      "meaning_vi": "«lực» trong 努力: cố gắng; chăm chỉ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lì",
+        "hanviet": "lực",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "努力",
+            "pinyin": "nǔlì",
+            "vi": "cố gắng; chăm chỉ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:又",
+      "lesson_id": "zhw-l11",
+      "term": "又",
+      "meaning_vi": "lại; lại nữa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yòu",
+        "hanviet": "hựu",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "又",
+            "pinyin": "yòu",
+            "vi": "lại; lại nữa"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:久",
+      "lesson_id": "zhw-l11",
+      "term": "久",
+      "meaning_vi": "lâu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiǔ",
+        "hanviet": "cửu",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "不久",
+            "pinyin": "bùjiǔ",
+            "vi": "không lâu; chẳng bao lâu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:于",
+      "lesson_id": "zhw-l11",
+      "term": "于",
+      "meaning_vi": "«vu» trong 关于: về; liên quan đến",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yú",
+        "hanviet": "vu",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "关于",
+            "pinyin": "guānyú",
+            "vi": "về; liên quan đến"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:勺",
+      "lesson_id": "zhw-l11",
+      "term": "勺",
+      "meaning_vi": "«chước» trong 勺子: thìa; muôi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "sháo",
+        "hanviet": "chước",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "勺子",
+            "pinyin": "sháozi",
+            "vi": "thìa; muôi"
+          }
+        ],
+        "status": "draft"
+      }
+    },
+    {
+      "id": "zhw:山",
+      "lesson_id": "zhw-l11",
+      "term": "山",
+      "meaning_vi": "núi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shān",
+        "hanviet": "sơn",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "山",
+            "pinyin": "shān",
+            "vi": "núi"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:干",
+      "lesson_id": "zhw-l11",
+      "term": "干",
+      "meaning_vi": "làm (việc)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gàn",
+        "hanviet": "cán",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "干净",
+            "pinyin": "gānjìng",
+            "vi": "sạch sẽ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:才",
+      "lesson_id": "zhw-l11",
+      "term": "才",
+      "meaning_vi": "mới; chỉ mới",
+      "image_url": null,
+      "zh": {
+        "pinyin": "cái",
+        "hanviet": "tài",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "刚才",
+            "pinyin": "gāngcái",
+            "vi": "vừa rồi; lúc nãy"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:马",
+      "lesson_id": "zhw-l11",
+      "term": "马",
+      "meaning_vi": "ngựa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "mǎ",
+        "hanviet": "mã",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "马上",
+            "pinyin": "mǎshàng",
+            "vi": "ngay; lập tức"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:办",
+      "lesson_id": "zhw-l11",
+      "term": "办",
+      "meaning_vi": "làm; xử lý; lo liệu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bàn",
+        "hanviet": "biện",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "办法",
+            "pinyin": "bànfǎ",
+            "vi": "cách; biện pháp"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:化",
+      "lesson_id": "zhw-l12",
+      "term": "化",
+      "meaning_vi": "«hoá» trong 变化: thay đổi; sự thay đổi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "huà",
+        "hanviet": "hoá",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "变化",
+            "pinyin": "biànhuà",
+            "vi": "thay đổi; sự thay đổi"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:区",
+      "lesson_id": "zhw-l12",
+      "term": "区",
+      "meaning_vi": "«khu» trong 小区: khu dân cư",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qū",
+        "hanviet": "khu",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "小区",
+            "pinyin": "xiǎoqū",
+            "vi": "khu dân cư"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:心",
+      "lesson_id": "zhw-l12",
+      "term": "心",
+      "meaning_vi": "«tâm» trong 关心: quan tâm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xīn",
+        "hanviet": "tâm",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "关心",
+            "pinyin": "guānxīn",
+            "vi": "quan tâm"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:斤",
+      "lesson_id": "zhw-l12",
+      "term": "斤",
+      "meaning_vi": "cân (0,5 kg)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jīn",
+        "hanviet": "cân",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "公斤",
+            "pinyin": "gōngjīn",
+            "vi": "ki-lô-gam"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:方",
+      "lesson_id": "zhw-l12",
+      "term": "方",
+      "meaning_vi": "«phương» trong 东方: phương đông",
+      "image_url": null,
+      "zh": {
+        "pinyin": "fāng",
+        "hanviet": "phương",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "东方",
+            "pinyin": "dōngfāng",
+            "vi": "phương đông"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:毛",
+      "lesson_id": "zhw-l12",
+      "term": "毛",
+      "meaning_vi": "hào (1/10 tệ); lông",
+      "image_url": null,
+      "zh": {
+        "pinyin": "máo",
+        "hanviet": "mao",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "羽毛球",
+            "pinyin": "yǔmáoqiú",
+            "vi": "cầu lông"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:片",
+      "lesson_id": "zhw-l12",
+      "term": "片",
+      "meaning_vi": "«phiến» trong 照片: ảnh",
+      "image_url": null,
+      "zh": {
+        "pinyin": "piàn",
+        "hanviet": "phiến",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "照片",
+            "pinyin": "zhàopiàn",
+            "vi": "ảnh"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:牙",
+      "lesson_id": "zhw-l12",
+      "term": "牙",
+      "meaning_vi": "răng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yá",
+        "hanviet": "nha",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "牙刷",
+            "pinyin": "yáshuā",
+            "vi": "bàn chải đánh răng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:风",
+      "lesson_id": "zhw-l12",
+      "term": "风",
+      "meaning_vi": "gió",
+      "image_url": null,
+      "zh": {
+        "pinyin": "fēng",
+        "hanviet": "phong",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "风",
+            "pinyin": "fēng",
+            "vi": "gió"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:且",
+      "lesson_id": "zhw-l12",
+      "term": "且",
+      "meaning_vi": "«thả» trong 而且: hơn nữa; mà còn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qiě",
+        "hanviet": "thả",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "而且",
+            "pinyin": "érqiě",
+            "vi": "hơn nữa; mà còn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:业",
+      "lesson_id": "zhw-l13",
+      "term": "业",
+      "meaning_vi": "«nghiệp» trong 作业: bài tập về nhà",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yè",
+        "hanviet": "nghiệp",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "作业",
+            "pinyin": "zuòyè",
+            "vi": "bài tập về nhà"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:主",
+      "lesson_id": "zhw-l13",
+      "term": "主",
+      "meaning_vi": "«chủ» trong 主要: chính; chủ yếu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhǔ",
+        "hanviet": "chủ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "主要",
+            "pinyin": "zhǔyào",
+            "vi": "chính; chủ yếu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:冬",
+      "lesson_id": "zhw-l13",
+      "term": "冬",
+      "meaning_vi": "«đông» trong 冬天: mùa đông",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dōng",
+        "hanviet": "đông",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "冬天",
+            "pinyin": "dōngtiān",
+            "vi": "mùa đông"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:加",
+      "lesson_id": "zhw-l13",
+      "term": "加",
+      "meaning_vi": "cộng; thêm",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiā",
+        "hanviet": "gia",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "参加",
+            "pinyin": "cānjiā",
+            "vi": "tham gia"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:北",
+      "lesson_id": "zhw-l13",
+      "term": "北",
+      "meaning_vi": "bắc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "běi",
+        "hanviet": "bắc",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "东北",
+            "pinyin": "dōngběi",
+            "vi": "đông bắc"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:卡",
+      "lesson_id": "zhw-l13",
+      "term": "卡",
+      "meaning_vi": "thẻ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kǎ",
+        "hanviet": "tạp",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "信用卡",
+            "pinyin": "xìnyòngkǎ",
+            "vi": "thẻ tín dụng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:发",
+      "lesson_id": "zhw-l13",
+      "term": "发",
+      "meaning_vi": "gửi; phát",
+      "image_url": null,
+      "zh": {
+        "pinyin": "fā",
+        "hanviet": "phát",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "出发",
+            "pinyin": "chūfā",
+            "vi": "xuất phát"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:句",
+      "lesson_id": "zhw-l13",
+      "term": "句",
+      "meaning_vi": "câu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jù",
+        "hanviet": "cú",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "句子",
+            "pinyin": "jùzi",
+            "vi": "câu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:处",
+      "lesson_id": "zhw-l13",
+      "term": "处",
+      "meaning_vi": "«xứ» trong 到处: khắp nơi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chù",
+        "hanviet": "xứ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "到处",
+            "pinyin": "dàochù",
+            "vi": "khắp nơi"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:平",
+      "lesson_id": "zhw-l13",
+      "term": "平",
+      "meaning_vi": "«bình» trong 平时: ngày thường; bình thường",
+      "image_url": null,
+      "zh": {
+        "pinyin": "píng",
+        "hanviet": "bình",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "平时",
+            "pinyin": "píngshí",
+            "vi": "ngày thường; bình thường"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:必",
+      "lesson_id": "zhw-l14",
+      "term": "必",
+      "meaning_vi": "«tất» trong 必须: phải; nhất định phải",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bì",
+        "hanviet": "tất",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "必须",
+            "pinyin": "bìxū",
+            "vi": "phải; nhất định phải"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:瓜",
+      "lesson_id": "zhw-l14",
+      "term": "瓜",
+      "meaning_vi": "«qua» trong 西瓜: dưa hấu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "guā",
+        "hanviet": "qua",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "西瓜",
+            "pinyin": "xīguā",
+            "vi": "dưa hấu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:用",
+      "lesson_id": "zhw-l14",
+      "term": "用",
+      "meaning_vi": "dùng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yòng",
+        "hanviet": "dụng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "不用",
+            "pinyin": "bùyòng",
+            "vi": "không cần"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:目",
+      "lesson_id": "zhw-l14",
+      "term": "目",
+      "meaning_vi": "«mục» trong 节目: chương trình",
+      "image_url": null,
+      "zh": {
+        "pinyin": "mù",
+        "hanviet": "mục",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "节目",
+            "pinyin": "jiémù",
+            "vi": "chương trình"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:丢",
+      "lesson_id": "zhw-l14",
+      "term": "丢",
+      "meaning_vi": "mất; đánh mất; vứt",
+      "image_url": null,
+      "zh": {
+        "pinyin": "diū",
+        "hanviet": "điêu",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "丢",
+            "pinyin": "diū",
+            "vi": "mất; đánh mất; vứt"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:伞",
+      "lesson_id": "zhw-l14",
+      "term": "伞",
+      "meaning_vi": "ô; dù",
+      "image_url": null,
+      "zh": {
+        "pinyin": "sǎn",
+        "hanviet": "tản",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "伞",
+            "pinyin": "sǎn",
+            "vi": "ô; dù"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:全",
+      "lesson_id": "zhw-l14",
+      "term": "全",
+      "meaning_vi": "«toàn» trong 安全: an toàn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "quán",
+        "hanviet": "toàn",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "安全",
+            "pinyin": "ānquán",
+            "vi": "an toàn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:共",
+      "lesson_id": "zhw-l14",
+      "term": "共",
+      "meaning_vi": "«cộng» trong 一共: tổng cộng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gòng",
+        "hanviet": "cộng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "一共",
+            "pinyin": "yīgòng",
+            "vi": "tổng cộng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:冰",
+      "lesson_id": "zhw-l14",
+      "term": "冰",
+      "meaning_vi": "băng; đá",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bīng",
+        "hanviet": "băng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "冰箱",
+            "pinyin": "bīngxiāng",
+            "vi": "tủ lạnh"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:刚",
+      "lesson_id": "zhw-l14",
+      "term": "刚",
+      "meaning_vi": "vừa; vừa mới",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gāng",
+        "hanviet": "cương",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "刚刚",
+            "pinyin": "gānggāng",
+            "vi": "vừa mới"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:务",
+      "lesson_id": "zhw-l15",
+      "term": "务",
+      "meaning_vi": "«vụ» trong 服务: phục vụ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wù",
+        "hanviet": "vụ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "服务",
+            "pinyin": "fúwù",
+            "vi": "phục vụ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:合",
+      "lesson_id": "zhw-l15",
+      "term": "合",
+      "meaning_vi": "«hợp» trong 合适: phù hợp; vừa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hé",
+        "hanviet": "hợp",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "合适",
+            "pinyin": "héshì",
+            "vi": "phù hợp; vừa"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:向",
+      "lesson_id": "zhw-l15",
+      "term": "向",
+      "meaning_vi": "hướng về; về phía",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiàng",
+        "hanviet": "hướng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "方向",
+            "pinyin": "fāngxiàng",
+            "vi": "phương hướng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:如",
+      "lesson_id": "zhw-l15",
+      "term": "如",
+      "meaning_vi": "«như» trong 如果: nếu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "rú",
+        "hanviet": "như",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "如果",
+            "pinyin": "rúguǒ",
+            "vi": "nếu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:安",
+      "lesson_id": "zhw-l15",
+      "term": "安",
+      "meaning_vi": "«an» trong 安全: an toàn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "ān",
+        "hanviet": "an",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "安全",
+            "pinyin": "ānquán",
+            "vi": "an toàn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:当",
+      "lesson_id": "zhw-l15",
+      "term": "当",
+      "meaning_vi": "«đương» trong 当然: đương nhiên",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dāng",
+        "hanviet": "đương",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "当然",
+            "pinyin": "dāngrán",
+            "vi": "đương nhiên"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:收",
+      "lesson_id": "zhw-l15",
+      "term": "收",
+      "meaning_vi": "nhận; thu; cất",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shōu",
+        "hanviet": "thu",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "收到",
+            "pinyin": "shōudào",
+            "vi": "nhận được"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:灯",
+      "lesson_id": "zhw-l15",
+      "term": "灯",
+      "meaning_vi": "đèn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dēng",
+        "hanviet": "đăng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "红绿灯",
+            "pinyin": "hónglǜdēng",
+            "vi": "đèn giao thông"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:礼",
+      "lesson_id": "zhw-l15",
+      "term": "礼",
+      "meaning_vi": "«lễ» trong 礼物: quà",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lǐ",
+        "hanviet": "lễ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "礼物",
+            "pinyin": "lǐwù",
+            "vi": "quà"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:级",
+      "lesson_id": "zhw-l15",
+      "term": "级",
+      "meaning_vi": "«cấp» trong 年级: khối lớp; năm học",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jí",
+        "hanviet": "cấp",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "年级",
+            "pinyin": "niánjí",
+            "vi": "khối lớp; năm học"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:羊",
+      "lesson_id": "zhw-l16",
+      "term": "羊",
+      "meaning_vi": "dê; cừu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yáng",
+        "hanviet": "dương",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "羊",
+            "pinyin": "yáng",
+            "vi": "dê; cừu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:而",
+      "lesson_id": "zhw-l16",
+      "term": "而",
+      "meaning_vi": "«nhi» trong 而且: hơn nữa; mà còn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "ér",
+        "hanviet": "nhi",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "而且",
+            "pinyin": "érqiě",
+            "vi": "hơn nữa; mà còn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:耳",
+      "lesson_id": "zhw-l16",
+      "term": "耳",
+      "meaning_vi": "«nhĩ» trong 耳朵: tai",
+      "image_url": null,
+      "zh": {
+        "pinyin": "ěr",
+        "hanviet": "nhĩ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "耳朵",
+            "pinyin": "ěrduo",
+            "vi": "tai"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:节",
+      "lesson_id": "zhw-l16",
+      "term": "节",
+      "meaning_vi": "tiết (học); lễ hội",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jié",
+        "hanviet": "tiết",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "季节",
+            "pinyin": "jìjié",
+            "vi": "mùa"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:行",
+      "lesson_id": "zhw-l16",
+      "term": "行",
+      "meaning_vi": "được; giỏi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xíng",
+        "hanviet": "hàng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "不行",
+            "pinyin": "bùxíng",
+            "vi": "không được; không ổn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:讲",
+      "lesson_id": "zhw-l16",
+      "term": "讲",
+      "meaning_vi": "nói; kể; giảng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiǎng",
+        "hanviet": "giảng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "讲",
+            "pinyin": "jiǎng",
+            "vi": "nói; kể; giảng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:阳",
+      "lesson_id": "zhw-l16",
+      "term": "阳",
+      "meaning_vi": "«dương» trong 太阳: mặt trời",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yáng",
+        "hanviet": "dương",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "太阳",
+            "pinyin": "tàiyáng",
+            "vi": "mặt trời"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:页",
+      "lesson_id": "zhw-l16",
+      "term": "页",
+      "meaning_vi": "trang",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yè",
+        "hanviet": "hiệt",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "页",
+            "pinyin": "yè",
+            "vi": "trang"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:助",
+      "lesson_id": "zhw-l16",
+      "term": "助",
+      "meaning_vi": "«trợ» trong 帮助: giúp đỡ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhù",
+        "hanviet": "trợ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "帮助",
+            "pinyin": "bāngzhù",
+            "vi": "giúp đỡ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:努",
+      "lesson_id": "zhw-l16",
+      "term": "努",
+      "meaning_vi": "«nỗ» trong 努力: cố gắng; chăm chỉ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nǔ",
+        "hanviet": "nỗ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "努力",
+            "pinyin": "nǔlì",
+            "vi": "cố gắng; chăm chỉ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:声",
+      "lesson_id": "zhw-l17",
+      "term": "声",
+      "meaning_vi": "tiếng; (lượng từ tiếng)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shēng",
+        "hanviet": "thanh",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "声音",
+            "pinyin": "shēngyīn",
+            "vi": "âm thanh; giọng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:层",
+      "lesson_id": "zhw-l17",
+      "term": "层",
+      "meaning_vi": "tầng; lớp",
+      "image_url": null,
+      "zh": {
+        "pinyin": "céng",
+        "hanviet": "tằng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "层",
+            "pinyin": "céng",
+            "vi": "tầng; lớp"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:应",
+      "lesson_id": "zhw-l17",
+      "term": "应",
+      "meaning_vi": "«ứng» trong 应该: nên; phải",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yīng",
+        "hanviet": "ứng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "应该",
+            "pinyin": "yīnggāi",
+            "vi": "nên; phải"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:张",
+      "lesson_id": "zhw-l17",
+      "term": "张",
+      "meaning_vi": "mở ra; (lượng từ cho giấy, vé, bàn)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhāng",
+        "hanviet": "trương",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "张",
+            "pinyin": "zhāng",
+            "vi": "mở ra; (lượng từ cho giấy, vé, bàn)"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:成",
+      "lesson_id": "zhw-l17",
+      "term": "成",
+      "meaning_vi": "«thành» trong 变成: trở thành; biến thành",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chéng",
+        "hanviet": "thành",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "变成",
+            "pinyin": "biànchéng",
+            "vi": "trở thành; biến thành"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:把",
+      "lesson_id": "zhw-l17",
+      "term": "把",
+      "meaning_vi": "cái (lượng từ); (giới từ cấu trúc 把)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bǎ",
+        "hanviet": "bả",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "把",
+            "pinyin": "bǎ",
+            "vi": "cái (lượng từ); (giới từ cấu trúc 把)"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:护",
+      "lesson_id": "zhw-l17",
+      "term": "护",
+      "meaning_vi": "«hộ» trong 护照: hộ chiếu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hù",
+        "hanviet": "hộ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "护照",
+            "pinyin": "hùzhào",
+            "vi": "hộ chiếu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:报",
+      "lesson_id": "zhw-l17",
+      "term": "报",
+      "meaning_vi": "«báo» trong 报纸: báo",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bào",
+        "hanviet": "báo",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "报纸",
+            "pinyin": "bàozhǐ",
+            "vi": "báo"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:更",
+      "lesson_id": "zhw-l17",
+      "term": "更",
+      "meaning_vi": "càng; hơn nữa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gèng",
+        "hanviet": "canh",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "更",
+            "pinyin": "gèng",
+            "vi": "càng; hơn nữa"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:李",
+      "lesson_id": "zhw-l17",
+      "term": "李",
+      "meaning_vi": "«lý» trong 行李: hành lý",
+      "image_url": null,
+      "zh": {
+        "pinyin": "lǐ",
+        "hanviet": "lý",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "行李",
+            "pinyin": "xíngli",
+            "vi": "hành lý"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:求",
+      "lesson_id": "zhw-l18",
+      "term": "求",
+      "meaning_vi": "«cầu» trong 要求: yêu cầu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qiú",
+        "hanviet": "cầu",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "要求",
+            "pinyin": "yāoqiú",
+            "vi": "yêu cầu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:汽",
+      "lesson_id": "zhw-l18",
+      "term": "汽",
+      "meaning_vi": "«khí» trong 汽车: ô tô",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qì",
+        "hanviet": "khí",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "汽车",
+            "pinyin": "qìchē",
+            "vi": "ô tô"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:纸",
+      "lesson_id": "zhw-l18",
+      "term": "纸",
+      "meaning_vi": "giấy",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhǐ",
+        "hanviet": "chỉ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "报纸",
+            "pinyin": "bàozhǐ",
+            "vi": "báo"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:角",
+      "lesson_id": "zhw-l18",
+      "term": "角",
+      "meaning_vi": "hào (1/10 tệ); góc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiǎo",
+        "hanviet": "giác",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "角",
+            "pinyin": "jiǎo",
+            "vi": "hào (1/10 tệ); góc"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:言",
+      "lesson_id": "zhw-l18",
+      "term": "言",
+      "meaning_vi": "«ngôn» trong 语言: ngôn ngữ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yán",
+        "hanviet": "ngôn",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "语言",
+            "pinyin": "yǔyán",
+            "vi": "ngôn ngữ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:饮",
+      "lesson_id": "zhw-l18",
+      "term": "饮",
+      "meaning_vi": "«ẩm» trong 饮料: đồ uống",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yǐn",
+        "hanviet": "ẩm",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "饮料",
+            "pinyin": "yǐnliào",
+            "vi": "đồ uống"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:其",
+      "lesson_id": "zhw-l18",
+      "term": "其",
+      "meaning_vi": "«kì» trong 其他: khác; còn lại",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qí",
+        "hanviet": "kì",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "其他",
+            "pinyin": "qítā",
+            "vi": "khác; còn lại"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:典",
+      "lesson_id": "zhw-l18",
+      "term": "典",
+      "meaning_vi": "«điển» trong 字典: từ điển chữ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "diǎn",
+        "hanviet": "điển",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "字典",
+            "pinyin": "zìdiǎn",
+            "vi": "từ điển chữ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:净",
+      "lesson_id": "zhw-l18",
+      "term": "净",
+      "meaning_vi": "«tịnh» trong 干净: sạch sẽ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jìng",
+        "hanviet": "tịnh",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "干净",
+            "pinyin": "gānjìng",
+            "vi": "sạch sẽ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:刻",
+      "lesson_id": "zhw-l18",
+      "term": "刻",
+      "meaning_vi": "mười lăm phút; khắc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kè",
+        "hanviet": "khắc",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "刻",
+            "pinyin": "kè",
+            "vi": "mười lăm phút; khắc"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:单",
+      "lesson_id": "zhw-l19",
+      "term": "单",
+      "meaning_vi": "«đơn» trong 名单: danh sách",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dān",
+        "hanviet": "đơn",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "名单",
+            "pinyin": "míngdān",
+            "vi": "danh sách"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:参",
+      "lesson_id": "zhw-l19",
+      "term": "参",
+      "meaning_vi": "«tham» trong 参加: tham gia",
+      "image_url": null,
+      "zh": {
+        "pinyin": "cān",
+        "hanviet": "tham",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "参加",
+            "pinyin": "cānjiā",
+            "vi": "tham gia"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:受",
+      "lesson_id": "zhw-l19",
+      "term": "受",
+      "meaning_vi": "nhận; chịu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shòu",
+        "hanviet": "thụ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "受到",
+            "pinyin": "shòudào",
+            "vi": "nhận được; bị"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:变",
+      "lesson_id": "zhw-l19",
+      "term": "变",
+      "meaning_vi": "đổi; biến đổi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "biàn",
+        "hanviet": "biến",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "变化",
+            "pinyin": "biànhuà",
+            "vi": "thay đổi; sự thay đổi"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:图",
+      "lesson_id": "zhw-l19",
+      "term": "图",
+      "meaning_vi": "«đồ» trong 地图: bản đồ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tú",
+        "hanviet": "đồ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "地图",
+            "pinyin": "dìtú",
+            "vi": "bản đồ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:定",
+      "lesson_id": "zhw-l19",
+      "term": "定",
+      "meaning_vi": "«định» trong 一定: nhất định; chắc chắn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dìng",
+        "hanviet": "định",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "一定",
+            "pinyin": "yīdìng",
+            "vi": "nhất định; chắc chắn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:实",
+      "lesson_id": "zhw-l19",
+      "term": "实",
+      "meaning_vi": "«thực» trong 其实: thực ra",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shí",
+        "hanviet": "thực",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "其实",
+            "pinyin": "qíshí",
+            "vi": "thực ra"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:怕",
+      "lesson_id": "zhw-l19",
+      "term": "怕",
+      "meaning_vi": "sợ; e rằng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "pà",
+        "hanviet": "phạ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "害怕",
+            "pinyin": "hàipà",
+            "vi": "sợ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:或",
+      "lesson_id": "zhw-l19",
+      "term": "或",
+      "meaning_vi": "hoặc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "huò",
+        "hanviet": "hoặc",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "或者",
+            "pinyin": "huòzhě",
+            "vi": "hoặc là"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:放",
+      "lesson_id": "zhw-l19",
+      "term": "放",
+      "meaning_vi": "đặt; để; thả",
+      "image_url": null,
+      "zh": {
+        "pinyin": "fàng",
+        "hanviet": "phóng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "放假",
+            "pinyin": "fàngjià",
+            "vi": "nghỉ (lễ, hè)"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:板",
+      "lesson_id": "zhw-l20",
+      "term": "板",
+      "meaning_vi": "«bản» trong 黑板: bảng đen",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bǎn",
+        "hanviet": "bản",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "黑板",
+            "pinyin": "hēibǎn",
+            "vi": "bảng đen"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:河",
+      "lesson_id": "zhw-l20",
+      "term": "河",
+      "meaning_vi": "sông",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hé",
+        "hanviet": "hà",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "河",
+            "pinyin": "hé",
+            "vi": "sông"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:法",
+      "lesson_id": "zhw-l20",
+      "term": "法",
+      "meaning_vi": "«pháp» trong 办法: cách; biện pháp",
+      "image_url": null,
+      "zh": {
+        "pinyin": "fǎ",
+        "hanviet": "pháp",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "办法",
+            "pinyin": "bànfǎ",
+            "vi": "cách; biện pháp"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:物",
+      "lesson_id": "zhw-l20",
+      "term": "物",
+      "meaning_vi": "«vật» trong 动物: động vật",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wù",
+        "hanviet": "vật",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "动物",
+            "pinyin": "dòngwù",
+            "vi": "động vật"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:直",
+      "lesson_id": "zhw-l20",
+      "term": "直",
+      "meaning_vi": "«trực» trong 一直: luôn; suốt; thẳng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhí",
+        "hanviet": "trực",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "一直",
+            "pinyin": "yīzhí",
+            "vi": "luôn; suốt; thẳng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:空",
+      "lesson_id": "zhw-l20",
+      "term": "空",
+      "meaning_vi": "«không» trong 空调: điều hoà",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kōng",
+        "hanviet": "không",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "空调",
+            "pinyin": "kōngtiáo",
+            "vi": "điều hoà"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:练",
+      "lesson_id": "zhw-l20",
+      "term": "练",
+      "meaning_vi": "luyện; tập",
+      "image_url": null,
+      "zh": {
+        "pinyin": "liàn",
+        "hanviet": "luyện",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "练习",
+            "pinyin": "liànxí",
+            "vi": "luyện tập; bài tập"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:育",
+      "lesson_id": "zhw-l20",
+      "term": "育",
+      "meaning_vi": "«dục» trong 体育: thể dục; thể thao",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yù",
+        "hanviet": "dục",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "体育",
+            "pinyin": "tǐyù",
+            "vi": "thể dục; thể thao"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:该",
+      "lesson_id": "zhw-l20",
+      "term": "该",
+      "meaning_vi": "nên; đến lượt; phải",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gāi",
+        "hanviet": "cai",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "应该",
+            "pinyin": "yīnggāi",
+            "vi": "nên; phải"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:饱",
+      "lesson_id": "zhw-l20",
+      "term": "饱",
+      "meaning_vi": "no",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bǎo",
+        "hanviet": "bão",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "饱",
+            "pinyin": "bǎo",
+            "vi": "no"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:信",
+      "lesson_id": "zhw-l21",
+      "term": "信",
+      "meaning_vi": "thư; tin",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xìn",
+        "hanviet": "tín",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "相信",
+            "pinyin": "xiāngxìn",
+            "vi": "tin; tin tưởng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:养",
+      "lesson_id": "zhw-l21",
+      "term": "养",
+      "meaning_vi": "nuôi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yǎng",
+        "hanviet": "dưỡng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "养",
+            "pinyin": "yǎng",
+            "vi": "nuôi"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:南",
+      "lesson_id": "zhw-l21",
+      "term": "南",
+      "meaning_vi": "nam",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nán",
+        "hanviet": "nam",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "东南",
+            "pinyin": "dōngnán",
+            "vi": "đông nam"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:咱",
+      "lesson_id": "zhw-l21",
+      "term": "咱",
+      "meaning_vi": "«tán» trong 咱们: chúng ta (gồm cả người nghe)",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zán",
+        "hanviet": "tán",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "咱们",
+            "pinyin": "zánmen",
+            "vi": "chúng ta (gồm cả người nghe)"
+          }
+        ],
+        "status": "draft"
+      }
+    },
+    {
+      "id": "zhw:响",
+      "lesson_id": "zhw-l21",
+      "term": "响",
+      "meaning_vi": "«hưởng» trong 影响: ảnh hưởng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiǎng",
+        "hanviet": "hưởng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "影响",
+            "pinyin": "yǐngxiǎng",
+            "vi": "ảnh hưởng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:城",
+      "lesson_id": "zhw-l21",
+      "term": "城",
+      "meaning_vi": "«thành» trong 城市: thành phố",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chéng",
+        "hanviet": "thành",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "城市",
+            "pinyin": "chéngshì",
+            "vi": "thành phố"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:复",
+      "lesson_id": "zhw-l21",
+      "term": "复",
+      "meaning_vi": "«phục» trong 复习: ôn tập",
+      "image_url": null,
+      "zh": {
+        "pinyin": "fù",
+        "hanviet": "phục",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "复习",
+            "pinyin": "fùxí",
+            "vi": "ôn tập"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:带",
+      "lesson_id": "zhw-l21",
+      "term": "带",
+      "meaning_vi": "mang; dẫn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dài",
+        "hanviet": "đới",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "带",
+            "pinyin": "dài",
+            "vi": "mang; dẫn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:急",
+      "lesson_id": "zhw-l21",
+      "term": "急",
+      "meaning_vi": "vội; gấp",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jí",
+        "hanviet": "cấp",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "着急",
+            "pinyin": "zháojí",
+            "vi": "sốt ruột; lo lắng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:总",
+      "lesson_id": "zhw-l21",
+      "term": "总",
+      "meaning_vi": "luôn; tóm lại",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zǒng",
+        "hanviet": "tổng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "总是",
+            "pinyin": "zǒngshì",
+            "vi": "luôn luôn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:挺",
+      "lesson_id": "zhw-l22",
+      "term": "挺",
+      "meaning_vi": "khá; rất",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tǐng",
+        "hanviet": "đĩnh",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "挺",
+            "pinyin": "tǐng",
+            "vi": "khá; rất"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:故",
+      "lesson_id": "zhw-l22",
+      "term": "故",
+      "meaning_vi": "«cố» trong 故事: câu chuyện",
+      "image_url": null,
+      "zh": {
+        "pinyin": "gù",
+        "hanviet": "cố",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "故事",
+            "pinyin": "gùshi",
+            "vi": "câu chuyện"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:春",
+      "lesson_id": "zhw-l22",
+      "term": "春",
+      "meaning_vi": "«xuân» trong 春天: mùa xuân",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chūn",
+        "hanviet": "xuân",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "春天",
+            "pinyin": "chūntiān",
+            "vi": "mùa xuân"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:查",
+      "lesson_id": "zhw-l22",
+      "term": "查",
+      "meaning_vi": "kiểm tra; tra cứu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chá",
+        "hanviet": "tra",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "检查",
+            "pinyin": "jiǎnchá",
+            "vi": "kiểm tra"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:树",
+      "lesson_id": "zhw-l22",
+      "term": "树",
+      "meaning_vi": "cây",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shù",
+        "hanviet": "thụ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "树",
+            "pinyin": "shù",
+            "vi": "cây"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:段",
+      "lesson_id": "zhw-l22",
+      "term": "段",
+      "meaning_vi": "đoạn; khúc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "duàn",
+        "hanviet": "đoạn",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "段",
+            "pinyin": "duàn",
+            "vi": "đoạn; khúc"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:活",
+      "lesson_id": "zhw-l22",
+      "term": "活",
+      "meaning_vi": "«hoạt» trong 生活: cuộc sống; sống",
+      "image_url": null,
+      "zh": {
+        "pinyin": "huó",
+        "hanviet": "hoạt",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "生活",
+            "pinyin": "shēnghuó",
+            "vi": "cuộc sống; sống"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:相",
+      "lesson_id": "zhw-l22",
+      "term": "相",
+      "meaning_vi": "«tướng» trong 照相: chụp ảnh",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiàng",
+        "hanviet": "tướng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "照相",
+            "pinyin": "zhàoxiàng",
+            "vi": "chụp ảnh"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:秋",
+      "lesson_id": "zhw-l22",
+      "term": "秋",
+      "meaning_vi": "«thu» trong 秋天: mùa thu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qiū",
+        "hanviet": "thu",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "秋天",
+            "pinyin": "qiūtiān",
+            "vi": "mùa thu"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:种",
+      "lesson_id": "zhw-l22",
+      "term": "种",
+      "meaning_vi": "loại; thứ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhǒng",
+        "hanviet": "chủng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "种",
+            "pinyin": "zhǒng",
+            "vi": "loại; thứ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:结",
+      "lesson_id": "zhw-l23",
+      "term": "结",
+      "meaning_vi": "«kết» trong 结婚: kết hôn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jié",
+        "hanviet": "kết",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "结婚",
+            "pinyin": "jiéhūn",
+            "vi": "kết hôn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:者",
+      "lesson_id": "zhw-l23",
+      "term": "者",
+      "meaning_vi": "«giả» trong 或者: hoặc là",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhě",
+        "hanviet": "giả",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "或者",
+            "pinyin": "huòzhě",
+            "vi": "hoặc là"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:胖",
+      "lesson_id": "zhw-l23",
+      "term": "胖",
+      "meaning_vi": "béo; mập",
+      "image_url": null,
+      "zh": {
+        "pinyin": "pàng",
+        "hanviet": "bàn",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "胖",
+            "pinyin": "pàng",
+            "vi": "béo; mập"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:轻",
+      "lesson_id": "zhw-l23",
+      "term": "轻",
+      "meaning_vi": "«khinh» trong 年轻: trẻ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "qīng",
+        "hanviet": "khinh",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "年轻",
+            "pinyin": "niánqīng",
+            "vi": "trẻ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:重",
+      "lesson_id": "zhw-l23",
+      "term": "重",
+      "meaning_vi": "«trọng» trong 重要: quan trọng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "zhòng",
+        "hanviet": "trọng",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "重要",
+            "pinyin": "zhòngyào",
+            "vi": "quan trọng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:闻",
+      "lesson_id": "zhw-l23",
+      "term": "闻",
+      "meaning_vi": "«văn» trong 新闻: tin tức",
+      "image_url": null,
+      "zh": {
+        "pinyin": "wén",
+        "hanviet": "văn",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "新闻",
+            "pinyin": "xīnwén",
+            "vi": "tin tức"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:音",
+      "lesson_id": "zhw-l23",
+      "term": "音",
+      "meaning_vi": "«âm» trong 声音: âm thanh; giọng",
+      "image_url": null,
+      "zh": {
+        "pinyin": "yīn",
+        "hanviet": "âm",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "声音",
+            "pinyin": "shēngyīn",
+            "vi": "âm thanh; giọng"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:须",
+      "lesson_id": "zhw-l23",
+      "term": "须",
+      "meaning_vi": "«tu» trong 必须: phải; nhất định phải",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xū",
+        "hanviet": "tu",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "必须",
+            "pinyin": "bìxū",
+            "vi": "phải; nhất định phải"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:饺",
+      "lesson_id": "zhw-l23",
+      "term": "饺",
+      "meaning_vi": "«giảo» trong 饺子: sủi cảo",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiǎo",
+        "hanviet": "giảo",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "饺子",
+            "pinyin": "jiǎozi",
+            "vi": "sủi cảo"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:香",
+      "lesson_id": "zhw-l23",
+      "term": "香",
+      "meaning_vi": "«hương» trong 香蕉: chuối",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xiāng",
+        "hanviet": "hương",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "香蕉",
+            "pinyin": "xiāngjiāo",
+            "vi": "chuối"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:借",
+      "lesson_id": "zhw-l24",
+      "term": "借",
+      "meaning_vi": "mượn; cho mượn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jiè",
+        "hanviet": "tá",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "借",
+            "pinyin": "jiè",
+            "vi": "mượn; cho mượn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:凉",
+      "lesson_id": "zhw-l24",
+      "term": "凉",
+      "meaning_vi": "«lương» trong 凉快: mát mẻ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "liáng",
+        "hanviet": "lương",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "凉快",
+            "pinyin": "liángkuai",
+            "vi": "mát mẻ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:哭",
+      "lesson_id": "zhw-l24",
+      "term": "哭",
+      "meaning_vi": "khóc",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kū",
+        "hanviet": "khốc",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "哭",
+            "pinyin": "kū",
+            "vi": "khóc"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:夏",
+      "lesson_id": "zhw-l24",
+      "term": "夏",
+      "meaning_vi": "«hạ» trong 夏天: mùa hè",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xià",
+        "hanviet": "hạ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "夏天",
+            "pinyin": "xiàtiān",
+            "vi": "mùa hè"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:差",
+      "lesson_id": "zhw-l24",
+      "term": "差",
+      "meaning_vi": "kém; thiếu",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chà",
+        "hanviet": "sai",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "差不多",
+            "pinyin": "chàbùduō",
+            "vi": "gần như; xấp xỉ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:换",
+      "lesson_id": "zhw-l24",
+      "term": "换",
+      "meaning_vi": "đổi",
+      "image_url": null,
+      "zh": {
+        "pinyin": "huàn",
+        "hanviet": "hoán",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "换",
+            "pinyin": "huàn",
+            "vi": "đổi"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:海",
+      "lesson_id": "zhw-l24",
+      "term": "海",
+      "meaning_vi": "biển",
+      "image_url": null,
+      "zh": {
+        "pinyin": "hǎi",
+        "hanviet": "hải",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "海",
+            "pinyin": "hǎi",
+            "vi": "biển"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:特",
+      "lesson_id": "zhw-l24",
+      "term": "特",
+      "meaning_vi": "«đặc» trong 特别: đặc biệt",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tè",
+        "hanviet": "đặc",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "特别",
+            "pinyin": "tèbié",
+            "vi": "đặc biệt"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:瓶",
+      "lesson_id": "zhw-l24",
+      "term": "瓶",
+      "meaning_vi": "«bình» trong 瓶子: chai; lọ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "píng",
+        "hanviet": "bình",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "瓶子",
+            "pinyin": "píngzi",
+            "vi": "chai; lọ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:般",
+      "lesson_id": "zhw-l24",
+      "term": "般",
+      "meaning_vi": "«ban» trong 一般: thường; bình thường",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bān",
+        "hanviet": "ban",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "一般",
+            "pinyin": "yībān",
+            "vi": "thường; bình thường"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:草",
+      "lesson_id": "zhw-l25",
+      "term": "草",
+      "meaning_vi": "cỏ",
+      "image_url": null,
+      "zh": {
+        "pinyin": "cǎo",
+        "hanviet": "thảo",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "草地",
+            "pinyin": "cǎodì",
+            "vi": "bãi cỏ"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:调",
+      "lesson_id": "zhw-l25",
+      "term": "调",
+      "meaning_vi": "«điều» trong 空调: điều hoà",
+      "image_url": null,
+      "zh": {
+        "pinyin": "tiáo",
+        "hanviet": "điều",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "空调",
+            "pinyin": "kōngtiáo",
+            "vi": "điều hoà"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:适",
+      "lesson_id": "zhw-l25",
+      "term": "适",
+      "meaning_vi": "«thích» trong 合适: phù hợp; vừa",
+      "image_url": null,
+      "zh": {
+        "pinyin": "shì",
+        "hanviet": "thích",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "合适",
+            "pinyin": "héshì",
+            "vi": "phù hợp; vừa"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:选",
+      "lesson_id": "zhw-l25",
+      "term": "选",
+      "meaning_vi": "chọn",
+      "image_url": null,
+      "zh": {
+        "pinyin": "xuǎn",
+        "hanviet": "tuyển",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "选择",
+            "pinyin": "xuǎnzé",
+            "vi": "lựa chọn"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:除",
+      "lesson_id": "zhw-l25",
+      "term": "除",
+      "meaning_vi": "«trừ» trong 除了: ngoài ... ra",
+      "image_url": null,
+      "zh": {
+        "pinyin": "chú",
+        "hanviet": "trừ",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "除了",
+            "pinyin": "chúle",
+            "vi": "ngoài ... ra"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:难",
+      "lesson_id": "zhw-l25",
+      "term": "难",
+      "meaning_vi": "khó",
+      "image_url": null,
+      "zh": {
+        "pinyin": "nán",
+        "hanviet": "nan",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "难听",
+            "pinyin": "nántīng",
+            "vi": "khó nghe"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:假",
+      "lesson_id": "zhw-l25",
+      "term": "假",
+      "meaning_vi": "«giả» trong 休假: nghỉ phép",
+      "image_url": null,
+      "zh": {
+        "pinyin": "jià",
+        "hanviet": "giả",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "休假",
+            "pinyin": "xiūjià",
+            "vi": "nghỉ phép"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:被",
+      "lesson_id": "zhw-l25",
+      "term": "被",
+      "meaning_vi": "bị; được",
+      "image_url": null,
+      "zh": {
+        "pinyin": "bèi",
+        "hanviet": "bị",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "被",
+            "pinyin": "bèi",
+            "vi": "bị; được"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:渴",
+      "lesson_id": "zhw-l25",
+      "term": "渴",
+      "meaning_vi": "khát",
+      "image_url": null,
+      "zh": {
+        "pinyin": "kě",
+        "hanviet": "khát",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "渴",
+            "pinyin": "kě",
+            "vi": "khát"
+          }
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "zhw:答",
+      "lesson_id": "zhw-l25",
+      "term": "答",
+      "meaning_vi": "«đáp» trong 回答: trả lời",
+      "image_url": null,
+      "zh": {
+        "pinyin": "dá",
+        "hanviet": "đáp",
+        "hsk": 3,
+        "examples": [
+          {
+            "zh": "回答",
+            "pinyin": "huídá",
+            "vi": "trả lời"
+          }
+        ],
+        "status": "reviewed"
+      }
+    }
+  ]
+}

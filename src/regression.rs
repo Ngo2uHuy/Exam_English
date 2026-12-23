@@ -845,7 +845,7 @@ async fn jlpt_profile_stays_out_of_english_and_chinese_branches() {
             .as_array()
             .unwrap()
             .iter()
-            .any(|s| s["section"] == "g_kumitate" && s["levels"]["5"] == 1)
+            .any(|s| s["section"] == "g_kumitate" && s["levels"]["5"].as_u64() >= Some(1))
     );
     assert_eq!(
         req(
@@ -873,7 +873,7 @@ async fn jlpt_profile_stays_out_of_english_and_chinese_branches() {
         &a,
         "POST",
         "/api/practice",
-        json!({"exam":"jlpt","skill":"reading","section":"r_tanbun","jlpt_level":5}),
+        json!({"exam":"jlpt","skill":"reading","section":"r_tanbun","jlpt_level":5,"item_id":"jlpt-n5-r-tanbun-sample-01"}),
     )
     .await);
     let url = format!("/api/practice/{}/submit", practice["attempt_id"]);
@@ -888,7 +888,8 @@ async fn jlpt_profile_stays_out_of_english_and_chinese_branches() {
     assert_eq!(result["correct"], 1);
     assert_eq!(result["reading_unit"], "char");
     assert_eq!(result["score"]["value"], 120.0);
-    // No JLPT mock or legacy daily plan yet; prediction is JLPT's own, never IELTS overall.
+    // JLPT mini is its own paper; the legacy daily plan stays English-only and prediction is
+    // JLPT's own, never IELTS overall.
     assert_eq!(
         req(
             &app,
@@ -899,7 +900,7 @@ async fn jlpt_profile_stays_out_of_english_and_chinese_branches() {
         )
         .await
         .0,
-        StatusCode::BAD_REQUEST
+        StatusCode::OK
     );
     assert_eq!(
         req(&app, &a, "GET", "/api/plan", Value::Null).await.0,

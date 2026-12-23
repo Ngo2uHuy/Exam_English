@@ -1,0 +1,813 @@
+{
+  "items": [
+    {
+      "id": "jlpt-n4-bank-g-keishiki",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_keishiki",
+      "jlpt_level": 4,
+      "level": 1,
+      "status": "draft",
+      "title": "文法形式の判断 – N4 Kho luyện",
+      "topic": "Mẫu ngữ pháp",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "家から駅（　　　）歩いて十分です。",
+          "prompt_furigana": "{家|いえ}から{駅|えき}（　　　）{歩|ある}いて{十分|じゅっぷん}です。",
+          "options": [
+            "が",
+            "まで",
+            "から",
+            "を"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "家から駅まで = từ nhà đến ga.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "彼は泳ぐ（　　　）が上手です。",
+          "prompt_furigana": "{彼|かれ}は{泳|およ}ぐ（　　　）が{上手|じょうず}です。",
+          "options": [
+            "ところ",
+            "ため",
+            "こと",
+            "もの"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Vる + のが/ことが上手 (danh từ hóa động từ).",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "雨が降り（　　　）です。傘を持っていきましょう。",
+          "prompt_furigana": "{雨|あめ}が{降|ふ}り（　　　）です。{傘|かさ}を{持|も}っていきましょう。",
+          "options": [
+            "よう",
+            "らしい",
+            "みたい",
+            "そう"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "Vます bỏ ます + そう = trông có vẻ sắp xảy ra.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "先生の話は難し（　　　）、全然わかりませんでした。",
+          "prompt_furigana": "{先生|せんせい}の{話|はなし}は{難|むずか}し（　　　）、{全然|ぜんぜん}わかりませんでした。",
+          "options": [
+            "すぎて",
+            "ながら",
+            "たり",
+            "ほど"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "い-adj bỏ い + すぎる = quá ...; 難しすぎて.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "この町は昔と比べて、ずいぶん（　　　）なりました。",
+          "prompt_furigana": "この{町|まち}は{昔|むかし}と{比|くら}べて、ずいぶん（　　　）なりました。",
+          "options": [
+            "にぎやか",
+            "にぎやかに",
+            "にぎやかで",
+            "にぎやかな"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "な-adj + に + なる = trở nên ...",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "妹に泣か（　　　）、困りました。",
+          "prompt_furigana": "{妹|いもうと}に{泣|な}か（　　　）、{困|こま}りました。",
+          "options": [
+            "せられて",
+            "して",
+            "れて",
+            "せて"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Bị làm phiền (bị động gián tiếp): 妹に泣かれて.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "この薬は食事の（　　　）のんでください。",
+          "prompt_furigana": "この{薬|くすり}は{食事|しょくじ}の（　　　）のんでください。",
+          "options": [
+            "うえで",
+            "なかで",
+            "まえで",
+            "あとで"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "N の + 後で = sau khi ...",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q8",
+          "type": "mcq",
+          "prompt": "母は私に毎日電話して（　　　）と言っています。",
+          "prompt_furigana": "{母|はは}は{私|わたし}に{毎日|まいにち}{電話|でんわ}して（　　　）と{言|い}っています。",
+          "options": [
+            "ほしい",
+            "ほしがる",
+            "あげたい",
+            "もらいたい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Vてほしい = muốn (ai) làm gì cho mình.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q9",
+          "type": "mcq",
+          "prompt": "宿題を（　　　）から、遊びに行きます。",
+          "prompt_furigana": "{宿題|しゅくだい}を（　　　）から、{遊|あそ}びに{行|い}きます。",
+          "options": [
+            "終わって",
+            "終えて",
+            "終わった",
+            "終える"
+          ],
+          "options_furigana": [
+            "{終|お}わって",
+            "{終|お}えて",
+            "{終|お}わった",
+            "{終|お}える"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Có を nên dùng tha động từ 終える; 終わる là tự động từ.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q10",
+          "type": "mcq",
+          "prompt": "もし時間が（　　　）、手伝ってください。",
+          "prompt_furigana": "もし{時間|じかん}が（　　　）、{手伝|てつだ}ってください。",
+          "options": [
+            "あるので",
+            "あれば",
+            "あるのに",
+            "あっても"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "もし + ～ば = nếu ...",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q11",
+          "type": "mcq",
+          "prompt": "田中さんは来週結婚する（　　　）です。",
+          "prompt_furigana": "{田中|たなか}さんは{来週|らいしゅう}{結婚|けっこん}する（　　　）です。",
+          "options": [
+            "だけ",
+            "ほど",
+            "そう",
+            "ため"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Dạng thường + そうです = nghe nói.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q12",
+          "type": "mcq",
+          "prompt": "私は毎朝、犬（　　　）散歩させています。",
+          "prompt_furigana": "{私|わたし}は{毎朝|まいあさ}、{犬|いぬ}（　　　）{散歩|さんぽ}させています。",
+          "options": [
+            "が",
+            "に",
+            "と",
+            "を"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "Vさせる: đối tượng bị sai khiến dùng を khi tự động từ chỉ chuyển động.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q13",
+          "type": "mcq",
+          "prompt": "先生のお宅に（　　　）。",
+          "prompt_furigana": "{先生|せんせい}のお{宅|たく}に（　　　）。",
+          "options": [
+            "うかがいます",
+            "いらっしゃいます",
+            "おいでになります",
+            "めしあがります"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Nhà thầy giáo: khiêm nhường ngữ うかがう (đến thăm).",
+          "skill_tag": "ja_grammar_form"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-bank-g-kumitate",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_kumitate",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "文の組み立て – N4 Kho luyện",
+      "topic": "Sắp xếp câu ★",
+      "context": "Sắp xếp bốn mảnh vào bốn chỗ trống; chọn mảnh nằm ở ô ★.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "あの＿＿　＿＿　＿★＿　＿＿学校です。",
+          "prompt_furigana": "あの＿＿　＿＿　＿★＿　＿＿{学校|がっこう}です。",
+          "options": [
+            "見える",
+            "建物は",
+            "上に",
+            "山の"
+          ],
+          "options_furigana": [
+            "{見|み}える",
+            "{建物|たてもの}は",
+            "{上|うえ}に",
+            "{山|やま}の"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "star_order": "4312",
+          "explanation_vi": "Câu đúng: あの山の上に見える建物は学校です。 (Tòa nhà nhìn thấy trên núi kia là trường học). Mảnh ở ★ là 「見える」.",
+          "skill_tag": "ja_sentence_order"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "母は私が＿＿　＿＿　＿★＿　＿＿いました。",
+          "prompt_furigana": "{母|はは}は{私|わたし}が＿＿　＿＿　＿★＿　＿＿いました。",
+          "options": [
+            "作って",
+            "帰る",
+            "前に",
+            "晩ごはんを"
+          ],
+          "options_furigana": [
+            "{作|つく}って",
+            "{帰|かえ}る",
+            "{前|まえ}に",
+            "{晩|ばん}ごはんを"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "star_order": "2341",
+          "explanation_vi": "Câu đúng: 母は私が帰る前に晩ごはんを作っていました。 (Mẹ đã nấu cơm tối trước khi tôi về). Mảnh ở ★ là 「晩ごはんを」.",
+          "skill_tag": "ja_sentence_order"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "彼は＿＿　＿★＿　＿＿　＿＿手伝ってくれました。",
+          "prompt_furigana": "{彼|かれ}は＿＿　＿★＿　＿＿　＿＿{手伝|てつだ}ってくれました。",
+          "options": [
+            "のに",
+            "作って",
+            "忙しい",
+            "時間を"
+          ],
+          "options_furigana": [
+            "のに",
+            "{作|つく}って",
+            "{忙|いそが}しい",
+            "{時間|じかん}を"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "star_order": "3142",
+          "explanation_vi": "Câu đúng: 彼は忙しいのに時間を作って手伝ってくれました。 (Dù bận anh ấy vẫn dành thời gian giúp tôi). Mảnh ở ★ là 「のに」.",
+          "skill_tag": "ja_sentence_order"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "この＿＿　＿＿　＿★＿　＿＿。",
+          "options": [
+            "教えて",
+            "漢字の",
+            "ください",
+            "読み方を"
+          ],
+          "options_furigana": [
+            "{教|おし}えて",
+            "{漢字|かんじ}の",
+            "ください",
+            "{読|よ}み{方|かた}を"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "star_order": "2413",
+          "explanation_vi": "Câu đúng: この漢字の読み方を教えてください。 (Hãy chỉ tôi cách đọc chữ kanji này). Mảnh ở ★ là 「教えて」.",
+          "skill_tag": "ja_sentence_order"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-bank-g-bunsho",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_bunsho",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "文章の文法 – N4 Kho luyện",
+      "topic": "Ngữ pháp đoạn văn",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（1）",
+          "options": [
+            "もし",
+            "それで",
+            "それとも",
+            "ところが"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Vì sợ nên luyện tập mỗi ngày: quan hệ nguyên nhân – kết quả, dùng それで.",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "（2）",
+          "options": [
+            "ので",
+            "ために",
+            "が",
+            "から"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "緊張しましたが = tuy hơi căng thẳng nhưng ... (đối lập).",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "（3）",
+          "options": [
+            "しました",
+            "なりました",
+            "ありました",
+            "できました"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "話すことができました = đã nói được.",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "（4）",
+          "options": [
+            "たい",
+            "たく",
+            "なかった",
+            "ました"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Vたいと思っています = muốn làm.",
+          "skill_tag": "ja_text_grammar"
+        }
+      ],
+      "passages": [
+        {
+          "text": "先月、日本語のスピーチ大会に出ました。初めは人の前で話すのが怖かったです。（1）、毎日友達に聞いてもらって、練習しました。大会の日には、少し緊張しました（2）、最後まで話すことが（3）。先生に「よく頑張りましたね」と言われて、とてもうれしかったです。また大会に出（4）と思っています。",
+          "furigana": "{先月|せんげつ}、{日本語|にほんご}のスピーチ{大会|たいかい}に{出|で}ました。{初|はじ}めは{人|ひと}の{前|まえ}で{話|はな}すのが{怖|こわ}かったです。（1）、{毎日|まいにち}{友達|ともだち}に{聞|き}いてもらって、{練習|れんしゅう}しました。{大会|たいかい}の{日|ひ}には、{少|すこ}し{緊張|きんちょう}しました（2）、{最後|さいご}まで{話|はな}すことが（3）。{先生|せんせい}に「よく{頑張|がんば}りましたね」と{言|い}われて、とてもうれしかったです。また{大会|たいかい}に{出|で}（4）と{思|おも}っています。"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-bank-r-tanbun",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_tanbun",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "内容理解（短文） – N4 Kho luyện",
+      "topic": "Đọc hiểu đoạn ngắn",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "工事の間、ビルの人はどうしますか。",
+          "prompt_furigana": "{工事|こうじ}の{間|あいだ}、ビルの{人|ひと}はどうしますか。",
+          "options": [
+            "バスを使う",
+            "階段を使う",
+            "エレベーターを使う",
+            "ビルに入らない"
+          ],
+          "options_furigana": [
+            "バスを{使|つか}う",
+            "{階段|かいだん}を{使|つか}う",
+            "エレベーターを{使|つか}う",
+            "ビルに{入|はい}らない"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "evidence": "階段を使ってください",
+          "explanation_vi": "Thang máy sửa trong hai tuần nên phải đi cầu thang.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "一人で行ってよかったのはどうしてですか。",
+          "prompt_furigana": "{一人|ひとり}で{行|い}ってよかったのはどうしてですか。",
+          "options": [
+            "安かったから",
+            "自分のペースで見られたから",
+            "友達に会えたから",
+            "絵がきれいだったから"
+          ],
+          "options_furigana": [
+            "{安|やす}かったから",
+            "{自分|じぶん}のペースで{見|み}られたから",
+            "{友達|ともだち}に{会|あ}えたから",
+            "{絵|え}がきれいだったから"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "evidence": "自分のペースで見られる",
+          "explanation_vi": "Đi một mình có thể xem theo nhịp của mình.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "佐藤さんは何をしたいのですか。",
+          "prompt_furigana": "{佐藤|さとう}さんは{何|なに}をしたいのですか。",
+          "options": [
+            "山田さんと食事をしたい",
+            "会社を休みたい",
+            "傘を山田さんに返したい",
+            "傘を買いたい"
+          ],
+          "options_furigana": [
+            "{山田|やまだ}さんと{食事|しょくじ}をしたい",
+            "{会社|かいしゃ}を{休|やす}みたい",
+            "{傘|かさ}を{山田|やまだ}さんに{返|かえ}したい",
+            "{傘|かさ}を{買|か}いたい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "傘を返したいのですが",
+          "explanation_vi": "Muốn trả chiếc ô mượn tuần trước.",
+          "skill_tag": "purpose"
+        }
+      ],
+      "passages": [
+        {
+          "label": "（1）",
+          "text": "お願い\n来月の一日から、このビルのエレベーターを工事します。工事は二週間の予定です。その間は、階段を使ってください。ご迷惑をおかけします。",
+          "furigana": "お{願|ねが}い\n{来月|らいげつ}の{一日|ついたち}から、このビルのエレベーターを{工事|こうじ}します。{工事|こうじ}は{二週間|にしゅうかん}の{予定|よてい}です。その{間|あいだ}は、{階段|かいだん}を{使|つか}ってください。ご{迷惑|めいわく}をおかけします。"
+        },
+        {
+          "label": "（2）",
+          "text": "昨日、初めて一人で美術館に行きました。絵を見るのは好きですが、一人だと自分のペースで見られるので、よかったです。次は友達も誘いたいです。",
+          "furigana": "{昨日|きのう}、{初|はじ}めて{一人|ひとり}で{美術館|びじゅつかん}に{行|い}きました。{絵|え}を{見|み}るのは{好|す}きですが、{一人|ひとり}だと{自分|じぶん}のペースで{見|み}られるので、よかったです。{次|つぎ}は{友達|ともだち}も{誘|さそ}いたいです。"
+        },
+        {
+          "label": "（3）",
+          "text": "山田さん\n先週借りた傘を返したいのですが、今週は忙しくて会えません。来週の月曜日に会社へ持っていってもいいですか。\n佐藤",
+          "furigana": "{山田|やまだ}さん\n{先週|せんしゅう}{借|か}りた{傘|かさ}を{返|かえ}したいのですが、{今週|こんしゅう}は{忙|いそが}しくて{会|あ}えません。{来週|らいしゅう}の{月曜日|げつようび}に{会社|かいしゃ}へ{持|も}っていってもいいですか。\n{佐藤|さとう}"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-bank-r-chubun",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "内容理解（中文） – N4 Kho luyện",
+      "topic": "Đọc hiểu đoạn vừa",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "始めたばかりのころ、「私」はどうでしたか。",
+          "prompt_furigana": "{始|はじ}めたばかりのころ、「{私|わたし}」はどうでしたか。",
+          "options": [
+            "仕事がすぐにできた",
+            "店長におこられた",
+            "お客さんと楽しく話した",
+            "お客さんが来ると緊張した"
+          ],
+          "options_furigana": [
+            "{仕事|しごと}がすぐにできた",
+            "{店長|てんちょう}におこられた",
+            "お{客|きゃく}さんと{楽|たの}しく{話|はな}した",
+            "お{客|きゃく}さんが{来|く}ると{緊張|きんちょう}した"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "お客さんが来ると緊張して",
+          "explanation_vi": "Lúc mới làm thấy căng thẳng khi có khách.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "店長は何と言いましたか。",
+          "prompt_furigana": "{店長|てんちょう}は{何|なん}と{言|い}いましたか。",
+          "options": [
+            "笑顔で「いらっしゃいませ」と言えば大丈夫",
+            "もっと大きい声で話しなさい",
+            "お客さんと話してはいけない",
+            "毎日おなじ服を着なさい"
+          ],
+          "options_furigana": [
+            "{笑顔|えがお}で「いらっしゃいませ」と{言|い}えば{大丈夫|だいじょうぶ}",
+            "もっと{大|おお}きい{声|こえ}で{話|はな}しなさい",
+            "お{客|きゃく}さんと{話|はな}してはいけない",
+            "{毎日|まいにち}おなじ{服|ふく}を{着|き}なさい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "evidence": "笑顔で『いらっしゃいませ』と言えば大丈夫だよ",
+          "explanation_vi": "Chủ quán dặn cứ mỉm cười và chào là được.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "このバイトについて、正しいものはどれですか。",
+          "prompt_furigana": "このバイトについて、{正|ただ}しいものはどれですか。",
+          "options": [
+            "先週やめた",
+            "今月でやめる予定だ",
+            "来年から始める予定だ",
+            "ずっと続ける予定だ"
+          ],
+          "options_furigana": [
+            "{先週|せんしゅう}やめた",
+            "{今月|こんげつ}でやめる{予定|よてい}だ",
+            "{来年|らいねん}から{始|はじ}める{予定|よてい}だ",
+            "ずっと{続|つづ}ける{予定|よてい}だ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "evidence": "今月までです",
+          "explanation_vi": "Câu cuối: このバイトは今月までです.",
+          "skill_tag": "detail"
+        }
+      ],
+      "passages": [
+        {
+          "text": "私は大学に入ってから、コンビニで働いています。始めたばかりのころは、お客さんが来ると緊張して、何を言えばいいかわからなくなりました。でも、店長が「笑顔で『いらっしゃいませ』と言えば大丈夫だよ」と教えてくれました。今では、何度も来るお客さんと話すのが楽しみです。先週、おばあさんに「いつもありがとう」と言われて、働いていてよかったと思いました。このバイトは今月までです。",
+          "furigana": "{私|わたし}は{大学|だいがく}に{入|はい}ってから、コンビニで{働|はたら}いています。{始|はじ}めたばかりのころは、お{客|きゃく}さんが{来|く}ると{緊張|きんちょう}して、{何|なに}を{言|い}えばいいかわからなくなりました。でも、{店長|てんちょう}が「{笑顔|えがお}で『いらっしゃいませ』と{言|い}えば{大丈夫|だいじょうぶ}だよ」と{教|おし}えてくれました。{今|いま}では、{何度|なんど}も{来|く}るお{客|きゃく}さんと{話|はな}すのが{楽|たの}しみです。{先週|せんしゅう}、おばあさんに「いつもありがとう」と{言|い}われて、{働|はたら}いていてよかったと{思|おも}いました。このバイトは{今月|こんげつ}までです。"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-bank-r-joho",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_joho",
+      "jlpt_level": 4,
+      "level": 2,
+      "status": "draft",
+      "title": "情報検索 – N4 Kho luyện",
+      "topic": "Tìm thông tin",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "ゲームができるのは何時からですか。",
+          "prompt_furigana": "ゲームができるのは{何時|なんじ}からですか。",
+          "options": [
+            "午後５時",
+            "午後６時",
+            "午後７時",
+            "午後９時"
+          ],
+          "options_furigana": [
+            "{午後|ごご}５{時|じ}",
+            "{午後|ごご}６{時|じ}",
+            "{午後|ごご}７{時|じ}",
+            "{午後|ごご}９{時|じ}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "evidence": "ゲームは午後６時から",
+          "explanation_vi": "Trò chơi bắt đầu từ 6 giờ chiều.",
+          "skill_tag": "ja_info_search"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "当日が雨のとき、祭りはどうなりますか。",
+          "prompt_furigana": "{当日|とうじつ}が{雨|あめ}のとき、{祭|まつ}りはどうなりますか。",
+          "options": [
+            "なくなる",
+            "次の日にする",
+            "三日後にする",
+            "家の中でする"
+          ],
+          "options_furigana": [
+            "なくなる",
+            "{次|つぎ}の{日|ひ}にする",
+            "{三日後|みっかご}にする",
+            "{家|いえ}の{中|なか}でする"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "evidence": "雨の日は、次の日の日曜日にします",
+          "explanation_vi": "Nếu mưa thì dời sang chủ nhật (hôm sau).",
+          "skill_tag": "ja_info_search"
+        }
+      ],
+      "passages": [
+        {
+          "label": "案内",
+          "text": "夏祭りのごあんない\n日：八月十五日（土曜日）\n時間：午後５時～９時\n場所：中央公園\n・食べ物の店は午後５時から、ゲームは午後６時からです。\n・雨の日は、次の日の日曜日にします。\n・車で来ないでください。駐車場はありません。",
+          "furigana": "{夏|なつ}{祭|まつ}りのごあんない\n{日|ひ}：{八月|はちがつ}{十五日|じゅうごにち}（{土曜日|どようび}）\n{時間|じかん}：{午後|ごご}５{時|じ}～９{時|じ}\n{場所|ばしょ}：{中央|ちゅうおう}{公園|こうえん}\n・{食|た}べ{物|もの}の{店|みせ}は{午後|ごご}５{時|じ}から、ゲームは{午後|ごご}６{時|じ}からです。\n・{雨|あめ}の{日|ひ}は、{次|つぎ}の{日|ひ}の{日曜日|にちようび}にします。\n・{車|くるま}で{来|き}ないでください。{駐車場|ちゅうしゃじょう}はありません。"
+        }
+      ]
+    }
+  ]
+}

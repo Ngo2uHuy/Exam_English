@@ -43,6 +43,7 @@ impl Profile {
         for w in lib
             .course_words
             .iter()
+            .filter(|w| !w.is_handwriting())
             .filter_map(|w| Some((w, w.zh.as_ref()?)))
         {
             levels.insert(w.0.term.clone(), w.1.hsk);

@@ -1,0 +1,5716 @@
+{
+  "grammar_topics": [
+    {
+      "id": "ja-n5-desu",
+      "name_vi": "〜は〜です",
+      "rule_vi": "Cấu trúc: N₁ は N₂ です\nÝ nghĩa: N₁ là N₂ (nêu chủ đề rồi nói điều về chủ đề đó).\nCách dùng: Trợ từ は đọc là \"wa\". です làm câu lịch sự, đặt cuối câu. Chủ đề rõ thì bỏ được (ví dụ trả lời \"学生です\").\nLỗi hay gặp của người Việt: Đọc は thành \"ha\". Thêm です sau động từ khi chưa học dạng này. Nghĩ です là \"là\" nên dịch từng chữ cả với tính từ.\nVí dụ:\n1. {私|わたし}は{学生|がくせい}です。 — Tôi là sinh viên.\n2. {田中|たなか}さんは{先生|せんせい}です。 — Anh/chị Tanaka là giáo viên.",
+      "level": 1,
+      "order": 1,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-desu-neg",
+      "name_vi": "〜は〜じゃありません",
+      "rule_vi": "Cấu trúc: N₁ は N₂ じゃありません (では ありません)\nÝ nghĩa: N₁ không phải là N₂.\nCách dùng: じゃありません dùng nói thường ngày; ではありません trang trọng hơn. Có thể thêm ありません → ない (thể thường) ở N4.\nLỗi hay gặp của người Việt: Dùng ません sau danh từ (×がくせいません). Quên trợ từ は.\nVí dụ:\n1. {私|わたし}は{先生|せんせい}じゃありません。 — Tôi không phải là giáo viên.\n2. これは{水|みず}ではありません。 — Đây không phải là nước.",
+      "level": 1,
+      "order": 2,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-desu-past",
+      "name_vi": "〜でした・〜じゃありませんでした",
+      "rule_vi": "Cấu trúc: N でした / N じゃありませんでした\nÝ nghĩa: Quá khứ của \"N là…\": đã là / đã không phải là.\nCách dùng: でした = quá khứ khẳng định, じゃありませんでした = quá khứ phủ định. Hay đi với きのう, せんしゅう, 〜ねんまえ.\nLỗi hay gặp của người Việt: Nhầm でした với ました (ました chỉ dùng cho động từ).\nVí dụ:\n1. {昨日|きのう}は{雨|あめ}でした。 — Hôm qua trời mưa.\n2. {先週|せんしゅう}は{休|やす}みじゃありませんでした。 — Tuần trước tôi không được nghỉ.",
+      "level": 1,
+      "order": 3,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-ka",
+      "name_vi": "〜か (câu hỏi)",
+      "rule_vi": "Cấu trúc: Câu thường + か\nÝ nghĩa: Biến câu thành câu hỏi (có/không, hoặc có từ để hỏi).\nCách dùng: Chỉ cần thêm か ở cuối, không đảo từ. Có thể trả lời はい/いいえ. Không cần dấu \"?\" trong chữ viết trang trọng.\nLỗi hay gặp của người Việt: Thêm か vào giữa câu. Dùng か với thể thường mà không biết sắc thái (nói với người trên thì dùng thể lịch sự).\nVí dụ:\n1. {学生|がくせい}ですか。 — Bạn là sinh viên à?\n2. {明日|あした}{来|き}ますか。 — Ngày mai bạn có đến không?",
+      "level": 1,
+      "order": 4,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-mo",
+      "name_vi": "〜も (cũng)",
+      "rule_vi": "Cấu trúc: N も 〜\nÝ nghĩa: Cũng… (thay は/が/を khi thông tin giống người/vật trước).\nCách dùng: も thay trợ từ は hoặc が/を, nhưng với に/で/へ thì も đi sau (にも, でも).\nLỗi hay gặp của người Việt: Giữ nguyên は khi ý là \"cũng\". Dùng cả は lẫn も.\nVí dụ:\n1. {私|わたし}も{学生|がくせい}です。 — Tôi cũng là sinh viên.\n2. {田中|たなか}さんも{来|き}ます。 — Anh Tanaka cũng đến.",
+      "level": 1,
+      "order": 5,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-no",
+      "name_vi": "〜の (sở hữu・bổ nghĩa danh từ)",
+      "rule_vi": "Cấu trúc: N₁ の N₂\nÝ nghĩa: N₂ của N₁ / N₂ thuộc loại N₁.\nCách dùng: Gồm sở hữu (わたしの本), thuộc tính (日本語の先生), nơi chốn (大学の学生). Đảo thứ tự so với tiếng Việt.\nLỗi hay gặp của người Việt: Đặt N₂ trước N₁ như tiếng Việt (×ほんの わたし). Quên の giữa hai danh từ.\nVí dụ:\n1. {私|わたし}の{本|ほん}です。 — Là sách của tôi.\n2. {日本語|にほんご}の{先生|せんせい}です。 — Là giáo viên tiếng Nhật.",
+      "level": 1,
+      "order": 6,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-kosoado-1",
+      "name_vi": "これ・それ・あれ・どれ",
+      "rule_vi": "Cấu trúc: これ/それ/あれ/どれ は N です\nÝ nghĩa: Cái này / cái đó (gần người nghe) / cái kia (xa cả hai) / cái nào.\nCách dùng: Dùng độc lập, không đi kèm danh từ. これ gần người nói, それ gần người nghe, あれ xa cả hai, どれ hỏi chọn trong nhiều vật.\nLỗi hay gặp của người Việt: Dùng それ để chỉ vật ở xa cả hai người (phải あれ). Gắn これ trực tiếp với danh từ (×これ ほん).\nVí dụ:\n1. これは{辞書|じしょ}です。 — Đây là từ điển.\n2. あれは{私|わたし}の{傘|かさ}です。 — Kia là ô của tôi.",
+      "level": 1,
+      "order": 7,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-kosoado-2",
+      "name_vi": "この・その・あの・どの + N",
+      "rule_vi": "Cấu trúc: この/その/あの/どの + N\nÝ nghĩa: Danh từ này/đó/kia/nào.\nCách dùng: Bắt buộc đi kèm danh từ ngay sau. Quy tắc gần/xa giống これ・それ・あれ.\nLỗi hay gặp của người Việt: Dùng これ trước danh từ (×これ ほん). Dùng どれ trước danh từ (phải どの).\nVí dụ:\n1. この{本|ほん}は{私|わたし}のです。 — Cuốn sách này là của tôi.\n2. あの{人|ひと}は{誰|だれ}ですか。 — Người kia là ai?",
+      "level": 1,
+      "order": 8,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-koko",
+      "name_vi": "ここ・そこ・あそこ・どこ",
+      "rule_vi": "Cấu trúc: ここ/そこ/あそこ + は/に + N\nÝ nghĩa: Chỗ này / chỗ đó / chỗ kia / ở đâu.\nCách dùng: Chỉ nơi chốn. こちら/そちら/あちら/どちら là bản lịch sự (cũng chỉ hướng).\nLỗi hay gặp của người Việt: Dùng あれ cho nơi chốn (phải あそこ). Quên は khi giới thiệu địa điểm.\nVí dụ:\n1. ここは{教室|きょうしつ}です。 — Đây là lớp học.\n2. トイレはあそこです。 — Nhà vệ sinh ở đằng kia.",
+      "level": 1,
+      "order": 9,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-masu",
+      "name_vi": "〜ます・〜ません",
+      "rule_vi": "Cấu trúc: V-ます / V-ません\nÝ nghĩa: Hành động ở hiện tại thường xuyên hoặc tương lai (ます); phủ định (ません).\nCách dùng: Không phân biệt hiện tại và tương lai, dựa vào từ chỉ thời gian (あした, まいにち). ません là phủ định.\nLỗi hay gặp của người Việt: Chia thể ます cho cả động từ た-adj. Dùng ない với người không thân mà vẫn giữ ます.\nVí dụ:\n1. {毎日|まいにち}{日本語|にほんご}を{勉強|べんきょう}します。 — Mỗi ngày tôi học tiếng Nhật.\n2. {明日|あした}{学校|がっこう}へ{行|い}きません。 — Ngày mai tôi không đi học.",
+      "level": 1,
+      "order": 10,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-masu-past",
+      "name_vi": "〜ました・〜ませんでした",
+      "rule_vi": "Cấu trúc: V-ました / V-ませんでした\nÝ nghĩa: Đã làm / đã không làm.\nCách dùng: Quá khứ lịch sự. Thường đi với きのう, せんしゅう, さっき.\nLỗi hay gặp của người Việt: Dùng ました với danh từ/tính từ (×あめました). Dùng ません でした viết rời.\nVí dụ:\n1. {昨日|きのう}{映画|えいが}を{見|み}ました。 — Hôm qua tôi xem phim.\n2. {朝|あさ}ごはんを{食|た}べませんでした。 — Tôi đã không ăn sáng.",
+      "level": 1,
+      "order": 11,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-ni-time",
+      "name_vi": "時刻・曜日 + に",
+      "rule_vi": "Cấu trúc: 時間 + に + V\nÝ nghĩa: Làm gì vào lúc… (giờ, thứ, ngày, tháng).\nCách dùng: Dùng に với giờ cụ thể (7じ), thứ (月よう日), ngày. Không dùng に với きょう, あした, まいにち, いま.\nLỗi hay gặp của người Việt: Thêm に vào từ thời gian tương đối (×きょうに). Quên に khi nói giờ cụ thể.\nVí dụ:\n1. {七時|しちじ}に{起|お}きます。 — Tôi dậy lúc 7 giờ.\n2. {日曜日|にちようび}に{友達|ともだち}に{会|あ}います。 — Chủ nhật tôi gặp bạn.",
+      "level": 1,
+      "order": 12,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-wo",
+      "name_vi": "〜を (tân ngữ)",
+      "rule_vi": "Cấu trúc: N を V\nÝ nghĩa: Đánh dấu tân ngữ trực tiếp của động từ.\nCách dùng: を đọc là \"o\". Đi với động từ ngoại động như たべる, のむ, みる, よむ, かう. Cũng dùng với động từ chuyển động: こうえんを さんぽする.\nLỗi hay gặp của người Việt: Dùng は/が thay を. Phát âm \"wo\".\nVí dụ:\n1. {水|みず}を{飲|の}みます。 — Tôi uống nước.\n2. {毎日|まいにち}{新聞|しんぶん}を{読|よ}みます。 — Mỗi ngày tôi đọc báo.",
+      "level": 1,
+      "order": 13,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-e",
+      "name_vi": "〜へ・〜に (hướng đi)",
+      "rule_vi": "Cấu trúc: N (nơi chốn) へ/に 行く・来る・帰る\nÝ nghĩa: Đi/đến/về tới nơi nào.\nCách dùng: へ đọc là \"e\". Với いく, くる, かえる có thể dùng へ hoặc に, nghĩa gần như nhau.\nLỗi hay gặp của người Việt: Đọc へ là \"he\". Dùng で cho đích đến.\nVí dụ:\n1. {学校|がっこう}へ{行|い}きます。 — Tôi đi đến trường.\n2. {家|いえ}に{帰|かえ}ります。 — Tôi về nhà.",
+      "level": 1,
+      "order": 14,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-de-means",
+      "name_vi": "〜で (phương tiện・cách thức)",
+      "rule_vi": "Cấu trúc: N で V\nÝ nghĩa: Bằng (phương tiện, dụng cụ, ngôn ngữ).\nCách dùng: Phương tiện giao thông (でんしゃで), dụng cụ (はしで), ngôn ngữ (にほんごで).\nLỗi hay gặp của người Việt: Dùng と hoặc に thay で khi nói về phương tiện.\nVí dụ:\n1. {電車|でんしゃ}で{会社|かいしゃ}へ{行|い}きます。 — Tôi đi làm bằng tàu điện.\n2. {日本語|にほんご}で{話|はな}します。 — Tôi nói bằng tiếng Nhật.",
+      "level": 1,
+      "order": 15,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-de-place",
+      "name_vi": "〜で (nơi diễn ra hành động)",
+      "rule_vi": "Cấu trúc: N (nơi chốn) で V\nÝ nghĩa: Làm việc gì ở đâu.\nCách dùng: で chỉ nơi hành động xảy ra (không phải nơi tồn tại). Với います/あります dùng に.\nLỗi hay gặp của người Việt: Dùng に cho hành động (×としょかんに べんきょうします). Dùng で cho います/あります.\nVí dụ:\n1. {図書館|としょかん}で{勉強|べんきょう}します。 — Tôi học ở thư viện.\n2. {駅|えき}で{友達|ともだち}に{会|あ}いました。 — Tôi gặp bạn ở ga.",
+      "level": 1,
+      "order": 16,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-to-with",
+      "name_vi": "〜と (cùng với)",
+      "rule_vi": "Cấu trúc: N と V\nÝ nghĩa: Làm gì cùng với ai.\nCách dùng: と đứng sau người cùng làm. Nếu đi một mình dùng ひとりで.\nLỗi hay gặp của người Việt: Dùng に hoặc で thay と. Quên と khi muốn nói \"cùng với\".\nVí dụ:\n1. {友達|ともだち}と{映画|えいが}を{見|み}ました。 — Tôi xem phim với bạn.\n2. {家族|かぞく}と{旅行|りょこう}します。 — Tôi đi du lịch với gia đình.",
+      "level": 1,
+      "order": 17,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-to-and",
+      "name_vi": "A と B・A や B",
+      "rule_vi": "Cấu trúc: N₁ と N₂ / N₁ や N₂ (など)\nÝ nghĩa: A và B (liệt kê đủ) / A, B… (liệt kê ví dụ).\nCách dùng: と liệt kê đầy đủ, や liệt kê một số ví dụ (thường thêm など).\nLỗi hay gặp của người Việt: Dùng と cho danh sách chưa đủ. Dùng と nối động từ hoặc tính từ (×たべると のみます).\nVí dụ:\n1. {机|つくえ}の{上|うえ}に{本|ほん}とペンがあります。 — Trên bàn có sách và bút.\n2. {果物|くだもの}はりんごやバナナが{好|す}きです。 — Trái cây thì tôi thích táo, chuối…",
+      "level": 1,
+      "order": 18,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-arimasu",
+      "name_vi": "〜があります・〜がいます",
+      "rule_vi": "Cấu trúc: N (nơi) に N が あります/います\nÝ nghĩa: Ở … có … (vật あります, người/động vật います).\nCách dùng: Vật vô tri/cây cối dùng あります, người và động vật dùng います. Danh từ tồn tại đi với が.\nLỗi hay gặp của người Việt: Dùng あります cho người. Dùng を thay が. Dùng で thay に chỉ nơi tồn tại.\nVí dụ:\n1. {机|つくえ}の{上|うえ}に{本|ほん}があります。 — Trên bàn có sách.\n2. {庭|にわ}に{猫|ねこ}がいます。 — Ở sân có con mèo.",
+      "level": 1,
+      "order": 19,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-ichi",
+      "name_vi": "位置:上・下・中・前・後ろ…",
+      "rule_vi": "Cấu trúc: N₁ の + 上/下/中/前/後ろ/横/隣/間 に N₂ が ある\nÝ nghĩa: N₂ ở trên/dưới/trong/trước/sau/bên/cạnh/giữa N₁.\nCách dùng: Từ chỉ vị trí là danh từ, nối bằng の với vật làm mốc: つくえの うえ, ドアの まえ.\nLỗi hay gặp của người Việt: Đặt từ vị trí trước vật mốc như tiếng Việt (×うえ つくえの). Quên の.\nVí dụ:\n1. {机|つくえ}の{上|うえ}に{本|ほん}があります。 — Trên bàn có sách.\n2. {銀行|ぎんこう}の{隣|となり}に{郵便局|ゆうびんきょく}があります。 — Cạnh ngân hàng có bưu điện.",
+      "level": 1,
+      "order": 20,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-i-adj",
+      "name_vi": "い形容詞 (〜いです)",
+      "rule_vi": "Cấu trúc: N は A(い) です\nÝ nghĩa: Tính từ đuôi い: dùng trực tiếp làm vị ngữ hoặc bổ nghĩa danh từ.\nCách dùng: Kết thúc bằng い (たかい, おいしい, おおきい). Lịch sự thêm です. Không dùng です thay cho い.\nLỗi hay gặp của người Việt: Bỏ い rồi thêm です (×たかです). Cho thêm です sau ない-adj nhầm.\nVí dụ:\n1. このラーメンはおいしいです。 — Món ramen này ngon.\n2. {日本|にほん}の{夏|なつ}は{暑|あつ}いです。 — Mùa hè Nhật Bản nóng.",
+      "level": 1,
+      "order": 21,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-na-adj",
+      "name_vi": "な形容詞 (〜です・〜な+N)",
+      "rule_vi": "Cấu trúc: N は A(な) です / A(な)な + N\nÝ nghĩa: Tính từ đuôi な: です làm vị ngữ, thêm な khi bổ nghĩa danh từ.\nCách dùng: Ví dụ: きれい, しずか, ゆうめい, すき, じょうず. Làm vị ngữ: しずかです. Bổ nghĩa: しずかな まち.\nLỗi hay gặp của người Việt: Thêm な khi làm vị ngữ (×しずかなです). Bỏ な khi bổ nghĩa danh từ.\nVí dụ:\n1. この{町|まち}は{静|しず}かです。 — Thị trấn này yên tĩnh.\n2. {静|しず}かな{町|まち}です。 — Là một thị trấn yên tĩnh.",
+      "level": 1,
+      "order": 22,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-adj-neg",
+      "name_vi": "形容詞の否定 (〜くないです・〜じゃありません)",
+      "rule_vi": "Cấu trúc: A(い)→くないです / A(な)→じゃありません\nÝ nghĩa: Phủ định của tính từ.\nCách dùng: い-adj: bỏ い + くないです. な-adj: じゃありません/ではありません. Ngoại lệ: いい → よくないです.\nLỗi hay gặp của người Việt: Dùng じゃありません cho い-adj (×たかじゃありません). Quên đổi いい thành よくない.\nVí dụ:\n1. この{本|ほん}は{高|たか}くないです。 — Cuốn sách này không đắt.\n2. この{町|まち}は{静|しず}かじゃありません。 — Thị trấn này không yên tĩnh.",
+      "level": 1,
+      "order": 23,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-adj-past",
+      "name_vi": "形容詞の過去 (〜かったです・〜でした)",
+      "rule_vi": "Cấu trúc: A(い)→かったです / A(な)→でした\nÝ nghĩa: Quá khứ của tính từ (khẳng định và phủ định).\nCách dùng: い-adj: bỏ い + かったです; phủ định: くなかったです. な-adj: でした / じゃありませんでした.\nLỗi hay gặp của người Việt: Dùng でした sau い-adj (×たかいでした). いい → よかったです.\nVí dụ:\n1. {昨日|きのう}は{暑|あつ}かったです。 — Hôm qua trời nóng.\n2. {旅行|りょこう}は{楽|たの}しかったです。 — Chuyến du lịch rất vui.",
+      "level": 1,
+      "order": 24,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-adj-noun",
+      "name_vi": "形容詞 + 名詞",
+      "rule_vi": "Cấu trúc: A(い) + N / A(な)な + N\nÝ nghĩa: Tính từ bổ nghĩa cho danh từ đi sau.\nCách dùng: い-adj giữ nguyên い (おおきい いえ), な-adj thêm な (しずかな いえ). Phủ định có thể bổ nghĩa: たかくない くるま.\nLỗi hay gặp của người Việt: Đặt tính từ sau danh từ như tiếng Việt (×いえ おおきい). Thêm い trước な.\nVí dụ:\n1. {大|おお}きい{家|いえ}です。 — Đây là ngôi nhà lớn.\n2. {有名|ゆうめい}な{先生|せんせい}です。 — Là giáo viên nổi tiếng.",
+      "level": 1,
+      "order": 25,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-ga-suki",
+      "name_vi": "〜が好きです・上手です・わかります",
+      "rule_vi": "Cấu trúc: N が すき/きらい/じょうず/へた/わかる/ほしい\nÝ nghĩa: Thích, ghét, giỏi, kém, hiểu… cái gì.\nCách dùng: Với cảm xúc, khả năng, nhu cầu thì đối tượng đi với が chứ không phải を. すき/きらい/じょうず/へた là な-adj; わかります là động từ.\nLỗi hay gặp của người Việt: Dùng を cho đối tượng của すき (×すしを すきです). Thêm な sau すき khi làm vị ngữ (×すきなです).\nVí dụ:\n1. {私|わたし}は{寿司|すし}が{好|す}きです。 — Tôi thích sushi.\n2. {妹|いもうと}は{歌|うた}が{上手|じょうず}です。 — Em gái tôi hát giỏi.",
+      "level": 1,
+      "order": 26,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-te-kudasai",
+      "name_vi": "〜てください (nhờ vả・yêu cầu)",
+      "rule_vi": "Cấu trúc: V-て + ください\nÝ nghĩa: Xin hãy… (nhờ, yêu cầu lịch sự).\nCách dùng: Chia động từ sang thể て: Nhóm I biến đổi theo đuôi (かく→かいて, のむ→のんで, かう→かって, はなす→はなして); nhóm II bỏ る + て (たべて); nhóm III: して, きて.\nLỗi hay gặp của người Việt: Quên chia て (×たべる ください). Dùng với người trên mà không thêm cách nói mềm (ví dụ ちょっと…).\nVí dụ:\n1. ここに{名前|なまえ}を{書|か}いてください。 — Xin hãy viết tên ở đây.\n2. もう{少|すこ}しゆっくり{話|はな}してください。 — Xin hãy nói chậm hơn một chút.",
+      "level": 1,
+      "order": 27,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-te-renketsu",
+      "name_vi": "〜て、〜て (nối câu bằng thể て)",
+      "rule_vi": "Cấu trúc: V₁-て、V₂-て、V₃\nÝ nghĩa: Làm V₁, rồi V₂, rồi V₃ (liệt kê hành động theo thứ tự).\nCách dùng: Chỉ chia thì ở động từ cuối cùng; các động từ trước ở thể て. Cũng dùng để nối い-adj (くて) và な-adj (で).\nLỗi hay gặp của người Việt: Chia ます cho mọi động từ giữa câu (×あさ おきます、かおを あらいます、...). Quên bỏ ます khi nối.\nVí dụ:\n1. {朝|あさ}{起|お}きて、{顔|かお}を{洗|あら}って、{朝|あさ}ごはんを{食|た}べます。 — Sáng tôi dậy, rửa mặt, rồi ăn sáng.\n2. {友達|ともだち}に{会|あ}って、{映画|えいが}を{見|み}ました。 — Tôi gặp bạn rồi xem phim.",
+      "level": 1,
+      "order": 28,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-te-imasu",
+      "name_vi": "〜ています (đang làm・trạng thái)",
+      "rule_vi": "Cấu trúc: V-て + います\nÝ nghĩa: Đang làm gì; hoặc trạng thái kết quả (sống ở, kết hôn, mặc…).\nCách dùng: Hành động kéo dài/đang diễn ra: たべています. Trạng thái: すんでいます, けっこんしています, しっています. Phủ định: ていません.\nLỗi hay gặp của người Việt: Dùng ます khi nói \"đang làm\" (×いま たべます). Biết ý nghĩa しっています nhưng nói しります là sai.\nVí dụ:\n1. {今|いま}ご{飯|はん}を{食|た}べています。 — Bây giờ tôi đang ăn cơm.\n2. {私|わたし}は{東京|とうきょう}に{住|す}んでいます。 — Tôi đang sống ở Tokyo.",
+      "level": 1,
+      "order": 29,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-tai",
+      "name_vi": "〜たいです (muốn làm)",
+      "rule_vi": "Cấu trúc: V-ます(bỏ ます) + たいです\nÝ nghĩa: Muốn làm gì (người nói, hoặc hỏi người nghe).\nCách dùng: Chia như い-adj: たくないです, たかったです. Đối tượng có thể đi với を hoặc が. Không dùng nói thẳng về ý muốn của người thứ ba.\nLỗi hay gặp của người Việt: Giữ ます (×たべますたい). Dùng với người thứ ba nói thẳng.\nVí dụ:\n1. {日本|にほん}へ{行|い}きたいです。 — Tôi muốn đi Nhật.\n2. {水|みず}が{飲|の}みたいです。 — Tôi muốn uống nước.",
+      "level": 1,
+      "order": 30,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-mashou",
+      "name_vi": "〜ましょう (rủ cùng làm)",
+      "rule_vi": "Cấu trúc: V-ます(bỏ ます) + ましょう\nÝ nghĩa: Chúng ta hãy… (rủ rê, đề nghị).\nCách dùng: Hay đi với いっしょに. Câu trả lời đồng ý: ええ、そうしましょう. Thường rủ khi chắc người nghe sẽ cùng làm.\nLỗi hay gặp của người Việt: Dùng với người trên để rủ (nên dùng ませんか). Dùng ましょう với hành động chỉ mình làm.\nVí dụ:\n1. いっしょに{帰|かえ}りましょう。 — Cùng về nhé.\n2. {昼|ひる}ご{飯|はん}を{食|た}べましょう。 — Cùng ăn trưa đi.",
+      "level": 1,
+      "order": 31,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-masenka",
+      "name_vi": "〜ませんか (mời lịch sự)",
+      "rule_vi": "Cấu trúc: V-ませんか\nÝ nghĩa: Bạn có… không? (mời, rủ lịch sự).\nCách dùng: Lịch sự hơn ましょう, để người nghe có quyền từ chối. Trả lời: いいですね / すみません、ちょっと…\nLỗi hay gặp của người Việt: Nghĩ là câu hỏi phủ định thông thường. Rủ người trên bằng ましょう.\nVí dụ:\n1. いっしょにお{茶|ちゃ}を{飲|の}みませんか。 — Bạn cùng uống trà không?\n2. {明日|あした}{映画|えいが}を{見|み}に{行|い}きませんか。 — Ngày mai cùng đi xem phim không?",
+      "level": 1,
+      "order": 32,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-te-mo-ii",
+      "name_vi": "〜てもいいです (cho phép・xin phép)",
+      "rule_vi": "Cấu trúc: V-て + も いいです / いいですか\nÝ nghĩa: Được phép làm… / Tôi làm… có được không?\nCách dùng: Xin phép: てもいいですか. Đồng ý: ええ、いいですよ. Từ chối: すみません、ちょっと…/ だめです.\nLỗi hay gặp của người Việt: Trả lời \"いいえ、いいです\" (nghĩa là từ chối nhẹ hoặc \"không cần\"). Quên も.\nVí dụ:\n1. ここに{座|すわ}ってもいいですか。 — Tôi ngồi ở đây có được không?\n2. ここで{写真|しゃしん}を{撮|と}ってもいいです。 — Chụp ảnh ở đây cũng được.",
+      "level": 1,
+      "order": 33,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-te-wa-ikemasen",
+      "name_vi": "〜てはいけません (cấm)",
+      "rule_vi": "Cấu trúc: V-て + は いけません\nÝ nghĩa: Không được làm…\nCách dùng: Dùng để cấm hoặc nhắc nội quy. Nói thân mật: ちゃだめ. Với người trên nên dùng cách nói mềm hơn.\nLỗi hay gặp của người Việt: Dùng ない + でください thay cho cấm; hoặc quên は (×てもいけません).\nVí dụ:\n1. ここでタバコを{吸|す}ってはいけません。 — Không được hút thuốc ở đây.\n2. {教室|きょうしつ}で{食|た}べてはいけません。 — Không được ăn trong lớp.",
+      "level": 1,
+      "order": 34,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-nai-de-kudasai",
+      "name_vi": "〜ないでください",
+      "rule_vi": "Cấu trúc: V-ない + で ください\nÝ nghĩa: Xin đừng làm…\nCách dùng: Dạng ない của động từ + で + ください. Nhóm I: かく→かかない, のむ→のまない; nhóm II: たべない; nhóm III: しない, こない.\nLỗi hay gặp của người Việt: Dùng ません + でください (×いきませんでください). Nhầm với ないで là \"không làm mà…\".\nVí dụ:\n1. ここで{写真|しゃしん}を{撮|と}らないでください。 — Xin đừng chụp ảnh ở đây.\n2. {心配|しんぱい}しないでください。 — Xin đừng lo lắng.",
+      "level": 1,
+      "order": 35,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-josuushi",
+      "name_vi": "数量・助数詞",
+      "rule_vi": "Cấu trúc: N を + số + 助数詞 + V\nÝ nghĩa: Chỉ số lượng: 〜つ, 〜人, 〜枚, 〜本, 〜個, 〜冊, 〜台, 〜杯…\nCách dùng: Số lượng đứng ngay sau trợ từ, trước động từ: みかんを 三つ たべます. Cách đọc đặc biệt: 一人 (ひとり), 二人 (ふたり), 一本 (いっぽん), 三本 (さんぼん). Hỏi: いくつ, なんにん, なんまい…\nLỗi hay gặp của người Việt: Đặt số lượng trước danh từ như tiếng Việt (×みっつの みかんを). Đọc sai âm biến đổi (いちほん, ×さんほん).\nVí dụ:\n1. {本|ほん}を{三冊|さんさつ}{買|か}いました。 — Tôi đã mua ba cuốn sách.\n2. {教室|きょうしつ}に{学生|がくせい}が{五人|ごにん}います。 — Trong lớp có năm sinh viên.",
+      "level": 1,
+      "order": 36,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-kara-made",
+      "name_vi": "〜から〜まで",
+      "rule_vi": "Cấu trúc: N₁ から N₂ まで\nÝ nghĩa: Từ N₁ đến N₂ (thời gian hoặc nơi chốn).\nCách dùng: から chỉ điểm bắt đầu, まで chỉ điểm kết thúc. Đi với giờ, ngày, ga… Có thể dùng riêng から hoặc まで.\nLỗi hay gặp của người Việt: Dùng に hoặc で thay から/まで. Nhầm まで (điểm kết thúc) và までに (hạn chót, N4).\nVí dụ:\n1. {九時|くじ}から{五時|ごじ}まで{働|はたら}きます。 — Tôi làm việc từ 9 giờ đến 5 giờ.\n2. {東京|とうきょう}から{大阪|おおさか}までバスで{行|い}きます。 — Tôi đi bằng xe buýt từ Tokyo đến Osaka.",
+      "level": 1,
+      "order": 37,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-kara-reason",
+      "name_vi": "〜から (lý do)",
+      "rule_vi": "Cấu trúc: Mệnh đề 1 から、Mệnh đề 2\nÝ nghĩa: Vì…nên…, đưa lý do ở trước.\nCách dùng: から đặt sau lý do (thể lịch sự hoặc thể thường). Đứng sau lý do chứ không đứng trước như \"vì\".\nLỗi hay gặp của người Việt: Đặt から đầu mệnh đề lý do như \"vì\". Dùng で thay から.\nVí dụ:\n1. {雨|あめ}ですから、{家|いえ}にいます。 — Vì trời mưa nên tôi ở nhà.\n2. {忙|いそが}しいですから、{行|い}きません。 — Vì bận nên tôi không đi.",
+      "level": 1,
+      "order": 38,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-ga-contrast",
+      "name_vi": "〜が (nhưng)",
+      "rule_vi": "Cấu trúc: Mệnh đề 1 が、Mệnh đề 2\nÝ nghĩa: Nhưng…; cũng dùng làm mào đầu lịch sự.\nCách dùng: Nối hai mệnh đề đối lập. Ở đầu lời xin phép: すみませんが、… (xin lỗi, nhưng…).\nLỗi hay gặp của người Việt: Nhầm が chủ ngữ với が nối \"nhưng\". Dùng が thay から (nguyên nhân).\nVí dụ:\n1. この{料理|りょうり}は{高|たか}いですが、おいしいです。 — Món này đắt nhưng ngon.\n2. すみませんが、{駅|えき}はどこですか。 — Xin lỗi, nhà ga ở đâu ạ?",
+      "level": 1,
+      "order": 39,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-ni-hito",
+      "name_vi": "〜に (đối tượng: cho, gặp, hỏi…)",
+      "rule_vi": "Cấu trúc: N (người) に V\nÝ nghĩa: Làm gì với/đối với ai: あげる, かす, おしえる, あう, でんわする.\nCách dùng: Các động từ cần đối tượng gián tiếp: あげます, かします, おしえます, でんわします, あいます đi với に.\nLỗi hay gặp của người Việt: Dùng と cho \"gặp\" khi muốn nhấn \"cùng\" (と = cùng làm; に = đối tượng). Dùng を cho người nhận.\nVí dụ:\n1. {友達|ともだち}に{電話|でんわ}します。 — Tôi gọi điện cho bạn.\n2. {先生|せんせい}に{質問|しつもん}します。 — Tôi hỏi giáo viên.",
+      "level": 1,
+      "order": 40,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-ni-mokuteki",
+      "name_vi": "〜に行きます (đi để làm gì)",
+      "rule_vi": "Cấu trúc: N / V-ます(bỏ ます) + に + 行く・来る・帰る\nÝ nghĩa: Đi/đến/về để làm gì.\nCách dùng: Danh từ hành động (かいもの, さんぽ) + に, hoặc gốc động từ + に. Đích đến + へ + mục đích + に.\nLỗi hay gặp của người Việt: Dùng ために. Chia ます trước に (×かいますに).\nVí dụ:\n1. {買|か}い{物|もの}に{行|い}きます。 — Tôi đi mua sắm.\n2. {図書館|としょかん}へ{本|ほん}を{借|か}りに{行|い}きます。 — Tôi đi thư viện để mượn sách.",
+      "level": 1,
+      "order": 41,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-gimonshi",
+      "name_vi": "疑問詞 (何・誰・いつ・どこ・どう・いくら)",
+      "rule_vi": "Cấu trúc: 何/誰/いつ/どこ/どう/どれ/いくら/どのくらい + ですか\nÝ nghĩa: Các từ để hỏi.\nCách dùng: Từ để hỏi đứng ở vị trí câu trả lời, không đảo lên đầu. Thêm か cuối câu; không thêm か giữa câu. なん/なに tùy tiếp theo: なんですか, なにを.\nLỗi hay gặp của người Việt: Đặt từ để hỏi lên đầu câu như tiếng Việt (×なにを あなたは たべますか). Dùng か sau từ để hỏi trong câu trả lời.\nVí dụ:\n1. {何|なに}を{食|た}べますか。 — Bạn ăn gì?\n2. これはいくらですか。 — Cái này bao nhiêu tiền?",
+      "level": 1,
+      "order": 42,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-yori",
+      "name_vi": "〜より (so sánh hơn)",
+      "rule_vi": "Cấu trúc: N₁ は N₂ より A です\nÝ nghĩa: N₁ hơn N₂ (về tính chất A).\nCách dùng: より đứng sau vật được so sánh. Thêm ずっと để nhấn mạnh: ずっと たかい. Hỏi: AとBとどちらが…\nLỗi hay gặp của người Việt: Đặt より trước vật hơn. Dùng thêm \"hơn\" như tiếng Việt (×もっと〜より).\nVí dụ:\n1. {電車|でんしゃ}はバスより{速|はや}いです。 — Tàu điện nhanh hơn xe buýt.\n2. {今日|きょう}は{昨日|きのう}より{寒|さむ}いです。 — Hôm nay lạnh hơn hôm qua.",
+      "level": 1,
+      "order": 43,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-ichiban",
+      "name_vi": "〜が一番〜です (nhất)",
+      "rule_vi": "Cấu trúc: N の中で N が いちばん A です\nÝ nghĩa: N là … nhất trong phạm vi N.\nCách dùng: なかで xác định phạm vi. Hỏi: なにが/だれが いちばん…ですか.\nLỗi hay gặp của người Việt: Dùng もっと (hơn) thay いちばん. Quên の中で.\nVí dụ:\n1. {果物|くだもの}の{中|なか}で{何|なに}が{一番|いちばん}{好|す}きですか。 — Trong các loại trái cây bạn thích nhất gì?\n2. {家族|かぞく}の{中|なか}で{父|ちち}が{一番|いちばん}{背|せ}が{高|たか}いです。 — Trong gia đình bố tôi cao nhất.",
+      "level": 1,
+      "order": 44,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-ne-yo",
+      "name_vi": "〜ね・〜よ (trợ từ cuối câu)",
+      "rule_vi": "Cấu trúc: Câu + ね / よ\nÝ nghĩa: ね: tìm đồng tình, xác nhận; よ: thông báo điều người nghe chưa biết.\nCách dùng: Dùng nhẹ nhàng trong hội thoại. Không dùng よ với người trên khi nói điều họ nên biết (sẽ lên giọng).\nLỗi hay gặp của người Việt: Dùng ね để thông báo điều người nghe chưa biết. Dùng よ liên tục khiến giọng ép buộc.\nVí dụ:\n1. いい{天気|てんき}ですね。 — Thời tiết đẹp nhỉ.\n2. この{電車|でんしゃ}は{東京|とうきょう}へ{行|い}きますよ。 — Tàu này đi Tokyo đấy.",
+      "level": 1,
+      "order": 45,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-mou-mada",
+      "name_vi": "もう・まだ",
+      "rule_vi": "Cấu trúc: もう V-ました / まだ V-て いません\nÝ nghĩa: もう: đã… rồi; まだ: vẫn chưa.\nCách dùng: Hỏi: もう〜ましたか. Đáp: はい、もう〜ました / いいえ、まだです (hoặc まだ〜ていません).\nLỗi hay gặp của người Việt: Dùng まだ + ません để nói \"chưa\" (cần ていません). Dùng もう cho tương lai.\nVí dụ:\n1. もう{昼|ひる}ご{飯|はん}を{食|た}べましたか。 — Bạn đã ăn trưa chưa?\n2. いいえ、まだ{食|た}べていません。 — Chưa, tôi chưa ăn.",
+      "level": 1,
+      "order": 46,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-hoshii",
+      "name_vi": "〜がほしいです",
+      "rule_vi": "Cấu trúc: N が ほしい です\nÝ nghĩa: Muốn có N.\nCách dùng: ほしい là い-adj. Phủ định: ほしくないです. Muốn làm gì thì dùng たい, muốn có đồ vật dùng ほしい.\nLỗi hay gặp của người Việt: Dùng を thay が. Nhầm ほしい với たい.\nVí dụ:\n1. {新|あたら}しい{車|くるま}がほしいです。 — Tôi muốn có chiếc xe mới.\n2. {今|いま}、{何|なに}もほしくないです。 — Bây giờ tôi không muốn gì cả.",
+      "level": 1,
+      "order": 47,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-goro-gurai",
+      "name_vi": "〜ごろ・〜ぐらい",
+      "rule_vi": "Cấu trúc: 時間 + ごろ / 数量 + ぐらい\nÝ nghĩa: ごろ: khoảng (thời điểm); ぐらい/くらい: khoảng (khoảng thời gian, số lượng).\nCách dùng: ごろ đi với thời điểm cụ thể (3じごろ). ぐらい đi với lượng/ khoảng thời gian (30ぷんぐらい).\nLỗi hay gặp của người Việt: Dùng ぐらい cho thời điểm (×3じぐらいに おきます nghe không tự nhiên). Dùng ごろ cho khoảng thời gian.\nVí dụ:\n1. {七時|しちじ}ごろ{起|お}きます。 — Tôi dậy khoảng 7 giờ.\n2. {学校|がっこう}まで{三十分|さんじゅっぷん}ぐらいかかります。 — Đến trường mất khoảng 30 phút.",
+      "level": 1,
+      "order": 48,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-doushite",
+      "name_vi": "どうして・なぜ〜か (hỏi lý do)",
+      "rule_vi": "Cấu trúc: どうして/なぜ + câu + か → Vì…から\nÝ nghĩa: Tại sao…? → Vì…\nCách dùng: Hỏi lý do bằng どうして (thường ngày) / なぜ (trang trọng). Trả lời kết thúc bằng から.\nLỗi hay gặp của người Việt: Dùng から ngay đầu câu trả lời. Thêm なん sau どうして.\nVí dụ:\n1. どうして{来|こ}ませんでしたか。 — Tại sao bạn không đến?\n2. {熱|ねつ}がありましたから。 — Vì tôi bị sốt.",
+      "level": 1,
+      "order": 49,
+      "lang": "ja",
+      "jlpt": 5
+    },
+    {
+      "id": "ja-n5-mashouka",
+      "name_vi": "〜ましょうか (đề nghị giúp)",
+      "rule_vi": "Cấu trúc: V-ます(bỏ ます) + ましょうか\nÝ nghĩa: Tôi làm… nhé? (đề nghị giúp đỡ).\nCách dùng: Người nói đề nghị làm gì cho người nghe. Đáp: おねがいします / だいじょうぶです.\nLỗi hay gặp của người Việt: Nhầm với ましょう (rủ cùng làm). Dùng với người trên khi nên nói てさしあげましょうか (N3).\nVí dụ:\n1. {荷物|にもつ}を{持|も}ちましょうか。 — Tôi xách hành lý giúp bạn nhé?\n2. {窓|まど}を{開|あ}けましょうか。 — Tôi mở cửa sổ nhé?",
+      "level": 1,
+      "order": 50,
+      "lang": "ja",
+      "jlpt": 5
+    }
+  ],
+  "grammar_exercises": [
+    {
+      "id": "ja-n5-desu-1",
+      "topic_id": "ja-n5-desu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: わたしは がくせい___。（Tôi là sinh viên.）",
+      "level": 1,
+      "choices": [
+        "です",
+        "ます",
+        "が"
+      ],
+      "tokens": [],
+      "answers": [
+        "です"
+      ],
+      "explanation_vi": "です là từ kết câu lịch sự sau danh từ; ます chỉ đi sau động từ.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ です"
+    },
+    {
+      "id": "ja-n5-desu-2",
+      "topic_id": "ja-n5-desu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: たなかさん___ せんせいです。（Anh Tanaka là giáo viên.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "は",
+        "に"
+      ],
+      "tokens": [],
+      "answers": [
+        "は"
+      ],
+      "explanation_vi": "Nêu chủ đề của câu dùng は (đọc \"wa\").",
+      "tip_vi": "Cấu trúc: N₁ は N₂ です"
+    },
+    {
+      "id": "ja-n5-desu-3",
+      "topic_id": "ja-n5-desu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: わたし___ ベトナムじんです。（Tôi là người Việt Nam.）",
+      "level": 1,
+      "choices": [
+        "で",
+        "へ",
+        "は"
+      ],
+      "tokens": [],
+      "answers": [
+        "は"
+      ],
+      "explanation_vi": "Chủ đề \"tôi\" đi với は.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ です"
+    },
+    {
+      "id": "ja-n5-desu-4",
+      "topic_id": "ja-n5-desu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あの ひとは だれ___ か。（Người kia là ai?）",
+      "level": 1,
+      "choices": [
+        "です",
+        "ます",
+        "ました"
+      ],
+      "tokens": [],
+      "answers": [
+        "です"
+      ],
+      "explanation_vi": "Câu hỏi danh từ kết thúc bằng です + か.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ です"
+    },
+    {
+      "id": "ja-n5-desu-5",
+      "topic_id": "ja-n5-desu",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi là sinh viên.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "がくせい",
+        "です"
+      ],
+      "answers": [
+        "わたしは がくせい です"
+      ],
+      "explanation_vi": "Chủ đề + は, danh từ + です.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ です"
+    },
+    {
+      "id": "ja-n5-desu-6",
+      "topic_id": "ja-n5-desu",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): わたしはがくせいます",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "わたしはがくせいです",
+        "わたしはがくせいです。"
+      ],
+      "explanation_vi": "Danh từ đi với です, không đi với ます.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ です"
+    },
+    {
+      "id": "ja-n5-desu-neg-1",
+      "topic_id": "ja-n5-desu-neg",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: これは ほんじゃ___。（Đây không phải là sách.）",
+      "level": 1,
+      "choices": [
+        "いません",
+        "ありません",
+        "ません"
+      ],
+      "tokens": [],
+      "answers": [
+        "ありません"
+      ],
+      "explanation_vi": "Phủ định danh từ: じゃありません.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ じゃありません (では ありません)"
+    },
+    {
+      "id": "ja-n5-desu-neg-2",
+      "topic_id": "ja-n5-desu-neg",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: わたしは せんせい___ありません。（Tôi không phải giáo viên.）",
+      "level": 1,
+      "choices": [
+        "が",
+        "を",
+        "じゃ"
+      ],
+      "tokens": [],
+      "answers": [
+        "じゃ"
+      ],
+      "explanation_vi": "Cụm cố định じゃありません.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ じゃありません (では ありません)"
+    },
+    {
+      "id": "ja-n5-desu-neg-3",
+      "topic_id": "ja-n5-desu-neg",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あれは くるま___ありません。（Kia không phải xe hơi.）",
+      "level": 1,
+      "choices": [
+        "では",
+        "ので",
+        "から"
+      ],
+      "tokens": [],
+      "answers": [
+        "では"
+      ],
+      "explanation_vi": "では/じゃ + ありません.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ じゃありません (では ありません)"
+    },
+    {
+      "id": "ja-n5-desu-neg-4",
+      "topic_id": "ja-n5-desu-neg",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: たなかさんは がくせい___。（Anh Tanaka không phải sinh viên.）",
+      "level": 1,
+      "choices": [
+        "じゃないます",
+        "じゃありません",
+        "ではません"
+      ],
+      "tokens": [],
+      "answers": [
+        "じゃありません"
+      ],
+      "explanation_vi": "Chỉ có じゃありません là dạng đúng.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ じゃありません (では ありません)"
+    },
+    {
+      "id": "ja-n5-desu-neg-5",
+      "topic_id": "ja-n5-desu-neg",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi không phải là bác sĩ.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "いしゃじゃ",
+        "ありません"
+      ],
+      "answers": [
+        "わたしは いしゃじゃ ありません"
+      ],
+      "explanation_vi": "Danh từ + じゃありません.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ じゃありません (では ありません)"
+    },
+    {
+      "id": "ja-n5-desu-neg-6",
+      "topic_id": "ja-n5-desu-neg",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): これは ほんじゃません",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "これはほんじゃありません",
+        "これはほんじゃありません。"
+      ],
+      "explanation_vi": "Phủ định của danh từ là じゃありません.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ じゃありません (では ありません)"
+    },
+    {
+      "id": "ja-n5-desu-past-1",
+      "topic_id": "ja-n5-desu-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: きのうは あめ___。（Hôm qua trời mưa.）",
+      "level": 1,
+      "choices": [
+        "ました",
+        "です",
+        "でした"
+      ],
+      "tokens": [],
+      "answers": [
+        "でした"
+      ],
+      "explanation_vi": "Danh từ + でした cho quá khứ.",
+      "tip_vi": "Cấu trúc: N でした / N じゃありませんでした"
+    },
+    {
+      "id": "ja-n5-desu-past-2",
+      "topic_id": "ja-n5-desu-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: きのうは やすみ___。（Hôm qua không phải ngày nghỉ.）",
+      "level": 1,
+      "choices": [
+        "じゃありませんでした",
+        "じゃありません",
+        "じゃないでした"
+      ],
+      "tokens": [],
+      "answers": [
+        "じゃありませんでした"
+      ],
+      "explanation_vi": "Quá khứ phủ định của danh từ: じゃありませんでした.",
+      "tip_vi": "Cấu trúc: N でした / N じゃありませんでした"
+    },
+    {
+      "id": "ja-n5-desu-past-3",
+      "topic_id": "ja-n5-desu-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: さくねんは がくせい___。（Năm ngoái tôi còn là sinh viên.）",
+      "level": 1,
+      "choices": [
+        "ました",
+        "でした",
+        "です"
+      ],
+      "tokens": [],
+      "answers": [
+        "でした"
+      ],
+      "explanation_vi": "Danh từ nên dùng でした, không dùng ました.",
+      "tip_vi": "Cấu trúc: N でした / N じゃありませんでした"
+    },
+    {
+      "id": "ja-n5-desu-past-4",
+      "topic_id": "ja-n5-desu-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: せんしゅうの かいぎは ごご___。（Cuộc họp tuần trước là buổi chiều.）",
+      "level": 1,
+      "choices": [
+        "ました",
+        "でしょう",
+        "でした"
+      ],
+      "tokens": [],
+      "answers": [
+        "でした"
+      ],
+      "explanation_vi": "Quá khứ khẳng định: でした.",
+      "tip_vi": "Cấu trúc: N でした / N じゃありませんでした"
+    },
+    {
+      "id": "ja-n5-desu-past-5",
+      "topic_id": "ja-n5-desu-past",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Hôm qua là ngày nghỉ.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "きのうは",
+        "やすみ",
+        "でした"
+      ],
+      "answers": [
+        "きのうは やすみ でした"
+      ],
+      "explanation_vi": "Danh từ + でした.",
+      "tip_vi": "Cấu trúc: N でした / N じゃありませんでした"
+    },
+    {
+      "id": "ja-n5-desu-past-6",
+      "topic_id": "ja-n5-desu-past",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): きのうは やすみました",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "きのうはやすみでした",
+        "きのうはやすみでした。"
+      ],
+      "explanation_vi": "やすみ là danh từ, dùng でした.",
+      "tip_vi": "Cấu trúc: N でした / N じゃありませんでした"
+    },
+    {
+      "id": "ja-n5-ka-1",
+      "topic_id": "ja-n5-ka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あなたは がくせいです___。（Bạn là sinh viên à?）",
+      "level": 1,
+      "choices": [
+        "か",
+        "ね",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "か"
+      ],
+      "explanation_vi": "か ở cuối biến thành câu hỏi.",
+      "tip_vi": "Cấu trúc: Câu thường + か"
+    },
+    {
+      "id": "ja-n5-ka-2",
+      "topic_id": "ja-n5-ka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: これは なん___。（Đây là cái gì?）",
+      "level": 1,
+      "choices": [
+        "ですが",
+        "ですか",
+        "ですよ"
+      ],
+      "tokens": [],
+      "answers": [
+        "ですか"
+      ],
+      "explanation_vi": "Từ để hỏi + ですか.",
+      "tip_vi": "Cấu trúc: Câu thường + か"
+    },
+    {
+      "id": "ja-n5-ka-3",
+      "topic_id": "ja-n5-ka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あした きます___。（Ngày mai bạn có đến không?）",
+      "level": 1,
+      "choices": [
+        "が",
+        "は",
+        "か"
+      ],
+      "tokens": [],
+      "answers": [
+        "か"
+      ],
+      "explanation_vi": "Câu hỏi có/không kết thúc bằng か.",
+      "tip_vi": "Cấu trúc: Câu thường + か"
+    },
+    {
+      "id": "ja-n5-ka-4",
+      "topic_id": "ja-n5-ka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: おなまえは なんです___。（Tên bạn là gì?）",
+      "level": 1,
+      "choices": [
+        "か",
+        "も",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "か"
+      ],
+      "explanation_vi": "か cuối câu.",
+      "tip_vi": "Cấu trúc: Câu thường + か"
+    },
+    {
+      "id": "ja-n5-ka-5",
+      "topic_id": "ja-n5-ka",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Bạn có uống cà phê không?",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "あなたは",
+        "コーヒーを",
+        "のみますか"
+      ],
+      "answers": [
+        "あなたは コーヒーを のみますか"
+      ],
+      "explanation_vi": "Động từ ます + か.",
+      "tip_vi": "Cấu trúc: Câu thường + か"
+    },
+    {
+      "id": "ja-n5-ka-6",
+      "topic_id": "ja-n5-ka",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): あなたは せんせいますか",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "あなたはせんせいですか",
+        "あなたはせんせいですか。"
+      ],
+      "explanation_vi": "Danh từ + です + か; ます chỉ đi với động từ.",
+      "tip_vi": "Cấu trúc: Câu thường + か"
+    },
+    {
+      "id": "ja-n5-mo-1",
+      "topic_id": "ja-n5-mo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: わたしも がくせい___。（Tôi cũng là sinh viên.）",
+      "level": 1,
+      "choices": [
+        "ます",
+        "です",
+        "でした"
+      ],
+      "tokens": [],
+      "answers": [
+        "です"
+      ],
+      "explanation_vi": "も thay は, câu vẫn kết thúc です.",
+      "tip_vi": "Cấu trúc: N も 〜"
+    },
+    {
+      "id": "ja-n5-mo-2",
+      "topic_id": "ja-n5-mo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: たなかさんは がくせいです。わたし___ がくせいです。",
+      "level": 1,
+      "choices": [
+        "は",
+        "が",
+        "も"
+      ],
+      "tokens": [],
+      "answers": [
+        "も"
+      ],
+      "explanation_vi": "Cùng thông tin nên dùng も.",
+      "tip_vi": "Cấu trúc: N も 〜"
+    },
+    {
+      "id": "ja-n5-mo-3",
+      "topic_id": "ja-n5-mo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: コーヒー___ のみます。（Tôi cũng uống cà phê.）",
+      "level": 1,
+      "choices": [
+        "も",
+        "は",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "も"
+      ],
+      "explanation_vi": "も thay を trong ý \"cũng\".",
+      "tip_vi": "Cấu trúc: N も 〜"
+    },
+    {
+      "id": "ja-n5-mo-4",
+      "topic_id": "ja-n5-mo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: わたしは にほんごを べんきょうします。えいごも___。（cũng học tiếng Anh）",
+      "level": 1,
+      "choices": [
+        "べんきょうしません",
+        "べんきょうします",
+        "べんきょうでした"
+      ],
+      "tokens": [],
+      "answers": [
+        "べんきょうします"
+      ],
+      "explanation_vi": "Ý \"cũng\" nên giữ khẳng định.",
+      "tip_vi": "Cấu trúc: N も 〜"
+    },
+    {
+      "id": "ja-n5-mo-5",
+      "topic_id": "ja-n5-mo",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Anh Lan cũng là giáo viên.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "ランさんも",
+        "せんせい",
+        "です"
+      ],
+      "answers": [
+        "ランさんも せんせい です"
+      ],
+      "explanation_vi": "も thay は.",
+      "tip_vi": "Cấu trúc: N も 〜"
+    },
+    {
+      "id": "ja-n5-mo-6",
+      "topic_id": "ja-n5-mo",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): わたしは も がくせいです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "わたしもがくせいです",
+        "わたしもがくせいです。"
+      ],
+      "explanation_vi": "Dùng も thay cho は, không dùng cả hai.",
+      "tip_vi": "Cấu trúc: N も 〜"
+    },
+    {
+      "id": "ja-n5-no-1",
+      "topic_id": "ja-n5-no",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: これは わたし___ ほんです。（Đây là sách của tôi.）",
+      "level": 1,
+      "choices": [
+        "は",
+        "を",
+        "の"
+      ],
+      "tokens": [],
+      "answers": [
+        "の"
+      ],
+      "explanation_vi": "の nối người sở hữu với vật.",
+      "tip_vi": "Cấu trúc: N₁ の N₂"
+    },
+    {
+      "id": "ja-n5-no-2",
+      "topic_id": "ja-n5-no",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にほんご___ せんせいです。（Là giáo viên tiếng Nhật.）",
+      "level": 1,
+      "choices": [
+        "の",
+        "と",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "の"
+      ],
+      "explanation_vi": "の chỉ loại/lĩnh vực.",
+      "tip_vi": "Cấu trúc: N₁ の N₂"
+    },
+    {
+      "id": "ja-n5-no-3",
+      "topic_id": "ja-n5-no",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: これは ランさん___ ほんです。（Đây là sách của Lan.）",
+      "level": 1,
+      "choices": [
+        "は",
+        "の",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "の"
+      ],
+      "explanation_vi": "の nối người sở hữu với vật sở hữu.",
+      "tip_vi": "Cấu trúc: N₁ の N₂"
+    },
+    {
+      "id": "ja-n5-no-4",
+      "topic_id": "ja-n5-no",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: これは だれ___ かさですか。（Đây là ô của ai?）",
+      "level": 1,
+      "choices": [
+        "が",
+        "に",
+        "の"
+      ],
+      "tokens": [],
+      "answers": [
+        "の"
+      ],
+      "explanation_vi": "だれの = của ai.",
+      "tip_vi": "Cấu trúc: N₁ の N₂"
+    },
+    {
+      "id": "ja-n5-no-5",
+      "topic_id": "ja-n5-no",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Đây là điện thoại của tôi.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "これは",
+        "わたしの",
+        "けいたいです"
+      ],
+      "answers": [
+        "これは わたしの けいたいです"
+      ],
+      "explanation_vi": "N₁ の N₂.",
+      "tip_vi": "Cấu trúc: N₁ の N₂"
+    },
+    {
+      "id": "ja-n5-no-6",
+      "topic_id": "ja-n5-no",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): これは ほんの わたしです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "これはわたしのほんです",
+        "これはわたしのほんです。"
+      ],
+      "explanation_vi": "N₁ の N₂: người sở hữu đứng trước の.",
+      "tip_vi": "Cấu trúc: N₁ の N₂"
+    },
+    {
+      "id": "ja-n5-kosoado-1-1",
+      "topic_id": "ja-n5-kosoado-1",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ___は わたしの かばんです。（Cái này là cặp của tôi; vật ở gần tôi.）",
+      "level": 1,
+      "choices": [
+        "これ",
+        "それ",
+        "あれ"
+      ],
+      "tokens": [],
+      "answers": [
+        "これ"
+      ],
+      "explanation_vi": "Vật gần người nói: これ.",
+      "tip_vi": "Cấu trúc: これ/それ/あれ/どれ は N です"
+    },
+    {
+      "id": "ja-n5-kosoado-1-2",
+      "topic_id": "ja-n5-kosoado-1",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: （Vật ở xa cả hai người）___は ビルです。",
+      "level": 1,
+      "choices": [
+        "これ",
+        "あれ",
+        "それ"
+      ],
+      "tokens": [],
+      "answers": [
+        "あれ"
+      ],
+      "explanation_vi": "Xa cả hai: あれ.",
+      "tip_vi": "Cấu trúc: これ/それ/あれ/どれ は N です"
+    },
+    {
+      "id": "ja-n5-kosoado-1-3",
+      "topic_id": "ja-n5-kosoado-1",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: たなかさん、___は なんですか。（vật gần người nghe）",
+      "level": 1,
+      "choices": [
+        "これ",
+        "あれ",
+        "それ"
+      ],
+      "tokens": [],
+      "answers": [
+        "それ"
+      ],
+      "explanation_vi": "Gần người nghe: それ.",
+      "tip_vi": "Cấu trúc: これ/それ/あれ/どれ は N です"
+    },
+    {
+      "id": "ja-n5-kosoado-1-4",
+      "topic_id": "ja-n5-kosoado-1",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: くるまは ___ですか。（Xe nào?）",
+      "level": 1,
+      "choices": [
+        "どれ",
+        "どこ",
+        "どの"
+      ],
+      "tokens": [],
+      "answers": [
+        "どれ"
+      ],
+      "explanation_vi": "どれ hỏi chọn một vật trong nhóm.",
+      "tip_vi": "Cấu trúc: これ/それ/あれ/どれ は N です"
+    },
+    {
+      "id": "ja-n5-kosoado-1-5",
+      "topic_id": "ja-n5-kosoado-1",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Đây là từ điển.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "これは",
+        "じしょ",
+        "です"
+      ],
+      "answers": [
+        "これは じしょ です"
+      ],
+      "explanation_vi": "これ + は + danh từ.",
+      "tip_vi": "Cấu trúc: これ/それ/あれ/どれ は N です"
+    },
+    {
+      "id": "ja-n5-kosoado-1-6",
+      "topic_id": "ja-n5-kosoado-1",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): これ ほんです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "これはほんです",
+        "これはほんです。"
+      ],
+      "explanation_vi": "Thiếu は sau これ.",
+      "tip_vi": "Cấu trúc: これ/それ/あれ/どれ は N です"
+    },
+    {
+      "id": "ja-n5-kosoado-2-1",
+      "topic_id": "ja-n5-kosoado-2",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ___ ほんは おもしろいです。（Cuốn sách này thú vị.）",
+      "level": 1,
+      "choices": [
+        "これ",
+        "この",
+        "ここ"
+      ],
+      "tokens": [],
+      "answers": [
+        "この"
+      ],
+      "explanation_vi": "Trước danh từ dùng この.",
+      "tip_vi": "Cấu trúc: この/その/あの/どの + N"
+    },
+    {
+      "id": "ja-n5-kosoado-2-2",
+      "topic_id": "ja-n5-kosoado-2",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ___ かばんは だれのですか。（Cái cặp đó, gần người nghe.）",
+      "level": 1,
+      "choices": [
+        "それ",
+        "そこ",
+        "その"
+      ],
+      "tokens": [],
+      "answers": [
+        "その"
+      ],
+      "explanation_vi": "その + N cho vật gần người nghe.",
+      "tip_vi": "Cấu trúc: この/その/あの/どの + N"
+    },
+    {
+      "id": "ja-n5-kosoado-2-3",
+      "topic_id": "ja-n5-kosoado-2",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ___ ひとは せんせいです。（Người kia, xa cả hai.）",
+      "level": 1,
+      "choices": [
+        "あの",
+        "あれ",
+        "あそこ"
+      ],
+      "tokens": [],
+      "answers": [
+        "あの"
+      ],
+      "explanation_vi": "あの + N.",
+      "tip_vi": "Cấu trúc: この/その/あの/どの + N"
+    },
+    {
+      "id": "ja-n5-kosoado-2-4",
+      "topic_id": "ja-n5-kosoado-2",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ___ くるまが あなたのですか。（Chiếc xe nào?）",
+      "level": 1,
+      "choices": [
+        "どれ",
+        "どの",
+        "どこ"
+      ],
+      "tokens": [],
+      "answers": [
+        "どの"
+      ],
+      "explanation_vi": "どの + N hỏi lựa chọn.",
+      "tip_vi": "Cấu trúc: この/その/あの/どの + N"
+    },
+    {
+      "id": "ja-n5-kosoado-2-5",
+      "topic_id": "ja-n5-kosoado-2",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Người kia là giáo viên.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "あのひとは",
+        "せんせい",
+        "です"
+      ],
+      "answers": [
+        "あのひとは せんせい です"
+      ],
+      "explanation_vi": "あの + danh từ.",
+      "tip_vi": "Cấu trúc: この/その/あの/どの + N"
+    },
+    {
+      "id": "ja-n5-kosoado-2-6",
+      "topic_id": "ja-n5-kosoado-2",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): これ くるまは わたしのです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "このくるまはわたしのです",
+        "このくるまはわたしのです。"
+      ],
+      "explanation_vi": "Đi với danh từ phải dùng この.",
+      "tip_vi": "Cấu trúc: この/その/あの/どの + N"
+    },
+    {
+      "id": "ja-n5-koko-1",
+      "topic_id": "ja-n5-koko",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ___は としょかんです。（Chỗ này là thư viện.）",
+      "level": 1,
+      "choices": [
+        "これ",
+        "この",
+        "ここ"
+      ],
+      "tokens": [],
+      "answers": [
+        "ここ"
+      ],
+      "explanation_vi": "Chỉ nơi chốn dùng ここ.",
+      "tip_vi": "Cấu trúc: ここ/そこ/あそこ + は/に + N"
+    },
+    {
+      "id": "ja-n5-koko-2",
+      "topic_id": "ja-n5-koko",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: トイレは ___ですか。（Nhà vệ sinh ở đâu?）",
+      "level": 1,
+      "choices": [
+        "どこ",
+        "どれ",
+        "どの"
+      ],
+      "tokens": [],
+      "answers": [
+        "どこ"
+      ],
+      "explanation_vi": "Hỏi nơi chốn: どこ.",
+      "tip_vi": "Cấu trúc: ここ/そこ/あそこ + は/に + N"
+    },
+    {
+      "id": "ja-n5-koko-3",
+      "topic_id": "ja-n5-koko",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: えきは ___です。（Ga ở đằng kia, xa cả hai.）",
+      "level": 1,
+      "choices": [
+        "あれ",
+        "あそこ",
+        "あの"
+      ],
+      "tokens": [],
+      "answers": [
+        "あそこ"
+      ],
+      "explanation_vi": "Nơi chốn xa cả hai: あそこ.",
+      "tip_vi": "Cấu trúc: ここ/そこ/あそこ + は/に + N"
+    },
+    {
+      "id": "ja-n5-koko-4",
+      "topic_id": "ja-n5-koko",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: おてあらいは ___です。（lịch sự: bên kia ạ）",
+      "level": 1,
+      "choices": [
+        "あれ",
+        "あの",
+        "あちら"
+      ],
+      "tokens": [],
+      "answers": [
+        "あちら"
+      ],
+      "explanation_vi": "あちら là cách nói lịch sự cho hướng/nơi kia.",
+      "tip_vi": "Cấu trúc: ここ/そこ/あそこ + は/に + N"
+    },
+    {
+      "id": "ja-n5-koko-5",
+      "topic_id": "ja-n5-koko",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Ga ở đằng kia.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "えきは",
+        "あそこ",
+        "です"
+      ],
+      "answers": [
+        "えきは あそこ です"
+      ],
+      "explanation_vi": "N は + nơi chốn + です.",
+      "tip_vi": "Cấu trúc: ここ/そこ/あそこ + は/に + N"
+    },
+    {
+      "id": "ja-n5-koko-6",
+      "topic_id": "ja-n5-koko",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): としょかんは あれです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "としょかんはあそこです",
+        "としょかんはあそこです。"
+      ],
+      "explanation_vi": "Nơi chốn dùng あそこ, không dùng あれ.",
+      "tip_vi": "Cấu trúc: ここ/そこ/あそこ + は/に + N"
+    },
+    {
+      "id": "ja-n5-masu-1",
+      "topic_id": "ja-n5-masu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: まいにち コーヒーを ___。（Mỗi ngày tôi uống cà phê.）",
+      "level": 1,
+      "choices": [
+        "のみます",
+        "のみ",
+        "のんだ"
+      ],
+      "tokens": [],
+      "answers": [
+        "のみます"
+      ],
+      "explanation_vi": "Lịch sự hiện tại: のみます.",
+      "tip_vi": "Cấu trúc: V-ます / V-ません"
+    },
+    {
+      "id": "ja-n5-masu-2",
+      "topic_id": "ja-n5-masu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あした えいがを ___。（Ngày mai tôi sẽ xem phim.）",
+      "level": 1,
+      "choices": [
+        "みました",
+        "みます",
+        "みません"
+      ],
+      "tokens": [],
+      "answers": [
+        "みます"
+      ],
+      "explanation_vi": "ます dùng cho tương lai gần.",
+      "tip_vi": "Cấu trúc: V-ます / V-ません"
+    },
+    {
+      "id": "ja-n5-masu-3",
+      "topic_id": "ja-n5-masu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にくは ___。（Tôi không ăn thịt.）",
+      "level": 1,
+      "choices": [
+        "たべます",
+        "たべません です",
+        "たべません"
+      ],
+      "tokens": [],
+      "answers": [
+        "たべません"
+      ],
+      "explanation_vi": "Phủ định lịch sự: たべません.",
+      "tip_vi": "Cấu trúc: V-ます / V-ません"
+    },
+    {
+      "id": "ja-n5-masu-4",
+      "topic_id": "ja-n5-masu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: まいあさ ろくじに ___。（Mỗi sáng tôi dậy lúc 6 giờ.）",
+      "level": 1,
+      "choices": [
+        "おきます",
+        "おきました",
+        "おきません"
+      ],
+      "tokens": [],
+      "answers": [
+        "おきます"
+      ],
+      "explanation_vi": "Thói quen hiện tại dùng ます.",
+      "tip_vi": "Cấu trúc: V-ます / V-ません"
+    },
+    {
+      "id": "ja-n5-masu-5",
+      "topic_id": "ja-n5-masu",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Mỗi ngày tôi học tiếng Nhật.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "まいにち",
+        "にほんごを",
+        "べんきょうします"
+      ],
+      "answers": [
+        "まいにち にほんごを べんきょうします"
+      ],
+      "explanation_vi": "Thời gian + tân ngữ を + động từ.",
+      "tip_vi": "Cấu trúc: V-ます / V-ません"
+    },
+    {
+      "id": "ja-n5-masu-6",
+      "topic_id": "ja-n5-masu",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): わたしは まいにち はしりです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "わたしはまいにちはしります",
+        "わたしはまいにちはしります。"
+      ],
+      "explanation_vi": "Hành động dùng thể ます, không dùng です.",
+      "tip_vi": "Cấu trúc: V-ます / V-ません"
+    },
+    {
+      "id": "ja-n5-masu-past-1",
+      "topic_id": "ja-n5-masu-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: きのう ほんを ___。（Hôm qua tôi đọc sách.）",
+      "level": 1,
+      "choices": [
+        "よみます",
+        "よみました",
+        "よみません"
+      ],
+      "tokens": [],
+      "answers": [
+        "よみました"
+      ],
+      "explanation_vi": "Quá khứ khẳng định: ました.",
+      "tip_vi": "Cấu trúc: V-ました / V-ませんでした"
+    },
+    {
+      "id": "ja-n5-masu-past-2",
+      "topic_id": "ja-n5-masu-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: けさ なにも ___。（Sáng nay tôi không ăn gì.）",
+      "level": 1,
+      "choices": [
+        "たべませんでした です",
+        "たべました",
+        "たべませんでした"
+      ],
+      "tokens": [],
+      "answers": [
+        "たべませんでした"
+      ],
+      "explanation_vi": "Quá khứ phủ định: ませんでした.",
+      "tip_vi": "Cấu trúc: V-ました / V-ませんでした"
+    },
+    {
+      "id": "ja-n5-masu-past-3",
+      "topic_id": "ja-n5-masu-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: せんしゅう おおさかへ ___。（Tuần trước tôi đã đi Osaka.）",
+      "level": 1,
+      "choices": [
+        "いきました",
+        "いきます",
+        "いきません"
+      ],
+      "tokens": [],
+      "answers": [
+        "いきました"
+      ],
+      "explanation_vi": "Quá khứ có せんしゅう.",
+      "tip_vi": "Cấu trúc: V-ました / V-ませんでした"
+    },
+    {
+      "id": "ja-n5-masu-past-4",
+      "topic_id": "ja-n5-masu-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ゆうべは よく ___。（Tối qua tôi không ngủ ngon.）",
+      "level": 1,
+      "choices": [
+        "ねません",
+        "ねませんでした",
+        "ねました"
+      ],
+      "tokens": [],
+      "answers": [
+        "ねませんでした"
+      ],
+      "explanation_vi": "Quá khứ phủ định.",
+      "tip_vi": "Cấu trúc: V-ました / V-ませんでした"
+    },
+    {
+      "id": "ja-n5-masu-past-5",
+      "topic_id": "ja-n5-masu-past",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Hôm qua tôi đã học.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "きのう",
+        "にほんごを",
+        "べんきょうしました"
+      ],
+      "answers": [
+        "きのう にほんごを べんきょうしました"
+      ],
+      "explanation_vi": "Thời gian + tân ngữ + động từ quá khứ.",
+      "tip_vi": "Cấu trúc: V-ました / V-ませんでした"
+    },
+    {
+      "id": "ja-n5-masu-past-6",
+      "topic_id": "ja-n5-masu-past",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): きのう がっこうへ いきません",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "きのうがっこうへいきませんでした",
+        "きのうがっこうへいきませんでした。"
+      ],
+      "explanation_vi": "Có きのう nên phải dùng ませんでした.",
+      "tip_vi": "Cấu trúc: V-ました / V-ませんでした"
+    },
+    {
+      "id": "ja-n5-ni-time-1",
+      "topic_id": "ja-n5-ni-time",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: しちじ___ おきます。（Tôi dậy lúc 7 giờ.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "が",
+        "に"
+      ],
+      "tokens": [],
+      "answers": [
+        "に"
+      ],
+      "explanation_vi": "Giờ cụ thể cần に.",
+      "tip_vi": "Cấu trúc: 時間 + に + V"
+    },
+    {
+      "id": "ja-n5-ni-time-2",
+      "topic_id": "ja-n5-ni-time",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あした___ うちへ かえります。（Ngày mai tôi về nhà.）",
+      "level": 1,
+      "choices": [
+        "（không cần trợ từ）",
+        "に",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "（không cần trợ từ）"
+      ],
+      "explanation_vi": "あした không dùng に.",
+      "tip_vi": "Cấu trúc: 時間 + に + V"
+    },
+    {
+      "id": "ja-n5-ni-time-3",
+      "topic_id": "ja-n5-ni-time",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にちようび___ かいものします。（Chủ nhật tôi đi mua sắm.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "に",
+        "が"
+      ],
+      "tokens": [],
+      "answers": [
+        "に"
+      ],
+      "explanation_vi": "Thứ trong tuần đi với に.",
+      "tip_vi": "Cấu trúc: 時間 + に + V"
+    },
+    {
+      "id": "ja-n5-ni-time-4",
+      "topic_id": "ja-n5-ni-time",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: まいあさ___ ジョギングします。（Mỗi sáng tôi chạy bộ.）",
+      "level": 1,
+      "choices": [
+        "に",
+        "を",
+        "（không cần trợ từ）"
+      ],
+      "tokens": [],
+      "answers": [
+        "（không cần trợ từ）"
+      ],
+      "explanation_vi": "まいあさ không dùng に.",
+      "tip_vi": "Cấu trúc: 時間 + に + V"
+    },
+    {
+      "id": "ja-n5-ni-time-5",
+      "topic_id": "ja-n5-ni-time",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi dậy lúc 6 giờ.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "ろくじに",
+        "おきます"
+      ],
+      "answers": [
+        "わたしは ろくじに おきます"
+      ],
+      "explanation_vi": "Giờ + に + động từ.",
+      "tip_vi": "Cấu trúc: 時間 + に + V"
+    },
+    {
+      "id": "ja-n5-ni-time-6",
+      "topic_id": "ja-n5-ni-time",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): きょうに がっこうへ いきます",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "きょうがっこうへいきます",
+        "きょうがっこうへいきます。"
+      ],
+      "explanation_vi": "Từ thời gian tương đối như きょう không dùng に.",
+      "tip_vi": "Cấu trúc: 時間 + に + V"
+    },
+    {
+      "id": "ja-n5-wo-1",
+      "topic_id": "ja-n5-wo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: パン___ たべます。（Tôi ăn bánh mì.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "が",
+        "に"
+      ],
+      "tokens": [],
+      "answers": [
+        "を"
+      ],
+      "explanation_vi": "Tân ngữ trực tiếp dùng を.",
+      "tip_vi": "Cấu trúc: N を V"
+    },
+    {
+      "id": "ja-n5-wo-2",
+      "topic_id": "ja-n5-wo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ほん___ よみます。（Tôi đọc sách.）",
+      "level": 1,
+      "choices": [
+        "で",
+        "を",
+        "へ"
+      ],
+      "tokens": [],
+      "answers": [
+        "を"
+      ],
+      "explanation_vi": "Đọc cái gì → を.",
+      "tip_vi": "Cấu trúc: N を V"
+    },
+    {
+      "id": "ja-n5-wo-3",
+      "topic_id": "ja-n5-wo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: みず___ のみます。（Tôi uống nước.）",
+      "level": 1,
+      "choices": [
+        "と",
+        "も",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "を"
+      ],
+      "explanation_vi": "を đánh dấu thứ được uống.",
+      "tip_vi": "Cấu trúc: N を V"
+    },
+    {
+      "id": "ja-n5-wo-4",
+      "topic_id": "ja-n5-wo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にほんご___ べんきょうします。（Tôi học tiếng Nhật.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "に",
+        "から"
+      ],
+      "tokens": [],
+      "answers": [
+        "を"
+      ],
+      "explanation_vi": "Học cái gì → を.",
+      "tip_vi": "Cấu trúc: N を V"
+    },
+    {
+      "id": "ja-n5-wo-5",
+      "topic_id": "ja-n5-wo",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi uống cà phê.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "コーヒーを",
+        "のみます"
+      ],
+      "answers": [
+        "わたしは コーヒーを のみます"
+      ],
+      "explanation_vi": "Chủ đề + tân ngữ を + động từ.",
+      "tip_vi": "Cấu trúc: N を V"
+    },
+    {
+      "id": "ja-n5-wo-6",
+      "topic_id": "ja-n5-wo",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): わたしは ごはんが たべます",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "わたしはごはんをたべます",
+        "わたしはごはんをたべます。"
+      ],
+      "explanation_vi": "Tân ngữ của たべる đi với を.",
+      "tip_vi": "Cấu trúc: N を V"
+    },
+    {
+      "id": "ja-n5-e-1",
+      "topic_id": "ja-n5-e",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: がっこう___ いきます。（Tôi đi đến trường.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "へ",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "へ"
+      ],
+      "explanation_vi": "Hướng đến một nơi: へ hoặc に.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) へ/に 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-e-2",
+      "topic_id": "ja-n5-e",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にほん___ きました。（Tôi đã đến Nhật.）",
+      "level": 1,
+      "choices": [
+        "で",
+        "を",
+        "に"
+      ],
+      "tokens": [],
+      "answers": [
+        "に"
+      ],
+      "explanation_vi": "に cũng chỉ đích đến.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) へ/に 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-e-3",
+      "topic_id": "ja-n5-e",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: うち___ かえります。（Tôi về nhà.）",
+      "level": 1,
+      "choices": [
+        "へ",
+        "で",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "へ"
+      ],
+      "explanation_vi": "かえる đi với へ/に.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) へ/に 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-e-4",
+      "topic_id": "ja-n5-e",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: どこ___ いきますか。（Bạn đi đâu?）",
+      "level": 1,
+      "choices": [
+        "で",
+        "へ",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "へ"
+      ],
+      "explanation_vi": "Hỏi đích đến: どこへ.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) へ/に 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-e-5",
+      "topic_id": "ja-n5-e",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Ngày mai tôi đi đến công ty.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "あした",
+        "かいしゃへ",
+        "いきます"
+      ],
+      "answers": [
+        "あした かいしゃへ いきます"
+      ],
+      "explanation_vi": "Thời gian + nơi へ + động từ.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) へ/に 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-e-6",
+      "topic_id": "ja-n5-e",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): がっこうで いきます",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "がっこうへいきます",
+        "がっこうへいきます。"
+      ],
+      "explanation_vi": "Đích đến dùng へ/に, không dùng で.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) へ/に 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-de-means-1",
+      "topic_id": "ja-n5-de-means",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: でんしゃ___ いきます。（Tôi đi bằng tàu điện.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "に",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "で"
+      ],
+      "explanation_vi": "Phương tiện dùng で.",
+      "tip_vi": "Cấu trúc: N で V"
+    },
+    {
+      "id": "ja-n5-de-means-2",
+      "topic_id": "ja-n5-de-means",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: はし___ たべます。（Tôi ăn bằng đũa.）",
+      "level": 1,
+      "choices": [
+        "で",
+        "を",
+        "が"
+      ],
+      "tokens": [],
+      "answers": [
+        "で"
+      ],
+      "explanation_vi": "Dụng cụ dùng で.",
+      "tip_vi": "Cấu trúc: N で V"
+    },
+    {
+      "id": "ja-n5-de-means-3",
+      "topic_id": "ja-n5-de-means",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にほんご___ はなします。（Tôi nói bằng tiếng Nhật.）",
+      "level": 1,
+      "choices": [
+        "に",
+        "で",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "で"
+      ],
+      "explanation_vi": "Ngôn ngữ dùng で.",
+      "tip_vi": "Cấu trúc: N で V"
+    },
+    {
+      "id": "ja-n5-de-means-4",
+      "topic_id": "ja-n5-de-means",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: なん___ きましたか。（Bạn đến bằng gì?）",
+      "level": 1,
+      "choices": [
+        "を",
+        "が",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "で"
+      ],
+      "explanation_vi": "Hỏi phương tiện: なんで.",
+      "tip_vi": "Cấu trúc: N で V"
+    },
+    {
+      "id": "ja-n5-de-means-5",
+      "topic_id": "ja-n5-de-means",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi đi bằng xe buýt.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "バスで",
+        "いきます"
+      ],
+      "answers": [
+        "わたしは バスで いきます"
+      ],
+      "explanation_vi": "Chủ đề + phương tiện で + động từ.",
+      "tip_vi": "Cấu trúc: N で V"
+    },
+    {
+      "id": "ja-n5-de-means-6",
+      "topic_id": "ja-n5-de-means",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): バスを いきます",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "バスでいきます",
+        "バスでいきます。"
+      ],
+      "explanation_vi": "Phương tiện đi với で.",
+      "tip_vi": "Cấu trúc: N で V"
+    },
+    {
+      "id": "ja-n5-de-place-1",
+      "topic_id": "ja-n5-de-place",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: としょかん___ べんきょうします。（Tôi học ở thư viện.）",
+      "level": 1,
+      "choices": [
+        "で",
+        "に",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "で"
+      ],
+      "explanation_vi": "Nơi diễn ra hành động dùng で.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) で V"
+    },
+    {
+      "id": "ja-n5-de-place-2",
+      "topic_id": "ja-n5-de-place",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: レストラン___ ばんごはんを たべます。（Tôi ăn tối ở nhà hàng.）",
+      "level": 1,
+      "choices": [
+        "に",
+        "で",
+        "へ"
+      ],
+      "tokens": [],
+      "answers": [
+        "で"
+      ],
+      "explanation_vi": "ăn là hành động nên dùng で.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) で V"
+    },
+    {
+      "id": "ja-n5-de-place-3",
+      "topic_id": "ja-n5-de-place",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここ___ しゃしんを とります。（Chụp ảnh ở đây.）",
+      "level": 1,
+      "choices": [
+        "に",
+        "が",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "で"
+      ],
+      "explanation_vi": "Hành động tại ここ → で.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) で V"
+    },
+    {
+      "id": "ja-n5-de-place-4",
+      "topic_id": "ja-n5-de-place",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にわに ねこが ___。（Có con mèo ở sân.）",
+      "level": 1,
+      "choices": [
+        "います",
+        "します",
+        "いきます"
+      ],
+      "tokens": [],
+      "answers": [
+        "います"
+      ],
+      "explanation_vi": "Sự tồn tại dùng に + います, không dùng で.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) で V"
+    },
+    {
+      "id": "ja-n5-de-place-5",
+      "topic_id": "ja-n5-de-place",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi mua sách ở hiệu sách.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "ほんやで",
+        "ほんを",
+        "かいます"
+      ],
+      "answers": [
+        "ほんやで ほんを かいます"
+      ],
+      "explanation_vi": "Nơi で + tân ngữ を + động từ.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) で V"
+    },
+    {
+      "id": "ja-n5-de-place-6",
+      "topic_id": "ja-n5-de-place",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): えきに ともだちに あいました",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "えきでともだちにあいました",
+        "えきでともだちにあいました。"
+      ],
+      "explanation_vi": "Hành động gặp gỡ ở ga dùng で.",
+      "tip_vi": "Cấu trúc: N (nơi chốn) で V"
+    },
+    {
+      "id": "ja-n5-to-with-1",
+      "topic_id": "ja-n5-to-with",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ともだち___ えいがを みました。（Xem phim với bạn.）",
+      "level": 1,
+      "choices": [
+        "で",
+        "と",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "と"
+      ],
+      "explanation_vi": "Đối tượng cùng làm: と.",
+      "tip_vi": "Cấu trúc: N と V"
+    },
+    {
+      "id": "ja-n5-to-with-2",
+      "topic_id": "ja-n5-to-with",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: かぞく___ りょこうします。（Du lịch với gia đình.）",
+      "level": 1,
+      "choices": [
+        "に",
+        "で",
+        "と"
+      ],
+      "tokens": [],
+      "answers": [
+        "と"
+      ],
+      "explanation_vi": "Cùng người: と.",
+      "tip_vi": "Cấu trúc: N と V"
+    },
+    {
+      "id": "ja-n5-to-with-3",
+      "topic_id": "ja-n5-to-with",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ひとり___ いきます。（Tôi đi một mình.）",
+      "level": 1,
+      "choices": [
+        "で",
+        "と",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "で"
+      ],
+      "explanation_vi": "Một mình: ひとりで.",
+      "tip_vi": "Cấu trúc: N と V"
+    },
+    {
+      "id": "ja-n5-to-with-4",
+      "topic_id": "ja-n5-to-with",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: だれ___ いきますか。（Bạn đi với ai?）",
+      "level": 1,
+      "choices": [
+        "が",
+        "と",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "と"
+      ],
+      "explanation_vi": "だれと = với ai.",
+      "tip_vi": "Cấu trúc: N と V"
+    },
+    {
+      "id": "ja-n5-to-with-5",
+      "topic_id": "ja-n5-to-with",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi ăn tối với gia đình.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "かぞくと",
+        "ばんごはんを",
+        "たべます"
+      ],
+      "answers": [
+        "かぞくと ばんごはんを たべます"
+      ],
+      "explanation_vi": "Người と + tân ngữ + động từ.",
+      "tip_vi": "Cấu trúc: N と V"
+    },
+    {
+      "id": "ja-n5-to-with-6",
+      "topic_id": "ja-n5-to-with",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): ともだちで えいがを みます",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "ともだちとえいがをみます",
+        "ともだちとえいがをみます。"
+      ],
+      "explanation_vi": "Cùng với ai dùng と.",
+      "tip_vi": "Cấu trúc: N と V"
+    },
+    {
+      "id": "ja-n5-to-and-1",
+      "topic_id": "ja-n5-to-and",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: かばんの なかに ほん___ ペンが あります。（Trong cặp có sách và bút, chỉ có hai món.）",
+      "level": 1,
+      "choices": [
+        "や",
+        "を",
+        "と"
+      ],
+      "tokens": [],
+      "answers": [
+        "と"
+      ],
+      "explanation_vi": "Liệt kê đủ dùng と.",
+      "tip_vi": "Cấu trúc: N₁ と N₂ / N₁ や N₂ (など)"
+    },
+    {
+      "id": "ja-n5-to-and-2",
+      "topic_id": "ja-n5-to-and",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: りんご___ バナナなどを かいました。（Tôi mua táo, chuối…）",
+      "level": 1,
+      "choices": [
+        "や",
+        "を",
+        "が"
+      ],
+      "tokens": [],
+      "answers": [
+        "や"
+      ],
+      "explanation_vi": "や liệt kê ví dụ, đi với など.",
+      "tip_vi": "Cấu trúc: N₁ と N₂ / N₁ や N₂ (など)"
+    },
+    {
+      "id": "ja-n5-to-and-3",
+      "topic_id": "ja-n5-to-and",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にく___ さかなが すきです。（Tôi thích thịt và cá; chỉ có hai món.）",
+      "level": 1,
+      "choices": [
+        "や",
+        "と",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "と"
+      ],
+      "explanation_vi": "と cho danh sách đầy đủ.",
+      "tip_vi": "Cấu trúc: N₁ と N₂ / N₁ や N₂ (など)"
+    },
+    {
+      "id": "ja-n5-to-and-4",
+      "topic_id": "ja-n5-to-and",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: としょかんで ほん___ ざっしを よみました。（đọc sách, tạp chí...）",
+      "level": 1,
+      "choices": [
+        "が",
+        "に",
+        "や"
+      ],
+      "tokens": [],
+      "answers": [
+        "や"
+      ],
+      "explanation_vi": "や đi với liệt kê chưa đủ.",
+      "tip_vi": "Cấu trúc: N₁ と N₂ / N₁ や N₂ (など)"
+    },
+    {
+      "id": "ja-n5-to-and-5",
+      "topic_id": "ja-n5-to-and",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Trên bàn có sách và bút.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "つくえの",
+        "うえに",
+        "ほんと",
+        "ペンが",
+        "あります"
+      ],
+      "answers": [
+        "つくえの うえに ほんと ペンが あります"
+      ],
+      "explanation_vi": "N₁ と N₂ đứng cùng nhóm.",
+      "tip_vi": "Cấu trúc: N₁ と N₂ / N₁ や N₂ (など)"
+    },
+    {
+      "id": "ja-n5-to-and-6",
+      "topic_id": "ja-n5-to-and",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): ほんや ペンが あります",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "ほんとペンがあります",
+        "ほんとペンがあります。"
+      ],
+      "explanation_vi": "Liệt kê đủ chỉ có hai thứ dùng と.",
+      "tip_vi": "Cấu trúc: N₁ と N₂ / N₁ や N₂ (など)"
+    },
+    {
+      "id": "ja-n5-arimasu-1",
+      "topic_id": "ja-n5-arimasu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: つくえの うえに ほんが ___。（Trên bàn có sách.）",
+      "level": 1,
+      "choices": [
+        "あります",
+        "います",
+        "ます"
+      ],
+      "tokens": [],
+      "answers": [
+        "あります"
+      ],
+      "explanation_vi": "Vật vô tri dùng あります.",
+      "tip_vi": "Cấu trúc: N (nơi) に N が あります/います"
+    },
+    {
+      "id": "ja-n5-arimasu-2",
+      "topic_id": "ja-n5-arimasu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にわに ねこが ___。（Ở sân có mèo.）",
+      "level": 1,
+      "choices": [
+        "あります",
+        "います",
+        "ありました"
+      ],
+      "tokens": [],
+      "answers": [
+        "います"
+      ],
+      "explanation_vi": "Động vật dùng います.",
+      "tip_vi": "Cấu trúc: N (nơi) に N が あります/います"
+    },
+    {
+      "id": "ja-n5-arimasu-3",
+      "topic_id": "ja-n5-arimasu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: へやに ひとが ___。（Trong phòng có người.）",
+      "level": 1,
+      "choices": [
+        "あります",
+        "ません",
+        "います"
+      ],
+      "tokens": [],
+      "answers": [
+        "います"
+      ],
+      "explanation_vi": "Người dùng います.",
+      "tip_vi": "Cấu trúc: N (nơi) に N が あります/います"
+    },
+    {
+      "id": "ja-n5-arimasu-4",
+      "topic_id": "ja-n5-arimasu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: うちに テレビ___ あります。（Nhà có tivi.）",
+      "level": 1,
+      "choices": [
+        "が",
+        "を",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "Danh từ tồn tại đi với が.",
+      "tip_vi": "Cấu trúc: N (nơi) に N が あります/います"
+    },
+    {
+      "id": "ja-n5-arimasu-5",
+      "topic_id": "ja-n5-arimasu",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Trong phòng có tivi.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "へやに",
+        "テレビが",
+        "あります"
+      ],
+      "answers": [
+        "へやに テレビが あります"
+      ],
+      "explanation_vi": "Nơi に + vật が + あります.",
+      "tip_vi": "Cấu trúc: N (nơi) に N が あります/います"
+    },
+    {
+      "id": "ja-n5-arimasu-6",
+      "topic_id": "ja-n5-arimasu",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): へやで ひとが います",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "へやにひとがいます",
+        "へやにひとがいます。"
+      ],
+      "explanation_vi": "Nơi tồn tại dùng に, không dùng で.",
+      "tip_vi": "Cấu trúc: N (nơi) に N が あります/います"
+    },
+    {
+      "id": "ja-n5-ichi-1",
+      "topic_id": "ja-n5-ichi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: つくえ___ うえに ほんが あります。（Trên bàn có sách.）",
+      "level": 1,
+      "choices": [
+        "は",
+        "の",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "の"
+      ],
+      "explanation_vi": "Vật mốc + の + từ vị trí.",
+      "tip_vi": "Cấu trúc: N₁ の + 上/下/中/前/後ろ/横/隣/間 に N₂ が ある"
+    },
+    {
+      "id": "ja-n5-ichi-2",
+      "topic_id": "ja-n5-ichi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: いすの ___に ねこが います。（Con mèo ở dưới ghế.）",
+      "level": 1,
+      "choices": [
+        "うえ",
+        "なか",
+        "した"
+      ],
+      "tokens": [],
+      "answers": [
+        "した"
+      ],
+      "explanation_vi": "した = dưới.",
+      "tip_vi": "Cấu trúc: N₁ の + 上/下/中/前/後ろ/横/隣/間 に N₂ が ある"
+    },
+    {
+      "id": "ja-n5-ichi-3",
+      "topic_id": "ja-n5-ichi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: はこの ___に ボールが あります。（Quả bóng ở trong hộp.）",
+      "level": 1,
+      "choices": [
+        "なか",
+        "うしろ",
+        "よこ"
+      ],
+      "tokens": [],
+      "answers": [
+        "なか"
+      ],
+      "explanation_vi": "なか = bên trong.",
+      "tip_vi": "Cấu trúc: N₁ の + 上/下/中/前/後ろ/横/隣/間 に N₂ が ある"
+    },
+    {
+      "id": "ja-n5-ichi-4",
+      "topic_id": "ja-n5-ichi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ぎんこうの ___に ゆうびんきょくが あります。（Bưu điện cạnh ngân hàng.）",
+      "level": 1,
+      "choices": [
+        "うえ",
+        "となり",
+        "まえ"
+      ],
+      "tokens": [],
+      "answers": [
+        "となり"
+      ],
+      "explanation_vi": "となり = bên cạnh.",
+      "tip_vi": "Cấu trúc: N₁ の + 上/下/中/前/後ろ/横/隣/間 に N₂ が ある"
+    },
+    {
+      "id": "ja-n5-ichi-5",
+      "topic_id": "ja-n5-ichi",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Sau trường có công viên.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "がっこうの",
+        "うしろに",
+        "こうえんが",
+        "あります"
+      ],
+      "answers": [
+        "がっこうの うしろに こうえんが あります"
+      ],
+      "explanation_vi": "Mốc の + vị trí に + vật が あります.",
+      "tip_vi": "Cấu trúc: N₁ の + 上/下/中/前/後ろ/横/隣/間 に N₂ が ある"
+    },
+    {
+      "id": "ja-n5-ichi-6",
+      "topic_id": "ja-n5-ichi",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): うえ つくえに ほんが あります",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "つくえのうえにほんがあります",
+        "つくえのうえにほんがあります。"
+      ],
+      "explanation_vi": "Phải nói vật mốc trước, rồi の + vị trí.",
+      "tip_vi": "Cấu trúc: N₁ の + 上/下/中/前/後ろ/横/隣/間 に N₂ が ある"
+    },
+    {
+      "id": "ja-n5-i-adj-1",
+      "topic_id": "ja-n5-i-adj",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: この りんごは ___です。（Quả táo này ngon.）",
+      "level": 1,
+      "choices": [
+        "おいしく",
+        "おいしくない",
+        "おいしい"
+      ],
+      "tokens": [],
+      "answers": [
+        "おいしい"
+      ],
+      "explanation_vi": "い-adj đứng trước です giữ nguyên い.",
+      "tip_vi": "Cấu trúc: N は A(い) です"
+    },
+    {
+      "id": "ja-n5-i-adj-2",
+      "topic_id": "ja-n5-i-adj",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: そのくるまは ___ですか。（Xe đó đắt không?）",
+      "level": 1,
+      "choices": [
+        "たかい",
+        "たかく",
+        "たかでした"
+      ],
+      "tokens": [],
+      "answers": [
+        "たかい"
+      ],
+      "explanation_vi": "Dạng nguyên mẫu い + です.",
+      "tip_vi": "Cấu trúc: N は A(い) です"
+    },
+    {
+      "id": "ja-n5-i-adj-3",
+      "topic_id": "ja-n5-i-adj",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: この へやは ___です。（Phòng này rộng.）",
+      "level": 1,
+      "choices": [
+        "ひろ",
+        "ひろい",
+        "ひろく"
+      ],
+      "tokens": [],
+      "answers": [
+        "ひろい"
+      ],
+      "explanation_vi": "Giữ い cuối.",
+      "tip_vi": "Cấu trúc: N は A(い) です"
+    },
+    {
+      "id": "ja-n5-i-adj-4",
+      "topic_id": "ja-n5-i-adj",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ふじさんは ___です。（Núi Phú Sĩ cao.）",
+      "level": 1,
+      "choices": [
+        "たかいで",
+        "たか",
+        "たかい"
+      ],
+      "tokens": [],
+      "answers": [
+        "たかい"
+      ],
+      "explanation_vi": "Tính từ い không bỏ い.",
+      "tip_vi": "Cấu trúc: N は A(い) です"
+    },
+    {
+      "id": "ja-n5-i-adj-5",
+      "topic_id": "ja-n5-i-adj",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Quả táo này ngon.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "この",
+        "りんごは",
+        "おいしいです"
+      ],
+      "answers": [
+        "この りんごは おいしいです"
+      ],
+      "explanation_vi": "この + danh từ は + tính từ い + です.",
+      "tip_vi": "Cấu trúc: N は A(い) です"
+    },
+    {
+      "id": "ja-n5-i-adj-6",
+      "topic_id": "ja-n5-i-adj",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): このりんごは おいしです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "このりんごはおいしいです",
+        "このりんごはおいしいです。"
+      ],
+      "explanation_vi": "Phải giữ đủ い: おいしい.",
+      "tip_vi": "Cấu trúc: N は A(い) です"
+    },
+    {
+      "id": "ja-n5-na-adj-1",
+      "topic_id": "ja-n5-na-adj",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: この へやは ___です。（Phòng này sạch.）",
+      "level": 1,
+      "choices": [
+        "きれい",
+        "きれいな",
+        "きれいい"
+      ],
+      "tokens": [],
+      "answers": [
+        "きれい"
+      ],
+      "explanation_vi": "Vị ngữ な-adj + です không thêm な.",
+      "tip_vi": "Cấu trúc: N は A(な) です / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-na-adj-2",
+      "topic_id": "ja-n5-na-adj",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ___ まちですね。（Thị trấn yên tĩnh nhỉ.）",
+      "level": 1,
+      "choices": [
+        "しずかい",
+        "しずかな",
+        "しずかの"
+      ],
+      "tokens": [],
+      "answers": [
+        "しずかな"
+      ],
+      "explanation_vi": "Bổ nghĩa danh từ cần な.",
+      "tip_vi": "Cấu trúc: N は A(な) です / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-na-adj-3",
+      "topic_id": "ja-n5-na-adj",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ゆうめい___ せんせいです。（Giáo viên nổi tiếng.）",
+      "level": 1,
+      "choices": [
+        "の",
+        "い",
+        "な"
+      ],
+      "tokens": [],
+      "answers": [
+        "な"
+      ],
+      "explanation_vi": "な-adj + な + danh từ.",
+      "tip_vi": "Cấu trúc: N は A(な) です / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-na-adj-4",
+      "topic_id": "ja-n5-na-adj",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: この まちは ___です。（Thị trấn này náo nhiệt.）",
+      "level": 1,
+      "choices": [
+        "にぎやか",
+        "にぎやかい",
+        "にぎやかな"
+      ],
+      "tokens": [],
+      "answers": [
+        "にぎやか"
+      ],
+      "explanation_vi": "Đứng trước です giữ nguyên gốc.",
+      "tip_vi": "Cấu trúc: N は A(な) です / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-na-adj-5",
+      "topic_id": "ja-n5-na-adj",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Đây là một thị trấn yên tĩnh.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "ここは",
+        "しずかな",
+        "まちです"
+      ],
+      "answers": [
+        "ここは しずかな まちです"
+      ],
+      "explanation_vi": "な-adj + な + danh từ.",
+      "tip_vi": "Cấu trúc: N は A(な) です / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-na-adj-6",
+      "topic_id": "ja-n5-na-adj",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): しずかなです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "しずかです",
+        "しずかです。"
+      ],
+      "explanation_vi": "Vị ngữ な-adj không thêm な trước です.",
+      "tip_vi": "Cấu trúc: N は A(な) です / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-adj-neg-1",
+      "topic_id": "ja-n5-adj-neg",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: この かばんは たかく___。（Cái cặp này không đắt.）",
+      "level": 1,
+      "choices": [
+        "じゃありません",
+        "ないです",
+        "ません"
+      ],
+      "tokens": [],
+      "answers": [
+        "ないです"
+      ],
+      "explanation_vi": "い-adj phủ định: くないです.",
+      "tip_vi": "Cấu trúc: A(い)→くないです / A(な)→じゃありません"
+    },
+    {
+      "id": "ja-n5-adj-neg-2",
+      "topic_id": "ja-n5-adj-neg",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここは しずか___。（Chỗ này không yên tĩnh.）",
+      "level": 1,
+      "choices": [
+        "くないです",
+        "ません",
+        "じゃありません"
+      ],
+      "tokens": [],
+      "answers": [
+        "じゃありません"
+      ],
+      "explanation_vi": "な-adj phủ định: じゃありません.",
+      "tip_vi": "Cấu trúc: A(い)→くないです / A(な)→じゃありません"
+    },
+    {
+      "id": "ja-n5-adj-neg-3",
+      "topic_id": "ja-n5-adj-neg",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: てんきは ___ないです。（Thời tiết không tốt.）",
+      "level": 1,
+      "choices": [
+        "よく",
+        "いい",
+        "よい"
+      ],
+      "tokens": [],
+      "answers": [
+        "よく"
+      ],
+      "explanation_vi": "いい → よくない.",
+      "tip_vi": "Cấu trúc: A(い)→くないです / A(な)→じゃありません"
+    },
+    {
+      "id": "ja-n5-adj-neg-4",
+      "topic_id": "ja-n5-adj-neg",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: この ほんは おもしろ___。（Cuốn sách này không thú vị.）",
+      "level": 1,
+      "choices": [
+        "じゃありません",
+        "くないです",
+        "くありません です"
+      ],
+      "tokens": [],
+      "answers": [
+        "くないです"
+      ],
+      "explanation_vi": "Bỏ い + くないです.",
+      "tip_vi": "Cấu trúc: A(い)→くないです / A(な)→じゃありません"
+    },
+    {
+      "id": "ja-n5-adj-neg-5",
+      "topic_id": "ja-n5-adj-neg",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Món này không ngon.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "これは",
+        "おいしく",
+        "ないです"
+      ],
+      "answers": [
+        "これは おいしく ないです"
+      ],
+      "explanation_vi": "い-adj phủ định: く + ないです.",
+      "tip_vi": "Cấu trúc: A(い)→くないです / A(な)→じゃありません"
+    },
+    {
+      "id": "ja-n5-adj-neg-6",
+      "topic_id": "ja-n5-adj-neg",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): このへやは ひろじゃありません",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "このへやはひろくないです",
+        "このへやはひろくないです。"
+      ],
+      "explanation_vi": "Tính từ い phủ định bằng くないです.",
+      "tip_vi": "Cấu trúc: A(い)→くないです / A(な)→じゃありません"
+    },
+    {
+      "id": "ja-n5-adj-past-1",
+      "topic_id": "ja-n5-adj-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: きのうは あつ___。（Hôm qua nóng.）",
+      "level": 1,
+      "choices": [
+        "いでした",
+        "でした",
+        "かったです"
+      ],
+      "tokens": [],
+      "answers": [
+        "かったです"
+      ],
+      "explanation_vi": "い-adj quá khứ: bỏ い + かったです.",
+      "tip_vi": "Cấu trúc: A(い)→かったです / A(な)→でした"
+    },
+    {
+      "id": "ja-n5-adj-past-2",
+      "topic_id": "ja-n5-adj-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: えいがは おもしろ___。（Phim không thú vị.）",
+      "level": 1,
+      "choices": [
+        "くなかったです",
+        "くないでした",
+        "じゃありませんでした"
+      ],
+      "tokens": [],
+      "answers": [
+        "くなかったです"
+      ],
+      "explanation_vi": "Quá khứ phủ định い-adj: くなかったです.",
+      "tip_vi": "Cấu trúc: A(い)→かったです / A(な)→でした"
+    },
+    {
+      "id": "ja-n5-adj-past-3",
+      "topic_id": "ja-n5-adj-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: きのうは しずか___。（Hôm qua yên tĩnh.）",
+      "level": 1,
+      "choices": [
+        "かったです",
+        "でした",
+        "いでした"
+      ],
+      "tokens": [],
+      "answers": [
+        "でした"
+      ],
+      "explanation_vi": "な-adj dùng でした.",
+      "tip_vi": "Cấu trúc: A(い)→かったです / A(な)→でした"
+    },
+    {
+      "id": "ja-n5-adj-past-4",
+      "topic_id": "ja-n5-adj-past",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: りょこうは ___です。（Chuyến đi tốt/vui; quá khứ của いい.）",
+      "level": 1,
+      "choices": [
+        "いかった",
+        "よい",
+        "よかった"
+      ],
+      "tokens": [],
+      "answers": [
+        "よかった"
+      ],
+      "explanation_vi": "いい → よかった.",
+      "tip_vi": "Cấu trúc: A(い)→かったです / A(な)→でした"
+    },
+    {
+      "id": "ja-n5-adj-past-5",
+      "topic_id": "ja-n5-adj-past",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Hôm qua trời lạnh.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "きのうは",
+        "とても",
+        "さむかったです"
+      ],
+      "answers": [
+        "きのうは とても さむかったです"
+      ],
+      "explanation_vi": "Thời gian は + phó từ + い-adj quá khứ.",
+      "tip_vi": "Cấu trúc: A(い)→かったです / A(な)→でした"
+    },
+    {
+      "id": "ja-n5-adj-past-6",
+      "topic_id": "ja-n5-adj-past",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): きのうは あついでした",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "きのうはあつかったです",
+        "きのうはあつかったです。"
+      ],
+      "explanation_vi": "い-adj quá khứ không dùng いでした.",
+      "tip_vi": "Cấu trúc: A(い)→かったです / A(な)→でした"
+    },
+    {
+      "id": "ja-n5-adj-noun-1",
+      "topic_id": "ja-n5-adj-noun",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ___ いえに すんで います。（Tôi sống trong ngôi nhà lớn.）",
+      "level": 1,
+      "choices": [
+        "おおきい",
+        "おおきな",
+        "おおきく"
+      ],
+      "tokens": [],
+      "answers": [
+        "おおきい"
+      ],
+      "explanation_vi": "Dạng nguyên mẫu い + danh từ.",
+      "tip_vi": "Cấu trúc: A(い) + N / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-adj-noun-2",
+      "topic_id": "ja-n5-adj-noun",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ___ ひとです。（Người tốt bụng; しんせつ là な-adj）",
+      "level": 1,
+      "choices": [
+        "しんせつい",
+        "しんせつな",
+        "しんせつの"
+      ],
+      "tokens": [],
+      "answers": [
+        "しんせつな"
+      ],
+      "explanation_vi": "な-adj + な + danh từ.",
+      "tip_vi": "Cấu trúc: A(い) + N / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-adj-noun-3",
+      "topic_id": "ja-n5-adj-noun",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あれは ___ くるまです。（Chiếc xe mới.）",
+      "level": 1,
+      "choices": [
+        "あたらしく",
+        "あたらしな",
+        "あたらしい"
+      ],
+      "tokens": [],
+      "answers": [
+        "あたらしい"
+      ],
+      "explanation_vi": "Giữ い trước danh từ.",
+      "tip_vi": "Cấu trúc: A(い) + N / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-adj-noun-4",
+      "topic_id": "ja-n5-adj-noun",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここは ___ レストランです。（Nhà hàng yên tĩnh.）",
+      "level": 1,
+      "choices": [
+        "しずかな",
+        "しずかい",
+        "しずか"
+      ],
+      "tokens": [],
+      "answers": [
+        "しずかな"
+      ],
+      "explanation_vi": "な + danh từ.",
+      "tip_vi": "Cấu trúc: A(い) + N / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-adj-noun-5",
+      "topic_id": "ja-n5-adj-noun",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Đó là cuốn sách thú vị.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "それは",
+        "おもしろい",
+        "ほんです"
+      ],
+      "answers": [
+        "それは おもしろい ほんです"
+      ],
+      "explanation_vi": "い-adj + danh từ.",
+      "tip_vi": "Cấu trúc: A(い) + N / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-adj-noun-6",
+      "topic_id": "ja-n5-adj-noun",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): しずかい まちです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "しずかなまちです",
+        "しずかなまちです。"
+      ],
+      "explanation_vi": "な-adj đứng trước danh từ cần な, không phải い.",
+      "tip_vi": "Cấu trúc: A(い) + N / A(な)な + N"
+    },
+    {
+      "id": "ja-n5-ga-suki-1",
+      "topic_id": "ja-n5-ga-suki",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: わたしは すし___ すきです。（Tôi thích sushi.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "が",
+        "に"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "Đối tượng của すき đi với が.",
+      "tip_vi": "Cấu trúc: N が すき/きらい/じょうず/へた/わかる/ほしい"
+    },
+    {
+      "id": "ja-n5-ga-suki-2",
+      "topic_id": "ja-n5-ga-suki",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あには ピアノ___ じょうずです。（Anh trai chơi piano giỏi.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "で",
+        "が"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "じょうず cũng dùng が.",
+      "tip_vi": "Cấu trúc: N が すき/きらい/じょうず/へた/わかる/ほしい"
+    },
+    {
+      "id": "ja-n5-ga-suki-3",
+      "topic_id": "ja-n5-ga-suki",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にほんご___ わかりますか。（Bạn hiểu tiếng Nhật không?）",
+      "level": 1,
+      "choices": [
+        "が",
+        "を",
+        "へ"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "わかる đi với が.",
+      "tip_vi": "Cấu trúc: N が すき/きらい/じょうず/へた/わかる/ほしい"
+    },
+    {
+      "id": "ja-n5-ga-suki-4",
+      "topic_id": "ja-n5-ga-suki",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: わたしは さかなが すき___。（Tôi không thích cá.）",
+      "level": 1,
+      "choices": [
+        "くないです",
+        "じゃありません",
+        "ません"
+      ],
+      "tokens": [],
+      "answers": [
+        "じゃありません"
+      ],
+      "explanation_vi": "すき là な-adj nên phủ định bằng じゃありません.",
+      "tip_vi": "Cấu trúc: N が すき/きらい/じょうず/へた/わかる/ほしい"
+    },
+    {
+      "id": "ja-n5-ga-suki-5",
+      "topic_id": "ja-n5-ga-suki",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi thích âm nhạc.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "おんがくが",
+        "すきです"
+      ],
+      "answers": [
+        "わたしは おんがくが すきです"
+      ],
+      "explanation_vi": "Đối tượng + が + すきです.",
+      "tip_vi": "Cấu trúc: N が すき/きらい/じょうず/へた/わかる/ほしい"
+    },
+    {
+      "id": "ja-n5-ga-suki-6",
+      "topic_id": "ja-n5-ga-suki",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): わたしは おんがくを すきです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "わたしはおんがくがすきです",
+        "わたしはおんがくがすきです。"
+      ],
+      "explanation_vi": "すき đi với が, không dùng を.",
+      "tip_vi": "Cấu trúc: N が すき/きらい/じょうず/へた/わかる/ほしい"
+    },
+    {
+      "id": "ja-n5-te-kudasai-1",
+      "topic_id": "ja-n5-te-kudasai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここに なまえを ___ください。（Hãy viết tên ở đây.）",
+      "level": 1,
+      "choices": [
+        "かく",
+        "かいた",
+        "かいて"
+      ],
+      "tokens": [],
+      "answers": [
+        "かいて"
+      ],
+      "explanation_vi": "Chuyển động từ sang thể て.",
+      "tip_vi": "Cấu trúc: V-て + ください"
+    },
+    {
+      "id": "ja-n5-te-kudasai-2",
+      "topic_id": "ja-n5-te-kudasai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: すこし まって___。（Xin hãy đợi một chút.）",
+      "level": 1,
+      "choices": [
+        "ください",
+        "ます",
+        "でした"
+      ],
+      "tokens": [],
+      "answers": [
+        "ください"
+      ],
+      "explanation_vi": "て + ください.",
+      "tip_vi": "Cấu trúc: V-て + ください"
+    },
+    {
+      "id": "ja-n5-te-kudasai-3",
+      "topic_id": "ja-n5-te-kudasai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ゆっくり ___ ください。（Xin hãy nói chậm lại.）",
+      "level": 1,
+      "choices": [
+        "はなす",
+        "はなして",
+        "はなさ"
+      ],
+      "tokens": [],
+      "answers": [
+        "はなして"
+      ],
+      "explanation_vi": "はなす → はなして.",
+      "tip_vi": "Cấu trúc: V-て + ください"
+    },
+    {
+      "id": "ja-n5-te-kudasai-4",
+      "topic_id": "ja-n5-te-kudasai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここで ___ ください。（Xin hãy đợi ở đây.）",
+      "level": 1,
+      "choices": [
+        "まちて",
+        "まいて",
+        "まって"
+      ],
+      "tokens": [],
+      "answers": [
+        "まって"
+      ],
+      "explanation_vi": "まつ → まって (âm ngắt).",
+      "tip_vi": "Cấu trúc: V-て + ください"
+    },
+    {
+      "id": "ja-n5-te-kudasai-5",
+      "topic_id": "ja-n5-te-kudasai",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Xin hãy đọc cuốn sách này.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "この",
+        "ほんを",
+        "よんでください"
+      ],
+      "answers": [
+        "この ほんを よんでください"
+      ],
+      "explanation_vi": "よむ → よんで.",
+      "tip_vi": "Cấu trúc: V-て + ください"
+    },
+    {
+      "id": "ja-n5-te-kudasai-6",
+      "topic_id": "ja-n5-te-kudasai",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): ここに なまえを かくください",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "ここになまえをかいてください",
+        "ここになまえをかいてください。"
+      ],
+      "explanation_vi": "Phải chuyển かく sang thể て trước ください.",
+      "tip_vi": "Cấu trúc: V-て + ください"
+    },
+    {
+      "id": "ja-n5-te-renketsu-1",
+      "topic_id": "ja-n5-te-renketsu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あさ ___、かおを あらいます。（Sáng tôi dậy rồi rửa mặt.）",
+      "level": 1,
+      "choices": [
+        "おきて",
+        "おきます",
+        "おきた"
+      ],
+      "tokens": [],
+      "answers": [
+        "おきて"
+      ],
+      "explanation_vi": "Hành động đầu nối ở thể て.",
+      "tip_vi": "Cấu trúc: V₁-て、V₂-て、V₃"
+    },
+    {
+      "id": "ja-n5-te-renketsu-2",
+      "topic_id": "ja-n5-te-renketsu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: としょかんへ いって、ほんを ___。（Đi thư viện rồi mượn sách.）",
+      "level": 1,
+      "choices": [
+        "かりて",
+        "かります",
+        "かりた"
+      ],
+      "tokens": [],
+      "answers": [
+        "かります"
+      ],
+      "explanation_vi": "Động từ cuối mới chia thì.",
+      "tip_vi": "Cấu trúc: V₁-て、V₂-て、V₃"
+    },
+    {
+      "id": "ja-n5-te-renketsu-3",
+      "topic_id": "ja-n5-te-renketsu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: えきで ともだちに ___、いっしょに いきました。（Gặp bạn ở ga rồi cùng đi.）",
+      "level": 1,
+      "choices": [
+        "あい",
+        "あった",
+        "あって"
+      ],
+      "tokens": [],
+      "answers": [
+        "あって"
+      ],
+      "explanation_vi": "あう → あって.",
+      "tip_vi": "Cấu trúc: V₁-て、V₂-て、V₃"
+    },
+    {
+      "id": "ja-n5-te-renketsu-4",
+      "topic_id": "ja-n5-te-renketsu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: シャワーを ___、ねます。（Tắm rồi đi ngủ.）",
+      "level": 1,
+      "choices": [
+        "あびて",
+        "あびます",
+        "あびた"
+      ],
+      "tokens": [],
+      "answers": [
+        "あびて"
+      ],
+      "explanation_vi": "Nhóm II: bỏ る + て.",
+      "tip_vi": "Cấu trúc: V₁-て、V₂-て、V₃"
+    },
+    {
+      "id": "ja-n5-te-renketsu-5",
+      "topic_id": "ja-n5-te-renketsu",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi ăn cơm rồi đi học.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "ごはんを",
+        "たべて",
+        "がっこうへ",
+        "いきます"
+      ],
+      "answers": [
+        "ごはんを たべて がっこうへ いきます"
+      ],
+      "explanation_vi": "V₁-て, V₂.",
+      "tip_vi": "Cấu trúc: V₁-て、V₂-て、V₃"
+    },
+    {
+      "id": "ja-n5-te-renketsu-6",
+      "topic_id": "ja-n5-te-renketsu",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): あさ おきます、かおを あらいます",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "あさおきてかおをあらいます",
+        "あさおきてかおをあらいます。",
+        "あさおきて、かおをあらいます",
+        "あさおきて、かおをあらいます。"
+      ],
+      "explanation_vi": "Hành động nối ở giữa phải ở thể て.",
+      "tip_vi": "Cấu trúc: V₁-て、V₂-て、V₃"
+    },
+    {
+      "id": "ja-n5-te-imasu-1",
+      "topic_id": "ja-n5-te-imasu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: いま ごはんを ___。（Bây giờ tôi đang ăn cơm.）",
+      "level": 1,
+      "choices": [
+        "たべます",
+        "たべています",
+        "たべました"
+      ],
+      "tokens": [],
+      "answers": [
+        "たべています"
+      ],
+      "explanation_vi": "Đang diễn ra: てい ます.",
+      "tip_vi": "Cấu trúc: V-て + います"
+    },
+    {
+      "id": "ja-n5-te-imasu-2",
+      "topic_id": "ja-n5-te-imasu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: わたしは ハノイに ___。（Tôi sống ở Hà Nội.）",
+      "level": 1,
+      "choices": [
+        "すみます",
+        "すみました",
+        "すんでいます"
+      ],
+      "tokens": [],
+      "answers": [
+        "すんでいます"
+      ],
+      "explanation_vi": "Trạng thái hiện tại: すんでいます.",
+      "tip_vi": "Cấu trúc: V-て + います"
+    },
+    {
+      "id": "ja-n5-te-imasu-3",
+      "topic_id": "ja-n5-te-imasu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あには けっこん___。（Anh trai tôi đã kết hôn.）",
+      "level": 1,
+      "choices": [
+        "しています",
+        "します",
+        "しました"
+      ],
+      "tokens": [],
+      "answers": [
+        "しています"
+      ],
+      "explanation_vi": "Trạng thái kết quả: けっこんしています.",
+      "tip_vi": "Cấu trúc: V-て + います"
+    },
+    {
+      "id": "ja-n5-te-imasu-4",
+      "topic_id": "ja-n5-te-imasu",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: いま なにを ___か。（Bây giờ bạn đang làm gì?）",
+      "level": 1,
+      "choices": [
+        "しますか",
+        "していますか",
+        "しましたか"
+      ],
+      "tokens": [],
+      "answers": [
+        "していますか"
+      ],
+      "explanation_vi": "Hỏi hành động đang diễn ra.",
+      "tip_vi": "Cấu trúc: V-て + います"
+    },
+    {
+      "id": "ja-n5-te-imasu-5",
+      "topic_id": "ja-n5-te-imasu",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi đang đọc sách.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "ほんを",
+        "よんでいます"
+      ],
+      "answers": [
+        "わたしは ほんを よんでいます"
+      ],
+      "explanation_vi": "V-て + います.",
+      "tip_vi": "Cấu trúc: V-て + います"
+    },
+    {
+      "id": "ja-n5-te-imasu-6",
+      "topic_id": "ja-n5-te-imasu",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): いま テレビを みます",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "いまテレビをみています",
+        "いまテレビをみています。"
+      ],
+      "explanation_vi": "Đang diễn ra dùng ています.",
+      "tip_vi": "Cấu trúc: V-て + います"
+    },
+    {
+      "id": "ja-n5-tai-1",
+      "topic_id": "ja-n5-tai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にほんへ ___ たいです。（Tôi muốn đi Nhật.）",
+      "level": 1,
+      "choices": [
+        "いく",
+        "いって",
+        "いき"
+      ],
+      "tokens": [],
+      "answers": [
+        "いき"
+      ],
+      "explanation_vi": "Bỏ ます rồi thêm たい.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + たいです"
+    },
+    {
+      "id": "ja-n5-tai-2",
+      "topic_id": "ja-n5-tai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ケーキを ___ たいです。（Tôi muốn ăn bánh.）",
+      "level": 1,
+      "choices": [
+        "たべ",
+        "たべる",
+        "たべて"
+      ],
+      "tokens": [],
+      "answers": [
+        "たべ"
+      ],
+      "explanation_vi": "Bỏ ます giữ gốc.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + たいです"
+    },
+    {
+      "id": "ja-n5-tai-3",
+      "topic_id": "ja-n5-tai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: いま なにも ___ たくないです。（Bây giờ tôi không muốn làm gì cả.）",
+      "level": 1,
+      "choices": [
+        "する",
+        "し",
+        "して"
+      ],
+      "tokens": [],
+      "answers": [
+        "し"
+      ],
+      "explanation_vi": "Bỏ ます giữ gốc để chia たくない.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + たいです"
+    },
+    {
+      "id": "ja-n5-tai-4",
+      "topic_id": "ja-n5-tai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: おちゃ___ のみたいです。（Tôi muốn uống trà.）",
+      "level": 1,
+      "choices": [
+        "に",
+        "で",
+        "が"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "Đối tượng của たい đi với を hoặc が; に và で không phù hợp.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + たいです"
+    },
+    {
+      "id": "ja-n5-tai-5",
+      "topic_id": "ja-n5-tai",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi muốn mua cái này.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "これを",
+        "かいたいです"
+      ],
+      "answers": [
+        "わたしは これを かいたいです"
+      ],
+      "explanation_vi": "Chủ đề + tân ngữ + V-たい.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + たいです"
+    },
+    {
+      "id": "ja-n5-tai-6",
+      "topic_id": "ja-n5-tai",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): にほんへ いくたいです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "にほんへいきたいです",
+        "にほんへいきたいです。"
+      ],
+      "explanation_vi": "Bỏ ます rồi mới thêm たい: いき + たい.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + たいです"
+    },
+    {
+      "id": "ja-n5-mashou-1",
+      "topic_id": "ja-n5-mashou",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: いっしょに かえり___。（Cùng về nhé.）",
+      "level": 1,
+      "choices": [
+        "ましょう",
+        "ます",
+        "ません"
+      ],
+      "tokens": [],
+      "answers": [
+        "ましょう"
+      ],
+      "explanation_vi": "ましょう dùng để rủ.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょう"
+    },
+    {
+      "id": "ja-n5-mashou-2",
+      "topic_id": "ja-n5-mashou",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ちょっと きゅうけい___。（Nghỉ một chút nhé.）",
+      "level": 1,
+      "choices": [
+        "します",
+        "しましょう",
+        "しません"
+      ],
+      "tokens": [],
+      "answers": [
+        "しましょう"
+      ],
+      "explanation_vi": "Rủ cùng làm: V-ましょう.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょう"
+    },
+    {
+      "id": "ja-n5-mashou-3",
+      "topic_id": "ja-n5-mashou",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: こうえんへ ___ましょう。（Cùng đi công viên nhé.）",
+      "level": 1,
+      "choices": [
+        "いく",
+        "いって",
+        "いき"
+      ],
+      "tokens": [],
+      "answers": [
+        "いき"
+      ],
+      "explanation_vi": "Dùng gốc ます.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょう"
+    },
+    {
+      "id": "ja-n5-mashou-4",
+      "topic_id": "ja-n5-mashou",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: いっしょに ひるごはんを ___。（Cùng ăn trưa nhé.）",
+      "level": 1,
+      "choices": [
+        "たべましょう",
+        "たべます",
+        "たべました"
+      ],
+      "tokens": [],
+      "answers": [
+        "たべましょう"
+      ],
+      "explanation_vi": "ましょう rủ cùng làm.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょう"
+    },
+    {
+      "id": "ja-n5-mashou-5",
+      "topic_id": "ja-n5-mashou",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Cùng học nhé.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "いっしょに",
+        "べんきょう",
+        "しましょう"
+      ],
+      "answers": [
+        "いっしょに べんきょう しましょう"
+      ],
+      "explanation_vi": "いっしょに + V-ましょう.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょう"
+    },
+    {
+      "id": "ja-n5-mashou-6",
+      "topic_id": "ja-n5-mashou",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): いっしょに いきましょ",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "いっしょにいきましょう",
+        "いっしょにいきましょう。"
+      ],
+      "explanation_vi": "Phải đủ ましょう.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょう"
+    },
+    {
+      "id": "ja-n5-masenka-1",
+      "topic_id": "ja-n5-masenka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: いっしょに ごはんを たべ___。（Cùng ăn cơm không?）",
+      "level": 1,
+      "choices": [
+        "ましょうか",
+        "ませんか",
+        "ました"
+      ],
+      "tokens": [],
+      "answers": [
+        "ませんか"
+      ],
+      "explanation_vi": "ませんか dùng để mời lịch sự.",
+      "tip_vi": "Cấu trúc: V-ませんか"
+    },
+    {
+      "id": "ja-n5-masenka-2",
+      "topic_id": "ja-n5-masenka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あした えいがを みに ___。（Ngày mai cùng đi xem phim không?）",
+      "level": 1,
+      "choices": [
+        "いきますか",
+        "いきました",
+        "いきませんか"
+      ],
+      "tokens": [],
+      "answers": [
+        "いきませんか"
+      ],
+      "explanation_vi": "Mời lịch sự: V-ませんか.",
+      "tip_vi": "Cấu trúc: V-ませんか"
+    },
+    {
+      "id": "ja-n5-masenka-3",
+      "topic_id": "ja-n5-masenka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あした いっしょに えいがを みませんか。　　　B: ごめんなさい、あしたは ___。",
+      "level": 1,
+      "choices": [
+        "ちょっと...",
+        "いいですね",
+        "はい、みます"
+      ],
+      "tokens": [],
+      "answers": [
+        "ちょっと..."
+      ],
+      "explanation_vi": "Từ chối lịch sự thường nói né bằng ちょっと...",
+      "tip_vi": "Cấu trúc: V-ませんか"
+    },
+    {
+      "id": "ja-n5-masenka-4",
+      "topic_id": "ja-n5-masenka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: のみものを ___。（Bạn uống gì không?）",
+      "level": 1,
+      "choices": [
+        "のみますな",
+        "のみませんか",
+        "のみましたか"
+      ],
+      "tokens": [],
+      "answers": [
+        "のみませんか"
+      ],
+      "explanation_vi": "Mời bằng ませんか.",
+      "tip_vi": "Cấu trúc: V-ませんか"
+    },
+    {
+      "id": "ja-n5-masenka-5",
+      "topic_id": "ja-n5-masenka",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Cùng đi uống cà phê không?",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "いっしょに",
+        "コーヒーを",
+        "のみませんか"
+      ],
+      "answers": [
+        "いっしょに コーヒーを のみませんか"
+      ],
+      "explanation_vi": "いっしょに + V-ませんか.",
+      "tip_vi": "Cấu trúc: V-ませんか"
+    },
+    {
+      "id": "ja-n5-masenka-6",
+      "topic_id": "ja-n5-masenka",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): いっしょに いきませんな",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "いっしょにいきませんか",
+        "いっしょにいきませんか。"
+      ],
+      "explanation_vi": "Mời lịch sự cần ませんか.",
+      "tip_vi": "Cấu trúc: V-ませんか"
+    },
+    {
+      "id": "ja-n5-te-mo-ii-1",
+      "topic_id": "ja-n5-te-mo-ii",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここに すわって___ですか。（Tôi ngồi đây được không?）",
+      "level": 1,
+      "choices": [
+        "がいい",
+        "でいい",
+        "もいい"
+      ],
+      "tokens": [],
+      "answers": [
+        "もいい"
+      ],
+      "explanation_vi": "て + もいい.",
+      "tip_vi": "Cấu trúc: V-て + も いいです / いいですか"
+    },
+    {
+      "id": "ja-n5-te-mo-ii-2",
+      "topic_id": "ja-n5-te-mo-ii",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: しゃしんを とって___。（Chụp ảnh cũng được; câu khẳng định.）",
+      "level": 1,
+      "choices": [
+        "もいいです",
+        "はいけません",
+        "ください"
+      ],
+      "tokens": [],
+      "answers": [
+        "もいいです"
+      ],
+      "explanation_vi": "てもいいです = được phép.",
+      "tip_vi": "Cấu trúc: V-て + も いいです / いいですか"
+    },
+    {
+      "id": "ja-n5-te-mo-ii-3",
+      "topic_id": "ja-n5-te-mo-ii",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: テレビを みて___ですか。（Tôi xem tivi được không?）",
+      "level": 1,
+      "choices": [
+        "はいい",
+        "もいい",
+        "をいい"
+      ],
+      "tokens": [],
+      "answers": [
+        "もいい"
+      ],
+      "explanation_vi": "も gắn sau thể て.",
+      "tip_vi": "Cấu trúc: V-て + も いいです / いいですか"
+    },
+    {
+      "id": "ja-n5-te-mo-ii-4",
+      "topic_id": "ja-n5-te-mo-ii",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: たばこを すっても いいですか。→「いいえ、___」（không được）",
+      "level": 1,
+      "choices": [
+        "いいです",
+        "どうぞ",
+        "だめです"
+      ],
+      "tokens": [],
+      "answers": [
+        "だめです"
+      ],
+      "explanation_vi": "Từ chối rõ ràng: だめです.",
+      "tip_vi": "Cấu trúc: V-て + も いいです / いいですか"
+    },
+    {
+      "id": "ja-n5-te-mo-ii-5",
+      "topic_id": "ja-n5-te-mo-ii",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi mở cửa sổ được không?",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "まどを",
+        "あけても",
+        "いいですか"
+      ],
+      "answers": [
+        "まどを あけても いいですか"
+      ],
+      "explanation_vi": "V-て + も いいですか.",
+      "tip_vi": "Cấu trúc: V-て + も いいです / いいですか"
+    },
+    {
+      "id": "ja-n5-te-mo-ii-6",
+      "topic_id": "ja-n5-te-mo-ii",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): ここで たべるもいいです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "ここでたべてもいいです",
+        "ここでたべてもいいです。"
+      ],
+      "explanation_vi": "てもいい: chia thể て rồi gắn もいい.",
+      "tip_vi": "Cấu trúc: V-て + も いいです / いいですか"
+    },
+    {
+      "id": "ja-n5-te-wa-ikemasen-1",
+      "topic_id": "ja-n5-te-wa-ikemasen",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここで たばこを すって___。（Không được hút thuốc ở đây.）",
+      "level": 1,
+      "choices": [
+        "はいけません",
+        "もいいです",
+        "ください"
+      ],
+      "tokens": [],
+      "answers": [
+        "はいけません"
+      ],
+      "explanation_vi": "て + はいけません = cấm.",
+      "tip_vi": "Cấu trúc: V-て + は いけません"
+    },
+    {
+      "id": "ja-n5-te-wa-ikemasen-2",
+      "topic_id": "ja-n5-te-wa-ikemasen",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: きょうしつで たべて___。（Không được ăn trong lớp.）",
+      "level": 1,
+      "choices": [
+        "もいいです",
+        "はいけません",
+        "ませんか"
+      ],
+      "tokens": [],
+      "answers": [
+        "はいけません"
+      ],
+      "explanation_vi": "Cấm: てはいけません.",
+      "tip_vi": "Cấu trúc: V-て + は いけません"
+    },
+    {
+      "id": "ja-n5-te-wa-ikemasen-3",
+      "topic_id": "ja-n5-te-wa-ikemasen",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここに くるまを とめて___。（Không được đỗ xe ở đây.）",
+      "level": 1,
+      "choices": [
+        "もいいです",
+        "ましょう",
+        "はいけません"
+      ],
+      "tokens": [],
+      "answers": [
+        "はいけません"
+      ],
+      "explanation_vi": "Cấm đỗ xe.",
+      "tip_vi": "Cấu trúc: V-て + は いけません"
+    },
+    {
+      "id": "ja-n5-te-wa-ikemasen-4",
+      "topic_id": "ja-n5-te-wa-ikemasen",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここで ねても いいですか。→「いいえ、ねて___」",
+      "level": 1,
+      "choices": [
+        "はいけません",
+        "もいいです",
+        "ください"
+      ],
+      "tokens": [],
+      "answers": [
+        "はいけません"
+      ],
+      "explanation_vi": "Từ chối rõ ràng: てはいけません.",
+      "tip_vi": "Cấu trúc: V-て + は いけません"
+    },
+    {
+      "id": "ja-n5-te-wa-ikemasen-5",
+      "topic_id": "ja-n5-te-wa-ikemasen",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Không được vào đây.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "ここに",
+        "はいっては",
+        "いけません"
+      ],
+      "answers": [
+        "ここに はいっては いけません"
+      ],
+      "explanation_vi": "ここに + V-ては いけません.",
+      "tip_vi": "Cấu trúc: V-て + は いけません"
+    },
+    {
+      "id": "ja-n5-te-wa-ikemasen-6",
+      "topic_id": "ja-n5-te-wa-ikemasen",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): ここで たべるはいけません",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "ここでたべてはいけません",
+        "ここでたべてはいけません。"
+      ],
+      "explanation_vi": "Phải chia thể て trước はいけません.",
+      "tip_vi": "Cấu trúc: V-て + は いけません"
+    },
+    {
+      "id": "ja-n5-nai-de-kudasai-1",
+      "topic_id": "ja-n5-nai-de-kudasai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここで たばこを すわ___ください。（Xin đừng hút thuốc ở đây.）",
+      "level": 1,
+      "choices": [
+        "ません",
+        "ないで",
+        "ないて"
+      ],
+      "tokens": [],
+      "answers": [
+        "ないで"
+      ],
+      "explanation_vi": "V-ない + で + ください.",
+      "tip_vi": "Cấu trúc: V-ない + で ください"
+    },
+    {
+      "id": "ja-n5-nai-de-kudasai-2",
+      "topic_id": "ja-n5-nai-de-kudasai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここに くるまを とめ___ください。（Xin đừng đỗ xe ở đây.）",
+      "level": 1,
+      "choices": [
+        "ませんで",
+        "ないでは",
+        "ないで"
+      ],
+      "tokens": [],
+      "answers": [
+        "ないで"
+      ],
+      "explanation_vi": "Nhóm II: bỏ る + ないで.",
+      "tip_vi": "Cấu trúc: V-ない + で ください"
+    },
+    {
+      "id": "ja-n5-nai-de-kudasai-3",
+      "topic_id": "ja-n5-nai-de-kudasai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: しんぱい ___ください。（Xin đừng lo lắng.）",
+      "level": 1,
+      "choices": [
+        "しないで",
+        "しなくて",
+        "しません"
+      ],
+      "tokens": [],
+      "answers": [
+        "しないで"
+      ],
+      "explanation_vi": "する → しない + で.",
+      "tip_vi": "Cấu trúc: V-ない + で ください"
+    },
+    {
+      "id": "ja-n5-nai-de-kudasai-4",
+      "topic_id": "ja-n5-nai-de-kudasai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ここで ___ください。（Xin đừng nói chuyện ở đây.）",
+      "level": 1,
+      "choices": [
+        "はなしないで",
+        "はなさないで",
+        "はなさなくて"
+      ],
+      "tokens": [],
+      "answers": [
+        "はなさないで"
+      ],
+      "explanation_vi": "Nhóm I: はなす → はなさない.",
+      "tip_vi": "Cấu trúc: V-ない + で ください"
+    },
+    {
+      "id": "ja-n5-nai-de-kudasai-5",
+      "topic_id": "ja-n5-nai-de-kudasai",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Xin đừng quên.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わすれ",
+        "ないで",
+        "ください"
+      ],
+      "answers": [
+        "わすれ ないで ください"
+      ],
+      "explanation_vi": "V-ない + で ください.",
+      "tip_vi": "Cấu trúc: V-ない + で ください"
+    },
+    {
+      "id": "ja-n5-nai-de-kudasai-6",
+      "topic_id": "ja-n5-nai-de-kudasai",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): ここで はしりませんでください",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "ここではしらないでください",
+        "ここではしらないでください。"
+      ],
+      "explanation_vi": "Phải dùng dạng ない, không dùng ません.",
+      "tip_vi": "Cấu trúc: V-ない + で ください"
+    },
+    {
+      "id": "ja-n5-josuushi-1",
+      "topic_id": "ja-n5-josuushi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: みかんを ___ たべました。（Tôi đã ăn ba quả quýt.）",
+      "level": 1,
+      "choices": [
+        "さんこ",
+        "さんにん",
+        "みっつ"
+      ],
+      "tokens": [],
+      "answers": [
+        "みっつ"
+      ],
+      "explanation_vi": "Đếm vật nhỏ bằng 〜つ: みっつ.",
+      "tip_vi": "Cấu trúc: N を + số + 助数詞 + V"
+    },
+    {
+      "id": "ja-n5-josuushi-2",
+      "topic_id": "ja-n5-josuushi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ともだちが ___ きました。（Hai người bạn đến.）",
+      "level": 1,
+      "choices": [
+        "ふたり",
+        "にたり",
+        "にひと"
+      ],
+      "tokens": [],
+      "answers": [
+        "ふたり"
+      ],
+      "explanation_vi": "二人 đọc đặc biệt: ふたり.",
+      "tip_vi": "Cấu trúc: N を + số + 助数詞 + V"
+    },
+    {
+      "id": "ja-n5-josuushi-3",
+      "topic_id": "ja-n5-josuushi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: かみを ___ ください。（Cho tôi hai tờ giấy.）",
+      "level": 1,
+      "choices": [
+        "ふたつ",
+        "にまい",
+        "にほん"
+      ],
+      "tokens": [],
+      "answers": [
+        "にまい"
+      ],
+      "explanation_vi": "Vật mỏng đếm bằng 〜枚.",
+      "tip_vi": "Cấu trúc: N を + số + 助数詞 + V"
+    },
+    {
+      "id": "ja-n5-josuushi-4",
+      "topic_id": "ja-n5-josuushi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ほんを ___ かりました。（Tôi mượn ba cuốn sách.）",
+      "level": 1,
+      "choices": [
+        "さんほん",
+        "さんまい",
+        "さんさつ"
+      ],
+      "tokens": [],
+      "answers": [
+        "さんさつ"
+      ],
+      "explanation_vi": "Sách vở đếm bằng 〜冊.",
+      "tip_vi": "Cấu trúc: N を + số + 助数詞 + V"
+    },
+    {
+      "id": "ja-n5-josuushi-5",
+      "topic_id": "ja-n5-josuushi",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi mua hai quyển sách.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "ほんを",
+        "にさつ",
+        "かいました"
+      ],
+      "answers": [
+        "ほんを にさつ かいました"
+      ],
+      "explanation_vi": "Tân ngữ を + số lượng + động từ.",
+      "tip_vi": "Cấu trúc: N を + số + 助数詞 + V"
+    },
+    {
+      "id": "ja-n5-josuushi-6",
+      "topic_id": "ja-n5-josuushi",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): みっつの みかんを たべました",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "みかんをみっつたべました",
+        "みかんをみっつたべました。"
+      ],
+      "explanation_vi": "Số lượng đặt sau を, không đặt trước danh từ.",
+      "tip_vi": "Cấu trúc: N を + số + 助数詞 + V"
+    },
+    {
+      "id": "ja-n5-kara-made-1",
+      "topic_id": "ja-n5-kara-made",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: くじ___ ごじまで はたらきます。（Làm từ 9 giờ đến 5 giờ.）",
+      "level": 1,
+      "choices": [
+        "から",
+        "まで",
+        "に"
+      ],
+      "tokens": [],
+      "answers": [
+        "から"
+      ],
+      "explanation_vi": "から = điểm bắt đầu.",
+      "tip_vi": "Cấu trúc: N₁ から N₂ まで"
+    },
+    {
+      "id": "ja-n5-kara-made-2",
+      "topic_id": "ja-n5-kara-made",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: くじから ごじ___ はたらきます。",
+      "level": 1,
+      "choices": [
+        "から",
+        "まで",
+        "に"
+      ],
+      "tokens": [],
+      "answers": [
+        "まで"
+      ],
+      "explanation_vi": "まで = điểm kết thúc.",
+      "tip_vi": "Cấu trúc: N₁ から N₂ まで"
+    },
+    {
+      "id": "ja-n5-kara-made-3",
+      "topic_id": "ja-n5-kara-made",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: とうきょう___ おおさかまで いきます。（Từ Tokyo đến Osaka.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "で",
+        "から"
+      ],
+      "tokens": [],
+      "answers": [
+        "から"
+      ],
+      "explanation_vi": "から + điểm xuất phát.",
+      "tip_vi": "Cấu trúc: N₁ から N₂ まで"
+    },
+    {
+      "id": "ja-n5-kara-made-4",
+      "topic_id": "ja-n5-kara-made",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: げつようび___ きんようびまで やすみません。（Từ thứ hai đến thứ sáu không nghỉ.）",
+      "level": 1,
+      "choices": [
+        "から",
+        "を",
+        "へ"
+      ],
+      "tokens": [],
+      "answers": [
+        "から"
+      ],
+      "explanation_vi": "から chỉ điểm bắt đầu.",
+      "tip_vi": "Cấu trúc: N₁ から N₂ まで"
+    },
+    {
+      "id": "ja-n5-kara-made-5",
+      "topic_id": "ja-n5-kara-made",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi học từ 9 giờ đến 12 giờ.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "くじから",
+        "じゅうにじまで",
+        "べんきょうします"
+      ],
+      "answers": [
+        "くじから じゅうにじまで べんきょうします"
+      ],
+      "explanation_vi": "Điểm đầu から + điểm cuối まで.",
+      "tip_vi": "Cấu trúc: N₁ から N₂ まで"
+    },
+    {
+      "id": "ja-n5-kara-made-6",
+      "topic_id": "ja-n5-kara-made",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): くじに ごじまで はたらきます",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "くじからごじまではたらきます",
+        "くじからごじまではたらきます。"
+      ],
+      "explanation_vi": "Điểm bắt đầu dùng から.",
+      "tip_vi": "Cấu trúc: N₁ から N₂ まで"
+    },
+    {
+      "id": "ja-n5-kara-reason-1",
+      "topic_id": "ja-n5-kara-reason",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あめです___、いえに います。（Vì trời mưa nên ở nhà.）",
+      "level": 1,
+      "choices": [
+        "ので",
+        "から",
+        "けど"
+      ],
+      "tokens": [],
+      "answers": [
+        "から"
+      ],
+      "explanation_vi": "から đứng sau lý do.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 から、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-kara-reason-2",
+      "topic_id": "ja-n5-kara-reason",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: いそがしい___、いきません。（Vì bận nên không đi.）",
+      "level": 1,
+      "choices": [
+        "でから",
+        "ですので",
+        "ですから"
+      ],
+      "tokens": [],
+      "answers": [
+        "ですから"
+      ],
+      "explanation_vi": "Lý do + から.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 から、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-kara-reason-3",
+      "topic_id": "ja-n5-kara-reason",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: さむい___、コートを きます。",
+      "level": 1,
+      "choices": [
+        "から",
+        "ので",
+        "のに"
+      ],
+      "tokens": [],
+      "answers": [
+        "から"
+      ],
+      "explanation_vi": "から cho lý do.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 から、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-kara-reason-4",
+      "topic_id": "ja-n5-kara-reason",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: どうして がっこうを やすみましたか。→「ねつが あります___」",
+      "level": 1,
+      "choices": [
+        "で",
+        "から",
+        "と"
+      ],
+      "tokens": [],
+      "answers": [
+        "から"
+      ],
+      "explanation_vi": "Trả lời lý do bằng から.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 から、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-kara-reason-5",
+      "topic_id": "ja-n5-kara-reason",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Vì mệt nên tôi ngủ sớm.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "つかれましたから",
+        "はやく",
+        "ねます"
+      ],
+      "answers": [
+        "つかれましたから はやく ねます"
+      ],
+      "explanation_vi": "Lý do + から + kết quả.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 から、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-kara-reason-6",
+      "topic_id": "ja-n5-kara-reason",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): ねつが ありますに がっこうを やすみます",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "ねつがありますからがっこうをやすみます",
+        "ねつがありますからがっこうをやすみます。"
+      ],
+      "explanation_vi": "Dùng から để nêu lý do.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 から、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-ga-contrast-1",
+      "topic_id": "ja-n5-ga-contrast",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: たかいです___、おいしいです。（Đắt nhưng ngon.）",
+      "level": 1,
+      "choices": [
+        "から",
+        "ので",
+        "が"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "が = nhưng.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 が、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-ga-contrast-2",
+      "topic_id": "ja-n5-ga-contrast",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にほんごは むずかしいです___、おもしろいです。",
+      "level": 1,
+      "choices": [
+        "が",
+        "から",
+        "ので"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "Hai vế đối lập → が.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 が、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-ga-contrast-3",
+      "topic_id": "ja-n5-ga-contrast",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: すみません___、えきは どこですか。（Xin lỗi, nhà ga ở đâu?）",
+      "level": 1,
+      "choices": [
+        "を",
+        "が",
+        "も"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "すみませんが… mào đầu lịch sự.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 が、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-ga-contrast-4",
+      "topic_id": "ja-n5-ga-contrast",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あしたは テストです___、まだ べんきょうしていません。",
+      "level": 1,
+      "choices": [
+        "から",
+        "ので",
+        "が"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "Đối lập với mong đợi → が.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 が、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-ga-contrast-5",
+      "topic_id": "ja-n5-ga-contrast",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Món này ngon nhưng đắt.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "これは",
+        "おいしいですが",
+        "たかいです"
+      ],
+      "answers": [
+        "これは おいしいですが たかいです"
+      ],
+      "explanation_vi": "Vế 1 が vế 2.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 が、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-ga-contrast-6",
+      "topic_id": "ja-n5-ga-contrast",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): あついですから、さむいです（Nóng nhưng vẫn thấy lạnh）",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "あついですがさむいです",
+        "あついですがさむいです。"
+      ],
+      "explanation_vi": "Hai vế đối lập dùng が, không dùng から.",
+      "tip_vi": "Cấu trúc: Mệnh đề 1 が、Mệnh đề 2"
+    },
+    {
+      "id": "ja-n5-ni-hito-1",
+      "topic_id": "ja-n5-ni-hito",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ともだち___ でんわします。（Gọi điện cho bạn.）",
+      "level": 1,
+      "choices": [
+        "に",
+        "を",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "に"
+      ],
+      "explanation_vi": "Đối tượng nhận hành động: に.",
+      "tip_vi": "Cấu trúc: N (người) に V"
+    },
+    {
+      "id": "ja-n5-ni-hito-2",
+      "topic_id": "ja-n5-ni-hito",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: せんせい___ しつもんします。（Hỏi giáo viên.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "に",
+        "が"
+      ],
+      "tokens": [],
+      "answers": [
+        "に"
+      ],
+      "explanation_vi": "しつもんする đi với に.",
+      "tip_vi": "Cấu trúc: N (người) に V"
+    },
+    {
+      "id": "ja-n5-ni-hito-3",
+      "topic_id": "ja-n5-ni-hito",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ははに プレゼント___ あげます。（Tặng mẹ quà.）",
+      "level": 1,
+      "choices": [
+        "に",
+        "で",
+        "を"
+      ],
+      "tokens": [],
+      "answers": [
+        "を"
+      ],
+      "explanation_vi": "Vật tặng đi với を.",
+      "tip_vi": "Cấu trúc: N (người) に V"
+    },
+    {
+      "id": "ja-n5-ni-hito-4",
+      "topic_id": "ja-n5-ni-hito",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: わたしは ともだち___ にほんごを おしえます。（Tôi dạy tiếng Nhật cho bạn.）",
+      "level": 1,
+      "choices": [
+        "に",
+        "を",
+        "へ"
+      ],
+      "tokens": [],
+      "answers": [
+        "に"
+      ],
+      "explanation_vi": "Người được dạy: に.",
+      "tip_vi": "Cấu trúc: N (người) に V"
+    },
+    {
+      "id": "ja-n5-ni-hito-5",
+      "topic_id": "ja-n5-ni-hito",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi gọi điện cho mẹ.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "ははに",
+        "でんわします"
+      ],
+      "answers": [
+        "わたしは ははに でんわします"
+      ],
+      "explanation_vi": "Chủ đề + người に + động từ.",
+      "tip_vi": "Cấu trúc: N (người) に V"
+    },
+    {
+      "id": "ja-n5-ni-hito-6",
+      "topic_id": "ja-n5-ni-hito",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): ともだちを でんわします",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "ともだちにでんわします",
+        "ともだちにでんわします。"
+      ],
+      "explanation_vi": "でんわする đi với に.",
+      "tip_vi": "Cấu trúc: N (người) に V"
+    },
+    {
+      "id": "ja-n5-ni-mokuteki-1",
+      "topic_id": "ja-n5-ni-mokuteki",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: スーパーへ かいもの___ いきます。（Đi siêu thị để mua sắm.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "に",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "に"
+      ],
+      "explanation_vi": "Mục đích + に.",
+      "tip_vi": "Cấu trúc: N / V-ます(bỏ ます) + に + 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-ni-mokuteki-2",
+      "topic_id": "ja-n5-ni-mokuteki",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: としょかんへ ほんを かり___ いきます。（Đi thư viện để mượn sách.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "て",
+        "に"
+      ],
+      "tokens": [],
+      "answers": [
+        "に"
+      ],
+      "explanation_vi": "Gốc ます + に.",
+      "tip_vi": "Cấu trúc: N / V-ます(bỏ ます) + に + 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-ni-mokuteki-3",
+      "topic_id": "ja-n5-ni-mokuteki",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にほんへ べんきょう___ きました。（Đến Nhật để học.）",
+      "level": 1,
+      "choices": [
+        "しに",
+        "に",
+        "のに"
+      ],
+      "tokens": [],
+      "answers": [
+        "しに"
+      ],
+      "explanation_vi": "する → し + に.",
+      "tip_vi": "Cấu trúc: N / V-ます(bỏ ます) + に + 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-ni-mokuteki-4",
+      "topic_id": "ja-n5-ni-mokuteki",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: おちゃを のみ___ いきませんか。（Cùng đi uống trà không?）",
+      "level": 1,
+      "choices": [
+        "を",
+        "に",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "に"
+      ],
+      "explanation_vi": "Gốc ます + に.",
+      "tip_vi": "Cấu trúc: N / V-ます(bỏ ます) + に + 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-ni-mokuteki-5",
+      "topic_id": "ja-n5-ni-mokuteki",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi đi mua sắm.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "かいものに",
+        "いきます"
+      ],
+      "answers": [
+        "わたしは かいものに いきます"
+      ],
+      "explanation_vi": "Mục đích + に + động từ chuyển động.",
+      "tip_vi": "Cấu trúc: N / V-ます(bỏ ます) + に + 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-ni-mokuteki-6",
+      "topic_id": "ja-n5-ni-mokuteki",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): としょかんへ べんきょうをに いきます",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "としょかんへべんきょうしにいきます",
+        "としょかんへべんきょうしにいきます。",
+        "としょかんへべんきょうにいきます",
+        "としょかんへべんきょうにいきます。"
+      ],
+      "explanation_vi": "Dùng し + に hoặc danh từ + に.",
+      "tip_vi": "Cấu trúc: N / V-ます(bỏ ます) + に + 行く・来る・帰る"
+    },
+    {
+      "id": "ja-n5-gimonshi-1",
+      "topic_id": "ja-n5-gimonshi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: これは ___ですか。（Cái này giá bao nhiêu?）",
+      "level": 1,
+      "choices": [
+        "なに",
+        "どこ",
+        "いくら"
+      ],
+      "tokens": [],
+      "answers": [
+        "いくら"
+      ],
+      "explanation_vi": "Hỏi giá: いくら.",
+      "tip_vi": "Cấu trúc: 何/誰/いつ/どこ/どう/どれ/いくら/どのくらい + ですか"
+    },
+    {
+      "id": "ja-n5-gimonshi-2",
+      "topic_id": "ja-n5-gimonshi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あなたは ___を たべますか。（Bạn ăn gì?）",
+      "level": 1,
+      "choices": [
+        "なに",
+        "だれ",
+        "いつ"
+      ],
+      "tokens": [],
+      "answers": [
+        "なに"
+      ],
+      "explanation_vi": "Hỏi vật: なに.",
+      "tip_vi": "Cấu trúc: 何/誰/いつ/どこ/どう/どれ/いくら/どのくらい + ですか"
+    },
+    {
+      "id": "ja-n5-gimonshi-3",
+      "topic_id": "ja-n5-gimonshi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: えきは ___ですか。（Nhà ga ở đâu?）",
+      "level": 1,
+      "choices": [
+        "いつ",
+        "どこ",
+        "だれ"
+      ],
+      "tokens": [],
+      "answers": [
+        "どこ"
+      ],
+      "explanation_vi": "Hỏi nơi chốn: どこ.",
+      "tip_vi": "Cấu trúc: 何/誰/いつ/どこ/どう/どれ/いくら/どのくらい + ですか"
+    },
+    {
+      "id": "ja-n5-gimonshi-4",
+      "topic_id": "ja-n5-gimonshi",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: おたんじょうびは ___ですか。（Sinh nhật bạn là khi nào?）",
+      "level": 1,
+      "choices": [
+        "どこ",
+        "なん",
+        "いつ"
+      ],
+      "tokens": [],
+      "answers": [
+        "いつ"
+      ],
+      "explanation_vi": "Hỏi thời gian: いつ.",
+      "tip_vi": "Cấu trúc: 何/誰/いつ/どこ/どう/どれ/いくら/どのくらい + ですか"
+    },
+    {
+      "id": "ja-n5-gimonshi-5",
+      "topic_id": "ja-n5-gimonshi",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Bạn đi đâu?",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "あなたは",
+        "どこへ",
+        "いきますか"
+      ],
+      "answers": [
+        "あなたは どこへ いきますか"
+      ],
+      "explanation_vi": "Từ để hỏi vẫn ở vị trí câu trả lời.",
+      "tip_vi": "Cấu trúc: 何/誰/いつ/どこ/どう/どれ/いくら/どのくらい + ですか"
+    },
+    {
+      "id": "ja-n5-gimonshi-6",
+      "topic_id": "ja-n5-gimonshi",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): なにを あなたは たべますか",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "あなたはなにをたべますか",
+        "あなたはなにをたべますか。"
+      ],
+      "explanation_vi": "Trật tự: chủ đề → từ để hỏi → động từ.",
+      "tip_vi": "Cấu trúc: 何/誰/いつ/どこ/どう/どれ/いくら/どのくらい + ですか"
+    },
+    {
+      "id": "ja-n5-yori-1",
+      "topic_id": "ja-n5-yori",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: でんしゃは バス___ はやいです。（Tàu điện nhanh hơn xe buýt.）",
+      "level": 1,
+      "choices": [
+        "より",
+        "から",
+        "まで"
+      ],
+      "tokens": [],
+      "answers": [
+        "より"
+      ],
+      "explanation_vi": "より đánh dấu cái bị so sánh.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ より A です"
+    },
+    {
+      "id": "ja-n5-yori-2",
+      "topic_id": "ja-n5-yori",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: きょうは きのう___ さむいです。",
+      "level": 1,
+      "choices": [
+        "を",
+        "より",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "より"
+      ],
+      "explanation_vi": "Cái bị so sánh đứng trước より.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ より A です"
+    },
+    {
+      "id": "ja-n5-yori-3",
+      "topic_id": "ja-n5-yori",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ねこは いぬより ___です。（Mèo nhỏ hơn chó.）",
+      "level": 1,
+      "choices": [
+        "ちいさく",
+        "ちいさ",
+        "ちいさい"
+      ],
+      "tokens": [],
+      "answers": [
+        "ちいさい"
+      ],
+      "explanation_vi": "Tính từ い + です.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ より A です"
+    },
+    {
+      "id": "ja-n5-yori-4",
+      "topic_id": "ja-n5-yori",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: でんしゃと バスと ___が はやいですか。（Giữa tàu và xe buýt, cái nào nhanh hơn?）",
+      "level": 1,
+      "choices": [
+        "どちら",
+        "どれ",
+        "どこ"
+      ],
+      "tokens": [],
+      "answers": [
+        "どちら"
+      ],
+      "explanation_vi": "So sánh hai vật dùng どちら.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ より A です"
+    },
+    {
+      "id": "ja-n5-yori-5",
+      "topic_id": "ja-n5-yori",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tàu nhanh hơn xe buýt.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "でんしゃは",
+        "バスより",
+        "はやいです"
+      ],
+      "answers": [
+        "でんしゃは バスより はやいです"
+      ],
+      "explanation_vi": "N₁ は N₂ より A.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ より A です"
+    },
+    {
+      "id": "ja-n5-yori-6",
+      "topic_id": "ja-n5-yori",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): バスは でんしゃが はやいです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "でんしゃはバスよりはやいです",
+        "でんしゃはバスよりはやいです。"
+      ],
+      "explanation_vi": "Vật nhanh hơn làm chủ đề, vật so sánh gắn より.",
+      "tip_vi": "Cấu trúc: N₁ は N₂ より A です"
+    },
+    {
+      "id": "ja-n5-ichiban-1",
+      "topic_id": "ja-n5-ichiban",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: くだものの なかで ___ すきですか。（Trong trái cây bạn thích nhất gì?）",
+      "level": 1,
+      "choices": [
+        "なにを もっと",
+        "なにが いちばん",
+        "なにも ずっと"
+      ],
+      "tokens": [],
+      "answers": [
+        "なにが いちばん"
+      ],
+      "explanation_vi": "なか でいちばん…",
+      "tip_vi": "Cấu trúc: N の中で N が いちばん A です"
+    },
+    {
+      "id": "ja-n5-ichiban-2",
+      "topic_id": "ja-n5-ichiban",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: クラスで ___ せが たかいですか。（Trong lớp ai cao nhất?）",
+      "level": 1,
+      "choices": [
+        "だれを いちばん",
+        "だれも ちょっと",
+        "だれが いちばん"
+      ],
+      "tokens": [],
+      "answers": [
+        "だれが いちばん"
+      ],
+      "explanation_vi": "Hỏi người cao nhất.",
+      "tip_vi": "Cấu trúc: N の中で N が いちばん A です"
+    },
+    {
+      "id": "ja-n5-ichiban-3",
+      "topic_id": "ja-n5-ichiban",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にほんで ふじさん___ たかいです。（Ở Nhật Phú Sĩ cao nhất.）",
+      "level": 1,
+      "choices": [
+        "が いちばん",
+        "は もっと",
+        "を ずっと"
+      ],
+      "tokens": [],
+      "answers": [
+        "が いちばん"
+      ],
+      "explanation_vi": "Cao nhất: いちばん.",
+      "tip_vi": "Cấu trúc: N の中で N が いちばん A です"
+    },
+    {
+      "id": "ja-n5-ichiban-4",
+      "topic_id": "ja-n5-ichiban",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: なつ___ いちばん あついです。（Mùa hè nóng nhất.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "が",
+        "に"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "Chủ ngữ đi với が.",
+      "tip_vi": "Cấu trúc: N の中で N が いちばん A です"
+    },
+    {
+      "id": "ja-n5-ichiban-5",
+      "topic_id": "ja-n5-ichiban",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Trong các môn tôi thích tiếng Nhật nhất.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "かもくの",
+        "なかで",
+        "にほんごが",
+        "いちばん",
+        "すきです"
+      ],
+      "answers": [
+        "かもくの なかで にほんごが いちばん すきです"
+      ],
+      "explanation_vi": "Phạm vi の なかで + が いちばん.",
+      "tip_vi": "Cấu trúc: N の中で N が いちばん A です"
+    },
+    {
+      "id": "ja-n5-ichiban-6",
+      "topic_id": "ja-n5-ichiban",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): いちばん くだものの なかで なにが すきですか",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "くだもののなかでなにがいちばんすきですか",
+        "くだもののなかでなにがいちばんすきですか。"
+      ],
+      "explanation_vi": "いちばん đặt ngay trước tính từ.",
+      "tip_vi": "Cấu trúc: N の中で N が いちばん A です"
+    },
+    {
+      "id": "ja-n5-ne-yo-1",
+      "topic_id": "ja-n5-ne-yo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: きょうは あついです___。（Hôm nay nóng nhỉ.）",
+      "level": 1,
+      "choices": [
+        "よ",
+        "か",
+        "ね"
+      ],
+      "tokens": [],
+      "answers": [
+        "ね"
+      ],
+      "explanation_vi": "Tìm sự đồng tình: ね.",
+      "tip_vi": "Cấu trúc: Câu + ね / よ"
+    },
+    {
+      "id": "ja-n5-ne-yo-2",
+      "topic_id": "ja-n5-ne-yo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あしたは しけんです___。（Ngày mai thi đấy nhé.）",
+      "level": 1,
+      "choices": [
+        "よ",
+        "ね",
+        "か"
+      ],
+      "tokens": [],
+      "answers": [
+        "よ"
+      ],
+      "explanation_vi": "Báo thông tin mới: よ.",
+      "tip_vi": "Cấu trúc: Câu + ね / よ"
+    },
+    {
+      "id": "ja-n5-ne-yo-3",
+      "topic_id": "ja-n5-ne-yo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: このでんしゃは とうきょうへ いきます___。（Tàu này đi Tokyo đấy.）",
+      "level": 1,
+      "choices": [
+        "ね",
+        "よ",
+        "か"
+      ],
+      "tokens": [],
+      "answers": [
+        "よ"
+      ],
+      "explanation_vi": "Thông báo.",
+      "tip_vi": "Cấu trúc: Câu + ね / よ"
+    },
+    {
+      "id": "ja-n5-ne-yo-4",
+      "topic_id": "ja-n5-ne-yo",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: いい てんきです___。（Thời tiết đẹp nhỉ.）",
+      "level": 1,
+      "choices": [
+        "よ",
+        "を",
+        "ね"
+      ],
+      "tokens": [],
+      "answers": [
+        "ね"
+      ],
+      "explanation_vi": "Chia sẻ cảm nhận chung: ね.",
+      "tip_vi": "Cấu trúc: Câu + ね / よ"
+    },
+    {
+      "id": "ja-n5-ne-yo-5",
+      "topic_id": "ja-n5-ne-yo",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Món này ngon nhỉ.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "これは",
+        "とても",
+        "おいしいですね"
+      ],
+      "answers": [
+        "これは とても おいしいですね"
+      ],
+      "explanation_vi": "ね cuối câu.",
+      "tip_vi": "Cấu trúc: Câu + ね / よ"
+    },
+    {
+      "id": "ja-n5-ne-yo-6",
+      "topic_id": "ja-n5-ne-yo",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): いま あついですか ね",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "いまあついですね",
+        "いまあついですね。"
+      ],
+      "explanation_vi": "ね đặt cuối câu, không kèm か.",
+      "tip_vi": "Cấu trúc: Câu + ね / よ"
+    },
+    {
+      "id": "ja-n5-mou-mada-1",
+      "topic_id": "ja-n5-mou-mada",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: もう ひるごはんを ___か。（Bạn ăn trưa chưa?）",
+      "level": 1,
+      "choices": [
+        "たべました",
+        "たべます",
+        "たべて"
+      ],
+      "tokens": [],
+      "answers": [
+        "たべました"
+      ],
+      "explanation_vi": "もう + quá khứ để hỏi \"đã … chưa\".",
+      "tip_vi": "Cấu trúc: もう V-ました / まだ V-て いません"
+    },
+    {
+      "id": "ja-n5-mou-mada-2",
+      "topic_id": "ja-n5-mou-mada",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: いいえ、___ たべていません。（Chưa, tôi chưa ăn.）",
+      "level": 1,
+      "choices": [
+        "もう",
+        "まだ",
+        "もっと"
+      ],
+      "tokens": [],
+      "answers": [
+        "まだ"
+      ],
+      "explanation_vi": "まだ + ていません = chưa.",
+      "tip_vi": "Cấu trúc: もう V-ました / まだ V-て いません"
+    },
+    {
+      "id": "ja-n5-mou-mada-3",
+      "topic_id": "ja-n5-mou-mada",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: しゅくだいは もう ___。（Bài tập thì xong rồi.）",
+      "level": 1,
+      "choices": [
+        "おわります",
+        "おわっていません",
+        "おわりました"
+      ],
+      "tokens": [],
+      "answers": [
+        "おわりました"
+      ],
+      "explanation_vi": "もう + ました = đã xong.",
+      "tip_vi": "Cấu trúc: もう V-ました / まだ V-て いません"
+    },
+    {
+      "id": "ja-n5-mou-mada-4",
+      "topic_id": "ja-n5-mou-mada",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: しゅくだいは まだ ___。（Bài tập thì chưa xong.）",
+      "level": 1,
+      "choices": [
+        "おわっていません",
+        "おわりました",
+        "おわりません"
+      ],
+      "tokens": [],
+      "answers": [
+        "おわっていません"
+      ],
+      "explanation_vi": "まだ + ていません.",
+      "tip_vi": "Cấu trúc: もう V-ました / まだ V-て いません"
+    },
+    {
+      "id": "ja-n5-mou-mada-5",
+      "topic_id": "ja-n5-mou-mada",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi đã làm xong bài tập.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "しゅくだいは",
+        "もう",
+        "おわりました"
+      ],
+      "answers": [
+        "しゅくだいは もう おわりました"
+      ],
+      "explanation_vi": "もう + V-ました.",
+      "tip_vi": "Cấu trúc: もう V-ました / まだ V-て いません"
+    },
+    {
+      "id": "ja-n5-mou-mada-6",
+      "topic_id": "ja-n5-mou-mada",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): まだ たべません",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "まだたべていません",
+        "まだたべていません。"
+      ],
+      "explanation_vi": "Chưa làm dùng まだ + ていません.",
+      "tip_vi": "Cấu trúc: もう V-ました / まだ V-て いません"
+    },
+    {
+      "id": "ja-n5-hoshii-1",
+      "topic_id": "ja-n5-hoshii",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: あたらしい くるま___ ほしいです。（Tôi muốn có xe mới.）",
+      "level": 1,
+      "choices": [
+        "を",
+        "が",
+        "に"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "ほしい đi với が.",
+      "tip_vi": "Cấu trúc: N が ほしい です"
+    },
+    {
+      "id": "ja-n5-hoshii-2",
+      "topic_id": "ja-n5-hoshii",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: いま なにも ___。（Bây giờ tôi không muốn gì cả.）",
+      "level": 1,
+      "choices": [
+        "ほしいじゃありません",
+        "ほしません",
+        "ほしくないです"
+      ],
+      "tokens": [],
+      "answers": [
+        "ほしくないです"
+      ],
+      "explanation_vi": "い-adj phủ định: くないです.",
+      "tip_vi": "Cấu trúc: N が ほしい です"
+    },
+    {
+      "id": "ja-n5-hoshii-3",
+      "topic_id": "ja-n5-hoshii",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: おかね___ ほしいです。（Tôi muốn có tiền.）",
+      "level": 1,
+      "choices": [
+        "が",
+        "を",
+        "で"
+      ],
+      "tokens": [],
+      "answers": [
+        "が"
+      ],
+      "explanation_vi": "が + ほしい.",
+      "tip_vi": "Cấu trúc: N が ほしい です"
+    },
+    {
+      "id": "ja-n5-hoshii-4",
+      "topic_id": "ja-n5-hoshii",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: なにが ___ですか。（Bạn muốn gì?）",
+      "level": 1,
+      "choices": [
+        "ほしく",
+        "ほしい",
+        "ほしか"
+      ],
+      "tokens": [],
+      "answers": [
+        "ほしい"
+      ],
+      "explanation_vi": "ほしい + です.",
+      "tip_vi": "Cấu trúc: N が ほしい です"
+    },
+    {
+      "id": "ja-n5-hoshii-5",
+      "topic_id": "ja-n5-hoshii",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi muốn có máy tính.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "パソコンが",
+        "ほしいです"
+      ],
+      "answers": [
+        "わたしは パソコンが ほしいです"
+      ],
+      "explanation_vi": "N が ほしい.",
+      "tip_vi": "Cấu trúc: N が ほしい です"
+    },
+    {
+      "id": "ja-n5-hoshii-6",
+      "topic_id": "ja-n5-hoshii",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): くるまを ほしいです",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "くるまがほしいです",
+        "くるまがほしいです。"
+      ],
+      "explanation_vi": "ほしい đi với が.",
+      "tip_vi": "Cấu trúc: N が ほしい です"
+    },
+    {
+      "id": "ja-n5-goro-gurai-1",
+      "topic_id": "ja-n5-goro-gurai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: しちじ___ おきます。（Tôi dậy khoảng 7 giờ.）",
+      "level": 1,
+      "choices": [
+        "ぐらい",
+        "ずつ",
+        "ごろ"
+      ],
+      "tokens": [],
+      "answers": [
+        "ごろ"
+      ],
+      "explanation_vi": "Thời điểm → ごろ.",
+      "tip_vi": "Cấu trúc: 時間 + ごろ / 数量 + ぐらい"
+    },
+    {
+      "id": "ja-n5-goro-gurai-2",
+      "topic_id": "ja-n5-goro-gurai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: がっこうまで さんじゅっぷん___ かかります。（Mất khoảng 30 phút.）",
+      "level": 1,
+      "choices": [
+        "ぐらい",
+        "ごろ",
+        "ずつ"
+      ],
+      "tokens": [],
+      "answers": [
+        "ぐらい"
+      ],
+      "explanation_vi": "Khoảng thời gian → ぐらい.",
+      "tip_vi": "Cấu trúc: 時間 + ごろ / 数量 + ぐらい"
+    },
+    {
+      "id": "ja-n5-goro-gurai-3",
+      "topic_id": "ja-n5-goro-gurai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ひゃくにん___ きました。（Khoảng 100 người đến.）",
+      "level": 1,
+      "choices": [
+        "ごろ",
+        "ぐらい",
+        "まで"
+      ],
+      "tokens": [],
+      "answers": [
+        "ぐらい"
+      ],
+      "explanation_vi": "Số lượng → ぐらい.",
+      "tip_vi": "Cấu trúc: 時間 + ごろ / 数量 + ぐらい"
+    },
+    {
+      "id": "ja-n5-goro-gurai-4",
+      "topic_id": "ja-n5-goro-gurai",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: さんじ___ あいましょう。（Gặp nhau khoảng 3 giờ.）",
+      "level": 1,
+      "choices": [
+        "ぐらい",
+        "くらい",
+        "ごろ"
+      ],
+      "tokens": [],
+      "answers": [
+        "ごろ"
+      ],
+      "explanation_vi": "Thời điểm → ごろ.",
+      "tip_vi": "Cấu trúc: 時間 + ごろ / 数量 + ぐらい"
+    },
+    {
+      "id": "ja-n5-goro-gurai-5",
+      "topic_id": "ja-n5-goro-gurai",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi ngủ khoảng 11 giờ.",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "わたしは",
+        "じゅういちじごろ",
+        "ねます"
+      ],
+      "answers": [
+        "わたしは じゅういちじごろ ねます"
+      ],
+      "explanation_vi": "Giờ + ごろ.",
+      "tip_vi": "Cấu trúc: 時間 + ごろ / 数量 + ぐらい"
+    },
+    {
+      "id": "ja-n5-goro-gurai-6",
+      "topic_id": "ja-n5-goro-gurai",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): さんじぐらい あいましょう",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "さんじごろあいましょう",
+        "さんじごろあいましょう。"
+      ],
+      "explanation_vi": "Thời điểm gặp dùng ごろ.",
+      "tip_vi": "Cấu trúc: 時間 + ごろ / 数量 + ぐらい"
+    },
+    {
+      "id": "ja-n5-doushite-1",
+      "topic_id": "ja-n5-doushite",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ___ がっこうを やすみましたか。（Tại sao bạn nghỉ học?）",
+      "level": 1,
+      "choices": [
+        "どうして",
+        "どこ",
+        "だれ"
+      ],
+      "tokens": [],
+      "answers": [
+        "どうして"
+      ],
+      "explanation_vi": "Hỏi lý do: どうして.",
+      "tip_vi": "Cấu trúc: どうして/なぜ + câu + か → Vì…から"
+    },
+    {
+      "id": "ja-n5-doushite-2",
+      "topic_id": "ja-n5-doushite",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ねつが ありました___。（Vì tôi bị sốt.）",
+      "level": 1,
+      "choices": [
+        "ので",
+        "から",
+        "が"
+      ],
+      "tokens": [],
+      "answers": [
+        "から"
+      ],
+      "explanation_vi": "Trả lời lý do kết thúc bằng から.",
+      "tip_vi": "Cấu trúc: どうして/なぜ + câu + か → Vì…から"
+    },
+    {
+      "id": "ja-n5-doushite-3",
+      "topic_id": "ja-n5-doushite",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: ___ にほんごを べんきょうしますか。（Tại sao bạn học tiếng Nhật?）",
+      "level": 1,
+      "choices": [
+        "どれ",
+        "いつ",
+        "なぜ"
+      ],
+      "tokens": [],
+      "answers": [
+        "なぜ"
+      ],
+      "explanation_vi": "なぜ cũng hỏi lý do.",
+      "tip_vi": "Cấu trúc: どうして/なぜ + câu + か → Vì…から"
+    },
+    {
+      "id": "ja-n5-doushite-4",
+      "topic_id": "ja-n5-doushite",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: しごとが ありますから、___。（Vì có việc nên không đi được.）",
+      "level": 1,
+      "choices": [
+        "いけません",
+        "いきました",
+        "いきます"
+      ],
+      "tokens": [],
+      "answers": [
+        "いけません"
+      ],
+      "explanation_vi": "Vế sau là hệ quả.",
+      "tip_vi": "Cấu trúc: どうして/なぜ + câu + か → Vì…から"
+    },
+    {
+      "id": "ja-n5-doushite-5",
+      "topic_id": "ja-n5-doushite",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tại sao bạn học tiếng Nhật?",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "どうして",
+        "にほんごを",
+        "べんきょうしますか"
+      ],
+      "answers": [
+        "どうして にほんごを べんきょうしますか"
+      ],
+      "explanation_vi": "どうして + câu + か.",
+      "tip_vi": "Cấu trúc: どうして/なぜ + câu + か → Vì…から"
+    },
+    {
+      "id": "ja-n5-doushite-6",
+      "topic_id": "ja-n5-doushite",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): どうして がっこうを やすみましたですか",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "どうしてがっこうをやすみましたか",
+        "どうしてがっこうをやすみましたか。"
+      ],
+      "explanation_vi": "ました + か, không thêm です.",
+      "tip_vi": "Cấu trúc: どうして/なぜ + câu + か → Vì…から"
+    },
+    {
+      "id": "ja-n5-mashouka-1",
+      "topic_id": "ja-n5-mashouka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: にもつを もち___。（Tôi xách hành lý giúp nhé?）",
+      "level": 1,
+      "choices": [
+        "ましょう",
+        "ましょうか",
+        "ませんか"
+      ],
+      "tokens": [],
+      "answers": [
+        "ましょうか"
+      ],
+      "explanation_vi": "Đề nghị giúp: ましょうか.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょうか"
+    },
+    {
+      "id": "ja-n5-mashouka-2",
+      "topic_id": "ja-n5-mashouka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: まどを あけ___。（Tôi mở cửa sổ nhé?）",
+      "level": 1,
+      "choices": [
+        "ませんか",
+        "ました",
+        "ましょうか"
+      ],
+      "tokens": [],
+      "answers": [
+        "ましょうか"
+      ],
+      "explanation_vi": "Đề nghị làm giúp.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょうか"
+    },
+    {
+      "id": "ja-n5-mashouka-3",
+      "topic_id": "ja-n5-mashouka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: A: おもいですね。B: ___。（Nặng nhỉ. – Để tôi xách giúp nhé?）",
+      "level": 1,
+      "choices": [
+        "もちましょうか",
+        "もちましょう",
+        "もちませんか"
+      ],
+      "tokens": [],
+      "answers": [
+        "もちましょうか"
+      ],
+      "explanation_vi": "Đề nghị giúp người khác: ましょうか.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょうか"
+    },
+    {
+      "id": "ja-n5-mashouka-4",
+      "topic_id": "ja-n5-mashouka",
+      "kind": "choose",
+      "prompt": "Chọn đáp án đúng: A: コピーしましょうか。B: ええ、___。",
+      "level": 1,
+      "choices": [
+        "どうも ありません",
+        "おねがいします",
+        "だめでした"
+      ],
+      "tokens": [],
+      "answers": [
+        "おねがいします"
+      ],
+      "explanation_vi": "Đồng ý để người khác giúp: おねがいします.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょうか"
+    },
+    {
+      "id": "ja-n5-mashouka-5",
+      "topic_id": "ja-n5-mashouka",
+      "kind": "build",
+      "prompt": "Xếp các mảnh thành câu đúng: Tôi mở cửa nhé?",
+      "level": 1,
+      "choices": [],
+      "tokens": [
+        "ドアを",
+        "あけ",
+        "ましょうか"
+      ],
+      "answers": [
+        "ドアを あけ ましょうか"
+      ],
+      "explanation_vi": "Gốc ます + ましょうか.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょうか"
+    },
+    {
+      "id": "ja-n5-mashouka-6",
+      "topic_id": "ja-n5-mashouka",
+      "kind": "fix",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): にもつを もちましょうですか",
+      "level": 1,
+      "choices": [],
+      "tokens": [],
+      "answers": [
+        "にもつをもちましょうか",
+        "にもつをもちましょうか。"
+      ],
+      "explanation_vi": "Đề nghị giúp kết thúc bằng ましょうか.",
+      "tip_vi": "Cấu trúc: V-ます(bỏ ます) + ましょうか"
+    }
+  ]
+}

@@ -19,6 +19,7 @@ use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
     content::{self, Exam, Library},
+    method,
     reports::{self, Prof, hsk_level, skill_vi, today, unix_at, utc_at},
 };
 
@@ -140,7 +141,8 @@ pub(crate) fn main_skills(exam: Exam, target: f64) -> &'static [&'static str] {
                 (false, false) => &["listening", "reading"],
             }
         }
-        // JLPT has no Speaking/Writing paper; kana/kanji/word quotas join in J1.
+        // JLPT has no Speaking/Writing paper; words + kanji are a main skill at N5–N4.
+        Exam::Jlpt if target >= 3.5 => &["listening", "reading", "vocabulary"],
         Exam::Jlpt => &["listening", "reading"],
     }
 }
@@ -185,6 +187,8 @@ pub(crate) fn compute_weights(
     status: &[reports::SkillStatus],
     adjust: &BTreeMap<String, f64>,
 ) -> BTreeMap<String, f64> {
+    // HSK/JLPT start from the minutes of each paper part (method.rs); English stays flat.
+    let base = method::base_weights(exam, exam_level(exam, target));
     main_skills(exam, target)
         .iter()
         .map(|skill| {
@@ -194,6 +198,7 @@ pub(crate) fn compute_weights(
                 Some(g) => 1.0 + 1.5 * g.min(2.0),
                 None => 1.0,
             };
+            w *= base.iter().find(|b| b.0 == *skill).map_or(1.0, |b| b.1);
             if s.and_then(|s| s.accuracy).is_some_and(|a| a < 0.6) {
                 w += 0.3;
             }
@@ -240,6 +245,10 @@ fn activity_vi(activity: &str) -> &'static str {
         "error_review" => "Ôn sổ lỗi sai",
         "new_words" => "Học từ mới",
         "tones" => "Luyện thanh điệu",
+        "kana" => "Luyện kana và âm đặc biệt",
+        "dictation" => "Chép chính tả + shadowing câu nghe sai",
+        "revision" => "Viết lại bản đã sửa",
+        "handwriting" => "Luyện viết tay chữ Hán",
         _ => "Buổi học",
     }
 }
@@ -259,12 +268,29 @@ fn action(exam: Exam, skill: &str, activity: &str, section: Option<&str>, extra:
             json!({"page":"tests","params":{"exam":e,"skill":"general","mode":"diagnostic"}})
         }
         "writing_task" | "speaking_task" => {
-            json!({"page":skill,"params":{"exam":e,"section":section,
-            "diagnostic":extra["diagnostic"].as_bool().unwrap_or(false),"timed":extra["timed"].as_bool().unwrap_or(false)}})
+            let mut a = json!({"page":skill,"params":{"exam":e,"section":section,
+            "diagnostic":extra["diagnostic"].as_bool().unwrap_or(false),"timed":extra["timed"].as_bool().unwrap_or(false)}});
+            if extra["fluency"].as_bool() == Some(true) {
+                a["params"]["fluency"] = json!(true);
+                a["params"]["rounds_sec"] = json!([120, 90, 60]);
+            }
+            a
         }
+        "revision" => json!({"page":"writing","params":{"exam":e,"revision":true}}),
+        "dictation" => {
+            json!({"page":"errors","params":{"exam":e,"skill":"listening","dictation":true}})
+        }
+        "handwriting" => json!({"page":"courses","params":{"mode":"learn",
+            "course_id":crate::courses::HANDWRITING_COURSE,"new_chars":extra["new_chars"]}}),
+        "kana" => json!({"page":"kana","params":{"gate":extra["gate"].as_bool().unwrap_or(false)}}),
         "flashcards" => json!({"page":"courses","params":{}}),
         "new_words" => {
-            json!({"page":"courses","params":{"mode":"learn","new_words":extra["new_words"]}})
+            let mut a =
+                json!({"page":"courses","params":{"mode":"learn","new_words":extra["new_words"]}});
+            if !extra["new_kanji"].is_null() {
+                a["params"]["new_kanji"] = extra["new_kanji"].clone();
+            }
+            a
         }
         "tones" => json!({"page":"courses","params":{"mode":"tones"}}),
         "grammar" => json!({"page":"grammar","params":{}}),
@@ -287,8 +313,19 @@ pub(crate) struct Plan {
     pub sections: HashMap<String, String>,
     /// Optional practice outside the score: TOEIC Speaking/Writing, HSKK speaking (HSK ≥ 3).
     pub sw: bool,
-    /// HSK only: new words a day until the target level's word list is covered.
+    /// New words a day until the target's word list is covered, capped by review load.
     pub new_per_day: u32,
+    /// HSK/JLPT: days from `start` given to the script gate (tones/kana); 0 once passed.
+    pub script_days: u32,
+    pub gate_passed: bool,
+    /// HSK2–3 with handwriting on: new handwritten characters a day.
+    pub write_per_day: u32,
+    /// JLPT: new kanji a day (attached to new words in courses).
+    pub kanji_per_day: u32,
+    /// HSK: a full paper of the target level can be assembled from the library.
+    pub mock_ok: bool,
+    /// JLPT: Japanese grammar game content exists.
+    pub grammar_ok: bool,
 }
 
 /// Share of an average Listening/Reading weight given to each of Speaking and Writing in a TOEIC S&W plan.
@@ -366,9 +403,10 @@ fn make(
         {
             format!("{} · {} · {}", skill_vi(skill), activity_vi(activity), name)
         }
-        _ => match extra["new_words"].as_u64() {
-            Some(n) => format!("{} · {} ({n} từ)", skill_vi(skill), activity_vi(activity)),
-            None => format!("{} · {}", skill_vi(skill), activity_vi(activity)),
+        _ => match (extra["new_words"].as_u64(), extra["new_chars"].as_u64()) {
+            (Some(n), _) => format!("{} · {} ({n} từ)", skill_vi(skill), activity_vi(activity)),
+            (None, Some(n)) => format!("{} · {} ({n} chữ)", skill_vi(skill), activity_vi(activity)),
+            _ => format!("{} · {}", skill_vi(skill), activity_vi(activity)),
         },
     };
     let mut payload = json!({"action":action(plan.exam, skill, activity, section, &extra),"phase":phase.key(),"section":section});
@@ -389,24 +427,100 @@ fn make(
     }
 }
 
+/// HSK level 1..9, JLPT N 1..5 (5 = N5); 0 for English.
+pub(crate) fn exam_level(exam: Exam, target: f64) -> u8 {
+    match exam {
+        Exam::Hsk => hsk_level(target),
+        Exam::Jlpt => target.round().clamp(1.0, 5.0) as u8,
+        Exam::Toeic | Exam::Ielts => 0,
+    }
+}
+
+/// `n` of the days, spread over the week; `shift` moves the spread for a second drill.
+fn spread(days: &[NaiveDate], n: usize, shift: usize) -> Vec<NaiveDate> {
+    let len = days.len();
+    let n = n.min(len);
+    (0..n)
+        .map(|i| days[(i * len / n.max(1) + shift) % len.max(1)])
+        .collect()
+}
+
+/// Section for a practice session: the paper's forms of the level (HSK writing/speaking, JLPT
+/// reading turns), else the weakest section, else the first of the skill.
+fn pick_section(plan: &Plan, level: u8, skill: &str, n: usize, production: bool) -> Option<String> {
+    if skill == "vocabulary" {
+        return None;
+    }
+    let level_sections: &[&str] = match plan.exam {
+        Exam::Hsk => hsk_sections(level, skill),
+        Exam::Jlpt if skill == "reading" => {
+            method::jlpt_sections(level, method::jlpt_language_turn(level, n))
+        }
+        _ => &[],
+    };
+    if !level_sections.is_empty() {
+        plan.sections
+            .get(skill)
+            .filter(|s| !production && level_sections.contains(&s.as_str()))
+            .cloned()
+            .or_else(|| Some(level_sections[n % level_sections.len()].to_string()))
+    } else if production {
+        let list = sections(plan.exam, skill);
+        list.get(n % list.len().max(1)).map(|s| s.to_string())
+    } else {
+        plan.sections
+            .get(skill)
+            .cloned()
+            .or_else(|| sections(plan.exam, skill).first().map(|s| s.to_string()))
+    }
+}
+
 /// Sessions for every available day from `from` on. Priority: 3 test, 2 main skill, 1 support.
 pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<usize>) -> Vec<Gen> {
     let skills = main_skills(plan.exam, plan.target);
     let hsk = plan.exam == Exam::Hsk;
-    // HSK and JLPT have no scheduled diagnostic or mock yet (verified paper blueprints first).
-    let no_mock = matches!(plan.exam, Exam::Hsk | Exam::Jlpt);
-    let level = hsk_level(plan.target);
-    // New HSK words ride on the vocabulary main session up to HSK3, on the daily word block above.
+    let english = matches!(plan.exam, Exam::Toeic | Exam::Ielts);
+    // HSK and JLPT mocks need a full paper of the target level in the library.
+    let no_mock = match plan.exam {
+        Exam::Hsk => !plan.mock_ok,
+        Exam::Jlpt => !plan.mock_ok,
+        Exam::Toeic | Exam::Ielts => false,
+    };
+    let level = exam_level(plan.exam, plan.target);
+    let mix = method::day_mix(plan.exam, level);
+    let gate = method::gate(plan.exam).filter(|_| plan.script_days > 0);
+    let gate_end = plan.start + Duration::days(i64::from(plan.script_days));
+    let in_gate = |d: NaiveDate| gate.is_some() && d < gate_end;
+    let script_week = method::script_per_week(plan.exam, level, plan.gate_passed);
+    // New words ride on the vocabulary main session where words are a main skill (HSK1–3,
+    // JLPT N5–N4), on the daily word block otherwise.
     let vocab_main = skills.contains(&"vocabulary");
+    // Daily quotas pile up over rest days so the next study day catches up.
     let mut last_new: Option<NaiveDate> = None;
-    let mut new_words = |d: NaiveDate| -> Option<u32> {
-        if plan.new_per_day == 0 {
+    let mut new_words = |d: NaiveDate, gate_day: bool| -> Option<Value> {
+        if plan.new_per_day == 0 && plan.kanji_per_day == 0 {
             return None;
         }
         let since = last_new.unwrap_or(from.max(plan.start) - Duration::days(1));
         last_new = Some(d);
         let days = u32::try_from((d - since).num_days().max(1)).unwrap_or(1);
-        Some(plan.new_per_day.saturating_mul(days))
+        let per_day = if gate_day {
+            plan.new_per_day.min(method::GATE_NEW_WORDS)
+        } else {
+            plan.new_per_day
+        };
+        let mut extra = json!({"new_words": per_day.saturating_mul(days)});
+        if plan.kanji_per_day > 0 {
+            extra["new_kanji"] = json!(plan.kanji_per_day.saturating_mul(days));
+        }
+        Some(extra)
+    };
+    let mut last_chars: Option<NaiveDate> = None;
+    let mut new_chars = |d: NaiveDate| -> u32 {
+        let since = last_chars.unwrap_or(from.max(plan.start) - Duration::days(1));
+        last_chars = Some(d);
+        let days = u32::try_from((d - since).num_days().max(1)).unwrap_or(1);
+        plan.write_per_day.saturating_mul(days)
     };
     let mut wrr = Wrr(skills
         .iter()
@@ -427,7 +541,8 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
         wrr.0.push(("speaking", w, 0.0));
     }
     let mut counters: HashMap<&'static str, usize> = HashMap::new();
-    let mut study_n = 0usize;
+    let (mut study_n, mut gate_n, mut follow_n) = (0usize, 0usize, 0usize);
+    let mut revision_due: Option<NaiveDate> = None;
     let weeks = plan.phases.len();
     let last = plan.exam_date - Duration::days(1);
     let skill_weeks: Vec<usize> = (0..weeks)
@@ -441,10 +556,8 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
     let mut diag_days: Vec<NaiveDate> = Vec::new();
     if !plan.diagnostic_done && weeks >= 2 {
         let needs: &[u32] = match plan.exam {
-            Exam::Toeic => &[30],
+            Exam::Toeic | Exam::Hsk | Exam::Jlpt => &[30],
             Exam::Ielts => &[30, 40, 15],
-            // HSK diagnostics and mocks need the verified paper blueprint (Đợt 4).
-            Exam::Hsk | Exam::Jlpt => &[],
         };
         let mut candidates = days(plan.start, last).filter(|d| plan.cap(*d) > 0);
         for need in needs {
@@ -467,11 +580,32 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
             study
                 .iter()
                 .copied()
-                .filter(|d| (plan.exam_date - *d).num_days() >= 3 && !diag_days.contains(d))
+                // No mock while the script gate is still open: beginners first learn the sounds.
+                .filter(|d| {
+                    (plan.exam_date - *d).num_days() >= 3 && !diag_days.contains(d) && !in_gate(*d)
+                })
                 .max_by_key(|d| (plan.cap(*d), Reverse(*d)))
         } else {
             None
         };
+        // Weekly drills go to ordinary study days, spread over the week.
+        let regular: Vec<NaiveDate> = study
+            .iter()
+            .copied()
+            .filter(|d| {
+                !in_gate(*d)
+                    && !diag_days.contains(d)
+                    && Some(*d) != mock_day
+                    && (plan.exam_date - *d).num_days() > 2
+            })
+            .collect();
+        let script_on = spread(&regular, script_week, 0);
+        let dictation_on = if english && matches!(phase, Phase::Foundation | Phase::Skills) {
+            spread(&regular, method::dictation_per_week(regular.len()), 1)
+        } else {
+            vec![]
+        };
+        let mut fluency_week = false;
         for d in study {
             if d < from {
                 continue;
@@ -521,11 +655,11 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                     Exam::Toeic => 120,
                     Exam::Ielts => 100,
                     Exam::Hsk => {
-                        let paper = crate::zh::blueprint::paper(plan.target as u8);
-                        paper.listening_min + paper.reading_min
+                        let paper = crate::zh::blueprint::paper(level);
+                        paper.listening_min + paper.reading_min + paper.writing_min
                     }
                     // 言語知識・読解 + 聴解 blocks of the level (JAPANESE_PLAN.md §2.6).
-                    Exam::Jlpt => match plan.target as u8 {
+                    Exam::Jlpt => match level {
                         5 => 90,
                         4 => 115,
                         3 => 140,
@@ -555,6 +689,54 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                 continue;
             }
             study_n += 1;
+            // Script gate (tones/kana) days: the drill every day, long every other day, then
+            // words and slow listening (CHINESE_PLAN.md §10.2, JAPANESE_PLAN.md §10.2).
+            if let Some(g) = gate.filter(|_| in_gate(d)) {
+                gate_n += 1;
+                let drill = if cap < 30 {
+                    round5(f64::from(cap) / 2.0).max(5)
+                } else if gate_n % 2 == 1 {
+                    round5(f64::from(cap) * g.drill_share)
+                } else {
+                    10
+                };
+                let words = if cap < 30 {
+                    cap.saturating_sub(drill)
+                } else {
+                    round5(f64::from(cap) * g.word_share)
+                };
+                let mut listen = cap.saturating_sub(drill + words);
+                let words = if listen < 10 {
+                    std::mem::take(&mut listen) + words
+                } else {
+                    words
+                };
+                add(
+                    "vocabulary",
+                    g.activity,
+                    drill,
+                    2,
+                    None,
+                    json!({"gate":true}),
+                );
+                match new_words(d, true) {
+                    Some(extra) => add("vocabulary", "new_words", words, 1, None, extra),
+                    None => add("vocabulary", "flashcards", words, 1, None, json!({})),
+                }
+                if listen > 0 {
+                    let n = *counters.entry("listening").or_default();
+                    let section = pick_section(plan, level, "listening", n, false);
+                    add(
+                        "listening",
+                        "adaptive",
+                        listen,
+                        2,
+                        section.as_deref(),
+                        json!({"timed":false}),
+                    );
+                }
+                continue;
+            }
             if cap < 30 && study_n.is_multiple_of(3) {
                 add("vocabulary", "flashcards", cap, 1, None, json!({}));
                 continue;
@@ -562,10 +744,10 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
             let (vocab, mut main_m, mut follow_m) = if cap < 30 {
                 (0, cap, 0)
             } else {
-                let vocab = round5(f64::from(cap) * 0.2).clamp(10, 30);
+                let vocab = round5(f64::from(cap) * mix.vocab).clamp(mix.vocab_min, mix.vocab_max);
                 let rest = cap - vocab;
                 let (m, f) = if rest >= 40 {
-                    let m = round5(f64::from(rest) * 0.65);
+                    let m = round5(f64::from(rest) * mix.main);
                     (m, rest - m)
                 } else {
                     (rest, 0)
@@ -585,8 +767,9 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
             // HSK1–3 writing is objective items, practised like listening and reading.
             let production = matches!(skill, "writing" | "speaking")
                 && !(hsk && skill == "writing" && level <= 3);
-            let level_sections = if hsk { hsk_sections(level, skill) } else { &[] };
-            let new_n = (skill == "vocabulary").then(|| new_words(d)).flatten();
+            let new_n = (skill == "vocabulary")
+                .then(|| new_words(d, false))
+                .flatten();
             let activity: &'static str = if skill == "vocabulary" {
                 if new_n.is_some() {
                     "new_words"
@@ -605,7 +788,6 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                     Phase::Skills if w >= skills_mid && n % 3 == 2 => "mixed",
                     Phase::Skills if n % 2 == 0 => "drill",
                     Phase::Skills => "adaptive",
-                    // HSK mocks need the verified paper blueprint (Đợt 4).
                     Phase::Timed if n % 2 == 0 && main_m >= 20 && !no_mock => "mock_mini",
                     Phase::Timed | Phase::Taper => "mixed",
                 }
@@ -614,54 +796,81 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                 follow_m += main_m - 20;
                 main_m = 20;
             }
-            let section: Option<String> = if skill == "vocabulary" {
-                None
-            } else if !level_sections.is_empty() {
-                plan.sections
-                    .get(skill)
-                    .filter(|s| !production && level_sections.contains(&s.as_str()))
-                    .cloned()
-                    .or_else(|| Some(level_sections[n % level_sections.len()].to_string()))
-            } else if production {
-                let list = sections(plan.exam, skill);
-                list.get(n % list.len().max(1)).map(|s| s.to_string())
-            } else {
-                plan.sections
-                    .get(skill)
-                    .cloned()
-                    .or_else(|| sections(plan.exam, skill).first().map(|s| s.to_string()))
-            };
+            let section = pick_section(plan, level, skill, n, production);
             let timed = production && matches!(phase, Phase::Timed | Phase::Taper);
+            // Short support drills take their minutes from the main session, then the follow-up.
+            let mut extras: Vec<(&'static str, &'static str, u32, Value)> = Vec::new();
+            let fit = |m: u32, main_m: &mut u32, follow_m: &mut u32| -> bool {
+                if *main_m >= m + 10 {
+                    *main_m -= m;
+                    true
+                } else if *follow_m >= m {
+                    *follow_m -= m;
+                    if *follow_m < 5 {
+                        *main_m += std::mem::take(follow_m);
+                    }
+                    true
+                } else {
+                    false
+                }
+            };
+            if revision_due.is_some_and(|due| d <= due) && fit(15, &mut main_m, &mut follow_m) {
+                extras.push(("writing", "revision", 15, json!({})));
+                revision_due = None;
+            } else if revision_due.is_some_and(|due| d > due) {
+                revision_due = None;
+            }
+            if let Some(g) = method::gate(plan.exam).filter(|_| script_on.contains(&d)) {
+                let m = method::script_minutes(plan.exam);
+                if fit(m, &mut main_m, &mut follow_m) {
+                    extras.push(("vocabulary", g.activity, m, json!({})));
+                }
+            }
+            if dictation_on.contains(&d) {
+                let m = if cap >= 60 { 15 } else { 10 };
+                if fit(m, &mut main_m, &mut follow_m) {
+                    extras.push(("listening", "dictation", m, json!({})));
+                }
+            }
+            if plan.write_per_day > 0 {
+                let m = if cap >= 45 { 10 } else { 5 };
+                if fit(m, &mut main_m, &mut follow_m) {
+                    extras.push((
+                        "writing",
+                        "handwriting",
+                        m,
+                        json!({"new_chars": new_chars(d)}),
+                    ));
+                }
+            }
             if vocab > 0 {
-                match (hsk && !vocab_main).then(|| new_words(d)).flatten() {
-                    Some(k) => add(
-                        "vocabulary",
-                        "new_words",
-                        vocab,
-                        1,
-                        None,
-                        json!({"new_words":k}),
-                    ),
+                match (!vocab_main).then(|| new_words(d, false)).flatten() {
+                    Some(extra) => add("vocabulary", "new_words", vocab, 1, None, extra),
                     None => add("vocabulary", "flashcards", vocab, 1, None, json!({})),
                 }
             }
-            let mut extra = json!({"timed":timed});
-            if let Some(k) = new_n {
-                extra["new_words"] = json!(k);
+            let mut extra = new_n.unwrap_or_else(|| json!({}));
+            extra["timed"] = json!(timed);
+            // IELTS: one speaking task a week is a 4/3/2 fluency round (120/90/60 s).
+            if plan.exam == Exam::Ielts && activity == "speaking_task" && !fluency_week {
+                fluency_week = true;
+                extra["fluency"] = json!(true);
             }
             add(skill, activity, main_m, 2, section.as_deref(), extra);
+            if plan.exam == Exam::Ielts && activity == "writing_task" {
+                revision_due = Some(d + Duration::days(2));
+            }
+            for (skill, activity, minutes, extra) in extras {
+                add(skill, activity, minutes, 1, None, extra);
+            }
             if follow_m > 0 {
-                // Grammar game, YouTube and extensive reading are English-only in v1; HSK
-                // foundation weeks drill tones instead (CHINESE_PLAN.md §1.4).
+                // Grammar game, YouTube and extensive reading are English-first; JLPT turns
+                // through grammar (when content exists), dictation, extensive and errors.
                 let follow = if plan.exam == Exam::Jlpt {
-                    "error_review"
+                    follow_n += 1;
+                    method::jlpt_follow(follow_n - 1, plan.grammar_ok)
                 } else if hsk {
-                    match phase {
-                        Phase::Diagnostic | Phase::Foundation if study_n.is_multiple_of(2) => {
-                            "tones"
-                        }
-                        _ => "error_review",
-                    }
+                    "error_review"
                 } else {
                     match phase {
                         Phase::Diagnostic | Phase::Foundation => {
@@ -681,9 +890,8 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                 };
                 let follow_skill = match follow {
                     "grammar" => "grammar",
-                    "youtube" => "listening",
+                    "youtube" | "dictation" => "listening",
                     "extensive" => "reading",
-                    "tones" => "vocabulary",
                     _ => skill,
                 };
                 add(follow_skill, follow, follow_m, 1, None, json!({}));
@@ -719,7 +927,11 @@ pub(crate) fn goals_for<'a>(
             "youtube" => (8, "youtube", "listening"),
             "extensive" => (9, "extensive", "reading"),
             "tones" => (10, "tones", "vocabulary"),
-            // The new-word goal counts words, not sessions (see refresh_goals).
+            "dictation" => (11, "dictation", "listening"),
+            "revision" => (12, "revision", "writing"),
+            "kana" => (13, "kana", "vocabulary"),
+            // New words, kanji and handwritten characters count items, not sessions (see
+            // refresh_goals).
             _ => continue,
         };
         *counts.entry((order, kind, skill.to_string())).or_default() += 1;
@@ -754,6 +966,9 @@ pub(crate) fn goals_for<'a>(
                 "errors" => json!({"kind":"errors","skill":"general","count":n * 5,"label_vi":format!("Ôn lại {} câu trong sổ lỗi sai", n * 5)}),
                 "youtube" => json!({"kind":"youtube","skill":"listening","count":n,"label_vi":format!("{n} ngày luyện nghe YouTube")}),
                 "tones" => json!({"kind":"tones","skill":"vocabulary","count":n,"label_vi":format!("{n} ngày luyện thanh điệu (≥ 10 câu/ngày)")}),
+                "dictation" => json!({"kind":"dictation","skill":"listening","count":n,"label_vi":format!("{n} ngày chép chính tả + shadowing câu nghe sai")}),
+                "revision" => json!({"kind":"revision","skill":"writing","count":n,"label_vi":format!("{n} bài Viết lại sau khi sửa")}),
+                "kana" => json!({"kind":"kana","skill":"vocabulary","count":n,"label_vi":format!("{n} ngày luyện kana (≥ 10 lượt/ngày)")}),
                 _ => json!({"kind":"extensive","skill":"reading","count":n,"label_vi":format!("{n} bài đọc/nghe mở rộng")}),
             }
         })
@@ -777,7 +992,10 @@ pub(crate) fn goals_for<'a>(
 }
 
 /// Words whose first review in the language falls in [?2, ?3): words learned in that range.
-const NEW_WORDS_SQL: &str = "SELECT COUNT(*) FROM (SELECT MIN(reviewed_at) f FROM course_reviews WHERE user_id=?1 AND lang=?4 GROUP BY word_id) WHERE f>=?2 AND f<?3";
+/// Kanji (`jak:`) and handwriting (`zhw:`) cards are counted on their own.
+const NEW_WORDS_SQL: &str = "SELECT COUNT(*) FROM (SELECT MIN(reviewed_at) f FROM course_reviews WHERE user_id=?1 AND lang=?4 AND word_id NOT LIKE 'jak:%' AND word_id NOT LIKE 'zhw:%' GROUP BY word_id) WHERE f>=?2 AND f<?3";
+/// Cards of one id prefix (?4, e.g. `jak:%`) first reviewed in [?2, ?3).
+const NEW_PREFIX_SQL: &str = "SELECT COUNT(*) FROM (SELECT MIN(reviewed_at) f FROM course_reviews WHERE user_id=?1 AND word_id LIKE ?4 GROUP BY word_id) WHERE f>=?2 AND f<?3";
 
 fn count(c: &Connection, sql: &str, p: impl rusqlite::Params) -> rusqlite::Result<i64> {
     c.prepare_cached(sql)?.query_row(p, |r| r.get(0))
@@ -861,6 +1079,23 @@ fn goal_progress(
         ),
         "minutes" => Ok(reports::day_seconds(c, u, from, to)?.values().sum::<i64>() / 60),
         "new_words" => count(c, NEW_WORDS_SQL, params![u, fx, tx, exam.lang()]),
+        "new_kanji" => count(c, NEW_PREFIX_SQL, params![u, fx, tx, "jak:%"]),
+        "new_chars" => count(c, NEW_PREFIX_SQL, params![u, fx, tx, "zhw:%"]),
+        "dictation" => count(
+            c,
+            "SELECT COUNT(DISTINCT date(created_at,'localtime')) FROM dictation_logs WHERE user_id=?1 AND created_at>=?2 AND created_at<?3 AND lang=?4",
+            params![u, fu, tu, exam.lang()],
+        ),
+        "revision" => count(
+            c,
+            "SELECT COUNT(*) FROM submissions WHERE user_id=?1 AND exam=?2 AND parent_id IS NOT NULL AND created_at>=?3 AND created_at<?4",
+            params![u, e, fu, tu],
+        ),
+        "kana" => count(
+            c,
+            "SELECT COUNT(*) FROM (SELECT date(created_at,'localtime') FROM ja_drill_log WHERE user_id=?1 AND kind='kana' AND created_at>=?2 AND created_at<?3 GROUP BY 1 HAVING COUNT(*)>=10)",
+            params![u, fu, tu],
+        ),
         "tones" => count(
             c,
             "SELECT COUNT(*) FROM (SELECT date(created_at,'localtime') FROM zh_tone_log WHERE user_id=?1 AND created_at>=?2 AND created_at<?3 GROUP BY 1 HAVING COUNT(*)>=10)",
@@ -897,6 +1132,30 @@ pub(crate) struct Availability {
     pub rest_dates: Vec<String>,
     #[serde(default)]
     pub include_speaking_writing: bool,
+    /// HSK2–3: handwriting practice; `None` keeps the default (on).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub handwriting: Option<bool>,
+}
+
+/// Handwriting is offered for HSK2–3 (the paper asks for written characters from HSK2) and on
+/// by default (CHINESE_PLAN.md §10.5).
+pub(crate) fn handwriting_level(exam: Exam, target: f64) -> bool {
+    exam == Exam::Hsk && (2..=3).contains(&hsk_level(target))
+}
+
+/// Handwriting option of the learner's HSK roadmap; on by default for HSK2–3.
+pub(crate) fn handwriting_on(c: &Connection, u: i64, level: u8) -> rusqlite::Result<bool> {
+    if !(2..=3).contains(&level) {
+        return Ok(false);
+    }
+    let stored: Option<Option<bool>> = c
+        .query_row(
+            "SELECT json_extract(availability_json,'$.handwriting') FROM roadmaps WHERE user_id=?1 AND exam='hsk'",
+            [u],
+            |r| r.get(0),
+        )
+        .optional()?;
+    Ok(stored.flatten().unwrap_or(true))
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default)]
@@ -1020,26 +1279,169 @@ fn weak_sections(c: &Connection, u: i64, exam: Exam) -> rusqlite::Result<HashMap
     Ok(out)
 }
 
-/// No diagnostic week when none can be scheduled: HSK diagnostics wait for the paper blueprint (Đợt 4).
-fn diagnostic_settled(p: &Prof) -> bool {
-    p.diagnostic_done || matches!(p.exam, Exam::Hsk | Exam::Jlpt)
+/// No diagnostic week when none can be scheduled. HSK: only with a full paper of the target
+/// level, and for a target ≥ 3 or a learner with ≥ 100 Chinese cards (diagnosing someone
+/// starting from zero tells nothing). JLPT likewise (N4 or
+/// above, or ≥ 100 Japanese cards).
+fn diagnostic_settled(c: &Connection, lib: &Library, u: i64, p: &Prof) -> rusqlite::Result<bool> {
+    if p.diagnostic_done {
+        return Ok(true);
+    }
+    Ok(match p.exam {
+        Exam::Toeic | Exam::Ielts => false,
+        Exam::Jlpt => {
+            let level = p.target.round().clamp(1.0, 5.0) as u8;
+            let cards: i64 = c.query_row(
+                "SELECT COUNT(*) FROM course_cards WHERE user_id=?1 AND lang='ja'",
+                [u],
+                |r| r.get(0),
+            )?;
+            !(crate::tests_api::jlpt_full_ready(lib, level) && (level <= 4 || cards >= 100))
+        }
+        Exam::Hsk => {
+            let level = hsk_level(p.target);
+            let cards: i64 = c.query_row(
+                "SELECT COUNT(*) FROM course_cards WHERE user_id=?1 AND lang='zh'",
+                [u],
+                |r| r.get(0),
+            )?;
+            !(crate::tests_api::hsk_full_ready(lib, level) && (level >= 3 || cards >= 100))
+        }
+    })
 }
 
-/// HSK words still missing up to the target level and the daily share until the exam.
+/// New-word quota of a roadmap (PLAN.md "Quy tắc chung"): words still missing to the target,
+/// what is needed a day to cover them before the exam, and what the daily card time can carry.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub(crate) struct Quota {
+    pub missing: i64,
+    pub needed: u32,
+    pub per_day: u32,
+    pub cap: u32,
+    pub ceiling: u32,
+    pub card_minutes: u32,
+    pub missing_kanji: i64,
+    pub kanji_per_day: u32,
+    pub missing_chars: i64,
+    pub write_per_day: u32,
+}
+
+/// Card minutes on an average study day: the word block, plus the vocabulary share of the
+/// main sessions where words are a main skill. Days under 30 minutes have cards every third day.
+fn card_minutes(exam: Exam, target: f64, days: &[u32; 7]) -> u32 {
+    let study: Vec<u32> = days.iter().copied().filter(|d| *d > 0).collect();
+    let avg = f64::from(study.iter().sum::<u32>()) / study.len().max(1) as f64;
+    if avg < 30.0 {
+        return round5(avg / 3.0).max(5);
+    }
+    let mix = method::day_mix(exam, exam_level(exam, target));
+    let vocab = round5(avg * mix.vocab).clamp(mix.vocab_min, mix.vocab_max);
+    let skills = main_skills(exam, target);
+    let main = if skills.contains(&"vocabulary") {
+        (avg - f64::from(vocab)) * mix.main / skills.len() as f64
+    } else {
+        0.0
+    };
+    vocab + main.round() as u32
+}
+
+/// Words of the recommended English courses without a card yet.
+fn course_missing(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    courses: &[&str],
+) -> rusqlite::Result<i64> {
+    let lessons: HashSet<&str> = lib
+        .course_lessons
+        .iter()
+        .filter(|l| courses.contains(&l.course_id.as_str()))
+        .map(|l| l.id.as_str())
+        .collect();
+    let have: HashSet<String> = c
+        .prepare_cached("SELECT word_id FROM course_cards WHERE user_id=?1 AND lang='en'")?
+        .query_map([u], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
+    Ok(lib
+        .course_words
+        .iter()
+        .filter(|w| lessons.contains(w.lesson_id.as_str()) && !have.contains(&w.id))
+        .count() as i64)
+}
+
+/// Handwriting characters up to the level (lists of HSK1–2 and HSK3) without a card yet.
+fn handwriting_missing(c: &Connection, lib: &Library, u: i64, level: u8) -> rusqlite::Result<i64> {
+    let have: HashSet<String> = c
+        .prepare_cached(
+            "SELECT word_id FROM course_cards WHERE user_id=?1 AND word_id LIKE 'zhw:%'",
+        )?
+        .query_map([u], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
+    Ok(lib
+        .zh_chars
+        .iter()
+        .filter(|ch| ch.hsk_write.is_some_and(|w| w <= level))
+        .map(|ch| format!("{}{}", crate::courses::HANDWRITING_PREFIX, ch.char))
+        .filter(|id| lib.course_word(id).is_some() && !have.contains(id))
+        .count() as i64)
+}
+
+#[allow(clippy::too_many_arguments)]
 fn vocab_quota(
     c: &Connection,
     lib: &Library,
     u: i64,
     exam: Exam,
     target: f64,
+    days: &[u32; 7],
+    handwriting: bool,
     from: NaiveDate,
     exam_date: NaiveDate,
-) -> rusqlite::Result<Option<(i64, u32)>> {
-    if exam != Exam::Hsk {
-        return Ok(None);
+) -> rusqlite::Result<Quota> {
+    let level = exam_level(exam, target);
+    let missing = match exam {
+        Exam::Hsk => reports::hsk_missing(&reports::hsk_words(c, lib, u)?, target),
+        Exam::Jlpt => reports::jlpt_missing(&reports::level_words(c, lib, u, "ja")?, level),
+        Exam::Toeic | Exam::Ielts => {
+            course_missing(c, lib, u, method::recommended_courses(exam, target))?
+        }
+    };
+    let needed = new_words_per_day(missing, from, exam_date);
+    let card_minutes = card_minutes(exam, target, days);
+    let cap = method::new_cap(card_minutes);
+    let ceiling = method::new_word_ceiling(exam);
+    let mut q = Quota {
+        missing,
+        needed,
+        per_day: needed.min(cap).min(ceiling),
+        cap,
+        ceiling,
+        card_minutes,
+        ..Quota::default()
+    };
+    if exam == Exam::Jlpt {
+        q.missing_kanji = reports::jlpt_missing(&reports::level_kanji(c, lib, u)?, level);
+        q.kanji_per_day =
+            new_words_per_day(q.missing_kanji, from, exam_date).min(method::KANJI_CEILING);
     }
-    let missing = reports::hsk_missing(&reports::hsk_words(c, lib, u)?, target);
-    Ok(Some((missing, new_words_per_day(missing, from, exam_date))))
+    if handwriting {
+        q.missing_chars = handwriting_missing(c, lib, u, level)?;
+        q.write_per_day =
+            new_words_per_day(q.missing_chars, from, exam_date).min(method::WRITE_CEILING);
+    }
+    Ok(q)
+}
+
+/// Script gate state: (gate days from the roadmap start, passed). Tones for HSK1–3, kana for
+/// JLPT N5–N4; other levels are assumed past it.
+fn gate_state(c: &Connection, u: i64, exam: Exam, level: u8) -> rusqlite::Result<(u32, bool)> {
+    let passed = match exam {
+        Exam::Hsk if level <= 3 => crate::zh::tones::gate_passed(c, u)?,
+        Exam::Jlpt if level >= 4 => crate::ja::kana_drill::gate_passed(c, u)?,
+        _ => return Ok((0, true)),
+    };
+    let days = method::gate(exam).map_or(0, |g| g.max_days);
+    Ok((if passed { 0 } else { days }, passed))
 }
 
 fn plan_of(
@@ -1050,8 +1452,20 @@ fn plan_of(
     p: &Prof,
     from: NaiveDate,
 ) -> Result<Plan, ApiError> {
-    let new_per_day =
-        vocab_quota(c, lib, u, rm.exam, rm.target, from, rm.exam_date)?.map_or(0, |q| q.1);
+    let level = exam_level(rm.exam, rm.target);
+    let handwriting = handwriting_level(rm.exam, rm.target) && rm.avail.handwriting != Some(false);
+    let q = vocab_quota(
+        c,
+        lib,
+        u,
+        rm.exam,
+        rm.target,
+        &rm.avail.days,
+        handwriting,
+        from,
+        rm.exam_date,
+    )?;
+    let (script_days, gate_passed) = gate_state(c, u, rm.exam, level)?;
     let mut st = c.prepare_cached(
         "SELECT phase FROM roadmap_weeks WHERE roadmap_id=?1 ORDER BY week_index",
     )?;
@@ -1071,10 +1485,20 @@ fn plan_of(
         rest: rm.rest.clone(),
         phases,
         weights: rm.weights.weights.clone(),
-        diagnostic_done: p.diagnostic_done,
+        diagnostic_done: diagnostic_settled(c, lib, u, p)?,
         sections: weak_sections(c, u, rm.exam)?,
         sw: rm.avail.include_speaking_writing && speaking_opt_in(rm.exam, rm.target),
-        new_per_day,
+        new_per_day: q.per_day,
+        script_days,
+        gate_passed,
+        write_per_day: q.write_per_day,
+        kanji_per_day: q.kanji_per_day,
+        mock_ok: match rm.exam {
+            Exam::Hsk => crate::tests_api::hsk_full_ready(lib, level),
+            Exam::Jlpt => crate::tests_api::jlpt_full_ready(lib, level),
+            Exam::Toeic | Exam::Ielts => false,
+        },
+        grammar_ok: lib.grammar_topics.iter().any(|t| t.lang == rm.exam.lang()),
     })
 }
 
@@ -1129,8 +1553,24 @@ fn refresh_goals(c: &Connection, plan: &Plan, rm_id: i64, from: NaiveDate) -> Re
             |r| r.get(0),
         )?;
         if new_words > 0 {
+            let exam_vi = if plan.exam == Exam::Hsk { " HSK" } else { "" };
             goals.push(json!({"kind":"new_words","skill":"vocabulary","count":new_words,"id":"new_words::vocabulary",
-                "label_vi":format!("Học {new_words} từ mới HSK")}));
+                "label_vi":format!("Học {new_words} từ mới{exam_vi}")}));
+        }
+        let (kanji, chars): (i64, i64) = c.query_row(
+            "SELECT COALESCE(SUM(json_extract(payload_json,'$.new_kanji')),0),COALESCE(SUM(json_extract(payload_json,'$.new_chars')),0) FROM roadmap_sessions WHERE week_id=?1 AND status NOT IN ('missed','skipped')",
+            [week],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )?;
+        if kanji > 0 {
+            goals.push(json!({"kind":"new_kanji","skill":"vocabulary","count":kanji,"id":"new_kanji::vocabulary",
+                "label_vi":format!("Học {kanji} kanji mới (đi kèm từ mới)")}));
+        }
+        if chars > 0 {
+            goals.push(
+                json!({"kind":"new_chars","skill":"writing","count":chars,"id":"new_chars::writing",
+                "label_vi":format!("Viết tay {chars} chữ Hán mới")}),
+            );
         }
         c.execute(
             "UPDATE roadmap_weeks SET goals_json=?1 WHERE id=?2",
@@ -1149,6 +1589,8 @@ pub(crate) struct CreateInput {
     pub start_time: Option<String>,
     pub rest_dates: Option<Vec<String>>,
     pub include_speaking_writing: Option<bool>,
+    /// HSK2–3 handwriting practice (default on); ignored for other exams and levels.
+    pub handwriting: Option<bool>,
 }
 
 fn parse_input_day(s: &str) -> Result<NaiveDate, ApiError> {
@@ -1234,6 +1676,7 @@ fn resolve(
         rest_dates: rest,
         include_speaking_writing: speaking_opt_in(p.exam, p.target)
             && i.include_speaking_writing.unwrap_or(false),
+        handwriting: handwriting_level(p.exam, p.target).then(|| i.handwriting.unwrap_or(true)),
     };
     let rest_set: HashSet<NaiveDate> = avail
         .rest_dates
@@ -1281,7 +1724,7 @@ pub(crate) fn create_roadmap(
     c.execute("INSERT INTO roadmaps(user_id,exam,start_date,exam_date,target,availability_json,weights_json,version) VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
         params![u,p.exam.as_str(),today.to_string(),exam_date.to_string(),p.target,serde_json::to_string(&avail)?,serde_json::to_string(&weights)?,old.map_or(1,|v| v+1)])?;
     let id = c.last_insert_rowid();
-    let phases = phase_plan(weeks as u32, diagnostic_settled(p));
+    let phases = phase_plan(weeks as u32, diagnostic_settled(c, lib, u, p)?);
     for (w, phase) in phases.iter().enumerate() {
         let start = today + Duration::days(7 * w as i64);
         let end = (start + Duration::days(6)).min(exam_date - Duration::days(1));
@@ -1308,6 +1751,10 @@ fn evidence_class(activity: &str) -> &'static str {
         "extensive" => "extensive",
         "new_words" => "new_words",
         "tones" => "tones",
+        "kana" => "kana",
+        "dictation" => "dictation",
+        "revision" => "revision",
+        "handwriting" => "handwriting",
         _ => "error_review",
     }
 }
@@ -1376,6 +1823,35 @@ fn evidence(
                 params![u, f, t],
             )?,
             10,
+        ),
+        "kana" => at_least(
+            count(
+                c,
+                "SELECT COUNT(*) FROM ja_drill_log WHERE user_id=?1 AND kind='kana' AND created_at>=?2 AND created_at<?3",
+                params![u, f, t],
+            )?,
+            10,
+        ),
+        "dictation" => at_least(
+            count(
+                c,
+                "SELECT COUNT(*) FROM dictation_logs WHERE user_id=?1 AND created_at>=?2 AND created_at<?3 AND lang=?4",
+                params![u, f, t, exam.lang()],
+            )?,
+            1,
+        ),
+        "revision" => count(
+            c,
+            "SELECT COUNT(*) FROM submissions WHERE user_id=?1 AND exam=?2 AND parent_id IS NOT NULL AND created_at>=?3 AND created_at<?4",
+            params![u, e, f, t],
+        )?,
+        "handwriting" => at_least(
+            count(
+                c,
+                "SELECT COUNT(*) FROM course_reviews WHERE user_id=?1 AND word_id LIKE 'zhw:%' AND reviewed_at>=?2 AND reviewed_at<?3",
+                params![u, fx, tx],
+            )?,
+            5,
         ),
         _ => at_least(
             count(
@@ -1810,41 +2286,51 @@ fn attach_tasks(c: &Connection, lib: &Library, u: i64, list: &mut [Value]) -> Re
     Ok(())
 }
 
-fn availability_json(a: &Availability) -> Value {
+/// `handwriting` is the effective option for HSK2–3 roadmaps, `null` where it does not apply.
+fn availability_json(a: &Availability, exam: Exam, target: f64) -> Value {
     let days: serde_json::Map<String, Value> = WEEKDAYS
         .iter()
         .zip(a.days)
         .map(|(k, v)| (k.to_string(), json!(v)))
         .collect();
-    json!({"days":days,"start_time":a.start_time,"rest_dates":a.rest_dates,"include_speaking_writing":a.include_speaking_writing})
+    let handwriting = handwriting_level(exam, target).then(|| a.handwriting.unwrap_or(true));
+    json!({"days":days,"start_time":a.start_time,"rest_dates":a.rest_dates,"include_speaking_writing":a.include_speaking_writing,"handwriting":handwriting})
 }
 
-const METHOD_NOTES: [&str; 7] = [
+const METHOD_NOTES: [&str; 8] = [
     "Giai đoạn theo khung ôn thi: chẩn đoán → nền tảng → xây kỹ năng → luyện đề có giờ → tổng ôn & giảm tải. Phần giữa chia khoảng 30% nền tảng, 40% kỹ năng, 30% luyện đề; lộ trình dưới 8 tuần bỏ nền tảng, dưới 4 tuần chẩn đoán thành một buổi.",
-    "Mỗi ngày mở đầu bằng ôn thẻ từ (lặp lại ngắt quãng), tiếp theo một kỹ năng chính và một phần ôn lỗi/ngữ pháp/đọc nghe mở rộng.",
-    "Kỹ năng chính xoay vòng theo trọng số: khoảng cách tới mục tiêu và độ chính xác gần đây càng thấp thì càng nhiều buổi; các kỹ năng được xen kẽ (interleaving) thay vì học dồn một kỹ năng.",
-    "Thi thử full 2 tuần/lần ở giai đoạn kỹ năng và luyện đề; tuần cuối làm một đề full rồi giảm tải, 2 ngày trước ngày thi chỉ học nhẹ.",
-    "Buổi bị lỡ được dời sang ngày học gần nhất trong 7 ngày, không vượt 130% số phút của ngày đó; mục ưu tiên thấp bị bỏ khi không đủ chỗ.",
-    "Buổi tự đánh dấu hoàn thành khi có bài làm khớp trong ngày (bài luyện, thi thử, bài Viết/Nói, lượt ôn thẻ, game ngữ pháp…); vẫn có thể đánh dấu tay.",
-    "Tỷ lệ đúng mục tiêu 70–85% theo nguyên tắc độ khó vừa sức trong PLAN.md; band chỉ tiêu Viết/Nói là band tham khảo từ dấu hiệu văn bản; quy đổi 5 thẻ/phút là giả định của ứng dụng, không phải số liệu nghiên cứu.",
+    "Mỗi ngày: thẻ từ (TOEIC khoảng 18%, IELTS khoảng 15% thời gian), một kỹ năng chính (khoảng một nửa) và một phần phụ theo kỹ năng: ôn lỗi, ngữ pháp, đọc/nghe mở rộng. Ngày dưới 30 phút không có phần phụ.",
+    "Nghe: 2–3 buổi/tuần ở giai đoạn nền tảng và kỹ năng có 10–15 phút chép chính tả + shadowing các câu nghe sai, làm sau bài nghe (Hamada 2016: shadowing giúp nhiều nhất người trình độ thấp, làm sau bài nghe hiệu quả hơn làm trước).",
+    "Từ mới theo tải ôn: mỗi từ mới/ngày kéo theo khoảng 10 lượt ôn/ngày (khoảng 2 phút), nên số từ mới/ngày ≤ số phút thẻ × 5 ÷ 10 và ≤ 20; thiếu thời gian thì có cảnh báo kèm số phút cần thêm. Khóa khuyến nghị: TOEIC 1000 từ cơ bản (mục tiêu < 600) rồi NEW TOEIC; IELTS khóa 6 → cụm từ Viết/Nói → nâng cao (mục tiêu ≥ 7).",
+    "Thẻ từ chọn dạng câu theo đề: TOEIC ưu tiên điền từ vào câu (giống Part 5/6) và nhận diện, ít gõ từ; IELTS tăng dần gõ từ (sản sinh) khi thẻ đã bền. Trả lời chậm quá 10 giây (thẻ chọn) hoặc 20 giây (thẻ gõ) mới tính là khó.",
+    "IELTS: sau mỗi bài Viết có buổi viết lại bản đã sửa trong 2 ngày; mỗi tuần 1 bài Nói theo vòng 120/90/60 giây (kỹ thuật 4/3/2) để luyện trôi chảy. Kỹ năng chính xoay vòng theo trọng số: khoảng cách tới mục tiêu càng lớn và độ chính xác càng thấp thì càng nhiều buổi.",
+    "Thi thử full 2 tuần/lần ở giai đoạn kỹ năng và luyện đề; tuần cuối một đề full rồi giảm tải, 2 ngày trước thi chỉ học nhẹ. Buổi lỡ được dời trong 7 ngày, không vượt 130% số phút của ngày; buổi tự hoàn thành khi có bài làm khớp trong ngày.",
+    "Tỷ lệ đúng mục tiêu 70–85% (độ khó vừa sức); band Viết/Nói là band tham khảo. Các tỷ lệ thời gian, 5 thẻ/phút và ngưỡng 10/20 giây là giả định của ứng dụng, sẽ chỉnh theo dữ liệu người học.",
 ];
 
-const JLPT_METHOD_NOTES: [&str; 3] = [
-    "Giai đoạn: nền tảng → xây kỹ năng → luyện đề có giờ → tổng ôn & giảm tải. Chẩn đoán và thi thử JLPT chưa xếp lịch.",
-    "JLPT chỉ thi 言語知識 (chữ, từ, ngữ pháp), Đọc hiểu và Nghe hiểu; không có Nói/Viết nên lộ trình chỉ xoay Nghe và Đọc.",
+const JLPT_METHOD_NOTES: [&str; 7] = [
+    "Giai đoạn: nền tảng → xây kỹ năng → luyện đề có giờ → tổng ôn & giảm tải. Thi thử JLPT chưa xếp lịch (chờ khung đề và bộ đề).",
+    "Học kana trước, có hạn: tối đa 14 ngày đầu mỗi ngày có buổi kana (hiragana, katakana, âm đục, âm ghép, っ, trường âm), xen từ viết bằng kana và nghe chậm. Qua cổng (≥ 90% trong 100 lượt kana gần nhất và ≥ 85% ở âm đặc biệt) thì các buổi khởi động còn lại tự bỏ ở lần duyệt tuần kế tiếp.",
+    "Sau đó âm đặc biệt (trường âm, っ, âm đục, âm ghép) vẫn luyện ngắn 3 buổi/tuần ở N5, 2 buổi/tuần ở N4 vì đây là lỗi dai dẳng của người Việt.",
+    "N5–N4 học Nghe, Đọc và Từ vựng. Buổi Đọc xoay 言語知識 (chữ, từ, ngữ pháp) và 読解 theo tỷ lệ 60 : 40; buổi phụ xoay ngữ pháp (khi có nội dung) → chép chính tả → đọc mở rộng → ôn lỗi.",
+    "Từ trước, kanji đi kèm: mỗi lượt học từ mới tự thêm tối đa 3 kanji có trong các từ đó, tối đa 5 kanji/ngày. Hạn mức từ mới/ngày ≤ 15 và ≤ số phút thẻ × 5 ÷ 10 (mỗi từ mới kéo theo khoảng 10 lượt ôn/ngày).",
+    "Thẻ từ: mới học thì nhận diện (có furigana); từ độ bền 3 ẩn furigana và hỏi cách đọc, cách viết (漢字読み, 表記); gõ từ tiếng Nhật rất ít vì JLPT không thi sản sinh. Cách đọc kanji riêng lẻ (gợi ý Hán Việt) chỉ từ mục tiêu N4.",
+    "Buổi bị lỡ được dời trong 7 ngày, không vượt 130% số phút của ngày. Ngưỡng cổng và tỷ lệ thời gian là giả định của ứng dụng.",
+];
+
+const HSK_METHOD_NOTES: [&str; 8] = [
+    "Giai đoạn: chẩn đoán (khi có đề đủ cấp và mục tiêu ≥ HSK3 hoặc đã có ≥ 100 thẻ) → nền tảng → xây kỹ năng → luyện đề có giờ → tổng ôn. Thi thử HSK được xếp khi kho có đủ một đề full của cấp mục tiêu.",
+    "Phát âm trước, qua cổng mới thôi: tối đa 14 ngày đầu mỗi ngày có buổi thanh điệu (buổi dài cách ngày, buổi ngắn các ngày còn lại), luyện theo cặp 2 âm tiết, nhiều giọng, ưu tiên thanh 1 và 4. Qua cổng (≥ 85% nghe trong 100 lượt gần nhất và ≥ 80% gõ) thì phần còn lại tự bỏ; sau đó HSK1 luyện mỗi ngày tới khi qua cổng rồi 2 buổi/tuần, HSK2 2 buổi/tuần, HSK3 1 buổi/tuần.",
+    "Kỹ năng chính theo cấp mục tiêu: HSK1 Nghe, Đọc, Từ vựng; HSK2–3 thêm Viết (dạng khách quan); từ HSK4 Nghe, Đọc, Viết. Trọng số khởi đầu theo thời lượng từng phần đề rồi chỉnh theo khoảng cách điểm. Nói (HSKK) là kỳ thi riêng, chỉ xếp khi bạn chọn và từ cấp 3.",
+    "Hạn mức từ mới/ngày = số từ còn thiếu ÷ số ngày tới kỳ thi, nhưng ≤ 20 và ≤ số phút thẻ × 5 ÷ 10 (mỗi từ mới kéo theo khoảng 10 lượt ôn/ngày); thiếu thời gian thì có cảnh báo. Trong giai đoạn khởi động ≤ 8 từ/ngày.",
+    "Thẻ gõ pinyin chỉ xuất hiện sau khi qua cổng thanh điệu; thẻ nhận diện chữ được giữ cả khi từ đã bền (phần Đọc). Pinyin rút dần: HSK1 luôn hiện, HSK2 chỉ hiện ở từ chưa thuộc, HSK3 ẩn (chạm để xem).",
+    "Luyện viết tay (HSK2–3, mặc định bật, tắt được trong form lộ trình): 5–10 phút/ngày, tối đa 10 chữ mới/ngày từ danh sách viết của cấp (100 chữ HSK1–2, thêm 150 chữ HSK3); viết ra giấy rồi tự chấm Nhớ/Quên. Tắt thì thẻ chọn đúng chữ trong các chữ đồng âm được tăng trọng số.",
     "Buổi bị lỡ được dời trong 7 ngày, không vượt 130% số phút của ngày.",
+    "Học song song nhiều ngôn ngữ: tổng phút các lộ trình được so với số phút/ngày lớn nhất bạn đặt trong các hồ sơ; vượt thì có cảnh báo.",
 ];
 
-const HSK_METHOD_NOTES: [&str; 6] = [
-    "Giai đoạn: nền tảng → xây kỹ năng → luyện đề có giờ → tổng ôn & giảm tải. Chẩn đoán và thi thử HSK chờ khung đề chính thức nên chưa xếp lịch.",
-    "Kỹ năng chính theo cấp mục tiêu: HSK1 Nghe, Đọc, Từ vựng; HSK2–3 thêm Viết (dạng khách quan); từ HSK4 Nghe, Đọc, Viết. Nói (HSKK) là kỳ thi riêng, chỉ xếp khi bạn chọn và từ cấp 3.",
-    "Hạn mức từ mới mỗi ngày = số từ HSK còn chưa học tới cấp mục tiêu ÷ số ngày tới kỳ thi (làm tròn lên); ngày nghỉ được cộng dồn vào buổi học kế tiếp.",
-    "Kỹ năng chính xoay vòng theo trọng số: khoảng cách tới mục tiêu (60/100 mỗi phần, độ phủ từ với Từ vựng) càng lớn thì càng nhiều buổi.",
-    "Tuần nền tảng xen luyện thanh điệu; buổi bị lỡ được dời trong 7 ngày, không vượt 130% số phút của ngày.",
-    "Học song song tiếng Anh và tiếng Trung: tổng phút hai lộ trình được so với số phút/ngày lớn nhất bạn đặt trong các hồ sơ; vượt thì có cảnh báo.",
-];
-
-/// HSK: words missing up to the target level and the new-word quota from today.
+/// Words missing to the target, the daily quota and, when the daily card time cannot carry
+/// what the exam date needs, a warning with the minutes to add (PLAN.md "Quy tắc chung").
 fn vocab_quota_json(
     c: &Connection,
     lib: &Library,
@@ -1852,23 +2338,74 @@ fn vocab_quota_json(
     rm: &Roadmap,
     today: NaiveDate,
 ) -> Result<Value, ApiError> {
-    let Some((missing, per_day)) = vocab_quota(c, lib, u, rm.exam, rm.target, today, rm.exam_date)?
-    else {
-        return Ok(Value::Null);
-    };
-    Ok(json!({
-        "target_level": hsk_level(rm.target),
-        "missing": missing,
+    let handwriting = handwriting_level(rm.exam, rm.target) && rm.avail.handwriting != Some(false);
+    let q = vocab_quota(
+        c,
+        lib,
+        u,
+        rm.exam,
+        rm.target,
+        &rm.avail.days,
+        handwriting,
+        today,
+        rm.exam_date,
+    )?;
+    let warning = (q.needed > q.per_day).then(|| {
+        if q.needed > q.ceiling {
+            format!(
+                "Cần {} từ mới mỗi ngày để kịp mục tiêu, vượt trần {} từ/ngày (mỗi từ mới kéo theo khoảng 10 lượt ôn mỗi ngày). Nên lùi ngày thi; lộ trình xếp {} từ/ngày.",
+                q.needed, q.ceiling, q.per_day
+            )
+        } else {
+            let extra = method::minutes_for(q.needed).saturating_sub(q.card_minutes);
+            format!(
+                "Cần {} từ mới mỗi ngày để kịp mục tiêu, nhưng {} phút thẻ từ/ngày chỉ gánh được {} từ (mỗi từ mới thêm khoảng 2 phút ôn/ngày). Thêm khoảng {} phút/ngày hoặc lùi ngày thi; lộ trình xếp {} từ/ngày.",
+                q.needed, q.card_minutes, q.cap, extra, q.per_day
+            )
+        }
+    });
+    let mut v = json!({
+        "target_level": exam_level(rm.exam, rm.target),
+        "missing": q.missing,
+        "missing_words": q.missing,
         "days_remaining": (rm.exam_date - today).num_days().max(0),
-        "per_day": per_day,
-        "warning_vi": (per_day > HEAVY_NEW_WORDS).then(|| format!(
-            "Cần {per_day} từ mới mỗi ngày để kịp cấp mục tiêu; mức này khá nặng, cân nhắc lùi ngày thi hoặc tăng thời gian học."
-        )),
-    }))
+        "per_day": q.per_day,
+        "needed_per_day": q.needed,
+        "new_cap": q.cap,
+        "ceiling": q.ceiling,
+        "card_minutes": q.card_minutes,
+        "warning_vi": warning,
+    });
+    match rm.exam {
+        Exam::Jlpt => {
+            v["missing_kanji"] = json!(q.missing_kanji);
+            v["kanji_per_day"] = json!(q.kanji_per_day);
+        }
+        Exam::Hsk if handwriting => {
+            v["handwriting"] = json!({"missing": q.missing_chars, "per_day": q.write_per_day,
+                "course_id": crate::courses::HANDWRITING_COURSE});
+        }
+        Exam::Toeic | Exam::Ielts => {
+            let ids = method::recommended_courses(rm.exam, rm.target);
+            v["courses"] = json!(ids);
+            v["courses_detail"] = json!(
+                ids.iter()
+                    .map(|id| {
+                        let title = lib
+                            .courses
+                            .iter()
+                            .find(|c| c.id == *id)
+                            .map_or(*id, |c| c.title.as_str());
+                        json!({"id":id,"title":title})
+                    })
+                    .collect::<Vec<_>>()
+            );
+        }
+        Exam::Hsk => {}
+    }
+    Ok(v)
 }
 
-/// Above this many new words a day the quota is flagged as hard to keep.
-const HEAVY_NEW_WORDS: u32 = 30;
 /// Days ahead checked for a combined overload of several roadmaps.
 const COMBINED_DAYS: i64 = 28;
 
@@ -1928,7 +2465,13 @@ fn combined_load(
     }))
 }
 
-fn defaults(p: &Prof, today: NaiveDate) -> Value {
+fn defaults(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    p: &Prof,
+    today: NaiveDate,
+) -> rusqlite::Result<Value> {
     let exam_date = p
         .exam_date
         .as_deref()
@@ -1936,8 +2479,10 @@ fn defaults(p: &Prof, today: NaiveDate) -> Value {
         .filter(|d| *d > today && (*d - today).num_days() <= 364);
     let weeks = exam_date.map_or(12, |d| ((d - today).num_days() + 6) / 7);
     let m = p.daily_minutes.clamp(10, 240);
-    json!({"exam_date":exam_date.map(|d| d.to_string()),"weeks":weeks,"availability":{"days":WEEKDAYS.iter().map(|d| (d.to_string(), json!(m))).collect::<serde_json::Map<_,_>>(),"start_time":"19:00","rest_dates":[],"include_speaking_writing":false},
-        "phases":phase_plan(weeks as u32, diagnostic_settled(p)).iter().map(|p| p.key()).collect::<Vec<_>>()})
+    Ok(
+        json!({"exam_date":exam_date.map(|d| d.to_string()),"weeks":weeks,"availability":{"days":WEEKDAYS.iter().map(|d| (d.to_string(), json!(m))).collect::<serde_json::Map<_,_>>(),"start_time":"19:00","rest_dates":[],"include_speaking_writing":false,"handwriting":handwriting_level(p.exam, p.target).then_some(true)},
+        "phases":phase_plan(weeks as u32, diagnostic_settled(c, lib, u, p)?).iter().map(|p| p.key()).collect::<Vec<_>>()}),
+    )
 }
 
 pub(crate) fn overview(
@@ -1949,7 +2494,7 @@ pub(crate) fn overview(
     force: bool,
 ) -> Result<Value, ApiError> {
     let Some(rm) = load(c, u, p.exam)? else {
-        return Ok(json!({"roadmap":null,"defaults":defaults(p, today)}));
+        return Ok(json!({"roadmap":null,"defaults":defaults(c, lib, u, p, today)?}));
     };
     let changes = sync(c, lib, u, p, &rm, today, force)?;
     let rm = load(c, u, p.exam)?.ok_or_else(no_roadmap)?;
@@ -2020,7 +2565,7 @@ pub(crate) fn overview(
         "roadmap": {
             "id": rm.id, "exam": rm.exam.as_str(), "start_date": rm.start.to_string(), "exam_date": rm.exam_date.to_string(),
             "target": rm.target, "weeks_total": weeks.len(), "days_remaining": (rm.exam_date - today).num_days().max(0),
-            "availability": availability_json(&rm.avail), "weights": rm.weights.weights, "weight_adjust": rm.weights.adjust,
+            "availability": availability_json(&rm.avail, rm.exam, rm.target), "weights": rm.weights.weights, "weight_adjust": rm.weights.adjust,
             "version": rm.version, "created_at": rm.created_at, "updated_at": rm.updated_at,
         },
         "phases": phases,
@@ -2036,7 +2581,17 @@ pub(crate) fn overview(
         "method_note_vi": match rm.exam { Exam::Hsk => &HSK_METHOD_NOTES[..], Exam::Jlpt => &JLPT_METHOD_NOTES[..], Exam::Toeic | Exam::Ielts => &METHOD_NOTES[..] },
         "vocab_quota": vocab_quota_json(c, lib, u, &rm, today)?,
         "combined": combined_load(c, u, &rm, today)?,
+        "gate_progress": gate_progress(c, u, rm.exam, exam_level(rm.exam, rm.target))?,
     }))
+}
+
+/// Same windows and thresholds as `gate_state`; `null` when no script gate applies.
+fn gate_progress(c: &Connection, u: i64, exam: Exam, level: u8) -> rusqlite::Result<Value> {
+    Ok(match exam {
+        Exam::Hsk if level <= 3 => crate::zh::tones::gate_progress(c, u)?,
+        Exam::Jlpt if level >= 4 => crate::ja::kana_drill::gate_progress(c, u)?,
+        _ => Value::Null,
+    })
 }
 
 async fn get_roadmap(
@@ -2606,6 +3161,12 @@ mod tests {
             sections: HashMap::new(),
             sw: false,
             new_per_day: 0,
+            script_days: 0,
+            gate_passed: true,
+            write_per_day: 0,
+            kanji_per_day: 0,
+            mock_ok: false,
+            grammar_ok: false,
         }
     }
 
@@ -3299,6 +3860,263 @@ mod tests {
                 .unwrap()
                 .iter()
                 .all(|d| d["other_minutes"] == 0)
+        );
+    }
+
+    fn by_day(gens: &[Gen]) -> BTreeMap<NaiveDate, Vec<&Gen>> {
+        let mut m: BTreeMap<NaiveDate, Vec<&Gen>> = BTreeMap::new();
+        for g in gens {
+            m.entry(g.day).or_default().push(g);
+        }
+        m
+    }
+
+    #[test]
+    fn toeic_schedules_dictation_and_keeps_daily_minutes() {
+        let mut p = plan(Exam::Toeic, 8, &[("listening", 1.0), ("reading", 1.0)]);
+        p.days = [60; 7];
+        let gens = generate(&p, p.start, &HashSet::new());
+        for (w, phase) in p.phases.iter().enumerate() {
+            if matches!(phase, Phase::Foundation | Phase::Skills) {
+                let n = gens
+                    .iter()
+                    .filter(|g| g.week == w && g.activity == "dictation")
+                    .count();
+                assert!(n >= 2, "week {w}: {n} dictation");
+            }
+        }
+        let dict = gens.iter().find(|g| g.activity == "dictation").unwrap();
+        assert_eq!(dict.skill, "listening");
+        assert_eq!(dict.payload["action"]["params"]["dictation"], true);
+        // Support drills come out of the day, never on top of it.
+        for (d, list) in by_day(&gens) {
+            let total: u32 = list.iter().map(|g| g.minutes).sum();
+            if !list.iter().any(|g| g.priority == 3) && (p.exam_date - d).num_days() > 2 {
+                assert_eq!(total, 60, "{d}");
+            }
+        }
+        // Mock count follows the phases as before: odd skills/timed weeks and the last week.
+        // 60-minute days sit a 40-minute mini instead of the 120-minute full paper.
+        let mocks = gens
+            .iter()
+            .filter(|g| g.priority == 3 && g.activity.starts_with("mock"))
+            .count();
+        let expected = (0..p.phases.len())
+            .filter(|w| {
+                *w + 1 == p.phases.len()
+                    || (matches!(p.phases[*w], Phase::Skills | Phase::Timed) && w % 2 == 1)
+            })
+            .count();
+        assert_eq!(mocks, expected);
+    }
+
+    #[test]
+    fn ielts_rewrites_after_writing_and_speaks_for_fluency_weekly() {
+        let mut p = plan(
+            Exam::Ielts,
+            8,
+            &[
+                ("listening", 1.0),
+                ("reading", 1.0),
+                ("writing", 2.0),
+                ("speaking", 2.0),
+            ],
+        );
+        p.days = [90; 7];
+        let gens = generate(&p, p.start, &HashSet::new());
+        let writing: Vec<&Gen> = gens
+            .iter()
+            .filter(|g| g.activity == "writing_task" && g.payload["diagnostic"].is_null())
+            .collect();
+        assert!(!writing.is_empty());
+        let revisions: Vec<&Gen> = gens.iter().filter(|g| g.activity == "revision").collect();
+        assert!(!revisions.is_empty());
+        for r in &revisions {
+            assert!(
+                writing
+                    .iter()
+                    .any(|w| w.day < r.day && (r.day - w.day).num_days() <= 2),
+                "{}",
+                r.day
+            );
+        }
+        for w in 0..p.phases.len() {
+            let speaking: Vec<&Gen> = gens
+                .iter()
+                .filter(|g| g.week == w && g.activity == "speaking_task")
+                .collect();
+            let fluent = speaking
+                .iter()
+                .filter(|g| g.payload["fluency"] == true)
+                .count();
+            assert_eq!(fluent, usize::from(!speaking.is_empty()), "week {w}");
+        }
+    }
+
+    #[test]
+    fn hsk_tone_gate_days_come_first_and_drop_once_passed() {
+        let mut p = hsk_plan(1.0, 6, 10, false);
+        assert!(!p.phases.contains(&Phase::Foundation));
+        p.script_days = 14;
+        p.gate_passed = false;
+        let gens = generate(&p, p.start, &HashSet::new());
+        let gate_end = p.start + Duration::days(14);
+        for (d, list) in by_day(&gens).into_iter().filter(|(d, _)| *d < gate_end) {
+            assert!(list.iter().any(|g| g.activity == "tones"), "{d}");
+            let words: u64 = list
+                .iter()
+                .filter_map(|g| g.payload["new_words"].as_u64())
+                .sum();
+            assert!(
+                words <= u64::from(method::GATE_NEW_WORDS) * 2,
+                "{d}: {words}"
+            );
+        }
+        // HSK1 not yet through the gate keeps a tone drill every day.
+        let later = gens
+            .iter()
+            .filter(|g| g.day >= gate_end && g.activity == "tones")
+            .count();
+        assert!(later >= 15, "{later}");
+        p.script_days = 0;
+        p.gate_passed = true;
+        let passed = generate(&p, p.start, &HashSet::new());
+        assert!(!passed.iter().any(|g| g.payload["gate"] == true));
+        for w in 0..p.phases.len() {
+            let n = passed
+                .iter()
+                .filter(|g| g.week == w && g.activity == "tones")
+                .count();
+            assert!(n <= 2, "week {w}: {n}");
+        }
+    }
+
+    #[test]
+    fn hsk3_handwriting_and_mocks_follow_the_plan() {
+        let mut p = hsk_plan(3.0, 8, 10, false);
+        p.write_per_day = 6;
+        p.mock_ok = true;
+        let gens = generate(&p, p.start, &HashSet::new());
+        let hw: Vec<&Gen> = gens
+            .iter()
+            .filter(|g| g.activity == "handwriting")
+            .collect();
+        assert!(!hw.is_empty());
+        assert!(hw.iter().all(|g| g.skill == "writing" && g.minutes <= 10));
+        let chars: u64 = hw
+            .iter()
+            .map(|g| g.payload["new_chars"].as_u64().unwrap())
+            .sum();
+        // Rest days carry over: every calendar day up to the last session has its quota.
+        let last = hw.last().unwrap().day;
+        let days = (last - p.start).num_days() as u64 + 1;
+        assert_eq!(chars, 6 * days);
+        assert_eq!(
+            hw[0].payload["action"]["params"]["course_id"],
+            crate::courses::HANDWRITING_COURSE
+        );
+        assert!(gens.iter().any(|g| g.activity == "mock_full"));
+        p.mock_ok = false;
+        let none = generate(&p, p.start, &HashSet::new());
+        assert!(!none.iter().any(|g| g.activity.starts_with("mock")));
+    }
+
+    #[test]
+    fn jlpt_kana_gate_reading_turns_and_rotating_follow_up() {
+        let mut p = plan(Exam::Jlpt, 8, &[]);
+        p.target = 5.0;
+        p.days = [60; 7];
+        p.script_days = 14;
+        p.gate_passed = false;
+        p.new_per_day = 10;
+        p.kanji_per_day = 3;
+        let gens = generate(&p, p.start, &HashSet::new());
+        let gate_end = p.start + Duration::days(14);
+        for (d, list) in by_day(&gens).into_iter().filter(|(d, _)| *d < gate_end) {
+            assert!(list.iter().any(|g| g.activity == "kana"), "{d}");
+        }
+        assert_eq!(
+            main_skills(Exam::Jlpt, 5.0),
+            ["listening", "reading", "vocabulary"]
+        );
+        let reading: Vec<&str> = gens
+            .iter()
+            .filter(|g| g.skill == "reading" && g.priority == 2)
+            .filter_map(|g| g.payload["section"].as_str())
+            .collect();
+        let lk = reading
+            .iter()
+            .filter(|s| s.starts_with("v_") || s.starts_with("g_"))
+            .count();
+        let rd = reading.iter().filter(|s| s.starts_with("r_")).count();
+        assert!(lk + rd == reading.len() && rd > 0, "{reading:?}");
+        let ratio = lk as f64 / reading.len() as f64;
+        assert!((0.5..=0.7).contains(&ratio), "{ratio}");
+        let follow: HashSet<&str> = gens
+            .iter()
+            .filter(|g| {
+                g.priority == 1 && !matches!(g.activity, "new_words" | "flashcards" | "kana")
+            })
+            .map(|g| g.activity)
+            .collect();
+        assert!(
+            follow.contains("dictation") && follow.contains("extensive"),
+            "{follow:?}"
+        );
+        let words = gens.iter().find(|g| g.activity == "new_words").unwrap();
+        assert!(words.payload["new_kanji"].as_u64().unwrap() >= 3);
+    }
+
+    #[test]
+    fn quota_cap_follows_card_minutes() {
+        // 60 minutes TOEIC: a 10-minute word block carries 5 new words a day.
+        let m = card_minutes(Exam::Toeic, 800.0, &[60; 7]);
+        assert_eq!(m, 10);
+        assert_eq!(method::new_cap(m), 5);
+        // HSK1–3 words are also a main skill, so more card time.
+        assert!(
+            card_minutes(Exam::Hsk, 3.0, &[60; 7]) > card_minutes(Exam::Toeic, 800.0, &[60; 7])
+        );
+        assert!(handwriting_level(Exam::Hsk, 2.0) && !handwriting_level(Exam::Hsk, 1.0));
+    }
+
+    #[test]
+    fn dictation_evidence_counts_only_the_roadmap_language() {
+        let db = crate::db::Db::open_in_memory().unwrap();
+        let c = db.conn();
+        let u = user(&c, "both", "toeic", 700.0);
+        crate::db::set_profile(&c, u, "hsk", 3.0, 30);
+        c.execute(
+            "INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json,lang) VALUES(?1,'zh-hsk1-l-001',0,'你好','{}','zh')",
+            [u],
+        )
+        .unwrap();
+        let today = crate::reports::today();
+        let goal = json!({"kind":"dictation"});
+        assert_eq!(
+            evidence(&c, u, Exam::Hsk, today, "dictation", "general").unwrap(),
+            1
+        );
+        assert_eq!(
+            evidence(&c, u, Exam::Toeic, today, "dictation", "general").unwrap(),
+            0
+        );
+        assert_eq!(
+            goal_progress(&c, u, Exam::Hsk, &goal, today, today).unwrap(),
+            1
+        );
+        assert_eq!(
+            goal_progress(&c, u, Exam::Toeic, &goal, today, today).unwrap(),
+            0
+        );
+        c.execute(
+            "INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json) VALUES(?1,'toeic-l-001',0,'hello','{}')",
+            [u],
+        )
+        .unwrap();
+        assert_eq!(
+            evidence(&c, u, Exam::Toeic, today, "dictation", "general").unwrap(),
+            1
         );
     }
 }

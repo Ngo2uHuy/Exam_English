@@ -704,3 +704,59 @@ body[data-zh-hv=off] .zh-hv{display:none}
 body[data-lang=ja] .passage,body[data-lang=ja] .question h3{line-height:1.9}
 body[data-lang=ja] .flashcard .kanji-card,.kanji-card{font-size:clamp(48px,12vw,96px);line-height:1.2;text-align:center}
 .ja-note{margin:var(--s2) 0 0;font-size:var(--fs-xs)}
+
+/* ---- Japanese vocabulary, kanji and kana (J1E) ---- */
+body[data-ja-hv=off] .ja-hv{display:none}
+body:not([data-ja-romaji=on]) .ja-romaji{display:none}
+.ja-toolbar .btn[aria-pressed=true],.ja-modes .btn[aria-pressed=true]{background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:700}
+.kanji-card rt{font-size:.25em}
+.kanji-card.kanji-small{font-size:clamp(28px,8vw,40px);text-align:left}
+.ja-head{text-align:center}
+.ja-head p,.ja-example p,.ja-details p{margin:0}
+.ja-kana{font-size:var(--fs-lg)}
+.ja-word,.ja-kanji{min-width:0;overflow-wrap:anywhere}
+.ja-kanji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:var(--s2)}
+.ja-tile{min-width:44px;min-height:44px;padding:0;font-size:var(--fs-lg)}
+.ja-kana-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+.ja-kana-table td{padding:0}
+.ja-kana-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;min-height:52px;padding:2px;border:1px solid var(--border);border-radius:var(--r-sm,6px);background:var(--surface);color:inherit;cursor:pointer}
+.ja-kana-char{font-size:var(--fs-lg);line-height:1.2}
+.ja-kana-cell small{font-size:var(--fs-xs);color:var(--muted)}
+.ja-kana-group summary{cursor:pointer;font-weight:600;padding-block:var(--s2)}
+.ja-kana-answer{font-size:var(--fs-lg)}
+
+/* ---- Japanese practice (J2D) ---- */
+.ja-lines{white-space:pre-line}
+.ja-tap{cursor:pointer;border-radius:3px}
+.ja-tap:hover,.ja-tap.active{background:var(--primary-soft);color:var(--primary)}
+.ja-target{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
+.ja-draft{display:inline-block;padding:2px var(--s2);border:1px solid var(--warn);border-radius:var(--r-sm,6px);color:var(--warn);font-size:var(--fs-xs)}
+.ja-rule{color:var(--primary);font-weight:600}
+.ja-options label.option{min-height:44px}
+.ja-kumitate{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.ja-kumitate>legend{width:100%}
+.ja-sentence,.ja-kumitate>.actions{flex-basis:100%;line-height:2.4}
+.ja-slot{display:inline-block;min-width:3.5em;min-height:1.6em;padding:0 var(--s2);border-bottom:2px solid var(--border);text-align:center;vertical-align:bottom}
+.ja-slot[data-star=true]{border-bottom-color:var(--primary);color:var(--primary);font-weight:700}
+.ja-slot.filled{background:var(--primary-soft)}
+.ja-chip{min-width:48px;min-height:48px;gap:var(--s2);font-size:var(--fs-lg)}
+.ja-chip b{font-size:var(--fs-xs);color:var(--muted)}
+.ja-chip[aria-pressed=true]{opacity:.5}
+.ja-diff .diff-error{white-space:nowrap}
+
+/* ---- Training method: per-card reading aids, handwriting card, gates, quota ---- */
+[data-pinyin=off] .zh-text rt,[data-pinyin=off] .zh-py{display:none}
+/* A per-card furigana flag from the server wins over the global mode (higher specificity than the body[...] rules). */
+[data-furigana=on][data-furigana=on] .ja-text ruby rt,[data-furigana=on][data-furigana=on] .ja-text ruby[data-known] rt{visibility:visible}
+.write-reveal .zh-prompt{font-size:var(--fs-xl,2.5rem)}
+.write-context .zh-prompt{letter-spacing:.1em}
+.gate-banner p{margin:.25rem 0}
+.kana-types{display:grid;gap:var(--s2)}
+.tone-voice{display:block}
+.rm-quota p{margin:.25rem 0}
+.gate-row{margin-top:var(--s2)}
+.gate-banner .zh-scorebar{margin:var(--s1) 0}
+.jlpt-section .zh-scorebar{margin:var(--s1) 0 var(--s3)}
+.jlpt-result .badge.fail{color:var(--warn)}
+#srs-panel progress{width:100%;max-width:420px}
+.leech-row{display:flex;gap:var(--s3);align-items:center;justify-content:space-between;flex-wrap:wrap}

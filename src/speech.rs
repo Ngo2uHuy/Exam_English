@@ -26,7 +26,7 @@ use tokio::{
 };
 
 const MAX_AUDIO: usize = 32 * 1024 * 1024;
-const ZH_VOICES: [&str; 6] = ["vivian", "serena", "uncle_fu", "eric", "aiden", "ryan"];
+pub(crate) const ZH_VOICES: [&str; 6] = ["vivian", "serena", "uncle_fu", "eric", "aiden", "ryan"];
 const VOICES: [&str; 10] = ["M1", "M2", "M3", "M4", "M5", "F1", "F2", "F3", "F4", "F5"];
 struct Assets {
     runtime: PathBuf,
@@ -50,6 +50,9 @@ pub struct Speech {
     /// Japanese through Supertonic `language:"ja"`: opt-in (`JA_LOCAL_TTS=1`) until the
     /// listening gate (JAPANESE_PLAN.md §4) passes; the browser ja-JP voice is the default.
     ja: bool,
+    /// `JA_TTS_INPUT=kana`: lines carrying a kana `reading` are sent as kana, so Supertonic cannot
+    /// misread jukujikun (今日, 一日). Default sends the written text.
+    ja_kana: bool,
     cache: PathBuf,
     client: reqwest::Client,
     engine: Mutex<Option<Engine>>,
@@ -158,6 +161,7 @@ impl Speech {
             assets,
             zh,
             ja,
+            ja_kana: std::env::var("JA_TTS_INPUT").as_deref() == Ok("kana"),
             cache: std::env::var_os("TTS_CACHE_DIR")
                 .map(PathBuf::from)
                 .unwrap_or_else(|| PathBuf::from("local/tts")),
@@ -292,7 +296,19 @@ impl Speech {
                 "Chưa có giọng đọc local cho ngôn ngữ này; dùng giọng trình duyệt".into(),
             )
         })?;
-        let text = input.text.trim();
+        let text = match (ja && self.ja_kana, input.reading.as_deref().map(str::trim)) {
+            (true, Some(r)) if !r.is_empty() => {
+                let kana = |c: char| {
+                    matches!(c, '\u{3041}'..='\u{30FF}' | '。' | '、' | '！' | '？')
+                        || c.is_whitespace()
+                };
+                if !r.chars().all(kana) {
+                    return Err(ApiError::bad_request("Cách đọc chỉ gồm kana"));
+                }
+                r
+            }
+            _ => input.text.trim(),
+        };
         // Qwen3-TTS runs ~2x slower than real time on CPU; short lines keep one request under the timeout.
         let max_chars = if zh || ja { 200 } else { 4000 };
         if text.is_empty()
@@ -412,6 +428,9 @@ struct Input {
     /// `en` (default) | `zh` (needs `ZH_LOCAL_TTS=1`) | `ja` (needs `JA_LOCAL_TTS=1`).
     #[serde(default)]
     lang: Option<String>,
+    /// Kana reading of `text` (ja only); replaces `text` when `JA_TTS_INPUT=kana`.
+    #[serde(default)]
+    reading: Option<String>,
 }
 pub fn routes() -> Router<AppState> {
     Router::new()

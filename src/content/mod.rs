@@ -1,4 +1,5 @@
 pub mod model;
+pub mod paper;
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -276,6 +277,7 @@ impl Library {
             .collect();
         crate::topics::validate(&lib, &mut rep.errors);
         crate::grammar::validate(&lib, &mut rep.errors);
+        crate::ja::validate::grammar(&lib, &mut rep.errors);
         for (id, image) in lib
             .items
             .iter()
@@ -784,6 +786,8 @@ pub fn practice_audio(item: &Item) -> Vec<AudioLine> {
 /// Item as sent to the learner before answering: no keys, explanations or evidence.
 pub fn item_public(it: &Item) -> Value {
     let mut v = serde_json::to_value(it).unwrap_or_default();
+    // UI shows "chưa được người bản ngữ rà" for AI-authored content.
+    v["draft"] = Value::Bool(it.status.as_deref() == Some("draft"));
     if it.image.is_some() {
         v["image_description"] = Value::Null;
     }

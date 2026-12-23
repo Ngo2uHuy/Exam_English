@@ -1,0 +1,1171 @@
+{
+  "notes": "JLPT N5 Bộ A (đề thi thử 1), phần 言語知識(文字・語彙・文法)・読解: 43 câu. Tự soạn, status draft chờ người rà. Tranh mô tả bằng chữ (image_description). Furigana đủ mọi kanji.",
+  "items": [
+    {
+      "id": "jlpt-n5-a-v-yomi-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_yomi",
+      "test_id": "ja-n5-a",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "漢字読み – N5 Bộ A",
+      "topic": "Từ chung",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "わたしは　まいにち　「学校」へ　いきます。",
+          "prompt_furigana": "わたしは　まいにち　「学校」へ　いきます。",
+          "options": [
+            "がっこう",
+            "がこう",
+            "がくこう",
+            "かっこう"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "学校 đọc là がっこう (trường học), có っ nhỏ.",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "「来月」　にほんへ　いきます。",
+          "prompt_furigana": "「来月」　にほんへ　いきます。",
+          "options": [
+            "らいがつ",
+            "らいつき",
+            "らいげつ",
+            "こんげつ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "来月 đọc là らいげつ (tháng sau); こんげつ là 今月.",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "「毎朝」　ジュースを　のみます。",
+          "prompt_furigana": "「毎朝」　ジュースを　のみます。",
+          "options": [
+            "まいちょう",
+            "まいあさ",
+            "めいあさ",
+            "まいぞう"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "毎朝 đọc là まいあさ (mỗi sáng).",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "ははは　「病院」で　はたらいて　います。",
+          "prompt_furigana": "ははは　「病院」で　はたらいて　います。",
+          "options": [
+            "びよいん",
+            "ひょういん",
+            "びょういん",
+            "びょうえん"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "病院 đọc là びょういん (bệnh viện); ょ là âm ghép nhỏ, đuôi là いん.",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "たんじょうびは　「九日」です。",
+          "prompt_furigana": "たんじょうびは　「九日」です。",
+          "options": [
+            "ここのか",
+            "きゅうにち",
+            "くにち",
+            "ここぬか"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "九日 (mùng 9) đọc là ここのか, là cách đọc đặc biệt của ngày tháng.",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "かれは　「外国」の　ひとです。",
+          "prompt_furigana": "かれは　「外国」の　ひとです。",
+          "options": [
+            "がいごく",
+            "げいこく",
+            "がいくに",
+            "がいこく"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "外国 đọc là がいこく (nước ngoài).",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "ともだちに　「手紙」を　かきます。",
+          "prompt_furigana": "ともだちに　「手紙」を　かきます。",
+          "options": [
+            "てかみ",
+            "でがみ",
+            "てがみ",
+            "しゅがみ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "手紙 đọc là てがみ (lá thư); が đục.",
+          "skill_tag": "ja_kanji_reading"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-a-v-hyoki-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_hyoki",
+      "test_id": "ja-n5-a",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "表記 – N5 Bộ A",
+      "topic": "Từ chung",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "これは　わたしの　「ともだち」です。",
+          "prompt_furigana": "これは　わたしの　「ともだち」です。",
+          "options": [
+            "友連",
+            "友達",
+            "反達",
+            "友違"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "ともだち viết là 友達 (bạn bè).",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "「あたらしい」　くつを　かいました。",
+          "prompt_furigana": "「あたらしい」　くつを　かいました。",
+          "options": [
+            "親しい",
+            "新らしい",
+            "断しい",
+            "新しい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "あたらしい viết là 新しい (mới), okurigana là しい.",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "にちようびに　「やま」へ　いきます。",
+          "prompt_furigana": "にちようびに　「やま」へ　いきます。",
+          "options": [
+            "山",
+            "川",
+            "出",
+            "田"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "やま viết là 山 (núi); 川 là かわ.",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "ははに　「でんわ」を　します。",
+          "prompt_furigana": "ははに　「でんわ」を　します。",
+          "options": [
+            "電語",
+            "電計",
+            "電話",
+            "雷話"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "でんわ viết là 電話 (điện thoại).",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "トイレは　「みぎ」です。",
+          "prompt_furigana": "トイレは　「みぎ」です。",
+          "options": [
+            "石",
+            "古",
+            "占",
+            "右"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "みぎ viết là 右 (bên phải); 石 là いし (đá).",
+          "skill_tag": "ja_orthography"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-a-v-bunmyaku-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_bunmyaku",
+      "test_id": "ja-n5-a",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "文脈規定 – N5 Bộ A",
+      "topic": "Từ chung",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "わたしは　毎朝　牛乳を　（　　）。",
+          "prompt_furigana": "わたしは　{毎朝|まいあさ}　{牛乳|ぎゅうにゅう}を　（　　）。",
+          "options": [
+            "食べます",
+            "飲みます",
+            "吸います",
+            "聞きます"
+          ],
+          "options_furigana": [
+            "{食|た}べます",
+            "{飲|の}みます",
+            "{吸|す}います",
+            "{聞|き}きます"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "牛乳 (sữa) đi với 飲みます (uống).",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "この　かばんは　とても　（　　）です。",
+          "options": [
+            "悪い",
+            "暑い",
+            "広い",
+            "重い"
+          ],
+          "options_furigana": [
+            "{悪|わる}い",
+            "{暑|あつ}い",
+            "{広|ひろ}い",
+            "{重|おも}い"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "かばん (cặp) nặng là 重い; 暑い dùng cho thời tiết.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "きょうは　強い　（　　）が　ふいて　います。",
+          "prompt_furigana": "きょうは　{強|つよ}い　（　　）が　ふいて　います。",
+          "options": [
+            "雨",
+            "雪",
+            "風",
+            "空"
+          ],
+          "options_furigana": [
+            "{雨|あめ}",
+            "{雪|ゆき}",
+            "{風|かぜ}",
+            "{空|そら}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "風が ふく (gió thổi) là cách nói quen thuộc.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "あついですから、窓を　（　　）。",
+          "prompt_furigana": "あついですから、{窓|まど}を　（　　）。",
+          "options": [
+            "しめます",
+            "けします",
+            "つけます",
+            "あけます"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "Trời nóng nên mở cửa sổ: 窓を あけます.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "電車に　（　　）、会社へ　行きます。",
+          "prompt_furigana": "{電車|でんしゃ}に　（　　）、{会社|かいしゃ}へ　{行|い}きます。",
+          "options": [
+            "降りて",
+            "乗って",
+            "入って",
+            "出て"
+          ],
+          "options_furigana": [
+            "{降|お}りて",
+            "{乗|の}って",
+            "{入|はい}って",
+            "{出|で}て"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "乗る (lên tàu) đi với 電車に; 降りる là xuống.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "ごはんの　前に　手を　（　　）。",
+          "prompt_furigana": "ごはんの　{前|まえ}に　{手|て}を　（　　）。",
+          "options": [
+            "磨きます",
+            "着ます",
+            "洗います",
+            "切ります"
+          ],
+          "options_furigana": [
+            "{磨|みが}きます",
+            "{着|き}ます",
+            "{洗|あら}います",
+            "{切|き}ります"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "手を 洗います (rửa tay).",
+          "skill_tag": "vocabulary_in_context"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-a-v-iikae-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_iikae",
+      "test_id": "ja-n5-a",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "言い換え類義 – N5 Bộ A",
+      "topic": "Từ chung",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "この　部屋は　「しずか」です。",
+          "prompt_furigana": "この　{部屋|へや}は　「しずか」です。",
+          "options": [
+            "にぎやかです",
+            "あかるいです",
+            "うるさくないです",
+            "ひろいです"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "しずか (yên tĩnh) gần nghĩa với うるさくない (không ồn).",
+          "skill_tag": "paraphrase"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "きのうは　「ひま」でした。",
+          "options": [
+            "いそがしかったです",
+            "いそがしくなかったです",
+            "さむかったです",
+            "たのしかったです"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "ひま (rảnh) = いそがしくない (không bận).",
+          "skill_tag": "paraphrase"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "この　くつは　「やすい」です。",
+          "options": [
+            "ながくないです",
+            "ちいさくないです",
+            "あたらしくないです",
+            "たかくないです"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "やすい (rẻ) = たかくない (không đắt).",
+          "skill_tag": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-a-g-keishiki-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_keishiki",
+      "test_id": "ja-n5-a",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "文法形式の判断 – N5 Bộ A",
+      "topic": "Ngữ pháp",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "わたしは　まいにち　バス（　　）　がっこうへ　いきます。",
+          "options": [
+            "で",
+            "を",
+            "に",
+            "が"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Chỉ phương tiện dùng trợ từ で: バスで.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "ここで　写真を　（　　）　いいですか。",
+          "prompt_furigana": "ここで　{写真|しゃしん}を　（　　）　いいですか。",
+          "options": [
+            "とって",
+            "とっても",
+            "とると",
+            "とった"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Xin phép dùng ～てもいいですか: とっても いいですか.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "わたしは　友達（　　）　映画を　見ました。",
+          "prompt_furigana": "わたしは　{友達|ともだち}（　　）　{映画|えいが}を　{見|み}ました。",
+          "options": [
+            "を",
+            "が",
+            "と",
+            "へ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Cùng với ai dùng と: 友達と.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "日本語は　難しい（　　）、おもしろいです。",
+          "prompt_furigana": "{日本語|にほんご}は　{難|むずか}しい（　　）、おもしろいです。",
+          "options": [
+            "ですから",
+            "ですと",
+            "でした",
+            "ですが"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "ですが = nhưng: khó nhưng thú vị.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "あした　テストが　ありますから、いま　宿題を　して（　　）。",
+          "prompt_furigana": "あした　テストが　ありますから、いま　{宿題|しゅくだい}を　して（　　）。",
+          "options": [
+            "あります",
+            "います",
+            "ください",
+            "ですか"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Đang làm dở dùng ～ています: しています.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "すずきさんは　わたし（　　）　ペンを　かしました。",
+          "options": [
+            "に",
+            "を",
+            "で",
+            "が"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Người nhận hành động cho mượn dùng に: わたしに.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "この　かばんは　誰（　　）　ですか。",
+          "prompt_furigana": "この　かばんは　{誰|だれ}（　　）　ですか。",
+          "options": [
+            "が",
+            "に",
+            "の",
+            "を"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "だれの (của ai) + ですか; の thay cho danh từ đã biết.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q8",
+          "type": "mcq",
+          "prompt": "きのう、レストランで　しょくじを　（　　）。",
+          "options": [
+            "します",
+            "しません",
+            "しましょう",
+            "しました"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "Có \"きのう\" nên dùng thể quá khứ: しました.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q9",
+          "type": "mcq",
+          "prompt": "母は　いま　買い物（　　）　いって　います。",
+          "prompt_furigana": "{母|はは}は　いま　{買|か}い{物|もの}（　　）　いって　います。",
+          "options": [
+            "を",
+            "に",
+            "が",
+            "で"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Mục đích của di chuyển dùng に: かいものに いく.",
+          "skill_tag": "ja_grammar_form"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-a-g-kumitate-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_kumitate",
+      "test_id": "ja-n5-a",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "文の組み立て – N5 Bộ A",
+      "topic": "Ngữ pháp",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "これは　＿＿　＿＿　＿★＿　＿＿　です。",
+          "options": [
+            "母が",
+            "ケーキ",
+            "私の",
+            "作った"
+          ],
+          "options_furigana": [
+            "{母|はは}が",
+            "ケーキ",
+            "{私|わたし}の",
+            "{作|つく}った"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "star_order": "3142",
+          "explanation_vi": "Câu đúng: これは 私の 母が 作った ケーキです (Đây là bánh mẹ tôi làm). Mảnh ở ★ là 作った.",
+          "skill_tag": "ja_sentence_order"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "この　＿＿　＿＿　＿★＿　＿＿　です。",
+          "options": [
+            "パンは",
+            "おいしい",
+            "とても",
+            "店の"
+          ],
+          "options_furigana": [
+            "パンは",
+            "おいしい",
+            "とても",
+            "{店|みせ}の"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "star_order": "4132",
+          "explanation_vi": "Câu đúng: この 店の パンは とても おいしいです. Mảnh ở ★ là とても.",
+          "skill_tag": "ja_sentence_order"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "私は　＿＿　＿＿　＿★＿　＿＿　です。",
+          "prompt_furigana": "{私|わたし}は　＿＿　＿＿　＿★＿　＿＿　です。",
+          "options": [
+            "白い",
+            "犬が",
+            "あの",
+            "好き"
+          ],
+          "options_furigana": [
+            "{白|しろ}い",
+            "{犬|いぬ}が",
+            "あの",
+            "{好|す}き"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "star_order": "3124",
+          "explanation_vi": "Câu đúng: 私は あの 白い 犬が 好きです. Mảnh ở ★ là 犬が.",
+          "skill_tag": "ja_sentence_order"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "私は　＿＿　＿＿　＿★＿　＿＿　行きます。",
+          "prompt_furigana": "{私|わたし}は　＿＿　＿＿　＿★＿　＿＿　{行|い}きます。",
+          "options": [
+            "一人で",
+            "海へ",
+            "およぎに",
+            "あした"
+          ],
+          "options_furigana": [
+            "{一人|ひとり}で",
+            "{海|うみ}へ",
+            "およぎに",
+            "あした"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "star_order": "4123",
+          "explanation_vi": "Câu đúng: 私は あした 一人で 海へ およぎに 行きます. Mảnh ở ★ là 海へ.",
+          "skill_tag": "ja_sentence_order"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-a-g-bunsho-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_bunsho",
+      "test_id": "ja-n5-a",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "文章の文法 – N5 Bộ A",
+      "topic": "Chủ nhật",
+      "passages": [
+        {
+          "text": "きのうは　日曜日でした。私は　（１）　公園へ　行きました。天気が　とても　（２）。公園で　友達（３）　会いました。二人で　昼ごはんを　食べて、夕方（４）　家へ　帰りました。",
+          "furigana": "きのうは　{日曜日|にちようび}でした。{私|わたし}は　（１）　{公園|こうえん}へ　{行|い}きました。{天気|てんき}が　とても　（２）。{公園|こうえん}で　{友達|ともだち}（３）　{会|あ}いました。{二人|ふたり}で　{昼|ひる}ごはんを　{食|た}べて、{夕方|ゆうがた}（４）　{家|いえ}へ　{帰|かえ}りました。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（１）",
+          "options": [
+            "ひとりで",
+            "ひとりに",
+            "ひとりを",
+            "ひとりが"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "ひとりで = một mình.",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "（２）",
+          "options": [
+            "いいです",
+            "いいでした",
+            "よかったです",
+            "よくなかったです"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Chuyện hôm qua, thời tiết tốt: よかったです.",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "（３）",
+          "options": [
+            "を",
+            "に",
+            "が",
+            "で"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "友達に 会います: gặp ai dùng に.",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "（４）",
+          "options": [
+            "で",
+            "が",
+            "に",
+            "を"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Chỉ thời điểm dùng に: 夕方に.",
+          "skill_tag": "ja_text_grammar"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-a-r-tanbun-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_tanbun",
+      "test_id": "ja-n5-a",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "内容理解（短文） – N5 Bộ A",
+      "topic": "Ghi chú",
+      "passages": [
+        {
+          "text": "山田さんへ\n今日は　早く　帰ります。冷蔵庫に　ケーキが　あります。食べても　いいですよ。\n母",
+          "furigana": "{山田|やまだ}さんへ\n{今日|きょう}は　{早|はや}く　{帰|かえ}ります。{冷蔵庫|れいぞうこ}に　ケーキが　あります。{食|た}べても　いいですよ。\n{母|はは}"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "ケーキは　どこに　ありますか。",
+          "options": [
+            "つくえの　上",
+            "かばんの　中",
+            "冷蔵庫の　中",
+            "友達の　家"
+          ],
+          "options_furigana": [
+            "つくえの　{上|うえ}",
+            "かばんの　{中|なか}",
+            "{冷蔵庫|れいぞうこ}の　{中|なか}",
+            "{友達|ともだち}の　{家|いえ}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "冷蔵庫に　ケーキが　あります。",
+          "explanation_vi": "Ghi chú viết 冷蔵庫に ケーキが あります.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-a-r-tanbun-02",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_tanbun",
+      "test_id": "ja-n5-a",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "内容理解（短文） – N5 Bộ A",
+      "topic": "Buổi sáng",
+      "passages": [
+        {
+          "text": "私は　毎朝　六時に　起きます。朝ごはんの　前に　犬と　散歩を　します。犬は　散歩が　大好きです。",
+          "furigana": "{私|わたし}は　{毎朝|まいあさ}　{六時|ろくじ}に　{起|お}きます。{朝|あさ}ごはんの　{前|まえ}に　{犬|いぬ}と　{散歩|さんぽ}を　します。{犬|いぬ}は　{散歩|さんぽ}が　{大好|だいす}きです。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "「私」は　朝ごはんの　前に　何を　しますか。",
+          "prompt_furigana": "「{私|わたし}」は　{朝|あさ}ごはんの　{前|まえ}に　{何|なに}を　しますか。",
+          "options": [
+            "しんぶんを　読みます",
+            "テレビを　見ます",
+            "ごはんを　作ります",
+            "犬と　散歩を　します"
+          ],
+          "options_furigana": [
+            "しんぶんを　{読|よ}みます",
+            "テレビを　{見|み}ます",
+            "ごはんを　{作|つく}ります",
+            "{犬|いぬ}と　{散歩|さんぽ}を　します"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "朝ごはんの　前に　犬と　散歩を　します。",
+          "explanation_vi": "Bài viết: 朝ごはんの 前に 犬と 散歩を します.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-a-r-chubun-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "test_id": "ja-n5-a",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "内容理解（中文） – N5 Bộ A",
+      "topic": "Bữa tiệc",
+      "passages": [
+        {
+          "text": "先週の　土曜日に、友達の　家で　パーティーが　ありました。パーティーは　七時からでした。私は　六時に　家を　出て、電車で　行きました。友達の　家は　駅から　近いですから、歩いて　五分です。パーティーでは、みんなで　料理を　作って、音楽を　聞きました。とても　楽しかったです。",
+          "furigana": "{先週|せんしゅう}の　{土曜日|どようび}に、{友達|ともだち}の　{家|いえ}で　パーティーが　ありました。パーティーは　{七時|しちじ}からでした。{私|わたし}は　{六時|ろくじ}に　{家|いえ}を　{出|で}て、{電車|でんしゃ}で　{行|い}きました。{友達|ともだち}の　{家|いえ}は　{駅|えき}から　{近|ちか}いですから、{歩|ある}いて　{五分|ごふん}です。パーティーでは、みんなで　{料理|りょうり}を　{作|つく}って、{音楽|おんがく}を　{聞|き}きました。とても　{楽|たの}しかったです。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "パーティーは　何時から　でしたか。",
+          "prompt_furigana": "パーティーは　{何時|なんじ}から　でしたか。",
+          "options": [
+            "六時",
+            "七時",
+            "八時",
+            "五時"
+          ],
+          "options_furigana": [
+            "{六時|ろくじ}",
+            "{七時|しちじ}",
+            "{八時|はちじ}",
+            "{五時|ごじ}"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "evidence": "パーティーは　七時からでした。",
+          "explanation_vi": "Bài viết: パーティーは 七時からでした.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "「私」は　友達の　家へ　どうやって　行きましたか。",
+          "prompt_furigana": "「{私|わたし}」は　{友達|ともだち}の　{家|いえ}へ　どうやって　{行|い}きましたか。",
+          "options": [
+            "バスで",
+            "じてんしゃで",
+            "電車で",
+            "歩いて"
+          ],
+          "options_furigana": [
+            "バスで",
+            "じてんしゃで",
+            "{電車|でんしゃ}で",
+            "{歩|ある}いて"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "電車で　行きました。",
+          "explanation_vi": "電車で 行きました; 歩いて 五分 chỉ là từ ga đến nhà bạn.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-a-r-joho-01",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_joho",
+      "test_id": "ja-n5-a",
+      "level": 1,
+      "jlpt_level": 5,
+      "status": "draft",
+      "title": "情報検索 – N5 Bộ A",
+      "topic": "Thông báo bể bơi",
+      "passages": [
+        {
+          "text": "プール　ごあんない\n開いている　日：月曜日、火曜日、木曜日、金曜日、土曜日\n水曜日と　日曜日は　やすみです。\n時間：午前九時から　午後六時まで\n料金：おとな　三百円　／　小学生　百円",
+          "furigana": "プール　ごあんない\n{開|あ}いている　{日|ひ}：{月曜日|げつようび}、{火曜日|かようび}、{木曜日|もくようび}、{金曜日|きんようび}、{土曜日|どようび}\n{水曜日|すいようび}と　{日曜日|にちようび}は　やすみです。\n{時間|じかん}：{午前|ごぜん}{九時|くじ}から　{午後|ごご}{六時|ろくじ}まで\n{料金|りょうきん}：おとな　{三百円|さんびゃくえん}　／　{小学生|しょうがくせい}　{百円|ひゃくえん}"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小学生の　山田さんは　金曜日の　午後に　プールへ　行きます。いくら　はらいますか。",
+          "prompt_furigana": "{小学生|しょうがくせい}の　{山田|やまだ}さんは　{金曜日|きんようび}の　{午後|ごご}に　プールへ　{行|い}きます。いくら　はらいますか。",
+          "options": [
+            "百円",
+            "二百円",
+            "三百円",
+            "はらいません"
+          ],
+          "options_furigana": [
+            "{百円|ひゃくえん}",
+            "{二百円|にひゃくえん}",
+            "{三百円|さんびゃくえん}",
+            "はらいません"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Thứ sáu có mở cửa; học sinh tiểu học trả 百円.",
+          "skill_tag": "ja_info_search"
+        }
+      ]
+    }
+  ]
+}
