@@ -3,7 +3,7 @@
     {
       "id": "zh-h2-bi",
       "name_vi": "so sánh với 比",
-      "rule_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj\nÝ nghĩa: A hơn B; phủ định “không bằng” dùng 没有.\nCách dùng: 比 đứng giữa hai vế so sánh, tính từ ở cuối. Muốn nhấn mức độ thì thêm 更 / 还 trước tính từ, hoặc 多了 / 一点儿 / số lượng sau tính từ.\nLỗi hay gặp của người Việt: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).\nVí dụ:\n1. 他比我高。 (Tā bǐ wǒ gāo.) — Anh ấy cao hơn tôi.\n2. 今天比昨天更冷。 (Jīntiān bǐ zuótiān gèng lěng.) — Hôm nay lạnh hơn hôm qua.\n3. 我没有他高。 (Wǒ méiyǒu tā gāo.) — Tôi không cao bằng anh ấy.\n4. 她比我大两岁。 (Tā bǐ wǒ dà liǎng suì.) — Cô ấy lớn hơn tôi hai tuổi.",
+      "rule_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj\nÝ nghĩa: A hơn B; phủ định “không bằng” dùng 没有.\nCách dùng: 比 đứng giữa hai vế so sánh, tính từ ở cuối. Muốn nhấn mức độ thì thêm 更 / 还 trước tính từ, hoặc 多了 / 一点儿 / số lượng sau tính từ.\nLỗi hay gặp của người Việt: Đặt tính từ trước 比 theo trật tự “cao hơn tôi” (×他高比我). Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).\nVí dụ:\n1. 他比我高。 (Tā bǐ wǒ gāo.) — Anh ấy cao hơn tôi.\n2. 今天比昨天更冷。 (Jīntiān bǐ zuótiān gèng lěng.) — Hôm nay lạnh hơn hôm qua.\n3. 我没有他高。 (Wǒ méiyǒu tā gāo.) — Tôi không cao bằng anh ấy.\n4. 她比我大两岁。 (Tā bǐ wǒ dà liǎng suì.) — Cô ấy lớn hơn tôi hai tuổi.",
       "level": 2,
       "order": 15,
       "lang": "zh",
@@ -12,7 +12,7 @@
     {
       "id": "zh-h2-de-deg",
       "name_vi": "得：bổ ngữ trạng thái",
-      "rule_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj\nÝ nghĩa: Nói hành động được thực hiện như thế nào (nhanh, tốt, đẹp…).\nCách dùng: Tính từ đứng sau 得 và thường có 很. Khi có tân ngữ, lặp động từ: 说汉语说得很好 (hoặc 汉语说得很好). Phủ định: V + 得 + 不 + adj.\nLỗi hay gặp của người Việt: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).\nVí dụ:\n1. 他跑得很快。 (Tā pǎo de hěn kuài.) — Anh ấy chạy rất nhanh.\n2. 她说汉语说得很好。 (Tā shuō Hànyǔ shuō de hěn hǎo.) — Cô ấy nói tiếng Hán rất tốt.\n3. 我做得不好。 (Wǒ zuò de bù hǎo.) — Tôi làm không tốt.",
+      "rule_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj\nÝ nghĩa: Nói hành động được thực hiện như thế nào (nhanh, tốt, đẹp…).\nCách dùng: Tính từ đứng sau 得 và thường có 很. Khi có tân ngữ, lặp động từ: 说汉语说得很好 (hoặc 汉语说得很好). Phủ định: V + 得 + 不 + adj.\nLỗi hay gặp của người Việt: Bỏ 得, dịch sát “chạy rất nhanh” (×他跑很快). Đặt tân ngữ sau 得 (×她说得汉语很好). Viết 的 hoặc 地 thay cho 得 (×他跑的很快).\nVí dụ:\n1. 他跑得很快。 (Tā pǎo de hěn kuài.) — Anh ấy chạy rất nhanh.\n2. 她说汉语说得很好。 (Tā shuō Hànyǔ shuō de hěn hǎo.) — Cô ấy nói tiếng Hán rất tốt.\n3. 我做得不好。 (Wǒ zuò de bù hǎo.) — Tôi làm không tốt.",
       "level": 2,
       "order": 16,
       "lang": "zh",
@@ -21,7 +21,7 @@
     {
       "id": "zh-h2-guo",
       "name_vi": "过：đã từng",
-      "rule_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？\nÝ nghĩa: Từng trải qua việc gì ít nhất một lần (kinh nghiệm).\nCách dùng: 过 đặt ngay sau động từ. Phủ định dùng 没(有) + V + 过, giữ 过. Hỏi: V + 过 … 吗？ hoặc … V 过没有？\nLỗi hay gặp của người Việt: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.\nVí dụ:\n1. 我去过北京。 (Wǒ qù guo Běijīng.) — Tôi đã từng đến Bắc Kinh.\n2. 他没吃过饺子。 (Tā méi chī guo jiǎozi.) — Anh ấy chưa từng ăn sủi cảo.\n3. 你看过这个电影吗？ (Nǐ kàn guo zhège diànyǐng ma?) — Bạn từng xem bộ phim này chưa?",
+      "rule_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？\nÝ nghĩa: Từng trải qua việc gì ít nhất một lần (kinh nghiệm).\nCách dùng: 过 đặt ngay sau động từ. Phủ định dùng 没(有) + V + 过, giữ 过. Hỏi: V + 过 … 吗？ hoặc … V 过没有？\nLỗi hay gặp của người Việt: Dùng 了 cho “đã từng”. Đặt 过 sau tân ngữ (×我去北京过). Phủ định bằng 不 + V + 过.\nVí dụ:\n1. 我去过北京。 (Wǒ qù guo Běijīng.) — Tôi đã từng đến Bắc Kinh.\n2. 他没吃过饺子。 (Tā méi chī guo jiǎozi.) — Anh ấy chưa từng ăn sủi cảo.\n3. 你看过这个电影吗？ (Nǐ kàn guo zhège diànyǐng ma?) — Bạn từng xem bộ phim này chưa?",
       "level": 2,
       "order": 17,
       "lang": "zh",
@@ -57,7 +57,7 @@
     {
       "id": "zh-h2-youzai",
       "name_vi": "又 và 再",
-      "rule_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)\nÝ nghĩa: Cả hai đều là “lại / nữa”; 又 cho việc đã xảy ra, 再 cho việc chưa xảy ra.\nCách dùng: 又 thường đi với 了 hoặc quá khứ. 再 dùng trong lời đề nghị, kế hoạch tương lai, cầu khiến: 请再说一遍.\nLỗi hay gặp của người Việt: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.\nVí dụ:\n1. 他昨天来了，今天又来了。 (Tā zuótiān lái le, jīntiān yòu lái le.) — Hôm qua anh ấy đến, hôm nay lại đến.\n2. 请再说一遍。 (Qǐng zài shuō yí biàn.) — Xin nói lại một lần nữa.\n3. 明天再来吧。 (Míngtiān zài lái ba.) — Mai hãy đến lại nhé.",
+      "rule_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)\nÝ nghĩa: Cả hai đều là “lại / nữa”; 又 cho việc đã xảy ra, 再 cho việc chưa xảy ra.\nCách dùng: 又 thường đi với 了 hoặc quá khứ. 再 dùng trong lời đề nghị, kế hoạch tương lai, cầu khiến: 请再说一遍.\nLỗi hay gặp của người Việt: Tiếng Việt chỉ có “lại / nữa” nên dùng 再 cho việc đã xảy ra (×他昨天再来了). Đặt “nữa” cuối câu theo tiếng Việt (×请说一遍再).\nVí dụ:\n1. 他昨天来了，今天又来了。 (Tā zuótiān lái le, jīntiān yòu lái le.) — Hôm qua anh ấy đến, hôm nay lại đến.\n2. 请再说一遍。 (Qǐng zài shuō yí biàn.) — Xin nói lại một lần nữa.\n3. 明天再来吧。 (Míngtiān zài lái ba.) — Mai hãy đến lại nhé.",
       "level": 2,
       "order": 21,
       "lang": "zh",
@@ -75,7 +75,7 @@
     {
       "id": "zh-h2-gei",
       "name_vi": "给：cho / làm cho ai",
-      "rule_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật\nÝ nghĩa: 给 + người đứng trước động từ để nói làm việc đó cho / đến ai; 给 cũng là động từ “cho”.\nCách dùng: Người nhận việc (gọi điện, viết thư, mua quà) đứng sau 给 và trước động từ. 请给我… là cách xin lịch sự.\nLỗi hay gặp của người Việt: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.\nVí dụ:\n1. 我给妈妈打电话。 (Wǒ gěi māma dǎ diànhuà.) — Tôi gọi điện cho mẹ.\n2. 他给我一本书。 (Tā gěi wǒ yì běn shū.) — Anh ấy cho tôi một cuốn sách.\n3. 请给我一杯茶。 (Qǐng gěi wǒ yì bēi chá.) — Xin cho tôi một cốc trà.",
+      "rule_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật\nÝ nghĩa: 给 + người đứng trước động từ để nói làm việc đó cho / đến ai; 给 cũng là động từ “cho”.\nCách dùng: Người nhận việc (gọi điện, viết thư, mua quà) đứng sau 给 và trước động từ. 请给我… là cách xin lịch sự.\nLỗi hay gặp của người Việt: Bỏ 给 (×我打电话妈妈). Dịch theo trật tự “gọi điện cho mẹ” (打电话给妈妈 có gặp trong khẩu ngữ, nhưng dạng chuẩn nên dùng là 给妈妈打电话).\nVí dụ:\n1. 我给妈妈打电话。 (Wǒ gěi māma dǎ diànhuà.) — Tôi gọi điện cho mẹ.\n2. 他给我一本书。 (Tā gěi wǒ yì běn shū.) — Anh ấy cho tôi một cuốn sách.\n3. 请给我一杯茶。 (Qǐng gěi wǒ yì bēi chá.) — Xin cho tôi một cốc trà.",
       "level": 2,
       "order": 23,
       "lang": "zh",
@@ -93,7 +93,7 @@
     {
       "id": "zh-h2-yinwei",
       "name_vi": "因为…所以…",
-      "rule_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả\nÝ nghĩa: Vì … nên …; nói lý do và kết quả.\nCách dùng: Tiếng Hán dùng được cả cặp 因为…所以…, và cũng có thể bỏ một vế. Không dùng 但是 trong cặp này.\nLỗi hay gặp của người Việt: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.\nVí dụ:\n1. 因为下雨，所以我没去。 (Yīnwèi xià yǔ, suǒyǐ wǒ méi qù.) — Vì trời mưa nên tôi không đi.\n2. 他病了，所以没来上课。 (Tā bìng le, suǒyǐ méi lái shàng kè.) — Anh ấy ốm nên không đến lớp.\n3. 我没去，因为我很忙。 (Wǒ méi qù, yīnwèi wǒ hěn máng.) — Tôi không đi vì tôi bận.",
+      "rule_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả\nÝ nghĩa: Vì … nên …; nói lý do và kết quả.\nCách dùng: Tiếng Hán dùng được cả cặp 因为…所以…, và cũng có thể bỏ một vế. Không dùng 但是 trong cặp này.\nLỗi hay gặp của người Việt: Ghép sai cặp liên từ (×因为…但是…). Đặt 所以 sau chủ ngữ (×因为下雨，我所以没去): 所以 luôn đứng đầu vế kết quả, còn 因为 đứng được trước hoặc sau chủ ngữ.\nVí dụ:\n1. 因为下雨，所以我没去。 (Yīnwèi xià yǔ, suǒyǐ wǒ méi qù.) — Vì trời mưa nên tôi không đi.\n2. 他病了，所以没来上课。 (Tā bìng le, suǒyǐ méi lái shàng kè.) — Anh ấy ốm nên không đến lớp.\n3. 我没去，因为我很忙。 (Wǒ méi qù, yīnwèi wǒ hěn máng.) — Tôi không đi vì tôi bận.",
       "level": 2,
       "order": 25,
       "lang": "zh",
@@ -111,7 +111,7 @@
     {
       "id": "zh-h2-yidian",
       "name_vi": "一点儿 và 有点儿",
-      "rule_vi": "Cấu trúc: adj + 一点儿 ; 有点儿 + adj ; V + 一点儿 + N\nÝ nghĩa: 一点儿: một chút (so sánh, đề nghị); 有点儿: hơi (thường chê, không hài lòng).\nCách dùng: 有点儿 đứng trước tính từ, hay đi với ý tiêu cực: 有点儿贵. 一点儿 đứng sau tính từ hoặc trước danh từ: 便宜一点儿, 喝一点儿水.\nLỗi hay gặp của người Việt: Đảo vị trí (×贵有点儿, ×一点儿贵).\nVí dụ:\n1. 这个有点儿贵。 (Zhège yǒudiǎnr guì.) — Cái này hơi đắt.\n2. 请便宜一点儿。 (Qǐng piányi yìdiǎnr.) — Xin rẻ hơn một chút.\n3. 我想喝一点儿水。 (Wǒ xiǎng hē yìdiǎnr shuǐ.) — Tôi muốn uống một chút nước.",
+      "rule_vi": "Cấu trúc: adj + 一点儿 ; 有点儿 + adj ; V + 一点儿 + N\nÝ nghĩa: 一点儿: một chút (so sánh, đề nghị); 有点儿: hơi (thường chê, không hài lòng).\nCách dùng: 有点儿 đứng trước tính từ, hay đi với ý tiêu cực: 有点儿贵. 一点儿 đứng sau tính từ hoặc trước danh từ: 便宜一点儿, 喝一点儿水.\nLỗi hay gặp của người Việt: Đảo vị trí (×贵有点儿, ×一点儿贵).\nVí dụ:\n1. 这个有点儿贵。 (Zhège yǒudiǎnr guì.) — Cái này hơi đắt.\n2. 能便宜一点儿吗？ (Néng piányi yìdiǎnr ma?) — Rẻ hơn một chút được không?\n3. 我想喝一点儿水。 (Wǒ xiǎng hē yìdiǎnr shuǐ.) — Tôi muốn uống một chút nước.",
       "level": 2,
       "order": 27,
       "lang": "zh",
@@ -120,7 +120,7 @@
     {
       "id": "zh-h2-lai-qu",
       "name_vi": "来 / 去 + nơi chốn + động từ",
-      "rule_vi": "Cấu trúc: S + 去 / 来 + nơi chốn (+ V + O)\nÝ nghĩa: Đi / đến một nơi để làm gì.\nCách dùng: 去 (đi, xa người nói) và 来 (đến, về phía người nói) đi thẳng với nơi chốn, không cần 到. Mục đích đặt sau nơi chốn.\nLỗi hay gặp của người Việt: Thêm 到 vô cớ (×我去到商店). Đặt mục đích trước 去 (×我买东西去商店).\nVí dụ:\n1. 我去商店买东西。 (Wǒ qù shāngdiàn mǎi dōngxi.) — Tôi đến cửa hàng mua đồ.\n2. 他来我家吃饭。 (Tā lái wǒ jiā chī fàn.) — Anh ấy đến nhà tôi ăn cơm.\n3. 请进来。 (Qǐng jìnlai.) — Mời vào.",
+      "rule_vi": "Cấu trúc: S + 去 / 来 + nơi chốn (+ V + O)\nÝ nghĩa: Đi / đến một nơi để làm gì.\nCách dùng: 去 (đi, xa người nói) và 来 (đến, về phía người nói) đi thẳng với nơi chốn, không cần 到. Mục đích đặt sau nơi chốn.\nLỗi hay gặp của người Việt: Thêm 到 vô cớ (×我去到商店). Đặt mục đích trước 去 (×我买东西去商店).\nVí dụ:\n1. 我去商店买东西。 (Wǒ qù shāngdiàn mǎi dōngxi.) — Tôi đến cửa hàng mua đồ.\n2. 他来我家吃饭。 (Tā lái wǒ jiā chī fàn.) — Anh ấy đến nhà tôi ăn cơm.\n3. 你什么时候来中国？ (Nǐ shénme shíhou lái Zhōngguó?) — Khi nào bạn đến Trung Quốc?",
       "level": 2,
       "order": 28,
       "lang": "zh",
@@ -144,7 +144,7 @@
       ],
       "explanation_vi": "So sánh hơn dùng 比.",
       "tip_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj",
-      "contrast_vi": "Lỗi hay gặp: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
+      "contrast_vi": "Lỗi hay gặp: Đặt tính từ trước 比 theo trật tự “cao hơn tôi” (×他高比我). Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
       "prompt": "Chọn từ đúng: 他___我高。（Anh ấy cao hơn tôi.）"
     },
     {
@@ -163,7 +163,7 @@
       ],
       "explanation_vi": "Sau 比 không dùng 很; muốn nói “nhiều” thì thêm 多了.",
       "tip_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj",
-      "contrast_vi": "Lỗi hay gặp: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
+      "contrast_vi": "Lỗi hay gặp: Đặt tính từ trước 比 theo trật tự “cao hơn tôi” (×他高比我). Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
       "prompt": "Chọn câu đúng: Anh ấy cao hơn tôi nhiều."
     },
     {
@@ -183,7 +183,7 @@
       ],
       "explanation_vi": "A 比 B + tính từ.",
       "tip_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj",
-      "contrast_vi": "Lỗi hay gặp: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
+      "contrast_vi": "Lỗi hay gặp: Đặt tính từ trước 比 theo trật tự “cao hơn tôi” (×他高比我). Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
       "prompt": "Xếp các mảnh thành câu đúng: Hôm nay nóng hơn hôm qua."
     },
     {
@@ -204,7 +204,7 @@
       ],
       "explanation_vi": "Số lượng đứng sau tính từ.",
       "tip_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj",
-      "contrast_vi": "Lỗi hay gặp: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
+      "contrast_vi": "Lỗi hay gặp: Đặt tính từ trước 比 theo trật tự “cao hơn tôi” (×他高比我). Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
       "prompt": "Xếp các mảnh thành câu đúng: Cô ấy lớn hơn tôi hai tuổi."
     },
     {
@@ -220,7 +220,7 @@
       ],
       "explanation_vi": "Sau 比 bỏ 很, dùng 更 nếu cần nhấn.",
       "tip_vi": "Cấu trúc: A 比 B + adj (+ 多了 / 一点儿 / số lượng) ; A 没有 B + adj",
-      "contrast_vi": "Lỗi hay gặp: Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
+      "contrast_vi": "Lỗi hay gặp: Đặt tính từ trước 比 theo trật tự “cao hơn tôi” (×他高比我). Thêm 很 sau 比 (×他比我很高). Dùng 不比 để nói “không bằng” (đúng: 没有).",
       "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 这个比那个很贵。（Cái này đắt hơn cái kia.）"
     },
     {
@@ -239,7 +239,7 @@
       ],
       "explanation_vi": "得 nối động từ với bổ ngữ trạng thái.",
       "tip_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj",
-      "contrast_vi": "Lỗi hay gặp: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 得, dịch sát “chạy rất nhanh” (×他跑很快). Đặt tân ngữ sau 得 (×她说得汉语很好). Viết 的 hoặc 地 thay cho 得 (×他跑的很快).",
       "prompt": "Chọn từ đúng: 他跑___很快。"
     },
     {
@@ -258,7 +258,7 @@
       ],
       "explanation_vi": "Có tân ngữ thì lặp động từ trước 得.",
       "tip_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj",
-      "contrast_vi": "Lỗi hay gặp: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 得, dịch sát “chạy rất nhanh” (×他跑很快). Đặt tân ngữ sau 得 (×她说得汉语很好). Viết 的 hoặc 地 thay cho 得 (×他跑的很快).",
       "prompt": "Chọn câu đúng: Cô ấy hát rất hay."
     },
     {
@@ -278,7 +278,7 @@
       ],
       "explanation_vi": "V + 得 + adj.",
       "tip_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj",
-      "contrast_vi": "Lỗi hay gặp: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 得, dịch sát “chạy rất nhanh” (×他跑很快). Đặt tân ngữ sau 得 (×她说得汉语很好). Viết 的 hoặc 地 thay cho 得 (×他跑的很快).",
       "prompt": "Xếp các mảnh thành câu đúng: Anh ấy chạy rất nhanh."
     },
     {
@@ -301,7 +301,7 @@
       ],
       "explanation_vi": "Lặp động từ khi có tân ngữ.",
       "tip_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj",
-      "contrast_vi": "Lỗi hay gặp: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 得, dịch sát “chạy rất nhanh” (×他跑很快). Đặt tân ngữ sau 得 (×她说得汉语很好). Viết 的 hoặc 地 thay cho 得 (×他跑的很快).",
       "prompt": "Xếp các mảnh thành câu đúng: Cô ấy nói tiếng Hán rất tốt."
     },
     {
@@ -316,7 +316,7 @@
       ],
       "explanation_vi": "Bổ ngữ trạng thái dùng 得 (de), không phải 的.",
       "tip_vi": "Cấu trúc: S + V + 得 + adj ; S + V + O + V + 得 + adj",
-      "contrast_vi": "Lỗi hay gặp: Dùng 的 hoặc 地 thay cho 得. Đặt “rất” trước động từ (×他很跑快).",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 得, dịch sát “chạy rất nhanh” (×他跑很快). Đặt tân ngữ sau 得 (×她说得汉语很好). Viết 的 hoặc 地 thay cho 得 (×他跑的很快).",
       "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 他跑的很快。（Anh ấy chạy rất nhanh.）"
     },
     {
@@ -335,7 +335,7 @@
       ],
       "explanation_vi": "“Đã từng” dùng 过 sau động từ.",
       "tip_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？",
-      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.",
+      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Đặt 过 sau tân ngữ (×我去北京过). Phủ định bằng 不 + V + 过.",
       "prompt": "Chọn từ đúng: 我去___北京。（Tôi đã từng đến Bắc Kinh.）"
     },
     {
@@ -344,18 +344,18 @@
       "kind": "choose",
       "level": 2,
       "choices": [
-        "我没吃过烤鸭。",
-        "我不吃过烤鸭。",
-        "我没吃了烤鸭。"
+        "我没吃过中国菜。",
+        "我不吃过中国菜。",
+        "我没吃了中国菜。"
       ],
       "tokens": [],
       "answers": [
-        "我没吃过烤鸭。"
+        "我没吃过中国菜。"
       ],
       "explanation_vi": "Phủ định kinh nghiệm: 没 + V + 过.",
       "tip_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？",
-      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.",
-      "prompt": "Chọn câu đúng: Tôi chưa từng ăn vịt quay."
+      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Đặt 过 sau tân ngữ (×我去北京过). Phủ định bằng 不 + V + 过.",
+      "prompt": "Chọn câu đúng: Tôi chưa từng ăn món Trung Quốc."
     },
     {
       "id": "zh-h2-guo-3",
@@ -373,7 +373,7 @@
       ],
       "explanation_vi": "V + 过 + nơi chốn.",
       "tip_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？",
-      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.",
+      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Đặt 过 sau tân ngữ (×我去北京过). Phủ định bằng 不 + V + 过.",
       "prompt": "Xếp các mảnh thành câu đúng: Tôi đã từng đến Bắc Kinh."
     },
     {
@@ -394,7 +394,7 @@
       ],
       "explanation_vi": "Hỏi bằng 吗 cuối câu.",
       "tip_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？",
-      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.",
+      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Đặt 过 sau tân ngữ (×我去北京过). Phủ định bằng 不 + V + 过.",
       "prompt": "Xếp các mảnh thành câu đúng: Bạn từng xem bộ phim này chưa?"
     },
     {
@@ -409,7 +409,7 @@
       ],
       "explanation_vi": "Chưa từng: 没 + V + 过.",
       "tip_vi": "Cấu trúc: V + 过 (+ O) ; 没(有) + V + 过 ; V + 过 + O + 吗？",
-      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Phủ định bằng 不 + V + 过.",
+      "contrast_vi": "Lỗi hay gặp: Dùng 了 cho “đã từng”. Đặt 过 sau tân ngữ (×我去北京过). Phủ định bằng 不 + V + 过.",
       "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我不去过上海。（Tôi chưa từng đến Thượng Hải.）"
     },
     {
@@ -522,7 +522,7 @@
       "explanation_vi": "Quy định không cho phép: 不能.",
       "tip_vi": "Cấu trúc: S + 能 / 可以 / 会 + V ; phủ định: 不能 / 不可以 / 不会",
       "contrast_vi": "Lỗi hay gặp: Dùng 会 để xin phép. Dùng 可以 để nói kỹ năng (×我可以说汉语 khi muốn nói “biết nói”).",
-      "prompt": "Chọn từ đúng: 这里不___抽烟。（Ở đây không được hút thuốc.）"
+      "prompt": "Chọn từ đúng: 这里不___照相。（Ở đây không được chụp ảnh.）"
     },
     {
       "id": "zh-h2-nengkeyi-2",
@@ -709,7 +709,7 @@
       ],
       "explanation_vi": "Việc lặp lại đã xảy ra: 又.",
       "tip_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)",
-      "contrast_vi": "Lỗi hay gặp: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.",
+      "contrast_vi": "Lỗi hay gặp: Tiếng Việt chỉ có “lại / nữa” nên dùng 再 cho việc đã xảy ra (×他昨天再来了). Đặt “nữa” cuối câu theo tiếng Việt (×请说一遍再).",
       "prompt": "Chọn từ đúng: 他昨天来了，今天___来了。"
     },
     {
@@ -728,7 +728,7 @@
       ],
       "explanation_vi": "Đề nghị làm lại: 再.",
       "tip_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)",
-      "contrast_vi": "Lỗi hay gặp: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.",
+      "contrast_vi": "Lỗi hay gặp: Tiếng Việt chỉ có “lại / nữa” nên dùng 再 cho việc đã xảy ra (×他昨天再来了). Đặt “nữa” cuối câu theo tiếng Việt (×请说一遍再).",
       "prompt": "Chọn từ đúng: 请你___说一遍。"
     },
     {
@@ -748,7 +748,7 @@
       ],
       "explanation_vi": "再 đứng trước động từ.",
       "tip_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)",
-      "contrast_vi": "Lỗi hay gặp: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.",
+      "contrast_vi": "Lỗi hay gặp: Tiếng Việt chỉ có “lại / nữa” nên dùng 再 cho việc đã xảy ra (×他昨天再来了). Đặt “nữa” cuối câu theo tiếng Việt (×请说一遍再).",
       "prompt": "Xếp các mảnh thành câu đúng: Xin nói lại một lần nữa."
     },
     {
@@ -770,7 +770,7 @@
       ],
       "explanation_vi": "又 … 了 cho việc đã lặp lại.",
       "tip_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)",
-      "contrast_vi": "Lỗi hay gặp: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.",
+      "contrast_vi": "Lỗi hay gặp: Tiếng Việt chỉ có “lại / nữa” nên dùng 再 cho việc đã xảy ra (×他昨天再来了). Đặt “nữa” cuối câu theo tiếng Việt (×请说一遍再).",
       "prompt": "Xếp các mảnh thành câu đúng: Hôm nay anh ấy lại đến rồi."
     },
     {
@@ -785,7 +785,7 @@
       ],
       "explanation_vi": "Việc chưa xảy ra dùng 再.",
       "tip_vi": "Cấu trúc: 又 + V (lặp lại, đã xảy ra) ; 再 + V (lặp lại, sẽ xảy ra)",
-      "contrast_vi": "Lỗi hay gặp: Dùng một từ cho cả hai trường hợp. Nói 再 cho việc đã xảy ra.",
+      "contrast_vi": "Lỗi hay gặp: Tiếng Việt chỉ có “lại / nữa” nên dùng 再 cho việc đã xảy ra (×他昨天再来了). Đặt “nữa” cuối câu theo tiếng Việt (×请说一遍再).",
       "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我明天又来看你。（Ngày mai tôi sẽ lại đến thăm bạn.）"
     },
     {
@@ -841,7 +841,8 @@
         "看电影"
       ],
       "answers": [
-        "我和朋友一起去看电影。"
+        "我和朋友一起去看电影。",
+        "朋友和我一起去看电影。"
       ],
       "explanation_vi": "S + 和 + người + 一起 + V.",
       "tip_vi": "Cấu trúc: S + 跟 / 和 + A + 一起 + V ; A 和 B",
@@ -862,7 +863,8 @@
         "学习"
       ],
       "answers": [
-        "他跟我一起学习。"
+        "他跟我一起学习。",
+        "我跟他一起学习。"
       ],
       "explanation_vi": "跟 và 和 dùng như nhau ở đây.",
       "tip_vi": "Cấu trúc: S + 跟 / 和 + A + 一起 + V ; A 和 B",
@@ -892,7 +894,7 @@
       "level": 2,
       "choices": [
         "给",
-        "和",
+        "对",
         "在"
       ],
       "tokens": [],
@@ -901,8 +903,8 @@
       ],
       "explanation_vi": "“Cho (ai)” đứng trước động từ: 给.",
       "tip_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật",
-      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.",
-      "prompt": "Chọn từ đúng: 我___妈妈打电话。"
+      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch theo trật tự “gọi điện cho mẹ” (打电话给妈妈 có gặp trong khẩu ngữ, nhưng dạng chuẩn nên dùng là 给妈妈打电话).",
+      "prompt": "Chọn từ đúng: 我___妈妈打电话。（Tôi gọi điện cho mẹ.）"
     },
     {
       "id": "zh-h2-gei-2",
@@ -920,7 +922,7 @@
       ],
       "explanation_vi": "给 làm động từ “cho”.",
       "tip_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật",
-      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch theo trật tự “gọi điện cho mẹ” (打电话给妈妈 có gặp trong khẩu ngữ, nhưng dạng chuẩn nên dùng là 给妈妈打电话).",
       "prompt": "Chọn từ đúng: 他___我一本书。（Anh ấy cho tôi một cuốn sách.）"
     },
     {
@@ -941,7 +943,7 @@
       ],
       "explanation_vi": "给 + người + động từ.",
       "tip_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật",
-      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch theo trật tự “gọi điện cho mẹ” (打电话给妈妈 có gặp trong khẩu ngữ, nhưng dạng chuẩn nên dùng là 给妈妈打电话).",
       "prompt": "Xếp các mảnh thành câu đúng: Tôi gọi điện cho mẹ."
     },
     {
@@ -962,7 +964,7 @@
       ],
       "explanation_vi": "给 + người + số lượng + vật.",
       "tip_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật",
-      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch theo trật tự “gọi điện cho mẹ” (打电话给妈妈 có gặp trong khẩu ngữ, nhưng dạng chuẩn nên dùng là 给妈妈打电话).",
       "prompt": "Xếp các mảnh thành câu đúng: Xin cho tôi một cốc trà."
     },
     {
@@ -977,7 +979,7 @@
       ],
       "explanation_vi": "Thêm 给 và đưa người nhận lên trước động từ.",
       "tip_vi": "Cấu trúc: S + 给 + người + V ; S + 给 + người + vật",
-      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch “gọi cho mẹ” theo thứ tự tiếng Việt.",
+      "contrast_vi": "Lỗi hay gặp: Bỏ 给 (×我打电话妈妈). Dịch theo trật tự “gọi điện cho mẹ” (打电话给妈妈 có gặp trong khẩu ngữ, nhưng dạng chuẩn nên dùng là 给妈妈打电话).",
       "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我打电话妈妈。（Tôi gọi điện cho mẹ.）"
     },
     {
@@ -1089,7 +1091,7 @@
       ],
       "explanation_vi": "Nguyên nhân mở đầu bằng 因为.",
       "tip_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả",
-      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.",
+      "contrast_vi": "Lỗi hay gặp: Ghép sai cặp liên từ (×因为…但是…). Đặt 所以 sau chủ ngữ (×因为下雨，我所以没去): 所以 luôn đứng đầu vế kết quả, còn 因为 đứng được trước hoặc sau chủ ngữ.",
       "prompt": "Chọn từ đúng: ___下雨，所以我没去。"
     },
     {
@@ -1108,7 +1110,7 @@
       ],
       "explanation_vi": "Kết quả mở đầu bằng 所以.",
       "tip_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả",
-      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.",
+      "contrast_vi": "Lỗi hay gặp: Ghép sai cặp liên từ (×因为…但是…). Đặt 所以 sau chủ ngữ (×因为下雨，我所以没去): 所以 luôn đứng đầu vế kết quả, còn 因为 đứng được trước hoặc sau chủ ngữ.",
       "prompt": "Chọn từ đúng: 因为他病了，___没来上课。"
     },
     {
@@ -1129,7 +1131,7 @@
       ],
       "explanation_vi": "Hai vế nối bởi 因为…所以….",
       "tip_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả",
-      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.",
+      "contrast_vi": "Lỗi hay gặp: Ghép sai cặp liên từ (×因为…但是…). Đặt 所以 sau chủ ngữ (×因为下雨，我所以没去): 所以 luôn đứng đầu vế kết quả, còn 因为 đứng được trước hoặc sau chủ ngữ.",
       "prompt": "Xếp các mảnh thành câu đúng: Vì trời mưa nên tôi không đi."
     },
     {
@@ -1150,7 +1152,7 @@
       ],
       "explanation_vi": "Có thể bỏ 因为 nếu đã có 所以.",
       "tip_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả",
-      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.",
+      "contrast_vi": "Lỗi hay gặp: Ghép sai cặp liên từ (×因为…但是…). Đặt 所以 sau chủ ngữ (×因为下雨，我所以没去): 所以 luôn đứng đầu vế kết quả, còn 因为 đứng được trước hoặc sau chủ ngữ.",
       "prompt": "Xếp các mảnh thành câu đúng: Anh ấy ốm nên không đến lớp."
     },
     {
@@ -1165,7 +1167,7 @@
       ],
       "explanation_vi": "但是 chỉ ý đối lập; kết quả dùng 所以.",
       "tip_vi": "Cấu trúc: 因为 + nguyên nhân，所以 + kết quả",
-      "contrast_vi": "Lỗi hay gặp: Dùng 但是 thay 所以. Đặt 因为 ở vế kết quả khi muốn dùng cặp.",
+      "contrast_vi": "Lỗi hay gặp: Ghép sai cặp liên từ (×因为…但是…). Đặt 所以 sau chủ ngữ (×因为下雨，我所以没去): 所以 luôn đứng đầu vế kết quả, còn 因为 đứng được trước hoặc sau chủ ngữ.",
       "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 因为下雨，但是我没去。（Vì trời mưa nên tôi không đi.）"
     },
     {
@@ -1204,7 +1206,7 @@
       "explanation_vi": "Câu trần thuật dùng 或者.",
       "tip_vi": "Cấu trúc: A 还是 B？ (hỏi chọn) ; A 或者 B (câu trần thuật)",
       "contrast_vi": "Lỗi hay gặp: Dùng 或者 trong câu hỏi “A hay B?”.",
-      "prompt": "Chọn từ đúng: 周末我想看电影___逛街。（câu trần thuật）"
+      "prompt": "Chọn từ đúng: 周末我想看电影___去公园。（Cuối tuần tôi muốn xem phim hoặc đi công viên.）"
     },
     {
       "id": "zh-h2-haishi-huozhe-3",
@@ -1220,7 +1222,8 @@
         "咖啡"
       ],
       "answers": [
-        "你喝茶还是咖啡？"
+        "你喝茶还是咖啡？",
+        "你喝咖啡还是茶？"
       ],
       "explanation_vi": "A 还是 B ở dạng câu hỏi.",
       "tip_vi": "Cấu trúc: A 还是 B？ (hỏi chọn) ; A 或者 B (câu trần thuật)",
@@ -1239,16 +1242,18 @@
         "想",
         "看电影",
         "或者",
-        "逛街"
+        "去公园"
       ],
       "answers": [
-        "周末我想看电影或者逛街。",
-        "我周末想看电影或者逛街。"
+        "周末我想看电影或者去公园。",
+        "我周末想看电影或者去公园。",
+        "周末我想去公园或者看电影。",
+        "我周末想去公园或者看电影。"
       ],
       "explanation_vi": "或者 liệt kê khả năng trong câu trần thuật.",
       "tip_vi": "Cấu trúc: A 还是 B？ (hỏi chọn) ; A 或者 B (câu trần thuật)",
       "contrast_vi": "Lỗi hay gặp: Dùng 或者 trong câu hỏi “A hay B?”.",
-      "prompt": "Xếp các mảnh thành câu đúng: Cuối tuần tôi muốn xem phim hoặc đi dạo phố."
+      "prompt": "Xếp các mảnh thành câu đúng: Cuối tuần tôi muốn xem phim hoặc đi công viên."
     },
     {
       "id": "zh-h2-haishi-huozhe-5",
@@ -1329,17 +1334,18 @@
       "level": 2,
       "choices": [],
       "tokens": [
-        "请",
+        "能",
         "便宜",
-        "一点儿"
+        "一点儿",
+        "吗"
       ],
       "answers": [
-        "请便宜一点儿。"
+        "能便宜一点儿吗？"
       ],
       "explanation_vi": "adj + 一点儿.",
       "tip_vi": "Cấu trúc: adj + 一点儿 ; 有点儿 + adj ; V + 一点儿 + N",
       "contrast_vi": "Lỗi hay gặp: Đảo vị trí (×贵有点儿, ×一点儿贵).",
-      "prompt": "Xếp các mảnh thành câu đúng: Xin rẻ hơn một chút."
+      "prompt": "Xếp các mảnh thành câu đúng: Rẻ hơn một chút được không?"
     },
     {
       "id": "zh-h2-yidian-5",
@@ -1373,7 +1379,7 @@
       "explanation_vi": "Đi đến nơi để làm gì: 去 + nơi chốn + V.",
       "tip_vi": "Cấu trúc: S + 去 / 来 + nơi chốn (+ V + O)",
       "contrast_vi": "Lỗi hay gặp: Thêm 到 vô cớ (×我去到商店). Đặt mục đích trước 去 (×我买东西去商店).",
-      "prompt": "Chọn từ đúng: 我___商店买东西。"
+      "prompt": "Chọn từ đúng: 我___商店买东西。（Tôi đi cửa hàng mua đồ.）"
     },
     {
       "id": "zh-h2-lai-qu-2",
@@ -1392,7 +1398,7 @@
       "explanation_vi": "Đến chỗ người nói dùng 来.",
       "tip_vi": "Cấu trúc: S + 去 / 来 + nơi chốn (+ V + O)",
       "contrast_vi": "Lỗi hay gặp: Thêm 到 vô cớ (×我去到商店). Đặt mục đích trước 去 (×我买东西去商店).",
-      "prompt": "Chọn từ đúng: 他___我家吃饭。（Anh ấy đến nhà tôi ăn cơm.）"
+      "prompt": "Chọn từ đúng: 你___我家吃饭吧，我在家等你。（Bạn đến nhà tôi ăn cơm nhé, tôi ở nhà đợi bạn.）"
     },
     {
       "id": "zh-h2-lai-qu-3",

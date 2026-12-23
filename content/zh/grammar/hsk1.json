@@ -21,7 +21,7 @@
     {
       "id": "zh-h1-ma-ne",
       "name_vi": "câu hỏi 吗 và 呢",
-      "rule_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？\nÝ nghĩa: 吗 biến câu thành câu hỏi có/không; 呢 hỏi lại “còn … thì sao?”.\nCách dùng: 吗 đứng cuối câu, giữ nguyên trật tự từ. 吗 không đi cùng từ để hỏi (什么, 谁, 哪). 呢 dùng khi đã có ngữ cảnh: 我很好，你呢？\nLỗi hay gặp của người Việt: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).\nVí dụ:\n1. 你是学生吗？ (Nǐ shì xuésheng ma?) — Bạn là học sinh à?\n2. 我很好，你呢？ (Wǒ hěn hǎo, nǐ ne?) — Tôi khỏe, còn bạn?\n3. 你喝茶吗？ (Nǐ hē chá ma?) — Bạn uống trà không?",
+      "rule_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？\nÝ nghĩa: 吗 biến câu thành câu hỏi có/không; 呢 hỏi lại “còn … thì sao?”.\nCách dùng: 吗 đứng cuối câu, giữ nguyên trật tự từ. 吗 không đi cùng từ để hỏi (什么, 谁, 哪). 呢 dùng khi đã có ngữ cảnh: 我很好，你呢？\nLỗi hay gặp của người Việt: Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗) hoặc vào câu hỏi chính phản (×你是不是学生吗).\nVí dụ:\n1. 你是学生吗？ (Nǐ shì xuésheng ma?) — Bạn có phải là học sinh không?\n2. 我很好，你呢？ (Wǒ hěn hǎo, nǐ ne?) — Tôi khỏe, còn bạn?\n3. 你喝茶吗？ (Nǐ hē chá ma?) — Bạn uống trà không?",
       "level": 1,
       "order": 3,
       "lang": "zh",
@@ -39,7 +39,7 @@
     {
       "id": "zh-h1-de-poss",
       "name_vi": "的：sở hữu và định ngữ",
-      "rule_vi": "Cấu trúc: Định ngữ + 的 + danh từ\nÝ nghĩa: Chỉ sở hữu hoặc bổ nghĩa cho danh từ (của …).\nCách dùng: Người sở hữu đứng trước 的, vật bị sở hữu đứng sau. Với người thân hoặc tập thể gần gũi có thể bỏ 的: 我妈妈, 我们学校.\nLỗi hay gặp của người Việt: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).\nVí dụ:\n1. 这是我的书。 (Zhè shì wǒ de shū.) — Đây là sách của tôi.\n2. 她是我的朋友。 (Tā shì wǒ de péngyou.) — Cô ấy là bạn của tôi.\n3. 我妈妈很忙。 (Wǒ māma hěn máng.) — Mẹ tôi rất bận.",
+      "rule_vi": "Cấu trúc: Định ngữ + 的 + danh từ\nÝ nghĩa: Chỉ sở hữu hoặc bổ nghĩa cho danh từ (của …).\nCách dùng: Người sở hữu đứng trước 的, vật bị sở hữu đứng sau. Với người thân hoặc tập thể gần gũi có thể bỏ 的: 我妈妈, 我们学校.\nLỗi hay gặp của người Việt: Dịch sát “sách của tôi” thành 书的我 (đúng: 我的书): người sở hữu luôn đứng trước 的.\nVí dụ:\n1. 这是我的书。 (Zhè shì wǒ de shū.) — Đây là sách của tôi.\n2. 她是我的朋友。 (Tā shì wǒ de péngyou.) — Cô ấy là bạn của tôi.\n3. 我妈妈很忙。 (Wǒ māma hěn máng.) — Mẹ tôi rất bận.",
       "level": 1,
       "order": 5,
       "lang": "zh",
@@ -93,7 +93,7 @@
     {
       "id": "zh-h1-hen-adj",
       "name_vi": "很 + tính từ",
-      "rule_vi": "Cấu trúc: S + 很 + adj ; S + 不 + adj\nÝ nghĩa: Tính từ làm vị ngữ trực tiếp, thường kèm 很 (nghĩa đã yếu đi).\nCách dùng: Không dùng 是 trước tính từ vị ngữ. Câu chỉ có tính từ trần mang nghĩa so sánh ngầm (他高，他不高), nên câu đơn thường thêm 很. Phủ định dùng 不 và bỏ 很.\nLỗi hay gặp của người Việt: Thêm 是 (×他是高). Bỏ 很 khiến câu nghe như đang so sánh.\nVí dụ:\n1. 他很高。 (Tā hěn gāo.) — Anh ấy rất cao.\n2. 今天很热。 (Jīntiān hěn rè.) — Hôm nay rất nóng.\n3. 这个菜不好吃。 (Zhège cài bù hǎochī.) — Món này không ngon.",
+      "rule_vi": "Cấu trúc: S + 很 + adj ; S + 不 + adj\nÝ nghĩa: Tính từ làm vị ngữ trực tiếp, thường kèm 很 (nghĩa đã yếu đi).\nCách dùng: Không dùng 是 trước tính từ vị ngữ. Tính từ trần trong câu khẳng định thường mang ý so sánh, đối chiếu (他高，我矮: anh ấy cao, còn tôi thấp), nên câu đơn thường thêm 很. Phủ định dùng 不 và bỏ 很.\nLỗi hay gặp của người Việt: Thêm 是 (×他是高). Bỏ 很 khiến câu nghe như đang so sánh.\nVí dụ:\n1. 他很高。 (Tā hěn gāo.) — Anh ấy rất cao.\n2. 今天很热。 (Jīntiān hěn rè.) — Hôm nay rất nóng.\n3. 这个菜不好吃。 (Zhège cài bù hǎochī.) — Món này không ngon.",
       "level": 1,
       "order": 11,
       "lang": "zh",
@@ -102,7 +102,7 @@
     {
       "id": "zh-h1-modal",
       "name_vi": "động từ năng nguyện 想 / 要 / 会",
-      "rule_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会\nÝ nghĩa: 想: muốn, định; 要: muốn, cần, sắp; 会: biết (qua học tập).\nCách dùng: Động từ năng nguyện đứng trước động từ chính, không cần từ nối. 会 nói kỹ năng học được: 会说汉语. Phủ định đặt 不 trước động từ năng nguyện.\nLỗi hay gặp của người Việt: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.\nVí dụ:\n1. 我想喝水。 (Wǒ xiǎng hē shuǐ.) — Tôi muốn uống nước.\n2. 她会说汉语。 (Tā huì shuō Hànyǔ.) — Cô ấy biết nói tiếng Hán.\n3. 我不想去。 (Wǒ bù xiǎng qù.) — Tôi không muốn đi.",
+      "rule_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不会\nÝ nghĩa: 想: muốn, định; 要: muốn, cần, sắp; 会: biết (qua học tập).\nCách dùng: Động từ năng nguyện đứng trước động từ chính, không cần từ nối. 会 nói kỹ năng học được: 会说汉语. Phủ định đặt 不 trước động từ năng nguyện; 要 “muốn” thường phủ định bằng 不想, vì 不要 + V hay mang nghĩa “đừng” (不要去！).\nLỗi hay gặp của người Việt: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Dùng 不要 + V để nói “không muốn” (dễ bị hiểu là “đừng”).\nVí dụ:\n1. 我想喝水。 (Wǒ xiǎng hē shuǐ.) — Tôi muốn uống nước.\n2. 她会说汉语。 (Tā huì shuō Hànyǔ.) — Cô ấy biết nói tiếng Hán.\n3. 我不想去。 (Wǒ bù xiǎng qù.) — Tôi không muốn đi.",
       "level": 1,
       "order": 12,
       "lang": "zh",
@@ -328,8 +328,8 @@
       ],
       "explanation_vi": "Hỏi có/không: thêm 吗 cuối câu.",
       "tip_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？",
-      "contrast_vi": "Lỗi hay gặp: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).",
-      "prompt": "Chọn từ đúng: 你是学生___？"
+      "contrast_vi": "Lỗi hay gặp: Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗) hoặc vào câu hỏi chính phản (×你是不是学生吗).",
+      "prompt": "Chọn từ đúng: 你是学生___？（Bạn có phải là học sinh không?）"
     },
     {
       "id": "zh-h1-ma-ne-2",
@@ -347,7 +347,7 @@
       ],
       "explanation_vi": "呢 hỏi lại theo ngữ cảnh đã nêu.",
       "tip_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？",
-      "contrast_vi": "Lỗi hay gặp: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).",
+      "contrast_vi": "Lỗi hay gặp: Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗) hoặc vào câu hỏi chính phản (×你是不是学生吗).",
       "prompt": "Chọn từ đúng: 我很忙，你___？（Tôi bận, còn bạn?）"
     },
     {
@@ -367,7 +367,7 @@
       ],
       "explanation_vi": "Giữ trật tự câu trần thuật rồi thêm 吗.",
       "tip_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？",
-      "contrast_vi": "Lỗi hay gặp: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).",
+      "contrast_vi": "Lỗi hay gặp: Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗) hoặc vào câu hỏi chính phản (×你是不是学生吗).",
       "prompt": "Xếp các mảnh thành câu đúng: Bạn uống trà không?"
     },
     {
@@ -387,7 +387,7 @@
       ],
       "explanation_vi": "A，B 呢？ = “A thế này, còn B?”.",
       "tip_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？",
-      "contrast_vi": "Lỗi hay gặp: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).",
+      "contrast_vi": "Lỗi hay gặp: Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗) hoặc vào câu hỏi chính phản (×你是不是学生吗).",
       "prompt": "Xếp các mảnh thành câu đúng: Tôi khỏe, còn bạn?"
     },
     {
@@ -402,7 +402,7 @@
       ],
       "explanation_vi": "已有 từ để hỏi 什么 thì không thêm 吗.",
       "tip_vi": "Cấu trúc: Câu trần thuật + 吗？ ; A，B 呢？",
-      "contrast_vi": "Lỗi hay gặp: Đảo chủ ngữ – động từ như tiếng Anh. Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗).",
+      "contrast_vi": "Lỗi hay gặp: Thêm 吗 vào câu đã có từ để hỏi (×你叫什么名字吗) hoặc vào câu hỏi chính phản (×你是不是学生吗).",
       "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 你叫什么名字吗？（Bạn tên là gì?）"
     },
     {
@@ -470,17 +470,19 @@
       "level": 1,
       "choices": [],
       "tokens": [
-        "他",
-        "是",
-        "谁"
+        "你家",
+        "有",
+        "几",
+        "口",
+        "人"
       ],
       "answers": [
-        "他是谁？"
+        "你家有几口人？"
       ],
-      "explanation_vi": "谁 nằm sau 是, không đảo lên đầu.",
+      "explanation_vi": "几 + lượng từ 口 + 人 đứng sau động từ 有.",
       "tip_vi": "Cấu trúc: S + V + từ hỏi (什么 / 谁 / 哪儿 / 几 / 多少)",
       "contrast_vi": "Lỗi hay gặp: Đưa từ hỏi lên đầu như tiếng Anh (×什么你喝). Dùng 几 cho giá tiền và số lớn.",
-      "prompt": "Xếp các mảnh thành câu đúng: Anh ấy là ai?"
+      "prompt": "Xếp các mảnh thành câu đúng: Nhà bạn có mấy người?"
     },
     {
       "id": "zh-h1-qword-5",
@@ -513,7 +515,7 @@
       ],
       "explanation_vi": "“của” = 的, đặt sau người sở hữu.",
       "tip_vi": "Cấu trúc: Định ngữ + 的 + danh từ",
-      "contrast_vi": "Lỗi hay gặp: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).",
+      "contrast_vi": "Lỗi hay gặp: Dịch sát “sách của tôi” thành 书的我 (đúng: 我的书): người sở hữu luôn đứng trước 的.",
       "prompt": "Chọn từ đúng: 这是老师___杯子。（Đây là cốc của thầy giáo.）"
     },
     {
@@ -523,7 +525,7 @@
       "level": 1,
       "choices": [
         "我的书",
-        "书我的",
+        "书的我",
         "的我书"
       ],
       "tokens": [],
@@ -532,7 +534,7 @@
       ],
       "explanation_vi": "Người sở hữu + 的 + vật.",
       "tip_vi": "Cấu trúc: Định ngữ + 的 + danh từ",
-      "contrast_vi": "Lỗi hay gặp: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).",
+      "contrast_vi": "Lỗi hay gặp: Dịch sát “sách của tôi” thành 书的我 (đúng: 我的书): người sở hữu luôn đứng trước 的.",
       "prompt": "Chọn cụm đúng: Sách của tôi"
     },
     {
@@ -553,7 +555,7 @@
       ],
       "explanation_vi": "我 + 的 + 朋友.",
       "tip_vi": "Cấu trúc: Định ngữ + 的 + danh từ",
-      "contrast_vi": "Lỗi hay gặp: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).",
+      "contrast_vi": "Lỗi hay gặp: Dịch sát “sách của tôi” thành 书的我 (đúng: 我的书): người sở hữu luôn đứng trước 的.",
       "prompt": "Xếp các mảnh thành câu đúng: Đây là bạn của tôi."
     },
     {
@@ -574,7 +576,7 @@
       ],
       "explanation_vi": "Danh từ + 的 + danh từ.",
       "tip_vi": "Cấu trúc: Định ngữ + 的 + danh từ",
-      "contrast_vi": "Lỗi hay gặp: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).",
+      "contrast_vi": "Lỗi hay gặp: Dịch sát “sách của tôi” thành 书的我 (đúng: 我的书): người sở hữu luôn đứng trước 的.",
       "prompt": "Xếp các mảnh thành câu đúng: Đây là sách của thầy giáo."
     },
     {
@@ -587,10 +589,10 @@
       "answers": [
         "这是我的书。"
       ],
-      "explanation_vi": "Người sở hữu đứng trước, kèm 的.",
+      "explanation_vi": "Người sở hữu đứng trước 的, vật đứng sau: 我的书.",
       "tip_vi": "Cấu trúc: Định ngữ + 的 + danh từ",
-      "contrast_vi": "Lỗi hay gặp: Đặt vật trước người như tiếng Việt (×书我 thay cho 我的书).",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 这是书我。（Đây là sách của tôi.）"
+      "contrast_vi": "Lỗi hay gặp: Dịch sát “sách của tôi” thành 书的我 (đúng: 我的书): người sở hữu luôn đứng trước 的.",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 这是书的我。（Đây là sách của tôi.）"
     },
     {
       "id": "zh-h1-mw-1",
@@ -1163,8 +1165,8 @@
         "会"
       ],
       "explanation_vi": "Kỹ năng học được dùng 会.",
-      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会",
-      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.",
+      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Dùng 不要 + V để nói “không muốn” (dễ bị hiểu là “đừng”).",
       "prompt": "Chọn từ đúng: 她___说汉语。（Cô ấy biết nói tiếng Hán.）"
     },
     {
@@ -1182,8 +1184,8 @@
         "想"
       ],
       "explanation_vi": "Mong muốn dùng 想.",
-      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会",
-      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.",
+      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Dùng 不要 + V để nói “không muốn” (dễ bị hiểu là “đừng”).",
       "prompt": "Chọn từ đúng: 我现在___喝茶。（Bây giờ tôi muốn uống trà.）"
     },
     {
@@ -1202,8 +1204,8 @@
         "我想喝水。"
       ],
       "explanation_vi": "S + 想 + V + O.",
-      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会",
-      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.",
+      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Dùng 不要 + V để nói “không muốn” (dễ bị hiểu là “đừng”).",
       "prompt": "Xếp các mảnh thành câu đúng: Tôi muốn uống nước."
     },
     {
@@ -1222,8 +1224,8 @@
         "她会说汉语。"
       ],
       "explanation_vi": "S + 会 + V + O.",
-      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会",
-      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.",
+      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Dùng 不要 + V để nói “không muốn” (dễ bị hiểu là “đừng”).",
       "prompt": "Xếp các mảnh thành câu đúng: Cô ấy biết nói tiếng Hán."
     },
     {
@@ -1237,8 +1239,8 @@
         "我会说汉语。"
       ],
       "explanation_vi": "“Biết” là kỹ năng nên dùng 会.",
-      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不要 / 不会",
-      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Thêm từ nối kiểu “để”.",
+      "tip_vi": "Cấu trúc: S + 想 / 要 / 会 + V (+ O) ; phủ định: 不想 / 不会",
+      "contrast_vi": "Lỗi hay gặp: Dịch “biết nói” bằng 知道 + động từ (×我知道说汉语). Dùng 不要 + V để nói “không muốn” (dễ bị hiểu là “đừng”).",
       "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu: 我知道说汉语。（Tôi biết nói tiếng Hán.）"
     },
     {

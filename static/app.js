@@ -701,7 +701,7 @@ async function renderPracticeList() {
       const sections = data.sections.map(s => ({...s,count:isZh() && level.value ? s.levels?.[level.value] || 0 : isJa() && jaLevel.value ? s.levels?.[jaLevel.value] || 0 : s.items})).filter(s => match(s) && s.practice !== false && s.count > 0 && (!isZh() || !qtype.value || (s.qtypes || []).includes(qtype.value)));
       for (const section of sections) {
         const card = el('section',undefined,'card');
-        card.append(el('p',profile.exam.toUpperCase(),'eyebrow'),el('h3',section.name_vi),el('p',(isZh() && level.value) || (isJa() && jaLevel.value) ? `${section.count} bài ở cấp này` : `${section.items} bài · ${section.questions} câu hỏi`,'muted'),...(isJa() && section.drafts > 0 ? [Object.assign(el('small','Bản nháp','ja-draft'),{title:'Nội dung chưa được người bản ngữ rà'})] : []),button('Luyện phần này →',async () => {
+        card.append(el('p',profile.exam.toUpperCase(),'eyebrow'),el('h3',section.name_vi),el('p',(isZh() && level.value) || (isJa() && jaLevel.value) ? `${section.count} bài ở cấp này` : `${section.items} bài · ${section.questions} câu hỏi`,'muted'),...(isJa() && section.drafts > 0 ? [Object.assign(el('small','Bản nháp','ja-draft'),{title:'AI đã rà, chưa có người bản ngữ rà'})] : []),button('Luyện phần này →',async () => {
           const attempt = await api('/practice','POST',{exam:profile.exam,skill:section.skill,section:section.section,mode:mode.value,...(isZh() && level.value ? {hsk_level:Number(level.value)} : {}),...(isZh() && qtype.value ? {qtype:qtype.value} : {}),...(isJa() && jaLevel.value ? {jlpt_level:Number(jaLevel.value)} : {})});
           if (view.isConnected) renderAttempt(attempt);
         })); grid.append(card);
@@ -786,15 +786,10 @@ function speechChunks(text) {
   }
   if(remaining)parts.push(remaining);return parts;
 }
-async function speakLocal(lines,rate,onLine) {
-  stopAudio();const epoch=speechEpoch,controller=new AbortController(),release=experience?.hold('speech');
-  speechController=controller;speechRelease=release;
-  const status=document.querySelector('#speech-status');
-  let pending=null;
-  speechCancel=()=>{pending?.();pending=null;};
-  // One distinct voice per speaker in this script, so two women in a three-way conversation never share a voice.
+// One distinct voice per speaker in this script, so two women in a three-way conversation never share a voice.
+function localVoicer() {
   const voices=new Map(),used={F:0,M:0};
-  const voiceFor=line=>{
+  return line=>{
     const key=line.speaker||'';
     if(!voices.has(key)){
       const kind=line.gender==='female'?'F':line.gender==='male'?'M':key ? (Array.from(key).reduce((n,c)=>n+c.charCodeAt(0),0)%2?'F':'M') : 'F';
@@ -802,21 +797,44 @@ async function speakLocal(lines,rate,onLine) {
     }
     return voices.get(key);
   };
+}
+// Local synthesis costs seconds per sentence on CPU: warm the model once per page load and fill the server cache for the first chunks
+// so Play starts at once. Fetch only (nothing reaches the DOM); a busy/failed prefetch is ignored and Play simply synthesises itself.
+let speechWarmed=false;
+function prefetchSpeech(lines) {
+  const control=new AbortController();cleanups.push(()=>control.abort());
+  (async()=>{
+    const post=(path,body)=>fetch(`/api${path}`,{method:'POST',credentials:'same-origin',signal:control.signal,headers:{'Content-Type':'application/json','X-Exam-Request':'1'},body:JSON.stringify(body)});
+    if(isZh()||isJa())return (isZh()?zh:ja).prefetch(lines,control.signal);
+    if(speechConfig?.engine!=='supertonic3')return;
+    if(!speechWarmed){speechWarmed=true;post('/speech/warm',{lang:'en'}).catch(()=>{});}
+    const voiceFor=localVoicer();
+    const jobs=lines.flatMap(line=>{const voice=voiceFor(line);return speechChunks(line.text).map(text=>({text,voice_id:voice}));});
+    for(const job of jobs.slice(0,3)){const r=await post('/speech',job);await r.arrayBuffer();}
+  })().catch(()=>{});
+}
+async function speakLocal(lines,rate,onLine) {
+  stopAudio();const epoch=speechEpoch,controller=new AbortController(),release=experience?.hold('speech');
+  speechController=controller;speechRelease=release;
+  const status=document.querySelector('#speech-status');
+  let pending=null;
+  speechCancel=()=>{pending?.();pending=null;};
+  const voiceFor=localVoicer();
   try {
-    for(let index=0;index<lines.length&&epoch===speechEpoch;index++) {
-      const line=lines[index],voice=voiceFor(line);
-      let first=true;
-      for(const text of speechChunks(line.text)) {
-        if(epoch!==speechEpoch)break;
-        if(status){status.hidden=false;status.textContent=`Supertonic-3 đang tạo lời đọc · câu ${index+1}/${lines.length}. Lần đầu có thể cần chờ; audio được lưu cache.`;}
-        const data=await api('/speech','POST',{text,voice_id:voice},{signal:controller.signal});
-        if(epoch!==speechEpoch)break;
-        const audio=new Audio(data.url);speechAudio=audio;audio.playbackRate=rate;audio.preservesPitch=true;
-        if(status)status.textContent=`Đang đọc bằng Supertonic-3 · câu ${index+1}/${lines.length}`;
-        if(first){onLine(index);first=false;}
-        await new Promise((resolve,reject)=>{pending=resolve;audio.onended=resolve;audio.onerror=()=>reject(new Error('Không phát được audio từ model local.'));audio.play().catch(reject);});
-        pending=null;audio.onended=null;audio.onerror=null;
-      }
+    // Local synthesis takes seconds per sentence on CPU: request the next chunk while this one plays (as zh.js/ja.js do).
+    const jobs=lines.flatMap((line,index)=>{const voice=voiceFor(line);return speechChunks(line.text).map(text=>({index,text,voice}));});
+    const request=job=>{const p=api('/speech','POST',{text:job.text,voice_id:job.voice},{signal:controller.signal});p.catch(()=>{});return p;};
+    let next=jobs.length?request(jobs[0]):null,shown=-1;
+    for(let j=0;j<jobs.length&&epoch===speechEpoch;j++) {
+      const {index}=jobs[j],ahead=j+1<jobs.length?request(jobs[j+1]):null;
+      if(status){status.hidden=false;status.textContent=`Supertonic-3 đang tạo lời đọc · câu ${index+1}/${lines.length}. Lần đầu có thể cần chờ; audio được lưu cache.`;}
+      const data=await next;next=ahead;
+      if(epoch!==speechEpoch)break;
+      const audio=new Audio(data.url);speechAudio=audio;audio.playbackRate=rate;audio.preservesPitch=true;
+      if(status)status.textContent=`Đang đọc bằng Supertonic-3 · câu ${index+1}/${lines.length}`;
+      if(shown!==index){onLine(index);shown=index;}
+      await new Promise((resolve,reject)=>{pending=resolve;audio.onended=resolve;audio.onerror=()=>reject(new Error('Không phát được audio từ model local.'));audio.play().catch(reject);});
+      pending=null;audio.onended=null;audio.onerror=null;
     }
   } catch(error) {if(!controller.signal.aborted&&epoch===speechEpoch)showError(error);}
   finally {
@@ -875,6 +893,7 @@ function renderAttempt(attempt) {
   if (item.image_description && (!item.image || result)) view.append(el('p',`Mô tả tranh: ${item.image_description}`,'passage'));
   if (item.graphic) view.append(el('pre',item.graphic,'passage'));
   if (audioLines.length) {
+    prefetchSpeech(audioLines);
     const audio = el('div',undefined,'audio');
     audio.append(el('p','Nghe đoạn hội thoại / bài nói'),kbMark(button('▶ Phát bài nghe',() => speak(audioLines,jaRate)),'play'),document.createTextNode(' '),button('Dừng',stopAudio,true),el('p','Giọng đọc tổng hợp phụ thuộc thiết bị; transcript mở sau khi nộp.','footnote'));
     view.append(audio);
@@ -2026,7 +2045,7 @@ async function renderGrammar() {
     ['review','Ôn lỗi & câu đến hạn','Gặp lại câu trả lời sai lần đầu và câu đến lịch ôn. Đúng lại trong cùng ngày không đẩy nhanh lịch.']
   ]){const card=el('section',undefined,'card stack');card.append(el('h2',name),el('p',description),button(mode==='review'?'Mở lượt ôn':'Bắt đầu chơi',async()=>{const state=await api('/grammar/sessions','POST',{mode,lang:langOf(),...(grammarTopic?{topic_id:grammarTopic}:{})});if(view.isConnected)renderGrammarSession(state);}));if(mode==='review'&&!data.mistakes&&!data.due)card.lastChild.disabled=true;modes.append(card);}
   view.append(modes,details('Cách học để nhớ lâu','Mỗi lượt tối đa 8 câu mới/ôn, câu sai quay lại cuối hàng đợi tối đa hai lần. Chỉ lần trả lời đầu của mỗi câu trong lượt được ghi vào tỷ lệ đúng. Lịch ôn 1–3–7–14–30 ngày tăng tối đa một nấc mỗi ngày; trả lời sai hẹn lại ngày mai. Xem gợi ý khi cần nhưng hãy thử tự nhớ trước. Tỷ lệ đúng phản ánh lượt luyện, không phải điểm TOEIC/IELTS hay chứng nhận thành thạo.'));
-  const grid=el('div',undefined,'grid');
+  const grid=el('div',undefined,'grid grammar-topics');
   for(const row of data.topics){const card=el('section',undefined,'card stack'),p=row.topic;card.append(el('h2',p.name_vi),el('small',`${isZh()?'HSK '+p.hsk:'Level '+p.level} · Đã luyện ${row.practised}/${row.total} câu · Đúng lần đầu ${row.correct}/${row.attempts} · Lỗi cần ôn ${row.mistakes}`),(isJa() ? jaLines(p.rule_vi,'p') : el('p',p.rule_vi,isZh() ? 'lesson' : undefined)),button('Luyện chủ điểm này',async()=>{grammarTopic=p.id;const state=await api('/grammar/sessions','POST',{mode:'mix',lang:langOf(),topic_id:p.id});if(view.isConnected)renderGrammarSession(state);}));grid.append(card);}view.append(el('h2','Tiến độ theo chủ điểm'),grid);
 }
 async function openGrammarSession(id){const previous=root.firstElementChild,state=await api(`/grammar/sessions/${id}`);if(previous?.isConnected)renderGrammarSession(state);}
@@ -2277,7 +2296,8 @@ async function runCourseQuiz(id,view,box,mode,lessonId,topicId) {
   card.append(el('p',kindLabel || 'Trả lời','eyebrow'),prompt);
   if (q.hint) card.append(el('p',q.hint,'muted'));
   if (isZhQ) card.append(zhToolbar());
-  if (q.audio_text) card.append(kbPlayButton('Nghe lại',() => speak([{text:q.audio_text}])));
+  const listenLine = () => [{text:q.audio_text,...(q.audio_reading ? {reading:q.audio_reading} : {})}];
+  if (q.audio_text) card.append(kbPlayButton('Nghe lại',() => speak(listenLine())));
   const controls = el('div',undefined,'stack'),feedback = el('div',undefined,'stack'); controls.dataset.kbChoices = '';
   async function submit(answer) {
     const data = await api(`/course-sessions/${id}/answer`,'POST',{turn:state.turn,answer}); if (!view.isConnected) return;
@@ -2327,7 +2347,7 @@ async function runCourseQuiz(id,view,box,mode,lessonId,topicId) {
   }
   card.append(controls,feedback);box.append(card);
   controls.querySelector('input,button')?.focus();
-  if (q.audio_text) speak([{text:q.audio_text}]);
+  if (q.audio_text) speak(listenLine());
 }
 
 // ---------------------------------------------------------------- Chinese vocabulary (HSK)
@@ -2391,7 +2411,7 @@ const JA_GROUPS = [['文字・語彙 (chữ và từ vựng)',s => s.startsWith(
 // While a quiz is open the transcript must stay hidden even when the device has no ja-JP voice.
 let jaHideScript = false;
 const jaRich = (text, underline = false) => ja.rich(text,{underline,levels:jaLevelMap || undefined,target:Number(profile?.target) || undefined});
-const jaDraftBadge = item => item.draft === true || item.status === 'draft' ? el('small','Nội dung chưa được người bản ngữ rà','ja-draft') : null;
+const jaDraftBadge = item => item.draft === true || item.status === 'draft' ? el('small','AI đã rà, chưa có người bản ngữ rà','ja-draft') : null;
 // Rule text and passages keep their line breaks; ruby comes from the {漢字|かん|じ} markup.
 function jaLines(markup, tag = 'div') { const node = el(tag,undefined,'ja-lines'); node.append(jaRich(markup)); return node; }
 function jaDetails(title, markup) { const node = el('details',undefined,'card'), body = el('div',undefined,'lesson'); body.append(jaLines(markup)); node.append(el('summary',title),body); return node; }
@@ -2872,7 +2892,7 @@ function zhDetails(w) {
     for (const ch of chars) { const node = button(ch,() => openHanzi(ch),true); node.lang = 'zh-CN'; node.classList.add('zh-char'); node.setAttribute('aria-label',`Xem chữ ${ch}: số nét, bộ thủ, các từ chứa chữ này`); row.append(node); }
     box.append(row);
   }
-  if (z.status === 'draft') box.append(el('small','Nội dung chưa rà soát.','muted'));
+  if (z.status === 'draft') box.append(el('small','AI đã rà, chưa có người bản ngữ rà.','muted'));
   return box;
 }
 function zhWordCard(w, {list = false} = {}) {
@@ -2927,7 +2947,7 @@ async function openHanzi(ch) {
   fact('Phồn thể',(c.trad || []).join(' '));
   fact('HSK nhận diện',c.hsk_read); fact('HSK viết',c.hsk_write);
   card.append(big,facts,button('Nghe',() => speak([{text:c.char}]),true));
-  if (c.status === 'draft') card.append(el('small','Dữ liệu chữ chưa rà soát.','muted'));
+  if (c.status === 'draft') card.append(el('small','AI đã rà, chưa có người bản ngữ rà.','muted'));
   const words = el('div',undefined,'grid zh-grid'); for (const w of data.words) {
     const item = el('section',undefined,'card stack zh-entry'), head = el('div',undefined,'hanzi-card hanzi-small'); head.lang = 'zh-CN'; head.append(zh.ruby([[w.term,w.pinyin]]));
     item.append(head,el('small',[w.hsk ? `HSK ${w.hsk === 7 ? '7–9' : w.hsk}` : '',...(w.pos || [])].filter(Boolean).join(' · '),'muted'));
@@ -3003,7 +3023,7 @@ function jaDetails(w) {
     for (const ch of chars) { const node = button(ch,() => openKanji(ch),true); node.lang = 'ja'; node.classList.add('zh-char'); node.setAttribute('aria-label',`Xem chữ ${ch}: on/kun, số nét, bộ, các từ chứa chữ này`); row.append(node); }
     box.append(row);
   }
-  if (j.status === 'draft') box.append(el('small','Nội dung chưa rà soát.','muted'));
+  if (j.status === 'draft') box.append(el('small','AI đã rà, chưa có người bản ngữ rà.','muted'));
   return box;
 }
 function jaKanjiEntry(w) {
@@ -3097,7 +3117,7 @@ async function openKanji(ch) {
   fact('Hán Việt theo âm On',Object.entries(k.on_hv || {}).map(([on,hv]) => `${on} → ${hv}`),'ja-hv');
   fact('Nghĩa',k.meaning_vi);
   card.append(big,facts,button('Nghe',() => speak([{text:k.char,...(k.on?.[0] || k.kun?.[0] ? {reading:ja.toHira([...(k.kun?.[0] || k.on[0])].filter(c => c !== '.' && c !== '-').join(''))} : {})}]),true));
-  if (k.status === 'draft') card.append(el('small','Dữ liệu chữ chưa rà soát.','muted'));
+  if (k.status === 'draft') card.append(el('small','AI đã rà, chưa có người bản ngữ rà.','muted'));
   const words = el('div',undefined,'grid zh-grid');
   for (const w of data.words) {
     const item = el('section',undefined,'card stack zh-entry'), head = el('div',undefined,'kanji-card kanji-small'); head.lang = 'ja'; head.append(jaRuby(jaMarkup(w.term,w.kana)));

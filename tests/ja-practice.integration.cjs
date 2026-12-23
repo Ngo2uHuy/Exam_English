@@ -136,3 +136,18 @@ test('Japanese grammar grading folds kana script, width, spaces and the full sto
   const wrong=await n5.request(`/grammar/sessions/${fix.id}/answer`,'POST',{turn:fix.turn,answer:e.prompt.split(': ').pop()});
   assert.equal(wrong.correct,false);assert.equal(wrong.repeated,true);
 });
+
+test('dashboard dictation_errors follow the active language only',async()=>{
+  const id=server.db.prepare('SELECT id FROM users WHERE username=?').get('jp_n5').id;
+  server.db.prepare("INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json,lang) VALUES(?,'en-x',0,'t',?,'en')")
+    .run(id,JSON.stringify({diff:[{category:'possible_homophone'},{category:'possible_homophone'},{category:'correct'}]}));
+  const l=await start(n5,{skill:'listening',section:'l_point',item_id:'jlpt-n5-l-point-sample-01'});
+  await n5.request('/dictation','POST',{item_id:l.item.id,line_index:1,text:'ひとつ百門です。みっつで二百五十円です'});
+  const ja=(await n5.request('/dashboard')).dictation_errors;
+  assert.ok(ja.length>0&&ja.every(e=>['substitution','missing','extra','homophone'].includes(e.category)),JSON.stringify(ja));
+  assert.ok(ja.some(e=>e.category==='substitution'));
+  await n5.request('/profile','PUT',{exam:'toeic',target:600,daily_minutes:30});
+  const en=(await n5.request('/dashboard')).dictation_errors;
+  assert.deepEqual(en,[{category:'possible_homophone',count:2}]);
+  await n5.request('/profile','PUT',{exam:'jlpt',target:5,daily_minutes:30});
+});

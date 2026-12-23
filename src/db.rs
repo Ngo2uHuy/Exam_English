@@ -21,6 +21,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/015_mock_links.sql"),
     include_str!("../migrations/016_ja_drill.sql"),
     include_str!("../migrations/017_srs_params.sql"),
+    include_str!("../migrations/018_perf_indexes.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.
@@ -334,7 +335,7 @@ mod tests {
         let version: i64 = c
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(version, 17);
+        assert_eq!(version, MIGRATIONS.len() as i64);
         // Existing card keeps its schedule; 9 lapses since a zero base make it a leech.
         let card: (i64, i64, i64, i64) = c
             .query_row(
@@ -364,6 +365,45 @@ mod tests {
             .query_row("SELECT COUNT(*) FROM srs_params", [], |r| r.get(0))
             .unwrap();
         assert_eq!(left, 0);
+    }
+
+    #[test]
+    fn upgrade_from_17_adds_indexes_used_by_hot_queries() {
+        let conn = Connection::open_in_memory().unwrap();
+        for sql in &MIGRATIONS[..17] {
+            conn.execute_batch(sql).unwrap();
+        }
+        conn.execute_batch(
+            "PRAGMA user_version=17;
+             INSERT INTO users(id,username,display_name,password_hash) VALUES(1,'a','A','x');
+             INSERT INTO attempts(id,user_id,exam,skill,kind,items_json,tasks_json,deadline) VALUES
+               (1,1,'hsk','general','mock_full','[\"i1\"]','[]',unixepoch('now')+600),
+               (2,1,'hsk','reading','practice','[\"i2\"]','[]',NULL);",
+        )
+        .unwrap();
+        let db = Db::init(conn).unwrap();
+        let c = db.conn();
+        let version: i64 = c
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(version, 18);
+        let plan = |sql: &str| -> String {
+            c.prepare(&format!("EXPLAIN QUERY PLAN {sql}"))
+                .unwrap()
+                .query_map([], |r| r.get::<_, String>(3))
+                .unwrap()
+                .collect::<Result<Vec<_>, _>>()
+                .unwrap()
+                .join(" | ")
+        };
+        // The partial indexes only serve queries whose WHERE repeats theirs word for word.
+        assert!(plan("SELECT items_json,tasks_json FROM attempts WHERE user_id=1 AND kind IN ('mock_mini','mock_full','diagnostic') AND score_json IS NULL AND deadline>unixepoch('now')").contains("idx_attempts_open_mock"));
+        assert!(plan("SELECT id FROM attempts WHERE user_id=1 AND exam='hsk' AND kind IN ('mock_full','mock_mini','diagnostic') ORDER BY id DESC LIMIT 20").contains("idx_attempts_mock"));
+        assert!(plan("SELECT item_id,correct FROM answers WHERE user_id=1 AND exam='hsk' ORDER BY id DESC LIMIT 600").contains("idx_answers_user_exam"));
+        assert_eq!(
+            crate::tests_api::locked_items(&c, 1).unwrap(),
+            std::collections::HashSet::from(["i1".to_string()])
+        );
     }
 
     #[test]

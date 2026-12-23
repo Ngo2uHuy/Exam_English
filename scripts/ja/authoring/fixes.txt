@@ -53,3 +53,9 @@ fix|お・金持ち|かねもち|金持ち|かねもち|bỏ dấu chấm giữa
 fix|消しゴム|けしゴム|消しゴム|けしごむ|chuẩn hóa kana
 fix|十|じゅう とお|十|じゅう|bản chép gộp hai cách đọc trong một dòng
 add|5|十|とお|tách từ dòng gộp ở trên
+fix|伯父|おじさん|伯父さん|おじさん|cách đọc おじさん ứng với 伯父さん (ghi đủ さん như 伯母さん); 伯父 đứng một mình đọc おじ
+fix|叔父|おじさん|叔父さん|おじさん|như trên
+fix|答|こたえ|答え|こたえ|viết đúng okurigana
+fix|下る|さがる|下がる|さがる|viết đúng okurigana (下る đọc くだる)
+fix|すっと|すっと|ずっと|ずっと|bản chép thiếu dấu ゛; từ N4 là ずっと (suốt, mãi)
+fix|真中|まんなか|真ん中|まんなか|chính tả hiện hành 真ん中

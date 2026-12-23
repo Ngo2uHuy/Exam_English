@@ -44,6 +44,8 @@ struct Engine {
     port: u16,
     _job: ProcessJob,
 }
+// Reloading the model costs ~3 s on the first Play, so keep it resident for a whole study session.
+const IDLE_UNLOAD_MS: u32 = 600_000;
 pub struct Speech {
     assets: Option<Assets>,
     zh: Option<ZhAssets>,
@@ -212,7 +214,7 @@ impl Speech {
             .join(format!("runtime-{}-{port}.json", std::process::id()));
         let threads =
             std::thread::available_parallelism().map_or(2, |n| n.get().div_ceil(2).clamp(1, 4));
-        tokio::fs::write(&config,json!({"host":"127.0.0.1","port":port,"backend":"cpu","threads":threads,"lazy_load":true,"max_loaded_models":1,"idle_unload_ms":120000,"log_request_body":false,"max_request_body_bytes":65536,"busy_timeout_ms":180000,"ui":false,"models":models}).to_string()).await.map_err(ApiError::internal)?;
+        tokio::fs::write(&config,json!({"host":"127.0.0.1","port":port,"backend":"cpu","threads":threads,"lazy_load":true,"max_loaded_models":1,"idle_unload_ms":IDLE_UNLOAD_MS,"log_request_body":false,"max_request_body_bytes":65536,"busy_timeout_ms":180000,"ui":false,"models":models}).to_string()).await.map_err(ApiError::internal)?;
         let log = std::fs::OpenOptions::new()
             .create(true)
             .append(true)
@@ -436,12 +438,62 @@ pub fn routes() -> Router<AppState> {
     Router::new()
         .route("/api/speech/status", get(status))
         .route("/api/speech", post(synthesize))
+        .route("/api/speech/warm", post(warm))
         .route("/api/speech/{id}", get(audio))
 }
 async fn status(State(s): State<AppState>, _: CurrentUser) -> Json<Value> {
     Json(
         json!({"engine":if s.speech.assets.is_some(){"supertonic3"}else{"browser"},"available":s.speech.assets.is_some(),"model":"Supertonic-3","voices":VOICES,"local":s.speech.assets.is_some(),"langs":{"en":s.speech.assets.is_some(),"zh":s.speech.zh.is_some(),"ja":s.speech.ja},"zh_voices":ZH_VOICES,"note_vi":"Model local đọc tiếng Anh; giọng nam/nữ có sẵn, không bảo đảm tái tạo accent của metadata bài học. Tạo lần đầu có thể cần chờ; các lần sau dùng cache."}),
     )
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct WarmInput {
+    #[serde(default)]
+    lang: Option<String>,
+}
+// Starts the model in the background so the first Play skips the cold start; never blocks or fails the caller.
+async fn warm(
+    State(s): State<AppState>,
+    _: CurrentUser,
+    Json(input): Json<WarmInput>,
+) -> StatusCode {
+    let lang = input.lang.as_deref();
+    let available = match lang {
+        Some("zh") => s.speech.zh.is_some(),
+        Some("ja") => s.speech.ja,
+        _ => s.speech.assets.is_some(),
+    };
+    if !available {
+        return StatusCode::NO_CONTENT;
+    }
+    let speech = s.speech.clone();
+    let lang = lang.map(str::to_owned);
+    tokio::spawn(async move {
+        if let Ok(mut engine) = speech.engine.try_lock()
+            && let Ok(port) = speech.ensure_engine(&mut engine).await
+        {
+            // The runtime loads the model lazily on its first request, so a throwaway sentence pays that cost now.
+            let body = match lang.as_deref() {
+                Some("zh") => {
+                    json!({"model":"qwen3tts","input":"好","response_format":"wav","language":"zh","options":{"voice_id":"vivian","language":"zh","do_sample":false,"max_tokens":80}})
+                }
+                Some("ja") => {
+                    json!({"model":"supertonic","input":"はい","response_format":"wav","language":"ja","options":{"voice_id":"F1"}})
+                }
+                _ => {
+                    json!({"model":"supertonic","input":"Hi.","response_format":"wav","language":"en","options":{"voice_id":"F1"}})
+                }
+            };
+            let _ = speech
+                .client
+                .post(format!("http://127.0.0.1:{port}/v1/audio/speech"))
+                .json(&body)
+                .send()
+                .await;
+        }
+    });
+    StatusCode::ACCEPTED
 }
 async fn synthesize(
     State(s): State<AppState>,

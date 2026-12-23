@@ -7,7 +7,7 @@ const check = process.argv.includes('--check');
 const errors = [], warns = [];
 const fail = m => errors.push(m), warn = m => warns.push(m);
 
-const POS = new Set(['n', 'pron', 'v1', 'v5', 'vs', 'vk', 'v-irr', 'adj-i', 'adj-na', 'adv', 'conj', 'interj', 'prt', 'aux', 'ctr', 'num', 'pref', 'suf', 'exp']);
+const POS = new Set(['n', 'pron', 'v1', 'v5', 'vs', 'vk', 'v-irr', 'adj-i', 'adj-na', 'adv', 'conj', 'interj', 'prt', 'aux', 'ctr', 'num', 'pref', 'suf', 'exp', 'adj-pn']);
 const VERB = new Set(['v1', 'v5', 'vs', 'vk', 'v-irr']);
 const uni = loadUnihan();
 const radicals = loadRadicals();
@@ -85,7 +85,7 @@ function readOk(r, cands) {
 }
 
 const words = []; const seenId = new Set(); const baseCount = new Map(); const byTerm = new Map();
-const kanjiInVocab = new Map();
+const kanjiInVocab = new Map(), kanjiVocabLv = new Map();
 for (const row of canon) {
   const a = authored.get(row.term + '|' + row.kana);
   const tag = `${row.term}/${row.kana}`;
@@ -111,6 +111,7 @@ for (const row of canon) {
       const h = hvOf(c); if (!h) fail(`${tag}: thiếu Hán Việt ${c}`);
       out.push(h); prev = h;
       kanjiInVocab.set(c, (kanjiInVocab.get(c) || 0) + 1);
+      kanjiVocabLv.set(c, Math.max(kanjiVocabLv.get(c) || 0, row.lv));
     }
     hv = a.extra.hv || out.join(' ');
   }
@@ -199,9 +200,14 @@ for (const lv of [5, 4]) {
 // --- kanji ---
 const jaKanji = [];
 const wk = new Set(wallerKanji.map(k => k.ch));
-for (const k of kanjiAuth.keys()) if (!wk.has(k)) fail(`kanji.txt: ${k} không có trong danh sách Waller`);
+// Chữ ngoài danh sách Waller chỉ được soạn khi có trong từ N5-N4; cấp N = cấp thấp nhất của từ dùng chữ.
+const extraKanji = [];
+for (const k of kanjiAuth.keys()) if (!wk.has(k)) {
+  if (kanjiVocabLv.has(k)) extraKanji.push({ lv: kanjiVocabLv.get(k), ch: k });
+  else fail(`kanji.txt: ${k} không có trong danh sách Waller và không dùng trong từ N5-N4`);
+}
 let strokeDiff = 0;
-for (const { lv, ch } of wallerKanji) {
+for (const { lv, ch } of [...wallerKanji, ...extraKanji]) {
   const a = kanjiAuth.get(ch); const u = uni.get(ch);
   if (!a) { fail(`thiếu soạn kanji ${ch}`); continue; }
   if (!u) { fail(`kanji ${ch}: thiếu dòng Unihan`); continue; }
@@ -217,6 +223,7 @@ for (const { lv, ch } of wallerKanji) {
   for (const r of a.kun) if (!u.kj.includes(r.replace('.', ''))) warn(`kanji ${ch}: kun ${r} không có trong Unihan (${u.kj.join(' ')})`);
   if (!a.hv || !a.meaning) fail(`kanji ${ch}: thiếu Hán Việt/nghĩa`);
   if (hvTables.zh.has(ch) && hvTables.zh.get(ch) !== a.hv) warn(`kanji ${ch}: Hán Việt ${a.hv} khác bảng zh ${hvTables.zh.get(ch)}`);
+  if (hvTables.ja.has(ch) && hvTables.ja.get(ch) !== a.hv) warn(`kanji ${ch}: Hán Việt ${a.hv} khác hanviet_ja.txt ${hvTables.ja.get(ch)}`);
   if (!['r', 'd'].includes(a.status)) fail(`kanji ${ch}: status phải r/d`);
   const o = { char: ch, jlpt: lv };
   if (u.joyo) o.joyo = true;
@@ -226,18 +233,17 @@ for (const { lv, ch } of wallerKanji) {
   o.meaning_vi = a.meaning; o.status = a.status === 'r' ? 'reviewed' : 'draft';
   jaKanji.push(o);
 }
-for (const [c] of kanjiInVocab) if (!wk.has(c)) { /* kanji ngoài N5-N4 trong từ N5-N4: chấp nhận */ }
-const missingK = [...kanjiInVocab.keys()].filter(c => !wk.has(c));
+const missingK = [...kanjiInVocab.keys()].filter(c => !kanjiAuth.has(c));
 if (missingK.length) warn(`${missingK.length} kanji dùng trong từ N5-N4 nhưng chưa có trong bảng kanji: ${missingK.join('')}`);
 outputs['content/ja/kanji/kanji.json'] = JSON.stringify({
-  source: 'Cấp N: Jonathan Waller, tanos.co.uk/jlpt (CC BY), qua Bluskyo/JLPT_Vocabulary commit 4358f93. Số nét, bộ thủ, Jōyō, đối chiếu cách đọc: Unihan (Unicode License v3, (c) 1991-2026 Unicode, Inc.). Âm on/kun đã lọc và rà tay, Hán Việt, tên bộ thủ, nghĩa Việt: tự soạn cho dự án. Không dùng KANJIDIC2/KanjiVG. Chỉ dùng nội bộ.',
+  source: 'Cấp N: Jonathan Waller, tanos.co.uk/jlpt (CC BY), qua Bluskyo/JLPT_Vocabulary commit 4358f93. Số nét, bộ thủ, Jōyō, đối chiếu cách đọc: Unihan (Unicode License v3, (c) 1991-2026 Unicode, Inc.). Âm on/kun đã lọc và rà tay, Hán Việt, tên bộ thủ, nghĩa Việt: tự soạn cho dự án. Chữ status draft là chữ ngoài danh sách kanji cấp N của Waller nhưng có trong từ vựng N5-N4: cấp N của chúng là cấp thấp nhất của từ dùng chữ, không thuộc khóa kanji cấp N. Không dùng KANJIDIC2/KanjiVG. Chỉ dùng nội bộ.',
   ja_kanji: jaKanji,
 }, null, 2) + '\n';
 
 // khóa kanji N5/N4: mỗi bài ~10 chữ
 const kCourses = [], kLessons = [], kWords = [];
 for (const lv of [5, 4]) {
-  const list = jaKanji.filter(k => k.jlpt === lv); const cid = `jlpt-kanji-n${lv}`;
+  const list = jaKanji.filter(k => k.jlpt === lv && wk.has(k.char)); const cid = `jlpt-kanji-n${lv}`;
   kCourses.push({ id: cid, slug: cid, title: `Kanji JLPT N${lv}`, goal: `Kanji JLPT N${lv}`, description: `${list.length} chữ kanji JLPT N${lv} với âm on/kun, Hán Việt và nghĩa Việt.`, order: lv === 5 ? 30 : 40, lang: 'ja' });
   const parts = Math.ceil(list.length / 10), size = Math.ceil(list.length / parts);
   for (let i = 0; i < parts; i++) {
@@ -251,7 +257,7 @@ outputs['content/ja/kanji/courses.json'] = JSON.stringify({
   source: 'Khóa kanji sinh tự động từ content/ja/kanji/kanji.json (xem nguồn trong file đó).',
   courses: kCourses, course_lessons: kLessons, course_words: kWords,
 }, null, 2) + '\n';
-stats.kanji = jaKanji.length; stats.kanjiReviewed = jaKanji.filter(k => k.status === 'reviewed').length;
+stats.kanji = jaKanji.length; stats.kanjiExtra = extraKanji.length; stats.kanjiReviewed = jaKanji.filter(k => k.status === 'reviewed').length;
 stats.warnings = warns.length; stats.strokeDiffAdobe = strokeDiff;
 
 if (process.argv.includes('--warn')) console.error(warns.join('\n'));

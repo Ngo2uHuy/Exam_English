@@ -511,7 +511,7 @@
         "kana": "あの",
         "jlpt": 5,
         "pos": [
-          "pron"
+          "adj-pn"
         ],
         "examples": [
           {
@@ -643,7 +643,7 @@
         "kana": "この",
         "jlpt": 5,
         "pos": [
-          "pron"
+          "adj-pn"
         ],
         "examples": [
           {
@@ -687,7 +687,7 @@
         "kana": "こんな",
         "jlpt": 5,
         "pos": [
-          "pron"
+          "adj-pn"
         ],
         "examples": [
           {
@@ -798,7 +798,7 @@
         "kana": "その",
         "jlpt": 5,
         "pos": [
-          "pron"
+          "adj-pn"
         ],
         "examples": [
           {
@@ -1020,7 +1020,7 @@
         "kana": "どの",
         "jlpt": 5,
         "pos": [
-          "pron"
+          "adj-pn"
         ],
         "examples": [
           {
@@ -2961,7 +2961,7 @@
       "id": "ja:始め:はじめ",
       "lesson_id": "jlpt-n5-l07",
       "term": "始め",
-      "meaning_vi": "sự bắt đầu",
+      "meaning_vi": "sự bắt đầu; phần đầu (của sự việc)",
       "image_url": null,
       "ja": {
         "kana": "はじめ",
@@ -2972,9 +2972,9 @@
         ],
         "examples": [
           {
-            "ja": "始めから終わりまで見ました。",
-            "furigana": "{始|はじ}めから{終|お}わりまで{見|み}ました。",
-            "vi": "Tôi đã xem từ đầu đến cuối."
+            "ja": "会の始めに社長が話しました。",
+            "furigana": "{会|かい}の{始|はじ}めに{社長|しゃちょう}が{話|はな}しました。",
+            "vi": "Vào đầu buổi họp, giám đốc đã phát biểu."
           }
         ],
         "status": "reviewed"
@@ -3789,10 +3789,10 @@
       }
     },
     {
-      "id": "ja:伯父:おじさん",
+      "id": "ja:伯父さん:おじさん",
       "lesson_id": "jlpt-n5-l09",
-      "term": "伯父",
-      "meaning_vi": "bác (anh của bố/mẹ)",
+      "term": "伯父さん",
+      "meaning_vi": "bác; cậu (anh trai của bố/mẹ)",
       "image_url": null,
       "ja": {
         "kana": "おじさん",
@@ -3809,14 +3809,14 @@
           }
         ],
         "hv_trap": "bá phụ",
-        "note_vi": "Chỉ anh của bố hoặc mẹ",
+        "note_vi": "Chỉ anh trai của bố hoặc mẹ, em trai viết là 叔父さん.",
         "status": "reviewed"
       }
     },
     {
-      "id": "ja:叔父:おじさん",
+      "id": "ja:叔父さん:おじさん",
       "lesson_id": "jlpt-n5-l09",
-      "term": "叔父",
+      "term": "叔父さん",
       "meaning_vi": "chú; cậu (em trai của bố/mẹ)",
       "image_url": null,
       "ja": {
@@ -4164,7 +4164,7 @@
       "id": "ja:方:かた",
       "lesson_id": "jlpt-n5-l10",
       "term": "方",
-      "meaning_vi": "vị; người (kính ngữ); phía",
+      "meaning_vi": "vị; người (kính ngữ)",
       "image_url": null,
       "ja": {
         "kana": "かた",
@@ -4273,6 +4273,8 @@
             "vi": "Trong công viên có trẻ em."
           }
         ],
+        "hv_trap": "tử cung",
+        "note_vi": "Âm Hán Việt \"tử cung\" trùng âm một từ tiếng Việt khác, nhưng 子供 chỉ có nghĩa \"trẻ em, con cái\".",
         "status": "reviewed"
       }
     },
@@ -6590,7 +6592,7 @@
       "image_url": null,
       "ja": {
         "kana": "つくえ",
-        "hanviet": "cơ",
+        "hanviet": "kỷ",
         "jlpt": 5,
         "pos": [
           "n"
@@ -7059,9 +7061,9 @@
         ],
         "examples": [
           {
-            "ja": "冷蔵庫に食べ物があります。",
-            "furigana": "{冷蔵庫|れいぞうこ}に{食|た}べ{物|もの}があります。",
-            "vi": "Trong tủ lạnh có đồ ăn."
+            "ja": "この店にはいろいろな物があります。",
+            "furigana": "この{店|みせ}にはいろいろな{物|もの}があります。",
+            "vi": "Cửa hàng này có đủ thứ đồ."
           }
         ],
         "status": "reviewed"
@@ -7351,7 +7353,7 @@
       "image_url": null,
       "ja": {
         "kana": "ぎんこう",
-        "hanviet": "ngân hành",
+        "hanviet": "ngân hàng",
         "jlpt": 5,
         "pos": [
           "n"
@@ -7561,7 +7563,7 @@
       "image_url": null,
       "ja": {
         "kana": "たいしかん",
-        "hanviet": "đại sử quán",
+        "hanviet": "đại sứ quán",
         "jlpt": 5,
         "pos": [
           "n"
@@ -7852,7 +7854,7 @@
           }
         ],
         "hv_trap": "kiều",
-        "note_vi": "Đồng âm với はし (đũa, 箸) và はし (mép, 端)",
+        "note_vi": "Đồng âm với はし (đũa, 箸) và はし (mép, 端), phân biệt bằng chữ Hán.",
         "status": "reviewed"
       }
     },
@@ -9031,7 +9033,7 @@
           }
         ],
         "hv_trap": "tự dẫn",
-        "note_vi": "Cách nói cũ của 辞書",
+        "note_vi": "Cách nói cũ của 辞書, ngày nay hay dùng 辞書.",
         "status": "reviewed"
       }
     },
@@ -10316,7 +10318,7 @@
       "image_url": null,
       "ja": {
         "kana": "おんがく",
-        "hanviet": "âm lạc",
+        "hanviet": "âm nhạc",
         "jlpt": 5,
         "pos": [
           "n"
@@ -12078,8 +12080,7 @@
           "v5"
         ],
         "alt": [
-          "失くす",
-          "亡くす"
+          "失くす"
         ],
         "usually_kana": true,
         "trans": "transitive",
@@ -12670,9 +12671,9 @@
         ],
         "examples": [
           {
-            "ja": "花が死んでしまいました。",
-            "furigana": "{花|はな}が{死|し}んでしまいました。",
-            "vi": "Hoa đã chết mất rồi."
+            "ja": "飼っていた犬が死にました。",
+            "furigana": "{飼|か}っていた{犬|いぬ}が{死|し}にました。",
+            "vi": "Con chó tôi nuôi đã chết."
           }
         ],
         "status": "reviewed"
@@ -13284,7 +13285,7 @@
         "hanviet": "đại",
         "jlpt": 5,
         "pos": [
-          "adj-na"
+          "adj-pn"
         ],
         "examples": [
           {
@@ -13656,7 +13657,7 @@
         "hanviet": "tiểu",
         "jlpt": 5,
         "pos": [
-          "adj-na"
+          "adj-pn"
         ],
         "examples": [
           {
@@ -13720,7 +13721,7 @@
       "id": "ja:冷たい:つめたい",
       "lesson_id": "jlpt-n5-l36",
       "term": "冷たい",
-      "meaning_vi": "lạnh; lạnh lùng (đồ vật)",
+      "meaning_vi": "lạnh (khi chạm vào, đồ uống); lạnh lùng",
       "image_url": null,
       "ja": {
         "kana": "つめたい",
@@ -14345,6 +14346,8 @@
             "vi": "Tôi đủ rồi, cảm ơn."
           }
         ],
+        "hv_trap": "kết cấu",
+        "note_vi": "Âm Hán Việt \"kết cấu\" nhưng 結構 nghĩa là \"tốt, đủ rồi, khá\", không phải \"cấu trúc\".",
         "status": "reviewed"
       }
     },
@@ -14438,6 +14441,8 @@
             "vi": "Đôi giày này bền."
           }
         ],
+        "hv_trap": "trượng phu",
+        "note_vi": "Âm Hán Việt \"trượng phu\" nhưng 丈夫 (じょうぶ) nghĩa là \"khỏe, bền chắc\".",
         "status": "reviewed"
       }
     },
@@ -14485,7 +14490,7 @@
           }
         ],
         "hv_trap": "đại trượng phu",
-        "note_vi": "Đừng đọc theo âm Hán Việt \"đại trượng phu\"",
+        "note_vi": "Đừng đọc theo âm Hán Việt \"đại trượng phu\", nghĩa là \"ổn, không sao\".",
         "status": "reviewed"
       }
     },
@@ -14837,8 +14842,8 @@
         ],
         "examples": [
           {
-            "ja": "公園に大勢人がいます。",
-            "furigana": "{公園|こうえん}に{大勢|おおぜい}{人|ひと}がいます。",
+            "ja": "公園に人が大勢います。",
+            "furigana": "{公園|こうえん}に{人|ひと}が{大勢|おおぜい}います。",
             "vi": "Trong công viên có đông người."
           }
         ],

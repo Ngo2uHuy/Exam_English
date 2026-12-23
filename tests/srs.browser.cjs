@@ -57,3 +57,46 @@ test('the panel hides itself when the status call fails', async () => {
   assert.equal(await page.locator('#srs-panel').isVisible(),false);
   await context.close();
 });
+
+const mockStatus = (over = {}) => ({lang:'en',review_count:450,min_reviews:400,params_source:'default',desired_retention:0.9,optimizing:false,...over});
+async function openMocked(routes) {
+  const context = await browser.newContext({viewport:{width:1000,height:900},serviceWorkers:'block'});
+  await context.addCookies([{name:'ee_session',value:api.cookie.split('=')[1],url:server.base}]);
+  const page = await context.newPage(), errors = []; page.setDefaultTimeout(8000);
+  page.on('pageerror',e => errors.push(e.message));
+  await routes(page);
+  await page.goto(`${server.base}/#/courses`); await page.locator('#srs-panel h2').waitFor();
+  return {page,async close() { await context.close(); assert.deepEqual(errors,[]); }};
+}
+const json = (route,body,status = 200) => route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
+
+test('with 450 reviews optimise is enabled, calls the endpoint and the panel switches to personal parameters', async () => {
+  let status = mockStatus(), calls = 0;
+  const s = await openMocked(async page => {
+    await page.route('**/api/srs/status*',route => json(route,status));
+    await page.route('**/api/srs/optimize*',route => { calls++; status = mockStatus({params_source:'personal',trained_at:Math.floor(Date.now() / 1000),trained_reviews:450}); return json(route,{...status,improved:true}); });
+  }), p = s.page;
+  try {
+    assert.match(await p.locator('#srs-panel').innerText(),/Tham số: mặc định/);
+    assert.match(await p.locator('#srs-panel').innerText(),/Số lượt ôn: 450 \/ 400/);
+    assert.equal(await p.locator('#srs-optimize').isDisabled(),false);
+    await p.locator('#srs-optimize').click();
+    await p.getByText(/Tham số: cá nhân hóa/).waitFor();
+    assert.equal(calls,1);
+    assert.match(await p.locator('#srs-panel').innerText(),/huấn luyện từ 450 lượt ôn/);
+    await p.getByText('Đã cập nhật tham số ôn tập theo dữ liệu của bạn.').waitFor();
+  } finally { await s.close(); }
+});
+
+test('optimise 409 shows a Vietnamese message and keeps the default parameters', async () => {
+  const s = await openMocked(async page => {
+    await page.route('**/api/srs/status*',route => json(route,mockStatus()));
+    await page.route('**/api/srs/optimize*',route => json(route,{error:'Chưa đủ lượt ôn để tối ưu tham số.'},409));
+  }), p = s.page;
+  try {
+    await p.locator('#srs-optimize').click();
+    await p.locator('#notice').filter({hasText:'Chưa đủ lượt ôn để tối ưu tham số.'}).waitFor();
+    assert.match(await p.locator('#srs-panel').innerText(),/Tham số: mặc định/);
+    assert.equal(await p.getByText(/Đã cập nhật tham số/).count(),0);
+  } finally { await s.close(); }
+});

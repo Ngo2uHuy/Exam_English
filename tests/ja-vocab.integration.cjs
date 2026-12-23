@@ -80,6 +80,7 @@ test('learning a word lesson asks only Japanese kinds and accepts kana for vi2ja
   const kinds=await play(a,lesson.id,'learn',q=>{
     assert.ok(['ja2vi','listen','reading','vi2ja','hyoki','cloze'].includes(q.kind),q.kind);
     assert.equal(q.lang,'ja');
+    if(q.kind==='listen'){const w=byTerm.get(q.audio_text);assert.ok(w,'audio_text is the term');assert.equal(q.audio_reading,w.ja.kana);}
     if(q.kind==='ja2vi')return byTerm.get(q.prompt)?.meaning_vi||'?';
     if(q.kind==='vi2ja')return byMeaning.get(q.prompt)?.ja.kana||'?';
     if(q.kind==='reading')return byTerm.get(q.prompt)?.ja.kana||'?';

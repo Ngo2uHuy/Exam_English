@@ -1,21 +1,21 @@
-4|よろしい|よろしい|adji|adj-i|được; tốt (lịch sự)|これでよろしいですか。|Thế này có được không ạ?|d
-4|理由|りゆう|abst|n|lý do|{理由|りゆう}を{教|おし}えてください。|Xin hãy cho tôi biết lý do.|d
-4|利用|りよう|vdo|n,vs|sử dụng; tận dụng|{図書館|としょかん}を{利用|りよう}します。|Tôi sử dụng thư viện.|d
-4|両方|りょうほう|abst|n|cả hai|{両方|りょうほう}{好|す}きです。|Tôi thích cả hai.|d
-4|旅館|りょかん|place|n|lữ quán kiểu Nhật|{旅館|りょかん}に{泊|と}まります。|Tôi ở lại lữ quán kiểu Nhật.|d
-4|留守|るす|abst|n|vắng nhà|{母|はは}は{留守|るす}です。|Mẹ tôi vắng nhà.|d
-4|冷房|れいぼう|home|n|máy lạnh; làm mát|{冷房|れいぼう}をつけます。|Tôi bật máy lạnh.|d
-4|歴史|れきし|school|n|lịch sử|{日本|にほん}の{歴史|れきし}を{勉強|べんきょう}します。|Tôi học lịch sử Nhật Bản.|d
-4|レジ|レジ|place|n|quầy thu ngân|レジはあそこです。|Quầy thu ngân ở đằng kia.|d|origin=en: register
-4|レポート|レポート|school|n|báo cáo|レポートを{書|か}きます。|Tôi viết báo cáo.|d|origin=en: report
-4|連絡|れんらく|vdo|n,vs|liên lạc|{後|あと}で{連絡|れんらく}します。|Lát nữa tôi sẽ liên lạc.|d
-4|ワープロ|ワープロ|work|n|máy đánh chữ điện tử|ワープロで{手紙|てがみ}を{書|か}きます。|Tôi viết thư bằng máy đánh chữ điện tử.|d|origin=en: word processor
-4|沸かす|わかす|food|v5|đun sôi|{湯|ゆ}を{沸|わ}かします。|Tôi đun nước sôi.|d|trans=t;pair=沸く
-4|別れる|わかれる|vdo|v1|chia tay; chia ly|{駅|えき}で{友達|ともだち}と{別|わか}れました。|Tôi chia tay bạn ở nhà ga.|d
-4|沸く|わく|food|v5|sôi|{湯|ゆ}が{沸|わ}きました。|Nước đã sôi.|d|trans=i;pair=沸かす
-4|訳|わけ|abst|n|lý do; nghĩa|{訳|わけ}が{分|わ}かりません。|Tôi không hiểu lý do.|d
-4|忘れ物|わすれもの|home|n|đồ bỏ quên|{忘|わす}れ{物|もの}をしました。|Tôi đã để quên đồ.|d
-4|笑う|わらう|vmind|v5|cười|{皆|みな}で{笑|わら}いました。|Mọi người cùng cười.|d
-4|割合|わりあい|abst|n,adv|tỷ lệ; khá là|{割合|わりあい}{安|やす}いです。|Khá là rẻ.|d
-4|割れる|われる|vstate|v1|bị vỡ|コップが{割|わ}れました。|Cái cốc đã bị vỡ.|d|trans=i
-4|泳ぎ方|およぎかた|school|n|cách bơi|{泳|およ}ぎ{方|かた}を{教|おし}えてください。|Xin hãy dạy tôi cách bơi.|d
+4|よろしい|よろしい|adji|adj-i|được; tốt (lịch sự)|これでよろしいですか。|Thế này có được không ạ?|r
+4|理由|りゆう|abst|n|lý do|{理由|りゆう}を{教|おし}えてください。|Xin hãy cho tôi biết lý do.|r
+4|利用|りよう|vdo|n,vs|sử dụng; tận dụng|{図書館|としょかん}を{利用|りよう}します。|Tôi sử dụng thư viện.|r|trap=Âm Hán Việt "lợi dụng" nhưng 利用 mang nghĩa trung tính "sử dụng, tận dụng", không có ý xấu.
+4|両方|りょうほう|abst|n|cả hai|{両方|りょうほう}{好|す}きです。|Tôi thích cả hai.|r
+4|旅館|りょかん|place|n|lữ quán kiểu Nhật|{旅館|りょかん}に{泊|と}まります。|Tôi ở lại lữ quán kiểu Nhật.|r
+4|留守|るす|abst|n|vắng nhà|{母|はは}は{留守|るす}です。|Mẹ tôi vắng nhà.|r
+4|冷房|れいぼう|home|n|máy lạnh; làm mát|{冷房|れいぼう}をつけます。|Tôi bật máy lạnh.|r
+4|歴史|れきし|school|n|lịch sử|{日本|にほん}の{歴史|れきし}を{勉強|べんきょう}します。|Tôi học lịch sử Nhật Bản.|r
+4|レジ|レジ|place|n|quầy thu ngân|レジはあそこです。|Quầy thu ngân ở đằng kia.|r|origin=en: register
+4|レポート|レポート|school|n|báo cáo|レポートを{書|か}きます。|Tôi viết báo cáo.|r|origin=en: report
+4|連絡|れんらく|vdo|n,vs|liên lạc|{後|あと}で{連絡|れんらく}します。|Lát nữa tôi sẽ liên lạc.|r
+4|ワープロ|ワープロ|work|n|máy đánh chữ điện tử|ワープロで{手紙|てがみ}を{書|か}きます。|Tôi viết thư bằng máy đánh chữ điện tử.|r|origin=en: word processor
+4|沸かす|わかす|food|v5|đun sôi|{湯|ゆ}を{沸|わ}かします。|Tôi đun nước sôi.|r|trans=t;pair=沸く
+4|別れる|わかれる|vdo|v1|chia tay; chia ly|{駅|えき}で{友達|ともだち}と{別|わか}れました。|Tôi chia tay bạn ở nhà ga.|r
+4|沸く|わく|food|v5|sôi|{湯|ゆ}が{沸|わ}きました。|Nước đã sôi.|r|trans=i;pair=沸かす
+4|訳|わけ|abst|n|lý do; nghĩa|{訳|わけ}が{分|わ}かりません。|Tôi không hiểu lý do.|r
+4|忘れ物|わすれもの|home|n|đồ bỏ quên|{忘|わす}れ{物|もの}をしました。|Tôi đã để quên đồ.|r
+4|笑う|わらう|vmind|v5|cười|{皆|みな}で{笑|わら}いました。|Mọi người cùng cười.|r
+4|割合|わりあい|abst|n,adv|tỷ lệ; khá là|{割合|わりあい}{安|やす}いです。|Khá là rẻ.|r
+4|割れる|われる|vstate|v1|bị vỡ|コップが{割|わ}れました。|Cái cốc đã bị vỡ.|r|trans=i
+4|泳ぎ方|およぎかた|school|n|cách bơi|{泳|およ}ぎ{方|かた}を{教|おし}えてください。|Xin hãy dạy tôi cách bơi.|r

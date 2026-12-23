@@ -332,13 +332,26 @@ pub fn gate_passed(g: &Gate, main: (i64, i64), second: (i64, i64)) -> bool {
     ok(main, g.main_pct, g.main_min) && ok(second, g.second_pct, g.second_min)
 }
 
+/// Kana upkeep after the gate is passed: only while special-sound accuracy (last window) is below
+/// this share, and at most this many sessions a week.
+pub const KANA_MAINT_MIN_SPECIAL_ACC: f64 = 0.90;
+pub const KANA_MAINT_PER_WEEK: usize = 1;
+
 /// Script drills a week once the gate days are over: HSK1 daily until the gate is passed, then
-/// 2; HSK2 2; HSK3 1 (CHINESE_PLAN.md §10.2). JLPT N5 3, N4 2 short kana sessions [GĐ].
-pub fn script_per_week(exam: Exam, level: u8, passed: bool) -> usize {
+/// 2; HSK2 2; HSK3 1 (CHINESE_PLAN.md §10.2). JLPT N5 3, N4 2 short kana sessions until the gate
+/// is passed, then `KANA_MAINT_PER_WEEK` only while `special_weak`, else none [GĐ].
+pub fn script_per_week(exam: Exam, level: u8, passed: bool, special_weak: bool) -> usize {
     match (exam, level) {
         (Exam::Hsk, 1) if !passed => 7,
         (Exam::Hsk, 1 | 2) => 2,
         (Exam::Hsk, 3) => 1,
+        (Exam::Jlpt, 4 | 5) if passed => {
+            if special_weak {
+                KANA_MAINT_PER_WEEK
+            } else {
+                0
+            }
+        }
         (Exam::Jlpt, 5) => 3,
         (Exam::Jlpt, 4) => 2,
         _ => 0,
@@ -657,9 +670,16 @@ mod tests {
         );
         assert!(!gate_passed(&KANA_GATE, (100, 95), (20, 16)));
         assert!(gate_passed(&KANA_GATE, (100, 90), (20, 17)));
-        assert_eq!(script_per_week(Exam::Hsk, 1, false), 7);
-        assert_eq!(script_per_week(Exam::Hsk, 1, true), 2);
-        assert_eq!(script_per_week(Exam::Jlpt, 3, false), 0);
+        assert_eq!(script_per_week(Exam::Hsk, 1, false, false), 7);
+        assert_eq!(script_per_week(Exam::Hsk, 1, true, false), 2);
+        assert_eq!(script_per_week(Exam::Jlpt, 3, false, false), 0);
+        assert_eq!(script_per_week(Exam::Jlpt, 5, false, false), 3);
+        assert_eq!(script_per_week(Exam::Jlpt, 4, false, false), 2);
+        assert_eq!(
+            script_per_week(Exam::Jlpt, 5, true, true),
+            KANA_MAINT_PER_WEEK
+        );
+        assert_eq!(script_per_week(Exam::Jlpt, 4, true, false), 0);
     }
 
     #[test]

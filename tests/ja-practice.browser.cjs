@@ -91,7 +91,7 @@ test('vocabulary mondai: 「target」 underlined, bare kanji in 読み, draft ba
     await start(p,{skill:'reading',section:'v_hyoki'});
     await p.locator('.ja-target').first().waitFor();
     assert.match(await p.locator('.ja-target').first().innerText(),/^「.+」$/);
-    assert.match(await p.locator('.ja-draft').first().innerText(),/Nội dung chưa được người bản ngữ rà/);
+    assert.match(await p.locator('.ja-draft').first().innerText(),/AI đã rà, chưa có người bản ngữ rà/);
     await start(p,{skill:'reading',section:'v_yomi'});
     await p.locator('.ja-target').first().waitFor();
     assert.equal(await p.locator('.ja-target rt').count(),0,'the kanji to read stays bare');
@@ -121,7 +121,9 @@ test('spoken-only options: text hidden, each option has its own play button, tex
     assert.ok((await p.evaluate(() => window.__said)).some(t => t.includes(first.replace(/[　\s]/g,'')) || first.includes(t)));
     await p.locator('form .option').first().click();
     await submit(p);
-    assert.ok((await p.locator('form.card').first().innerText()).includes(first.split('　')[0]),'option text is revealed after submitting');
+    // Options may carry furigana: compare against the base text, without the <rt> readings.
+    const revealed = await p.locator('form.card').first().evaluate(n => { const c = n.cloneNode(true); c.querySelectorAll('rt,rp').forEach(r => r.remove()); return c.textContent; });
+    assert.ok(revealed.includes(first.split('　')[0]),'option text is revealed after submitting');
     assert.ok(await noScroll(p));
   } finally { await s.close(); }
 });

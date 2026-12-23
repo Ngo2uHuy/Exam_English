@@ -7,7 +7,7 @@
 5|とても|とても|adv|adv|rất|{今日|きょう}はとても{暑|あつ}いです。|Hôm nay rất nóng.|r
 5|どなた|どなた|pron|pron|ai (lịch sự)|どなたですか。|Xin hỏi ai đấy ạ?|r
 5|隣|となり|place|n|bên cạnh; hàng xóm|{私|わたし}の{隣|となり}に{座|すわ}ってください。|Xin hãy ngồi cạnh tôi.|r
-5|どの|どの|pron|pron|... nào|どの{本|ほん}が{好|す}きですか。|Bạn thích cuốn sách nào?|r
+5|どの|どの|pron|adj-pn|... nào|どの{本|ほん}が{好|す}きですか。|Bạn thích cuốn sách nào?|r
 5|飛ぶ|とぶ|vmove|v5|bay|{鳥|とり}が{空|そら}を{飛|と}んでいます。|Chim đang bay trên trời.|r
 5|止まる|とまる|vstate|v5|dừng (tự dừng)|{電車|でんしゃ}が{止|と}まりました。|Tàu điện đã dừng.|r|trans=i;pair=止める
 5|友達|ともだち|fam|n|bạn bè|{友達|ともだち}と{映画|えいが}を{見|み}ます。|Tôi xem phim với bạn.|r
@@ -21,7 +21,7 @@
 5|中|なか|place|n|bên trong; giữa|かばんの{中|なか}に{本|ほん}があります。|Trong cặp có sách.|r
 5|長い|ながい|adji|adj-i|dài|{髪|かみ}が{長|なが}いです。|Tóc tôi dài.|r
 5|鳴く|なく|nature|v5|kêu (chim, thú)|{鳥|とり}が{鳴|な}いています。|Chim đang hót.|r
-5|無くす|なくす|vdo|v5|làm mất|{財布|さいふ}を{無|な}くしました。|Tôi đã làm mất ví.|r|alt=失くす,亡くす;usually_kana=1;trans=t
+5|無くす|なくす|vdo|v5|làm mất|{財布|さいふ}を{無|な}くしました。|Tôi đã làm mất ví.|r|alt=失くす;usually_kana=1;trans=t
 5|なぜ|なぜ|pron|adv|tại sao|なぜ{学校|がっこう}を{休|やす}みましたか。|Tại sao bạn nghỉ học?|r|alt=何故
 5|夏|なつ|time|n|mùa hè|{夏|なつ}は{暑|あつ}いですが、{好|す}きです。|Mùa hè nóng nhưng tôi thích.|r
 5|夏休み|なつやすみ|school|n|kỳ nghỉ hè|{夏休|なつやす}みに{国|くに}へ{帰|かえ}ります。|Kỳ nghỉ hè tôi về nước.|r
@@ -61,11 +61,11 @@
 5|葉書|はがき|school|n|bưu thiếp|{友達|ともだち}に{葉書|はがき}を{出|だ}します。|Tôi gửi bưu thiếp cho bạn.|r
 5|はく|はく|vdo|v5|đi (giày, tất); mặc (quần, váy)|{新|あたら}しい{靴|くつ}をはきます。|Tôi đi đôi giày mới.|r|alt=履く,穿く;usually_kana=1
 5|箱|はこ|home|n|cái hộp|{箱|はこ}に{本|ほん}を{入|い}れます。|Tôi bỏ sách vào hộp.|r
-5|橋|はし|place|n|cây cầu|{川|かわ}に{橋|はし}があります。|Trên sông có cây cầu.|r|trap=Đồng âm với はし (đũa, 箸) và はし (mép, 端); phân biệt bằng chữ Hán.
+5|橋|はし|place|n|cây cầu|{川|かわ}に{橋|はし}があります。|Trên sông có cây cầu.|r|trap=Đồng âm với はし (đũa, 箸) và はし (mép, 端), phân biệt bằng chữ Hán.
 5|はし|はし|food|n|đũa|はしでご{飯|はん}を{食|た}べます。|Tôi ăn cơm bằng đũa.|r|alt=箸
 5|始まる|はじまる|vstate|v5|bắt đầu (tự bắt đầu)|{映画|えいが}は{七時|しちじ}に{始|はじ}まります。|Bộ phim bắt đầu lúc 7 giờ.|r|trans=i;pair=始める
 5|初め|はじめ|time|n|đầu; lúc đầu|{来月|らいげつ}の{初|はじ}めに{会|あ}いましょう。|Hẹn gặp đầu tháng sau.|r
-5|始め|はじめ|time|n|sự bắt đầu|{始|はじ}めから{終|お}わりまで{見|み}ました。|Tôi đã xem từ đầu đến cuối.|r
+5|始め|はじめ|time|n|sự bắt đầu; phần đầu (của sự việc)|{会|かい}の{始|はじ}めに{社長|しゃちょう}が{話|はな}しました。|Vào đầu buổi họp, giám đốc đã phát biểu.|r
 5|初めて|はじめて|adv|adv|lần đầu tiên|{日本|にほん}へ{来|く}るのは{初|はじ}めてです。|Đây là lần đầu tôi đến Nhật.|r
 5|走る|はしる|vmove|v5|chạy|{公園|こうえん}を{走|はし}ります。|Tôi chạy trong công viên.|r
 5|バス|バス|trans|n|xe buýt|バスで{学校|がっこう}へ{行|い}きます。|Tôi đến trường bằng xe buýt.|r|origin=en: bus

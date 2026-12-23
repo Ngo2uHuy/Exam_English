@@ -33,15 +33,15 @@
 5|そちら|そちら|pron|pron|phía đó; chỗ đó (lịch sự)|そちらは{何時|なんじ}ですか。|Bên đó mấy giờ rồi?|r
 5|そっち|そっち|pron|pron|phía đó (thân mật)|そっちへ{行|い}ってもいいですか。|Tôi sang phía đó được không?|r
 5|外|そと|place|n|bên ngoài|{外|そと}は{雨|あめ}です。|Bên ngoài trời đang mưa.|r
-5|その|その|pron|pron|... đó|その{本|ほん}を{見|み}せてください。|Xin cho tôi xem cuốn sách đó.|r
+5|その|その|pron|adj-pn|... đó|その{本|ほん}を{見|み}せてください。|Xin cho tôi xem cuốn sách đó.|r
 5|そば|そば|place|n|bên cạnh; gần|{駅|えき}のそばに{店|みせ}があります。|Có cửa hàng cạnh nhà ga.|r|alt=側,傍
 5|空|そら|nature|n|bầu trời|{空|そら}に{星|ほし}が{見|み}えます。|Tôi thấy những ngôi sao trên trời.|r
 5|それ|それ|pron|pron|cái đó|それは{何|なん}ですか。|Cái đó là gì?|r
 5|それから|それから|conj|conj|sau đó; và rồi|{朝|あさ}{起|お}きて、それから{散歩|さんぽ}をします。|Sáng dậy rồi đi dạo.|r
 5|それでは|それでは|conj|conj|vậy thì|それでは、{始|はじ}めましょう。|Vậy thì, chúng ta bắt đầu nhé.|r
 5|大学|だいがく|school|n|đại học|{兄|あに}は{大学|だいがく}に{行|い}っています。|Anh tôi đang học đại học.|r
-5|大使館|たいしかん|place|n|đại sứ quán|{大使館|たいしかん}は{駅|えき}の{近|ちか}くです。|Đại sứ quán ở gần nhà ga.|r
-5|大丈夫|だいじょうぶ|adjn|adj-na|ổn; không sao; chắc chắn|{大丈夫|だいじょうぶ}ですか。|Bạn có sao không?|r|trap=Đừng đọc theo âm Hán Việt "đại trượng phu"; nghĩa là "ổn, không sao".
+5|大使館|たいしかん|place|n|đại sứ quán|{大使館|たいしかん}は{駅|えき}の{近|ちか}くです。|Đại sứ quán ở gần nhà ga.|r|hv=đại sứ quán
+5|大丈夫|だいじょうぶ|adjn|adj-na|ổn; không sao; chắc chắn|{大丈夫|だいじょうぶ}ですか。|Bạn có sao không?|r|trap=Đừng đọc theo âm Hán Việt "đại trượng phu", nghĩa là "ổn, không sao".
 5|大好き|だいすき|adjn|adj-na|rất thích|{私|わたし}は{猫|ねこ}が{大好|だいす}きです。|Tôi rất thích mèo.|r
 5|大切|たいせつ|adjn|adj-na|quan trọng; quý giá|{家族|かぞく}は{大切|たいせつ}です。|Gia đình rất quan trọng.|r
 5|台所|だいどころ|home|n|nhà bếp|{母|はは}は{台所|だいどころ}にいます。|Mẹ tôi ở trong bếp.|r
@@ -65,7 +65,7 @@
 5|誕生日|たんじょうび|time|n|sinh nhật|{今日|きょう}は{私|わたし}の{誕生日|たんじょうび}です。|Hôm nay là sinh nhật tôi.|r
 5|だんだん|だんだん|adv|adv|dần dần|だんだん{暖|あたた}かくなります。|Trời dần dần ấm lên.|r|alt=段々
 5|小さい|ちいさい|adji|adj-i|nhỏ|{小|ちい}さい{犬|いぬ}を{見|み}ました。|Tôi đã thấy một con chó nhỏ.|r
-5|小さな|ちいさな|adji|adj-na|nhỏ (đứng trước danh từ)|{小|ちい}さな{花|はな}が{咲|さ}いています。|Những bông hoa nhỏ đang nở.|r
+5|小さな|ちいさな|adji|adj-pn|nhỏ (đứng trước danh từ)|{小|ちい}さな{花|はな}が{咲|さ}いています。|Những bông hoa nhỏ đang nở.|r
 5|近い|ちかい|adji|adj-i|gần|{駅|えき}は{近|ちか}いです。|Nhà ga gần.|r
 5|違う|ちがう|vstate|v5|khác; sai|{答|こた}えが{違|ちが}います。|Đáp án sai.|r
 5|近く|ちかく|place|n|gần đây; vùng lân cận|{家|いえ}の{近|ちか}くに{公園|こうえん}があります。|Gần nhà có công viên.|r
@@ -85,7 +85,7 @@
 5|つける|つける|vdo|v1|bật; gắn; thoa|{電気|でんき}をつけてください。|Xin hãy bật đèn.|r|alt=点ける,付ける;trans=t
 5|勤める|つとめる|work|v1|làm việc (ở công ty)|{銀行|ぎんこう}に{勤|つと}めています。|Tôi làm việc ở ngân hàng.|r
 5|つまらない|つまらない|adji|adj-i|chán; vô vị|この{映画|えいが}はつまらないです。|Bộ phim này chán.|r|alt=詰まらない
-5|冷たい|つめたい|adji|adj-i|lạnh; lạnh lùng (đồ vật)|{冷|つめ}たい{水|みず}を{飲|の}みます。|Tôi uống nước lạnh.|r
+5|冷たい|つめたい|adji|adj-i|lạnh (khi chạm vào, đồ uống); lạnh lùng|{冷|つめ}たい{水|みず}を{飲|の}みます。|Tôi uống nước lạnh.|r
 5|強い|つよい|adji|adj-i|mạnh; khỏe|{兄|あに}は{体|からだ}が{強|つよ}いです。|Anh tôi cơ thể khỏe mạnh.|r
 5|手|て|body|n|tay|{手|て}が{冷|つめ}たいです。|Tay tôi lạnh.|r
 5|テープ|テープ|home|n|băng (cát-xét; dính)|{英語|えいご}のテープを{聞|き}きます。|Tôi nghe băng tiếng Anh.|r|origin=en: tape

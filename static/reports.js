@@ -232,7 +232,7 @@ function rpEmpty() {
 
 // Sections moved here from the dashboard; same /api/dashboard fields, shown as report cards.
 const RP_REASONS = {listening:['Chưa nghe ra âm','Nghe lại câu sai, chép chính tả rồi shadowing.','practice'],vocabulary:['Chưa hiểu từ','Ôn từ đến hạn rồi đặt câu mới.','srs'],time:['Thiếu thời gian','Luyện skimming/scanning có đồng hồ.','study'],trap:['Mắc bẫy','Tìm bằng chứng và đối chiếu paraphrase trong lời giải.','errors'],grammar:['Ngữ pháp','Ôn quy tắc rồi sửa lại câu đã viết.','grammar'],other:['Nguyên nhân khác','Đọc lại lời giải và thử một bài mới.','practice']};
-const RP_DICTATION = {ending_spelling:'Khác âm cuối -s/-ed',possible_homophone:'Có thể nhầm đồng âm',missing_function_word:'Thiếu từ chức năng',substitution:'Thay từ',missing:'Thiếu từ',extra:'Thừa từ'};
+const RP_DICTATION = {ending_spelling:'Khác âm cuối -s/-ed',possible_homophone:'Có thể nhầm đồng âm',homophone:'Nhầm kanji đồng âm',missing_function_word:'Thiếu từ chức năng',substitution:'Thay từ',missing:'Thiếu từ',extra:'Thừa từ'};
 function rpRecent(items) {
   const card = rpCard('Bài luyện gần đây'), list = (items || []).filter(i => i.exam === profile.exam).slice(0,10);
   if (!list.length) { card.append(el('p','Bài luyện đầu tiên đang chờ bạn.','empty')); return card; }

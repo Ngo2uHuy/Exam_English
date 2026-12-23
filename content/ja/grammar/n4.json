@@ -66,7 +66,7 @@
     {
       "id": "ja-n4-you-ni-naru",
       "name_vi": "〜ようになります (trở nên)",
-      "rule_vi": "Cấu trúc: V-る / V-ない + ように なります\nÝ nghĩa: Trở nên có thể… / bắt đầu… (thay đổi trạng thái).\nCách dùng: Hay đi với động từ khả năng: できる, よめる, はなせる. Phủ định: なくなる. Cũng dùng với thói quen mới.\nLỗi hay gặp của người Việt: Dùng ように với động từ ý chí. Nhầm với ことになる (quyết định).\nVí dụ:\n1. {日本語|にほんご}が{話|はな}せるようになりました。 — Tôi đã có thể nói được tiếng Nhật.\n2. {最近|さいきん}{野菜|やさい}を{食|た}べるようになりました。 — Dạo này tôi bắt đầu ăn rau.",
+      "rule_vi": "Cấu trúc: V-る / V-ない + ように なります\nÝ nghĩa: Trở nên có thể… / bắt đầu… (thay đổi trạng thái).\nCách dùng: Hay đi với động từ khả năng: できる, よめる, はなせる. Phủ định: なくなる. Cũng dùng với thói quen mới.\nLỗi hay gặp của người Việt: Dùng thể ます trước ように (×はなせますように なる). Nhầm ようになる (thay đổi dần) với ようにする (chủ động cố gắng) hoặc ことになる (quyết định).\nVí dụ:\n1. {日本語|にほんご}が{話|はな}せるようになりました。 — Tôi đã có thể nói được tiếng Nhật.\n2. {最近|さいきん}{野菜|やさい}を{食|た}べるようになりました。 — Dạo này tôi bắt đầu ăn rau.",
       "level": 2,
       "order": 58,
       "lang": "ja",
@@ -120,7 +120,7 @@
     {
       "id": "ja-n4-to-jouken",
       "name_vi": "〜と (hễ… thì…)",
-      "rule_vi": "Cấu trúc: V-る(thường) + と、〜\nÝ nghĩa: Hễ… thì… (kết quả tự nhiên, quy luật).\nCách dùng: Vế đầu: dạng từ điển/ない. Vế sau không dùng ý chí (rủ, nhờ, mệnh lệnh). Dùng cho máy móc, chỉ đường, hiện tượng tự nhiên.\nLỗi hay gặp của người Việt: Dùng ý chí ở vế sau (×こうすると いっしょに いきましょう). Dùng thể ます trước と.\nVí dụ:\n1. {春|はる}になると、{花|はな}が{咲|さ}きます。 — Hễ đến mùa xuân là hoa nở.\n2. このボタンを{押|お}すと、{水|みず}が{出|で}ます。 — Ấn nút này thì nước chảy ra.",
+      "rule_vi": "Cấu trúc: V-る(thường) + と、〜\nÝ nghĩa: Hễ… thì… (kết quả tự nhiên, quy luật).\nCách dùng: Vế đầu: dạng từ điển/ない. Vế sau không dùng ý chí (rủ, nhờ, mệnh lệnh). Dùng cho máy móc, chỉ đường, hiện tượng tự nhiên.\nLỗi hay gặp của người Việt: Dùng ý chí ở vế sau (×はるに なると、りょこうしましょう). Dùng thể ます trước と.\nVí dụ:\n1. {春|はる}になると、{花|はな}が{咲|さ}きます。 — Hễ đến mùa xuân là hoa nở.\n2. このボタンを{押|お}すと、{水|みず}が{出|で}ます。 — Ấn nút này thì nước chảy ra.",
       "level": 2,
       "order": 64,
       "lang": "ja",
@@ -138,7 +138,7 @@
     {
       "id": "ja-n4-ba",
       "name_vi": "〜ば (nếu)",
-      "rule_vi": "Cấu trúc: V-ば / A-ければ\nÝ nghĩa: Nếu… thì… (điều kiện).\nCách dùng: Nhóm I: đổi đuôi u → e + ば (いく→いけば). Nhóm II: る→れば. する→すれば, くる→くれば. い-adj: い → ければ. Danh từ/な-adj: なら.\nLỗi hay gặp của người Việt: Dùng ば khi vế sau là mệnh lệnh/ý chí (nên dùng たら). Chia sai nhóm I.\nVí dụ:\n1. {安|やす}ければ、{買|か}います。 — Nếu rẻ thì tôi mua.\n2. {時間|じかん}があれば、{行|い}きます。 — Nếu có thời gian thì tôi đi.",
+      "rule_vi": "Cấu trúc: V-ば / A-ければ\nÝ nghĩa: Nếu… thì… (điều kiện).\nCách dùng: Nhóm I: đổi đuôi u → e + ば (いく→いけば). Nhóm II: る→れば. する→すれば, くる→くれば. い-adj: い → ければ. Danh từ/な-adj: なら.\nLỗi hay gặp của người Việt: Dùng ば + vế sau ý chí/mệnh lệnh khi vế đầu là động từ hành động (×えきに つけば、でんわして ください → ついたら); nếu vế đầu là trạng thái (ある, いる, tính từ) thì vẫn được: じかんが あれば、きて ください. Chia sai nhóm I.\nVí dụ:\n1. {安|やす}ければ、{買|か}います。 — Nếu rẻ thì tôi mua.\n2. {時間|じかん}があれば、{行|い}きます。 — Nếu có thời gian thì tôi đi.",
       "level": 2,
       "order": 66,
       "lang": "ja",
@@ -147,7 +147,7 @@
     {
       "id": "ja-n4-nara",
       "name_vi": "〜なら (nếu là…/nếu vậy)",
-      "rule_vi": "Cấu trúc: N / V(thường) / A + なら\nÝ nghĩa: Nếu là…, nếu vậy thì… (khuyên, đề xuất dựa trên điều người nghe nêu).\nCách dùng: Hay dùng sau điều người nghe vừa nói. Vế sau thường là lời khuyên/đề nghị.\nLỗi hay gặp của người Việt: Dùng たら/と (kết quả tự nhiên). Chia sai thì.\nVí dụ:\n1. {京都|きょうと}へ{行|い}くなら、{春|はる}がいいですよ。 — Nếu đi Kyoto thì mùa xuân là hợp.\n2. {安|やす}いなら、{買|か}います。 — Nếu rẻ thì tôi mua.",
+      "rule_vi": "Cấu trúc: N / V(thường) / A + なら\nÝ nghĩa: Nếu là…, nếu vậy thì… (khuyên, đề xuất dựa trên điều người nghe nêu).\nCách dùng: Hay dùng sau điều người nghe vừa nói. Vế sau thường là lời khuyên/đề nghị.\nLỗi hay gặp của người Việt: Dùng たら khi việc ở vế sau phải làm trước (muốn mua sách hướng dẫn trước khi đi Kyoto thì nói いくなら, không nói いったら). Chia sai thì.\nVí dụ:\n1. {京都|きょうと}へ{行|い}くなら、{春|はる}がいいですよ。 — Nếu đi Kyoto thì mùa xuân là hợp.\n2. {安|やす}いなら、{買|か}います。 — Nếu rẻ thì tôi mua.",
       "level": 2,
       "order": 67,
       "lang": "ja",
@@ -174,7 +174,7 @@
     {
       "id": "ja-n4-node",
       "name_vi": "〜ので (vì)",
-      "rule_vi": "Cấu trúc: V/A/N(な) thường + ので、〜\nÝ nghĩa: Vì… nên… (lý do khách quan, nhẹ nhàng hơn から).\nCách dùng: Trước ので dùng thể thường (danh từ và な-adj dùng なので). Hợp khi xin phép, giải thích lịch sự.\nLỗi hay gặp của người Việt: Dùng ので khi vế sau là mệnh lệnh/rủ rê (nên dùng から). Dùng です + ので.\nVí dụ:\n1. {風邪|かぜ}をひいたので、{休|やす}みます。 — Vì bị cảm nên tôi nghỉ.\n2. {雨|あめ}なので、{行|い}きません。 — Vì trời mưa nên tôi không đi.",
+      "rule_vi": "Cấu trúc: V/A/N(な) thường + ので、〜\nÝ nghĩa: Vì… nên… (lý do khách quan, nhẹ nhàng hơn から).\nCách dùng: Trước ので dùng thể thường (danh từ và な-adj dùng なので). Hợp khi xin phép, giải thích lịch sự.\nLỗi hay gặp của người Việt: Dùng ので với mệnh lệnh trống không (×〜ので、はやく いけ); lời nhờ lịch sự 〜ので、〜てください vẫn tự nhiên. Thêm だ trước ので (×あめだので; đúng: あめなので, lịch sự: あめですので).\nVí dụ:\n1. {風邪|かぜ}をひいたので、{休|やす}みます。 — Vì bị cảm nên tôi nghỉ.\n2. {雨|あめ}なので、{行|い}きません。 — Vì trời mưa nên tôi không đi.",
       "level": 2,
       "order": 70,
       "lang": "ja",
@@ -183,7 +183,7 @@
     {
       "id": "ja-n4-tame-ni",
       "name_vi": "〜ために (để / vì)",
-      "rule_vi": "Cấu trúc: V-る / N の + ために\nÝ nghĩa: Để (mục đích) / Vì (lợi ích, nguyên nhân).\nCách dùng: Chủ thể hai vế giống nhau khi chỉ mục đích. Với danh từ: N のために.\nLỗi hay gặp của người Việt: Dùng ように thay ために khi vế sau là ý chí. Quên の.\nVí dụ:\n1. {日本語|にほんご}を{勉強|べんきょう}するために、{日本|にほん}へ{来|き}ました。 — Tôi đến Nhật để học tiếng Nhật.\n2. {家族|かぞく}のために{働|はたら}きます。 — Tôi làm việc vì gia đình.",
+      "rule_vi": "Cấu trúc: V-る / N の + ために\nÝ nghĩa: Để (mục đích) / Vì (lợi ích, nguyên nhân).\nCách dùng: Chủ thể hai vế giống nhau khi chỉ mục đích. Với danh từ: N のために.\nLỗi hay gặp của người Việt: Dùng ために sau động từ khả năng/không ý chí (×はなせるために; đúng: はなせるように). Quên の (×かぞくために).\nVí dụ:\n1. {日本語|にほんご}を{勉強|べんきょう}するために、{日本|にほん}へ{来|き}ました。 — Tôi đến Nhật để học tiếng Nhật.\n2. {家族|かぞく}のために{働|はたら}きます。 — Tôi làm việc vì gia đình.",
       "level": 2,
       "order": 71,
       "lang": "ja",
@@ -309,7 +309,7 @@
     {
       "id": "ja-n4-te-aru",
       "name_vi": "〜てあります (trạng thái có chủ ý)",
-      "rule_vi": "Cấu trúc: N が V-て + あります\nÝ nghĩa: Có ai đó đã làm sẵn và trạng thái còn đó.\nCách dùng: Tha động từ + てある nói việc có chủ ý của ai đó và kết quả còn lại; khác ている (trạng thái tự nhiên).\nLỗi hay gặp của người Việt: Dùng ています thay てあります. Dùng を thay が khi diễn tả trạng thái.\nVí dụ:\n1. {窓|まど}が{開|あ}けてあります。 — Cửa sổ đã được mở sẵn.\n2. {壁|かべ}に{絵|え}が{掛|か}けてあります。 — Trên tường có treo tranh.",
+      "rule_vi": "Cấu trúc: N が V-て + あります\nÝ nghĩa: Có ai đó đã làm sẵn và trạng thái còn đó.\nCách dùng: Tha động từ + てある nói việc có chủ ý của ai đó và kết quả còn lại; khác tự động từ + ている (trạng thái tự nhiên: まどが あいて いる).\nLỗi hay gặp của người Việt: Dùng tha động từ + ています để tả trạng thái (×まどが あけています; đúng: まどが あいています / あけて あります). を + てある cũng có khi nhấn việc chuẩn bị (きっぷを かって ある), nhưng tả cảnh thì dùng が.\nVí dụ:\n1. {窓|まど}が{開|あ}けてあります。 — Cửa sổ đã được mở sẵn.\n2. {壁|かべ}に{絵|え}が{掛|か}けてあります。 — Trên tường có treo tranh.",
       "level": 2,
       "order": 85,
       "lang": "ja",
@@ -327,7 +327,7 @@
     {
       "id": "ja-n4-te-ageru",
       "name_vi": "〜てあげる・〜てくれる・〜てもらう",
-      "rule_vi": "Cấu trúc: V-て + あげる / くれる / もらう\nÝ nghĩa: Làm giúp cho ai / ai làm giúp cho mình / nhờ ai làm cho.\nCách dùng: Cho thấy ơn huệ qua lại. てあげる: mình làm cho người khác. てくれる: người khác làm cho mình. てもらう: mình nhờ/được người khác làm.\nLỗi hay gặp của người Việt: Dùng てあげる với người trên (nghe kẻ cả, nên dùng てさしあげる/ましょうか). Nhầm chủ ngữ てもらう.\nVí dụ:\n1. {友達|ともだち}に{日本語|にほんご}を{教|おし}えてあげました。 — Tôi đã dạy tiếng Nhật cho bạn.\n2. {先生|せんせい}は{私|わたし}に{本|ほん}を{貸|か}してくれました。 — Thầy đã cho tôi mượn sách.",
+      "rule_vi": "Cấu trúc: V-て + あげる / くれる / もらう\nÝ nghĩa: Làm giúp cho ai / ai làm giúp cho mình / nhờ ai làm cho.\nCách dùng: Cho thấy ơn huệ qua lại. てあげる: mình làm cho người khác. てくれる: người khác làm cho mình. てもらう: mình nhờ/được người khác làm.\nLỗi hay gặp của người Việt: Dùng てあげる với người trên (nghe như ban ơn; てさしあげる cũng vậy, nên dùng khiêm nhường おV しましょうか). Nhầm chủ ngữ てもらう.\nVí dụ:\n1. {友達|ともだち}に{日本語|にほんご}を{教|おし}えてあげました。 — Tôi đã dạy tiếng Nhật cho bạn.\n2. {先生|せんせい}は{私|わたし}に{本|ほん}を{貸|か}してくれました。 — Thầy đã cho tôi mượn sách.",
       "level": 2,
       "order": 87,
       "lang": "ja",
@@ -345,7 +345,7 @@
     {
       "id": "ja-n4-shieki",
       "name_vi": "使役形 (sai khiến)",
-      "rule_vi": "Cấu trúc: N₁ は N₂ に/を V-させる\nÝ nghĩa: N₁ bắt/cho phép N₂ làm gì.\nCách dùng: Nhóm I: u → a + せる (かく→かかせる). Nhóm II: る → させる. する→させる, くる→こさせる. Tự động từ: を; tha động từ: に + を.\nLỗi hay gặp của người Việt: Nhầm với bị động. Dùng を cho cả tha động từ.\nVí dụ:\n1. {母|はは}は{子供|こども}に{野菜|やさい}を{食|た}べさせます。 — Mẹ bắt con ăn rau.\n2. {先生|せんせい}は{学生|がくせい}を{立|た}たせました。 — Thầy bắt sinh viên đứng.",
+      "rule_vi": "Cấu trúc: N₁ は N₂ に/を V-させる\nÝ nghĩa: N₁ bắt/cho phép N₂ làm gì.\nCách dùng: Nhóm I: u → a + せる (かく→かかせる). Nhóm II: る → させる. する→させる, くる→こさせる. Tự động từ: người bị sai khiến thường đi với を (に khi mang nghĩa cho phép); tha động từ: に + を.\nLỗi hay gặp của người Việt: Nhầm với bị động. Dùng を cho cả tha động từ.\nVí dụ:\n1. {母|はは}は{子供|こども}に{野菜|やさい}を{食|た}べさせます。 — Mẹ bắt con ăn rau.\n2. {先生|せんせい}は{学生|がくせい}を{立|た}たせました。 — Thầy bắt sinh viên đứng.",
       "level": 2,
       "order": 89,
       "lang": "ja",
@@ -354,7 +354,7 @@
     {
       "id": "ja-n4-shieki-ukemi",
       "name_vi": "使役受身 (bị bắt làm)",
-      "rule_vi": "Cấu trúc: N は N に V-させられる\nÝ nghĩa: Bị bắt làm… (miễn cưỡng).\nCách dùng: Nhóm I thường rút gọn: かく→かかされる (かかせられる). Nhóm II: る → させられる. する→させられる, くる→こさせられる.\nLỗi hay gặp của người Việt: Nhầm với bị động thường (られる) hoặc sai khiến (させる).\nVí dụ:\n1. {私|わたし}は{先生|せんせい}に{走|はし}らされました。 — Tôi bị thầy bắt chạy.\n2. {母|はは}に{野菜|やさい}を{食|た}べさせられます。 — Tôi bị mẹ bắt ăn rau.",
+      "rule_vi": "Cấu trúc: N は N に V-させられる\nÝ nghĩa: Bị bắt làm… (miễn cưỡng).\nCách dùng: Nhóm I thường rút gọn: かく→かかされる (かかせられる); đuôi す không rút gọn: はなす→はなさせられる. Nhóm II: る → させられる. する→させられる, くる→こさせられる.\nLỗi hay gặp của người Việt: Nhầm với bị động thường (られる) hoặc sai khiến (させる).\nVí dụ:\n1. {私|わたし}は{先生|せんせい}に{走|はし}らされました。 — Tôi bị thầy bắt chạy.\n2. {母|はは}に{野菜|やさい}を{食|た}べさせられます。 — Tôi bị mẹ bắt ăn rau.",
       "level": 2,
       "order": 90,
       "lang": "ja",
@@ -372,7 +372,7 @@
     {
       "id": "ja-n4-kenjougo",
       "name_vi": "謙譲語 (khiêm nhường)",
-      "rule_vi": "Cấu trúc: お + V-ます(bỏ ます) + する / まいる / もうす / いたす / いただく\nÝ nghĩa: Hạ mình để nâng người nghe lên.\nCách dùng: おもちします, おまちします. Động từ riêng: いく/くる → まいる, いう → もうす, する → いたす, たべる/もらう → いただく, みる → はいけんする.\nLỗi hay gặp của người Việt: Dùng khiêm nhường cho người trên. Nhầm với kính ngữ.\nVí dụ:\n1. {荷物|にもつ}をお{持|も}ちします。 — Để tôi xách hành lý ạ.\n2. {私|わたし}は{田中|たなか}と{申|もう}します。 — Tôi tên là Tanaka.",
+      "rule_vi": "Cấu trúc: お + V-ます(bỏ ます) + する (いたす) / động từ riêng: まいる, もうす, いたす, いただく, はいけんする\nÝ nghĩa: Hạ mình (hoặc người phía mình) để tỏ kính trọng người nghe/người được nói đến.\nCách dùng: おもちします, おまちします. Động từ riêng: いく/くる → まいる, いう → もうす, する → いたす, たべる/もらう → いただく, みる → はいけんする.\nLỗi hay gặp của người Việt: Dùng khiêm nhường cho người trên. Nhầm với kính ngữ.\nVí dụ:\n1. {荷物|にもつ}をお{持|も}ちします。 — Để tôi xách hành lý ạ.\n2. {私|わたし}は{田中|たなか}と{申|もう}します。 — Tôi tên là Tanaka.",
       "level": 2,
       "order": 92,
       "lang": "ja",
@@ -417,7 +417,7 @@
     {
       "id": "ja-n4-sugiru",
       "name_vi": "〜すぎます (quá)",
-      "rule_vi": "Cấu trúc: V-ます(bỏ ます) / A(bỏ い/な) + すぎる\nÝ nghĩa: Quá…, làm gì quá mức.\nCách dùng: い-adj bỏ い: たかすぎる. な-adj bỏ な: しずかすぎる. Ngoại lệ: いい → よすぎる, ない → なさすぎる.\nLỗi hay gặp của người Việt: Thêm です giữa tính từ và すぎる. Dùng với ý khen nhưng thực ra là chê.\nVí dụ:\n1. この{料理|りょうり}は{辛|から}すぎます。 — Món này cay quá.\n2. {昨日|きのう}は{飲|の}みすぎました。 — Hôm qua tôi uống quá nhiều.",
+      "rule_vi": "Cấu trúc: V-ます(bỏ ます) / A(bỏ い/な) + すぎる\nÝ nghĩa: Quá…, làm gì quá mức.\nCách dùng: い-adj bỏ い: たかすぎる. な-adj bỏ な: しずかすぎる. Ngoại lệ: いい → よすぎる, ない → なさすぎる.\nLỗi hay gặp của người Việt: Thêm です giữa tính từ và すぎる. Dùng すぎる như \"rất\" để khen (すぎる thường mang ý quá mức, chê).\nVí dụ:\n1. この{料理|りょうり}は{辛|から}すぎます。 — Món này cay quá.\n2. {昨日|きのう}は{飲|の}みすぎました。 — Hôm qua tôi uống quá nhiều.",
       "level": 2,
       "order": 97,
       "lang": "ja",
@@ -444,7 +444,7 @@
     {
       "id": "ja-n4-hajimeru",
       "name_vi": "〜はじめる・〜おわる・〜つづける",
-      "rule_vi": "Cấu trúc: V-ます(bỏ ます) + はじめる / おわる / つづける\nÝ nghĩa: Bắt đầu / làm xong / tiếp tục làm.\nCách dùng: Là động từ ghép. Cũng có 〜だす (bắt đầu đột ngột), 〜すぎる, 〜なおす. Chia như động từ nhóm II.\nLỗi hay gặp của người Việt: Dùng ます + はじめる. Nhầm はじめる với はじまる.\nVí dụ:\n1. {日本語|にほんご}を{勉強|べんきょう}し{始|はじ}めました。 — Tôi đã bắt đầu học tiếng Nhật.\n2. この{本|ほん}はもう{読|よ}み{終|お}わりました。 — Cuốn sách này tôi đã đọc xong.",
+      "rule_vi": "Cấu trúc: V-ます(bỏ ます) + はじめる / おわる / つづける\nÝ nghĩa: Bắt đầu / làm xong / tiếp tục làm.\nCách dùng: Là động từ ghép. Cũng có 〜だす (bắt đầu đột ngột), 〜すぎる, 〜なおす. はじめる, つづける chia như nhóm II; おわる chia như nhóm I.\nLỗi hay gặp của người Việt: Dùng ます + はじめる. Nhầm はじめる với はじまる.\nVí dụ:\n1. {日本語|にほんご}を{勉強|べんきょう}し{始|はじ}めました。 — Tôi đã bắt đầu học tiếng Nhật.\n2. この{本|ほん}はもう{読|よ}み{終|お}わりました。 — Cuốn sách này tôi đã đọc xong.",
       "level": 2,
       "order": 100,
       "lang": "ja",
@@ -480,7 +480,7 @@
     {
       "id": "ja-n4-koto-no",
       "name_vi": "〜こと・〜の (danh từ hóa)",
-      "rule_vi": "Cấu trúc: V(thường) + こと / の\nÝ nghĩa: Biến câu/động từ thành danh từ: việc…, sự…\nCách dùng: の dùng khi chỉ cảm nhận trực tiếp (見る, 聞く, 手伝う). こと dùng cho khái niệm trừu tượng (趣味, 好きなこと).\nLỗi hay gặp của người Việt: Dùng の cho ことが好き (đúng là こと/の đều được). Quên の/こと trước が.\nVí dụ:\n1. {泳|およ}ぐのが{好|す}きです。 — Tôi thích bơi.\n2. {私|わたし}の{趣味|しゅみ}は{本|ほん}を{読|よ}むことです。 — Sở thích của tôi là đọc sách.",
+      "rule_vi": "Cấu trúc: V(thường) + こと / の\nÝ nghĩa: Biến câu/động từ thành danh từ: việc…, sự…\nCách dùng: Bắt buộc の trước động từ tri giác/hỗ trợ (見る, 聞こえる, 手伝う, 待つ). Bắt buộc こと trước です (趣味は〜ことです), ことができる, ことにする. Với 好き/嫌い/上手 dùng cả hai.\nLỗi hay gặp của người Việt: Dùng の trước です ở câu định nghĩa (×しゅみは よむのです) hoặc こと trước みる/きこえる (×ないて いる ことが きこえる). Quên の/こと (×およぐが すき).\nVí dụ:\n1. {泳|およ}ぐのが{好|す}きです。 — Tôi thích bơi.\n2. {私|わたし}の{趣味|しゅみ}は{本|ほん}を{読|よ}むことです。 — Sở thích của tôi là đọc sách.",
       "level": 2,
       "order": 104,
       "lang": "ja",
@@ -489,7 +489,7 @@
     {
       "id": "ja-n4-to-omou",
       "name_vi": "〜と思います",
-      "rule_vi": "Cấu trúc: Câu thường + と おもう\nÝ nghĩa: Tôi nghĩ rằng… (ý kiến, phỏng đoán).\nCách dùng: Trích dẫn ý nghĩ: thể thường + と. Phủ định: ないと思う (nghĩ là không) hoặc と思わない. Hỏi: どう思いますか.\nLỗi hay gặp của người Việt: Dùng です trước と (nên dùng だ khi muốn thường). Dùng ですと.\nVí dụ:\n1. {明日|あした}は{雨|あめ}が{降|ふ}ると{思|おも}います。 — Tôi nghĩ ngày mai trời sẽ mưa.\n2. この{考|かんが}えはいいと{思|おも}います。 — Tôi nghĩ ý này hay.",
+      "rule_vi": "Cấu trúc: Câu thường + と おもう\nÝ nghĩa: Tôi nghĩ rằng… (ý kiến, phỏng đoán).\nCách dùng: Trích dẫn ý nghĩ: thể thường + と. Phủ định: ないと思う (nghĩ là không) hoặc と思わない. Hỏi: どう思いますか.\nLỗi hay gặp của người Việt: Đặt です/ます trước と (×あめですと おもいます). Danh từ/な-adj quên だ (×あめと おもいます → あめだと).\nVí dụ:\n1. {明日|あした}は{雨|あめ}が{降|ふ}ると{思|おも}います。 — Tôi nghĩ ngày mai trời sẽ mưa.\n2. この{考|かんが}えはいいと{思|おも}います。 — Tôi nghĩ ý này hay.",
       "level": 2,
       "order": 105,
       "lang": "ja",
@@ -498,7 +498,7 @@
     {
       "id": "ja-n4-to-iu",
       "name_vi": "〜と言います・〜という",
-      "rule_vi": "Cấu trúc: Câu thường + と いう / N と いう N\nÝ nghĩa: Nói rằng… ; gọi là… (trích dẫn, giới thiệu tên).\nCách dùng: Trích dẫn trực tiếp「…」と言う hoặc gián tiếp thể thường + と言う. N と いう N: cái gọi là…\nLỗi hay gặp của người Việt: Dùng ですと. Dùng と khi nói về tên (nên dùng という).\nVí dụ:\n1. {彼|かれ}は「{明日|あした}{来|く}る」と{言|い}いました。 — Anh ấy nói \"ngày mai tôi sẽ đến\".\n2. これは「あけぼの」という{店|みせ}です。 — Đây là cửa hàng tên là \"Akebono\".",
+      "rule_vi": "Cấu trúc: Câu thường + と いう / N と いう N\nÝ nghĩa: Nói rằng… ; gọi là… (trích dẫn, giới thiệu tên).\nCách dùng: Trích dẫn trực tiếp「…」と言う hoặc gián tiếp thể thường + と言う. N と いう N: cái gọi là…\nLỗi hay gặp của người Việt: Đặt です trước と khi trích gián tiếp (×くるですと いいました). Bỏ いう khi nối hai danh từ (×あけぼのと みせ → あけぼのという みせ).\nVí dụ:\n1. {彼|かれ}は「{明日|あした}{来|く}る」と{言|い}いました。 — Anh ấy nói \"ngày mai tôi sẽ đến\".\n2. これは「あけぼの」という{店|みせ}です。 — Đây là cửa hàng tên là \"Akebono\".",
       "level": 2,
       "order": 106,
       "lang": "ja",
@@ -543,7 +543,7 @@
     {
       "id": "ja-n4-hodo",
       "name_vi": "〜ほど・〜くらい (mức độ)",
-      "rule_vi": "Cấu trúc: V/N + ほど/くらい\nÝ nghĩa: Đến mức…, khoảng… ; A ほど…ない (không bằng).\nCách dùng: N₁ は N₂ ほど A ない = N₁ không … bằng N₂. V + ほど (đến mức) hoặc V + くらい (cỡ như).\nLỗi hay gặp của người Việt: Dùng より thay ほど khi phủ định. Dùng ほど với khẳng định.\nVí dụ:\n1. {今日|きょう}は{昨日|きのう}ほど{寒|さむ}くないです。 — Hôm nay không lạnh bằng hôm qua.\n2. {泣|な}きたいくらい{嬉|うれ}しいです。 — Tôi vui đến mức muốn khóc.",
+      "rule_vi": "Cấu trúc: V/N + ほど/くらい\nÝ nghĩa: Đến mức…, khoảng… ; A ほど…ない (không bằng).\nCách dùng: N₁ は N₂ ほど A ない = N₁ không … bằng N₂. V + ほど (đến mức) hoặc V + くらい (cỡ như).\nLỗi hay gặp của người Việt: Dùng より thay ほど khi muốn nói \"không… bằng\". Dùng N ほど trong câu so sánh khẳng định (×きょうは きのうほど さむいです; so sánh hơn dùng より).\nVí dụ:\n1. {今日|きょう}は{昨日|きのう}ほど{寒|さむ}くないです。 — Hôm nay không lạnh bằng hôm qua.\n2. {泣|な}きたいくらい{嬉|うれ}しいです。 — Tôi vui đến mức muốn khóc.",
       "level": 2,
       "order": 111,
       "lang": "ja",
@@ -552,7 +552,7 @@
     {
       "id": "ja-n4-hou-ga-ii",
       "name_vi": "〜たほうがいいです",
-      "rule_vi": "Cấu trúc: V-た / V-ない + ほうが いいです\nÝ nghĩa: Nên… / Tốt hơn là… (lời khuyên).\nCách dùng: Khuyên làm: V-た + ほうがいい. Khuyên không làm: V-ない + ほうがいい. Thường dùng với người ngang hàng/dưới.\nLỗi hay gặp của người Việt: Dùng dạng từ điển/ます. Dùng với người trên dễ bị xem như ép buộc.\nVí dụ:\n1. {早|はや}く{寝|ね}たほうがいいですよ。 — Bạn nên ngủ sớm đi.\n2. お{酒|さけ}を{飲|の}まないほうがいいです。 — Bạn không nên uống rượu.",
+      "rule_vi": "Cấu trúc: V-た / V-ない + ほうが いいです\nÝ nghĩa: Nên… / Tốt hơn là… (lời khuyên).\nCách dùng: Khuyên làm: V-た + ほうがいい. Khuyên không làm: V-ない + ほうがいい. Thường dùng với người ngang hàng/dưới.\nLỗi hay gặp của người Việt: Dùng thể ます/て (×やすみますほうが). Dạng từ điển + ほうがいい vẫn gặp, nhưng lời khuyên cụ thể thường dùng thể た. Dùng với người trên dễ bị xem như ép buộc.\nVí dụ:\n1. {早|はや}く{寝|ね}たほうがいいですよ。 — Bạn nên ngủ sớm đi.\n2. お{酒|さけ}を{飲|の}まないほうがいいです。 — Bạn không nên uống rượu.",
       "level": 2,
       "order": 112,
       "lang": "ja",
@@ -561,7 +561,7 @@
     {
       "id": "ja-n4-ni-yoruto",
       "name_vi": "〜によると・〜について",
-      "rule_vi": "Cấu trúc: N + によると / について\nÝ nghĩa: Theo N… ; về N…\nCách dùng: によると: nguồn thông tin (ニュース, 先生, 天気予報) + そうです/らしい. について: nói về đối tượng (日本の文化について).\nLỗi hay gặp của người Việt: Dùng ばよると/について sai trợ từ. Thêm の trước によると.\nVí dụ:\n1. {天気予報|てんきよほう}によると、{明日|あした}は{雨|あめ}だそうです。 — Theo dự báo thời tiết, nghe nói ngày mai mưa.\n2. {日本|にほん}の{文化|ぶんか}について{勉強|べんきょう}しています。 — Tôi đang học về văn hóa Nhật Bản.",
+      "rule_vi": "Cấu trúc: N + によると / について\nÝ nghĩa: Theo N… ; về N…\nCách dùng: によると: nguồn thông tin (ニュース, 先生, 天気予報) + そうです/らしい. について: nói về đối tượng (日本の文化について).\nLỗi hay gặp của người Việt: Dùng sai trợ từ (×ニュースを よると, ×ニュースで よると). Thêm の trước によると (×ニュースの によると).\nVí dụ:\n1. {天気予報|てんきよほう}によると、{明日|あした}は{雨|あめ}だそうです。 — Theo dự báo thời tiết, nghe nói ngày mai mưa.\n2. {日本|にほん}の{文化|ぶんか}について{勉強|べんきょう}しています。 — Tôi đang học về văn hóa Nhật Bản.",
       "level": 2,
       "order": 113,
       "lang": "ja",
@@ -588,7 +588,7 @@
     {
       "id": "ja-n4-te-hoshii",
       "name_vi": "〜てほしいです (muốn ai làm)",
-      "rule_vi": "Cấu trúc: V-て + ほしい\nÝ nghĩa: Tôi muốn bạn/ai đó làm…\nCách dùng: Muốn người khác làm gì cho mình. Phủ định: ないでほしい. Khác たい (muốn tự mình làm).\nLỗi hay gặp của người Việt: Dùng たい cho người khác. Dùng を thay が. Chia sai.\nVí dụ:\n1. {私|わたし}は{彼|かれ}に{来|き}てほしいです。 — Tôi muốn anh ấy đến.\n2. もっと{勉強|べんきょう}してほしいです。 — Tôi muốn bạn học thêm.",
+      "rule_vi": "Cấu trúc: V-て + ほしい\nÝ nghĩa: Tôi muốn bạn/ai đó làm…\nCách dùng: Muốn người khác làm gì cho mình. Phủ định: ないでほしい. Khác たい (muốn tự mình làm).\nLỗi hay gặp của người Việt: Dùng たい cho người khác. Đánh dấu người được mong làm bằng を thay vì に (×かれを きて ほしい). Chia sai.\nVí dụ:\n1. {私|わたし}は{彼|かれ}に{来|き}てほしいです。 — Tôi muốn anh ấy đến.\n2. もっと{勉強|べんきょう}してほしいです。 — Tôi muốn bạn học thêm.",
       "level": 2,
       "order": 116,
       "lang": "ja",
@@ -762,7 +762,7 @@
       "prompt": "Chọn đáp án đúng: にほんへ いった___ ありません。（Tôi chưa từng đi Nhật.）",
       "level": 2,
       "choices": [
-        "ことは",
+        "ことに",
         "ことが",
         "ことを"
       ],
@@ -1169,7 +1169,7 @@
       "prompt": "Chọn đáp án đúng: まいあさ はしる___ しました。（Tôi quyết định chạy bộ mỗi sáng.）",
       "level": 2,
       "choices": [
-        "ように",
+        "ために",
         "ことに",
         "つもりに"
       ],
@@ -1274,7 +1274,7 @@
       "prompt": "Chọn đáp án đúng: らいげつ おおさかへ いく___ なりました。（Tháng sau tôi được điều đến Osaka.）",
       "level": 2,
       "choices": [
-        "ように",
+        "ために",
         "つもりに",
         "ことに"
       ],
@@ -1431,7 +1431,7 @@
       "id": "ja-n4-you-ni-naru-4",
       "topic_id": "ja-n4-you-ni-naru",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: やすみに うんどうする___ なりました。（Cuối tuần giờ tôi tập thể dục.）",
+      "prompt": "Chọn đáp án đúng: やすみの ひに うんどうする___ なりました。（Giờ ngày nghỉ tôi đã bắt đầu tập thể dục.）",
       "level": 2,
       "choices": [
         "ように",
@@ -1593,7 +1593,7 @@
       "level": 2,
       "choices": [
         "ことを",
-        "ことは",
+        "ことで",
         "ことが"
       ],
       "tokens": [],
@@ -1646,7 +1646,7 @@
       "prompt": "Chọn đáp án đúng: にほんへ いった___ あります。（Tôi từng đến Nhật.）",
       "level": 2,
       "choices": [
-        "ことは",
+        "ことを",
         "ことに",
         "ことが"
       ],
@@ -2067,18 +2067,18 @@
       "id": "ja-n4-to-jouken-4",
       "topic_id": "ja-n4-to-jouken",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: さむいと、からだが ___。（Lạnh thì người cứng lại.）",
+      "prompt": "Chọn đáp án đúng: さむいと、てが つめたく ___。（Hễ lạnh là tay lạnh cóng.）",
       "level": 2,
       "choices": [
-        "こおります",
-        "こおろう",
-        "こおれ"
+        "なります",
+        "なりましょう",
+        "なってください"
       ],
       "tokens": [],
       "answers": [
-        "こおります"
+        "なります"
       ],
-      "explanation_vi": "Vế sau không chứa ý chí.",
+      "explanation_vi": "Vế sau của と là kết quả tự nhiên, không dùng rủ rê/nhờ vả.",
       "tip_vi": "Cấu trúc: V-る(thường) + と、〜"
     },
     {
@@ -2178,7 +2178,7 @@
       "choices": [
         "だたら",
         "だったら",
-        "なら"
+        "でたら"
       ],
       "tokens": [],
       "answers": [
@@ -2227,8 +2227,8 @@
       "prompt": "Chọn đáp án đúng: じかんが ___、いきます。（Nếu có thời gian thì tôi đi.）",
       "level": 2,
       "choices": [
-        "あると",
-        "あったら",
+        "あるば",
+        "ありば",
         "あれば"
       ],
       "tokens": [],
@@ -2383,7 +2383,7 @@
       "id": "ja-n4-nara-4",
       "topic_id": "ja-n4-nara",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: にほんごを ならいたい___、いい せんせいを しょうかいします。",
+      "prompt": "Chọn đáp án đúng: にほんごを ならいたい___、いい せんせいを しょうかいします。（Nếu bạn muốn học tiếng Nhật thì tôi giới thiệu giáo viên giỏi.）",
       "level": 2,
       "choices": [
         "なら",
@@ -2457,7 +2457,7 @@
       "level": 2,
       "choices": [
         "だのに",
-        "ですのに",
+        "のに",
         "なのに"
       ],
       "tokens": [],
@@ -2649,7 +2649,7 @@
       "level": 2,
       "choices": [
         "ので",
-        "から",
+        "のを",
         "のに"
       ],
       "tokens": [],
@@ -2668,7 +2668,7 @@
       "choices": [
         "だので",
         "なので",
-        "ですので"
+        "でので"
       ],
       "tokens": [],
       "answers": [
@@ -2703,7 +2703,7 @@
       "level": 2,
       "choices": [
         "ので",
-        "ですから",
+        "だから",
         "ばかり"
       ],
       "tokens": [],
@@ -2735,7 +2735,7 @@
       "id": "ja-n4-node-6",
       "topic_id": "ja-n4-node",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): あめですので いきません（Vì mưa nên không đi）",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): あめだので いきません（Vì mưa nên không đi）",
       "level": 2,
       "choices": [],
       "tokens": [],
@@ -2743,7 +2743,7 @@
         "あめなのでいきません",
         "あめなのでいきません。"
       ],
-      "explanation_vi": "Danh từ nối ので qua な.",
+      "explanation_vi": "Danh từ nối ので qua な (なので), không dùng だので.",
       "tip_vi": "Cấu trúc: V/A/N(な) thường + ので、〜"
     },
     {
@@ -2790,8 +2790,8 @@
       "level": 2,
       "choices": [
         "ために",
-        "ように",
-        "ので"
+        "ながら",
+        "たら"
       ],
       "tokens": [],
       "answers": [
@@ -2858,7 +2858,7 @@
       "prompt": "Chọn đáp án đúng: わすれない___、メモします。",
       "level": 2,
       "choices": [
-        "ために",
+        "のに",
         "ながら",
         "ように"
       ],
@@ -2894,7 +2894,7 @@
       "prompt": "Chọn đáp án đúng: かぜを ひかない___ うがいします。",
       "level": 2,
       "choices": [
-        "ために",
+        "ながら",
         "ように",
         "ので"
       ],
@@ -2945,15 +2945,15 @@
       "id": "ja-n4-you-ni-6",
       "topic_id": "ja-n4-you-ni",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): わすれないために メモします（Ghi chú để không quên）",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): はなせるために まいにち れんしゅうします（Luyện mỗi ngày để nói được）",
       "level": 2,
       "choices": [],
       "tokens": [],
       "answers": [
-        "わすれないようにメモします",
-        "わすれないようにメモします。"
+        "はなせるようにまいにちれんしゅうします",
+        "はなせるようにまいにちれんしゅうします。"
       ],
-      "explanation_vi": "Động từ không ý chí dùng ように.",
+      "explanation_vi": "Động từ khả năng (はなせる) đi với ように, không đi với ために.",
       "tip_vi": "Cấu trúc: V-る / V-ない + ように"
     },
     {
@@ -2964,7 +2964,7 @@
       "level": 2,
       "choices": [
         "ように",
-        "ことに",
+        "ために",
         "つもりで"
       ],
       "tokens": [],
@@ -2981,7 +2981,7 @@
       "prompt": "Chọn đáp án đúng: おそく ねない___ してください。",
       "level": 2,
       "choices": [
-        "ことに",
+        "ながら",
         "ように",
         "ために"
       ],
@@ -3488,7 +3488,7 @@
       "prompt": "Chọn đáp án đúng: あしたは たぶん あめ___。（Ngày mai chắc trời mưa.）",
       "level": 2,
       "choices": [
-        "です",
+        "でした",
         "ですよ",
         "でしょう"
       ],
@@ -3566,7 +3566,8 @@
         "はれでしょう"
       ],
       "answers": [
-        "あしたは たぶん はれでしょう"
+        "あしたは たぶん はれでしょう",
+        "たぶん あしたは はれでしょう"
       ],
       "explanation_vi": "N + でしょう.",
       "tip_vi": "Cấu trúc: V/A/N(thường) + でしょう / だろう"
@@ -3644,7 +3645,7 @@
       "id": "ja-n4-kamoshirenai-4",
       "topic_id": "ja-n4-kamoshirenai",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: この みちは あぶない___。",
+      "prompt": "Chọn đáp án đúng: この みちは あぶない___。（Con đường này có thể nguy hiểm.）",
       "level": 2,
       "choices": [
         "かもしれません",
@@ -3909,7 +3910,7 @@
       "level": 2,
       "choices": [
         "なくても",
-        "ないで",
+        "ないのに",
         "なければ"
       ],
       "tokens": [],
@@ -3926,7 +3927,7 @@
       "prompt": "Chọn đáp án đúng: いそが___ いいですよ。（Không cần vội đâu.）",
       "level": 2,
       "choices": [
-        "ないで",
+        "ないのに",
         "なくても",
         "なくては"
       ],
@@ -3944,7 +3945,7 @@
       "prompt": "Chọn đáp án đúng: ここでは くつを ぬが___ いいです。",
       "level": 2,
       "choices": [
-        "なくて",
+        "なければ",
         "ないのに",
         "なくても"
       ],
@@ -4137,8 +4138,8 @@
       "level": 2,
       "choices": [
         "おいて",
-        "いて",
-        "あって"
+        "あって",
+        "あり"
       ],
       "tokens": [],
       "answers": [
@@ -4151,7 +4152,7 @@
       "id": "ja-n4-te-oku-3",
       "topic_id": "ja-n4-te-oku",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: テストの ために ノートを コピーして___。",
+      "prompt": "Chọn đáp án đúng: テストの ために ノートを コピーして___。（Tôi đã photo sẵn vở để chuẩn bị cho bài kiểm tra.）",
       "level": 2,
       "choices": [
         "ありました",
@@ -4172,7 +4173,7 @@
       "prompt": "Chọn đáp án đúng: ビールを ひやして___。（Tôi làm lạnh sẵn bia.）",
       "level": 2,
       "choices": [
-        "あります",
+        "いきます",
         "しまいます",
         "おきます"
       ],
@@ -4310,15 +4311,17 @@
       "id": "ja-n4-te-aru-6",
       "topic_id": "ja-n4-te-aru",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): まどを あけてあります（Cửa sổ được mở sẵn）",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): まどが あけています（Cửa sổ đang mở, do ai đó mở sẵn）",
       "level": 2,
       "choices": [],
       "tokens": [],
       "answers": [
         "まどがあけてあります",
-        "まどがあけてあります。"
+        "まどがあけてあります。",
+        "まどがあいています",
+        "まどがあいています。"
       ],
-      "explanation_vi": "てあります đi với が.",
+      "explanation_vi": "Tha động từ あける với が tả trạng thái phải là てあります (hoặc dùng tự động từ: あいています).",
       "tip_vi": "Cấu trúc: N が V-て + あります"
     },
     {
@@ -4407,7 +4410,8 @@
         "もらいました"
       ],
       "answers": [
-        "わたしは ともだちに プレゼントを もらいました"
+        "わたしは ともだちに プレゼントを もらいました",
+        "わたしは プレゼントを ともだちに もらいました"
       ],
       "explanation_vi": "N₁ は N₂ に N₃ を もらう.",
       "tip_vi": "Cấu trúc: N₁ は N₂ に N₃ を あげる / N₂ は N₁ に N₃ を くれる / N₁ は N₂ に(から) N₃ を もらう"
@@ -4527,7 +4531,9 @@
       "tokens": [],
       "answers": [
         "ともだちにしゅくだいをてつだってもらいました",
-        "ともだちにしゅくだいをてつだってもらいました。"
+        "ともだちにしゅくだいをてつだってもらいました。",
+        "ともだちがしゅくだいをてつだってくれました",
+        "ともだちがしゅくだいをてつだってくれました。"
       ],
       "explanation_vi": "Nhờ/được giúp: てもらう (chủ ngữ là người nhận).",
       "tip_vi": "Cấu trúc: V-て + あげる / くれる / もらう"
@@ -4869,7 +4875,7 @@
       "id": "ja-n4-sonkeigo-2",
       "topic_id": "ja-n4-sonkeigo",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: しゃちょうは なんと ___ か。（Giám đốc đã nói gì ạ?）",
+      "prompt": "Chọn đáp án đúng: しゃちょうは なんと ___ か。（Giám đốc đã nói gì ạ? Dùng kính ngữ.）",
       "level": 2,
       "choices": [
         "いいました",
@@ -4905,7 +4911,7 @@
       "id": "ja-n4-sonkeigo-4",
       "topic_id": "ja-n4-sonkeigo",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: どうぞ ___ ください。（Mời ăn ạ.）",
+      "prompt": "Chọn đáp án đúng: どうぞ ___ ください。（Mời anh/chị dùng ạ. Dùng kính ngữ.）",
       "level": 2,
       "choices": [
         "めしあがって",
@@ -5032,12 +5038,12 @@
       "level": 2,
       "choices": [],
       "tokens": [
+        "わたしが",
         "おまち",
-        "します",
-        "わたしが"
+        "します"
       ],
       "answers": [
-        "おまち します わたしが"
+        "わたしが おまち します"
       ],
       "explanation_vi": "お + V-ます + する.",
       "tip_vi": "Cấu trúc: お + V-ます(bỏ ます) + する / まいる / もうす / いたす / いただく"
@@ -5108,7 +5114,7 @@
       "answers": [
         "おきられます"
       ],
-      "explanation_vi": "Nhóm II: おきる → おきられる.",
+      "explanation_vi": "Nhóm II: おきる → おきられる. (おきれる là dạng ら抜き của văn nói, bài thi dùng られる.)",
       "tip_vi": "Cấu trúc: V-れる / V-られる"
     },
     {
@@ -5157,7 +5163,9 @@
       "tokens": [],
       "answers": [
         "わたしはかんじがかけます",
-        "わたしはかんじがかけます。"
+        "わたしはかんじがかけます。",
+        "わたしはかんじをかけます",
+        "わたしはかんじをかけます。"
       ],
       "explanation_vi": "Nhóm I: かく → かける; tân ngữ thường dùng が.",
       "tip_vi": "Cấu trúc: V-れる / V-られる"
@@ -5238,7 +5246,7 @@
       "id": "ja-n4-ikou-5",
       "topic_id": "ja-n4-ikou",
       "kind": "build",
-      "prompt": "Xếp các mảnh thành câu đúng: Cùng đi thôi.",
+      "prompt": "Xếp các mảnh thành câu đúng: Cùng đi xem phim thôi.",
       "level": 2,
       "choices": [],
       "tokens": [
@@ -5836,7 +5844,7 @@
       "prompt": "Chọn đáp án đúng: あめが ふり___ ました。（Trời bắt đầu mưa.）",
       "level": 2,
       "choices": [
-        "だし",
+        "はじまり",
         "つづけ",
         "はじめ"
       ],
@@ -5844,7 +5852,7 @@
       "answers": [
         "はじめ"
       ],
-      "explanation_vi": "ふりはじめる / ふりだす.",
+      "explanation_vi": "ふりはじめる (cũng nói ふりだす); はじまる là tự động từ, không ghép sau gốc ます.",
       "tip_vi": "Cấu trúc: V-ます(bỏ ます) + はじめる / おわる / つづける"
     },
     {
@@ -5923,7 +5931,7 @@
       "prompt": "Chọn đáp án đúng: いま ごはんを たべている___。（Đang ăn cơm.）",
       "level": 2,
       "choices": [
-        "ばかりです",
+        "まえです",
         "ように",
         "ところです"
       ],
@@ -5942,7 +5950,7 @@
       "level": 2,
       "choices": [
         "ところです",
-        "ばかりです",
+        "まえです",
         "ようです"
       ],
       "tokens": [],
@@ -6043,7 +6051,7 @@
       "id": "ja-n4-ta-bakari-3",
       "topic_id": "ja-n4-ta-bakari",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: かった___ ばかりの くるまです。（Xe mới mua.）",
+      "prompt": "Chọn đáp án đúng: かった___の くるまです。（Xe mới mua.）",
       "level": 2,
       "choices": [
         "だけ",
@@ -6117,7 +6125,7 @@
       "choices": [
         "だけ",
         "しか",
-        "ばかり"
+        "ずつ"
       ],
       "tokens": [],
       "answers": [
@@ -6256,13 +6264,13 @@
       "prompt": "Chọn đáp án đúng: だれかが ないて いる___ が きこえます。（Nghe thấy ai đó đang khóc.）",
       "level": 2,
       "choices": [
-        "のが",
-        "ことが",
-        "ところが"
+        "の",
+        "こと",
+        "ところ"
       ],
       "tokens": [],
       "answers": [
-        "のが"
+        "の"
       ],
       "explanation_vi": "Cảm nhận trực tiếp: の.",
       "tip_vi": "Cấu trúc: V(thường) + こと / の"
@@ -6379,7 +6387,7 @@
       "prompt": "Chọn đáp án đúng: あなたは どう ___ か。（Bạn nghĩ sao?）",
       "level": 2,
       "choices": [
-        "おもいました",
+        "おもわない",
         "おもって",
         "おもいます"
       ],
@@ -6463,7 +6471,7 @@
       "id": "ja-n4-to-iu-3",
       "topic_id": "ja-n4-to-iu",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: あの ひとの なまえは ___ いいます。（Tên người kia là gì?）",
+      "prompt": "Chọn đáp án đúng: あの ひとの なまえは ___ いいますか。（Tên người kia là gì?）",
       "level": 2,
       "choices": [
         "なにを",
@@ -6640,7 +6648,7 @@
       "prompt": "Chọn đáp án đúng: どうし___ ですか。（Có chuyện gì thế?）",
       "level": 2,
       "choices": [
-        "たの",
+        "たな",
         "ます",
         "たん"
       ],
@@ -6695,7 +6703,7 @@
       "level": 2,
       "choices": [
         "なん",
-        "の",
+        "だ",
         "ん"
       ],
       "tokens": [],
@@ -6988,12 +6996,12 @@
       "id": "ja-n4-hodo-3",
       "topic_id": "ja-n4-hodo",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: にほんごは えいご___ むずかしくないです。",
+      "prompt": "Chọn đáp án đúng: にほんごは えいご___ むずかしくないです。（Tiếng Nhật không khó bằng tiếng Anh.）",
       "level": 2,
       "choices": [
-        "より",
+        "を",
         "ほど",
-        "だけ"
+        "で"
       ],
       "tokens": [],
       "answers": [
@@ -7042,7 +7050,7 @@
       "id": "ja-n4-hodo-6",
       "topic_id": "ja-n4-hodo",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): きょうは きのうより さむくないです（Hôm nay không lạnh bằng hôm qua）",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): きょうは きのうほど さむいです（Hôm nay không lạnh bằng hôm qua）",
       "level": 2,
       "choices": [],
       "tokens": [],
@@ -7050,7 +7058,7 @@
         "きょうはきのうほどさむくないです",
         "きょうはきのうほどさむくないです。"
       ],
-      "explanation_vi": "Phủ định so sánh bằng: ほど.",
+      "explanation_vi": "So sánh bằng N ほど luôn đi với phủ định: ほど さむくないです.",
       "tip_vi": "Cấu trúc: V/N + ほど/くらい"
     },
     {
@@ -7096,7 +7104,7 @@
       "prompt": "Chọn đáp án đúng: ちょっと ___ ほうが いいです。（Nên nghỉ một chút.）",
       "level": 2,
       "choices": [
-        "やすむ",
+        "やすみ",
         "やすんで",
         "やすんだ"
       ],
@@ -7115,7 +7123,7 @@
       "level": 2,
       "choices": [
         "のんだ",
-        "のむ",
+        "のみ",
         "のんで"
       ],
       "tokens": [],
@@ -7147,7 +7155,7 @@
       "id": "ja-n4-hou-ga-ii-6",
       "topic_id": "ja-n4-hou-ga-ii",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): やすむほうがいいです（Nên nghỉ）",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): やすみますほうがいいです（Nên nghỉ）",
       "level": 2,
       "choices": [],
       "tokens": [],
@@ -7155,7 +7163,7 @@
         "やすんだほうがいいです",
         "やすんだほうがいいです。"
       ],
-      "explanation_vi": "Khuyên làm dùng thể た.",
+      "explanation_vi": "Khuyên làm: thể た + ほうがいい, không dùng thể ます.",
       "tip_vi": "Cấu trúc: V-た / V-ない + ほうが いいです"
     },
     {
@@ -7243,7 +7251,8 @@
         "あめだそうです"
       ],
       "answers": [
-        "ニュースによると あしたは あめだそうです"
+        "ニュースによると あしたは あめだそうです",
+        "あしたは ニュースによると あめだそうです"
       ],
       "explanation_vi": "N + によると + そうです.",
       "tip_vi": "Cấu trúc: N + によると / について"
@@ -7495,7 +7504,7 @@
       "id": "ja-n4-te-hoshii-2",
       "topic_id": "ja-n4-te-hoshii",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: ははに もっと げんき___ ほしいです。（Muốn mẹ khỏe hơn.）",
+      "prompt": "Chọn đáp án đúng: ははに ずっと げんき___ いて ほしいです。（Muốn mẹ mãi khỏe mạnh.）",
       "level": 2,
       "choices": [
         "な",
@@ -7506,14 +7515,14 @@
       "answers": [
         "で"
       ],
-      "explanation_vi": "な-adj + で + ほしい.",
+      "explanation_vi": "な-adj + で + いて ほしい (mong ai giữ trạng thái đó).",
       "tip_vi": "Cấu trúc: V-て + ほしい"
     },
     {
       "id": "ja-n4-te-hoshii-3",
       "topic_id": "ja-n4-te-hoshii",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: こどもに ___ ほしくないです。（Không muốn con làm ồn.）",
+      "prompt": "Chọn đáp án đúng: こどもに ___ ほしいです。（Muốn con đừng làm ồn.）",
       "level": 2,
       "choices": [
         "さわがないで",
@@ -7524,7 +7533,7 @@
       "answers": [
         "さわがないで"
       ],
-      "explanation_vi": "ないで + ほしくない.",
+      "explanation_vi": "Mong người khác đừng làm: V-ないで + ほしい (= V-て ほしくない).",
       "tip_vi": "Cấu trúc: V-て + ほしい"
     },
     {
@@ -7585,7 +7594,7 @@
       "prompt": "Chọn đáp án đúng: てつだって___ か。（Anh/chị giúp tôi được không?）",
       "level": 2,
       "choices": [
-        "くれます",
+        "あげます",
         "あげません",
         "くださいません"
       ],
@@ -7604,7 +7613,7 @@
       "level": 2,
       "choices": [
         "いただけません",
-        "くださいません",
+        "いただきません",
         "もらいました"
       ],
       "tokens": [],
@@ -7672,7 +7681,7 @@
       "id": "ja-n4-te-kudasaimasenka-6",
       "topic_id": "ja-n4-te-kudasaimasenka",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): てつだってくださいますか（Anh/chị giúp tôi được không ạ）",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): てつだいてくださいませんか（Anh/chị giúp tôi được không ạ）",
       "level": 2,
       "choices": [],
       "tokens": [],
@@ -7680,7 +7689,7 @@
         "てつだってくださいませんか",
         "てつだってくださいませんか。"
       ],
-      "explanation_vi": "Nhờ lịch sự: ませんか.",
+      "explanation_vi": "てつだう → てつだって (nhóm I, đuôi う → って).",
       "tip_vi": "Cấu trúc: V-て + くださいませんか / いただけませんか"
     },
     {
@@ -7777,15 +7786,15 @@
       "id": "ja-n4-te-iku-kuru-6",
       "topic_id": "ja-n4-te-iku-kuru",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): かさを もっていきます（Tôi mang ô đến）",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): あした かさを もって いってください（Ngày mai hãy mang ô đến đây, chỗ tôi）",
       "level": 2,
       "choices": [],
       "tokens": [],
       "answers": [
-        "かさをもってきます",
-        "かさをもってきます。"
+        "あしたかさをもってきてください",
+        "あしたかさをもってきてください。"
       ],
-      "explanation_vi": "Mang đến phía người nói: てくる.",
+      "explanation_vi": "Mang đến chỗ người nói: てくる.",
       "tip_vi": "Cấu trúc: V-て + いく / くる"
     },
     {
@@ -7803,7 +7812,7 @@
       "answers": [
         "か"
       ],
-      "explanation_vi": "Không xác định: から nghi vấn + か.",
+      "explanation_vi": "Không xác định: từ nghi vấn + か.",
       "tip_vi": "Cấu trúc: 何か・誰か・どこか / 何も・誰も・どこも + ない"
     },
     {
@@ -7936,7 +7945,7 @@
       "prompt": "Chọn đáp án đúng: テレビを つけた___ でかけました。",
       "level": 2,
       "choices": [
-        "あと",
+        "ながら",
         "まま",
         "ほど"
       ],
@@ -7994,7 +8003,9 @@
       "tokens": [],
       "answers": [
         "てをあらわないままごはんをたべます",
-        "てをあらわないままごはんをたべます。"
+        "てをあらわないままごはんをたべます。",
+        "てをあらわないでごはんをたべます",
+        "てをあらわないでごはんをたべます。"
       ],
       "explanation_vi": "Giữ nguyên trạng thái chưa làm: V-ない + まま.",
       "tip_vi": "Cấu trúc: V-た / V-ない / N の + まま"

@@ -8,9 +8,9 @@ use std::{
 use axum::{
     Json, Router,
     extract::{DefaultBodyLimit, Path, Query, Request, State},
-    http::{HeaderValue, Method, StatusCode, header},
+    http::{HeaderMap, HeaderValue, Method, StatusCode, header},
     middleware::{self, Next},
-    response::{Html, IntoResponse, Response},
+    response::{IntoResponse, Response},
     routing::{get, post},
 };
 use rand::seq::SliceRandom;
@@ -102,39 +102,49 @@ pub fn router(state: AppState) -> Router {
         .route("/api/assets/{filename}", get(asset))
         .route(
             "/",
-            get(|| async { Html(include_str!("../static/index.html")) }),
+            get(|h: HeaderMap| async move {
+                static_asset(
+                    &h,
+                    "text/html; charset=utf-8",
+                    include_str!("../static/index.html"),
+                )
+            }),
         )
         .route(
             "/app.js",
-            get(|| async {
-                (
-                    [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+            get(|h: HeaderMap| async move {
+                static_asset(
+                    &h,
+                    "text/javascript; charset=utf-8",
                     include_str!("../static/app.js"),
                 )
             }),
         )
         .route(
             "/experience.js",
-            get(|| async {
-                (
-                    [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+            get(|h: HeaderMap| async move {
+                static_asset(
+                    &h,
+                    "text/javascript; charset=utf-8",
                     include_str!("../static/experience.js"),
                 )
             }),
         )
         .route(
             "/style.css",
-            get(|| async {
-                (
-                    [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
+            get(|h: HeaderMap| async move {
+                static_asset(
+                    &h,
+                    "text/css; charset=utf-8",
                     include_str!("../static/style.css"),
                 )
             }),
         )
         .route(
             "/platform.js",
-            get(|| async {
+            get(|h: HeaderMap| async move {
                 static_asset(
+                    &h,
                     "text/javascript; charset=utf-8",
                     include_str!("../static/platform.js"),
                 )
@@ -142,8 +152,9 @@ pub fn router(state: AppState) -> Router {
         )
         .route(
             "/reading.js",
-            get(|| async {
+            get(|h: HeaderMap| async move {
                 static_asset(
+                    &h,
                     "text/javascript; charset=utf-8",
                     include_str!("../static/reading.js"),
                 )
@@ -151,8 +162,9 @@ pub fn router(state: AppState) -> Router {
         )
         .route(
             "/reports.js",
-            get(|| async {
+            get(|h: HeaderMap| async move {
                 static_asset(
+                    &h,
                     "text/javascript; charset=utf-8",
                     include_str!("../static/reports.js"),
                 )
@@ -160,8 +172,9 @@ pub fn router(state: AppState) -> Router {
         )
         .route(
             "/roadmap.js",
-            get(|| async {
+            get(|h: HeaderMap| async move {
                 static_asset(
+                    &h,
                     "text/javascript; charset=utf-8",
                     include_str!("../static/roadmap.js"),
                 )
@@ -169,8 +182,9 @@ pub fn router(state: AppState) -> Router {
         )
         .route(
             "/zh.js",
-            get(|| async {
+            get(|h: HeaderMap| async move {
                 static_asset(
+                    &h,
                     "text/javascript; charset=utf-8",
                     include_str!("../static/zh.js"),
                 )
@@ -178,8 +192,9 @@ pub fn router(state: AppState) -> Router {
         )
         .route(
             "/cjk.js",
-            get(|| async {
+            get(|h: HeaderMap| async move {
                 static_asset(
+                    &h,
                     "text/javascript; charset=utf-8",
                     include_str!("../static/cjk.js"),
                 )
@@ -187,8 +202,9 @@ pub fn router(state: AppState) -> Router {
         )
         .route(
             "/ja.js",
-            get(|| async {
+            get(|h: HeaderMap| async move {
                 static_asset(
+                    &h,
                     "text/javascript; charset=utf-8",
                     include_str!("../static/ja.js"),
                 )
@@ -197,8 +213,9 @@ pub fn router(state: AppState) -> Router {
         .route("/sw.js", get(|| async { service_worker() }))
         .route(
             "/manifest.webmanifest",
-            get(|| async {
+            get(|h: HeaderMap| async move {
                 static_asset(
+                    &h,
                     "application/manifest+json",
                     include_str!("../static/manifest.webmanifest"),
                 )
@@ -206,7 +223,9 @@ pub fn router(state: AppState) -> Router {
         )
         .route(
             "/icon.svg",
-            get(|| async { static_asset("image/svg+xml", include_str!("../static/icon.svg")) }),
+            get(|h: HeaderMap| async move {
+                static_asset(&h, "image/svg+xml", include_str!("../static/icon.svg"))
+            }),
         )
         .route("/api/auth/register", post(auth::register))
         .route("/api/auth/login", post(auth::login))
@@ -291,8 +310,28 @@ async fn asset(
         .into_response())
 }
 
-fn static_asset(content_type: &'static str, body: &'static str) -> Response {
-    ([(header::CONTENT_TYPE, content_type)], body).into_response()
+/// Assets are revalidated on every load: an unchanged file costs a 304 instead of the full body,
+/// and a new build is picked up immediately because the tag is a hash of the embedded text.
+fn static_asset(headers: &HeaderMap, content_type: &'static str, body: &'static str) -> Response {
+    let tag = format!("\"{:016x}\"", fnv1a(body.as_bytes()));
+    let cache = [
+        (header::CACHE_CONTROL, "no-cache".to_owned()),
+        (header::ETAG, tag.clone()),
+    ];
+    let fresh = headers
+        .get(header::IF_NONE_MATCH)
+        .and_then(|v| v.to_str().ok())
+        .is_some_and(|v| v.split(',').any(|t| t.trim() == tag));
+    if fresh {
+        return (StatusCode::NOT_MODIFIED, cache).into_response();
+    }
+    (cache, [(header::CONTENT_TYPE, content_type)], body).into_response()
+}
+
+fn fnv1a(bytes: &[u8]) -> u64 {
+    bytes.iter().fold(0xcbf2_9ce4_8422_2325_u64, |h, &b| {
+        (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3)
+    })
 }
 
 /// The worker's version is a hash of every embedded asset, so each build gets its own cache.
@@ -1047,8 +1086,10 @@ async fn progress(
     let mut stmt = conn.prepare("SELECT id,exam,skill,section,total,correct,finished_at FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 20")?;
     let history = stmt.query_map([user_id],|r| Ok(json!({"id":r.get::<_,i64>(0)?,"exam":r.get::<_,String>(1)?,"skill":r.get::<_,String>(2)?,"section":r.get::<_,String>(3)?,"total":r.get::<_,i64>(4)?,"correct":r.get::<_,i64>(5)?,"finished_at":r.get::<_,String>(6)?})))?.collect::<Result<Vec<_>,_>>()?;
     let [exam, foundation] = exam_codes(&conn, user_id)?;
+    // +exam keeps SQLite probing idx_answers_user(user_id,item_id) per mistake instead of reading
+    // every answer of the exam (tests/perf.bench.cjs, long history).
     let due: i64 = conn.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?3,?4))",
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?3,?4))",
         params![user_id, db::today(), exam, foundation],
         |r| r.get(0),
     )?;

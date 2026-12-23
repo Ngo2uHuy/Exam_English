@@ -318,6 +318,8 @@ pub(crate) struct Plan {
     /// HSK/JLPT: days from `start` given to the script gate (tones/kana); 0 once passed.
     pub script_days: u32,
     pub gate_passed: bool,
+    /// JLPT kana gate passed but special-sound accuracy still under `KANA_MAINT_MIN_SPECIAL_ACC`.
+    pub kana_weak: bool,
     /// HSK2–3 with handwriting on: new handwritten characters a day.
     pub write_per_day: u32,
     /// JLPT: new kanji a day (attached to new words in courses).
@@ -491,7 +493,7 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
     let gate = method::gate(plan.exam).filter(|_| plan.script_days > 0);
     let gate_end = plan.start + Duration::days(i64::from(plan.script_days));
     let in_gate = |d: NaiveDate| gate.is_some() && d < gate_end;
-    let script_week = method::script_per_week(plan.exam, level, plan.gate_passed);
+    let script_week = method::script_per_week(plan.exam, level, plan.gate_passed, plan.kana_weak);
     // New words ride on the vocabulary main session where words are a main skill (HSK1–3,
     // JLPT N5–N4), on the daily word block otherwise.
     let vocab_main = skills.contains(&"vocabulary");
@@ -1068,9 +1070,10 @@ fn goal_progress(
             "SELECT COUNT(*) FROM grammar_sessions WHERE user_id=?1 AND started_at>=?2 AND started_at<?3 AND lang=?4 AND json_array_length(state_json,'$.seen')>=5",
             params![u, fx, tx, exam.lang()],
         ),
+        // +exam: probe idx_answers_user(user_id,item_id) per mistake (see learning::dashboard).
         "errors" => count(
             c,
-            "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1) AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?4,?5))",
+            "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1) AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?4,?5))",
             params![u, fu, tu, e, exam.foundation_code()],
         ),
         "youtube" => count(
@@ -1438,6 +1441,17 @@ fn vocab_quota(
     Ok(q)
 }
 
+/// Kana upkeep: special-sound accuracy over the gate window is below the maintenance bar.
+fn kana_weak(c: &Connection, u: i64, exam: Exam, level: u8) -> rusqlite::Result<bool> {
+    if exam != Exam::Jlpt || level < 4 {
+        return Ok(false);
+    }
+    let p = crate::ja::kana_drill::gate_progress(c, u)?;
+    Ok(p["metrics"]["special_acc"]
+        .as_f64()
+        .is_some_and(|a| a < method::KANA_MAINT_MIN_SPECIAL_ACC))
+}
+
 /// Script gate state: (gate days from the roadmap start, passed). Tones for HSK1–3, kana for
 /// JLPT N5–N4; other levels are assumed past it.
 fn gate_state(c: &Connection, u: i64, exam: Exam, level: u8) -> rusqlite::Result<(u32, bool)> {
@@ -1497,6 +1511,7 @@ fn plan_of(
         new_per_day: q.per_day,
         script_days,
         gate_passed,
+        kana_weak: gate_passed && kana_weak(c, u, rm.exam, level)?,
         write_per_day: q.write_per_day,
         kanji_per_day: q.kanji_per_day,
         mock_ok: match rm.exam {
@@ -1862,7 +1877,7 @@ fn evidence(
         _ => at_least(
             count(
                 c,
-                "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1) AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?4,?5))",
+                "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1) AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?4,?5))",
                 params![u, f, t, e, exam.foundation_code()],
             )?,
             3,
@@ -3169,6 +3184,7 @@ mod tests {
             new_per_day: 0,
             script_days: 0,
             gate_passed: true,
+            kana_weak: false,
             write_per_day: 0,
             kanji_per_day: 0,
             mock_ok: false,

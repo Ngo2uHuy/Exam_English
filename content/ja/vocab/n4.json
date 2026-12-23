@@ -403,7 +403,7 @@
             "vi": "Trong kỳ nghỉ hè tôi về nước."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -426,7 +426,7 @@
             "vi": "Ngày mai có cuộc họp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -450,7 +450,7 @@
             "vi": "Tôi đã đến Nhật một lần."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -473,7 +473,7 @@
             "vi": "Tôi thích đoạn kết của bộ phim."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -496,14 +496,14 @@
             "vi": "Trên đường về tôi ghé hiệu sách."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
       "id": "ja:季節:きせつ",
       "lesson_id": "jlpt-n4-l01",
       "term": "季節",
-      "meaning_vi": "mùa; thời tiết theo mùa",
+      "meaning_vi": "mùa (trong năm)",
       "image_url": null,
       "ja": {
         "kana": "きせつ",
@@ -519,7 +519,7 @@
             "vi": "Mùa xuân là mùa đẹp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -545,7 +545,7 @@
             "vi": "Hôm nọ tôi đã gặp bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -571,7 +571,7 @@
             "vi": "Dạo này tôi bận."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -593,7 +593,7 @@
             "vi": "Từ bây giờ tôi sẽ học."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -617,7 +617,7 @@
             "vi": "Chủ nhật tới tôi rảnh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -640,7 +640,7 @@
             "vi": "Tối nay tôi đi ngủ sớm."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -664,7 +664,7 @@
             "vi": "Gần đây tôi bận."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -687,7 +687,7 @@
             "vi": "Tôi đọc đến cuối cùng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -710,7 +710,7 @@
             "vi": "Trước hết tôi viết tên."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -733,7 +733,7 @@
             "vi": "Lúc nãy có điện thoại."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -759,7 +759,7 @@
             "vi": "Hai tháng nữa tôi sẽ kết hôn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -785,7 +785,7 @@
             "vi": "Hai tuần nữa tôi sẽ đi du lịch."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -808,7 +808,7 @@
             "vi": "Thời sinh viên rất vui."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -830,7 +830,7 @@
             "vi": "Xin hãy đợi một lúc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -853,7 +853,7 @@
             "vi": "Tương lai tôi muốn trở thành bác sĩ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -876,7 +876,7 @@
             "vi": "Trên đường về tôi gặp bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -899,7 +899,7 @@
             "vi": "Ngày mưa tôi ở nhà."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -922,7 +922,7 @@
             "vi": "Ban ngày nóng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -945,7 +945,7 @@
             "vi": "Giờ nghỉ trưa tôi đi dạo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -968,7 +968,7 @@
             "vi": "Ngày xưa nơi này là biển."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -993,7 +993,7 @@
             "vi": "Em bé đang khóc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1016,7 +1016,7 @@
             "vi": "Em bé đang ngủ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1039,7 +1039,7 @@
             "vi": "Con gái bác có khỏe không?"
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1062,7 +1062,7 @@
             "vi": "Nhà bác ở đâu ạ?"
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1085,7 +1085,7 @@
             "vi": "Chồng tôi là nhân viên công ty."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1108,7 +1108,7 @@
             "vi": "Tôi gọi điện cho bố mẹ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1131,7 +1131,7 @@
             "vi": "Vợ tôi là giáo viên."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1154,7 +1154,7 @@
             "vi": "Người kia là người giàu."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1177,7 +1177,7 @@
             "vi": "Cô ấy là giáo viên."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1200,7 +1200,7 @@
             "vi": "Anh ấy là sinh viên."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1223,7 +1223,7 @@
             "vi": "Họ là anh em."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1246,7 +1246,7 @@
             "vi": "Đứa bé kia là ai?"
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1269,7 +1269,7 @@
             "vi": "Anh tôi là học sinh cấp ba."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1292,7 +1292,7 @@
             "vi": "Chồng chị có khỏe không?"
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1315,7 +1315,7 @@
             "vi": "Đó là cô giáo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1338,7 +1338,7 @@
             "vi": "Đàn anh rất tốt bụng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1361,7 +1361,7 @@
             "vi": "Ông tôi 80 tuổi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1384,7 +1384,7 @@
             "vi": "Bà tôi khỏe."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1407,7 +1407,7 @@
             "vi": "Chị tôi là sinh viên đại học."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1430,7 +1430,7 @@
             "vi": "Đó là thầy giáo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1453,7 +1453,7 @@
             "vi": "Tôi đi du lịch cùng vợ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1476,7 +1476,7 @@
             "vi": "Con trai tôi là học sinh tiểu học."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1499,7 +1499,7 @@
             "vi": "Con gái tôi ba tuổi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1522,7 +1522,7 @@
             "vi": "Tôi đau tay."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1545,7 +1545,7 @@
             "vi": "Tôi đã cắt tóc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1568,7 +1568,7 @@
             "vi": "Tôi thấy khó chịu trong người."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1591,7 +1591,7 @@
             "vi": "Tôi không khỏe."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1614,7 +1614,7 @@
             "vi": "Tôi đau cổ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1637,7 +1637,7 @@
             "vi": "Con chó có lông dài."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1663,7 +1663,7 @@
             "vi": "Tôi bị thương ở chân."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1686,7 +1686,7 @@
             "vi": "Tôi đau lưng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1710,7 +1710,7 @@
             "vi": "Tuần sau tôi xuất viện."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1733,7 +1733,7 @@
             "vi": "Ngón tay chảy máu."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1757,7 +1757,7 @@
             "vi": "Tôi tiêm ở bệnh viện."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1781,7 +1781,7 @@
             "vi": "Tôi đã khỏi cảm."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1805,8 +1805,8 @@
           }
         ],
         "hv_trap": "vong",
-        "note_vi": "Cách nói tế nhị của 死ぬ",
-        "status": "draft"
+        "note_vi": "Cách nói tế nhị của 死ぬ, dùng khi nói về người đã khuất.",
+        "status": "reviewed"
       }
     },
     {
@@ -1830,7 +1830,7 @@
             "vi": "Bố tôi đã nhập viện."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1853,7 +1853,7 @@
             "vi": "Tôi bị sốt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1878,7 +1878,7 @@
             "vi": "Tôi đau họng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1903,7 +1903,7 @@
             "vi": "Bố tôi cạo râu."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1926,7 +1926,7 @@
             "vi": "Tôi ăn nhiều quá nên tăng cân."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1949,7 +1949,7 @@
             "vi": "Tôi tập thể dục và đã gầy đi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1972,7 +1972,7 @@
             "vi": "Tôi đau ngón tay."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -1995,7 +1995,7 @@
             "vi": "Món này vị ngon."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2018,7 +2018,7 @@
           }
         ],
         "origin": "nl: alcohol",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2041,7 +2041,7 @@
           }
         ],
         "origin": "en: cake",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2067,7 +2067,7 @@
             "vi": "Hôm nay tôi mời."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2090,7 +2090,7 @@
             "vi": "Tôi vo gạo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2113,7 +2113,7 @@
           }
         ],
         "origin": "en: salad",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2136,7 +2136,7 @@
           }
         ],
         "origin": "en: sandwich",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2159,7 +2159,7 @@
           }
         ],
         "origin": "en: jam",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2183,7 +2183,7 @@
             "vi": "Tôi ăn cơm cùng gia đình."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2206,7 +2206,7 @@
             "vi": "Thực phẩm thì mua được ở tầng hầm."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2229,7 +2229,7 @@
           }
         ],
         "origin": "en: steak",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2254,7 +2254,7 @@
             "vi": "Tôi ăn nho."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2265,7 +2265,7 @@
       "image_url": null,
       "ja": {
         "kana": "みそ",
-        "hanviet": "vị tằng",
+        "hanviet": "vị tăng",
         "jlpt": 4,
         "pos": [
           "n"
@@ -2277,7 +2277,7 @@
             "vi": "Tôi kho cá với miso."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2302,7 +2302,7 @@
             "vi": "Tôi nướng thịt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2327,7 +2327,7 @@
             "vi": "Thịt đã chín."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2350,7 +2350,7 @@
             "vi": "Tôi đun nước nóng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2375,7 +2375,7 @@
             "vi": "Tôi đun nước sôi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2400,7 +2400,7 @@
             "vi": "Nước đã sôi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2423,7 +2423,7 @@
           }
         ],
         "origin": "en: accessory",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2446,7 +2446,7 @@
             "vi": "Tôi đã mua áo sơ mi lụa."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2469,7 +2469,7 @@
             "vi": "Tôi mặc kimono."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2492,7 +2492,7 @@
           }
         ],
         "origin": "en: sandals",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2515,7 +2515,7 @@
             "vi": "Tôi giặt đồ lót."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2538,7 +2538,7 @@
           }
         ],
         "origin": "en: suit",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2561,7 +2561,7 @@
             "vi": "Mùa đông tôi đeo găng tay."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2584,7 +2584,7 @@
           }
         ],
         "origin": "en: handbag",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2607,7 +2607,7 @@
             "vi": "Tôi mặc áo sơ mi vải bông."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2630,7 +2630,7 @@
             "vi": "Tôi đã mua nhẫn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2653,7 +2653,7 @@
             "vi": "Tôi xỏ chỉ vào kim."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2679,7 +2679,7 @@
             "vi": "Tôi về nhà."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2702,7 +2702,7 @@
           }
         ],
         "origin": "en: escalator",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2725,7 +2725,7 @@
             "vi": "Tôi cất chăn vào tủ âm tường."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2748,7 +2748,7 @@
           }
         ],
         "origin": "en: curtain",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2771,7 +2771,7 @@
             "vi": "Tôi soi gương."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2794,7 +2794,7 @@
           }
         ],
         "origin": "nl: gas",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2817,7 +2817,7 @@
             "vi": "Tôi dán bản đồ lên tường."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2840,7 +2840,7 @@
           }
         ],
         "origin": "nl: glas",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2864,7 +2864,7 @@
             "vi": "Sinh viên đang ở nhà trọ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2889,7 +2889,7 @@
             "vi": "Tôi vứt rác."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2912,7 +2912,7 @@
           }
         ],
         "origin": "en: computer",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2935,7 +2935,7 @@
             "vi": "Tôi uống nước máy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2958,7 +2958,7 @@
           }
         ],
         "origin": "en: stereo",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -2981,7 +2981,7 @@
           }
         ],
         "origin": "en: soft(ware)",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3004,7 +3004,7 @@
             "vi": "Tôi ngủ trong phòng chiếu tatami."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3027,7 +3027,7 @@
             "vi": "Tôi đặt sách lên kệ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3050,7 +3050,7 @@
             "vi": "Mùa đông tôi dùng máy sưởi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3073,7 +3073,7 @@
             "vi": "Tôi bật đèn điện."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3096,7 +3096,7 @@
             "vi": "Tôi dùng dụng cụ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3119,7 +3119,7 @@
             "vi": "Tôi sống trong nhà hai tầng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3142,7 +3142,7 @@
           }
         ],
         "origin": "en: personal computer",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3165,7 +3165,7 @@
             "vi": "Có bút chì trong ngăn kéo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3188,7 +3188,7 @@
             "vi": "Tôi ngủ trên nệm futon."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3211,7 +3211,7 @@
           }
         ],
         "origin": "en: bell",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3234,7 +3234,7 @@
             "vi": "Tôi bật máy lạnh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3257,7 +3257,7 @@
             "vi": "Tôi đã để quên đồ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3280,7 +3280,7 @@
           }
         ],
         "origin": "en: Asia",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3303,7 +3303,7 @@
           }
         ],
         "origin": "en: Africa",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3326,7 +3326,7 @@
           }
         ],
         "origin": "en: America",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3349,7 +3349,7 @@
             "vi": "Tôi lớn lên ở quê."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3372,7 +3372,7 @@
             "vi": "Tôi viết tên ở mặt sau tờ giấy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3395,7 +3395,7 @@
             "vi": "Quầy giày ở tầng hai."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3418,14 +3418,14 @@
             "vi": "Từ sân thượng có thể thấy thị trấn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
       "id": "ja:表:おもて",
       "lesson_id": "jlpt-n4-l10",
       "term": "表",
-      "meaning_vi": "mặt trước; bên ngoài; bảng",
+      "meaning_vi": "mặt trước; mặt ngoài",
       "image_url": null,
       "ja": {
         "kana": "おもて",
@@ -3441,7 +3441,7 @@
             "vi": "Xin hãy viết tên ở mặt trước tờ giấy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3464,7 +3464,7 @@
             "vi": "Phòng họp ở tầng ba."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3487,7 +3487,7 @@
             "vi": "Hội trường ở gần nhà ga."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3510,7 +3510,7 @@
           }
         ],
         "origin": "en: gasoline stand (wasei)",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3533,7 +3533,7 @@
             "vi": "Chủ nhật tôi đi nhà thờ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3556,7 +3556,7 @@
             "vi": "Gần nhà có công viên."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3579,7 +3579,7 @@
             "vi": "Thầy đang ở phòng nghiên cứu."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3602,7 +3602,7 @@
             "vi": "Tôi sống ở ngoại ô."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3625,7 +3625,9 @@
             "vi": "Bố tôi làm việc ở nhà máy."
           }
         ],
-        "status": "draft"
+        "hv_trap": "công trường",
+        "note_vi": "Âm Hán Việt \"công trường\" nhưng 工場 là \"nhà máy\", không phải công trường xây dựng.",
+        "status": "reviewed"
       }
     },
     {
@@ -3648,7 +3650,7 @@
             "vi": "Chúng tôi nghe bài nói ở hội trường."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3671,7 +3673,7 @@
             "vi": "Tôi leo dốc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3694,7 +3696,7 @@
             "vi": "Thành phố này đông dân."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3717,7 +3719,7 @@
             "vi": "Văn phòng ở tầng hai."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3740,7 +3742,7 @@
             "vi": "Tết tôi đi đền."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3763,7 +3765,7 @@
             "vi": "Ở góc phòng có cái hộp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3786,7 +3788,7 @@
             "vi": "Tôi thích nhạc phương Tây."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3809,7 +3811,7 @@
             "vi": "Tôi muốn đi du lịch vòng quanh thế giới."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3832,7 +3834,7 @@
             "vi": "Xin hãy ngồi vào chỗ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3855,7 +3857,7 @@
             "vi": "Tôi đỗ xe ở bãi đỗ xe."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3878,7 +3880,7 @@
             "vi": "Tôi xem các ngôi chùa ở Kyoto."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3901,7 +3903,7 @@
             "vi": "Tôi sống ở thủ đô Tokyo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3924,7 +3926,7 @@
             "vi": "Tôi đi sở thú với con."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3947,7 +3949,7 @@
             "vi": "Tôi đến từ nơi xa."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3972,7 +3974,7 @@
             "vi": "Tôi cắt tóc ở tiệm cắt tóc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -3995,7 +3997,7 @@
             "vi": "Xin hãy cho tôi biết địa điểm."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4018,7 +4020,7 @@
             "vi": "Sân bay ở ngoài thị trấn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4041,7 +4043,7 @@
             "vi": "Tôi xem tranh ở bảo tàng mỹ thuật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4064,7 +4066,7 @@
           }
         ],
         "origin": "en: building",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4087,13 +4089,13 @@
             "vi": "Có cây xung quanh nhà."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
-      "id": "ja:真中:まんなか",
+      "id": "ja:真ん中:まんなか",
       "lesson_id": "jlpt-n4-l11",
-      "term": "真中",
+      "term": "真ん中",
       "meaning_vi": "chính giữa",
       "image_url": null,
       "ja": {
@@ -4103,14 +4105,17 @@
         "pos": [
           "n"
         ],
+        "alt": [
+          "真中"
+        ],
         "examples": [
           {
-            "ja": "部屋の真中に机があります。",
-            "furigana": "{部屋|へや}の{真中|まんなか}に{机|つくえ}があります。",
+            "ja": "部屋の真ん中に机があります。",
+            "furigana": "{部屋|へや}の{真|ま}ん{中|なか}に{机|つくえ}があります。",
             "vi": "Chính giữa phòng có cái bàn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4133,7 +4138,7 @@
             "vi": "Tôi thấy tàu ở bến cảng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4156,7 +4161,7 @@
             "vi": "Tôi ở lại lữ quán kiểu Nhật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4179,7 +4184,7 @@
           }
         ],
         "origin": "en: register",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4202,7 +4207,7 @@
           }
         ],
         "origin": "en: auto bike (wasei)",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4225,7 +4230,7 @@
           }
         ],
         "origin": "en: gasoline",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4248,7 +4253,7 @@
             "vi": "Tôi đi du lịch bằng tàu hỏa."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4271,7 +4276,7 @@
             "vi": "Tôi đi tàu nhanh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4294,7 +4299,7 @@
             "vi": "Tôi đến sân bay bằng tàu điện."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4317,7 +4322,7 @@
             "vi": "Giao thông thuận tiện."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4341,7 +4346,7 @@
             "vi": "Tôi xuất phát lúc 7 giờ sáng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4364,7 +4369,7 @@
           }
         ],
         "origin": "en: suitcase",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4387,7 +4392,7 @@
             "vi": "Tôi đi Osaka bằng tàu tốc hành."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4410,7 +4415,7 @@
             "vi": "Phương tiện tôi thích là tàu điện."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4433,7 +4438,7 @@
             "vi": "Tôi đi thuyền nhỏ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4456,7 +4461,7 @@
             "vi": "Anh tôi đang học y."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4480,7 +4485,7 @@
             "vi": "Tôi hội thoại bằng tiếng Anh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4503,7 +4508,7 @@
             "vi": "Tôi đọc sách khoa học."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4526,7 +4531,7 @@
             "vi": "Giáo dục rất quan trọng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4549,7 +4554,7 @@
             "vi": "Cho tôi mượn cục tẩy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4573,7 +4578,7 @@
             "vi": "Tôi đang nghiên cứu ở đại học."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4597,7 +4602,7 @@
             "vi": "Buổi chiều có bài giảng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4620,7 +4625,7 @@
             "vi": "Em gái tôi học cấp ba."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4643,13 +4648,13 @@
             "vi": "Tôi đã tốt nghiệp trung học phổ thông."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
-      "id": "ja:答:こたえ",
+      "id": "ja:答え:こたえ",
       "lesson_id": "jlpt-n4-l13",
-      "term": "答",
+      "term": "答え",
       "meaning_vi": "đáp án; câu trả lời",
       "image_url": null,
       "ja": {
@@ -4666,7 +4671,7 @@
             "vi": "Xin hãy viết đáp án."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4689,7 +4694,7 @@
             "vi": "Tôi viết chữ đẹp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4713,7 +4718,9 @@
             "vi": "Tuần sau có kỳ thi."
           }
         ],
-        "status": "draft"
+        "hv_trap": "thí nghiệm",
+        "note_vi": "Âm Hán Việt \"thí nghiệm\" nhưng 試験 nghĩa là \"kỳ thi\", thí nghiệm khoa học là 実験.",
+        "status": "reviewed"
       }
     },
     {
@@ -4736,7 +4743,7 @@
             "vi": "Tôi tra bằng từ điển."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4760,7 +4767,7 @@
             "vi": "Tôi tham dự cuộc họp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4783,7 +4790,7 @@
             "vi": "Em gái tôi học tiểu học."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4806,7 +4813,7 @@
             "vi": "Toán khó."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4830,7 +4837,7 @@
             "vi": "Sang năm tôi tốt nghiệp đại học."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4853,7 +4860,7 @@
             "vi": "Em trai tôi học cấp hai."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4876,7 +4883,7 @@
             "vi": "Tôi học địa lý."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4899,7 +4906,7 @@
           }
         ],
         "origin": "en: text",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4922,7 +4929,7 @@
             "vi": "Tôi được 100 điểm trong bài kiểm tra."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4945,7 +4952,7 @@
             "vi": "Tôi viết nhật ký bằng tiếng Nhật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4969,7 +4976,7 @@
             "vi": "Tháng sau tôi nhập học đại học."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -4993,7 +5000,7 @@
             "vi": "Phát âm tiếng Nhật khó."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5017,7 +5024,7 @@
             "vi": "Mỗi ngày tôi ôn bài."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5040,7 +5047,7 @@
             "vi": "Tôi đọc văn học Nhật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5063,7 +5070,7 @@
             "vi": "Tôi học ngữ pháp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5087,7 +5094,7 @@
             "vi": "Tôi chuẩn bị bài cho ngày mai."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5110,7 +5117,7 @@
             "vi": "Tôi học lịch sử Nhật Bản."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5133,7 +5140,7 @@
           }
         ],
         "origin": "en: report",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5156,7 +5163,7 @@
             "vi": "Xin hãy dạy tôi cách bơi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5179,7 +5186,7 @@
           }
         ],
         "origin": "en: announcer",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5203,7 +5210,7 @@
           }
         ],
         "origin": "de: Arbeit",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5226,7 +5233,7 @@
             "vi": "Tôi ghi tên ở quầy lễ tân."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5249,7 +5256,7 @@
             "vi": "Anh tôi là tài xế xe buýt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5273,7 +5280,7 @@
             "vi": "Buổi chiều có cuộc họp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5284,7 +5291,7 @@
       "image_url": null,
       "ja": {
         "kana": "かちょう",
-        "hanviet": "khóa trường",
+        "hanviet": "khóa trưởng",
         "jlpt": 4,
         "pos": [
           "n"
@@ -5296,7 +5303,7 @@
             "vi": "Bố tôi là trưởng phòng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5320,8 +5327,8 @@
           }
         ],
         "hv_trap": "khán hộ phụ",
-        "note_vi": "Ngày nay gọi là 看護師 (không phân biệt giới)",
-        "status": "draft"
+        "note_vi": "Ngày nay gọi là 看護師 (không phân biệt giới), 看護婦 là cách gọi cũ dành cho nữ.",
+        "status": "reviewed"
       }
     },
     {
@@ -5344,7 +5351,7 @@
             "vi": "Kỹ thuật của Nhật nổi tiếng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5367,7 +5374,7 @@
             "vi": "Cửa hàng có nhiều khách."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5390,7 +5397,7 @@
             "vi": "Tôi đang học kinh tế."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5413,7 +5420,7 @@
             "vi": "Tôi gọi điện cho cảnh sát."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5436,7 +5443,7 @@
             "vi": "Đây là thành phố công nghiệp phát triển."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5447,7 +5454,7 @@
       "image_url": null,
       "ja": {
         "kana": "こうちょう",
-        "hanviet": "hiệu trường",
+        "hanviet": "hiệu trưởng",
         "jlpt": 4,
         "pos": [
           "n"
@@ -5459,7 +5466,7 @@
             "vi": "Tôi nghe hiệu trưởng nói."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5482,7 +5489,7 @@
             "vi": "Chị tôi là công chức."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5505,7 +5512,7 @@
             "vi": "Tôi học về ngành công nghiệp Nhật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5528,7 +5535,7 @@
             "vi": "Người dân thành phố đã tập trung."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5551,7 +5558,7 @@
             "vi": "Tôi suy nghĩ về các vấn đề xã hội."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5562,7 +5569,7 @@
       "image_url": null,
       "ja": {
         "kana": "しゃちょう",
-        "hanviet": "xã trường",
+        "hanviet": "xã trưởng",
         "jlpt": 4,
         "pos": [
           "n"
@@ -5574,7 +5581,7 @@
             "vi": "Giám đốc đang dự họp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5597,7 +5604,7 @@
             "vi": "Tôi làm việc ở tòa soạn báo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5623,7 +5630,7 @@
             "vi": "Hãy cẩn thận móc túi trong tàu điện."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5647,7 +5654,9 @@
             "vi": "Nhà máy này sản xuất ô tô."
           }
         ],
-        "status": "draft"
+        "hv_trap": "sinh sản",
+        "note_vi": "Âm Hán Việt \"sinh sản\" nhưng 生産 nghĩa là \"sản xuất\".",
+        "status": "reviewed"
       }
     },
     {
@@ -5670,7 +5679,7 @@
             "vi": "Tôi xem tin chính trị."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5693,7 +5702,7 @@
             "vi": "Tôi hỏi nhân viên cửa hàng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5716,7 +5725,7 @@
             "vi": "Tôi đánh điện báo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5739,7 +5748,7 @@
             "vi": "Tôi bị trộm đột nhập."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5762,7 +5771,7 @@
           }
         ],
         "origin": "en: part-time",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5785,7 +5794,7 @@
             "vi": "Tôi đi nha sĩ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5808,7 +5817,7 @@
           }
         ],
         "origin": "en: fax",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5819,7 +5828,7 @@
       "image_url": null,
       "ja": {
         "kana": "ぶちょう",
-        "hanviet": "bộ trường",
+        "hanviet": "bộ trưởng",
         "jlpt": 4,
         "pos": [
           "n"
@@ -5831,7 +5840,9 @@
             "vi": "Tôi gặp trưởng bộ phận."
           }
         ],
-        "status": "draft"
+        "hv_trap": "bộ trưởng",
+        "note_vi": "Âm Hán Việt \"bộ trưởng\" nhưng 部長 là trưởng một bộ phận trong công ty, không phải bộ trưởng chính phủ.",
+        "status": "reviewed"
       }
     },
     {
@@ -5842,7 +5853,7 @@
       "image_url": null,
       "ja": {
         "kana": "ぼうえき",
-        "hanviet": "mậu dị",
+        "hanviet": "mậu dịch",
         "jlpt": 4,
         "pos": [
           "n",
@@ -5855,7 +5866,7 @@
             "vi": "Tôi làm việc ở công ty thương mại."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5878,7 +5889,7 @@
             "vi": "Tôi đang học luật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5902,7 +5913,7 @@
             "vi": "Tôi dịch tiểu thuyết."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5926,7 +5937,7 @@
             "vi": "Xuất khẩu ô tô."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5950,7 +5961,7 @@
             "vi": "Nhập khẩu thịt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5973,7 +5984,7 @@
           }
         ],
         "origin": "en: word processor",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -5996,7 +6007,7 @@
             "vi": "Dưới sông có đá."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6019,7 +6030,7 @@
             "vi": "Cành cây đã gãy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6042,7 +6053,7 @@
             "vi": "Tôi nghe thấy tiếng lạ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6065,7 +6076,7 @@
             "vi": "Tôi đi dạo ở bờ biển."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6088,7 +6099,7 @@
             "vi": "Hôm qua gần đây có hỏa hoạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6111,7 +6122,7 @@
             "vi": "Không khí trên núi trong lành."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6134,7 +6145,7 @@
             "vi": "Tôi nhổ cỏ trong vườn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6157,7 +6168,7 @@
             "vi": "Tôi thấy mây trắng trên trời."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6180,7 +6191,7 @@
             "vi": "Phong cảnh ở đây đẹp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6203,7 +6214,7 @@
             "vi": "Chim nhỏ đang hót."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6226,7 +6237,7 @@
             "vi": "Nhật Bản có nhiều động đất."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6249,7 +6260,7 @@
             "vi": "Tôi đến một hòn đảo nhỏ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6272,7 +6283,7 @@
             "vi": "Cát ở biển rất nóng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6295,7 +6306,7 @@
             "vi": "Bão sắp đến."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6318,7 +6329,7 @@
             "vi": "Tôi xem dự báo thời tiết."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6341,7 +6352,7 @@
             "vi": "Điện thoại đang reo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6367,7 +6378,7 @@
             "vi": "Có mùi thơm."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6390,7 +6401,7 @@
             "vi": "Mùa thu lá chuyển đỏ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6413,7 +6424,7 @@
             "vi": "Tôi đi bộ trong rừng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6436,7 +6447,7 @@
             "vi": "Xin hãy cẩn thận với lửa."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6459,7 +6470,7 @@
             "vi": "Ánh trăng sáng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6482,7 +6493,7 @@
             "vi": "Những ngôi sao đang lấp lánh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6505,7 +6516,7 @@
             "vi": "Trời bắt đầu mưa."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6528,7 +6539,7 @@
             "vi": "Ban đêm sao đẹp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6551,7 +6562,7 @@
             "vi": "Có một cái hồ lớn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6574,7 +6585,7 @@
             "vi": "Mùa hè có nhiều côn trùng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6597,7 +6608,7 @@
             "vi": "Tôi đi bộ trong rừng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6621,7 +6632,7 @@
             "vi": "Mưa đã tạnh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6644,7 +6655,7 @@
             "vi": "Đó là trò chơi của trẻ em."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6668,7 +6679,7 @@
             "vi": "Mỗi sáng tôi tập thể dục."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6691,7 +6702,7 @@
             "vi": "Tôi đã xem múa Nhật Bản."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6714,7 +6725,7 @@
             "vi": "Mọi người cùng nhảy nào."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6737,7 +6748,7 @@
             "vi": "Mùa hè có lễ hội."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6762,7 +6773,7 @@
             "vi": "Tôi mua đồ chơi cho con."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6786,7 +6797,7 @@
             "vi": "Tôi đi tham quan Kyoto."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6809,7 +6820,7 @@
           }
         ],
         "origin": "en: concert",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6833,7 +6844,7 @@
             "vi": "Chủ nhật có trận đấu."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6856,7 +6867,7 @@
             "vi": "Anh tôi đang học judo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6879,7 +6890,9 @@
             "vi": "Sở thích của tôi là âm nhạc."
           }
         ],
-        "status": "draft"
+        "hv_trap": "thú vị",
+        "note_vi": "Âm Hán Việt \"thú vị\" nhưng 趣味 nghĩa là \"sở thích\", \"thú vị\" là おもしろい.",
+        "status": "reviewed"
       }
     },
     {
@@ -6902,7 +6915,7 @@
             "vi": "Tôi đọc tiểu thuyết Nhật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6925,7 +6938,7 @@
             "vi": "Tôi thích bơi lội."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6948,7 +6961,7 @@
           }
         ],
         "origin": "en: screen",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6972,7 +6985,7 @@
             "vi": "Tôi câu cá ở biển."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -6995,7 +7008,7 @@
           }
         ],
         "origin": "en: tennis",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7018,7 +7031,7 @@
             "vi": "Tôi đi xem triển lãm tranh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7041,7 +7054,7 @@
             "vi": "Tôi đã mua búp bê."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7064,7 +7077,7 @@
             "vi": "Mùa xuân tôi ngắm hoa anh đào ở công viên."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7087,7 +7100,7 @@
             "vi": "Chương trình này thú vị."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7110,7 +7123,7 @@
           }
         ],
         "origin": "it: piano",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7134,7 +7147,7 @@
             "vi": "Chương trình được phát sóng vào buổi tối."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7157,7 +7170,7 @@
             "vi": "Tôi đọc truyện tranh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7180,7 +7193,7 @@
             "vi": "Vì không có thời gian nên tôi vội."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7206,7 +7219,7 @@
             "vi": "Tôi đi xuống cầu thang."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7229,14 +7242,14 @@
             "vi": "Mỗi ngày tôi đi học."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
-      "id": "ja:下る:さがる",
+      "id": "ja:下がる:さがる",
       "lesson_id": "jlpt-n4-l21",
-      "term": "下る",
-      "meaning_vi": "đi xuống; giảm",
+      "term": "下がる",
+      "meaning_vi": "hạ xuống; giảm; lùi lại",
       "image_url": null,
       "ja": {
         "kana": "さがる",
@@ -7244,9 +7257,6 @@
         "jlpt": 4,
         "pos": [
           "v5"
-        ],
-        "alt": [
-          "下がる"
         ],
         "trans": "intransitive",
         "pair": "ja:下げる:さげる",
@@ -7257,7 +7267,7 @@
             "vi": "Nhiệt độ giảm."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7280,7 +7290,7 @@
             "vi": "Tôi đi tiếp trên đường."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7303,7 +7313,7 @@
             "vi": "Tôi bị trượt vì tuyết."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7326,7 +7336,7 @@
             "vi": "Tôi đến thăm nhà bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7350,7 +7360,7 @@
             "vi": "Tôi dẫn con đi cùng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7373,7 +7383,7 @@
             "vi": "Tôi đi qua con đường này."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7396,7 +7406,7 @@
             "vi": "Tên trộm đã bỏ chạy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7419,7 +7429,7 @@
             "vi": "Tôi đổi tàu ở Shinjuku."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7442,7 +7452,7 @@
             "vi": "Trái đất đang quay."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7465,7 +7475,7 @@
             "vi": "Tôi đi về phía nhà ga."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7488,7 +7498,7 @@
             "vi": "Tôi quay lại lấy đồ bỏ quên."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7511,7 +7521,7 @@
             "vi": "Trên đường về tôi ghé cửa hàng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7535,7 +7545,7 @@
             "vi": "Tôi tặng quà cho bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7560,7 +7570,7 @@
             "vi": "Tôi sưu tầm tem."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7584,7 +7594,7 @@
             "vi": "Tôi dẫn đi tham quan thị trấn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7610,7 +7620,7 @@
             "vi": "Không được bắt nạt đứa trẻ yếu."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7634,7 +7644,7 @@
             "vi": "Tôi trồng cây ở vườn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7658,7 +7668,7 @@
             "vi": "Tháng sau tôi dự thi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7682,7 +7692,7 @@
             "vi": "Tôi gõ bàn phím."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7706,7 +7716,7 @@
             "vi": "Tôi chép chữ trên bảng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7730,7 +7740,9 @@
             "vi": "Bố tôi lái xe."
           }
         ],
-        "status": "draft"
+        "hv_trap": "vận chuyển",
+        "note_vi": "Âm Hán Việt \"vận chuyển\" nhưng 運転 là \"lái (xe), vận hành (máy)\", chở hàng là 運送/輸送.",
+        "status": "reviewed"
       }
     },
     {
@@ -7754,7 +7766,7 @@
             "vi": "Xin hãy chọn màu bạn thích."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7775,10 +7787,10 @@
           {
             "ja": "友達に荷物を送ります。",
             "furigana": "{友達|ともだち}に{荷物|にもつ}を{送|おく}ります。",
-            "vi": "Tôi gửi hành lý cho bạn."
+            "vi": "Tôi gửi đồ cho bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7803,7 +7815,7 @@
             "vi": "Xin hãy đánh thức tôi lúc 6 giờ sáng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7827,7 +7839,7 @@
             "vi": "Chúng tôi tổ chức cuộc họp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7852,7 +7864,7 @@
             "vi": "Tôi đã đánh rơi ví."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7877,7 +7889,7 @@
             "vi": "Tôi gấp giấy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7902,7 +7914,7 @@
             "vi": "Tôi đổi kế hoạch."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7926,7 +7938,7 @@
             "vi": "Tôi treo tranh lên tường."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7950,7 +7962,7 @@
             "vi": "Tôi cắm hoa trang trí phòng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7974,7 +7986,7 @@
             "vi": "Tôi dọn dẹp phòng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -7985,7 +7997,7 @@
       "image_url": null,
       "ja": {
         "kana": "かむ",
-        "hanviet": "niết",
+        "hanviet": "giảo",
         "jlpt": 4,
         "pos": [
           "v5"
@@ -8001,7 +8013,7 @@
             "vi": "Tôi nhai kỹ khi ăn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8026,7 +8038,7 @@
             "vi": "Chúng ta hãy quyết định ngày nhé."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8050,7 +8062,7 @@
             "vi": "Tôi so sánh hai cái."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8077,7 +8089,7 @@
             "vi": "Bạn đã cho tôi cuốn sách."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8102,7 +8114,7 @@
             "vi": "Tôi đã làm hỏng đồng hồ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8126,7 +8138,7 @@
             "vi": "Tôi tìm chìa khóa."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8143,7 +8155,7 @@
           "v1"
         ],
         "trans": "transitive",
-        "pair": "ja:下る:さがる",
+        "pair": "ja:下がる:さがる",
         "examples": [
           {
             "ja": "値段を下げます。",
@@ -8151,7 +8163,7 @@
             "vi": "Tôi hạ giá."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8174,7 +8186,7 @@
             "vi": "Xin đừng làm ồn trong thư viện."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8198,7 +8210,7 @@
             "vi": "Xin đừng chạm vào tranh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8225,7 +8237,7 @@
             "vi": "Tôi bị thầy giáo mắng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8249,7 +8261,7 @@
             "vi": "Tôi chuẩn bị đi ra ngoài."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8273,7 +8285,7 @@
             "vi": "Tôi chuẩn bị cho chuyến du lịch."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8297,7 +8309,7 @@
             "vi": "Tôi giới thiệu bạn tôi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8321,7 +8333,7 @@
             "vi": "Tôi mời bạn đến nhà."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8345,7 +8357,7 @@
             "vi": "Tôi báo ngày cho bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8369,7 +8381,7 @@
             "vi": "Tôi tra cứu trên internet."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8393,7 +8405,7 @@
             "vi": "Tôi đã vứt quần áo cũ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8417,7 +8429,7 @@
             "vi": "Thầy giải thích."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8441,7 +8453,7 @@
             "vi": "Tôi chăm sóc con chó."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8465,7 +8477,7 @@
             "vi": "Tôi sẽ bàn với gia đình rồi quyết định."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8489,7 +8501,7 @@
             "vi": "Tôi trồng hoa."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8513,7 +8525,7 @@
             "vi": "Tôi cộng ba vào hai."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8538,7 +8550,7 @@
             "vi": "Tôi lập kế hoạch."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8562,7 +8574,7 @@
             "vi": "Tôi xây nhà mới."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8586,7 +8598,7 @@
           }
         ],
         "origin": "en: check",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8610,7 +8622,7 @@
             "vi": "Tôi đã bắt được con chó."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8634,7 +8646,7 @@
             "vi": "Tôi muối rau."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8658,7 +8670,7 @@
             "vi": "Xin hãy nhắn lại với thầy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8683,7 +8695,7 @@
             "vi": "Tôi tiếp tục học."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8707,7 +8719,7 @@
             "vi": "Tôi gói quà bằng giấy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8731,7 +8743,7 @@
             "vi": "Tôi giúp mẹ nấu ăn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8755,7 +8767,7 @@
             "vi": "Tôi chuyển hành lý đến."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8780,7 +8792,7 @@
             "vi": "Tôi dừng xe."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8804,7 +8816,7 @@
             "vi": "Tôi thay pin cũ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8829,7 +8841,7 @@
             "vi": "Tôi sửa đồng hồ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8853,7 +8865,7 @@
             "vi": "Tôi ném bóng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8877,7 +8889,7 @@
             "vi": "Tôi bị trộm mất ví."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8901,7 +8913,7 @@
             "vi": "Tôi phết bơ lên bánh mì."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8924,7 +8936,7 @@
             "vi": "Đứa trẻ đang ngủ say."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8948,7 +8960,7 @@
             "vi": "Tôi mang hành lý."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8973,7 +8985,7 @@
             "vi": "Tôi bắt đầu học."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -8996,7 +9008,7 @@
             "vi": "Tháng sau tôi chuyển nhà đến Osaka."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9020,7 +9032,7 @@
             "vi": "Tôi mở sách."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9044,7 +9056,7 @@
             "vi": "Tôi đã nhặt được cái ví."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9068,7 +9080,7 @@
             "vi": "Tôi bị giẫm vào chân."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9092,7 +9104,7 @@
             "vi": "Tôi viết thư trả lời."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9118,7 +9130,7 @@
             "vi": "Tôi được thầy giáo khen."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9142,7 +9154,7 @@
             "vi": "Tôi đã trả lời sai."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9167,7 +9179,7 @@
             "vi": "Tôi đã tìm được một quán tốt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9191,7 +9203,7 @@
             "vi": "Tôi đón bạn ở nhà ga."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9217,7 +9229,7 @@
             "vi": "Tôi đã nhận cuốn sách từ bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9241,7 +9253,7 @@
             "vi": "Tôi bỏ thuốc lá."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9265,7 +9277,9 @@
             "vi": "Tôi chuẩn bị bữa tối."
           }
         ],
-        "status": "draft"
+        "hv_trap": "dụng ý",
+        "note_vi": "Âm Hán Việt \"dụng ý\" nhưng 用意 nghĩa là \"chuẩn bị\".",
+        "status": "reviewed"
       }
     },
     {
@@ -9289,7 +9303,7 @@
             "vi": "Tôi đặt khách sạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9313,7 +9327,9 @@
             "vi": "Tôi sử dụng thư viện."
           }
         ],
-        "status": "draft"
+        "hv_trap": "lợi dụng",
+        "note_vi": "Âm Hán Việt \"lợi dụng\" nhưng 利用 mang nghĩa trung tính \"sử dụng, tận dụng\", không có ý xấu.",
+        "status": "reviewed"
       }
     },
     {
@@ -9337,7 +9353,7 @@
             "vi": "Lát nữa tôi sẽ liên lạc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9360,7 +9376,7 @@
             "vi": "Tôi chia tay bạn ở nhà ga."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9383,7 +9399,7 @@
             "vi": "Tôi đã xin lỗi bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9407,7 +9423,7 @@
             "vi": "Nghe giọng mẹ tôi đã yên tâm."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9430,7 +9446,7 @@
             "vi": "Tôi cầu chúc hạnh phúc cho mọi người."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9454,7 +9470,7 @@
             "vi": "Xin đừng khách sáo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9477,7 +9493,7 @@
             "vi": "Thầy đang giận."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9500,7 +9516,7 @@
             "vi": "Tôi đã ngạc nhiên trước tin đó."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9524,7 +9540,7 @@
             "vi": "Tôi đã nhớ ra tên bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9547,7 +9563,7 @@
             "vi": "Tôi nghĩ là tôi sẽ đi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9572,7 +9588,7 @@
             "vi": "Xin đừng bận tâm đến tôi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9596,7 +9612,7 @@
             "vi": "Xin hãy để tôi suy nghĩ thêm."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9622,7 +9638,7 @@
             "vi": "Tôi đã cãi nhau với bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9646,7 +9662,7 @@
             "vi": "Tôi đã hiểu rõ ạ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9670,7 +9686,7 @@
             "vi": "Mẹ đang lo lắng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9693,7 +9709,7 @@
             "vi": "Tôi hỏi đường."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9717,7 +9733,7 @@
             "vi": "Tôi thưởng thức âm nhạc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9741,7 +9757,7 @@
             "vi": "Xin hãy chú ý dưới chân."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9764,7 +9780,7 @@
             "vi": "Đứa trẻ đang khóc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9787,7 +9803,7 @@
             "vi": "Tôi giật mình."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9810,7 +9826,7 @@
             "vi": "Mẹ tôi đã vui mừng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9833,7 +9849,7 @@
             "vi": "Mọi người cùng cười."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9857,7 +9873,7 @@
             "vi": "Đôi giày này vừa chân tôi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9882,7 +9898,7 @@
             "vi": "Giá cả đã tăng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9906,7 +9922,7 @@
             "vi": "Chỗ ngồi đang trống."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9931,7 +9947,7 @@
             "vi": "Mọi người tập trung trước nhà ga."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9954,7 +9970,7 @@
             "vi": "Con người không có nước thì không sống được."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -9978,7 +9994,7 @@
             "vi": "Cái máy này không chạy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10002,7 +10018,7 @@
             "vi": "Tháng sau tôi chuyển đến Osaka."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10025,7 +10041,7 @@
             "vi": "Tàu điện đã bị trễ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10050,7 +10066,7 @@
             "vi": "Tôi đã trượt kỳ thi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10075,7 +10091,7 @@
             "vi": "Bút chì bị gãy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10098,7 +10114,7 @@
             "vi": "Đội chúng tôi đã thắng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10122,7 +10138,7 @@
             "vi": "Quần áo giặt đã khô."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10147,7 +10163,7 @@
             "vi": "Thời tiết đã thay đổi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10170,7 +10186,7 @@
             "vi": "Nghe thấy tiếng động bên cạnh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10195,7 +10211,7 @@
             "vi": "Ngày đã được quyết định."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10219,7 +10235,7 @@
             "vi": "Trời đã tối."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10243,7 +10259,7 @@
             "vi": "Xe đã bị hỏng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10270,7 +10286,7 @@
             "vi": "Tàu điện đang đông."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10295,7 +10311,7 @@
             "vi": "Đồng hồ đã bị hỏng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10318,7 +10334,7 @@
             "vi": "Đã quá 10 giờ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10343,7 +10359,7 @@
             "vi": "Tôi đói bụng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10366,7 +10382,7 @@
             "vi": "Công việc đã xong."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10390,7 +10406,7 @@
             "vi": "Cái cây đã đổ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10413,7 +10429,7 @@
             "vi": "Không đủ tiền."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10437,7 +10453,7 @@
             "vi": "Quần áo bị dính bẩn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10462,7 +10478,7 @@
             "vi": "Mưa đang kéo dài."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10485,7 +10501,7 @@
             "vi": "Tôi ở lại nhà bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10510,7 +10526,7 @@
             "vi": "Xe đã được sửa xong."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10534,7 +10550,7 @@
             "vi": "Tiền đã hết."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10557,7 +10573,7 @@
             "vi": "Tôi đã quen công việc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10580,7 +10596,7 @@
             "vi": "Tôi giống mẹ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10605,7 +10621,7 @@
             "vi": "Quần áo bị ướt vì mưa."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10629,7 +10645,7 @@
             "vi": "Sáng nay tôi dậy muộn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10653,7 +10669,7 @@
             "vi": "Công việc vẫn còn lại."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10677,7 +10693,7 @@
             "vi": "Ban đêm trời lạnh đi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10701,7 +10717,7 @@
             "vi": "Dân số đã tăng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10724,7 +10740,7 @@
             "vi": "Tôi đã thua trận."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10747,7 +10763,7 @@
             "vi": "Tôi đã kịp chuyến tàu."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10770,7 +10786,7 @@
             "vi": "Có thể nhìn thấy núi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10795,7 +10811,7 @@
             "vi": "Cái ví đã được tìm thấy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10818,7 +10834,7 @@
             "vi": "Cuốn từ điển này có ích."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10842,7 +10858,7 @@
             "vi": "Nhà rung lắc vì động đất."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10866,7 +10882,7 @@
             "vi": "Quần áo bị bẩn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10890,7 +10906,7 @@
             "vi": "Cái cốc đã bị vỡ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10913,7 +10929,7 @@
             "vi": "Con sông này nông."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10936,7 +10952,7 @@
             "vi": "Hoa đẹp đang nở."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10963,7 +10979,7 @@
             "vi": "Món cá này ngon."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -10988,7 +11004,7 @@
             "vi": "Tôi vui vì gặp được bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11013,7 +11029,7 @@
             "vi": "Câu chuyện này buồn cười."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11040,7 +11056,7 @@
             "vi": "Cái bánh mì này cứng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11063,7 +11079,7 @@
             "vi": "Tôi đã xem bộ phim buồn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11086,7 +11102,7 @@
             "vi": "Thầy rất nghiêm khắc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11109,7 +11125,7 @@
             "vi": "Tôi không có tiền lẻ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11135,7 +11151,7 @@
             "vi": "Đường ban đêm đáng sợ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11161,7 +11177,7 @@
             "vi": "Một mình tôi thấy cô đơn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11185,7 +11201,7 @@
             "vi": "Tuyết to khủng khiếp nhỉ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11210,7 +11226,7 @@
             "vi": "Phong cảnh tuyệt vời nhỉ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11233,7 +11249,7 @@
             "vi": "Đáp án đúng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11256,7 +11272,7 @@
             "vi": "Thuốc này đắng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11279,7 +11295,7 @@
             "vi": "Vì hôm qua không ngủ nên tôi buồn ngủ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11302,7 +11318,7 @@
             "vi": "Nói trước mặt người khác thì ngại."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11327,7 +11343,7 @@
             "vi": "Hôm nay mưa kinh khủng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11350,7 +11366,7 @@
             "vi": "Con sông này sâu."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11373,7 +11389,7 @@
             "vi": "Hoa hiếm thật nhỉ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11396,7 +11412,7 @@
             "vi": "Cô giáo hiền."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11422,7 +11438,7 @@
             "vi": "Cái bánh mì này mềm."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11444,7 +11460,7 @@
             "vi": "Thế này có được không ạ?"
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11467,7 +11483,7 @@
             "vi": "Con đường này an toàn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11490,7 +11506,7 @@
             "vi": "Câu hỏi này đơn giản."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11514,7 +11530,7 @@
             "vi": "Chỗ này nguy hiểm."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11538,7 +11554,7 @@
             "vi": "Tôi có việc đột xuất."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11561,7 +11577,7 @@
             "vi": "Bóng chày thịnh hành ở Nhật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11584,7 +11600,7 @@
             "vi": "Tôi tiếc vì không đi được."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11610,7 +11626,7 @@
             "vi": "Xin đừng cản trở việc học của tôi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11633,7 +11649,9 @@
             "vi": "Ở nhà ga tôi gặp một người tốt bụng."
           }
         ],
-        "status": "draft"
+        "hv_trap": "thân thiết",
+        "note_vi": "Âm Hán Việt \"thân thiết\" nhưng 親切 nghĩa là \"tốt bụng, tử tế\".",
+        "status": "reviewed"
       }
     },
     {
@@ -11657,7 +11675,7 @@
             "vi": "Sức khỏe là quan trọng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11682,7 +11700,7 @@
             "vi": "Không được hút thuốc ở đây."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11705,7 +11723,7 @@
             "vi": "Xin hãy viết cẩn thận."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11720,7 +11738,7 @@
         "jlpt": 4,
         "pos": [
           "adj-na",
-          "vs"
+          "n"
         ],
         "examples": [
           {
@@ -11729,7 +11747,7 @@
             "vi": "Tôi cắt ra kích cỡ thích hợp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11752,7 +11770,7 @@
             "vi": "Hôm nay là ngày đặc biệt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11777,7 +11795,7 @@
             "vi": "Anh ấy học hết sức hăng say."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11801,7 +11819,7 @@
             "vi": "Cần có hộ chiếu."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11824,7 +11842,7 @@
             "vi": "Vấn đề phức tạp."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11849,7 +11867,7 @@
             "vi": "Thông thường tôi dậy lúc 7 giờ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11872,7 +11890,7 @@
             "vi": "Xa nhà ga nên bất tiện."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11896,7 +11914,7 @@
             "vi": "Tôi sang phòng khác."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11919,7 +11937,7 @@
             "vi": "Thời tiết hôm nay lạ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11944,7 +11962,7 @@
             "vi": "Cậu ấy là sinh viên chăm chỉ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -11968,7 +11986,9 @@
             "vi": "Hôm nay thì không thể."
           }
         ],
-        "status": "draft"
+        "hv_trap": "vô lý",
+        "note_vi": "Âm Hán Việt \"vô lý\" nhưng 無理 thường nghĩa là \"không thể, quá sức\".",
+        "status": "reviewed"
       }
     },
     {
@@ -11992,7 +12012,7 @@
             "vi": "Tôi học hết sức chăm chỉ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12018,7 +12038,7 @@
             "vi": "Nước đầy cốc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12041,7 +12061,7 @@
             "vi": "Tôi nhất định sẽ đi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12063,7 +12083,7 @@
             "vi": "Ngày mai chắc chắn trời sẽ nắng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12086,7 +12106,7 @@
             "vi": "Tôi sẽ không bao giờ quên."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12108,7 +12128,7 @@
             "vi": "Xin hãy viết như thế này."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12130,7 +12150,7 @@
             "vi": "Hãy học hành chăm chỉ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12154,7 +12174,7 @@
             "vi": "Thời gian thì có đủ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12179,7 +12199,7 @@
             "vi": "Trời đã lạnh đi khá nhiều."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12201,29 +12221,29 @@
             "vi": "Tôi quên hết cả rồi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
-      "id": "ja:すっと:すっと",
+      "id": "ja:ずっと:ずっと",
       "lesson_id": "jlpt-n4-l34",
-      "term": "すっと",
-      "meaning_vi": "nhanh gọn; nhẹ nhõm",
+      "term": "ずっと",
+      "meaning_vi": "suốt; mãi; hơn hẳn",
       "image_url": null,
       "ja": {
-        "kana": "すっと",
+        "kana": "ずっと",
         "jlpt": 4,
         "pos": [
           "adv"
         ],
         "examples": [
           {
-            "ja": "気分がすっとしました。",
-            "furigana": "{気分|きぶん}がすっとしました。",
-            "vi": "Tôi thấy nhẹ nhõm."
+            "ja": "朝からずっと雨が降っています。",
+            "furigana": "{朝|あさ}からずっと{雨|あめ}が{降|ふ}っています。",
+            "vi": "Trời mưa suốt từ sáng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12248,7 +12268,7 @@
             "vi": "Xin nhất định hãy đến."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12273,7 +12293,7 @@
             "vi": "Tôi hoàn toàn không ăn thịt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12295,7 +12315,7 @@
             "vi": "Đúng vậy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12317,7 +12337,7 @@
             "vi": "Không đắt đến mức đó."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12339,7 +12359,7 @@
             "vi": "Sắp đến giờ tôi về."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12361,7 +12381,7 @@
             "vi": "Xin đừng vội thế."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12385,7 +12405,7 @@
             "vi": "Tôi hiểu đại khái rồi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12410,7 +12430,7 @@
             "vi": "Thường thì tôi ăn ở nhà."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12433,7 +12453,7 @@
             "vi": "Đã khá hơn nhiều rồi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12457,14 +12477,14 @@
             "vi": "Nếu tôi nhớ không nhầm thì hôm nay nghỉ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
       "id": "ja:たまに:たまに",
       "lesson_id": "jlpt-n4-l35",
       "term": "たまに",
-      "meaning_vi": "hiếm khi; thỉnh thoảng",
+      "meaning_vi": "thỉnh thoảng; đôi khi",
       "image_url": null,
       "ja": {
         "kana": "たまに",
@@ -12479,7 +12499,7 @@
             "vi": "Thỉnh thoảng tôi xem phim."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12501,7 +12521,7 @@
             "vi": "Tôi chẳng mệt chút nào."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12523,7 +12543,7 @@
             "vi": "Hãy đến sớm hết mức có thể."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12545,7 +12565,7 @@
             "vi": "Cuối cùng mùa xuân đã đến."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12568,7 +12588,7 @@
             "vi": "Tôi đặc biệt thích thịt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12590,7 +12610,7 @@
             "vi": "Giá cả cứ tăng liên tục."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12614,7 +12634,7 @@
             "vi": "Mãi mà vẫn chưa đến."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12631,12 +12651,12 @@
         ],
         "examples": [
           {
-            "ja": "野菜をなるべく食べます。",
-            "furigana": "{野菜|やさい}をなるべく{食|た}べます。",
-            "vi": "Tôi cố ăn nhiều rau."
+            "ja": "なるべく野菜を食べるようにしています。",
+            "furigana": "なるべく{野菜|やさい}を{食|た}べるようにしています。",
+            "vi": "Tôi cố gắng ăn rau nhiều nhất có thể."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12658,7 +12678,7 @@
             "vi": "Xin hãy nói rõ ràng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12681,7 +12701,7 @@
             "vi": "Trời lạnh vô cùng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12703,7 +12723,7 @@
             "vi": "Tôi chạy bộ gần như mỗi ngày."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12725,7 +12745,7 @@
             "vi": "Trước hết hãy viết tên."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12747,7 +12767,7 @@
             "vi": "Sắp đến mùa xuân rồi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12772,7 +12792,7 @@
             "vi": "Dĩ nhiên là tôi sẽ đi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12797,7 +12817,7 @@
             "vi": "Điều này là quan trọng nhất."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12819,7 +12839,7 @@
             "vi": "Cuối cùng cũng xong."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12844,7 +12864,7 @@
             "vi": "Rốt cuộc tôi vẫn đi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12866,7 +12886,7 @@
             "vi": "Quả nhiên trời mưa."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12888,7 +12908,7 @@
             "vi": "Ồ, trời mưa rồi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12910,7 +12930,7 @@
             "vi": "À, tôi hiểu rồi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12932,7 +12952,7 @@
             "vi": "Ừ, tôi hiểu rồi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12955,7 +12975,7 @@
             "vi": "Cậu Tanaka, lại đây nhé."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12977,7 +12997,7 @@
             "vi": "Rẻ nhưng không tốt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -12999,7 +13019,7 @@
             "vi": "Đắt nhưng tôi vẫn mua."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13021,7 +13041,7 @@
             "vi": "Thế rồi điện thoại reo."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13043,7 +13063,7 @@
             "vi": "Thế rồi bạn đã làm gì?"
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13065,7 +13085,7 @@
             "vi": "Rẻ. Hơn nữa lại ngon."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13087,7 +13107,7 @@
             "vi": "Trời mưa. Vì vậy tôi không đi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13110,7 +13130,7 @@
             "vi": "Ví dụ như thịt hay cá."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13132,7 +13152,7 @@
             "vi": "Bé Hanako khỏe."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13154,7 +13174,7 @@
             "vi": "À ra vậy, tôi hiểu rồi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13176,7 +13196,7 @@
             "vi": "Không lạnh như hôm qua."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13201,7 +13221,7 @@
             "vi": "Viết bằng bút chì hoặc bút mực."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13226,7 +13246,7 @@
             "vi": "Nếu trời mưa thì tôi không đi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13249,7 +13269,7 @@
             "vi": "Trẻ từ 10 tuổi trở xuống được miễn phí."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13272,7 +13292,7 @@
             "vi": "Ngoài Chủ nhật ra tôi đều bận."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13295,7 +13315,7 @@
             "vi": "Tôi nói ý kiến của mình."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13318,7 +13338,7 @@
             "vi": "Người từ 20 tuổi trở lên được vào."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13341,7 +13361,7 @@
             "vi": "Hãy đến trong vòng một giờ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13366,7 +13386,7 @@
             "vi": "Không được nói dối."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13389,7 +13409,7 @@
             "vi": "Tôi tặng quà mừng đám cưới."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13414,7 +13434,7 @@
             "vi": "Nhờ thầy mà tôi đã đỗ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13437,7 +13457,7 @@
             "vi": "Tôi đã mua quà sinh nhật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13460,7 +13480,7 @@
             "vi": "Tôi đi thăm bạn bị bệnh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13483,7 +13503,7 @@
             "vi": "Tôi nói lời cảm ơn thầy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13506,7 +13526,7 @@
             "vi": "Đó là cái đĩa hình tròn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13531,7 +13551,7 @@
             "vi": "Ăn mặc như thế trông có vẻ lạnh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13554,7 +13574,7 @@
             "vi": "Xin hãy đi thay tôi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13578,7 +13598,7 @@
             "vi": "Việc đó không liên quan đến tôi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13601,7 +13621,7 @@
             "vi": "Xin hãy cẩn thận."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13624,7 +13644,7 @@
             "vi": "Đây là cơ hội tốt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13647,7 +13667,7 @@
             "vi": "Tôi tuân thủ quy tắc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13670,7 +13690,7 @@
             "vi": "Cảm giác thật dễ chịu."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13694,7 +13714,7 @@
             "vi": "Cạnh tranh giữa các công ty rất khốc liệt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13705,7 +13725,7 @@
       "image_url": null,
       "ja": {
         "kana": "きょうみ",
-        "hanviet": "hưng vị",
+        "hanviet": "hứng vị",
         "jlpt": 4,
         "pos": [
           "n"
@@ -13717,7 +13737,7 @@
             "vi": "Tôi quan tâm đến lịch sử Nhật Bản."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13728,7 +13748,7 @@
       "image_url": null,
       "ja": {
         "kana": "けいかく",
-        "hanviet": "kế họa",
+        "hanviet": "kế hoạch",
         "jlpt": 4,
         "pos": [
           "n",
@@ -13741,7 +13761,7 @@
             "vi": "Tôi lập kế hoạch du lịch."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13765,7 +13785,7 @@
             "vi": "Tôi có kinh nghiệm làm việc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13788,7 +13808,7 @@
             "vi": "Tôi điều tra nguyên nhân tai nạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13811,7 +13831,7 @@
             "vi": "Tôi gọi điện quốc tế."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13834,7 +13854,7 @@
             "vi": "Lòng tôi đau."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13859,7 +13879,7 @@
             "vi": "Tôi nói một việc quan trọng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13882,7 +13902,7 @@
             "vi": "Không còn cách nào khác."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13905,7 +13925,7 @@
             "vi": "Đã có tai nạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13929,7 +13949,7 @@
             "vi": "Tôi đã thất bại trong kỳ thi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13953,7 +13973,7 @@
             "vi": "Tôi không có thời gian rảnh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13976,7 +13996,7 @@
             "vi": "Tôi có thói quen chạy bộ mỗi sáng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -13999,7 +14019,7 @@
             "vi": "Xin hãy viết địa chỉ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14022,7 +14042,7 @@
             "vi": "Tokyo có dân số đông."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14046,7 +14066,7 @@
             "vi": "Tôi đã quen cuộc sống ở Nhật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14069,7 +14089,7 @@
             "vi": "Xin hãy kẻ đường."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14092,7 +14112,7 @@
             "vi": "Tôi ghét chiến tranh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14115,7 +14135,7 @@
           }
         ],
         "origin": "en: type",
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14138,7 +14158,7 @@
             "vi": "Tôi mong chờ chuyến du lịch."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14161,7 +14181,7 @@
             "vi": "Tôi làm việc vì gia đình."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14179,12 +14199,12 @@
         ],
         "examples": [
           {
-            "ja": "力が強いです。",
-            "furigana": "{力|ちから}が{強|つよ}いです。",
-            "vi": "Tôi khỏe sức."
+            "ja": "彼は力が強いです。",
+            "furigana": "{彼|かれ}は{力|ちから}が{強|つよ}いです。",
+            "vi": "Anh ấy rất khỏe."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14209,7 +14229,7 @@
             "vi": "Đó là phòng có kèm bữa ăn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14232,7 +14252,7 @@
             "vi": "Tôi không tiện."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14257,7 +14277,7 @@
             "vi": "Sang năm tôi định đi Nhật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14280,7 +14300,7 @@
             "vi": "Nếu trời mưa thì hủy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14305,7 +14325,7 @@
             "vi": "Anh ấy chắc chắn sẽ đến."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14329,7 +14349,7 @@
             "vi": "Tôi phản đối."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14353,7 +14373,7 @@
             "vi": "Lâu rồi mới gặp lại bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14364,7 +14384,7 @@
       "image_url": null,
       "ja": {
         "kana": "ぶんか",
-        "hanviet": "văn hoá",
+        "hanviet": "văn hóa",
         "jlpt": 4,
         "pos": [
           "n"
@@ -14376,7 +14396,7 @@
             "vi": "Tôi quan tâm đến văn hóa Nhật."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14400,7 +14420,7 @@
             "vi": "Tôi có hẹn với bạn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14423,7 +14443,7 @@
             "vi": "Hôm qua tôi đã mơ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14446,7 +14466,7 @@
             "vi": "Tôi có việc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14469,7 +14489,7 @@
             "vi": "Hôm nay tôi ra ngoài có việc."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14493,7 +14513,7 @@
             "vi": "Chủ nhật bạn có kế hoạch gì?"
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14516,7 +14536,7 @@
             "vi": "Xin hãy cho tôi biết lý do."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14539,7 +14559,7 @@
             "vi": "Tôi thích cả hai."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14562,7 +14582,7 @@
             "vi": "Mẹ tôi vắng nhà."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14585,7 +14605,7 @@
             "vi": "Tôi không hiểu lý do."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14609,7 +14629,7 @@
             "vi": "Khá là rẻ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14634,7 +14654,7 @@
             "vi": "Để tôi làm."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14661,7 +14681,7 @@
             "vi": "Tôi đã nhận cuốn sách từ thầy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14683,7 +14703,7 @@
             "vi": "Thầy có ở đây không ạ?"
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14708,7 +14728,7 @@
             "vi": "Ngày mai tôi sẽ đến thăm nhà ạ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14731,7 +14751,7 @@
             "vi": "Thầy đã đến."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14756,7 +14776,7 @@
             "vi": "Thầy đã nói."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14782,7 +14802,7 @@
             "vi": "Thầy đã cho tôi cuốn sách."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14805,7 +14825,7 @@
             "vi": "Thầy có biết không ạ?"
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14831,7 +14851,7 @@
             "vi": "Thầy đã xem."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14855,7 +14875,7 @@
             "vi": "Tôi đã tặng sách cho thầy."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14877,7 +14897,7 @@
             "vi": "Thầy sẽ làm gì ạ?"
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14901,7 +14921,7 @@
             "vi": "Tôi xin được xem ảnh."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14924,7 +14944,7 @@
             "vi": "Ngày mai tôi sẽ đến ạ."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14947,7 +14967,7 @@
             "vi": "Xin mời ngài dùng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14971,7 +14991,7 @@
             "vi": "Tôi xin gửi lời cảm ơn."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -14995,7 +15015,7 @@
             "vi": "Tôi tên là Tanaka."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15021,7 +15041,7 @@
             "vi": "Buổi sáng tôi chào thầy cô."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15034,7 +15054,7 @@
         "kana": "あんな",
         "jlpt": 4,
         "pos": [
-          "pron"
+          "adj-pn"
         ],
         "examples": [
           {
@@ -15043,7 +15063,7 @@
             "vi": "Tôi muốn sống trong căn nhà như thế kia."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15066,7 +15086,7 @@
             "vi": "Cậu là sinh viên à?"
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15079,7 +15099,7 @@
         "kana": "そんな",
         "jlpt": 4,
         "pos": [
-          "pron"
+          "adj-pn"
         ],
         "examples": [
           {
@@ -15088,7 +15108,7 @@
             "vi": "Tôi chưa nghe chuyện như thế."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15111,7 +15131,7 @@
             "vi": "Tớ là sinh viên."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15135,7 +15155,7 @@
             "vi": "Mọi người cùng đi nhé."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15158,7 +15178,7 @@
             "vi": "Dân số là một trăm triệu người."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15182,7 +15202,7 @@
             "vi": "Lớn gấp đôi."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15207,7 +15227,7 @@
             "vi": "Cho tôi tiền thừa."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15230,7 +15250,7 @@
             "vi": "Tôi đã mua quà ở Kyoto."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15253,7 +15273,7 @@
             "vi": "Cửa hàng này có nhiều hàng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15278,7 +15298,7 @@
             "vi": "Giá đắt."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15302,7 +15322,7 @@
             "vi": "Tôi trả tiền ở quầy thu ngân."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15326,7 +15346,7 @@
             "vi": "Tôi rút tiền ở ngân hàng."
           }
         ],
-        "status": "draft"
+        "status": "reviewed"
       }
     },
     {
@@ -15350,7 +15370,7 @@
           }
         ],
         "origin": "en: present",
-        "status": "draft"
+        "status": "reviewed"
       }
     }
   ]

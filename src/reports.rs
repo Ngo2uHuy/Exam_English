@@ -1140,8 +1140,10 @@ fn weaknesses(
     }
     words.sort_by_key(|w| std::cmp::Reverse(w.2));
     words.truncate(10);
+    // +exam keeps SQLite probing idx_answers_user(user_id,item_id) per mistake instead of reading
+    // every answer of the exam (tests/perf.bench.cjs, long history).
     let errors_due: i64 = c.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?3,?4))",
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?3,?4))",
         params![u, today().to_string(), exam.as_str(), exam.foundation_code()],
         |r| r.get(0),
     )?;

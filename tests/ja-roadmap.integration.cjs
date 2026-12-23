@@ -79,8 +79,8 @@ test('kana gate passed: warm-up days drop at the next rebalance',async()=>{
   for(let i=0;i<100;i++){const item=i%3?'あ':'かっき';ins.run(bId,item,item,item);}
   await b.request('/roadmap/rebalance','POST',{});
   const after=(await b.request(`/roadmap/calendar?from=${day(1)}&to=${day(7)}`)).days.flatMap(d=>d.sessions);
-  // N4 keeps two short special-sound drills a week.
-  assert.ok(after.filter(s=>s.activity==='kana').length<=2,JSON.stringify(after.map(s=>s.activity)));
+  // Gate passed with special sounds at 100%: no kana upkeep at all.
+  assert.equal(after.filter(s=>s.activity==='kana').length,0,JSON.stringify(after.map(s=>s.activity)));
   assert.ok(!after.some(s=>s.activity==='kana'&&s.action.params.gate));
   const g1=(await b.request('/roadmap')).gate_progress;
   assert.equal(g1.passed,true);assert.equal(g1.metrics.attempts,100);assert.equal(g1.metrics.special_attempts,34);
@@ -90,6 +90,19 @@ test('kana gate passed: warm-up days drop at the next rebalance',async()=>{
   const k=await b.request('/ja/kana?mode=read&focus=special');
   assert.ok(['dakuten','yoon','sokuon','choon'].some(t=>k.stats.by_type[t]));
   assert.equal(k.stats.by_type.sokuon.total,34);
+});
+
+test('kana upkeep after the gate: one session a week while special sounds stay under 90%',async()=>{
+  // Newest 100 answers: 34 special sounds at 30/34 (88%), the rest basic and right; gate still passes.
+  const ins=server.db.prepare("INSERT INTO ja_drill_log(user_id,kind,item,mode,expected,answered,correct) VALUES(?,'kana',?,'read',?,?,?)");
+  for(let i=0;i<100;i++){const sp=i%3===0;const item=sp?'かっき':'あ';ins.run(bId,item,item,item,i%27===0?0:1);}
+  await b.request('/roadmap/rebalance','POST',{});
+  const g=(await b.request('/roadmap')).gate_progress;
+  assert.equal(g.passed,true);assert.ok(g.metrics.special_acc<0.9&&g.metrics.special_acc>=0.85,JSON.stringify(g.metrics));
+  const week=(await b.request(`/roadmap/calendar?from=${day(1)}&to=${day(7)}`)).days.flatMap(d=>d.sessions);
+  assert.equal(week.filter(s=>s.activity==='kana').length,1,JSON.stringify(week.map(s=>s.activity)));
+  const month=(await b.request(`/roadmap/calendar?from=${day(1)}&to=${day(28)}`)).days.flatMap(d=>d.sessions);
+  assert.ok(month.filter(s=>s.activity==='kana').length<=5,'at most one a week');
 });
 
 test('learning words attaches up to 3 kanji cards and furigana flags',async()=>{

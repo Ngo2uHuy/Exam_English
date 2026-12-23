@@ -72,6 +72,28 @@ fn ok(response: (StatusCode, Value)) -> Value {
 }
 
 #[tokio::test]
+async fn static_assets_revalidate_with_etag() {
+    let (_, app, _, _) = setup();
+    let get = |inm: Option<String>| {
+        let mut r = Request::builder().uri("/app.js");
+        if let Some(tag) = inm {
+            r = r.header("if-none-match", tag);
+        }
+        app.clone().oneshot(r.body(Body::empty()).unwrap())
+    };
+    let first = get(None).await.unwrap();
+    assert_eq!(first.status(), StatusCode::OK);
+    assert_eq!(first.headers()["cache-control"], "no-cache");
+    let tag = first.headers()["etag"].to_str().unwrap().to_owned();
+    let again = get(Some(tag.clone())).await.unwrap();
+    assert_eq!(again.status(), StatusCode::NOT_MODIFIED);
+    assert_eq!(again.headers()["etag"], tag.as_str());
+    assert!(to_bytes(again.into_body(), 16).await.unwrap().is_empty());
+    let stale = get(Some("\"0\"".into())).await.unwrap();
+    assert_eq!(stale.status(), StatusCode::OK);
+}
+
+#[tokio::test]
 async fn study_time_custom_srs_and_required_evidence() {
     let (s, app, c1, c2) = setup();
     ok(req(&app,&c1,"POST","/api/srs",json!({"word":"an authored study phrase","meaning_vi":"cụm tự học","exam":"toeic","context":"A phrase from my reading."})).await);
@@ -923,4 +945,9 @@ async fn jlpt_profile_stays_out_of_english_and_chinese_branches() {
         .collect();
     assert_eq!(langs, ["en", "zh", "ja"]);
     assert!(get("/api/speech/status").await["langs"]["ja"].is_boolean());
+    // No local engine in tests: warm has nothing to start and answers at once.
+    let started = std::time::Instant::now();
+    let (status, _) = req(&app, &a, "POST", "/api/speech/warm", json!({"lang":"ja"})).await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    assert!(started.elapsed() < std::time::Duration::from_secs(1));
 }

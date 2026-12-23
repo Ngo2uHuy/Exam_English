@@ -117,10 +117,23 @@
   const reading = line => line.reading || (/\{[^|{}]+\|[^{}]+\}/.test(String(line.text || '')) ? kana(line.text) : '');
   function stop() { current?.abort(); window.speechSynthesis?.cancel?.(); }
 
+  const post = (body, signal) => fetch('/api/speech', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify(body)});
+  const serverBody = (map, line) => ({text: plain(line.text).slice(0, 200), lang: 'ja', voice_id: serverVoice(map, line), gender: line.gender === 'female' ? 'female' : 'male', ...(reading(line) ? {reading: reading(line).slice(0, 200)} : {})});
+  // Pre-load the model once per page and synthesise the first lines in the background so Play hits the server cache; errors/429 stay silent.
+  let warmed = false;
+  async function prefetch(lines, signal) {
+    if (!await serverJa()) return;
+    if (!warmed) { warmed = true; fetch('/api/speech/warm', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify({lang: 'ja'})}).catch(() => {}); }
+    const map = new Map();
+    for (const line of lines.slice(0, 3)) {
+      if (signal.aborted) return;
+      try { const r = await post(serverBody(map, line), signal); await r.arrayBuffer(); } catch { return; }
+    }
+  }
   async function speakServer(lines, options) {
     const {rate = .9, onLine = () => {}, isCancelled = () => false} = options, control = new AbortController(), {signal} = control, map = new Map();
     current = control;
-    const request = line => fetch('/api/speech', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify({text: plain(line.text).slice(0, 200), lang: 'ja', voice_id: serverVoice(map, line), gender: line.gender === 'female' ? 'female' : 'male', ...(reading(line) ? {reading: reading(line).slice(0, 200)} : {})})})
+    const request = line => post(serverBody(map, line), signal)
       .then(r => { if (!r.ok) throw new Error('speech ' + r.status); return r.json(); }).then(d => d.url);
     let index = 0, pending = null;
     try {
@@ -179,5 +192,5 @@
   // True when a ja-JP browser voice or the local ja engine can speak; timed listening needs it before the one-time audio is claimed.
   const canSpeak = async () => (await ready()) || await serverJa();
 
-  window.EnglishPathJa = {LANG, composing, onEnter, hasKanji, hasJa, looksLatin, toKana, toHira, toKata, parse, plain, kana, ruby, rich, setFurigana, nextFurigana, markLang, watch, chunks, rateFor, voices, hasVoice, ready, canSpeak, speak, stop};
+  window.EnglishPathJa = {LANG, composing, onEnter, hasKanji, hasJa, looksLatin, toKana, toHira, toKata, parse, plain, kana, ruby, rich, setFurigana, nextFurigana, markLang, watch, chunks, rateFor, voices, hasVoice, ready, canSpeak, speak, prefetch, stop};
 })();

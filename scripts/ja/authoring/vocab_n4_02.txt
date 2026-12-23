@@ -1,120 +1,120 @@
-4|海岸|かいがん|nature|n|bờ biển|{海岸|かいがん}を{散歩|さんぽ}します。|Tôi đi dạo ở bờ biển.|d
-4|会議|かいぎ|work|n,vs|cuộc họp|{午後|ごご}、{会議|かいぎ}があります。|Buổi chiều có cuộc họp.|d
-4|会議室|かいぎしつ|place|n|phòng họp|{会議室|かいぎしつ}は{三階|さんがい}です。|Phòng họp ở tầng ba.|d
-4|会場|かいじょう|place|n|hội trường; địa điểm tổ chức|{会場|かいじょう}は{駅|えき}の{近|ちか}くです。|Hội trường ở gần nhà ga.|d
-4|会話|かいわ|school|n,vs|hội thoại|{英語|えいご}で{会話|かいわ}をします。|Tôi hội thoại bằng tiếng Anh.|d
-4|帰り|かえり|time|n|lúc về; đường về|{帰|かえ}りに{本屋|ほんや}に{寄|よ}ります。|Trên đường về tôi ghé hiệu sách.|d
-4|変える|かえる|vdo|v1|thay đổi; đổi|{予定|よてい}を{変|か}えます。|Tôi đổi kế hoạch.|d|trans=t;pair=変わる
-4|科学|かがく|school|n|khoa học|{科学|かがく}の{本|ほん}を{読|よ}みます。|Tôi đọc sách khoa học.|d
-4|鏡|かがみ|home|n|cái gương|{鏡|かがみ}を{見|み}ます。|Tôi soi gương.|d
-4|掛ける|かける|vdo|v1|treo; đeo; gọi (điện); ngồi (ghế)|{壁|かべ}に{絵|え}を{掛|か}けます。|Tôi treo tranh lên tường.|d|trans=t
-4|飾る|かざる|vdo|v5|trang trí; bày biện|{部屋|へや}に{花|はな}を{飾|かざ}ります。|Tôi cắm hoa trang trí phòng.|d|trans=t
-4|火事|かじ|nature|n|hỏa hoạn|{昨日|きのう}、{近|ちか}くで{火事|かじ}がありました。|Hôm qua gần đây có hỏa hoạn.|d
-4|ガス|ガス|home|n|ga|ガスを{止|と}めます。|Tôi tắt ga.|d|origin=nl: gas
-4|ガソリン|ガソリン|trans|n|xăng|{車|くるま}にガソリンを{入|い}れます。|Tôi đổ xăng cho xe.|d|origin=en: gasoline
-4|ガソリンスタンド|ガソリンスタンド|place|n|trạm xăng|ガソリンスタンドは{駅|えき}の{近|ちか}くです。|Trạm xăng ở gần nhà ga.|d|origin=en: gasoline stand (wasei)
-4|固い|かたい|adji|adj-i|cứng; rắn; chặt|このパンは{固|かた}いです。|Cái bánh mì này cứng.|d|alt=堅い,硬い
-4|形|かたち|abst|n|hình dạng|{丸|まる}い{形|かたち}の{皿|さら}です。|Đó là cái đĩa hình tròn.|d
-4|片付ける|かたづける|vdo|v1|dọn dẹp; cất gọn|{部屋|へや}を{片付|かたづ}けます。|Tôi dọn dẹp phòng.|d|trans=t
-4|課長|かちょう|work|n|trưởng phòng; trưởng nhóm|{父|ちち}は{課長|かちょう}です。|Bố tôi là trưởng phòng.|d
-4|勝つ|かつ|vstate|v5|thắng|{私|わたし}たちのチームが{勝|か}ちました。|Đội chúng tôi đã thắng.|d
-4|かっこう|かっこう|abst|n|dáng vẻ; kiểu dáng|そのかっこうは{寒|さむ}そうです。|Ăn mặc như thế trông có vẻ lạnh.|d|alt=格好
-4|家内|かない|fam|n|vợ (của mình)|{家内|かない}は{先生|せんせい}です。|Vợ tôi là giáo viên.|d
-4|悲しい|かなしい|adji|adj-i|buồn|{悲|かな}しい{映画|えいが}を{見|み}ました。|Tôi đã xem bộ phim buồn.|d
-4|必ず|かならず|adv|adv|nhất định; chắc chắn|{必|かなら}ず{行|い}きます。|Tôi nhất định sẽ đi.|d
-4|金持ち|かねもち|fam|n|người giàu|あの{人|ひと}は{金持|かねも}ちです。|Người kia là người giàu.|d
-4|彼女|かのじょ|fam|n|cô ấy; bạn gái|{彼女|かのじょ}は{先生|せんせい}です。|Cô ấy là giáo viên.|d
-4|壁|かべ|home|n|bức tường|{壁|かべ}に{地図|ちず}を{貼|は}ります。|Tôi dán bản đồ lên tường.|d
-4|かまう|かまう|vmind|v5|bận tâm; quan tâm|{私|わたし}にはかまわないでください。|Xin đừng bận tâm đến tôi.|d|alt=構う
-4|髪|かみ|body|n|tóc|{髪|かみ}を{切|き}りました。|Tôi đã cắt tóc.|d
-4|噛む|かむ|vdo|v5|nhai; cắn|よく{噛|か}んで{食|た}べます。|Tôi nhai kỹ khi ăn.|d|alt=咬む;trans=t
-4|通う|かよう|vmove|v5|đi lại (đều đặn); đi học|{毎日|まいにち}{学校|がっこう}に{通|かよ}います。|Mỗi ngày tôi đi học.|d
-4|ガラス|ガラス|home|n|kính; thủy tinh|{窓|まど}のガラスが{割|わ}れました。|Kính cửa sổ đã bị vỡ.|d|origin=nl: glas
-4|彼|かれ|fam|n|anh ấy; bạn trai|{彼|かれ}は{学生|がくせい}です。|Anh ấy là sinh viên.|d
-4|彼ら|かれら|fam|n|họ; bọn họ|{彼|かれ}らは{兄弟|きょうだい}です。|Họ là anh em.|d
-4|乾く|かわく|vstate|v5|khô|{洗濯物|せんたくもの}が{乾|かわ}きました。|Quần áo giặt đã khô.|d|trans=i
-4|代わり|かわり|abst|n|thay thế; đổi lại|{私|わたし}の{代|か}わりに{行|い}ってください。|Xin hãy đi thay tôi.|d
-4|変わる|かわる|vstate|v5|thay đổi; biến đổi|{天気|てんき}が{変|か}わりました。|Thời tiết đã thay đổi.|d|trans=i;pair=変える
-4|考える|かんがえる|vmind|v1|suy nghĩ; cân nhắc|もう{少|すこ}し{考|かんが}えさせてください。|Xin hãy để tôi suy nghĩ thêm.|d|trans=t
-4|関係|かんけい|abst|n,vs|quan hệ; liên quan|{私|わたし}には{関係|かんけい}がありません。|Việc đó không liên quan đến tôi.|d
-4|看護婦|かんごふ|work|n|y tá (cách gọi cũ)|{姉|あね}は{看護婦|かんごふ}です。|Chị tôi là y tá.|d|trap=Ngày nay gọi là 看護師 (không phân biệt giới); 看護婦 là cách gọi cũ dành cho nữ.
-4|簡単|かんたん|adjn|adj-na|đơn giản; dễ|この{問題|もんだい}は{簡単|かんたん}です。|Câu hỏi này đơn giản.|d
-4|気|き|abst|n|tâm trí; khí; ý định|{気|き}をつけてください。|Xin hãy cẩn thận.|d
-4|機会|きかい|abst|n|cơ hội|いい{機会|きかい}です。|Đây là cơ hội tốt.|d
-4|危険|きけん|adjn|adj-na,n|nguy hiểm|ここは{危険|きけん}です。|Chỗ này nguy hiểm.|d
-4|聞こえる|きこえる|vstate|v1|nghe thấy được|{隣|となり}の{音|おと}が{聞|き}こえます。|Nghe thấy tiếng động bên cạnh.|d
-4|汽車|きしゃ|trans|n|tàu hỏa (chạy bằng hơi nước)|{汽車|きしゃ}で{旅行|りょこう}します。|Tôi đi du lịch bằng tàu hỏa.|d
-4|技術|ぎじゅつ|work|n|kỹ thuật|{日本|にほん}の{技術|ぎじゅつ}は{有名|ゆうめい}です。|Kỹ thuật của Nhật nổi tiếng.|d
-4|季節|きせつ|time|n|mùa; thời tiết theo mùa|{春|はる}はいい{季節|きせつ}です。|Mùa xuân là mùa đẹp.|d
-4|規則|きそく|abst|n|quy tắc|{規則|きそく}を{守|まも}ります。|Tôi tuân thủ quy tắc.|d
-4|きっと|きっと|adv|adv|chắc chắn; nhất định|{明日|あした}はきっと{晴|は}れます。|Ngày mai chắc chắn trời sẽ nắng.|d
-4|絹|きぬ|cloth|n|lụa|{絹|きぬ}のシャツを{買|か}いました。|Tôi đã mua áo sơ mi lụa.|d
-4|厳しい|きびしい|adji|adj-i|nghiêm khắc; khắc nghiệt|{先生|せんせい}は{厳|きび}しいです。|Thầy rất nghiêm khắc.|d
-4|気分|きぶん|body|n|tâm trạng; cảm giác trong người|{気分|きぶん}が{悪|わる}いです。|Tôi thấy khó chịu trong người.|d
-4|決まる|きまる|vstate|v5|được quyết định|{日|ひ}が{決|き}まりました。|Ngày đã được quyết định.|d|trans=i;pair=決める
-4|君|きみ|pron|pron|cậu; em (thân mật)|{君|きみ}は{学生|がくせい}ですか。|Cậu là sinh viên à?|d
-4|決める|きめる|vdo|v1|quyết định|{日|ひ}を{決|き}めましょう。|Chúng ta hãy quyết định ngày nhé.|d|trans=t;pair=決まる
-4|気持ち|きもち|abst|n|cảm giác; tâm trạng|いい{気持|きも}ちです。|Cảm giác thật dễ chịu.|d
-4|着物|きもの|cloth|n|kimono|{着物|きもの}を{着|き}ます。|Tôi mặc kimono.|d
-4|客|きゃく|work|n|khách|{店|みせ}に{客|きゃく}が{多|おお}いです。|Cửa hàng có nhiều khách.|d
-4|急|きゅう|adjn|adj-na,n|đột ngột; gấp|{急|きゅう}な{用事|ようじ}ができました。|Tôi có việc đột xuất.|d
-4|急行|きゅうこう|trans|n|tàu nhanh|{急行|きゅうこう}に{乗|の}ります。|Tôi đi tàu nhanh.|d
-4|教育|きょういく|school|n|giáo dục|{教育|きょういく}は{大切|たいせつ}です。|Giáo dục rất quan trọng.|d
-4|教会|きょうかい|place|n|nhà thờ|{日曜日|にちようび}に{教会|きょうかい}へ{行|い}きます。|Chủ nhật tôi đi nhà thờ.|d
-4|競争|きょうそう|abst|n,vs|cạnh tranh; thi đua|{会社|かいしゃ}の{競争|きょうそう}は{厳|きび}しいです。|Cạnh tranh giữa các công ty rất khốc liệt.|d
-4|興味|きょうみ|abst|n|hứng thú; quan tâm|{日本|にほん}の{歴史|れきし}に{興味|きょうみ}があります。|Tôi quan tâm đến lịch sử Nhật Bản.|d
-4|近所|きんじょ|place|n|hàng xóm; khu vực lân cận|{近所|きんじょ}に{公園|こうえん}があります。|Gần nhà có công viên.|d
-4|具合|ぐあい|body|n|tình trạng; sức khỏe|{体|からだ}の{具合|ぐあい}が{悪|わる}いです。|Tôi không khỏe.|d
-4|空気|くうき|nature|n|không khí|{山|やま}の{空気|くうき}はきれいです。|Không khí trên núi trong lành.|d
-4|空港|くうこう|trans|n|sân bay|{空港|くうこう}まで{電車|でんしゃ}で{行|い}きます。|Tôi đến sân bay bằng tàu điện.|d
-4|草|くさ|nature|n|cỏ|{庭|にわ}の{草|くさ}を{取|と}ります。|Tôi nhổ cỏ trong vườn.|d
-4|くださる|くださる|keigo|v-irr|cho (kính ngữ)|{先生|せんせい}が{本|ほん}をくださいました。|Thầy đã cho tôi cuốn sách.|d|alt=下さる;trans=t
-4|首|くび|body|n|cổ|{首|くび}が{痛|いた}いです。|Tôi đau cổ.|d
-4|雲|くも|nature|n|mây|{空|そら}に{白|しろ}い{雲|くも}が{見|み}えます。|Tôi thấy mây trắng trên trời.|d
-4|比べる|くらべる|vdo|v1|so sánh|{二|ふた}つを{比|くら}べます。|Tôi so sánh hai cái.|d|trans=t
-4|くれる|くれる|vdo|v1|cho (tôi)|{友達|ともだち}が{本|ほん}をくれました。|Bạn đã cho tôi cuốn sách.|d|alt=呉れる;usually_kana=1;trans=t
-4|暮れる|くれる|vstate|v1|tối đi; hết (năm)|{日|ひ}が{暮|く}れました。|Trời đã tối.|d|trans=i
-4|君|くん|conj|suf|... (hậu tố gọi bạn nam, người ít tuổi hơn)|{田中|たなか}{君|くん}、{来|き}てください。|Cậu Tanaka, lại đây nhé.|d
-4|毛|け|body|n|lông; tóc; sợi lông|{犬|いぬ}の{毛|け}が{長|なが}いです。|Con chó có lông dài.|d
-4|計画|けいかく|abst|n,vs|kế hoạch|{旅行|りょこう}の{計画|けいかく}を{立|た}てます。|Tôi lập kế hoạch du lịch.|d
-4|経験|けいけん|abst|n,vs|kinh nghiệm|{仕事|しごと}の{経験|けいけん}があります。|Tôi có kinh nghiệm làm việc.|d
-4|経済|けいざい|work|n|kinh tế|{経済|けいざい}を{勉強|べんきょう}しています。|Tôi đang học kinh tế.|d
-4|警察|けいさつ|work|n|cảnh sát|{警察|けいさつ}に{電話|でんわ}します。|Tôi gọi điện cho cảnh sát.|d
-4|ケーキ|ケーキ|food|n|bánh ngọt|ケーキを{作|つく}ります。|Tôi làm bánh ngọt.|d|origin=en: cake
-4|けが|けが|body|n,vs|vết thương; bị thương|{足|あし}にけがをしました。|Tôi bị thương ở chân.|d|alt=怪我
-4|景色|けしき|nature|n|phong cảnh|ここの{景色|けしき}はきれいです。|Phong cảnh ở đây đẹp.|d
-4|消しゴム|けしごむ|school|n|cục tẩy|{消|け}しゴムを{貸|か}してください。|Cho tôi mượn cục tẩy.|d
-4|下宿|げしゅく|home|n,vs|ở trọ; nhà trọ|{学生|がくせい}は{下宿|げしゅく}に{住|す}んでいます。|Sinh viên đang ở nhà trọ.|d
-4|決して|けっして|adv|adv|tuyệt đối không; không bao giờ|{決|けっ}して{忘|わす}れません。|Tôi sẽ không bao giờ quên.|d
-4|けれど|けれど|conj|conj|nhưng; tuy nhiên|{安|やす}いけれど、よくないです。|Rẻ nhưng không tốt.|d
-4|けれども|けれども|conj|conj|nhưng; tuy nhiên (trang trọng hơn)|{高|たか}いけれども、{買|か}います。|Đắt nhưng tôi vẫn mua.|d
-4|原因|げんいん|abst|n|nguyên nhân|{事故|じこ}の{原因|げんいん}を{調|しら}べます。|Tôi điều tra nguyên nhân tai nạn.|d
-4|けんか|けんか|vmind|n,vs|cãi nhau; đánh nhau|{友達|ともだち}とけんかをしました。|Tôi đã cãi nhau với bạn.|d|alt=喧嘩
-4|研究|けんきゅう|school|n,vs|nghiên cứu|{大学|だいがく}で{研究|けんきゅう}しています。|Tôi đang nghiên cứu ở đại học.|d
-4|研究室|けんきゅうしつ|place|n|phòng nghiên cứu|{先生|せんせい}は{研究室|けんきゅうしつ}にいます。|Thầy đang ở phòng nghiên cứu.|d
-4|見物|けんぶつ|leisure|n,vs|tham quan; ngắm|{京都|きょうと}を{見物|けんぶつ}します。|Tôi đi tham quan Kyoto.|d
-4|子|こ|fam|n|đứa trẻ; con|あの{子|こ}は{誰|だれ}ですか。|Đứa bé kia là ai?|d
-4|こう|こう|adv|adv|như thế này; thế này|こうして{書|か}いてください。|Xin hãy viết như thế này.|d
-4|郊外|こうがい|place|n|ngoại ô|{郊外|こうがい}に{住|す}んでいます。|Tôi sống ở ngoại ô.|d
-4|講義|こうぎ|school|n,vs|bài giảng (đại học)|{午後|ごご}、{講義|こうぎ}があります。|Buổi chiều có bài giảng.|d
-4|工業|こうぎょう|work|n|công nghiệp|{工業|こうぎょう}が{盛|さか}んな{町|まち}です。|Đây là thành phố công nghiệp phát triển.|d
-4|高校|こうこう|school|n|trường cấp ba|{妹|いもうと}は{高校|こうこう}に{通|かよ}っています。|Em gái tôi học cấp ba.|d
-4|高校生|こうこうせい|fam|n|học sinh cấp ba|{兄|あに}は{高校生|こうこうせい}です。|Anh tôi là học sinh cấp ba.|d
-4|工場|こうじょう|place|n|nhà máy|{父|ちち}は{工場|こうじょう}で{働|はたら}いています。|Bố tôi làm việc ở nhà máy.|d
-4|校長|こうちょう|work|n|hiệu trưởng|{校長|こうちょう}の{話|はなし}を{聞|き}きます。|Tôi nghe hiệu trưởng nói.|d
-4|交通|こうつう|trans|n|giao thông|{交通|こうつう}が{便利|べんり}です。|Giao thông thuận tiện.|d
-4|講堂|こうどう|place|n|giảng đường; hội trường|{講堂|こうどう}で{話|はなし}を{聞|き}きます。|Chúng tôi nghe bài nói ở hội trường.|d
-4|高等学校|こうとうがっこう|school|n|trường trung học phổ thông|{高等学校|こうとうがっこう}を{卒業|そつぎょう}しました。|Tôi đã tốt nghiệp trung học phổ thông.|d
-4|公務員|こうむいん|work|n|công chức|{姉|あね}は{公務員|こうむいん}です。|Chị tôi là công chức.|d
-4|国際|こくさい|abst|n|quốc tế|{国際|こくさい}{電話|でんわ}をかけます。|Tôi gọi điện quốc tế.|d
-4|心|こころ|abst|n|tim; lòng; tâm hồn|{心|こころ}が{痛|いた}みます。|Lòng tôi đau.|d
-4|御主人|ごしゅじん|fam|n|chồng (của người khác)|{御主人|ごしゅじん}はお{元気|げんき}ですか。|Chồng chị có khỏe không?|d
-4|故障|こしょう|vstate|n,vs|hỏng hóc; trục trặc|{車|くるま}が{故障|こしょう}しました。|Xe đã bị hỏng.|d
-4|ご存じ|ごぞんじ|keigo|n|biết (kính ngữ)|{先生|せんせい}はご{存|ぞん}じですか。|Thầy có biết không ạ?|d
-4|答|こたえ|school|n|đáp án; câu trả lời|{答|こた}えを{書|か}いてください。|Xin hãy viết đáp án.|d
-4|ごちそう|ごちそう|food|n,vs|bữa tiệc; món ngon; chiêu đãi|{今日|きょう}は{私|わたし}がごちそうします。|Hôm nay tôi mời.|d|alt=御馳走
-4|こと|こと|abst|n|việc; chuyện|{大切|たいせつ}なことを{言|い}います。|Tôi nói một việc quan trọng.|d|alt=事
-4|小鳥|ことり|nature|n|chim nhỏ|{小鳥|ことり}が{鳴|な}いています。|Chim nhỏ đang hót.|d
-4|このあいだ|このあいだ|time|n,adv|hôm nọ; dạo trước|このあいだ{友達|ともだち}に{会|あ}いました。|Hôm nọ tôi đã gặp bạn.|d|alt=この間
-4|このごろ|このごろ|time|n,adv|dạo này|このごろ{忙|いそが}しいです。|Dạo này tôi bận.|d|alt=この頃
-4|細かい|こまかい|adji|adj-i|nhỏ li ti; chi tiết; tỉ mỉ|{細|こま}かいお{金|かね}がありません。|Tôi không có tiền lẻ.|d
+4|海岸|かいがん|nature|n|bờ biển|{海岸|かいがん}を{散歩|さんぽ}します。|Tôi đi dạo ở bờ biển.|r
+4|会議|かいぎ|work|n,vs|cuộc họp|{午後|ごご}、{会議|かいぎ}があります。|Buổi chiều có cuộc họp.|r
+4|会議室|かいぎしつ|place|n|phòng họp|{会議室|かいぎしつ}は{三階|さんがい}です。|Phòng họp ở tầng ba.|r
+4|会場|かいじょう|place|n|hội trường; địa điểm tổ chức|{会場|かいじょう}は{駅|えき}の{近|ちか}くです。|Hội trường ở gần nhà ga.|r
+4|会話|かいわ|school|n,vs|hội thoại|{英語|えいご}で{会話|かいわ}をします。|Tôi hội thoại bằng tiếng Anh.|r
+4|帰り|かえり|time|n|lúc về; đường về|{帰|かえ}りに{本屋|ほんや}に{寄|よ}ります。|Trên đường về tôi ghé hiệu sách.|r
+4|変える|かえる|vdo|v1|thay đổi; đổi|{予定|よてい}を{変|か}えます。|Tôi đổi kế hoạch.|r|trans=t;pair=変わる
+4|科学|かがく|school|n|khoa học|{科学|かがく}の{本|ほん}を{読|よ}みます。|Tôi đọc sách khoa học.|r
+4|鏡|かがみ|home|n|cái gương|{鏡|かがみ}を{見|み}ます。|Tôi soi gương.|r
+4|掛ける|かける|vdo|v1|treo; đeo; gọi (điện); ngồi (ghế)|{壁|かべ}に{絵|え}を{掛|か}けます。|Tôi treo tranh lên tường.|r|trans=t
+4|飾る|かざる|vdo|v5|trang trí; bày biện|{部屋|へや}に{花|はな}を{飾|かざ}ります。|Tôi cắm hoa trang trí phòng.|r|trans=t
+4|火事|かじ|nature|n|hỏa hoạn|{昨日|きのう}、{近|ちか}くで{火事|かじ}がありました。|Hôm qua gần đây có hỏa hoạn.|r
+4|ガス|ガス|home|n|ga|ガスを{止|と}めます。|Tôi tắt ga.|r|origin=nl: gas
+4|ガソリン|ガソリン|trans|n|xăng|{車|くるま}にガソリンを{入|い}れます。|Tôi đổ xăng cho xe.|r|origin=en: gasoline
+4|ガソリンスタンド|ガソリンスタンド|place|n|trạm xăng|ガソリンスタンドは{駅|えき}の{近|ちか}くです。|Trạm xăng ở gần nhà ga.|r|origin=en: gasoline stand (wasei)
+4|固い|かたい|adji|adj-i|cứng; rắn; chặt|このパンは{固|かた}いです。|Cái bánh mì này cứng.|r|alt=堅い,硬い
+4|形|かたち|abst|n|hình dạng|{丸|まる}い{形|かたち}の{皿|さら}です。|Đó là cái đĩa hình tròn.|r
+4|片付ける|かたづける|vdo|v1|dọn dẹp; cất gọn|{部屋|へや}を{片付|かたづ}けます。|Tôi dọn dẹp phòng.|r|trans=t
+4|課長|かちょう|work|n|trưởng phòng; trưởng nhóm|{父|ちち}は{課長|かちょう}です。|Bố tôi là trưởng phòng.|r|hv=khóa trưởng
+4|勝つ|かつ|vstate|v5|thắng|{私|わたし}たちのチームが{勝|か}ちました。|Đội chúng tôi đã thắng.|r
+4|かっこう|かっこう|abst|n|dáng vẻ; kiểu dáng|そのかっこうは{寒|さむ}そうです。|Ăn mặc như thế trông có vẻ lạnh.|r|alt=格好
+4|家内|かない|fam|n|vợ (của mình)|{家内|かない}は{先生|せんせい}です。|Vợ tôi là giáo viên.|r
+4|悲しい|かなしい|adji|adj-i|buồn|{悲|かな}しい{映画|えいが}を{見|み}ました。|Tôi đã xem bộ phim buồn.|r
+4|必ず|かならず|adv|adv|nhất định; chắc chắn|{必|かなら}ず{行|い}きます。|Tôi nhất định sẽ đi.|r
+4|金持ち|かねもち|fam|n|người giàu|あの{人|ひと}は{金持|かねも}ちです。|Người kia là người giàu.|r
+4|彼女|かのじょ|fam|n|cô ấy; bạn gái|{彼女|かのじょ}は{先生|せんせい}です。|Cô ấy là giáo viên.|r
+4|壁|かべ|home|n|bức tường|{壁|かべ}に{地図|ちず}を{貼|は}ります。|Tôi dán bản đồ lên tường.|r
+4|かまう|かまう|vmind|v5|bận tâm; quan tâm|{私|わたし}にはかまわないでください。|Xin đừng bận tâm đến tôi.|r|alt=構う
+4|髪|かみ|body|n|tóc|{髪|かみ}を{切|き}りました。|Tôi đã cắt tóc.|r
+4|噛む|かむ|vdo|v5|nhai; cắn|よく{噛|か}んで{食|た}べます。|Tôi nhai kỹ khi ăn.|r|alt=咬む;trans=t
+4|通う|かよう|vmove|v5|đi lại (đều đặn); đi học|{毎日|まいにち}{学校|がっこう}に{通|かよ}います。|Mỗi ngày tôi đi học.|r
+4|ガラス|ガラス|home|n|kính; thủy tinh|{窓|まど}のガラスが{割|わ}れました。|Kính cửa sổ đã bị vỡ.|r|origin=nl: glas
+4|彼|かれ|fam|n|anh ấy; bạn trai|{彼|かれ}は{学生|がくせい}です。|Anh ấy là sinh viên.|r
+4|彼ら|かれら|fam|n|họ; bọn họ|{彼|かれ}らは{兄弟|きょうだい}です。|Họ là anh em.|r
+4|乾く|かわく|vstate|v5|khô|{洗濯物|せんたくもの}が{乾|かわ}きました。|Quần áo giặt đã khô.|r|trans=i
+4|代わり|かわり|abst|n|thay thế; đổi lại|{私|わたし}の{代|か}わりに{行|い}ってください。|Xin hãy đi thay tôi.|r
+4|変わる|かわる|vstate|v5|thay đổi; biến đổi|{天気|てんき}が{変|か}わりました。|Thời tiết đã thay đổi.|r|trans=i;pair=変える
+4|考える|かんがえる|vmind|v1|suy nghĩ; cân nhắc|もう{少|すこ}し{考|かんが}えさせてください。|Xin hãy để tôi suy nghĩ thêm.|r|trans=t
+4|関係|かんけい|abst|n,vs|quan hệ; liên quan|{私|わたし}には{関係|かんけい}がありません。|Việc đó không liên quan đến tôi.|r
+4|看護婦|かんごふ|work|n|y tá (cách gọi cũ)|{姉|あね}は{看護婦|かんごふ}です。|Chị tôi là y tá.|r|trap=Ngày nay gọi là 看護師 (không phân biệt giới), 看護婦 là cách gọi cũ dành cho nữ.
+4|簡単|かんたん|adjn|adj-na|đơn giản; dễ|この{問題|もんだい}は{簡単|かんたん}です。|Câu hỏi này đơn giản.|r
+4|気|き|abst|n|tâm trí; khí; ý định|{気|き}をつけてください。|Xin hãy cẩn thận.|r
+4|機会|きかい|abst|n|cơ hội|いい{機会|きかい}です。|Đây là cơ hội tốt.|r
+4|危険|きけん|adjn|adj-na,n|nguy hiểm|ここは{危険|きけん}です。|Chỗ này nguy hiểm.|r
+4|聞こえる|きこえる|vstate|v1|nghe thấy được|{隣|となり}の{音|おと}が{聞|き}こえます。|Nghe thấy tiếng động bên cạnh.|r
+4|汽車|きしゃ|trans|n|tàu hỏa (chạy bằng hơi nước)|{汽車|きしゃ}で{旅行|りょこう}します。|Tôi đi du lịch bằng tàu hỏa.|r
+4|技術|ぎじゅつ|work|n|kỹ thuật|{日本|にほん}の{技術|ぎじゅつ}は{有名|ゆうめい}です。|Kỹ thuật của Nhật nổi tiếng.|r
+4|季節|きせつ|time|n|mùa (trong năm)|{春|はる}はいい{季節|きせつ}です。|Mùa xuân là mùa đẹp.|r
+4|規則|きそく|abst|n|quy tắc|{規則|きそく}を{守|まも}ります。|Tôi tuân thủ quy tắc.|r
+4|きっと|きっと|adv|adv|chắc chắn; nhất định|{明日|あした}はきっと{晴|は}れます。|Ngày mai chắc chắn trời sẽ nắng.|r
+4|絹|きぬ|cloth|n|lụa|{絹|きぬ}のシャツを{買|か}いました。|Tôi đã mua áo sơ mi lụa.|r
+4|厳しい|きびしい|adji|adj-i|nghiêm khắc; khắc nghiệt|{先生|せんせい}は{厳|きび}しいです。|Thầy rất nghiêm khắc.|r
+4|気分|きぶん|body|n|tâm trạng; cảm giác trong người|{気分|きぶん}が{悪|わる}いです。|Tôi thấy khó chịu trong người.|r
+4|決まる|きまる|vstate|v5|được quyết định|{日|ひ}が{決|き}まりました。|Ngày đã được quyết định.|r|trans=i;pair=決める
+4|君|きみ|pron|pron|cậu; em (thân mật)|{君|きみ}は{学生|がくせい}ですか。|Cậu là sinh viên à?|r
+4|決める|きめる|vdo|v1|quyết định|{日|ひ}を{決|き}めましょう。|Chúng ta hãy quyết định ngày nhé.|r|trans=t;pair=決まる
+4|気持ち|きもち|abst|n|cảm giác; tâm trạng|いい{気持|きも}ちです。|Cảm giác thật dễ chịu.|r
+4|着物|きもの|cloth|n|kimono|{着物|きもの}を{着|き}ます。|Tôi mặc kimono.|r
+4|客|きゃく|work|n|khách|{店|みせ}に{客|きゃく}が{多|おお}いです。|Cửa hàng có nhiều khách.|r
+4|急|きゅう|adjn|adj-na,n|đột ngột; gấp|{急|きゅう}な{用事|ようじ}ができました。|Tôi có việc đột xuất.|r
+4|急行|きゅうこう|trans|n|tàu nhanh|{急行|きゅうこう}に{乗|の}ります。|Tôi đi tàu nhanh.|r
+4|教育|きょういく|school|n|giáo dục|{教育|きょういく}は{大切|たいせつ}です。|Giáo dục rất quan trọng.|r
+4|教会|きょうかい|place|n|nhà thờ|{日曜日|にちようび}に{教会|きょうかい}へ{行|い}きます。|Chủ nhật tôi đi nhà thờ.|r
+4|競争|きょうそう|abst|n,vs|cạnh tranh; thi đua|{会社|かいしゃ}の{競争|きょうそう}は{厳|きび}しいです。|Cạnh tranh giữa các công ty rất khốc liệt.|r
+4|興味|きょうみ|abst|n|hứng thú; quan tâm|{日本|にほん}の{歴史|れきし}に{興味|きょうみ}があります。|Tôi quan tâm đến lịch sử Nhật Bản.|r
+4|近所|きんじょ|place|n|hàng xóm; khu vực lân cận|{近所|きんじょ}に{公園|こうえん}があります。|Gần nhà có công viên.|r
+4|具合|ぐあい|body|n|tình trạng; sức khỏe|{体|からだ}の{具合|ぐあい}が{悪|わる}いです。|Tôi không khỏe.|r
+4|空気|くうき|nature|n|không khí|{山|やま}の{空気|くうき}はきれいです。|Không khí trên núi trong lành.|r
+4|空港|くうこう|trans|n|sân bay|{空港|くうこう}まで{電車|でんしゃ}で{行|い}きます。|Tôi đến sân bay bằng tàu điện.|r
+4|草|くさ|nature|n|cỏ|{庭|にわ}の{草|くさ}を{取|と}ります。|Tôi nhổ cỏ trong vườn.|r
+4|くださる|くださる|keigo|v-irr|cho (kính ngữ)|{先生|せんせい}が{本|ほん}をくださいました。|Thầy đã cho tôi cuốn sách.|r|alt=下さる;trans=t
+4|首|くび|body|n|cổ|{首|くび}が{痛|いた}いです。|Tôi đau cổ.|r
+4|雲|くも|nature|n|mây|{空|そら}に{白|しろ}い{雲|くも}が{見|み}えます。|Tôi thấy mây trắng trên trời.|r
+4|比べる|くらべる|vdo|v1|so sánh|{二|ふた}つを{比|くら}べます。|Tôi so sánh hai cái.|r|trans=t
+4|くれる|くれる|vdo|v1|cho (tôi)|{友達|ともだち}が{本|ほん}をくれました。|Bạn đã cho tôi cuốn sách.|r|alt=呉れる;usually_kana=1;trans=t
+4|暮れる|くれる|vstate|v1|tối đi; hết (năm)|{日|ひ}が{暮|く}れました。|Trời đã tối.|r|trans=i
+4|君|くん|conj|suf|... (hậu tố gọi bạn nam, người ít tuổi hơn)|{田中|たなか}{君|くん}、{来|き}てください。|Cậu Tanaka, lại đây nhé.|r
+4|毛|け|body|n|lông; tóc; sợi lông|{犬|いぬ}の{毛|け}が{長|なが}いです。|Con chó có lông dài.|r
+4|計画|けいかく|abst|n,vs|kế hoạch|{旅行|りょこう}の{計画|けいかく}を{立|た}てます。|Tôi lập kế hoạch du lịch.|r|hv=kế hoạch
+4|経験|けいけん|abst|n,vs|kinh nghiệm|{仕事|しごと}の{経験|けいけん}があります。|Tôi có kinh nghiệm làm việc.|r
+4|経済|けいざい|work|n|kinh tế|{経済|けいざい}を{勉強|べんきょう}しています。|Tôi đang học kinh tế.|r
+4|警察|けいさつ|work|n|cảnh sát|{警察|けいさつ}に{電話|でんわ}します。|Tôi gọi điện cho cảnh sát.|r
+4|ケーキ|ケーキ|food|n|bánh ngọt|ケーキを{作|つく}ります。|Tôi làm bánh ngọt.|r|origin=en: cake
+4|けが|けが|body|n,vs|vết thương; bị thương|{足|あし}にけがをしました。|Tôi bị thương ở chân.|r|alt=怪我
+4|景色|けしき|nature|n|phong cảnh|ここの{景色|けしき}はきれいです。|Phong cảnh ở đây đẹp.|r
+4|消しゴム|けしごむ|school|n|cục tẩy|{消|け}しゴムを{貸|か}してください。|Cho tôi mượn cục tẩy.|r
+4|下宿|げしゅく|home|n,vs|ở trọ; nhà trọ|{学生|がくせい}は{下宿|げしゅく}に{住|す}んでいます。|Sinh viên đang ở nhà trọ.|r
+4|決して|けっして|adv|adv|tuyệt đối không; không bao giờ|{決|けっ}して{忘|わす}れません。|Tôi sẽ không bao giờ quên.|r
+4|けれど|けれど|conj|conj|nhưng; tuy nhiên|{安|やす}いけれど、よくないです。|Rẻ nhưng không tốt.|r
+4|けれども|けれども|conj|conj|nhưng; tuy nhiên (trang trọng hơn)|{高|たか}いけれども、{買|か}います。|Đắt nhưng tôi vẫn mua.|r
+4|原因|げんいん|abst|n|nguyên nhân|{事故|じこ}の{原因|げんいん}を{調|しら}べます。|Tôi điều tra nguyên nhân tai nạn.|r
+4|けんか|けんか|vmind|n,vs|cãi nhau; đánh nhau|{友達|ともだち}とけんかをしました。|Tôi đã cãi nhau với bạn.|r|alt=喧嘩
+4|研究|けんきゅう|school|n,vs|nghiên cứu|{大学|だいがく}で{研究|けんきゅう}しています。|Tôi đang nghiên cứu ở đại học.|r
+4|研究室|けんきゅうしつ|place|n|phòng nghiên cứu|{先生|せんせい}は{研究室|けんきゅうしつ}にいます。|Thầy đang ở phòng nghiên cứu.|r
+4|見物|けんぶつ|leisure|n,vs|tham quan; ngắm|{京都|きょうと}を{見物|けんぶつ}します。|Tôi đi tham quan Kyoto.|r
+4|子|こ|fam|n|đứa trẻ; con|あの{子|こ}は{誰|だれ}ですか。|Đứa bé kia là ai?|r
+4|こう|こう|adv|adv|như thế này; thế này|こうして{書|か}いてください。|Xin hãy viết như thế này.|r
+4|郊外|こうがい|place|n|ngoại ô|{郊外|こうがい}に{住|す}んでいます。|Tôi sống ở ngoại ô.|r
+4|講義|こうぎ|school|n,vs|bài giảng (đại học)|{午後|ごご}、{講義|こうぎ}があります。|Buổi chiều có bài giảng.|r
+4|工業|こうぎょう|work|n|công nghiệp|{工業|こうぎょう}が{盛|さか}んな{町|まち}です。|Đây là thành phố công nghiệp phát triển.|r
+4|高校|こうこう|school|n|trường cấp ba|{妹|いもうと}は{高校|こうこう}に{通|かよ}っています。|Em gái tôi học cấp ba.|r
+4|高校生|こうこうせい|fam|n|học sinh cấp ba|{兄|あに}は{高校生|こうこうせい}です。|Anh tôi là học sinh cấp ba.|r
+4|工場|こうじょう|place|n|nhà máy|{父|ちち}は{工場|こうじょう}で{働|はたら}いています。|Bố tôi làm việc ở nhà máy.|r|trap=Âm Hán Việt "công trường" nhưng 工場 là "nhà máy", không phải công trường xây dựng.
+4|校長|こうちょう|work|n|hiệu trưởng|{校長|こうちょう}の{話|はなし}を{聞|き}きます。|Tôi nghe hiệu trưởng nói.|r|hv=hiệu trưởng
+4|交通|こうつう|trans|n|giao thông|{交通|こうつう}が{便利|べんり}です。|Giao thông thuận tiện.|r
+4|講堂|こうどう|place|n|giảng đường; hội trường|{講堂|こうどう}で{話|はなし}を{聞|き}きます。|Chúng tôi nghe bài nói ở hội trường.|r
+4|高等学校|こうとうがっこう|school|n|trường trung học phổ thông|{高等学校|こうとうがっこう}を{卒業|そつぎょう}しました。|Tôi đã tốt nghiệp trung học phổ thông.|r
+4|公務員|こうむいん|work|n|công chức|{姉|あね}は{公務員|こうむいん}です。|Chị tôi là công chức.|r
+4|国際|こくさい|abst|n|quốc tế|{国際|こくさい}{電話|でんわ}をかけます。|Tôi gọi điện quốc tế.|r
+4|心|こころ|abst|n|tim; lòng; tâm hồn|{心|こころ}が{痛|いた}みます。|Lòng tôi đau.|r
+4|御主人|ごしゅじん|fam|n|chồng (của người khác)|{御主人|ごしゅじん}はお{元気|げんき}ですか。|Chồng chị có khỏe không?|r
+4|故障|こしょう|vstate|n,vs|hỏng hóc; trục trặc|{車|くるま}が{故障|こしょう}しました。|Xe đã bị hỏng.|r
+4|ご存じ|ごぞんじ|keigo|n|biết (kính ngữ)|{先生|せんせい}はご{存|ぞん}じですか。|Thầy có biết không ạ?|r
+4|答え|こたえ|school|n|đáp án; câu trả lời|{答|こた}えを{書|か}いてください。|Xin hãy viết đáp án.|r
+4|ごちそう|ごちそう|food|n,vs|bữa tiệc; món ngon; chiêu đãi|{今日|きょう}は{私|わたし}がごちそうします。|Hôm nay tôi mời.|r|alt=御馳走
+4|こと|こと|abst|n|việc; chuyện|{大切|たいせつ}なことを{言|い}います。|Tôi nói một việc quan trọng.|r|alt=事
+4|小鳥|ことり|nature|n|chim nhỏ|{小鳥|ことり}が{鳴|な}いています。|Chim nhỏ đang hót.|r
+4|このあいだ|このあいだ|time|n,adv|hôm nọ; dạo trước|このあいだ{友達|ともだち}に{会|あ}いました。|Hôm nọ tôi đã gặp bạn.|r|alt=この間
+4|このごろ|このごろ|time|n,adv|dạo này|このごろ{忙|いそが}しいです。|Dạo này tôi bận.|r|alt=この頃
+4|細かい|こまかい|adji|adj-i|nhỏ li ti; chi tiết; tỉ mỉ|{細|こま}かいお{金|かね}がありません。|Tôi không có tiền lẻ.|r

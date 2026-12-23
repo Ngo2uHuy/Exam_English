@@ -1002,6 +1002,12 @@ fn question_view(lib: &Library, q: &Question, w: &CourseWord, l: &Learner) -> Va
         _ => (w.meaning_vi.clone(), None),
     };
     let mut v = json!({"word_id":w.id,"kind":q.kind,"lang":lib.course_word_lang(w),"options":q.options,"prompt":prompt,"hint":hint,"audio_text":if q.kind=="listen"{Some(&w.term)}else{None}});
+    // Kana of a Japanese word so TTS cannot pick a homophone or the wrong kanji reading.
+    if q.kind == "listen"
+        && let Some(j) = w.ja.as_ref().filter(|j| !j.kana.is_empty())
+    {
+        v["audio_reading"] = json!(j.kana);
+    }
     display_flags(&mut v, w, l, q.level.max(1));
     v
 }

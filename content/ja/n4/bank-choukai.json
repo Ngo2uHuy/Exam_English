@@ -952,8 +952,8 @@
           "speaker": "男",
           "voice": "ja-JP",
           "gender": "male",
-          "text": "旅行は何日にしましょうか。",
-          "furigana": "{旅行|りょこう}は{何日|なんにち}にしましょうか。"
+          "text": "旅行は何日間にしましょうか。",
+          "furigana": "{旅行|りょこう}は{何日間|なんにちかん}にしましょうか。"
         },
         {
           "speaker": "女",
@@ -1128,7 +1128,7 @@
       "status": "draft",
       "title": "発話表現 2 – N4 Kho luyện",
       "options_audio_only": true,
-      "image_description": "Toa tàu đông; cụ ông đứng cạnh ghế trống duy nhất đang có người ngồi.",
+      "image_description": "Toa tàu đông; một cụ ông đứng trước mặt người đang ngồi trên ghế.",
       "audio_script": [
         {
           "speaker": "ナレーター",

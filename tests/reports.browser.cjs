@@ -98,3 +98,23 @@ test('no data shows a helpful empty state', async () => {
     await page.getByRole('button',{name:'Làm chẩn đoán đầu vào'}).click(); await page.waitForURL(/#\/tests/);
   } finally { await context.close(); }
 });
+
+test('recent practice rows show N/M đúng and link to the review page', async () => {
+  const {context,page} = await open(a), errors = []; page.on('pageerror',e => errors.push(e.message));
+  try {
+    await page.goto(server.base + '/#/reports');
+    const heading = page.getByRole('heading',{name:'Bài luyện gần đây'}); await heading.waitFor();
+    const links = page.locator('a.rp-review-link'); assert.ok(await links.count() >= 3);
+    for (const text of await links.allTextContents()) assert.match(text,/^\d+\/\d+ đúng · Xem lại$/);
+    const hrefs = await links.evaluateAll(list => list.map(n => n.getAttribute('href')));
+    assert.ok(hrefs.every(h => /^#\/(practice|tests)\/\d+$/.test(h)),hrefs.join());
+    const practice = hrefs.find(h => h.startsWith('#/practice/')); assert.ok(practice,'a practice row');
+    await page.locator(`a.rp-review-link[href="${practice}"]`).click();
+    await page.waitForFunction(h => location.hash === h,practice);
+    await page.locator('main h1').waitFor();
+    assert.equal(await page.getByRole('heading',{name:'Thống kê & báo cáo',level:1}).count(),0,'left the reports page');
+    const mixed = hrefs.find(h => h.startsWith('#/tests/')); assert.ok(mixed,'a mixed row links to tests');
+    // The mixed rows are inserted straight into the DB without items, so only their link target is asserted here.
+    assert.deepEqual(errors,[]);
+  } finally { await context.close(); }
+});

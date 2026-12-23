@@ -152,3 +152,32 @@ test('per-card reading aids: show_pinyin=false hides pinyin in the preview', asy
     assert.equal(await card.locator('rt').first().isVisible().catch(() => false),false);
   } finally { await s.close(); }
 });
+
+test('English course quiz: an answer flagged leech shows the "Thẻ này hay quên" toast', async () => {
+  const s = await open(en), p = s.page;
+  try {
+    await p.route('**/api/course-sessions/*/answer',async route => {
+      const response = await route.fetch(), body = await response.json();
+      await route.fulfill({response,json:{...body,leech:true}});
+    });
+    await p.goto(server.base);
+    await p.waitForFunction(() => typeof runAction === 'function' && document.querySelector('#view h1,#view h2'));
+    await p.evaluate(() => runAction({page:'courses',params:{mode:'learn',course_id:'mochi-course-1'}}));
+    await toQuiz(p);
+    const answer = p.locator('[data-kb-choices] button,[data-kb-choices] input').first(); await answer.waitFor();
+    if (await answer.evaluate(n => n.tagName === 'INPUT')) { await answer.fill('x'); await p.keyboard.press('Enter'); } else await answer.click();
+    await p.locator('#notice').filter({hasText:'Thẻ này hay quên'}).waitFor({state:'visible'});
+    assert.match(await p.locator('#notice').innerText(),/Thẻ này hay quên — đã chuyển sang danh sách cần học lại/);
+  } finally { await s.close(); }
+});
+
+test('English quota card names the recommended courses by title, not id', async () => {
+  const detail = (await en.request('/roadmap')).vocab_quota?.courses_detail;
+  assert.ok(detail?.length,'courses_detail present');
+  const s = await open(en), p = s.page;
+  try {
+    await p.goto(`${server.base}/#/roadmap`); const quota = p.locator('.rm-quota'); await quota.waitFor();
+    const text = await quota.locator('small').filter({hasText:'Khóa khuyến nghị'}).innerText();
+    for (const c of detail) { assert.ok(c.title && c.title !== c.id); assert.ok(text.includes(c.title),`title ${c.title}`); assert.ok(!text.includes(c.id) || c.title.includes(c.id),'no raw id'); }
+  } finally { await s.close(); }
+});

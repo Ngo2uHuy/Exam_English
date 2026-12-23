@@ -351,7 +351,7 @@ async fn dictation(
     let result = if item.exam.lang() == "zh" {
         zh_dictation(&s.library, line, &i.text)
     } else if item.exam == Exam::Jlpt {
-        crate::ja::dictation::grade(&line.text, line.furigana.as_deref(), &i.text)
+        crate::ja::dictation::grade(&line.text, line.furigana.as_deref(), &i.text, &s.library)
     } else {
         word_diff(&line.text, &i.text)
     };
@@ -602,8 +602,10 @@ async fn dashboard(
         })
         .count();
     let [exam, foundation] = crate::api::exam_codes(&c, u)?;
+    // +exam keeps SQLite probing idx_answers_user(user_id,item_id) per mistake instead of reading
+    // every answer of the exam (tests/perf.bench.cjs, long history).
     let errors: i64 = c.query_row(
-        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?3,?4))",
+        "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?3,?4))",
         params![u, db::today(), exam, foundation],
         |r| r.get(0),
     )?;
@@ -624,7 +626,7 @@ async fn dashboard(
             p["speaking"].as_f64()?,
         ]))
     });
-    let mut st = c.prepare("SELECT json_extract(j.value,'$.category'),COUNT(*) FROM dictation_logs d,json_each(d.result_json,'$.diff') j WHERE d.user_id=?1 AND d.lang=?2 AND json_extract(j.value,'$.category')<>'correct' GROUP BY json_extract(j.value,'$.category') ORDER BY COUNT(*) DESC")?;
+    let mut st = c.prepare("SELECT json_extract(j.value,'$.category'),COUNT(*) FROM dictation_logs d,json_each(d.result_json,'$.diff') j WHERE d.user_id=?1 AND d.lang=?2 AND json_extract(j.value,'$.category') NOT IN ('correct','ok') GROUP BY json_extract(j.value,'$.category') ORDER BY COUNT(*) DESC")?;
     let lang = current_exam.map_or("en", Exam::lang);
     let dictation_errors = st
         .query_map(params![u, lang], |r| {

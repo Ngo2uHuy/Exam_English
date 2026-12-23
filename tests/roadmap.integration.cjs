@@ -115,3 +115,18 @@ test('writing/speaking sessions open one concrete task; TOEIC S&W is opt-in',asy
   const again=production(await cal(a)).find(s=>s.id===first.id);
   assert.notEqual(again.action.params.task_id,id,'done task is not offered again first');
 });
+
+test('English roadmaps list recommended courses with titles in vocab_quota.courses_detail',async()=>{
+  const {courses}=require('../content/englishmomo/courses.json');
+  const title=id=>courses.find(c=>c.id===id).title;
+  const toeic=(await a.request('/roadmap')).vocab_quota;
+  assert.deepEqual(toeic.courses_detail,toeic.courses.map(id=>({id,title:title(id)})));
+  assert.ok(toeic.courses_detail.length>=1&&toeic.courses_detail.every(c=>c.id&&c.title));
+  const ielts=client(server.base);
+  await ielts.request('/auth/register','POST',{username:'roadmap_ielts',password:'test-password-123',display_name:'roadmap_ielts'},201);
+  await ielts.request('/profile','PUT',{exam:'ielts',target:7,daily_minutes:45});
+  await ielts.request('/roadmap','POST',{weeks:8,availability:everyDay});
+  const q=(await ielts.request('/roadmap')).vocab_quota;
+  assert.deepEqual(q.courses,['mochi-course-6','mochi-course-12','mochi-course-13']);
+  assert.deepEqual(q.courses_detail,q.courses.map(id=>({id,title:title(id)})));
+});

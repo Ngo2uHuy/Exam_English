@@ -12,7 +12,7 @@
     {
       "id": "ja-n5-desu-neg",
       "name_vi": "〜は〜じゃありません",
-      "rule_vi": "Cấu trúc: N₁ は N₂ じゃありません (では ありません)\nÝ nghĩa: N₁ không phải là N₂.\nCách dùng: じゃありません dùng nói thường ngày; ではありません trang trọng hơn. Có thể thêm ありません → ない (thể thường) ở N4.\nLỗi hay gặp của người Việt: Dùng ません sau danh từ (×がくせいません). Quên trợ từ は.\nVí dụ:\n1. {私|わたし}は{先生|せんせい}じゃありません。 — Tôi không phải là giáo viên.\n2. これは{水|みず}ではありません。 — Đây không phải là nước.",
+      "rule_vi": "Cấu trúc: N₁ は N₂ じゃありません (では ありません)\nÝ nghĩa: N₁ không phải là N₂.\nCách dùng: じゃありません dùng nói thường ngày; ではありません trang trọng hơn. Thể thường (văn nói thân mật): じゃない.\nLỗi hay gặp của người Việt: Dùng ません sau danh từ (×がくせいません). Quên trợ từ は.\nVí dụ:\n1. {私|わたし}は{先生|せんせい}じゃありません。 — Tôi không phải là giáo viên.\n2. これは{水|みず}ではありません。 — Đây không phải là nước.",
       "level": 1,
       "order": 2,
       "lang": "ja",
@@ -21,7 +21,7 @@
     {
       "id": "ja-n5-desu-past",
       "name_vi": "〜でした・〜じゃありませんでした",
-      "rule_vi": "Cấu trúc: N でした / N じゃありませんでした\nÝ nghĩa: Quá khứ của \"N là…\": đã là / đã không phải là.\nCách dùng: でした = quá khứ khẳng định, じゃありませんでした = quá khứ phủ định. Hay đi với きのう, せんしゅう, 〜ねんまえ.\nLỗi hay gặp của người Việt: Nhầm でした với ました (ました chỉ dùng cho động từ).\nVí dụ:\n1. {昨日|きのう}は{雨|あめ}でした。 — Hôm qua trời mưa.\n2. {先週|せんしゅう}は{休|やす}みじゃありませんでした。 — Tuần trước tôi không được nghỉ.",
+      "rule_vi": "Cấu trúc: N でした / N じゃありませんでした\nÝ nghĩa: Quá khứ của \"N là…\": đã là / đã không phải là.\nCách dùng: でした = quá khứ khẳng định, じゃありませんでした = quá khứ phủ định. Hay đi với きのう, せんしゅう, 〜ねんまえ.\nLỗi hay gặp của người Việt: Nhầm でした với ました (ました chỉ dùng cho động từ).\nVí dụ:\n1. {昨日|きのう}は{雨|あめ}でした。 — Hôm qua trời mưa.\n2. {先週|せんしゅう}は{休|やす}みじゃありませんでした。 — Tuần trước không phải là kỳ nghỉ.",
       "level": 1,
       "order": 3,
       "lang": "ja",
@@ -75,7 +75,7 @@
     {
       "id": "ja-n5-koko",
       "name_vi": "ここ・そこ・あそこ・どこ",
-      "rule_vi": "Cấu trúc: ここ/そこ/あそこ + は/に + N\nÝ nghĩa: Chỗ này / chỗ đó / chỗ kia / ở đâu.\nCách dùng: Chỉ nơi chốn. こちら/そちら/あちら/どちら là bản lịch sự (cũng chỉ hướng).\nLỗi hay gặp của người Việt: Dùng あれ cho nơi chốn (phải あそこ). Quên は khi giới thiệu địa điểm.\nVí dụ:\n1. ここは{教室|きょうしつ}です。 — Đây là lớp học.\n2. トイレはあそこです。 — Nhà vệ sinh ở đằng kia.",
+      "rule_vi": "Cấu trúc: ここ/そこ/あそこ は N です / N は ここ/そこ/あそこ です\nÝ nghĩa: Chỗ này / chỗ đó / chỗ kia / ở đâu.\nCách dùng: Chỉ nơi chốn. こちら/そちら/あちら/どちら là bản lịch sự (cũng chỉ hướng).\nLỗi hay gặp của người Việt: Dùng あれ cho nơi chốn (phải あそこ). Quên は khi giới thiệu địa điểm.\nVí dụ:\n1. ここは{教室|きょうしつ}です。 — Đây là lớp học.\n2. トイレはあそこです。 — Nhà vệ sinh ở đằng kia.",
       "level": 1,
       "order": 9,
       "lang": "ja",
@@ -84,7 +84,7 @@
     {
       "id": "ja-n5-masu",
       "name_vi": "〜ます・〜ません",
-      "rule_vi": "Cấu trúc: V-ます / V-ません\nÝ nghĩa: Hành động ở hiện tại thường xuyên hoặc tương lai (ます); phủ định (ません).\nCách dùng: Không phân biệt hiện tại và tương lai, dựa vào từ chỉ thời gian (あした, まいにち). ません là phủ định.\nLỗi hay gặp của người Việt: Chia thể ます cho cả động từ た-adj. Dùng ない với người không thân mà vẫn giữ ます.\nVí dụ:\n1. {毎日|まいにち}{日本語|にほんご}を{勉強|べんきょう}します。 — Mỗi ngày tôi học tiếng Nhật.\n2. {明日|あした}{学校|がっこう}へ{行|い}きません。 — Ngày mai tôi không đi học.",
+      "rule_vi": "Cấu trúc: V-ます / V-ません\nÝ nghĩa: Hành động ở hiện tại thường xuyên hoặc tương lai (ます); phủ định (ません).\nCách dùng: Không phân biệt hiện tại và tương lai, dựa vào từ chỉ thời gian (あした, まいにち). ません là phủ định.\nLỗi hay gặp của người Việt: Gắn ます sau danh từ/tính từ (×がくせいます, ×おいしいます). Nói thể từ điển (たべる) với người không thân, trong khi cần thể lịch sự ます.\nVí dụ:\n1. {毎日|まいにち}{日本語|にほんご}を{勉強|べんきょう}します。 — Mỗi ngày tôi học tiếng Nhật.\n2. {明日|あした}{学校|がっこう}へ{行|い}きません。 — Ngày mai tôi không đi học.",
       "level": 1,
       "order": 10,
       "lang": "ja",
@@ -183,7 +183,7 @@
     {
       "id": "ja-n5-i-adj",
       "name_vi": "い形容詞 (〜いです)",
-      "rule_vi": "Cấu trúc: N は A(い) です\nÝ nghĩa: Tính từ đuôi い: dùng trực tiếp làm vị ngữ hoặc bổ nghĩa danh từ.\nCách dùng: Kết thúc bằng い (たかい, おいしい, おおきい). Lịch sự thêm です. Không dùng です thay cho い.\nLỗi hay gặp của người Việt: Bỏ い rồi thêm です (×たかです). Cho thêm です sau ない-adj nhầm.\nVí dụ:\n1. このラーメンはおいしいです。 — Món ramen này ngon.\n2. {日本|にほん}の{夏|なつ}は{暑|あつ}いです。 — Mùa hè Nhật Bản nóng.",
+      "rule_vi": "Cấu trúc: N は A(い) です\nÝ nghĩa: Tính từ đuôi い: dùng trực tiếp làm vị ngữ hoặc bổ nghĩa danh từ.\nCách dùng: Kết thúc bằng い (たかい, おいしい, おおきい). Lịch sự thêm です. Không dùng です thay cho い.\nLỗi hay gặp của người Việt: Bỏ い rồi thêm です (×たかです). Thêm な trước danh từ (×たかいな くるま).\nVí dụ:\n1. このラーメンはおいしいです。 — Món ramen này ngon.\n2. {日本|にほん}の{夏|なつ}は{暑|あつ}いです。 — Mùa hè Nhật Bản nóng.",
       "level": 1,
       "order": 21,
       "lang": "ja",
@@ -237,7 +237,7 @@
     {
       "id": "ja-n5-te-kudasai",
       "name_vi": "〜てください (nhờ vả・yêu cầu)",
-      "rule_vi": "Cấu trúc: V-て + ください\nÝ nghĩa: Xin hãy… (nhờ, yêu cầu lịch sự).\nCách dùng: Chia động từ sang thể て: Nhóm I biến đổi theo đuôi (かく→かいて, のむ→のんで, かう→かって, はなす→はなして); nhóm II bỏ る + て (たべて); nhóm III: して, きて.\nLỗi hay gặp của người Việt: Quên chia て (×たべる ください). Dùng với người trên mà không thêm cách nói mềm (ví dụ ちょっと…).\nVí dụ:\n1. ここに{名前|なまえ}を{書|か}いてください。 — Xin hãy viết tên ở đây.\n2. もう{少|すこ}しゆっくり{話|はな}してください。 — Xin hãy nói chậm hơn một chút.",
+      "rule_vi": "Cấu trúc: V-て + ください\nÝ nghĩa: Xin hãy… (nhờ, yêu cầu lịch sự).\nCách dùng: Chia động từ sang thể て: Nhóm I biến đổi theo đuôi (かく→かいて, のむ→のんで, かう→かって, はなす→はなして; ngoại lệ いく→いって); nhóm II bỏ る + て (たべて); nhóm III: して, きて.\nLỗi hay gặp của người Việt: Quên chia て (×たべる ください). Dùng てください để nhờ người trên (nghe như yêu cầu; nên dùng てくださいませんか, N4).\nVí dụ:\n1. ここに{名前|なまえ}を{書|か}いてください。 — Xin hãy viết tên ở đây.\n2. もう{少|すこ}しゆっくり{話|はな}してください。 — Xin hãy nói chậm hơn một chút.",
       "level": 1,
       "order": 27,
       "lang": "ja",
@@ -255,7 +255,7 @@
     {
       "id": "ja-n5-te-imasu",
       "name_vi": "〜ています (đang làm・trạng thái)",
-      "rule_vi": "Cấu trúc: V-て + います\nÝ nghĩa: Đang làm gì; hoặc trạng thái kết quả (sống ở, kết hôn, mặc…).\nCách dùng: Hành động kéo dài/đang diễn ra: たべています. Trạng thái: すんでいます, けっこんしています, しっています. Phủ định: ていません.\nLỗi hay gặp của người Việt: Dùng ます khi nói \"đang làm\" (×いま たべます). Biết ý nghĩa しっています nhưng nói しります là sai.\nVí dụ:\n1. {今|いま}ご{飯|はん}を{食|た}べています。 — Bây giờ tôi đang ăn cơm.\n2. {私|わたし}は{東京|とうきょう}に{住|す}んでいます。 — Tôi đang sống ở Tokyo.",
+      "rule_vi": "Cấu trúc: V-て + います\nÝ nghĩa: Đang làm gì; hoặc trạng thái kết quả (sống ở, kết hôn, mặc…).\nCách dùng: Hành động kéo dài/đang diễn ra: たべています. Trạng thái: すんでいます, けっこんしています, しっています. Phủ định: ていません.\nLỗi hay gặp của người Việt: Dùng ます khi nói \"đang làm\" (×いま たべます). Nói しります thay cho しっています (biết); phủ định lại là しりません, không phải しっていません.\nVí dụ:\n1. {今|いま}ご{飯|はん}を{食|た}べています。 — Bây giờ tôi đang ăn cơm.\n2. {私|わたし}は{東京|とうきょう}に{住|す}んでいます。 — Tôi đang sống ở Tokyo.",
       "level": 1,
       "order": 29,
       "lang": "ja",
@@ -300,7 +300,7 @@
     {
       "id": "ja-n5-te-wa-ikemasen",
       "name_vi": "〜てはいけません (cấm)",
-      "rule_vi": "Cấu trúc: V-て + は いけません\nÝ nghĩa: Không được làm…\nCách dùng: Dùng để cấm hoặc nhắc nội quy. Nói thân mật: ちゃだめ. Với người trên nên dùng cách nói mềm hơn.\nLỗi hay gặp của người Việt: Dùng ない + でください thay cho cấm; hoặc quên は (×てもいけません).\nVí dụ:\n1. ここでタバコを{吸|す}ってはいけません。 — Không được hút thuốc ở đây.\n2. {教室|きょうしつ}で{食|た}べてはいけません。 — Không được ăn trong lớp.",
+      "rule_vi": "Cấu trúc: V-て + は いけません\nÝ nghĩa: Không được làm…\nCách dùng: Dùng để cấm hoặc nhắc nội quy. Nói thân mật: ちゃだめ. Với người trên nên dùng cách nói mềm hơn.\nLỗi hay gặp của người Việt: Quên は hoặc thay bằng も (×たべてもいけません). Nói てはいけません thẳng với người trên (nghe gay gắt; nên dùng ないでください).\nVí dụ:\n1. ここでタバコを{吸|す}ってはいけません。 — Không được hút thuốc ở đây.\n2. {教室|きょうしつ}で{食|た}べてはいけません。 — Không được ăn trong lớp.",
       "level": 1,
       "order": 34,
       "lang": "ja",
@@ -318,7 +318,7 @@
     {
       "id": "ja-n5-josuushi",
       "name_vi": "数量・助数詞",
-      "rule_vi": "Cấu trúc: N を + số + 助数詞 + V\nÝ nghĩa: Chỉ số lượng: 〜つ, 〜人, 〜枚, 〜本, 〜個, 〜冊, 〜台, 〜杯…\nCách dùng: Số lượng đứng ngay sau trợ từ, trước động từ: みかんを 三つ たべます. Cách đọc đặc biệt: 一人 (ひとり), 二人 (ふたり), 一本 (いっぽん), 三本 (さんぼん). Hỏi: いくつ, なんにん, なんまい…\nLỗi hay gặp của người Việt: Đặt số lượng trước danh từ như tiếng Việt (×みっつの みかんを). Đọc sai âm biến đổi (いちほん, ×さんほん).\nVí dụ:\n1. {本|ほん}を{三冊|さんさつ}{買|か}いました。 — Tôi đã mua ba cuốn sách.\n2. {教室|きょうしつ}に{学生|がくせい}が{五人|ごにん}います。 — Trong lớp có năm sinh viên.",
+      "rule_vi": "Cấu trúc: N を + số + 助数詞 + V\nÝ nghĩa: Chỉ số lượng: 〜つ, 〜人, 〜枚, 〜本, 〜個, 〜冊, 〜台, 〜杯…\nCách dùng: Số lượng đứng ngay sau trợ từ, trước động từ: みかんを 三つ たべます. Cách đọc đặc biệt: 一人 (ひとり), 二人 (ふたり), 一本 (いっぽん), 三本 (さんぼん). Hỏi: いくつ, なんにん, なんまい…\nLỗi hay gặp của người Việt: Đặt số lượng trước danh từ như tiếng Việt (×みっつの みかんを). Đọc sai âm biến đổi (×いちほん, ×さんほん).\nVí dụ:\n1. {本|ほん}を{三冊|さんさつ}{買|か}いました。 — Tôi đã mua ba cuốn sách.\n2. {教室|きょうしつ}に{学生|がくせい}が{五人|ごにん}います。 — Trong lớp có năm sinh viên.",
       "level": 1,
       "order": 36,
       "lang": "ja",
@@ -372,7 +372,7 @@
     {
       "id": "ja-n5-gimonshi",
       "name_vi": "疑問詞 (何・誰・いつ・どこ・どう・いくら)",
-      "rule_vi": "Cấu trúc: 何/誰/いつ/どこ/どう/どれ/いくら/どのくらい + ですか\nÝ nghĩa: Các từ để hỏi.\nCách dùng: Từ để hỏi đứng ở vị trí câu trả lời, không đảo lên đầu. Thêm か cuối câu; không thêm か giữa câu. なん/なに tùy tiếp theo: なんですか, なにを.\nLỗi hay gặp của người Việt: Đặt từ để hỏi lên đầu câu như tiếng Việt (×なにを あなたは たべますか). Dùng か sau từ để hỏi trong câu trả lời.\nVí dụ:\n1. {何|なに}を{食|た}べますか。 — Bạn ăn gì?\n2. これはいくらですか。 — Cái này bao nhiêu tiền?",
+      "rule_vi": "Cấu trúc: 何/誰/いつ/どこ/どう/どれ/いくら/どのくらい + ですか\nÝ nghĩa: Các từ để hỏi.\nCách dùng: Từ để hỏi đứng ở vị trí câu trả lời, không đảo lên đầu. Thêm か cuối câu; không thêm か giữa câu. なん/なに tùy tiếp theo: なんですか, なにを.\nLỗi hay gặp của người Việt: Đặt từ để hỏi sau động từ theo trật tự tiếng Việt \"ăn gì\" (×たべますか なにを); phải đặt trước động từ: なにを たべますか. Nhầm なにか (cái gì đó) với なに (cái gì).\nVí dụ:\n1. {何|なに}を{食|た}べますか。 — Bạn ăn gì?\n2. これはいくらですか。 — Cái này bao nhiêu tiền?",
       "level": 1,
       "order": 42,
       "lang": "ja",
@@ -381,7 +381,7 @@
     {
       "id": "ja-n5-yori",
       "name_vi": "〜より (so sánh hơn)",
-      "rule_vi": "Cấu trúc: N₁ は N₂ より A です\nÝ nghĩa: N₁ hơn N₂ (về tính chất A).\nCách dùng: より đứng sau vật được so sánh. Thêm ずっと để nhấn mạnh: ずっと たかい. Hỏi: AとBとどちらが…\nLỗi hay gặp của người Việt: Đặt より trước vật hơn. Dùng thêm \"hơn\" như tiếng Việt (×もっと〜より).\nVí dụ:\n1. {電車|でんしゃ}はバスより{速|はや}いです。 — Tàu điện nhanh hơn xe buýt.\n2. {今日|きょう}は{昨日|きのう}より{寒|さむ}いです。 — Hôm nay lạnh hơn hôm qua.",
+      "rule_vi": "Cấu trúc: N₁ は N₂ より A です\nÝ nghĩa: N₁ hơn N₂ (về tính chất A).\nCách dùng: より đứng sau vật được so sánh. Thêm ずっと để nhấn mạnh: ずっと たかい. Hỏi: AとBとどちらが…\nLỗi hay gặp của người Việt: Gắn より vào vật hơn (đảo vai hai vật). Dịch \"hơn\" bằng もっと mà bỏ より (×でんしゃは もっと はやい バス); もっと vẫn có thể đi kèm より.\nVí dụ:\n1. {電車|でんしゃ}はバスより{速|はや}いです。 — Tàu điện nhanh hơn xe buýt.\n2. {今日|きょう}は{昨日|きのう}より{寒|さむ}いです。 — Hôm nay lạnh hơn hôm qua.",
       "level": 1,
       "order": 43,
       "lang": "ja",
@@ -390,7 +390,7 @@
     {
       "id": "ja-n5-ichiban",
       "name_vi": "〜が一番〜です (nhất)",
-      "rule_vi": "Cấu trúc: N の中で N が いちばん A です\nÝ nghĩa: N là … nhất trong phạm vi N.\nCách dùng: なかで xác định phạm vi. Hỏi: なにが/だれが いちばん…ですか.\nLỗi hay gặp của người Việt: Dùng もっと (hơn) thay いちばん. Quên の中で.\nVí dụ:\n1. {果物|くだもの}の{中|なか}で{何|なに}が{一番|いちばん}{好|す}きですか。 — Trong các loại trái cây bạn thích nhất gì?\n2. {家族|かぞく}の{中|なか}で{父|ちち}が{一番|いちばん}{背|せ}が{高|たか}いです。 — Trong gia đình bố tôi cao nhất.",
+      "rule_vi": "Cấu trúc: N の中で N が いちばん A です\nÝ nghĩa: N là … nhất trong phạm vi N.\nCách dùng: なかで xác định phạm vi. Hỏi: なにが/だれが いちばん…ですか.\nLỗi hay gặp của người Việt: Dùng もっと (hơn) thay いちばん. Quên の中で.\nVí dụ:\n1. {果物|くだもの}の{中|なか}で{何|なに}が{一番|いちばん}{好|す}きですか。 — Trong các loại trái cây, bạn thích loại nào nhất?\n2. {家族|かぞく}の{中|なか}で{父|ちち}が{一番|いちばん}{背|せ}が{高|たか}いです。 — Trong gia đình bố tôi cao nhất.",
       "level": 1,
       "order": 44,
       "lang": "ja",
@@ -399,7 +399,7 @@
     {
       "id": "ja-n5-ne-yo",
       "name_vi": "〜ね・〜よ (trợ từ cuối câu)",
-      "rule_vi": "Cấu trúc: Câu + ね / よ\nÝ nghĩa: ね: tìm đồng tình, xác nhận; よ: thông báo điều người nghe chưa biết.\nCách dùng: Dùng nhẹ nhàng trong hội thoại. Không dùng よ với người trên khi nói điều họ nên biết (sẽ lên giọng).\nLỗi hay gặp của người Việt: Dùng ね để thông báo điều người nghe chưa biết. Dùng よ liên tục khiến giọng ép buộc.\nVí dụ:\n1. いい{天気|てんき}ですね。 — Thời tiết đẹp nhỉ.\n2. この{電車|でんしゃ}は{東京|とうきょう}へ{行|い}きますよ。 — Tàu này đi Tokyo đấy.",
+      "rule_vi": "Cấu trúc: Câu + ね / よ\nÝ nghĩa: ね: tìm đồng tình, xác nhận; よ: thông báo điều người nghe chưa biết.\nCách dùng: Dùng nhẹ nhàng trong hội thoại. Dùng よ nhiều với người trên dễ nghe như dạy đời.\nLỗi hay gặp của người Việt: Dùng ね để thông báo điều người nghe chưa biết. Dùng よ liên tục khiến giọng ép buộc.\nVí dụ:\n1. いい{天気|てんき}ですね。 — Thời tiết đẹp nhỉ.\n2. この{電車|でんしゃ}は{東京|とうきょう}へ{行|い}きますよ。 — Tàu này đi Tokyo đấy.",
       "level": 1,
       "order": 45,
       "lang": "ja",
@@ -426,7 +426,7 @@
     {
       "id": "ja-n5-goro-gurai",
       "name_vi": "〜ごろ・〜ぐらい",
-      "rule_vi": "Cấu trúc: 時間 + ごろ / 数量 + ぐらい\nÝ nghĩa: ごろ: khoảng (thời điểm); ぐらい/くらい: khoảng (khoảng thời gian, số lượng).\nCách dùng: ごろ đi với thời điểm cụ thể (3じごろ). ぐらい đi với lượng/ khoảng thời gian (30ぷんぐらい).\nLỗi hay gặp của người Việt: Dùng ぐらい cho thời điểm (×3じぐらいに おきます nghe không tự nhiên). Dùng ごろ cho khoảng thời gian.\nVí dụ:\n1. {七時|しちじ}ごろ{起|お}きます。 — Tôi dậy khoảng 7 giờ.\n2. {学校|がっこう}まで{三十分|さんじゅっぷん}ぐらいかかります。 — Đến trường mất khoảng 30 phút.",
+      "rule_vi": "Cấu trúc: 時間 + ごろ / 数量 + ぐらい\nÝ nghĩa: ごろ: khoảng (thời điểm); ぐらい/くらい: khoảng (khoảng thời gian, số lượng).\nCách dùng: ごろ đi với thời điểm cụ thể (3じごろ). ぐらい đi với lượng/ khoảng thời gian (30ぷんぐらい).\nLỗi hay gặp của người Việt: Dùng ごろ cho khoảng thời gian/số lượng (×30ぷんごろ かかります). Lưu ý: khẩu ngữ vẫn nói 3じぐらいに, nhưng bài N5 thường lấy ごろ cho thời điểm.\nVí dụ:\n1. {七時|しちじ}ごろ{起|お}きます。 — Tôi dậy khoảng 7 giờ.\n2. {学校|がっこう}まで{三十分|さんじゅっぷん}ぐらいかかります。 — Đến trường mất khoảng 30 phút.",
       "level": 1,
       "order": 48,
       "lang": "ja",
@@ -444,7 +444,7 @@
     {
       "id": "ja-n5-mashouka",
       "name_vi": "〜ましょうか (đề nghị giúp)",
-      "rule_vi": "Cấu trúc: V-ます(bỏ ます) + ましょうか\nÝ nghĩa: Tôi làm… nhé? (đề nghị giúp đỡ).\nCách dùng: Người nói đề nghị làm gì cho người nghe. Đáp: おねがいします / だいじょうぶです.\nLỗi hay gặp của người Việt: Nhầm với ましょう (rủ cùng làm). Dùng với người trên khi nên nói てさしあげましょうか (N3).\nVí dụ:\n1. {荷物|にもつ}を{持|も}ちましょうか。 — Tôi xách hành lý giúp bạn nhé?\n2. {窓|まど}を{開|あ}けましょうか。 — Tôi mở cửa sổ nhé?",
+      "rule_vi": "Cấu trúc: V-ます(bỏ ます) + ましょうか\nÝ nghĩa: Tôi làm… nhé? (đề nghị giúp đỡ).\nCách dùng: Người nói đề nghị làm gì cho người nghe. Đáp: おねがいします / だいじょうぶです.\nLỗi hay gặp của người Việt: Nhầm với ましょう (rủ cùng làm). Với người trên nên dùng khiêm nhường おV しましょうか (おもちしましょうか, N4); tránh てあげましょうか/てさしあげましょうか vì nghe như ban ơn.\nVí dụ:\n1. {荷物|にもつ}を{持|も}ちましょうか。 — Tôi xách hành lý giúp bạn nhé?\n2. {窓|まど}を{開|あ}けましょうか。 — Tôi mở cửa sổ nhé?",
       "level": 1,
       "order": 50,
       "lang": "ja",
@@ -756,15 +756,15 @@
       "id": "ja-n5-desu-past-6",
       "topic_id": "ja-n5-desu-past",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): きのうは やすみました",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): きのうは あめました",
       "level": 1,
       "choices": [],
       "tokens": [],
       "answers": [
-        "きのうはやすみでした",
-        "きのうはやすみでした。"
+        "きのうはあめでした",
+        "きのうはあめでした。"
       ],
-      "explanation_vi": "やすみ là danh từ, dùng でした.",
+      "explanation_vi": "あめ là danh từ, quá khứ dùng でした; ました chỉ đi sau động từ.",
       "tip_vi": "Cấu trúc: N でした / N じゃありませんでした"
     },
     {
@@ -948,7 +948,7 @@
       "id": "ja-n5-mo-5",
       "topic_id": "ja-n5-mo",
       "kind": "build",
-      "prompt": "Xếp các mảnh thành câu đúng: Anh Lan cũng là giáo viên.",
+      "prompt": "Xếp các mảnh thành câu đúng: Chị Lan cũng là giáo viên.",
       "level": 1,
       "choices": [],
       "tokens": [
@@ -1140,7 +1140,7 @@
       "id": "ja-n5-kosoado-1-4",
       "topic_id": "ja-n5-kosoado-1",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: くるまは ___ですか。（Xe nào?）",
+      "prompt": "Chọn đáp án đúng: あなたの くるまは ___ですか。（Xe của bạn là chiếc nào? Chọn trong mấy chiếc trước mặt.）",
       "level": 1,
       "choices": [
         "どれ",
@@ -1176,15 +1176,15 @@
       "id": "ja-n5-kosoado-1-6",
       "topic_id": "ja-n5-kosoado-1",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): これ ほんです",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): どれは あなたの かさですか",
       "level": 1,
       "choices": [],
       "tokens": [],
       "answers": [
-        "これはほんです",
-        "これはほんです。"
+        "どれがあなたのかさですか",
+        "どれがあなたのかさですか。"
       ],
-      "explanation_vi": "Thiếu は sau これ.",
+      "explanation_vi": "Từ để hỏi どれ làm chủ ngữ đi với が, không đi với は.",
       "tip_vi": "Cấu trúc: これ/それ/あれ/どれ は N です"
     },
     {
@@ -1386,15 +1386,15 @@
       "id": "ja-n5-koko-6",
       "topic_id": "ja-n5-koko",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): としょかんは あれです",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): えきは あれに あります",
       "level": 1,
       "choices": [],
       "tokens": [],
       "answers": [
-        "としょかんはあそこです",
-        "としょかんはあそこです。"
+        "えきはあそこにあります",
+        "えきはあそこにあります。"
       ],
-      "explanation_vi": "Nơi chốn dùng あそこ, không dùng あれ.",
+      "explanation_vi": "Nơi chốn dùng あそこ; あれ chỉ đồ vật nên không đi với に あります.",
       "tip_vi": "Cấu trúc: ここ/そこ/あそこ + は/に + N"
     },
     {
@@ -1482,7 +1482,8 @@
         "べんきょうします"
       ],
       "answers": [
-        "まいにち にほんごを べんきょうします"
+        "まいにち にほんごを べんきょうします",
+        "にほんごを まいにち べんきょうします"
       ],
       "explanation_vi": "Thời gian + tân ngữ を + động từ.",
       "tip_vi": "Cấu trúc: V-ます / V-ません"
@@ -1587,7 +1588,8 @@
         "べんきょうしました"
       ],
       "answers": [
-        "きのう にほんごを べんきょうしました"
+        "きのう にほんごを べんきょうしました",
+        "にほんごを きのう べんきょうしました"
       ],
       "explanation_vi": "Thời gian + tân ngữ + động từ quá khứ.",
       "tip_vi": "Cấu trúc: V-ました / V-ませんでした"
@@ -1902,7 +1904,8 @@
         "いきます"
       ],
       "answers": [
-        "あした かいしゃへ いきます"
+        "あした かいしゃへ いきます",
+        "かいしゃへ あした いきます"
       ],
       "explanation_vi": "Thời gian + nơi へ + động từ.",
       "tip_vi": "Cấu trúc: N (nơi chốn) へ/に 行く・来る・帰る"
@@ -2112,7 +2115,8 @@
         "かいます"
       ],
       "answers": [
-        "ほんやで ほんを かいます"
+        "ほんやで ほんを かいます",
+        "ほんを ほんやで かいます"
       ],
       "explanation_vi": "Nơi で + tân ngữ を + động từ.",
       "tip_vi": "Cấu trúc: N (nơi chốn) で V"
@@ -2217,7 +2221,8 @@
         "たべます"
       ],
       "answers": [
-        "かぞくと ばんごはんを たべます"
+        "かぞくと ばんごはんを たべます",
+        "ばんごはんを かぞくと たべます"
       ],
       "explanation_vi": "Người と + tân ngữ + động từ.",
       "tip_vi": "Cấu trúc: N と V"
@@ -2324,7 +2329,8 @@
         "あります"
       ],
       "answers": [
-        "つくえの うえに ほんと ペンが あります"
+        "つくえの うえに ほんと ペンが あります",
+        "ほんと ペンが つくえの うえに あります"
       ],
       "explanation_vi": "N₁ と N₂ đứng cùng nhóm.",
       "tip_vi": "Cấu trúc: N₁ と N₂ / N₁ や N₂ (など)"
@@ -2333,7 +2339,7 @@
       "id": "ja-n5-to-and-6",
       "topic_id": "ja-n5-to-and",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): ほんや ペンが あります",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): ほんを ペンが あります（Có sách và bút, chỉ hai thứ）",
       "level": 1,
       "choices": [],
       "tokens": [],
@@ -2341,7 +2347,7 @@
         "ほんとペンがあります",
         "ほんとペンがあります。"
       ],
-      "explanation_vi": "Liệt kê đủ chỉ có hai thứ dùng と.",
+      "explanation_vi": "Nối hai danh từ liệt kê đủ dùng と, không dùng を.",
       "tip_vi": "Cấu trúc: N₁ と N₂ / N₁ や N₂ (など)"
     },
     {
@@ -2429,7 +2435,8 @@
         "あります"
       ],
       "answers": [
-        "へやに テレビが あります"
+        "へやに テレビが あります",
+        "テレビが へやに あります"
       ],
       "explanation_vi": "Nơi に + vật が + あります.",
       "tip_vi": "Cấu trúc: N (nơi) に N が あります/います"
@@ -2535,7 +2542,8 @@
         "あります"
       ],
       "answers": [
-        "がっこうの うしろに こうえんが あります"
+        "がっこうの うしろに こうえんが あります",
+        "こうえんが がっこうの うしろに あります"
       ],
       "explanation_vi": "Mốc の + vị trí に + vật が あります.",
       "tip_vi": "Cấu trúc: N₁ の + 上/下/中/前/後ろ/横/隣/間 に N₂ が ある"
@@ -2983,14 +2991,14 @@
       "level": 1,
       "choices": [
         "おおきい",
-        "おおきな",
+        "おおきいな",
         "おおきく"
       ],
       "tokens": [],
       "answers": [
         "おおきい"
       ],
-      "explanation_vi": "Dạng nguyên mẫu い + danh từ.",
+      "explanation_vi": "い-adj giữ nguyên い trước danh từ, không thêm な. (おおきな いえ cũng đúng vì おおきな là từ riêng.)",
       "tip_vi": "Cấu trúc: A(い) + N / A(な)な + N"
     },
     {
@@ -3413,7 +3421,7 @@
       "answers": [
         "たべています"
       ],
-      "explanation_vi": "Đang diễn ra: てい ます.",
+      "explanation_vi": "Đang diễn ra: ています.",
       "tip_vi": "Cấu trúc: V-て + います"
     },
     {
@@ -3459,13 +3467,13 @@
       "prompt": "Chọn đáp án đúng: いま なにを ___か。（Bây giờ bạn đang làm gì?）",
       "level": 1,
       "choices": [
-        "しますか",
-        "していますか",
-        "しましたか"
+        "します",
+        "しています",
+        "しました"
       ],
       "tokens": [],
       "answers": [
-        "していますか"
+        "しています"
       ],
       "explanation_vi": "Hỏi hành động đang diễn ra.",
       "tip_vi": "Cấu trúc: V-て + います"
@@ -3492,7 +3500,7 @@
       "id": "ja-n5-te-imasu-6",
       "topic_id": "ja-n5-te-imasu",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): いま テレビを みます",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): いま テレビを みます（Bây giờ tôi đang xem tivi）",
       "level": 1,
       "choices": [],
       "tokens": [],
@@ -3753,7 +3761,7 @@
       "id": "ja-n5-masenka-3",
       "topic_id": "ja-n5-masenka",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: あした いっしょに えいがを みませんか。　　　B: ごめんなさい、あしたは ___。",
+      "prompt": "Chọn đáp án đúng: A: あした いっしょに えいがを みませんか。　B: ごめんなさい、あしたは ___。",
       "level": 1,
       "choices": [
         "ちょっと...",
@@ -3771,7 +3779,7 @@
       "id": "ja-n5-masenka-4",
       "topic_id": "ja-n5-masenka",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: のみものを ___。（Bạn uống gì không?）",
+      "prompt": "Chọn đáp án đúng: コーヒーを ___。（Bạn uống cà phê không?）",
       "level": 1,
       "choices": [
         "のみますな",
@@ -3798,7 +3806,8 @@
         "のみませんか"
       ],
       "answers": [
-        "いっしょに コーヒーを のみませんか"
+        "いっしょに コーヒーを のみませんか",
+        "コーヒーを いっしょに のみませんか"
       ],
       "explanation_vi": "いっしょに + V-ませんか.",
       "tip_vi": "Cấu trúc: V-ませんか"
@@ -4140,7 +4149,7 @@
       "prompt": "Chọn đáp án đúng: みかんを ___ たべました。（Tôi đã ăn ba quả quýt.）",
       "level": 1,
       "choices": [
-        "さんこ",
+        "さんまい",
         "さんにん",
         "みっつ"
       ],
@@ -4350,7 +4359,7 @@
       "prompt": "Chọn đáp án đúng: あめです___、いえに います。（Vì trời mưa nên ở nhà.）",
       "level": 1,
       "choices": [
-        "ので",
+        "まで",
         "から",
         "けど"
       ],
@@ -4369,7 +4378,7 @@
       "level": 1,
       "choices": [
         "でから",
-        "ですので",
+        "ですまで",
         "ですから"
       ],
       "tokens": [],
@@ -4387,8 +4396,8 @@
       "level": 1,
       "choices": [
         "から",
-        "ので",
-        "のに"
+        "まで",
+        "を"
       ],
       "tokens": [],
       "answers": [
@@ -4542,15 +4551,17 @@
       "id": "ja-n5-ga-contrast-6",
       "topic_id": "ja-n5-ga-contrast",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): あついですから、さむいです（Nóng nhưng vẫn thấy lạnh）",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): たかいですから、おいしいです（Đắt nhưng ngon）",
       "level": 1,
       "choices": [],
       "tokens": [],
       "answers": [
-        "あついですがさむいです",
-        "あついですがさむいです。"
+        "たかいですがおいしいです",
+        "たかいですがおいしいです。",
+        "たかいですが、おいしいです",
+        "たかいですが、おいしいです。"
       ],
-      "explanation_vi": "Hai vế đối lập dùng が, không dùng から.",
+      "explanation_vi": "Hai vế đối lập dùng が; から là \"vì\".",
       "tip_vi": "Cấu trúc: Mệnh đề 1 が、Mệnh đề 2"
     },
     {
@@ -4859,7 +4870,7 @@
       "id": "ja-n5-gimonshi-6",
       "topic_id": "ja-n5-gimonshi",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): なにを あなたは たべますか",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): あなたは たべますか なにを",
       "level": 1,
       "choices": [],
       "tokens": [],
@@ -4867,7 +4878,7 @@
         "あなたはなにをたべますか",
         "あなたはなにをたべますか。"
       ],
-      "explanation_vi": "Trật tự: chủ đề → từ để hỏi → động từ.",
+      "explanation_vi": "Từ để hỏi kèm trợ từ đứng trước động từ (なにを たべますか), không đặt sau như \"ăn gì\".",
       "tip_vi": "Cấu trúc: 何/誰/いつ/どこ/どう/どれ/いくら/どのくらい + ですか"
     },
     {
@@ -4964,13 +4975,15 @@
       "id": "ja-n5-yori-6",
       "topic_id": "ja-n5-yori",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): バスは でんしゃが はやいです",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): バスは でんしゃが はやいです（Tàu điện nhanh hơn xe buýt）",
       "level": 1,
       "choices": [],
       "tokens": [],
       "answers": [
         "でんしゃはバスよりはやいです",
-        "でんしゃはバスよりはやいです。"
+        "でんしゃはバスよりはやいです。",
+        "バスよりでんしゃのほうがはやいです",
+        "バスよりでんしゃのほうがはやいです。"
       ],
       "explanation_vi": "Vật nhanh hơn làm chủ đề, vật so sánh gắn より.",
       "tip_vi": "Cấu trúc: N₁ は N₂ より A です"
@@ -4990,7 +5003,7 @@
       "answers": [
         "なにが いちばん"
       ],
-      "explanation_vi": "なか でいちばん…",
+      "explanation_vi": "Phạm vi のなかで + なにが いちばん….",
       "tip_vi": "Cấu trúc: N の中で N が いちばん A です"
     },
     {
@@ -5104,7 +5117,7 @@
       "id": "ja-n5-ne-yo-2",
       "topic_id": "ja-n5-ne-yo",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: あしたは しけんです___。（Ngày mai thi đấy nhé.）",
+      "prompt": "Chọn đáp án đúng: あしたは しけんです___。（Báo cho người chưa biết: Ngày mai có thi đấy.）",
       "level": 1,
       "choices": [
         "よ",
@@ -5176,15 +5189,15 @@
       "id": "ja-n5-ne-yo-6",
       "topic_id": "ja-n5-ne-yo",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): いま あついですか ね",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): いい てんき ねです",
       "level": 1,
       "choices": [],
       "tokens": [],
       "answers": [
-        "いまあついですね",
-        "いまあついですね。"
+        "いいてんきですね",
+        "いいてんきですね。"
       ],
-      "explanation_vi": "ね đặt cuối câu, không kèm か.",
+      "explanation_vi": "ね đứng cuối câu, sau です.",
       "tip_vi": "Cấu trúc: Câu + ね / よ"
     },
     {
@@ -5272,7 +5285,8 @@
         "おわりました"
       ],
       "answers": [
-        "しゅくだいは もう おわりました"
+        "しゅくだいは もう おわりました",
+        "もう しゅくだいは おわりました"
       ],
       "explanation_vi": "もう + V-ました.",
       "tip_vi": "Cấu trúc: もう V-ました / まだ V-て いません"
@@ -5404,7 +5418,7 @@
       "prompt": "Chọn đáp án đúng: しちじ___ おきます。（Tôi dậy khoảng 7 giờ.）",
       "level": 1,
       "choices": [
-        "ぐらい",
+        "だけ",
         "ずつ",
         "ごろ"
       ],
@@ -5458,8 +5472,8 @@
       "prompt": "Chọn đáp án đúng: さんじ___ あいましょう。（Gặp nhau khoảng 3 giờ.）",
       "level": 1,
       "choices": [
-        "ぐらい",
-        "くらい",
+        "ずつ",
+        "だけ",
         "ごろ"
       ],
       "tokens": [],
@@ -5491,15 +5505,17 @@
       "id": "ja-n5-goro-gurai-6",
       "topic_id": "ja-n5-goro-gurai",
       "kind": "fix",
-      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): さんじぐらい あいましょう",
+      "prompt": "Sửa lỗi ngữ pháp và viết lại cả câu (viết liền, không dấu cách): がっこうまで さんじゅっぷんごろ かかります",
       "level": 1,
       "choices": [],
       "tokens": [],
       "answers": [
-        "さんじごろあいましょう",
-        "さんじごろあいましょう。"
+        "がっこうまでさんじゅっぷんぐらいかかります",
+        "がっこうまでさんじゅっぷんぐらいかかります。",
+        "がっこうまでさんじゅっぷんくらいかかります",
+        "がっこうまでさんじゅっぷんくらいかかります。"
       ],
-      "explanation_vi": "Thời điểm gặp dùng ごろ.",
+      "explanation_vi": "Khoảng thời gian (30 phút) dùng ぐらい/くらい; ごろ chỉ dùng cho thời điểm.",
       "tip_vi": "Cấu trúc: 時間 + ごろ / 数量 + ぐらい"
     },
     {
@@ -5527,7 +5543,7 @@
       "prompt": "Chọn đáp án đúng: ねつが ありました___。（Vì tôi bị sốt.）",
       "level": 1,
       "choices": [
-        "ので",
+        "まで",
         "から",
         "が"
       ],
@@ -5560,18 +5576,18 @@
       "id": "ja-n5-doushite-4",
       "topic_id": "ja-n5-doushite",
       "kind": "choose",
-      "prompt": "Chọn đáp án đúng: しごとが ありますから、___。（Vì có việc nên không đi được.）",
+      "prompt": "Chọn đáp án đúng: しごとが ありますから、___。（Vì có việc nên tôi không đi.）",
       "level": 1,
       "choices": [
-        "いけません",
+        "いきません",
         "いきました",
-        "いきます"
+        "いきましょう"
       ],
       "tokens": [],
       "answers": [
-        "いけません"
+        "いきません"
       ],
-      "explanation_vi": "Vế sau là hệ quả.",
+      "explanation_vi": "Vế sau là kết quả của lý do: không đi.",
       "tip_vi": "Cấu trúc: どうして/なぜ + câu + か → Vì…から"
     },
     {
@@ -5587,7 +5603,8 @@
         "べんきょうしますか"
       ],
       "answers": [
-        "どうして にほんごを べんきょうしますか"
+        "どうして にほんごを べんきょうしますか",
+        "にほんごを どうして べんきょうしますか"
       ],
       "explanation_vi": "どうして + câu + か.",
       "tip_vi": "Cấu trúc: どうして/なぜ + câu + か → Vì…から"

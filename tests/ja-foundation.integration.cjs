@@ -119,7 +119,7 @@ test('a version 15 database upgrades to 16 without losing profiles or cards',asy
   const old=await startServer({env:{DB_PATH:dbPath}});
   try{
     const up=new DatabaseSync(dbPath);
-    assert.equal(up.prepare('PRAGMA user_version').get().user_version,17);
+    assert.equal(up.prepare('PRAGMA user_version').get().user_version,18);
     assert.deepEqual(up.prepare('SELECT exam,target,est_listening FROM exam_profiles ORDER BY exam').all().map(r=>({...r})),[{exam:'hsk',target:3,est_listening:55},{exam:'toeic',target:700,est_listening:300}]);
     assert.equal(up.prepare('SELECT COUNT(*) n FROM course_cards').get().n,1);
     assert.equal(up.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE name='ja_drill_log'").get().n,1);

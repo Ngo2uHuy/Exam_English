@@ -1,5 +1,5 @@
 {
-  "source": "Cấp N: Jonathan Waller, tanos.co.uk/jlpt (CC BY), qua Bluskyo/JLPT_Vocabulary commit 4358f93. Số nét, bộ thủ, Jōyō, đối chiếu cách đọc: Unihan (Unicode License v3, (c) 1991-2026 Unicode, Inc.). Âm on/kun đã lọc và rà tay, Hán Việt, tên bộ thủ, nghĩa Việt: tự soạn cho dự án. Không dùng KANJIDIC2/KanjiVG. Chỉ dùng nội bộ.",
+  "source": "Cấp N: Jonathan Waller, tanos.co.uk/jlpt (CC BY), qua Bluskyo/JLPT_Vocabulary commit 4358f93. Số nét, bộ thủ, Jōyō, đối chiếu cách đọc: Unihan (Unicode License v3, (c) 1991-2026 Unicode, Inc.). Âm on/kun đã lọc và rà tay, Hán Việt, tên bộ thủ, nghĩa Việt: tự soạn cho dự án. Chữ status draft là chữ ngoài danh sách kanji cấp N của Waller nhưng có trong từ vựng N5-N4: cấp N của chúng là cấp thấp nhất của từ dùng chữ, không thuộc khóa kanji cấp N. Không dùng KANJIDIC2/KanjiVG. Chỉ dùng nội bộ.",
   "ja_kanji": [
     {
       "char": "日",
@@ -4207,6 +4207,8292 @@
       "hanviet": "hán",
       "meaning_vi": "Hán; chữ Hán",
       "status": "reviewed"
+    },
+    {
+      "char": "丁",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 2,
+      "radical": 1,
+      "radical_vi": "nhất",
+      "on": [
+        "チョウ",
+        "テイ"
+      ],
+      "kun": [],
+      "hanviet": "đinh",
+      "meaning_vi": "khối phố; lịch sự; đinh",
+      "status": "draft"
+    },
+    {
+      "char": "丈",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 3,
+      "radical": 1,
+      "radical_vi": "nhất",
+      "on": [
+        "ジョウ"
+      ],
+      "kun": [
+        "たけ"
+      ],
+      "hanviet": "trượng",
+      "meaning_vi": "chiều dài; vững chắc",
+      "status": "draft"
+    },
+    {
+      "char": "両",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 1,
+      "radical_vi": "nhất",
+      "on": [
+        "リョウ"
+      ],
+      "kun": [],
+      "hanviet": "lưỡng",
+      "meaning_vi": "cả hai",
+      "status": "draft"
+    },
+    {
+      "char": "並",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 1,
+      "radical_vi": "nhất",
+      "on": [
+        "ヘイ"
+      ],
+      "kun": [
+        "なみ",
+        "なら.べる",
+        "なら.ぶ",
+        "なら.びに"
+      ],
+      "hanviet": "tịnh",
+      "meaning_vi": "xếp hàng; bình thường",
+      "status": "draft"
+    },
+    {
+      "char": "丸",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 3,
+      "radical": 3,
+      "radical_vi": "chủ",
+      "on": [
+        "ガン"
+      ],
+      "kun": [
+        "まる",
+        "まる.い",
+        "まる.める"
+      ],
+      "hanviet": "hoàn",
+      "meaning_vi": "tròn",
+      "status": "draft"
+    },
+    {
+      "char": "久",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 3,
+      "radical": 4,
+      "radical_vi": "phiệt",
+      "on": [
+        "キュウ",
+        "ク"
+      ],
+      "kun": [
+        "ひさ.しい"
+      ],
+      "hanviet": "cửu",
+      "meaning_vi": "lâu",
+      "status": "draft"
+    },
+    {
+      "char": "乗",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 4,
+      "radical_vi": "phiệt",
+      "on": [
+        "ジョウ"
+      ],
+      "kun": [
+        "の.る",
+        "の.せる"
+      ],
+      "hanviet": "thừa",
+      "meaning_vi": "lên (xe); cưỡi",
+      "status": "draft"
+    },
+    {
+      "char": "乳",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 5,
+      "radical_vi": "ất",
+      "on": [
+        "ニュウ"
+      ],
+      "kun": [
+        "ちち",
+        "ち"
+      ],
+      "hanviet": "nhũ",
+      "meaning_vi": "sữa; vú",
+      "status": "draft"
+    },
+    {
+      "char": "乾",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 5,
+      "radical_vi": "ất",
+      "on": [
+        "カン"
+      ],
+      "kun": [
+        "かわ.く",
+        "かわ.かす"
+      ],
+      "hanviet": "can",
+      "meaning_vi": "khô",
+      "status": "draft"
+    },
+    {
+      "char": "予",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 6,
+      "radical_vi": "quyết",
+      "on": [
+        "ヨ"
+      ],
+      "kun": [],
+      "hanviet": "dự",
+      "meaning_vi": "trước; dự",
+      "status": "draft"
+    },
+    {
+      "char": "争",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 6,
+      "radical_vi": "quyết",
+      "on": [
+        "ソウ"
+      ],
+      "kun": [
+        "あらそ.う"
+      ],
+      "hanviet": "tranh",
+      "meaning_vi": "tranh giành",
+      "status": "draft"
+    },
+    {
+      "char": "亡",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 3,
+      "radical": 8,
+      "radical_vi": "đầu",
+      "on": [
+        "ボウ",
+        "モウ"
+      ],
+      "kun": [
+        "な.い"
+      ],
+      "hanviet": "vong",
+      "meaning_vi": "chết; mất",
+      "status": "draft"
+    },
+    {
+      "char": "交",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 8,
+      "radical_vi": "đầu",
+      "on": [
+        "コウ"
+      ],
+      "kun": [
+        "まじ.わる",
+        "まじ.える",
+        "ま.じる",
+        "ま.ざる",
+        "ま.ぜる",
+        "か.う",
+        "か.わす"
+      ],
+      "hanviet": "giao",
+      "meaning_vi": "giao; qua lại",
+      "status": "draft"
+    },
+    {
+      "char": "介",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "カイ"
+      ],
+      "kun": [],
+      "hanviet": "giới",
+      "meaning_vi": "ở giữa; giới thiệu",
+      "status": "draft"
+    },
+    {
+      "char": "付",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "フ"
+      ],
+      "kun": [
+        "つ.ける",
+        "つ.く"
+      ],
+      "hanviet": "phó",
+      "meaning_vi": "gắn; kèm",
+      "status": "draft"
+    },
+    {
+      "char": "伝",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "デン"
+      ],
+      "kun": [
+        "つた.わる",
+        "つた.える",
+        "つた.う"
+      ],
+      "hanviet": "truyền",
+      "meaning_vi": "truyền",
+      "status": "draft"
+    },
+    {
+      "char": "伯",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ハク"
+      ],
+      "kun": [],
+      "hanviet": "bá",
+      "meaning_vi": "bác (anh, chị của cha mẹ)",
+      "status": "draft"
+    },
+    {
+      "char": "似",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ジ"
+      ],
+      "kun": [
+        "に.る"
+      ],
+      "hanviet": "tự",
+      "meaning_vi": "giống",
+      "status": "draft"
+    },
+    {
+      "char": "低",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "テイ"
+      ],
+      "kun": [
+        "ひく.い",
+        "ひく.める",
+        "ひく.まる"
+      ],
+      "hanviet": "đê",
+      "meaning_vi": "thấp",
+      "status": "draft"
+    },
+    {
+      "char": "例",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "レイ"
+      ],
+      "kun": [
+        "たと.える"
+      ],
+      "hanviet": "lệ",
+      "meaning_vi": "ví dụ",
+      "status": "draft"
+    },
+    {
+      "char": "供",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "キョウ",
+        "ク"
+      ],
+      "kun": [
+        "そな.える",
+        "とも"
+      ],
+      "hanviet": "cung",
+      "meaning_vi": "cung cấp; đi theo",
+      "status": "draft"
+    },
+    {
+      "char": "便",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ベン",
+        "ビン"
+      ],
+      "kun": [
+        "たよ.り"
+      ],
+      "hanviet": "tiện",
+      "meaning_vi": "tiện; thư; chuyến",
+      "status": "draft"
+    },
+    {
+      "char": "係",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ケイ"
+      ],
+      "kun": [
+        "かか.る",
+        "かかり"
+      ],
+      "hanviet": "hệ",
+      "meaning_vi": "liên quan; phụ trách",
+      "status": "draft"
+    },
+    {
+      "char": "倍",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "バイ"
+      ],
+      "kun": [],
+      "hanviet": "bội",
+      "meaning_vi": "gấp đôi; lần",
+      "status": "draft"
+    },
+    {
+      "char": "倒",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "たお.れる",
+        "たお.す"
+      ],
+      "hanviet": "đảo",
+      "meaning_vi": "ngã; đổ",
+      "status": "draft"
+    },
+    {
+      "char": "傘",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "サン"
+      ],
+      "kun": [
+        "かさ"
+      ],
+      "hanviet": "tản",
+      "meaning_vi": "ô; dù",
+      "status": "draft"
+    },
+    {
+      "char": "備",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ビ"
+      ],
+      "kun": [
+        "そな.える",
+        "そな.わる"
+      ],
+      "hanviet": "bị",
+      "meaning_vi": "chuẩn bị; đầy đủ",
+      "status": "draft"
+    },
+    {
+      "char": "働",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ドウ"
+      ],
+      "kun": [
+        "はたら.く"
+      ],
+      "hanviet": "động",
+      "meaning_vi": "làm việc",
+      "status": "draft"
+    },
+    {
+      "char": "僕",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ボク"
+      ],
+      "kun": [],
+      "hanviet": "bộc",
+      "meaning_vi": "tôi (nam)",
+      "status": "draft"
+    },
+    {
+      "char": "億",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "オク"
+      ],
+      "kun": [],
+      "hanviet": "ức",
+      "meaning_vi": "trăm triệu",
+      "status": "draft"
+    },
+    {
+      "char": "優",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 17,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ユウ"
+      ],
+      "kun": [
+        "やさ.しい",
+        "すぐ.れる"
+      ],
+      "hanviet": "ưu",
+      "meaning_vi": "ưu tú; hiền",
+      "status": "draft"
+    },
+    {
+      "char": "光",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 10,
+      "radical_vi": "nhân đi",
+      "on": [
+        "コウ"
+      ],
+      "kun": [
+        "ひか.る",
+        "ひかり"
+      ],
+      "hanviet": "quang",
+      "meaning_vi": "ánh sáng; chiếu sáng",
+      "status": "draft"
+    },
+    {
+      "char": "全",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 11,
+      "radical_vi": "nhập",
+      "on": [
+        "ゼン"
+      ],
+      "kun": [
+        "まった.く"
+      ],
+      "hanviet": "toàn",
+      "meaning_vi": "toàn bộ",
+      "status": "draft"
+    },
+    {
+      "char": "具",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 12,
+      "radical_vi": "bát",
+      "on": [
+        "グ"
+      ],
+      "kun": [],
+      "hanviet": "cụ",
+      "meaning_vi": "dụng cụ; đầy đủ",
+      "status": "draft"
+    },
+    {
+      "char": "典",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 12,
+      "radical_vi": "bát",
+      "on": [
+        "テン"
+      ],
+      "kun": [],
+      "hanviet": "điển",
+      "meaning_vi": "điển; sách",
+      "status": "draft"
+    },
+    {
+      "char": "内",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 13,
+      "radical_vi": "quynh",
+      "on": [
+        "ナイ",
+        "ダイ"
+      ],
+      "kun": [
+        "うち"
+      ],
+      "hanviet": "nội",
+      "meaning_vi": "bên trong",
+      "status": "draft"
+    },
+    {
+      "char": "冷",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 15,
+      "radical_vi": "băng",
+      "on": [
+        "レイ"
+      ],
+      "kun": [
+        "つめ.たい",
+        "ひ.える",
+        "ひ.や",
+        "ひ.やす",
+        "ひ.やかす",
+        "さ.める",
+        "さ.ます"
+      ],
+      "hanviet": "lãnh",
+      "meaning_vi": "lạnh",
+      "status": "draft"
+    },
+    {
+      "char": "凄",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 15,
+      "radical_vi": "băng",
+      "on": [
+        "セイ"
+      ],
+      "kun": [
+        "すご.い",
+        "すさ.まじい"
+      ],
+      "hanviet": "thê",
+      "meaning_vi": "ghê gớm; tuyệt",
+      "status": "draft"
+    },
+    {
+      "char": "分",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 18,
+      "radical_vi": "đao",
+      "on": [
+        "ブン",
+        "フン",
+        "ブ"
+      ],
+      "kun": [
+        "わ.ける",
+        "わ.かれる",
+        "わ.かる",
+        "わ.かつ"
+      ],
+      "hanviet": "phân",
+      "meaning_vi": "phút; phần; hiểu",
+      "status": "draft"
+    },
+    {
+      "char": "初",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 18,
+      "radical_vi": "đao",
+      "on": [
+        "ショ"
+      ],
+      "kun": [
+        "はじ.め",
+        "はじ.めて",
+        "はつ",
+        "うい",
+        "そ.める"
+      ],
+      "hanviet": "sơ",
+      "meaning_vi": "ban đầu; lần đầu",
+      "status": "draft"
+    },
+    {
+      "char": "利",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 18,
+      "radical_vi": "đao",
+      "on": [
+        "リ"
+      ],
+      "kun": [
+        "き.く"
+      ],
+      "hanviet": "lợi",
+      "meaning_vi": "lợi; tiện",
+      "status": "draft"
+    },
+    {
+      "char": "則",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 18,
+      "radical_vi": "đao",
+      "on": [
+        "ソク"
+      ],
+      "kun": [],
+      "hanviet": "tắc",
+      "meaning_vi": "quy tắc",
+      "status": "draft"
+    },
+    {
+      "char": "割",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 18,
+      "radical_vi": "đao",
+      "on": [
+        "カツ"
+      ],
+      "kun": [
+        "わ.る",
+        "わり",
+        "わ.れる",
+        "さ.く"
+      ],
+      "hanviet": "cát",
+      "meaning_vi": "chia; vỡ; tỉ lệ",
+      "status": "draft"
+    },
+    {
+      "char": "務",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 19,
+      "radical_vi": "lực",
+      "on": [
+        "ム"
+      ],
+      "kun": [
+        "つと.める"
+      ],
+      "hanviet": "vụ",
+      "meaning_vi": "nhiệm vụ; làm việc",
+      "status": "draft"
+    },
+    {
+      "char": "勝",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 19,
+      "radical_vi": "lực",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [
+        "か.つ",
+        "まさ.る"
+      ],
+      "hanviet": "thắng",
+      "meaning_vi": "thắng",
+      "status": "draft"
+    },
+    {
+      "char": "勢",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 19,
+      "radical_vi": "lực",
+      "on": [
+        "セイ"
+      ],
+      "kun": [
+        "いきお.い"
+      ],
+      "hanviet": "thế",
+      "meaning_vi": "thế; sức mạnh; số đông",
+      "status": "draft"
+    },
+    {
+      "char": "勤",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 19,
+      "radical_vi": "lực",
+      "on": [
+        "キン",
+        "ゴン"
+      ],
+      "kun": [
+        "つと.める",
+        "つと.まる"
+      ],
+      "hanviet": "cần",
+      "meaning_vi": "làm việc; chuyên cần",
+      "status": "draft"
+    },
+    {
+      "char": "包",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 20,
+      "radical_vi": "bao",
+      "on": [
+        "ホウ"
+      ],
+      "kun": [
+        "つつ.む"
+      ],
+      "hanviet": "bao",
+      "meaning_vi": "gói; bọc",
+      "status": "draft"
+    },
+    {
+      "char": "化",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 21,
+      "radical_vi": "chuỷ",
+      "on": [
+        "カ",
+        "ケ"
+      ],
+      "kun": [
+        "ば.ける",
+        "ば.かす"
+      ],
+      "hanviet": "hóa",
+      "meaning_vi": "hóa; biến",
+      "status": "draft"
+    },
+    {
+      "char": "卒",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 24,
+      "radical_vi": "thập",
+      "on": [
+        "ソツ"
+      ],
+      "kun": [],
+      "hanviet": "tốt",
+      "meaning_vi": "tốt nghiệp; lính",
+      "status": "draft"
+    },
+    {
+      "char": "単",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 24,
+      "radical_vi": "thập",
+      "on": [
+        "タン"
+      ],
+      "kun": [],
+      "hanviet": "đơn",
+      "meaning_vi": "đơn",
+      "status": "draft"
+    },
+    {
+      "char": "危",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 26,
+      "radical_vi": "tiết",
+      "on": [
+        "キ"
+      ],
+      "kun": [
+        "あぶ.ない",
+        "あや.うい",
+        "あや.ぶむ"
+      ],
+      "hanviet": "nguy",
+      "meaning_vi": "nguy hiểm",
+      "status": "draft"
+    },
+    {
+      "char": "卵",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 26,
+      "radical_vi": "tiết",
+      "on": [
+        "ラン"
+      ],
+      "kun": [
+        "たまご"
+      ],
+      "hanviet": "noãn",
+      "meaning_vi": "trứng",
+      "status": "draft"
+    },
+    {
+      "char": "厚",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 27,
+      "radical_vi": "hán",
+      "on": [
+        "コウ"
+      ],
+      "kun": [
+        "あつ.い"
+      ],
+      "hanviet": "hậu",
+      "meaning_vi": "dày",
+      "status": "draft"
+    },
+    {
+      "char": "原",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 27,
+      "radical_vi": "hán",
+      "on": [
+        "ゲン"
+      ],
+      "kun": [
+        "はら"
+      ],
+      "hanviet": "nguyên",
+      "meaning_vi": "nguyên; cánh đồng",
+      "status": "draft"
+    },
+    {
+      "char": "厳",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 17,
+      "radical": 27,
+      "radical_vi": "hán",
+      "on": [
+        "ゲン",
+        "ゴン"
+      ],
+      "kun": [
+        "おごそ.か",
+        "きび.しい"
+      ],
+      "hanviet": "nghiêm",
+      "meaning_vi": "nghiêm",
+      "status": "draft"
+    },
+    {
+      "char": "参",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 28,
+      "radical_vi": "tư",
+      "on": [
+        "サン"
+      ],
+      "kun": [
+        "まい.る"
+      ],
+      "hanviet": "tham",
+      "meaning_vi": "tham gia; đi (khiêm nhường)",
+      "status": "draft"
+    },
+    {
+      "char": "反",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 29,
+      "radical_vi": "hựu",
+      "on": [
+        "ハン",
+        "ホン",
+        "タン"
+      ],
+      "kun": [
+        "そ.る",
+        "そ.らす"
+      ],
+      "hanviet": "phản",
+      "meaning_vi": "ngược; phản",
+      "status": "draft"
+    },
+    {
+      "char": "叔",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 29,
+      "radical_vi": "hựu",
+      "on": [
+        "シュク"
+      ],
+      "kun": [],
+      "hanviet": "thúc",
+      "meaning_vi": "chú, cô, dì (em của cha mẹ)",
+      "status": "draft"
+    },
+    {
+      "char": "取",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 29,
+      "radical_vi": "hựu",
+      "on": [
+        "シュ"
+      ],
+      "kun": [
+        "と.る"
+      ],
+      "hanviet": "thủ",
+      "meaning_vi": "lấy",
+      "status": "draft"
+    },
+    {
+      "char": "受",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 29,
+      "radical_vi": "hựu",
+      "on": [
+        "ジュ"
+      ],
+      "kun": [
+        "う.ける",
+        "う.かる"
+      ],
+      "hanviet": "thụ",
+      "meaning_vi": "nhận",
+      "status": "draft"
+    },
+    {
+      "char": "召",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [
+        "め.す"
+      ],
+      "hanviet": "triệu",
+      "meaning_vi": "gọi; dùng (tôn kính)",
+      "status": "draft"
+    },
+    {
+      "char": "史",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "シ"
+      ],
+      "kun": [],
+      "hanviet": "sử",
+      "meaning_vi": "lịch sử",
+      "status": "draft"
+    },
+    {
+      "char": "号",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "ゴウ"
+      ],
+      "kun": [],
+      "hanviet": "hiệu",
+      "meaning_vi": "số; hiệu",
+      "status": "draft"
+    },
+    {
+      "char": "合",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "ゴウ",
+        "ガッ",
+        "カッ"
+      ],
+      "kun": [
+        "あ.う",
+        "あ.わす",
+        "あ.わせる"
+      ],
+      "hanviet": "hợp",
+      "meaning_vi": "hợp; vừa",
+      "status": "draft"
+    },
+    {
+      "char": "向",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "コウ"
+      ],
+      "kun": [
+        "む.く",
+        "む.ける",
+        "む.かう",
+        "む.こう"
+      ],
+      "hanviet": "hướng",
+      "meaning_vi": "hướng; phía",
+      "status": "draft"
+    },
+    {
+      "char": "君",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "クン"
+      ],
+      "kun": [
+        "きみ"
+      ],
+      "hanviet": "quân",
+      "meaning_vi": "bạn (gọi thân); quân",
+      "status": "draft"
+    },
+    {
+      "char": "吸",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "キュウ"
+      ],
+      "kun": [
+        "す.う"
+      ],
+      "hanviet": "hấp",
+      "meaning_vi": "hút; hít",
+      "status": "draft"
+    },
+    {
+      "char": "吹",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "スイ"
+      ],
+      "kun": [
+        "ふ.く"
+      ],
+      "hanviet": "xuy",
+      "meaning_vi": "thổi",
+      "status": "draft"
+    },
+    {
+      "char": "呂",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "ロ",
+        "リョ"
+      ],
+      "kun": [],
+      "hanviet": "lữ",
+      "meaning_vi": "xương sống; âm ro (風呂)",
+      "status": "draft"
+    },
+    {
+      "char": "周",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "シュウ"
+      ],
+      "kun": [
+        "まわ.り"
+      ],
+      "hanviet": "chu",
+      "meaning_vi": "xung quanh; chu vi",
+      "status": "draft"
+    },
+    {
+      "char": "呼",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "コ"
+      ],
+      "kun": [
+        "よ.ぶ"
+      ],
+      "hanviet": "hô",
+      "meaning_vi": "gọi",
+      "status": "draft"
+    },
+    {
+      "char": "命",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "メイ",
+        "ミョウ"
+      ],
+      "kun": [
+        "いのち"
+      ],
+      "hanviet": "mệnh",
+      "meaning_vi": "mệnh; sinh mệnh",
+      "status": "draft"
+    },
+    {
+      "char": "咲",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [],
+      "kun": [
+        "さ.く"
+      ],
+      "hanviet": "tiếu",
+      "meaning_vi": "nở (hoa)",
+      "status": "draft"
+    },
+    {
+      "char": "喜",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "キ"
+      ],
+      "kun": [
+        "よろこ.ぶ"
+      ],
+      "hanviet": "hỉ",
+      "meaning_vi": "vui mừng",
+      "status": "draft"
+    },
+    {
+      "char": "喫",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "キツ"
+      ],
+      "kun": [],
+      "hanviet": "khiết",
+      "meaning_vi": "hút; ăn uống",
+      "status": "draft"
+    },
+    {
+      "char": "噌",
+      "jlpt": 4,
+      "strokes": 14,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "ソ",
+        "ソウ"
+      ],
+      "kun": [],
+      "hanviet": "tăng",
+      "meaning_vi": "tương (trong 味噌)",
+      "status": "draft"
+    },
+    {
+      "char": "噛",
+      "jlpt": 4,
+      "strokes": 15,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "ゴウ"
+      ],
+      "kun": [
+        "か.む",
+        "かじ.る"
+      ],
+      "hanviet": "giảo",
+      "meaning_vi": "cắn; nhai",
+      "status": "draft"
+    },
+    {
+      "char": "回",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 31,
+      "radical_vi": "vi",
+      "on": [
+        "カイ",
+        "エ"
+      ],
+      "kun": [
+        "まわ.る",
+        "まわ.す"
+      ],
+      "hanviet": "hồi",
+      "meaning_vi": "lần; quay",
+      "status": "draft"
+    },
+    {
+      "char": "因",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 31,
+      "radical_vi": "vi",
+      "on": [
+        "イン"
+      ],
+      "kun": [
+        "よ.る"
+      ],
+      "hanviet": "nhân",
+      "meaning_vi": "nguyên nhân",
+      "status": "draft"
+    },
+    {
+      "char": "団",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 31,
+      "radical_vi": "vi",
+      "on": [
+        "ダン",
+        "トン"
+      ],
+      "kun": [],
+      "hanviet": "đoàn",
+      "meaning_vi": "đoàn; tròn",
+      "status": "draft"
+    },
+    {
+      "char": "困",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 31,
+      "radical_vi": "vi",
+      "on": [
+        "コン"
+      ],
+      "kun": [
+        "こま.る"
+      ],
+      "hanviet": "khốn",
+      "meaning_vi": "khó khăn; bối rối",
+      "status": "draft"
+    },
+    {
+      "char": "固",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 31,
+      "radical_vi": "vi",
+      "on": [
+        "コ"
+      ],
+      "kun": [
+        "かた.める",
+        "かた.まる",
+        "かた.い"
+      ],
+      "hanviet": "cố",
+      "meaning_vi": "cứng; chắc",
+      "status": "draft"
+    },
+    {
+      "char": "園",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 31,
+      "radical_vi": "vi",
+      "on": [
+        "エン"
+      ],
+      "kun": [
+        "その"
+      ],
+      "hanviet": "viên",
+      "meaning_vi": "vườn",
+      "status": "draft"
+    },
+    {
+      "char": "坂",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 32,
+      "radical_vi": "thổ",
+      "on": [
+        "ハン"
+      ],
+      "kun": [
+        "さか"
+      ],
+      "hanviet": "phản",
+      "meaning_vi": "dốc",
+      "status": "draft"
+    },
+    {
+      "char": "坊",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 32,
+      "radical_vi": "thổ",
+      "on": [
+        "ボウ",
+        "ボッ"
+      ],
+      "kun": [],
+      "hanviet": "phường",
+      "meaning_vi": "chú bé; nhà sư",
+      "status": "draft"
+    },
+    {
+      "char": "報",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 32,
+      "radical_vi": "thổ",
+      "on": [
+        "ホウ"
+      ],
+      "kun": [
+        "むく.いる"
+      ],
+      "hanviet": "báo",
+      "meaning_vi": "báo tin; báo đáp",
+      "status": "draft"
+    },
+    {
+      "char": "塗",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 32,
+      "radical_vi": "thổ",
+      "on": [
+        "ト"
+      ],
+      "kun": [
+        "ぬ.る"
+      ],
+      "hanviet": "đồ",
+      "meaning_vi": "sơn; bôi",
+      "status": "draft"
+    },
+    {
+      "char": "塩",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 32,
+      "radical_vi": "thổ",
+      "on": [
+        "エン"
+      ],
+      "kun": [
+        "しお"
+      ],
+      "hanviet": "diêm",
+      "meaning_vi": "muối",
+      "status": "draft"
+    },
+    {
+      "char": "増",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 32,
+      "radical_vi": "thổ",
+      "on": [
+        "ゾウ"
+      ],
+      "kun": [
+        "ま.す",
+        "ふ.える",
+        "ふ.やす"
+      ],
+      "hanviet": "tăng",
+      "meaning_vi": "tăng",
+      "status": "draft"
+    },
+    {
+      "char": "壁",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 32,
+      "radical_vi": "thổ",
+      "on": [
+        "ヘキ"
+      ],
+      "kun": [
+        "かべ"
+      ],
+      "hanviet": "bích",
+      "meaning_vi": "tường",
+      "status": "draft"
+    },
+    {
+      "char": "壊",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 32,
+      "radical_vi": "thổ",
+      "on": [
+        "カイ",
+        "エ"
+      ],
+      "kun": [
+        "こわ.す",
+        "こわ.れる"
+      ],
+      "hanviet": "hoại",
+      "meaning_vi": "phá hỏng",
+      "status": "draft"
+    },
+    {
+      "char": "声",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 33,
+      "radical_vi": "sĩ",
+      "on": [
+        "セイ",
+        "ショウ"
+      ],
+      "kun": [
+        "こえ",
+        "こわ"
+      ],
+      "hanviet": "thanh",
+      "meaning_vi": "giọng; tiếng",
+      "status": "draft"
+    },
+    {
+      "char": "変",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 35,
+      "radical_vi": "tuy",
+      "on": [
+        "ヘン"
+      ],
+      "kun": [
+        "か.わる",
+        "か.える"
+      ],
+      "hanviet": "biến",
+      "meaning_vi": "thay đổi; lạ",
+      "status": "draft"
+    },
+    {
+      "char": "夢",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 36,
+      "radical_vi": "tịch",
+      "on": [
+        "ム"
+      ],
+      "kun": [
+        "ゆめ"
+      ],
+      "hanviet": "mộng",
+      "meaning_vi": "giấc mơ",
+      "status": "draft"
+    },
+    {
+      "char": "太",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 37,
+      "radical_vi": "đại",
+      "on": [
+        "タイ",
+        "タ"
+      ],
+      "kun": [
+        "ふと.い",
+        "ふと.る"
+      ],
+      "hanviet": "thái",
+      "meaning_vi": "béo; to",
+      "status": "draft"
+    },
+    {
+      "char": "夫",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 37,
+      "radical_vi": "đại",
+      "on": [
+        "フ",
+        "フウ"
+      ],
+      "kun": [
+        "おっと"
+      ],
+      "hanviet": "phu",
+      "meaning_vi": "chồng; đàn ông",
+      "status": "draft"
+    },
+    {
+      "char": "失",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 37,
+      "radical_vi": "đại",
+      "on": [
+        "シツ"
+      ],
+      "kun": [
+        "うしな.う"
+      ],
+      "hanviet": "thất",
+      "meaning_vi": "mất",
+      "status": "draft"
+    },
+    {
+      "char": "奥",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 37,
+      "radical_vi": "đại",
+      "on": [
+        "オウ"
+      ],
+      "kun": [
+        "おく"
+      ],
+      "hanviet": "áo",
+      "meaning_vi": "bên trong; sâu",
+      "status": "draft"
+    },
+    {
+      "char": "好",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 38,
+      "radical_vi": "nữ",
+      "on": [
+        "コウ"
+      ],
+      "kun": [
+        "この.む",
+        "す.く"
+      ],
+      "hanviet": "hảo",
+      "meaning_vi": "thích",
+      "status": "draft"
+    },
+    {
+      "char": "妻",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 38,
+      "radical_vi": "nữ",
+      "on": [
+        "サイ"
+      ],
+      "kun": [
+        "つま"
+      ],
+      "hanviet": "thê",
+      "meaning_vi": "vợ",
+      "status": "draft"
+    },
+    {
+      "char": "娘",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 38,
+      "radical_vi": "nữ",
+      "on": [],
+      "kun": [
+        "むすめ"
+      ],
+      "hanviet": "nương",
+      "meaning_vi": "con gái",
+      "status": "draft"
+    },
+    {
+      "char": "婚",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 38,
+      "radical_vi": "nữ",
+      "on": [
+        "コン"
+      ],
+      "kun": [],
+      "hanviet": "hôn",
+      "meaning_vi": "kết hôn",
+      "status": "draft"
+    },
+    {
+      "char": "婦",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 38,
+      "radical_vi": "nữ",
+      "on": [
+        "フ"
+      ],
+      "kun": [],
+      "hanviet": "phụ",
+      "meaning_vi": "phụ nữ; vợ",
+      "status": "draft"
+    },
+    {
+      "char": "嫌",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 38,
+      "radical_vi": "nữ",
+      "on": [
+        "ケン",
+        "ゲン"
+      ],
+      "kun": [
+        "きら.う",
+        "いや"
+      ],
+      "hanviet": "hiềm",
+      "meaning_vi": "ghét",
+      "status": "draft"
+    },
+    {
+      "char": "嬢",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 38,
+      "radical_vi": "nữ",
+      "on": [
+        "ジョウ"
+      ],
+      "kun": [],
+      "hanviet": "nương",
+      "meaning_vi": "cô gái; tiểu thư",
+      "status": "draft"
+    },
+    {
+      "char": "存",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 39,
+      "radical_vi": "tử",
+      "on": [
+        "ソン",
+        "ゾン"
+      ],
+      "kun": [],
+      "hanviet": "tồn",
+      "meaning_vi": "tồn tại; biết (khiêm nhường)",
+      "status": "draft"
+    },
+    {
+      "char": "季",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 39,
+      "radical_vi": "tử",
+      "on": [
+        "キ"
+      ],
+      "kun": [],
+      "hanviet": "quý",
+      "meaning_vi": "mùa",
+      "status": "draft"
+    },
+    {
+      "char": "宅",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "タク"
+      ],
+      "kun": [],
+      "hanviet": "trạch",
+      "meaning_vi": "nhà; nhà ở",
+      "status": "draft"
+    },
+    {
+      "char": "守",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "シュ",
+        "ス"
+      ],
+      "kun": [
+        "まも.る",
+        "も.り"
+      ],
+      "hanviet": "thủ",
+      "meaning_vi": "giữ; bảo vệ",
+      "status": "draft"
+    },
+    {
+      "char": "官",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "カン"
+      ],
+      "kun": [],
+      "hanviet": "quan",
+      "meaning_vi": "quan; công chức",
+      "status": "draft"
+    },
+    {
+      "char": "定",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "テイ",
+        "ジョウ"
+      ],
+      "kun": [
+        "さだ.める",
+        "さだ.まる",
+        "さだ.か"
+      ],
+      "hanviet": "định",
+      "meaning_vi": "định",
+      "status": "draft"
+    },
+    {
+      "char": "客",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "キャク",
+        "カク"
+      ],
+      "kun": [],
+      "hanviet": "khách",
+      "meaning_vi": "khách",
+      "status": "draft"
+    },
+    {
+      "char": "宿",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "シュク"
+      ],
+      "kun": [
+        "やど",
+        "やど.る",
+        "やど.す"
+      ],
+      "hanviet": "túc",
+      "meaning_vi": "trọ; chỗ ở",
+      "status": "draft"
+    },
+    {
+      "char": "寂",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "ジャク",
+        "セキ"
+      ],
+      "kun": [
+        "さび",
+        "さび.しい",
+        "さび.れる"
+      ],
+      "hanviet": "tịch",
+      "meaning_vi": "cô đơn; vắng",
+      "status": "draft"
+    },
+    {
+      "char": "寄",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "キ"
+      ],
+      "kun": [
+        "よ.る",
+        "よ.せる"
+      ],
+      "hanviet": "ký",
+      "meaning_vi": "ghé; lại gần",
+      "status": "draft"
+    },
+    {
+      "char": "寒",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "カン"
+      ],
+      "kun": [
+        "さむ.い"
+      ],
+      "hanviet": "hàn",
+      "meaning_vi": "lạnh (thời tiết)",
+      "status": "draft"
+    },
+    {
+      "char": "寝",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "シン"
+      ],
+      "kun": [
+        "ね.る",
+        "ね.かす"
+      ],
+      "hanviet": "tẩm",
+      "meaning_vi": "ngủ",
+      "status": "draft"
+    },
+    {
+      "char": "察",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "サツ"
+      ],
+      "kun": [],
+      "hanviet": "sát",
+      "meaning_vi": "xem xét; quan sát",
+      "status": "draft"
+    },
+    {
+      "char": "寧",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "ネイ"
+      ],
+      "kun": [],
+      "hanviet": "ninh",
+      "meaning_vi": "yên ổn; lịch sự",
+      "status": "draft"
+    },
+    {
+      "char": "寺",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 41,
+      "radical_vi": "thốn",
+      "on": [
+        "ジ"
+      ],
+      "kun": [
+        "てら"
+      ],
+      "hanviet": "tự",
+      "meaning_vi": "chùa",
+      "status": "draft"
+    },
+    {
+      "char": "対",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 41,
+      "radical_vi": "thốn",
+      "on": [
+        "タイ",
+        "ツイ"
+      ],
+      "kun": [],
+      "hanviet": "đối",
+      "meaning_vi": "đối; đối với",
+      "status": "draft"
+    },
+    {
+      "char": "封",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 41,
+      "radical_vi": "thốn",
+      "on": [
+        "フウ",
+        "ホウ"
+      ],
+      "kun": [],
+      "hanviet": "phong",
+      "meaning_vi": "niêm phong; phong bì",
+      "status": "draft"
+    },
+    {
+      "char": "射",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 41,
+      "radical_vi": "thốn",
+      "on": [
+        "シャ"
+      ],
+      "kun": [
+        "い.る"
+      ],
+      "hanviet": "xạ",
+      "meaning_vi": "bắn; chiếu",
+      "status": "draft"
+    },
+    {
+      "char": "将",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 41,
+      "radical_vi": "thốn",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [],
+      "hanviet": "tướng",
+      "meaning_vi": "tướng; sắp sửa",
+      "status": "draft"
+    },
+    {
+      "char": "尋",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 41,
+      "radical_vi": "thốn",
+      "on": [
+        "ジン"
+      ],
+      "kun": [
+        "たず.ねる"
+      ],
+      "hanviet": "tầm",
+      "meaning_vi": "hỏi; tìm",
+      "status": "draft"
+    },
+    {
+      "char": "局",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 44,
+      "radical_vi": "thi",
+      "on": [
+        "キョク"
+      ],
+      "kun": [],
+      "hanviet": "cục",
+      "meaning_vi": "cục; sở",
+      "status": "draft"
+    },
+    {
+      "char": "居",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 44,
+      "radical_vi": "thi",
+      "on": [
+        "キョ"
+      ],
+      "kun": [
+        "い.る"
+      ],
+      "hanviet": "cư",
+      "meaning_vi": "ở; có mặt",
+      "status": "draft"
+    },
+    {
+      "char": "届",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 44,
+      "radical_vi": "thi",
+      "on": [],
+      "kun": [
+        "とど.ける",
+        "とど.く"
+      ],
+      "hanviet": "giới",
+      "meaning_vi": "gửi đến; tới nơi",
+      "status": "draft"
+    },
+    {
+      "char": "展",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 44,
+      "radical_vi": "thi",
+      "on": [
+        "テン"
+      ],
+      "kun": [],
+      "hanviet": "triển",
+      "meaning_vi": "triển khai; mở rộng",
+      "status": "draft"
+    },
+    {
+      "char": "岸",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 46,
+      "radical_vi": "sơn",
+      "on": [
+        "ガン"
+      ],
+      "kun": [
+        "きし"
+      ],
+      "hanviet": "ngạn",
+      "meaning_vi": "bờ",
+      "status": "draft"
+    },
+    {
+      "char": "島",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 46,
+      "radical_vi": "sơn",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "しま"
+      ],
+      "hanviet": "đảo",
+      "meaning_vi": "đảo",
+      "status": "draft"
+    },
+    {
+      "char": "差",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 48,
+      "radical_vi": "công",
+      "on": [
+        "サ"
+      ],
+      "kun": [
+        "さ.す"
+      ],
+      "hanviet": "sai",
+      "meaning_vi": "chênh lệch; giơ ra",
+      "status": "draft"
+    },
+    {
+      "char": "市",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 50,
+      "radical_vi": "cân",
+      "on": [
+        "シ"
+      ],
+      "kun": [
+        "いち"
+      ],
+      "hanviet": "thị",
+      "meaning_vi": "thành phố; chợ",
+      "status": "draft"
+    },
+    {
+      "char": "布",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 50,
+      "radical_vi": "cân",
+      "on": [
+        "フ"
+      ],
+      "kun": [
+        "ぬの"
+      ],
+      "hanviet": "bố",
+      "meaning_vi": "vải",
+      "status": "draft"
+    },
+    {
+      "char": "席",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 50,
+      "radical_vi": "cân",
+      "on": [
+        "セキ"
+      ],
+      "kun": [],
+      "hanviet": "tịch",
+      "meaning_vi": "chỗ ngồi",
+      "status": "draft"
+    },
+    {
+      "char": "常",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 50,
+      "radical_vi": "cân",
+      "on": [
+        "ジョウ"
+      ],
+      "kun": [
+        "つね",
+        "とこ"
+      ],
+      "hanviet": "thường",
+      "meaning_vi": "thường",
+      "status": "draft"
+    },
+    {
+      "char": "帽",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 50,
+      "radical_vi": "cân",
+      "on": [
+        "ボウ"
+      ],
+      "kun": [],
+      "hanviet": "mạo",
+      "meaning_vi": "mũ",
+      "status": "draft"
+    },
+    {
+      "char": "座",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 53,
+      "radical_vi": "nghiễm",
+      "on": [
+        "ザ"
+      ],
+      "kun": [
+        "すわ.る"
+      ],
+      "hanviet": "tọa",
+      "meaning_vi": "ngồi; chỗ ngồi",
+      "status": "draft"
+    },
+    {
+      "char": "庫",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 53,
+      "radical_vi": "nghiễm",
+      "on": [
+        "コ",
+        "ク"
+      ],
+      "kun": [],
+      "hanviet": "khố",
+      "meaning_vi": "kho",
+      "status": "draft"
+    },
+    {
+      "char": "庭",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 53,
+      "radical_vi": "nghiễm",
+      "on": [
+        "テイ"
+      ],
+      "kun": [
+        "にわ"
+      ],
+      "hanviet": "đình",
+      "meaning_vi": "sân; vườn",
+      "status": "draft"
+    },
+    {
+      "char": "廊",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 53,
+      "radical_vi": "nghiễm",
+      "on": [
+        "ロウ"
+      ],
+      "kun": [],
+      "hanviet": "lang",
+      "meaning_vi": "hành lang",
+      "status": "draft"
+    },
+    {
+      "char": "弁",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 55,
+      "radical_vi": "củng",
+      "on": [
+        "ベン"
+      ],
+      "kun": [],
+      "hanviet": "biện",
+      "meaning_vi": "biện; cơm hộp (弁当)",
+      "status": "draft"
+    },
+    {
+      "char": "引",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 57,
+      "radical_vi": "cung",
+      "on": [
+        "イン"
+      ],
+      "kun": [
+        "ひ.く",
+        "ひ.ける"
+      ],
+      "hanviet": "dẫn",
+      "meaning_vi": "kéo",
+      "status": "draft"
+    },
+    {
+      "char": "弱",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 57,
+      "radical_vi": "cung",
+      "on": [
+        "ジャク"
+      ],
+      "kun": [
+        "よわ.い",
+        "よわ.る",
+        "よわ.まる",
+        "よわ.める"
+      ],
+      "hanviet": "nhược",
+      "meaning_vi": "yếu",
+      "status": "draft"
+    },
+    {
+      "char": "弾",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 57,
+      "radical_vi": "cung",
+      "on": [
+        "ダン"
+      ],
+      "kun": [
+        "ひ.く",
+        "はず.む",
+        "たま"
+      ],
+      "hanviet": "đạn",
+      "meaning_vi": "gảy (đàn); đạn; nảy",
+      "status": "draft"
+    },
+    {
+      "char": "当",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 58,
+      "radical_vi": "kệ",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "あ.たる",
+        "あ.てる"
+      ],
+      "hanviet": "đương",
+      "meaning_vi": "đúng; trúng; này",
+      "status": "draft"
+    },
+    {
+      "char": "形",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 59,
+      "radical_vi": "sam",
+      "on": [
+        "ケイ",
+        "ギョウ"
+      ],
+      "kun": [
+        "かた",
+        "かたち"
+      ],
+      "hanviet": "hình",
+      "meaning_vi": "hình dạng",
+      "status": "draft"
+    },
+    {
+      "char": "役",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 60,
+      "radical_vi": "xích",
+      "on": [
+        "ヤク",
+        "エキ"
+      ],
+      "kun": [],
+      "hanviet": "dịch",
+      "meaning_vi": "vai trò; chức vụ",
+      "status": "draft"
+    },
+    {
+      "char": "彼",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 60,
+      "radical_vi": "xích",
+      "on": [
+        "ヒ"
+      ],
+      "kun": [
+        "かれ",
+        "かの"
+      ],
+      "hanviet": "bỉ",
+      "meaning_vi": "anh ấy; kia",
+      "status": "draft"
+    },
+    {
+      "char": "律",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 60,
+      "radical_vi": "xích",
+      "on": [
+        "リツ",
+        "リチ"
+      ],
+      "kun": [],
+      "hanviet": "luật",
+      "meaning_vi": "luật",
+      "status": "draft"
+    },
+    {
+      "char": "徒",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 60,
+      "radical_vi": "xích",
+      "on": [
+        "ト"
+      ],
+      "kun": [],
+      "hanviet": "đồ",
+      "meaning_vi": "học trò; đi bộ",
+      "status": "draft"
+    },
+    {
+      "char": "御",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 60,
+      "radical_vi": "xích",
+      "on": [
+        "ギョ",
+        "ゴ"
+      ],
+      "kun": [
+        "おん",
+        "お"
+      ],
+      "hanviet": "ngự",
+      "meaning_vi": "ngự; (tiền tố kính ngữ)",
+      "status": "draft"
+    },
+    {
+      "char": "復",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 60,
+      "radical_vi": "xích",
+      "on": [
+        "フク"
+      ],
+      "kun": [],
+      "hanviet": "phục",
+      "meaning_vi": "trở lại; ôn",
+      "status": "draft"
+    },
+    {
+      "char": "必",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "ヒツ"
+      ],
+      "kun": [
+        "かなら.ず"
+      ],
+      "hanviet": "tất",
+      "meaning_vi": "tất yếu; nhất định",
+      "status": "draft"
+    },
+    {
+      "char": "忘",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "ボウ"
+      ],
+      "kun": [
+        "わす.れる"
+      ],
+      "hanviet": "vong",
+      "meaning_vi": "quên",
+      "status": "draft"
+    },
+    {
+      "char": "忙",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "ボウ"
+      ],
+      "kun": [
+        "いそが.しい"
+      ],
+      "hanviet": "mang",
+      "meaning_vi": "bận",
+      "status": "draft"
+    },
+    {
+      "char": "念",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "ネン"
+      ],
+      "kun": [],
+      "hanviet": "niệm",
+      "meaning_vi": "ý niệm",
+      "status": "draft"
+    },
+    {
+      "char": "怒",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "ド"
+      ],
+      "kun": [
+        "いか.る",
+        "おこ.る"
+      ],
+      "hanviet": "nộ",
+      "meaning_vi": "giận",
+      "status": "draft"
+    },
+    {
+      "char": "怖",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "フ"
+      ],
+      "kun": [
+        "こわ.い"
+      ],
+      "hanviet": "bố",
+      "meaning_vi": "sợ",
+      "status": "draft"
+    },
+    {
+      "char": "性",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "セイ",
+        "ショウ"
+      ],
+      "kun": [],
+      "hanviet": "tính",
+      "meaning_vi": "tính; giới tính",
+      "status": "draft"
+    },
+    {
+      "char": "恥",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "チ"
+      ],
+      "kun": [
+        "は.じる",
+        "はじ",
+        "は.じらう",
+        "は.ずかしい"
+      ],
+      "hanviet": "sỉ",
+      "meaning_vi": "xấu hổ",
+      "status": "draft"
+    },
+    {
+      "char": "息",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "ソク"
+      ],
+      "kun": [
+        "いき"
+      ],
+      "hanviet": "tức",
+      "meaning_vi": "hơi thở; con trai (息子)",
+      "status": "draft"
+    },
+    {
+      "char": "悲",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "ヒ"
+      ],
+      "kun": [
+        "かな.しい",
+        "かな.しむ"
+      ],
+      "hanviet": "bi",
+      "meaning_vi": "buồn",
+      "status": "draft"
+    },
+    {
+      "char": "慣",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "カン"
+      ],
+      "kun": [
+        "な.れる",
+        "な.らす"
+      ],
+      "hanviet": "quán",
+      "meaning_vi": "quen",
+      "status": "draft"
+    },
+    {
+      "char": "慮",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "リョ"
+      ],
+      "kun": [],
+      "hanviet": "lự",
+      "meaning_vi": "suy nghĩ; lo",
+      "status": "draft"
+    },
+    {
+      "char": "懸",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 20,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "ケン",
+        "ケ"
+      ],
+      "kun": [
+        "か.ける",
+        "か.かる"
+      ],
+      "hanviet": "huyền",
+      "meaning_vi": "treo; dốc sức",
+      "status": "draft"
+    },
+    {
+      "char": "戦",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 62,
+      "radical_vi": "qua",
+      "on": [
+        "セン"
+      ],
+      "kun": [
+        "いくさ",
+        "たたか.う"
+      ],
+      "hanviet": "chiến",
+      "meaning_vi": "chiến tranh",
+      "status": "draft"
+    },
+    {
+      "char": "戸",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 63,
+      "radical_vi": "hộ",
+      "on": [
+        "コ"
+      ],
+      "kun": [
+        "と"
+      ],
+      "hanviet": "hộ",
+      "meaning_vi": "cửa",
+      "status": "draft"
+    },
+    {
+      "char": "戻",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 63,
+      "radical_vi": "hộ",
+      "on": [
+        "レイ"
+      ],
+      "kun": [
+        "もど.る",
+        "もど.す"
+      ],
+      "hanviet": "lệ",
+      "meaning_vi": "quay lại",
+      "status": "draft"
+    },
+    {
+      "char": "房",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 63,
+      "radical_vi": "hộ",
+      "on": [
+        "ボウ"
+      ],
+      "kun": [
+        "ふさ"
+      ],
+      "hanviet": "phòng",
+      "meaning_vi": "phòng; chùm",
+      "status": "draft"
+    },
+    {
+      "char": "所",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 63,
+      "radical_vi": "hộ",
+      "on": [
+        "ショ"
+      ],
+      "kun": [
+        "ところ"
+      ],
+      "hanviet": "sở",
+      "meaning_vi": "nơi; chỗ",
+      "status": "draft"
+    },
+    {
+      "char": "打",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "ダ"
+      ],
+      "kun": [
+        "う.つ"
+      ],
+      "hanviet": "đả",
+      "meaning_vi": "đánh",
+      "status": "draft"
+    },
+    {
+      "char": "払",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "フツ"
+      ],
+      "kun": [
+        "はら.う"
+      ],
+      "hanviet": "phất",
+      "meaning_vi": "trả (tiền); phủi",
+      "status": "draft"
+    },
+    {
+      "char": "承",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [
+        "うけたまわ.る"
+      ],
+      "hanviet": "thừa",
+      "meaning_vi": "tiếp nhận; đồng ý",
+      "status": "draft"
+    },
+    {
+      "char": "技",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "ギ"
+      ],
+      "kun": [
+        "わざ"
+      ],
+      "hanviet": "kỹ",
+      "meaning_vi": "kỹ năng",
+      "status": "draft"
+    },
+    {
+      "char": "投",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "な.げる"
+      ],
+      "hanviet": "đầu",
+      "meaning_vi": "ném",
+      "status": "draft"
+    },
+    {
+      "char": "折",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "セツ"
+      ],
+      "kun": [
+        "お.る",
+        "おり",
+        "お.れる"
+      ],
+      "hanviet": "chiết",
+      "meaning_vi": "gấp; bẻ gãy",
+      "status": "draft"
+    },
+    {
+      "char": "押",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "オウ"
+      ],
+      "kun": [
+        "お.す",
+        "お.さえる"
+      ],
+      "hanviet": "áp",
+      "meaning_vi": "ấn; đẩy",
+      "status": "draft"
+    },
+    {
+      "char": "招",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [
+        "まね.く"
+      ],
+      "hanviet": "chiêu",
+      "meaning_vi": "mời",
+      "status": "draft"
+    },
+    {
+      "char": "拝",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "ハイ"
+      ],
+      "kun": [
+        "おが.む"
+      ],
+      "hanviet": "bái",
+      "meaning_vi": "lạy; kính (khiêm nhường)",
+      "status": "draft"
+    },
+    {
+      "char": "拾",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "シュウ",
+        "ジュウ"
+      ],
+      "kun": [
+        "ひろ.う"
+      ],
+      "hanviet": "thập",
+      "meaning_vi": "nhặt",
+      "status": "draft"
+    },
+    {
+      "char": "指",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "シ"
+      ],
+      "kun": [
+        "ゆび",
+        "さ.す"
+      ],
+      "hanviet": "chỉ",
+      "meaning_vi": "ngón tay; chỉ",
+      "status": "draft"
+    },
+    {
+      "char": "捕",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "ホ"
+      ],
+      "kun": [
+        "と.らえる",
+        "と.らわれる",
+        "と.る",
+        "つか.まえる",
+        "つか.まる"
+      ],
+      "hanviet": "bổ",
+      "meaning_vi": "bắt",
+      "status": "draft"
+    },
+    {
+      "char": "捨",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "シャ"
+      ],
+      "kun": [
+        "す.てる"
+      ],
+      "hanviet": "xả",
+      "meaning_vi": "vứt bỏ",
+      "status": "draft"
+    },
+    {
+      "char": "掃",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "ソウ"
+      ],
+      "kun": [
+        "は.く"
+      ],
+      "hanviet": "tảo",
+      "meaning_vi": "quét",
+      "status": "draft"
+    },
+    {
+      "char": "授",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "ジュ"
+      ],
+      "kun": [
+        "さず.ける",
+        "さず.かる"
+      ],
+      "hanviet": "thụ",
+      "meaning_vi": "trao; truyền thụ",
+      "status": "draft"
+    },
+    {
+      "char": "掛",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [],
+      "kun": [
+        "か.ける",
+        "か.かる",
+        "かかり"
+      ],
+      "hanviet": "quải",
+      "meaning_vi": "treo; tốn (thời gian)",
+      "status": "draft"
+    },
+    {
+      "char": "探",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "タン"
+      ],
+      "kun": [
+        "さぐ.る",
+        "さが.す"
+      ],
+      "hanviet": "thám",
+      "meaning_vi": "tìm",
+      "status": "draft"
+    },
+    {
+      "char": "換",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "カン"
+      ],
+      "kun": [
+        "か.える",
+        "か.わる"
+      ],
+      "hanviet": "hoán",
+      "meaning_vi": "đổi",
+      "status": "draft"
+    },
+    {
+      "char": "揺",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "ヨウ"
+      ],
+      "kun": [
+        "ゆ.れる",
+        "ゆ.る",
+        "ゆ.らぐ",
+        "ゆ.るぐ",
+        "ゆ.する",
+        "ゆ.さぶる",
+        "ゆ.すぶる"
+      ],
+      "hanviet": "dao",
+      "meaning_vi": "rung; lắc",
+      "status": "draft"
+    },
+    {
+      "char": "撮",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "サツ"
+      ],
+      "kun": [
+        "と.る"
+      ],
+      "hanviet": "toát",
+      "meaning_vi": "chụp (ảnh)",
+      "status": "draft"
+    },
+    {
+      "char": "支",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 65,
+      "radical_vi": "chi",
+      "on": [
+        "シ"
+      ],
+      "kun": [
+        "ささ.える"
+      ],
+      "hanviet": "chi",
+      "meaning_vi": "chống đỡ; chi",
+      "status": "draft"
+    },
+    {
+      "char": "放",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 66,
+      "radical_vi": "phộc",
+      "on": [
+        "ホウ"
+      ],
+      "kun": [
+        "はな.す",
+        "はな.つ",
+        "はな.れる"
+      ],
+      "hanviet": "phóng",
+      "meaning_vi": "thả; phóng",
+      "status": "draft"
+    },
+    {
+      "char": "政",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 66,
+      "radical_vi": "phộc",
+      "on": [
+        "セイ",
+        "ショウ"
+      ],
+      "kun": [
+        "まつりごと"
+      ],
+      "hanviet": "chính",
+      "meaning_vi": "chính trị",
+      "status": "draft"
+    },
+    {
+      "char": "故",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 66,
+      "radical_vi": "phộc",
+      "on": [
+        "コ"
+      ],
+      "kun": [
+        "ゆえ"
+      ],
+      "hanviet": "cố",
+      "meaning_vi": "cũ; lý do; sự cố",
+      "status": "draft"
+    },
+    {
+      "char": "敗",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 66,
+      "radical_vi": "phộc",
+      "on": [
+        "ハイ"
+      ],
+      "kun": [
+        "やぶ.れる"
+      ],
+      "hanviet": "bại",
+      "meaning_vi": "thua; thất bại",
+      "status": "draft"
+    },
+    {
+      "char": "散",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 66,
+      "radical_vi": "phộc",
+      "on": [
+        "サン"
+      ],
+      "kun": [
+        "ち.る",
+        "ち.らす",
+        "ち.らかす",
+        "ち.らかる"
+      ],
+      "hanviet": "tán",
+      "meaning_vi": "rải rác; tản",
+      "status": "draft"
+    },
+    {
+      "char": "数",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 66,
+      "radical_vi": "phộc",
+      "on": [
+        "スウ",
+        "ス"
+      ],
+      "kun": [
+        "かず",
+        "かぞ.える"
+      ],
+      "hanviet": "số",
+      "meaning_vi": "số; đếm",
+      "status": "draft"
+    },
+    {
+      "char": "易",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "エキ",
+        "イ"
+      ],
+      "kun": [
+        "やさ.しい",
+        "やす.い"
+      ],
+      "hanviet": "dị",
+      "on_hv": {
+        "エキ": "dịch"
+      },
+      "meaning_vi": "dễ; trao đổi",
+      "status": "draft"
+    },
+    {
+      "char": "昔",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "セキ",
+        "シャク"
+      ],
+      "kun": [
+        "むかし"
+      ],
+      "hanviet": "tích",
+      "meaning_vi": "ngày xưa",
+      "status": "draft"
+    },
+    {
+      "char": "星",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "セイ",
+        "ショウ"
+      ],
+      "kun": [
+        "ほし"
+      ],
+      "hanviet": "tinh",
+      "meaning_vi": "sao",
+      "status": "draft"
+    },
+    {
+      "char": "昨",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "サク"
+      ],
+      "kun": [],
+      "hanviet": "tạc",
+      "meaning_vi": "hôm qua; trước đây",
+      "status": "draft"
+    },
+    {
+      "char": "晩",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "バン"
+      ],
+      "kun": [],
+      "hanviet": "vãn",
+      "meaning_vi": "buổi tối",
+      "status": "draft"
+    },
+    {
+      "char": "普",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "フ"
+      ],
+      "kun": [],
+      "hanviet": "phổ",
+      "meaning_vi": "phổ biến",
+      "status": "draft"
+    },
+    {
+      "char": "景",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "ケイ"
+      ],
+      "kun": [],
+      "hanviet": "cảnh",
+      "meaning_vi": "cảnh; phong cảnh",
+      "status": "draft"
+    },
+    {
+      "char": "晴",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "セイ"
+      ],
+      "kun": [
+        "は.れる",
+        "は.らす"
+      ],
+      "hanviet": "tình",
+      "meaning_vi": "nắng; quang đãng",
+      "status": "draft"
+    },
+    {
+      "char": "暇",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "カ"
+      ],
+      "kun": [
+        "ひま"
+      ],
+      "hanviet": "hạ",
+      "meaning_vi": "rảnh rỗi",
+      "status": "draft"
+    },
+    {
+      "char": "暑",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "ショ"
+      ],
+      "kun": [
+        "あつ.い"
+      ],
+      "hanviet": "thử",
+      "meaning_vi": "nóng (thời tiết)",
+      "status": "draft"
+    },
+    {
+      "char": "暖",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "ダン"
+      ],
+      "kun": [
+        "あたた.か",
+        "あたた.かい",
+        "あたた.まる",
+        "あたた.める"
+      ],
+      "hanviet": "noãn",
+      "meaning_vi": "ấm",
+      "status": "draft"
+    },
+    {
+      "char": "暗",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "アン"
+      ],
+      "kun": [
+        "くら.い"
+      ],
+      "hanviet": "ám",
+      "meaning_vi": "tối",
+      "status": "draft"
+    },
+    {
+      "char": "暮",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "ボ"
+      ],
+      "kun": [
+        "く.れる",
+        "く.らす"
+      ],
+      "hanviet": "mộ",
+      "meaning_vi": "sinh sống; chiều tối",
+      "status": "draft"
+    },
+    {
+      "char": "曇",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 72,
+      "radical_vi": "nhật",
+      "on": [
+        "ドン"
+      ],
+      "kun": [
+        "くも.る"
+      ],
+      "hanviet": "đàm",
+      "meaning_vi": "mây mù; u ám",
+      "status": "draft"
+    },
+    {
+      "char": "曲",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 73,
+      "radical_vi": "viết",
+      "on": [
+        "キョク"
+      ],
+      "kun": [
+        "ま.がる",
+        "ま.げる"
+      ],
+      "hanviet": "khúc",
+      "meaning_vi": "cong; khúc nhạc",
+      "status": "draft"
+    },
+    {
+      "char": "替",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 73,
+      "radical_vi": "viết",
+      "on": [
+        "タイ"
+      ],
+      "kun": [
+        "か.える",
+        "か.わる"
+      ],
+      "hanviet": "thế",
+      "meaning_vi": "thay",
+      "status": "draft"
+    },
+    {
+      "char": "最",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 13,
+      "radical_vi": "quynh",
+      "on": [
+        "サイ"
+      ],
+      "kun": [
+        "もっと.も"
+      ],
+      "hanviet": "tối",
+      "meaning_vi": "nhất",
+      "status": "draft"
+    },
+    {
+      "char": "机",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "キ"
+      ],
+      "kun": [
+        "つくえ"
+      ],
+      "hanviet": "kỷ",
+      "meaning_vi": "bàn (học, làm việc)",
+      "status": "draft"
+    },
+    {
+      "char": "村",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "ソン"
+      ],
+      "kun": [
+        "むら"
+      ],
+      "hanviet": "thôn",
+      "meaning_vi": "làng",
+      "status": "draft"
+    },
+    {
+      "char": "束",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "ソク"
+      ],
+      "kun": [
+        "たば"
+      ],
+      "hanviet": "thúc",
+      "meaning_vi": "bó",
+      "status": "draft"
+    },
+    {
+      "char": "林",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "リン"
+      ],
+      "kun": [
+        "はやし"
+      ],
+      "hanviet": "lâm",
+      "meaning_vi": "rừng nhỏ",
+      "status": "draft"
+    },
+    {
+      "char": "果",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "カ"
+      ],
+      "kun": [
+        "は.たす",
+        "は.てる",
+        "は.て"
+      ],
+      "hanviet": "quả",
+      "meaning_vi": "quả; kết quả",
+      "status": "draft"
+    },
+    {
+      "char": "枝",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "シ"
+      ],
+      "kun": [
+        "えだ"
+      ],
+      "hanviet": "chi",
+      "meaning_vi": "cành",
+      "status": "draft"
+    },
+    {
+      "char": "柔",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "ジュウ",
+        "ニュウ"
+      ],
+      "kun": [
+        "やわ.らか",
+        "やわ.らかい"
+      ],
+      "hanviet": "nhu",
+      "meaning_vi": "mềm",
+      "status": "draft"
+    },
+    {
+      "char": "案",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "アン"
+      ],
+      "kun": [],
+      "hanviet": "án",
+      "meaning_vi": "đề án; dẫn",
+      "status": "draft"
+    },
+    {
+      "char": "棒",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "ボウ"
+      ],
+      "kun": [],
+      "hanviet": "bổng",
+      "meaning_vi": "gậy",
+      "status": "draft"
+    },
+    {
+      "char": "棚",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [],
+      "kun": [
+        "たな"
+      ],
+      "hanviet": "bằng",
+      "meaning_vi": "kệ; giá",
+      "status": "draft"
+    },
+    {
+      "char": "森",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "シン"
+      ],
+      "kun": [
+        "もり"
+      ],
+      "hanviet": "sâm",
+      "meaning_vi": "rừng",
+      "status": "draft"
+    },
+    {
+      "char": "植",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "ショク"
+      ],
+      "kun": [
+        "う.える",
+        "う.わる"
+      ],
+      "hanviet": "thực",
+      "meaning_vi": "trồng",
+      "status": "draft"
+    },
+    {
+      "char": "構",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "コウ"
+      ],
+      "kun": [
+        "かま.える",
+        "かま.う"
+      ],
+      "hanviet": "cấu",
+      "meaning_vi": "cấu trúc; để tâm",
+      "status": "draft"
+    },
+    {
+      "char": "横",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "オウ"
+      ],
+      "kun": [
+        "よこ"
+      ],
+      "hanviet": "hoành",
+      "meaning_vi": "ngang; bên cạnh",
+      "status": "draft"
+    },
+    {
+      "char": "橋",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "キョウ"
+      ],
+      "kun": [
+        "はし"
+      ],
+      "hanviet": "kiều",
+      "meaning_vi": "cầu",
+      "status": "draft"
+    },
+    {
+      "char": "機",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "キ"
+      ],
+      "kun": [
+        "はた"
+      ],
+      "hanviet": "cơ",
+      "meaning_vi": "máy; cơ hội",
+      "status": "draft"
+    },
+    {
+      "char": "次",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 76,
+      "radical_vi": "khiếm",
+      "on": [
+        "ジ",
+        "シ"
+      ],
+      "kun": [
+        "つ.ぐ",
+        "つぎ"
+      ],
+      "hanviet": "thứ",
+      "meaning_vi": "tiếp theo; lần",
+      "status": "draft"
+    },
+    {
+      "char": "欲",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 76,
+      "radical_vi": "khiếm",
+      "on": [
+        "ヨク"
+      ],
+      "kun": [
+        "ほっ.する",
+        "ほ.しい"
+      ],
+      "hanviet": "dục",
+      "meaning_vi": "muốn; ham",
+      "status": "draft"
+    },
+    {
+      "char": "歯",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 77,
+      "radical_vi": "chỉ",
+      "on": [
+        "シ"
+      ],
+      "kun": [
+        "は"
+      ],
+      "hanviet": "xỉ",
+      "meaning_vi": "răng",
+      "status": "draft"
+    },
+    {
+      "char": "歳",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 77,
+      "radical_vi": "chỉ",
+      "on": [
+        "サイ",
+        "セイ"
+      ],
+      "kun": [
+        "とし"
+      ],
+      "hanviet": "tuế",
+      "meaning_vi": "tuổi; năm",
+      "status": "draft"
+    },
+    {
+      "char": "歴",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 77,
+      "radical_vi": "chỉ",
+      "on": [
+        "レキ"
+      ],
+      "kun": [],
+      "hanviet": "lịch",
+      "meaning_vi": "lịch sử; trải qua",
+      "status": "draft"
+    },
+    {
+      "char": "残",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 78,
+      "radical_vi": "ngạt",
+      "on": [
+        "ザン"
+      ],
+      "kun": [
+        "のこ.る",
+        "のこ.す"
+      ],
+      "hanviet": "tàn",
+      "meaning_vi": "còn lại",
+      "status": "draft"
+    },
+    {
+      "char": "段",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 79,
+      "radical_vi": "thù",
+      "on": [
+        "ダン"
+      ],
+      "kun": [],
+      "hanviet": "đoạn",
+      "meaning_vi": "bậc; đoạn",
+      "status": "draft"
+    },
+    {
+      "char": "比",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 81,
+      "radical_vi": "tỉ",
+      "on": [
+        "ヒ"
+      ],
+      "kun": [
+        "くら.べる"
+      ],
+      "hanviet": "tỉ",
+      "meaning_vi": "so sánh",
+      "status": "draft"
+    },
+    {
+      "char": "毛",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 82,
+      "radical_vi": "mao",
+      "on": [
+        "モウ"
+      ],
+      "kun": [
+        "け"
+      ],
+      "hanviet": "mao",
+      "meaning_vi": "lông; tóc",
+      "status": "draft"
+    },
+    {
+      "char": "民",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 83,
+      "radical_vi": "thị",
+      "on": [
+        "ミン"
+      ],
+      "kun": [
+        "たみ"
+      ],
+      "hanviet": "dân",
+      "meaning_vi": "dân",
+      "status": "draft"
+    },
+    {
+      "char": "汚",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "オ"
+      ],
+      "kun": [
+        "けが.す",
+        "けが.れる",
+        "けが.らわしい",
+        "よご.す",
+        "よご.れる",
+        "きたな.い"
+      ],
+      "hanviet": "ô",
+      "meaning_vi": "bẩn",
+      "status": "draft"
+    },
+    {
+      "char": "池",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "チ"
+      ],
+      "kun": [
+        "いけ"
+      ],
+      "hanviet": "trì",
+      "meaning_vi": "ao",
+      "status": "draft"
+    },
+    {
+      "char": "決",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "ケツ"
+      ],
+      "kun": [
+        "き.める",
+        "き.まる"
+      ],
+      "hanviet": "quyết",
+      "meaning_vi": "quyết định",
+      "status": "draft"
+    },
+    {
+      "char": "汽",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "キ"
+      ],
+      "kun": [],
+      "hanviet": "khí",
+      "meaning_vi": "hơi nước",
+      "status": "draft"
+    },
+    {
+      "char": "沸",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "フツ"
+      ],
+      "kun": [
+        "わ.く",
+        "わ.かす"
+      ],
+      "hanviet": "phí",
+      "meaning_vi": "sôi; đun sôi",
+      "status": "draft"
+    },
+    {
+      "char": "治",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "ジ",
+        "チ"
+      ],
+      "kun": [
+        "おさ.める",
+        "おさ.まる",
+        "なお.る",
+        "なお.す"
+      ],
+      "hanviet": "trị",
+      "meaning_vi": "chữa; trị",
+      "status": "draft"
+    },
+    {
+      "char": "泊",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "ハク"
+      ],
+      "kun": [
+        "と.まる",
+        "と.める"
+      ],
+      "hanviet": "bạc",
+      "meaning_vi": "trọ; nghỉ lại",
+      "status": "draft"
+    },
+    {
+      "char": "法",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "ホウ",
+        "ハッ",
+        "ホッ"
+      ],
+      "kun": [],
+      "hanviet": "pháp",
+      "meaning_vi": "phép; luật",
+      "status": "draft"
+    },
+    {
+      "char": "泣",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "キュウ"
+      ],
+      "kun": [
+        "な.く"
+      ],
+      "hanviet": "khấp",
+      "meaning_vi": "khóc",
+      "status": "draft"
+    },
+    {
+      "char": "泥",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "デイ"
+      ],
+      "kun": [
+        "どろ"
+      ],
+      "hanviet": "nê",
+      "meaning_vi": "bùn",
+      "status": "draft"
+    },
+    {
+      "char": "泳",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "エイ"
+      ],
+      "kun": [
+        "およ.ぐ"
+      ],
+      "hanviet": "vịnh",
+      "meaning_vi": "bơi",
+      "status": "draft"
+    },
+    {
+      "char": "洗",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "セン"
+      ],
+      "kun": [
+        "あら.う"
+      ],
+      "hanviet": "tẩy",
+      "meaning_vi": "rửa",
+      "status": "draft"
+    },
+    {
+      "char": "活",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "カツ"
+      ],
+      "kun": [],
+      "hanviet": "hoạt",
+      "meaning_vi": "sống; hoạt động",
+      "status": "draft"
+    },
+    {
+      "char": "浅",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "セン"
+      ],
+      "kun": [
+        "あさ.い"
+      ],
+      "hanviet": "thiển",
+      "meaning_vi": "nông; cạn",
+      "status": "draft"
+    },
+    {
+      "char": "消",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [
+        "き.える",
+        "け.す"
+      ],
+      "hanviet": "tiêu",
+      "meaning_vi": "tắt; biến mất",
+      "status": "draft"
+    },
+    {
+      "char": "涼",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "リョウ"
+      ],
+      "kun": [
+        "すず.しい",
+        "すず.む"
+      ],
+      "hanviet": "lương",
+      "meaning_vi": "mát",
+      "status": "draft"
+    },
+    {
+      "char": "深",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "シン"
+      ],
+      "kun": [
+        "ふか.い",
+        "ふか.まる",
+        "ふか.める"
+      ],
+      "hanviet": "thâm",
+      "meaning_vi": "sâu",
+      "status": "draft"
+    },
+    {
+      "char": "済",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "サイ"
+      ],
+      "kun": [
+        "す.む",
+        "す.ます"
+      ],
+      "hanviet": "tế",
+      "meaning_vi": "xong; giải quyết",
+      "status": "draft"
+    },
+    {
+      "char": "渡",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "ト"
+      ],
+      "kun": [
+        "わた.る",
+        "わた.す"
+      ],
+      "hanviet": "độ",
+      "meaning_vi": "qua; trao",
+      "status": "draft"
+    },
+    {
+      "char": "温",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "オン"
+      ],
+      "kun": [
+        "あたた.か",
+        "あたた.かい",
+        "あたた.まる",
+        "あたた.める"
+      ],
+      "hanviet": "ôn",
+      "meaning_vi": "ấm; ôn",
+      "status": "draft"
+    },
+    {
+      "char": "港",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "コウ"
+      ],
+      "kun": [
+        "みなと"
+      ],
+      "hanviet": "cảng",
+      "meaning_vi": "cảng",
+      "status": "draft"
+    },
+    {
+      "char": "湖",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "コ"
+      ],
+      "kun": [
+        "みずうみ"
+      ],
+      "hanviet": "hồ",
+      "meaning_vi": "hồ",
+      "status": "draft"
+    },
+    {
+      "char": "湯",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "ゆ"
+      ],
+      "hanviet": "thang",
+      "meaning_vi": "nước nóng",
+      "status": "draft"
+    },
+    {
+      "char": "準",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "ジュン"
+      ],
+      "kun": [],
+      "hanviet": "chuẩn",
+      "meaning_vi": "chuẩn",
+      "status": "draft"
+    },
+    {
+      "char": "滑",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "カツ",
+        "コツ"
+      ],
+      "kun": [
+        "すべ.る",
+        "なめ.らか"
+      ],
+      "hanviet": "hoạt",
+      "meaning_vi": "trượt; trơn",
+      "status": "draft"
+    },
+    {
+      "char": "漫",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "マン"
+      ],
+      "kun": [],
+      "hanviet": "mạn",
+      "meaning_vi": "tràn lan; tùy ý",
+      "status": "draft"
+    },
+    {
+      "char": "漬",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [],
+      "kun": [
+        "つ.ける",
+        "つ.かる"
+      ],
+      "hanviet": "tí",
+      "meaning_vi": "ngâm; muối (dưa)",
+      "status": "draft"
+    },
+    {
+      "char": "濯",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 17,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "タク"
+      ],
+      "kun": [],
+      "hanviet": "trạc",
+      "meaning_vi": "giặt",
+      "status": "draft"
+    },
+    {
+      "char": "灯",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 86,
+      "radical_vi": "hoả",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "ひ"
+      ],
+      "hanviet": "đăng",
+      "meaning_vi": "đèn",
+      "status": "draft"
+    },
+    {
+      "char": "灰",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 86,
+      "radical_vi": "hoả",
+      "on": [
+        "カイ"
+      ],
+      "kun": [
+        "はい"
+      ],
+      "hanviet": "hôi",
+      "meaning_vi": "tro",
+      "status": "draft"
+    },
+    {
+      "char": "点",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 86,
+      "radical_vi": "hoả",
+      "on": [
+        "テン"
+      ],
+      "kun": [],
+      "hanviet": "điểm",
+      "meaning_vi": "điểm",
+      "status": "draft"
+    },
+    {
+      "char": "為",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 86,
+      "radical_vi": "hoả",
+      "on": [
+        "イ"
+      ],
+      "kun": [
+        "ため"
+      ],
+      "hanviet": "vi",
+      "meaning_vi": "vì; làm",
+      "status": "draft"
+    },
+    {
+      "char": "無",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 86,
+      "radical_vi": "hoả",
+      "on": [
+        "ム",
+        "ブ"
+      ],
+      "kun": [
+        "な.い"
+      ],
+      "hanviet": "vô",
+      "meaning_vi": "không; vô",
+      "status": "draft"
+    },
+    {
+      "char": "焼",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 86,
+      "radical_vi": "hoả",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [
+        "や.く",
+        "や.ける"
+      ],
+      "hanviet": "thiêu",
+      "meaning_vi": "nướng; đốt",
+      "status": "draft"
+    },
+    {
+      "char": "煩",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 86,
+      "radical_vi": "hoả",
+      "on": [
+        "ハン",
+        "ボン"
+      ],
+      "kun": [
+        "わずら.う",
+        "わずら.わす"
+      ],
+      "hanviet": "phiền",
+      "meaning_vi": "phiền; ồn ào (煩い)",
+      "status": "draft"
+    },
+    {
+      "char": "熱",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 86,
+      "radical_vi": "hoả",
+      "on": [
+        "ネツ"
+      ],
+      "kun": [
+        "あつ.い"
+      ],
+      "hanviet": "nhiệt",
+      "meaning_vi": "nóng; nhiệt; sốt",
+      "status": "draft"
+    },
+    {
+      "char": "片",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 91,
+      "radical_vi": "phiến",
+      "on": [
+        "ヘン"
+      ],
+      "kun": [
+        "かた"
+      ],
+      "hanviet": "phiến",
+      "meaning_vi": "mảnh; một phía",
+      "status": "draft"
+    },
+    {
+      "char": "狭",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 94,
+      "radical_vi": "khuyển",
+      "on": [
+        "キョウ"
+      ],
+      "kun": [
+        "せま.い",
+        "せば.める",
+        "せば.まる"
+      ],
+      "hanviet": "hiệp",
+      "meaning_vi": "hẹp",
+      "status": "draft"
+    },
+    {
+      "char": "猫",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 94,
+      "radical_vi": "khuyển",
+      "on": [
+        "ビョウ"
+      ],
+      "kun": [
+        "ねこ"
+      ],
+      "hanviet": "miêu",
+      "meaning_vi": "mèo",
+      "status": "draft"
+    },
+    {
+      "char": "玄",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 95,
+      "radical_vi": "huyền",
+      "on": [
+        "ゲン"
+      ],
+      "kun": [],
+      "hanviet": "huyền",
+      "meaning_vi": "đen; sâu xa",
+      "status": "draft"
+    },
+    {
+      "char": "珍",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 96,
+      "radical_vi": "ngọc",
+      "on": [
+        "チン"
+      ],
+      "kun": [
+        "めずら.しい"
+      ],
+      "hanviet": "trân",
+      "meaning_vi": "hiếm; lạ",
+      "status": "draft"
+    },
+    {
+      "char": "瓶",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 98,
+      "radical_vi": "ngõa",
+      "on": [
+        "ビン"
+      ],
+      "kun": [],
+      "hanviet": "bình",
+      "meaning_vi": "bình; chai",
+      "status": "draft"
+    },
+    {
+      "char": "甘",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 99,
+      "radical_vi": "cam",
+      "on": [
+        "カン"
+      ],
+      "kun": [
+        "あま.い",
+        "あま.える",
+        "あま.やかす"
+      ],
+      "hanviet": "cam",
+      "meaning_vi": "ngọt; nuông chiều",
+      "status": "draft"
+    },
+    {
+      "char": "産",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 100,
+      "radical_vi": "sinh",
+      "on": [
+        "サン"
+      ],
+      "kun": [
+        "う.む",
+        "う.まれる",
+        "うぶ"
+      ],
+      "hanviet": "sản",
+      "meaning_vi": "sinh; sản xuất",
+      "status": "draft"
+    },
+    {
+      "char": "由",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 102,
+      "radical_vi": "điền",
+      "on": [
+        "ユ",
+        "ユウ",
+        "ユイ"
+      ],
+      "kun": [
+        "よし"
+      ],
+      "hanviet": "do",
+      "meaning_vi": "lý do",
+      "status": "draft"
+    },
+    {
+      "char": "申",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 102,
+      "radical_vi": "điền",
+      "on": [
+        "シン"
+      ],
+      "kun": [
+        "もう.す"
+      ],
+      "hanviet": "thân",
+      "meaning_vi": "nói (khiêm nhường); trình",
+      "status": "draft"
+    },
+    {
+      "char": "留",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 102,
+      "radical_vi": "điền",
+      "on": [
+        "リュウ",
+        "ル"
+      ],
+      "kun": [
+        "と.める",
+        "と.まる"
+      ],
+      "hanviet": "lưu",
+      "meaning_vi": "ở lại; giữ",
+      "status": "draft"
+    },
+    {
+      "char": "番",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 102,
+      "radical_vi": "điền",
+      "on": [
+        "バン"
+      ],
+      "kun": [],
+      "hanviet": "phiên",
+      "meaning_vi": "lượt; số thứ tự; canh gác",
+      "status": "draft"
+    },
+    {
+      "char": "畳",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 102,
+      "radical_vi": "điền",
+      "on": [
+        "ジョウ"
+      ],
+      "kun": [
+        "たたみ",
+        "たた.む"
+      ],
+      "hanviet": "điệp",
+      "meaning_vi": "chiếu tatami; gấp",
+      "status": "draft"
+    },
+    {
+      "char": "疲",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 104,
+      "radical_vi": "nạch",
+      "on": [
+        "ヒ"
+      ],
+      "kun": [
+        "つか.れる"
+      ],
+      "hanviet": "bì",
+      "meaning_vi": "mệt",
+      "status": "draft"
+    },
+    {
+      "char": "痛",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 104,
+      "radical_vi": "nạch",
+      "on": [
+        "ツウ"
+      ],
+      "kun": [
+        "いた.い",
+        "いた.む",
+        "いた.める"
+      ],
+      "hanviet": "thống",
+      "meaning_vi": "đau",
+      "status": "draft"
+    },
+    {
+      "char": "痩",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 104,
+      "radical_vi": "nạch",
+      "on": [
+        "ソウ"
+      ],
+      "kun": [
+        "や.せる"
+      ],
+      "hanviet": "sấu",
+      "meaning_vi": "gầy",
+      "status": "draft"
+    },
+    {
+      "char": "登",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 105,
+      "radical_vi": "bát",
+      "on": [
+        "トウ",
+        "ト"
+      ],
+      "kun": [
+        "のぼ.る"
+      ],
+      "hanviet": "đăng",
+      "meaning_vi": "leo; trèo",
+      "status": "draft"
+    },
+    {
+      "char": "皆",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 106,
+      "radical_vi": "bạch",
+      "on": [
+        "カイ"
+      ],
+      "kun": [
+        "みな"
+      ],
+      "hanviet": "giai",
+      "meaning_vi": "mọi người; tất cả",
+      "status": "draft"
+    },
+    {
+      "char": "皿",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 108,
+      "radical_vi": "mãnh",
+      "on": [],
+      "kun": [
+        "さら"
+      ],
+      "hanviet": "mãnh",
+      "meaning_vi": "đĩa",
+      "status": "draft"
+    },
+    {
+      "char": "盗",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 108,
+      "radical_vi": "mãnh",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "ぬす.む"
+      ],
+      "hanviet": "đạo",
+      "meaning_vi": "trộm",
+      "status": "draft"
+    },
+    {
+      "char": "盛",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 108,
+      "radical_vi": "mãnh",
+      "on": [
+        "セイ",
+        "ジョウ"
+      ],
+      "kun": [
+        "も.る",
+        "さか.る",
+        "さか.ん"
+      ],
+      "hanviet": "thịnh",
+      "meaning_vi": "thịnh; đầy",
+      "status": "draft"
+    },
+    {
+      "char": "直",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 109,
+      "radical_vi": "mục",
+      "on": [
+        "チョク",
+        "ジキ"
+      ],
+      "kun": [
+        "ただ.ちに",
+        "なお.す",
+        "なお.る"
+      ],
+      "hanviet": "trực",
+      "meaning_vi": "thẳng; sửa",
+      "status": "draft"
+    },
+    {
+      "char": "相",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 109,
+      "radical_vi": "mục",
+      "on": [
+        "ソウ",
+        "ショウ"
+      ],
+      "kun": [
+        "あい"
+      ],
+      "hanviet": "tương",
+      "meaning_vi": "tương; cùng nhau",
+      "status": "draft"
+    },
+    {
+      "char": "看",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 109,
+      "radical_vi": "mục",
+      "on": [
+        "カン"
+      ],
+      "kun": [],
+      "hanviet": "khán",
+      "meaning_vi": "trông; xem",
+      "status": "draft"
+    },
+    {
+      "char": "眠",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 109,
+      "radical_vi": "mục",
+      "on": [
+        "ミン"
+      ],
+      "kun": [
+        "ねむ.る",
+        "ねむ.い"
+      ],
+      "hanviet": "miên",
+      "meaning_vi": "ngủ; buồn ngủ",
+      "status": "draft"
+    },
+    {
+      "char": "眼",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 109,
+      "radical_vi": "mục",
+      "on": [
+        "ガン",
+        "ゲン"
+      ],
+      "kun": [
+        "まなこ"
+      ],
+      "hanviet": "nhãn",
+      "meaning_vi": "mắt",
+      "status": "draft"
+    },
+    {
+      "char": "短",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 111,
+      "radical_vi": "thỉ",
+      "on": [
+        "タン"
+      ],
+      "kun": [
+        "みじか.い"
+      ],
+      "hanviet": "đoản",
+      "meaning_vi": "ngắn",
+      "status": "draft"
+    },
+    {
+      "char": "石",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 112,
+      "radical_vi": "thạch",
+      "on": [
+        "セキ",
+        "シャク",
+        "コク"
+      ],
+      "kun": [
+        "いし"
+      ],
+      "hanviet": "thạch",
+      "meaning_vi": "đá",
+      "status": "draft"
+    },
+    {
+      "char": "砂",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 112,
+      "radical_vi": "thạch",
+      "on": [
+        "サ",
+        "シャ"
+      ],
+      "kun": [
+        "すな"
+      ],
+      "hanviet": "sa",
+      "meaning_vi": "cát",
+      "status": "draft"
+    },
+    {
+      "char": "確",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 112,
+      "radical_vi": "thạch",
+      "on": [
+        "カク"
+      ],
+      "kun": [
+        "たし.か",
+        "たし.かめる"
+      ],
+      "hanviet": "xác",
+      "meaning_vi": "chắc chắn",
+      "status": "draft"
+    },
+    {
+      "char": "磨",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 112,
+      "radical_vi": "thạch",
+      "on": [
+        "マ"
+      ],
+      "kun": [
+        "みが.く"
+      ],
+      "hanviet": "ma",
+      "meaning_vi": "mài; đánh bóng",
+      "status": "draft"
+    },
+    {
+      "char": "礼",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 113,
+      "radical_vi": "thị",
+      "on": [
+        "レイ",
+        "ライ"
+      ],
+      "kun": [],
+      "hanviet": "lễ",
+      "meaning_vi": "lễ; cảm ơn",
+      "status": "draft"
+    },
+    {
+      "char": "祈",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 113,
+      "radical_vi": "thị",
+      "on": [
+        "キ"
+      ],
+      "kun": [
+        "いの.る"
+      ],
+      "hanviet": "kỳ",
+      "meaning_vi": "cầu nguyện",
+      "status": "draft"
+    },
+    {
+      "char": "祖",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 113,
+      "radical_vi": "thị",
+      "on": [
+        "ソ"
+      ],
+      "kun": [],
+      "hanviet": "tổ",
+      "meaning_vi": "tổ tiên; ông bà",
+      "status": "draft"
+    },
+    {
+      "char": "祝",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 113,
+      "radical_vi": "thị",
+      "on": [
+        "シュク",
+        "シュウ"
+      ],
+      "kun": [
+        "いわ.う"
+      ],
+      "hanviet": "chúc",
+      "meaning_vi": "chúc mừng",
+      "status": "draft"
+    },
+    {
+      "char": "神",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 113,
+      "radical_vi": "thị",
+      "on": [
+        "シン",
+        "ジン"
+      ],
+      "kun": [
+        "かみ",
+        "かん",
+        "こう"
+      ],
+      "hanviet": "thần",
+      "meaning_vi": "thần",
+      "status": "draft"
+    },
+    {
+      "char": "祭",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 113,
+      "radical_vi": "thị",
+      "on": [
+        "サイ"
+      ],
+      "kun": [
+        "まつ.る",
+        "まつ.り"
+      ],
+      "hanviet": "tế",
+      "meaning_vi": "lễ hội; cúng",
+      "status": "draft"
+    },
+    {
+      "char": "科",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 115,
+      "radical_vi": "hoà",
+      "on": [
+        "カ"
+      ],
+      "kun": [],
+      "hanviet": "khoa",
+      "meaning_vi": "khoa; môn",
+      "status": "draft"
+    },
+    {
+      "char": "移",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 115,
+      "radical_vi": "hoà",
+      "on": [
+        "イ"
+      ],
+      "kun": [
+        "うつ.る",
+        "うつ.す"
+      ],
+      "hanviet": "di",
+      "meaning_vi": "di chuyển",
+      "status": "draft"
+    },
+    {
+      "char": "窓",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 116,
+      "radical_vi": "huyệt",
+      "on": [
+        "ソウ"
+      ],
+      "kun": [
+        "まど"
+      ],
+      "hanviet": "song",
+      "meaning_vi": "cửa sổ",
+      "status": "draft"
+    },
+    {
+      "char": "章",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 180,
+      "radical_vi": "âm",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [],
+      "hanviet": "chương",
+      "meaning_vi": "chương; huy hiệu",
+      "status": "draft"
+    },
+    {
+      "char": "競",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 20,
+      "radical": 117,
+      "radical_vi": "lập",
+      "on": [
+        "キョウ",
+        "ケイ"
+      ],
+      "kun": [
+        "きそ.う",
+        "せ.る"
+      ],
+      "hanviet": "cạnh",
+      "meaning_vi": "cạnh tranh",
+      "status": "draft"
+    },
+    {
+      "char": "笑",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 118,
+      "radical_vi": "trúc",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [
+        "わら.う",
+        "え.む"
+      ],
+      "hanviet": "tiếu",
+      "meaning_vi": "cười",
+      "status": "draft"
+    },
+    {
+      "char": "符",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 118,
+      "radical_vi": "trúc",
+      "on": [
+        "フ"
+      ],
+      "kun": [],
+      "hanviet": "phù",
+      "meaning_vi": "phù; vé; ký hiệu",
+      "status": "draft"
+    },
+    {
+      "char": "筆",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 118,
+      "radical_vi": "trúc",
+      "on": [
+        "ヒツ"
+      ],
+      "kun": [
+        "ふで"
+      ],
+      "hanviet": "bút",
+      "meaning_vi": "bút",
+      "status": "draft"
+    },
+    {
+      "char": "等",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 118,
+      "radical_vi": "trúc",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "ひと.しい",
+        "など"
+      ],
+      "hanviet": "đẳng",
+      "meaning_vi": "bằng nhau; hạng; v.v.",
+      "status": "draft"
+    },
+    {
+      "char": "筒",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 118,
+      "radical_vi": "trúc",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "つつ"
+      ],
+      "hanviet": "đồng",
+      "meaning_vi": "ống",
+      "status": "draft"
+    },
+    {
+      "char": "箱",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 118,
+      "radical_vi": "trúc",
+      "on": [],
+      "kun": [
+        "はこ"
+      ],
+      "hanviet": "tương",
+      "meaning_vi": "hộp",
+      "status": "draft"
+    },
+    {
+      "char": "節",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 118,
+      "radical_vi": "trúc",
+      "on": [
+        "セツ",
+        "セチ"
+      ],
+      "kun": [
+        "ふし"
+      ],
+      "hanviet": "tiết",
+      "meaning_vi": "tiết; đốt; mùa",
+      "status": "draft"
+    },
+    {
+      "char": "簡",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 18,
+      "radical": 118,
+      "radical_vi": "trúc",
+      "on": [
+        "カン"
+      ],
+      "kun": [],
+      "hanviet": "giản",
+      "meaning_vi": "đơn giản",
+      "status": "draft"
+    },
+    {
+      "char": "米",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 119,
+      "radical_vi": "mễ",
+      "on": [
+        "ベイ",
+        "マイ"
+      ],
+      "kun": [
+        "こめ"
+      ],
+      "hanviet": "mễ",
+      "meaning_vi": "gạo; nước Mỹ",
+      "status": "draft"
+    },
+    {
+      "char": "糖",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 119,
+      "radical_vi": "mễ",
+      "on": [
+        "トウ"
+      ],
+      "kun": [],
+      "hanviet": "đường",
+      "meaning_vi": "đường (ngọt)",
+      "status": "draft"
+    },
+    {
+      "char": "糸",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "シ"
+      ],
+      "kun": [
+        "いと"
+      ],
+      "hanviet": "ty",
+      "meaning_vi": "sợi chỉ",
+      "status": "draft"
+    },
+    {
+      "char": "約",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "ヤク"
+      ],
+      "kun": [],
+      "hanviet": "ước",
+      "meaning_vi": "ước hẹn; khoảng",
+      "status": "draft"
+    },
+    {
+      "char": "紅",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "コウ",
+        "ク"
+      ],
+      "kun": [
+        "べに",
+        "くれない"
+      ],
+      "hanviet": "hồng",
+      "meaning_vi": "đỏ thắm",
+      "status": "draft"
+    },
+    {
+      "char": "細",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "サイ"
+      ],
+      "kun": [
+        "ほそ.い",
+        "ほそ.る",
+        "こま.か",
+        "こま.かい"
+      ],
+      "hanviet": "tế",
+      "meaning_vi": "nhỏ; mảnh",
+      "status": "draft"
+    },
+    {
+      "char": "紹",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [],
+      "hanviet": "thiệu",
+      "meaning_vi": "giới thiệu; nối",
+      "status": "draft"
+    },
+    {
+      "char": "組",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "ソ"
+      ],
+      "kun": [
+        "く.む",
+        "くみ"
+      ],
+      "hanviet": "tổ",
+      "meaning_vi": "tổ; nhóm; lắp ghép",
+      "status": "draft"
+    },
+    {
+      "char": "経",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "ケイ",
+        "キョウ"
+      ],
+      "kun": [
+        "へ.る",
+        "た.つ"
+      ],
+      "hanviet": "kinh",
+      "meaning_vi": "trải qua; kinh",
+      "status": "draft"
+    },
+    {
+      "char": "結",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "ケツ"
+      ],
+      "kun": [
+        "むす.ぶ",
+        "ゆ.う",
+        "ゆ.わえる"
+      ],
+      "hanviet": "kết",
+      "meaning_vi": "buộc; kết",
+      "status": "draft"
+    },
+    {
+      "char": "絡",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "ラク"
+      ],
+      "kun": [
+        "から.む",
+        "から.まる"
+      ],
+      "hanviet": "lạc",
+      "meaning_vi": "quấn; liên lạc",
+      "status": "draft"
+    },
+    {
+      "char": "絵",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "カイ",
+        "エ"
+      ],
+      "kun": [],
+      "hanviet": "hội",
+      "meaning_vi": "tranh",
+      "status": "draft"
+    },
+    {
+      "char": "絹",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "ケン"
+      ],
+      "kun": [
+        "きぬ"
+      ],
+      "hanviet": "quyến",
+      "meaning_vi": "lụa",
+      "status": "draft"
+    },
+    {
+      "char": "続",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "ゾク"
+      ],
+      "kun": [
+        "つづ.く",
+        "つづ.ける"
+      ],
+      "hanviet": "tục",
+      "meaning_vi": "tiếp tục",
+      "status": "draft"
+    },
+    {
+      "char": "綿",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "メン"
+      ],
+      "kun": [
+        "わた"
+      ],
+      "hanviet": "miên",
+      "meaning_vi": "bông; vải bông",
+      "status": "draft"
+    },
+    {
+      "char": "緑",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "リョク",
+        "ロク"
+      ],
+      "kun": [
+        "みどり"
+      ],
+      "hanviet": "lục",
+      "meaning_vi": "xanh lá",
+      "status": "draft"
+    },
+    {
+      "char": "緒",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "ショ",
+        "チョ"
+      ],
+      "kun": [
+        "お"
+      ],
+      "hanviet": "tự",
+      "meaning_vi": "đầu mối; dây",
+      "status": "draft"
+    },
+    {
+      "char": "線",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "セン"
+      ],
+      "kun": [],
+      "hanviet": "tuyến",
+      "meaning_vi": "đường; tuyến",
+      "status": "draft"
+    },
+    {
+      "char": "締",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "テイ"
+      ],
+      "kun": [
+        "し.まる",
+        "し.める"
+      ],
+      "hanviet": "đế",
+      "meaning_vi": "thắt; buộc chặt",
+      "status": "draft"
+    },
+    {
+      "char": "練",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "レン"
+      ],
+      "kun": [
+        "ね.る"
+      ],
+      "hanviet": "luyện",
+      "meaning_vi": "luyện tập",
+      "status": "draft"
+    },
+    {
+      "char": "置",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 122,
+      "radical_vi": "võng",
+      "on": [
+        "チ"
+      ],
+      "kun": [
+        "お.く"
+      ],
+      "hanviet": "trí",
+      "meaning_vi": "đặt; để",
+      "status": "draft"
+    },
+    {
+      "char": "美",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 123,
+      "radical_vi": "dương",
+      "on": [
+        "ビ"
+      ],
+      "kun": [
+        "うつく.しい"
+      ],
+      "hanviet": "mỹ",
+      "meaning_vi": "đẹp",
+      "status": "draft"
+    },
+    {
+      "char": "義",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 123,
+      "radical_vi": "dương",
+      "on": [
+        "ギ"
+      ],
+      "kun": [],
+      "hanviet": "nghĩa",
+      "meaning_vi": "nghĩa; đạo lý",
+      "status": "draft"
+    },
+    {
+      "char": "翻",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 18,
+      "radical": 124,
+      "radical_vi": "vũ",
+      "on": [
+        "ホン"
+      ],
+      "kun": [
+        "ひるがえ.る",
+        "ひるがえ.す"
+      ],
+      "hanviet": "phiên",
+      "meaning_vi": "lật; dịch",
+      "status": "draft"
+    },
+    {
+      "char": "耳",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 128,
+      "radical_vi": "nhĩ",
+      "on": [
+        "ジ"
+      ],
+      "kun": [
+        "みみ"
+      ],
+      "hanviet": "nhĩ",
+      "meaning_vi": "tai",
+      "status": "draft"
+    },
+    {
+      "char": "育",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 130,
+      "radical_vi": "nhục",
+      "on": [
+        "イク"
+      ],
+      "kun": [
+        "そだ.つ",
+        "そだ.てる",
+        "はぐく.む"
+      ],
+      "hanviet": "dục",
+      "meaning_vi": "nuôi; giáo dục",
+      "status": "draft"
+    },
+    {
+      "char": "背",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 130,
+      "radical_vi": "nhục",
+      "on": [
+        "ハイ"
+      ],
+      "kun": [
+        "せ",
+        "せい",
+        "そむ.く",
+        "そむ.ける"
+      ],
+      "hanviet": "bối",
+      "meaning_vi": "lưng; chiều cao",
+      "status": "draft"
+    },
+    {
+      "char": "脱",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 130,
+      "radical_vi": "nhục",
+      "on": [
+        "ダツ"
+      ],
+      "kun": [
+        "ぬ.ぐ",
+        "ぬ.げる"
+      ],
+      "hanviet": "thoát",
+      "meaning_vi": "cởi; thoát",
+      "status": "draft"
+    },
+    {
+      "char": "腕",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 130,
+      "radical_vi": "nhục",
+      "on": [
+        "ワン"
+      ],
+      "kun": [
+        "うで"
+      ],
+      "hanviet": "oản",
+      "meaning_vi": "cánh tay; tay nghề",
+      "status": "draft"
+    },
+    {
+      "char": "致",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 133,
+      "radical_vi": "chí",
+      "on": [
+        "チ"
+      ],
+      "kun": [
+        "いた.す"
+      ],
+      "hanviet": "trí",
+      "meaning_vi": "làm (khiêm nhường); gây ra",
+      "status": "draft"
+    },
+    {
+      "char": "興",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 134,
+      "radical_vi": "cữu",
+      "on": [
+        "コウ",
+        "キョウ"
+      ],
+      "kun": [
+        "おこ.る",
+        "おこ.す"
+      ],
+      "hanviet": "hứng",
+      "on_hv": {
+        "コウ": "hưng"
+      },
+      "meaning_vi": "hứng thú; hưng thịnh",
+      "status": "draft"
+    },
+    {
+      "char": "舎",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 135,
+      "radical_vi": "thiệt",
+      "on": [
+        "シャ"
+      ],
+      "kun": [],
+      "hanviet": "xá",
+      "meaning_vi": "nhà; quán trọ",
+      "status": "draft"
+    },
+    {
+      "char": "舞",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 136,
+      "radical_vi": "suyễn",
+      "on": [
+        "ブ"
+      ],
+      "kun": [
+        "ま.う",
+        "まい"
+      ],
+      "hanviet": "vũ",
+      "meaning_vi": "múa; thăm (見舞い)",
+      "status": "draft"
+    },
+    {
+      "char": "舟",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 137,
+      "radical_vi": "chu",
+      "on": [
+        "シュウ"
+      ],
+      "kun": [
+        "ふね",
+        "ふな"
+      ],
+      "hanviet": "chu",
+      "meaning_vi": "thuyền",
+      "status": "draft"
+    },
+    {
+      "char": "若",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 140,
+      "radical_vi": "thảo",
+      "on": [
+        "ジャク",
+        "ニャク"
+      ],
+      "kun": [
+        "わか.い",
+        "も.しくは"
+      ],
+      "hanviet": "nhược",
+      "meaning_vi": "trẻ",
+      "status": "draft"
+    },
+    {
+      "char": "苦",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 140,
+      "radical_vi": "thảo",
+      "on": [
+        "ク"
+      ],
+      "kun": [
+        "くる.しい",
+        "くる.しむ",
+        "くる.しめる",
+        "にが.い",
+        "にが.る"
+      ],
+      "hanviet": "khổ",
+      "meaning_vi": "khổ; đắng",
+      "status": "draft"
+    },
+    {
+      "char": "草",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 140,
+      "radical_vi": "thảo",
+      "on": [
+        "ソウ"
+      ],
+      "kun": [
+        "くさ"
+      ],
+      "hanviet": "thảo",
+      "meaning_vi": "cỏ",
+      "status": "draft"
+    },
+    {
+      "char": "荷",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 140,
+      "radical_vi": "thảo",
+      "on": [
+        "カ"
+      ],
+      "kun": [
+        "に"
+      ],
+      "hanviet": "hà",
+      "meaning_vi": "hành lý; hàng",
+      "status": "draft"
+    },
+    {
+      "char": "菓",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 140,
+      "radical_vi": "thảo",
+      "on": [
+        "カ"
+      ],
+      "kun": [],
+      "hanviet": "quả",
+      "meaning_vi": "bánh kẹo",
+      "status": "draft"
+    },
+    {
+      "char": "菜",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 140,
+      "radical_vi": "thảo",
+      "on": [
+        "サイ"
+      ],
+      "kun": [
+        "な"
+      ],
+      "hanviet": "thái",
+      "meaning_vi": "rau",
+      "status": "draft"
+    },
+    {
+      "char": "落",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 140,
+      "radical_vi": "thảo",
+      "on": [
+        "ラク"
+      ],
+      "kun": [
+        "お.ちる",
+        "お.とす"
+      ],
+      "hanviet": "lạc",
+      "meaning_vi": "rơi",
+      "status": "draft"
+    },
+    {
+      "char": "葉",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 140,
+      "radical_vi": "thảo",
+      "on": [
+        "ヨウ"
+      ],
+      "kun": [
+        "は"
+      ],
+      "hanviet": "diệp",
+      "meaning_vi": "lá",
+      "status": "draft"
+    },
+    {
+      "char": "蔵",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 140,
+      "radical_vi": "thảo",
+      "on": [
+        "ゾウ"
+      ],
+      "kun": [
+        "くら"
+      ],
+      "hanviet": "tàng",
+      "meaning_vi": "kho; cất giữ",
+      "status": "draft"
+    },
+    {
+      "char": "薄",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 140,
+      "radical_vi": "thảo",
+      "on": [
+        "ハク"
+      ],
+      "kun": [
+        "うす.い",
+        "うす.める",
+        "うす.まる",
+        "うす.らぐ",
+        "うす.れる"
+      ],
+      "hanviet": "bạc",
+      "meaning_vi": "mỏng; nhạt",
+      "status": "draft"
+    },
+    {
+      "char": "薬",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 140,
+      "radical_vi": "thảo",
+      "on": [
+        "ヤク"
+      ],
+      "kun": [
+        "くすり"
+      ],
+      "hanviet": "dược",
+      "meaning_vi": "thuốc",
+      "status": "draft"
+    },
+    {
+      "char": "虫",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 142,
+      "radical_vi": "trùng",
+      "on": [
+        "チュウ"
+      ],
+      "kun": [
+        "むし"
+      ],
+      "hanviet": "trùng",
+      "meaning_vi": "côn trùng",
+      "status": "draft"
+    },
+    {
+      "char": "血",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 143,
+      "radical_vi": "huyết",
+      "on": [
+        "ケツ"
+      ],
+      "kun": [
+        "ち"
+      ],
+      "hanviet": "huyết",
+      "meaning_vi": "máu",
+      "status": "draft"
+    },
+    {
+      "char": "術",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 144,
+      "radical_vi": "hành",
+      "on": [
+        "ジュツ"
+      ],
+      "kun": [],
+      "hanviet": "thuật",
+      "meaning_vi": "kỹ thuật; thuật",
+      "status": "draft"
+    },
+    {
+      "char": "表",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 145,
+      "radical_vi": "y",
+      "on": [
+        "ヒョウ"
+      ],
+      "kun": [
+        "おもて",
+        "あらわ.す",
+        "あらわ.れる"
+      ],
+      "hanviet": "biểu",
+      "meaning_vi": "bề mặt; bảng; biểu hiện",
+      "status": "draft"
+    },
+    {
+      "char": "袋",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 145,
+      "radical_vi": "y",
+      "on": [
+        "タイ"
+      ],
+      "kun": [
+        "ふくろ"
+      ],
+      "hanviet": "đại",
+      "meaning_vi": "túi",
+      "status": "draft"
+    },
+    {
+      "char": "裏",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 145,
+      "radical_vi": "y",
+      "on": [
+        "リ"
+      ],
+      "kun": [
+        "うら"
+      ],
+      "hanviet": "lý",
+      "meaning_vi": "mặt sau; bên trong",
+      "status": "draft"
+    },
+    {
+      "char": "複",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 145,
+      "radical_vi": "y",
+      "on": [
+        "フク"
+      ],
+      "kun": [],
+      "hanviet": "phức",
+      "meaning_vi": "phức; kép",
+      "status": "draft"
+    },
+    {
+      "char": "要",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 146,
+      "radical_vi": "á",
+      "on": [
+        "ヨウ"
+      ],
+      "kun": [
+        "い.る",
+        "かなめ"
+      ],
+      "hanviet": "yếu",
+      "meaning_vi": "cần; điểm chính",
+      "status": "draft"
+    },
+    {
+      "char": "規",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 147,
+      "radical_vi": "kiến",
+      "on": [
+        "キ"
+      ],
+      "kun": [],
+      "hanviet": "quy",
+      "meaning_vi": "quy tắc",
+      "status": "draft"
+    },
+    {
+      "char": "覚",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 147,
+      "radical_vi": "kiến",
+      "on": [
+        "カク"
+      ],
+      "kun": [
+        "おぼ.える",
+        "さ.ます",
+        "さ.める"
+      ],
+      "hanviet": "giác",
+      "meaning_vi": "nhớ; tỉnh",
+      "status": "draft"
+    },
+    {
+      "char": "覧",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 17,
+      "radical": 147,
+      "radical_vi": "kiến",
+      "on": [
+        "ラン"
+      ],
+      "kun": [],
+      "hanviet": "lãm",
+      "meaning_vi": "xem",
+      "status": "draft"
+    },
+    {
+      "char": "角",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 148,
+      "radical_vi": "giác",
+      "on": [
+        "カク"
+      ],
+      "kun": [
+        "かど",
+        "つの"
+      ],
+      "hanviet": "giác",
+      "meaning_vi": "góc; sừng",
+      "status": "draft"
+    },
+    {
+      "char": "触",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 148,
+      "radical_vi": "giác",
+      "on": [
+        "ショク"
+      ],
+      "kun": [
+        "ふ.れる",
+        "さわ.る"
+      ],
+      "hanviet": "xúc",
+      "meaning_vi": "chạm",
+      "status": "draft"
+    },
+    {
+      "char": "記",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "キ"
+      ],
+      "kun": [
+        "しる.す"
+      ],
+      "hanviet": "ký",
+      "meaning_vi": "ghi chép",
+      "status": "draft"
+    },
+    {
+      "char": "訪",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "ホウ"
+      ],
+      "kun": [
+        "おとず.れる",
+        "たず.ねる"
+      ],
+      "hanviet": "phỏng",
+      "meaning_vi": "thăm",
+      "status": "draft"
+    },
+    {
+      "char": "訳",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "ヤク"
+      ],
+      "kun": [
+        "わけ"
+      ],
+      "hanviet": "dịch",
+      "meaning_vi": "dịch; lý do",
+      "status": "draft"
+    },
+    {
+      "char": "誌",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "シ"
+      ],
+      "kun": [],
+      "hanviet": "chí",
+      "meaning_vi": "tạp chí; ghi chép",
+      "status": "draft"
+    },
+    {
+      "char": "誕",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "タン"
+      ],
+      "kun": [],
+      "hanviet": "đản",
+      "meaning_vi": "sinh ra",
+      "status": "draft"
+    },
+    {
+      "char": "説",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "セツ",
+        "ゼイ"
+      ],
+      "kun": [
+        "と.く"
+      ],
+      "hanviet": "thuyết",
+      "meaning_vi": "giải thích; thuyết",
+      "status": "draft"
+    },
+    {
+      "char": "誰",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [],
+      "kun": [
+        "だれ"
+      ],
+      "hanviet": "thùy",
+      "meaning_vi": "ai",
+      "status": "draft"
+    },
+    {
+      "char": "課",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "カ"
+      ],
+      "kun": [],
+      "hanviet": "khóa",
+      "meaning_vi": "bài; ban",
+      "status": "draft"
+    },
+    {
+      "char": "調",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "チョウ"
+      ],
+      "kun": [
+        "しら.べる",
+        "ととの.う",
+        "ととの.える"
+      ],
+      "hanviet": "điều",
+      "meaning_vi": "điều tra; điều chỉnh",
+      "status": "draft"
+    },
+    {
+      "char": "談",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "ダン"
+      ],
+      "kun": [],
+      "hanviet": "đàm",
+      "meaning_vi": "nói chuyện; bàn bạc",
+      "status": "draft"
+    },
+    {
+      "char": "講",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 17,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "コウ"
+      ],
+      "kun": [],
+      "hanviet": "giảng",
+      "meaning_vi": "giảng",
+      "status": "draft"
+    },
+    {
+      "char": "謝",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 17,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "シャ"
+      ],
+      "kun": [
+        "あやま.る"
+      ],
+      "hanviet": "tạ",
+      "meaning_vi": "cảm tạ; xin lỗi",
+      "status": "draft"
+    },
+    {
+      "char": "警",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 19,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "ケイ"
+      ],
+      "kun": [],
+      "hanviet": "cảnh",
+      "meaning_vi": "cảnh báo; canh giữ",
+      "status": "draft"
+    },
+    {
+      "char": "議",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 20,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "ギ"
+      ],
+      "kun": [],
+      "hanviet": "nghị",
+      "meaning_vi": "bàn luận; nghị",
+      "status": "draft"
+    },
+    {
+      "char": "護",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 20,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "ゴ"
+      ],
+      "kun": [],
+      "hanviet": "hộ",
+      "meaning_vi": "bảo vệ",
+      "status": "draft"
+    },
+    {
+      "char": "豚",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 152,
+      "radical_vi": "thỉ",
+      "on": [
+        "トン"
+      ],
+      "kun": [
+        "ぶた"
+      ],
+      "hanviet": "đồn",
+      "meaning_vi": "lợn",
+      "status": "draft"
+    },
+    {
+      "char": "負",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 154,
+      "radical_vi": "bối",
+      "on": [
+        "フ"
+      ],
+      "kun": [
+        "ま.ける",
+        "ま.かす",
+        "お.う"
+      ],
+      "hanviet": "phụ",
+      "meaning_vi": "thua; gánh vác",
+      "status": "draft"
+    },
+    {
+      "char": "財",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 154,
+      "radical_vi": "bối",
+      "on": [
+        "ザイ",
+        "サイ"
+      ],
+      "kun": [],
+      "hanviet": "tài",
+      "meaning_vi": "tài sản; của cải",
+      "status": "draft"
+    },
+    {
+      "char": "貼",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 154,
+      "radical_vi": "bối",
+      "on": [
+        "チョウ",
+        "テン"
+      ],
+      "kun": [
+        "は.る"
+      ],
+      "hanviet": "thiếp",
+      "meaning_vi": "dán",
+      "status": "draft"
+    },
+    {
+      "char": "貿",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 154,
+      "radical_vi": "bối",
+      "on": [
+        "ボウ"
+      ],
+      "kun": [],
+      "hanviet": "mậu",
+      "meaning_vi": "buôn bán",
+      "status": "draft"
+    },
+    {
+      "char": "賑",
+      "jlpt": 5,
+      "strokes": 14,
+      "radical": 154,
+      "radical_vi": "bối",
+      "on": [
+        "シン"
+      ],
+      "kun": [
+        "にぎ.やか",
+        "にぎ.わう"
+      ],
+      "hanviet": "chẩn",
+      "meaning_vi": "náo nhiệt",
+      "status": "draft"
+    },
+    {
+      "char": "贈",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 18,
+      "radical": 154,
+      "radical_vi": "bối",
+      "on": [
+        "ゾウ",
+        "ソウ"
+      ],
+      "kun": [
+        "おく.る"
+      ],
+      "hanviet": "tặng",
+      "meaning_vi": "tặng",
+      "status": "draft"
+    },
+    {
+      "char": "越",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 156,
+      "radical_vi": "tẩu",
+      "on": [
+        "エツ"
+      ],
+      "kun": [
+        "こ.す",
+        "こ.える"
+      ],
+      "hanviet": "việt",
+      "meaning_vi": "vượt qua",
+      "status": "draft"
+    },
+    {
+      "char": "趣",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 156,
+      "radical_vi": "tẩu",
+      "on": [
+        "シュ"
+      ],
+      "kun": [
+        "おもむき"
+      ],
+      "hanviet": "thú",
+      "meaning_vi": "thú vị; ý vị",
+      "status": "draft"
+    },
+    {
+      "char": "踊",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 157,
+      "radical_vi": "túc",
+      "on": [
+        "ヨウ"
+      ],
+      "kun": [
+        "おど.る",
+        "おど.り"
+      ],
+      "hanviet": "dũng",
+      "meaning_vi": "nhảy múa",
+      "status": "draft"
+    },
+    {
+      "char": "踏",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 157,
+      "radical_vi": "túc",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "ふ.む",
+        "ふ.まえる"
+      ],
+      "hanviet": "đạp",
+      "meaning_vi": "giẫm",
+      "status": "draft"
+    },
+    {
+      "char": "軽",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 159,
+      "radical_vi": "xa",
+      "on": [
+        "ケイ"
+      ],
+      "kun": [
+        "かる.い",
+        "かろ.やか"
+      ],
+      "hanviet": "khinh",
+      "meaning_vi": "nhẹ",
+      "status": "draft"
+    },
+    {
+      "char": "輩",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 159,
+      "radical_vi": "xa",
+      "on": [
+        "ハイ"
+      ],
+      "kun": [],
+      "hanviet": "bối",
+      "meaning_vi": "lớp người; bọn",
+      "status": "draft"
+    },
+    {
+      "char": "輪",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 159,
+      "radical_vi": "xa",
+      "on": [
+        "リン"
+      ],
+      "kun": [
+        "わ"
+      ],
+      "hanviet": "luân",
+      "meaning_vi": "vòng; bánh xe",
+      "status": "draft"
+    },
+    {
+      "char": "輸",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 159,
+      "radical_vi": "xa",
+      "on": [
+        "ユ"
+      ],
+      "kun": [],
+      "hanviet": "thâu",
+      "meaning_vi": "vận chuyển",
+      "status": "draft"
+    },
+    {
+      "char": "辛",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 160,
+      "radical_vi": "tân",
+      "on": [
+        "シン"
+      ],
+      "kun": [
+        "から.い"
+      ],
+      "hanviet": "tân",
+      "meaning_vi": "cay; vất vả",
+      "status": "draft"
+    },
+    {
+      "char": "辞",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 160,
+      "radical_vi": "tân",
+      "on": [
+        "ジ"
+      ],
+      "kun": [
+        "や.める"
+      ],
+      "hanviet": "từ",
+      "meaning_vi": "từ; từ bỏ",
+      "status": "draft"
+    },
+    {
+      "char": "辺",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "ヘン"
+      ],
+      "kun": [
+        "あた.り",
+        "べ"
+      ],
+      "hanviet": "biên",
+      "meaning_vi": "vùng; xung quanh",
+      "status": "draft"
+    },
+    {
+      "char": "込",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [],
+      "kun": [
+        "こ.む",
+        "こ.める"
+      ],
+      "hanviet": "nhập",
+      "meaning_vi": "đông; cho vào",
+      "status": "draft"
+    },
+    {
+      "char": "迎",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "ゲイ"
+      ],
+      "kun": [
+        "むか.える"
+      ],
+      "hanviet": "nghênh",
+      "meaning_vi": "đón",
+      "status": "draft"
+    },
+    {
+      "char": "返",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "ヘン"
+      ],
+      "kun": [
+        "かえ.す",
+        "かえ.る"
+      ],
+      "hanviet": "phản",
+      "meaning_vi": "trả lại",
+      "status": "draft"
+    },
+    {
+      "char": "退",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "タイ"
+      ],
+      "kun": [
+        "しりぞ.く",
+        "しりぞ.ける"
+      ],
+      "hanviet": "thoái",
+      "meaning_vi": "lui; rút",
+      "status": "draft"
+    },
+    {
+      "char": "逃",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "に.げる",
+        "に.がす",
+        "のが.す",
+        "のが.れる"
+      ],
+      "hanviet": "đào",
+      "meaning_vi": "chạy trốn",
+      "status": "draft"
+    },
+    {
+      "char": "途",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "ト"
+      ],
+      "kun": [],
+      "hanviet": "đồ",
+      "meaning_vi": "đường; giữa chừng",
+      "status": "draft"
+    },
+    {
+      "char": "速",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "ソク"
+      ],
+      "kun": [
+        "はや.い",
+        "はや.める",
+        "すみ.やか"
+      ],
+      "hanviet": "tốc",
+      "meaning_vi": "nhanh",
+      "status": "draft"
+    },
+    {
+      "char": "連",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "レン"
+      ],
+      "kun": [
+        "つ.れる",
+        "つら.なる",
+        "つら.ねる"
+      ],
+      "hanviet": "liên",
+      "meaning_vi": "liên tiếp; dẫn theo",
+      "status": "draft"
+    },
+    {
+      "char": "進",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "シン"
+      ],
+      "kun": [
+        "すす.む",
+        "すす.める"
+      ],
+      "hanviet": "tiến",
+      "meaning_vi": "tiến",
+      "status": "draft"
+    },
+    {
+      "char": "遅",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "チ"
+      ],
+      "kun": [
+        "おく.れる",
+        "おく.らす",
+        "おそ.い"
+      ],
+      "hanviet": "trì",
+      "meaning_vi": "muộn; chậm",
+      "status": "draft"
+    },
+    {
+      "char": "遊",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "ユウ",
+        "ユ"
+      ],
+      "kun": [
+        "あそ.ぶ"
+      ],
+      "hanviet": "du",
+      "meaning_vi": "chơi",
+      "status": "draft"
+    },
+    {
+      "char": "過",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "カ"
+      ],
+      "kun": [
+        "す.ぎる",
+        "す.ごす",
+        "あやま.つ",
+        "あやま.ち"
+      ],
+      "hanviet": "quá",
+      "meaning_vi": "qua; quá",
+      "status": "draft"
+    },
+    {
+      "char": "達",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "タツ"
+      ],
+      "kun": [],
+      "hanviet": "đạt",
+      "meaning_vi": "đạt tới; (hậu tố) các, bọn",
+      "status": "draft"
+    },
+    {
+      "char": "違",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "イ"
+      ],
+      "kun": [
+        "ちが.う",
+        "ちが.える"
+      ],
+      "hanviet": "vi",
+      "meaning_vi": "khác; sai",
+      "status": "draft"
+    },
+    {
+      "char": "遠",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "エン",
+        "オン"
+      ],
+      "kun": [
+        "とお.い"
+      ],
+      "hanviet": "viễn",
+      "meaning_vi": "xa",
+      "status": "draft"
+    },
+    {
+      "char": "適",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "テキ"
+      ],
+      "kun": [],
+      "hanviet": "thích",
+      "meaning_vi": "thích hợp",
+      "status": "draft"
+    },
+    {
+      "char": "選",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "セン"
+      ],
+      "kun": [
+        "えら.ぶ"
+      ],
+      "hanviet": "tuyển",
+      "meaning_vi": "chọn",
+      "status": "draft"
+    },
+    {
+      "char": "邪",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 163,
+      "radical_vi": "ấp",
+      "on": [
+        "ジャ"
+      ],
+      "kun": [],
+      "hanviet": "tà",
+      "meaning_vi": "tà; xấu",
+      "status": "draft"
+    },
+    {
+      "char": "郊",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 163,
+      "radical_vi": "ấp",
+      "on": [
+        "コウ"
+      ],
+      "kun": [],
+      "hanviet": "giao",
+      "meaning_vi": "ngoại ô",
+      "status": "draft"
+    },
+    {
+      "char": "部",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 163,
+      "radical_vi": "ấp",
+      "on": [
+        "ブ"
+      ],
+      "kun": [],
+      "hanviet": "bộ",
+      "meaning_vi": "bộ phận; phần",
+      "status": "draft"
+    },
+    {
+      "char": "郵",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 163,
+      "radical_vi": "ấp",
+      "on": [
+        "ユウ"
+      ],
+      "kun": [],
+      "hanviet": "bưu",
+      "meaning_vi": "bưu (bưu điện)",
+      "status": "draft"
+    },
+    {
+      "char": "都",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 163,
+      "radical_vi": "ấp",
+      "on": [
+        "ト",
+        "ツ"
+      ],
+      "kun": [
+        "みやこ"
+      ],
+      "hanviet": "đô",
+      "meaning_vi": "thủ đô; thành phố",
+      "status": "draft"
+    },
+    {
+      "char": "配",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 164,
+      "radical_vi": "dậu",
+      "on": [
+        "ハイ"
+      ],
+      "kun": [
+        "くば.る"
+      ],
+      "hanviet": "phối",
+      "meaning_vi": "phân phát; lo lắng (心配)",
+      "status": "draft"
+    },
+    {
+      "char": "酒",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 164,
+      "radical_vi": "dậu",
+      "on": [
+        "シュ"
+      ],
+      "kun": [
+        "さけ",
+        "さか"
+      ],
+      "hanviet": "tửu",
+      "meaning_vi": "rượu",
+      "status": "draft"
+    },
+    {
+      "char": "釣",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 167,
+      "radical_vi": "kim",
+      "on": [
+        "チョウ"
+      ],
+      "kun": [
+        "つ.る"
+      ],
+      "hanviet": "điếu",
+      "meaning_vi": "câu (cá)",
+      "status": "draft"
+    },
+    {
+      "char": "鉄",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 167,
+      "radical_vi": "kim",
+      "on": [
+        "テツ"
+      ],
+      "kun": [],
+      "hanviet": "thiết",
+      "meaning_vi": "sắt",
+      "status": "draft"
+    },
+    {
+      "char": "鉛",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 167,
+      "radical_vi": "kim",
+      "on": [
+        "エン"
+      ],
+      "kun": [
+        "なまり"
+      ],
+      "hanviet": "duyên",
+      "meaning_vi": "chì",
+      "status": "draft"
+    },
+    {
+      "char": "鏡",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 19,
+      "radical": 167,
+      "radical_vi": "kim",
+      "on": [
+        "キョウ"
+      ],
+      "kun": [
+        "かがみ"
+      ],
+      "hanviet": "kính",
+      "meaning_vi": "gương",
+      "status": "draft"
+    },
+    {
+      "char": "門",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 169,
+      "radical_vi": "môn",
+      "on": [
+        "モン"
+      ],
+      "kun": [
+        "かど"
+      ],
+      "hanviet": "môn",
+      "meaning_vi": "cổng",
+      "status": "draft"
+    },
+    {
+      "char": "閉",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 169,
+      "radical_vi": "môn",
+      "on": [
+        "ヘイ"
+      ],
+      "kun": [
+        "と.じる",
+        "と.ざす",
+        "し.める",
+        "し.まる"
+      ],
+      "hanviet": "bế",
+      "meaning_vi": "đóng",
+      "status": "draft"
+    },
+    {
+      "char": "関",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 169,
+      "radical_vi": "môn",
+      "on": [
+        "カン"
+      ],
+      "kun": [
+        "せき",
+        "かか.わる"
+      ],
+      "hanviet": "quan",
+      "meaning_vi": "cửa ải; liên quan",
+      "status": "draft"
+    },
+    {
+      "char": "降",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 170,
+      "radical_vi": "phụ",
+      "on": [
+        "コウ"
+      ],
+      "kun": [
+        "お.りる",
+        "お.ろす",
+        "ふ.る"
+      ],
+      "hanviet": "giáng",
+      "meaning_vi": "xuống; rơi",
+      "status": "draft"
+    },
+    {
+      "char": "除",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 170,
+      "radical_vi": "phụ",
+      "on": [
+        "ジョ",
+        "ジ"
+      ],
+      "kun": [
+        "のぞ.く"
+      ],
+      "hanviet": "trừ",
+      "meaning_vi": "trừ; loại bỏ",
+      "status": "draft"
+    },
+    {
+      "char": "険",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 170,
+      "radical_vi": "phụ",
+      "on": [
+        "ケン"
+      ],
+      "kun": [
+        "けわ.しい"
+      ],
+      "hanviet": "hiểm",
+      "meaning_vi": "hiểm; dốc",
+      "status": "draft"
+    },
+    {
+      "char": "隅",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 170,
+      "radical_vi": "phụ",
+      "on": [
+        "グウ"
+      ],
+      "kun": [
+        "すみ"
+      ],
+      "hanviet": "ngung",
+      "meaning_vi": "góc",
+      "status": "draft"
+    },
+    {
+      "char": "階",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 170,
+      "radical_vi": "phụ",
+      "on": [
+        "カイ"
+      ],
+      "kun": [],
+      "hanviet": "giai",
+      "meaning_vi": "tầng; bậc",
+      "status": "draft"
+    },
+    {
+      "char": "際",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 170,
+      "radical_vi": "phụ",
+      "on": [
+        "サイ"
+      ],
+      "kun": [
+        "きわ"
+      ],
+      "hanviet": "tế",
+      "meaning_vi": "lúc; ranh giới; giao tế",
+      "status": "draft"
+    },
+    {
+      "char": "障",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 170,
+      "radical_vi": "phụ",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [
+        "さわ.る"
+      ],
+      "hanviet": "chướng",
+      "meaning_vi": "trở ngại",
+      "status": "draft"
+    },
+    {
+      "char": "隣",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 170,
+      "radical_vi": "phụ",
+      "on": [
+        "リン"
+      ],
+      "kun": [
+        "とな.る",
+        "となり"
+      ],
+      "hanviet": "lân",
+      "meaning_vi": "bên cạnh",
+      "status": "draft"
+    },
+    {
+      "char": "雑",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 172,
+      "radical_vi": "chuy",
+      "on": [
+        "ザツ",
+        "ゾウ"
+      ],
+      "kun": [],
+      "hanviet": "tạp",
+      "meaning_vi": "tạp; lộn xộn",
+      "status": "draft"
+    },
+    {
+      "char": "難",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 18,
+      "radical": 172,
+      "radical_vi": "chuy",
+      "on": [
+        "ナン"
+      ],
+      "kun": [
+        "かた.い",
+        "むずか.しい"
+      ],
+      "hanviet": "nan",
+      "meaning_vi": "khó",
+      "status": "draft"
+    },
+    {
+      "char": "雪",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 173,
+      "radical_vi": "vũ",
+      "on": [
+        "セツ"
+      ],
+      "kun": [
+        "ゆき"
+      ],
+      "hanviet": "tuyết",
+      "meaning_vi": "tuyết",
+      "status": "draft"
+    },
+    {
+      "char": "雲",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 173,
+      "radical_vi": "vũ",
+      "on": [
+        "ウン"
+      ],
+      "kun": [
+        "くも"
+      ],
+      "hanviet": "vân",
+      "meaning_vi": "mây",
+      "status": "draft"
+    },
+    {
+      "char": "零",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 173,
+      "radical_vi": "vũ",
+      "on": [
+        "レイ"
+      ],
+      "kun": [],
+      "hanviet": "linh",
+      "meaning_vi": "số không",
+      "status": "draft"
+    },
+    {
+      "char": "震",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 173,
+      "radical_vi": "vũ",
+      "on": [
+        "シン"
+      ],
+      "kun": [
+        "ふる.う",
+        "ふる.える"
+      ],
+      "hanviet": "chấn",
+      "meaning_vi": "rung; động đất",
+      "status": "draft"
+    },
+    {
+      "char": "静",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 174,
+      "radical_vi": "thanh",
+      "on": [
+        "セイ",
+        "ジョウ"
+      ],
+      "kun": [
+        "しず",
+        "しず.か",
+        "しず.まる",
+        "しず.める"
+      ],
+      "hanviet": "tĩnh",
+      "meaning_vi": "yên tĩnh",
+      "status": "draft"
+    },
+    {
+      "char": "非",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 175,
+      "radical_vi": "phi",
+      "on": [
+        "ヒ"
+      ],
+      "kun": [],
+      "hanviet": "phi",
+      "meaning_vi": "không; phi",
+      "status": "draft"
+    },
+    {
+      "char": "靴",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 177,
+      "radical_vi": "cách",
+      "on": [
+        "カ"
+      ],
+      "kun": [
+        "くつ"
+      ],
+      "hanviet": "ngoa",
+      "meaning_vi": "giày",
+      "status": "draft"
+    },
+    {
+      "char": "頭",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 181,
+      "radical_vi": "hiệt",
+      "on": [
+        "トウ",
+        "ズ",
+        "ト"
+      ],
+      "kun": [
+        "あたま",
+        "かしら"
+      ],
+      "hanviet": "đầu",
+      "meaning_vi": "đầu",
+      "status": "draft"
+    },
+    {
+      "char": "頼",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 181,
+      "radical_vi": "hiệt",
+      "on": [
+        "ライ"
+      ],
+      "kun": [
+        "たの.む",
+        "たの.もしい",
+        "たよ.る"
+      ],
+      "hanviet": "lại",
+      "meaning_vi": "nhờ; tin cậy",
+      "status": "draft"
+    },
+    {
+      "char": "飛",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 183,
+      "radical_vi": "phi",
+      "on": [
+        "ヒ"
+      ],
+      "kun": [
+        "と.ぶ",
+        "と.ばす"
+      ],
+      "hanviet": "phi",
+      "meaning_vi": "bay",
+      "status": "draft"
+    },
+    {
+      "char": "飴",
+      "jlpt": 5,
+      "strokes": 13,
+      "radical": 184,
+      "radical_vi": "thực",
+      "on": [
+        "イ"
+      ],
+      "kun": [
+        "あめ"
+      ],
+      "hanviet": "di",
+      "meaning_vi": "kẹo",
+      "status": "draft"
+    },
+    {
+      "char": "飾",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 184,
+      "radical_vi": "thực",
+      "on": [
+        "ショク"
+      ],
+      "kun": [
+        "かざ.る"
+      ],
+      "hanviet": "sức",
+      "meaning_vi": "trang trí",
+      "status": "draft"
+    },
+    {
+      "char": "首",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 185,
+      "radical_vi": "thủ",
+      "on": [
+        "シュ"
+      ],
+      "kun": [
+        "くび"
+      ],
+      "hanviet": "thủ",
+      "meaning_vi": "cổ; đứng đầu",
+      "status": "draft"
+    },
+    {
+      "char": "駐",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 187,
+      "radical_vi": "mã",
+      "on": [
+        "チュウ"
+      ],
+      "kun": [],
+      "hanviet": "trú",
+      "meaning_vi": "đóng; dừng lại",
+      "status": "draft"
+    },
+    {
+      "char": "騒",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 18,
+      "radical": 187,
+      "radical_vi": "mã",
+      "on": [
+        "ソウ"
+      ],
+      "kun": [
+        "さわ.ぐ"
+      ],
+      "hanviet": "tao",
+      "meaning_vi": "ồn ào",
+      "status": "draft"
+    },
+    {
+      "char": "驚",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 22,
+      "radical": 187,
+      "radical_vi": "mã",
+      "on": [
+        "キョウ"
+      ],
+      "kun": [
+        "おどろ.く",
+        "おどろ.かす"
+      ],
+      "hanviet": "kinh",
+      "meaning_vi": "ngạc nhiên",
+      "status": "draft"
+    },
+    {
+      "char": "髪",
+      "jlpt": 4,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 190,
+      "radical_vi": "tiêu",
+      "on": [
+        "ハツ"
+      ],
+      "kun": [
+        "かみ"
+      ],
+      "hanviet": "phát",
+      "meaning_vi": "tóc",
+      "status": "draft"
+    },
+    {
+      "char": "鳴",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 196,
+      "radical_vi": "điểu",
+      "on": [
+        "メイ"
+      ],
+      "kun": [
+        "な.く",
+        "な.る",
+        "な.らす"
+      ],
+      "hanviet": "minh",
+      "meaning_vi": "kêu; hót; reo",
+      "status": "draft"
+    },
+    {
+      "char": "黄",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 201,
+      "radical_vi": "hoàng",
+      "on": [
+        "コウ",
+        "オウ"
+      ],
+      "kun": [
+        "き",
+        "こ"
+      ],
+      "hanviet": "hoàng",
+      "meaning_vi": "vàng",
+      "status": "draft"
+    },
+    {
+      "char": "鼻",
+      "jlpt": 5,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 209,
+      "radical_vi": "tị",
+      "on": [
+        "ビ"
+      ],
+      "kun": [
+        "はな"
+      ],
+      "hanviet": "tị",
+      "meaning_vi": "mũi",
+      "status": "draft"
     }
   ]
 }

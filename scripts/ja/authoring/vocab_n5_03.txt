@@ -3,7 +3,7 @@
 5|キロ|キロ|num|n,ctr|ki-lô (km hoặc kg)|{駅|えき}まで{三|さん}キロです。|Đến nhà ga là 3 ki-lô-mét.|r|origin=fr: kilo
 5|キログラム|キログラム|num|n,ctr|ki-lô-gam|{体重|たいじゅう}は{六十|ろくじゅう}キログラムです。|Cân nặng của tôi là 60 ki-lô-gam.|r|origin=fr: kilogramme
 5|キロメートル|キロメートル|num|n,ctr|ki-lô-mét|{学校|がっこう}まで{五|ご}キロメートルです。|Đến trường là 5 ki-lô-mét.|r|origin=fr: kilomètre
-5|銀行|ぎんこう|place|n|ngân hàng|{銀行|ぎんこう}は{九時|くじ}に{開|あ}きます。|Ngân hàng mở lúc 9 giờ.|r
+5|銀行|ぎんこう|place|n|ngân hàng|{銀行|ぎんこう}は{九時|くじ}に{開|あ}きます。|Ngân hàng mở lúc 9 giờ.|r|hv=ngân hàng
 5|金曜日|きんようび|time|n|thứ Sáu|{金曜日|きんようび}は{友達|ともだち}と{食事|しょくじ}をします。|Thứ Sáu tôi ăn cơm với bạn.|r
 5|薬|くすり|body|n|thuốc|{毎日|まいにち}{薬|くすり}を{飲|の}みます。|Mỗi ngày tôi uống thuốc.|r
 5|ください|ください|greet|exp|xin hãy ...; xin cho tôi|{水|みず}をください。|Xin cho tôi nước.|r|alt=下さい;usually_kana=1
@@ -24,7 +24,7 @@
 5|警官|けいかん|work|n|cảnh sát|{警官|けいかん}に{道|みち}を{聞|き}きます。|Tôi hỏi đường cảnh sát.|r
 5|今朝|けさ|time|n|sáng nay|{今朝|けさ}は{六時|ろくじ}に{起|お}きました。|Sáng nay tôi dậy lúc 6 giờ.|r
 5|消す|けす|vdo|v5|tắt; xóa|{電気|でんき}を{消|け}してください。|Xin hãy tắt đèn.|r|trans=t;pair=消える
-5|結構|けっこう|adjn|adj-na,adv|tốt; đủ rồi; khá|もう{結構|けっこう}です。|Tôi đủ rồi, cảm ơn.|r
+5|結構|けっこう|adjn|adj-na,adv|tốt; đủ rồi; khá|もう{結構|けっこう}です。|Tôi đủ rồi, cảm ơn.|r|trap=Âm Hán Việt "kết cấu" nhưng 結構 nghĩa là "tốt, đủ rồi, khá", không phải "cấu trúc".
 5|結婚|けっこん|fam|n,vs|kết hôn|{姉|あね}は{来年|らいねん}{結婚|けっこん}します。|Chị tôi sẽ kết hôn vào năm sau.|r
 5|月曜日|げつようび|time|n|thứ Hai|{月曜日|げつようび}は{忙|いそが}しいです。|Thứ Hai tôi bận.|r
 5|玄関|げんかん|home|n|cửa vào; tiền sảnh|{玄関|げんかん}で{靴|くつ}を{脱|ぬ}ぎます。|Tôi cởi giày ở cửa vào.|r
@@ -48,15 +48,15 @@
 5|コップ|コップ|home|n|cái cốc|コップに{水|みず}を{入|い}れます。|Tôi rót nước vào cốc.|r|origin=nl: kop
 5|今年|ことし|time|n|năm nay|{今年|ことし}は{日本|にほん}へ{行|い}きます。|Năm nay tôi sẽ đi Nhật.|r
 5|言葉|ことば|school|n|từ; lời nói; ngôn ngữ|この{言葉|ことば}の{意味|いみ}を{教|おし}えてください。|Xin hãy cho tôi biết nghĩa của từ này.|r
-5|子供|こども|fam|n|trẻ em; con cái|{公園|こうえん}に{子供|こども}がいます。|Trong công viên có trẻ em.|r
-5|この|この|pron|pron|... này|このかばんは{私|わたし}のです。|Cái cặp này là của tôi.|r
+5|子供|こども|fam|n|trẻ em; con cái|{公園|こうえん}に{子供|こども}がいます。|Trong công viên có trẻ em.|r|trap=Âm Hán Việt "tử cung" trùng âm một từ tiếng Việt khác, nhưng 子供 chỉ có nghĩa "trẻ em, con cái".
+5|この|この|pron|adj-pn|... này|このかばんは{私|わたし}のです。|Cái cặp này là của tôi.|r
 5|御飯|ごはん|food|n|cơm; bữa ăn|{御飯|ごはん}を{食|た}べましょう。|Chúng ta ăn cơm nhé.|r|alt=ご飯
 5|コピー|コピー|school|n,vs|photocopy; bản sao|{資料|しりょう}をコピーします。|Tôi photocopy tài liệu.|r|origin=en: copy
 5|困る|こまる|vstate|v5|gặp khó khăn; rắc rối|お{金|かね}がなくて{困|こま}っています。|Tôi gặp khó khăn vì không có tiền.|r
 5|これ|これ|pron|pron|cái này|これは{何|なん}ですか。|Cái này là gì?|r
 5|今月|こんげつ|time|n|tháng này|{今月|こんげつ}は{忙|いそが}しいです。|Tháng này tôi bận.|r
 5|今週|こんしゅう|time|n|tuần này|{今週|こんしゅう}は{天気|てんき}がいいです。|Tuần này thời tiết đẹp.|r
-5|こんな|こんな|pron|pron|như thế này|こんな{大|おお}きい{魚|さかな}は{初|はじ}めてです。|Lần đầu tôi thấy con cá lớn thế này.|r
+5|こんな|こんな|pron|adj-pn|như thế này|こんな{大|おお}きい{魚|さかな}は{初|はじ}めてです。|Lần đầu tôi thấy con cá lớn thế này.|r
 5|今晩|こんばん|time|n|tối nay|{今晩|こんばん}は{何|なに}を{食|た}べますか。|Tối nay bạn ăn gì?|r
 5|さあ|さあ|greet|interj|nào; thôi nào; ừm (không chắc)|さあ、{行|い}きましょう。|Nào, chúng ta đi thôi.|r
 5|財布|さいふ|cloth|n|ví tiền|{財布|さいふ}に{千円|せんえん}あります。|Trong ví có 1000 yên.|r
@@ -85,8 +85,8 @@
 5|質問|しつもん|school|n,vs|câu hỏi; hỏi|{質問|しつもん}があります。|Tôi có câu hỏi.|r
 5|自転車|じてんしゃ|trans|n|xe đạp|{自転車|じてんしゃ}で{学校|がっこう}へ{行|い}きます。|Tôi đến trường bằng xe đạp.|r
 5|自動車|じどうしゃ|trans|n|ô tô|{自動車|じどうしゃ}を{運転|うんてん}します。|Tôi lái ô tô.|r
-5|死ぬ|しぬ|vstate|v5|chết|{花|はな}が{死|し}んでしまいました。|Hoa đã chết mất rồi.|r
-5|字引|じびき|school|n|từ điển (cách nói cũ)|{字引|じびき}で{調|しら}べます。|Tôi tra bằng từ điển.|r|trap=Cách nói cũ của 辞書; ngày nay hay dùng 辞書.
+5|死ぬ|しぬ|vstate|v5|chết|{飼|か}っていた{犬|いぬ}が{死|し}にました。|Con chó tôi nuôi đã chết.|r
+5|字引|じびき|school|n|từ điển (cách nói cũ)|{字引|じびき}で{調|しら}べます。|Tôi tra bằng từ điển.|r|trap=Cách nói cũ của 辞書, ngày nay hay dùng 辞書.
 5|自分|じぶん|pron|pron|bản thân; tự mình|{自分|じぶん}で{作|つく}りました。|Tôi đã tự làm.|r
 5|閉まる|しまる|vstate|v5|đóng (cửa tự đóng)|{店|みせ}は{八時|はちじ}に{閉|し}まります。|Cửa hàng đóng cửa lúc 8 giờ.|r|trans=i;pair=閉める
 5|閉める|しめる|vdo|v1|đóng (cái gì)|{窓|まど}を{閉|し}めてください。|Xin hãy đóng cửa sổ.|r|trans=t;pair=閉まる
@@ -101,7 +101,7 @@
 5|授業|じゅぎょう|school|n|giờ học; bài giảng|{授業|じゅぎょう}は{九時|くじ}に{始|はじ}まります。|Giờ học bắt đầu lúc 9 giờ.|r
 5|宿題|しゅくだい|school|n|bài tập về nhà|{毎日|まいにち}{宿題|しゅくだい}をします。|Hằng ngày tôi làm bài tập về nhà.|r
 5|上手|じょうず|adjn|adj-na|giỏi; khéo|{彼|かれ}は{歌|うた}が{上手|じょうず}です。|Anh ấy hát giỏi.|r
-5|丈夫|じょうぶ|adjn|adj-na|khỏe; bền chắc|この{靴|くつ}は{丈夫|じょうぶ}です。|Đôi giày này bền.|r
+5|丈夫|じょうぶ|adjn|adj-na|khỏe; bền chắc|この{靴|くつ}は{丈夫|じょうぶ}です。|Đôi giày này bền.|r|trap=Âm Hán Việt "trượng phu" nhưng 丈夫 (じょうぶ) nghĩa là "khỏe, bền chắc".
 5|しょうゆ|しょうゆ|food|n|nước tương|{魚|さかな}にしょうゆをかけます。|Tôi rưới nước tương lên cá.|r|alt=醤油
 5|食堂|しょくどう|place|n|nhà ăn; quán ăn|{学校|がっこう}の{食堂|しょくどう}で{食|た}べます。|Tôi ăn ở nhà ăn của trường.|r
 5|知る|しる|vmind|v5|biết|{彼|かれ}の{名前|なまえ}を{知|し}っています。|Tôi biết tên anh ấy.|r

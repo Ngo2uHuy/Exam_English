@@ -16,8 +16,8 @@
           "speaker": "女",
           "voice": "ja-JP",
           "gender": "female",
-          "text": "山田さん、来週の　パーティーの　準備は　どうですか。",
-          "furigana": "{山田|やまだ}さん、{来週|らいしゅう}の　パーティーの　{準備|じゅんび}は　どうですか。"
+          "text": "山田さん、あしたの　パーティーの　準備は　どうですか。",
+          "furigana": "{山田|やまだ}さん、あしたの　パーティーの　{準備|じゅんび}は　どうですか。"
         },
         {
           "speaker": "男",
@@ -37,8 +37,8 @@
           "speaker": "男",
           "voice": "ja-JP",
           "gender": "male",
-          "text": "今から　作ります。食べ物は　金曜日に　買います。",
-          "furigana": "{今|いま}から　{作|つく}ります。{食|た}べ{物|もの}は　{金曜日|きんようび}に　{買|か}います。"
+          "text": "今から　作ります。ケーキは　あした　買います。",
+          "furigana": "{今|いま}から　{作|つく}ります。ケーキは　あした　{買|か}います。"
         },
         {
           "speaker": "ナレーター",
@@ -57,13 +57,13 @@
           "options": [
             "飲み物を　買う",
             "料理を　作る",
-            "食べ物を　買う",
+            "ケーキを　買う",
             "パーティーに　行く"
           ],
           "options_furigana": [
             "{飲|の}み{物|もの}を　{買|か}う",
             "{料理|りょうり}を　{作|つく}る",
-            "{食|た}べ{物|もの}を　{買|か}う",
+            "ケーキを　{買|か}う",
             "パーティーに　{行|い}く"
           ],
           "option_labels": [
@@ -73,7 +73,7 @@
             "4"
           ],
           "answer": "2",
-          "explanation_vi": "Đồ uống đã mua; bây giờ nấu ăn.",
+          "explanation_vi": "Đồ uống đã mua; bây giờ nấu ăn, bánh thì mai mới mua.",
           "skill_tag": "detail"
         }
       ]
@@ -181,8 +181,8 @@
           "speaker": "男",
           "voice": "ja-JP",
           "gender": "male",
-          "text": "それは「こうえん」と　読みます。辞書で　調べてから、もう　一度　読んで　ください。",
-          "furigana": "それは「こうえん」と　{読|よ}みます。{辞書|じしょ}で　{調|しら}べてから、もう　{一度|いちど}　{読|よ}んで　ください。"
+          "text": "それは「こうえん」と　読みます。意味を　辞書で　調べてから、もう　一度　読んで　ください。",
+          "furigana": "それは「こうえん」と　{読|よ}みます。{意味|いみ}を　{辞書|じしょ}で　{調|しら}べてから、もう　{一度|いちど}　{読|よ}んで　ください。"
         },
         {
           "speaker": "ナレーター",
@@ -759,8 +759,8 @@
           "speaker": "女",
           "voice": "ja-JP",
           "gender": "female",
-          "text": "音楽です。ギターを　ひきます。歌は　じょうずじゃ　ありません。",
-          "furigana": "{音楽|おんがく}です。ギターを　ひきます。{歌|うた}は　じょうずじゃ　ありません。"
+          "text": "音楽です。ギターは　じょうずですが、歌は　じょうずじゃ　ありません。",
+          "furigana": "{音楽|おんがく}です。ギターは　じょうずですが、{歌|うた}は　じょうずじゃ　ありません。"
         },
         {
           "speaker": "ナレーター",
@@ -1019,7 +1019,12 @@
           ],
           "answer": "1",
           "explanation_vi": "Nhờ nhường đường: すみません、とおして ください.",
-          "skill_tag": "ja_utterance"
+          "skill_tag": "ja_utterance",
+          "options_furigana": [
+            "すみません、{通|とお}して　ください。",
+            "ありがとう、{通|とお}りました。",
+            "ただいま、{通|とお}ります。"
+          ]
         }
       ]
     },
@@ -1103,7 +1108,12 @@
           ],
           "answer": "2",
           "explanation_vi": "Hỏi giờ lịch sự: すみません、いま なんじですか.",
-          "skill_tag": "ja_utterance"
+          "skill_tag": "ja_utterance",
+          "options_furigana": [
+            "{時間|じかん}を　ください。",
+            "すみません、いま　{何時|なんじ}ですか。",
+            "いま　{何時|なんじ}でした。"
+          ]
         }
       ]
     },
@@ -1117,7 +1127,7 @@
       "status": "draft",
       "title": "発話表現 – N5 Kho luyện C",
       "topic": "Quà lưu niệm",
-      "image_description": "Một người trở về từ chuyến du lịch, đưa túi quà cho đồng nghiệp.",
+      "image_description": "Một người vừa đi du lịch về, đưa túi quà cho bạn.",
       "options_audio_only": true,
       "audio_script": [
         {
@@ -1186,7 +1196,12 @@
           ],
           "answer": "3",
           "explanation_vi": "Hỏi thăm sức khỏe: はい、げんきです.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "はい、{山田|やまだ}です。",
+            "いいえ、{山|やま}では　ありません。",
+            "はい、おかげさまで　{元気|げんき}です。"
+          ]
         }
       ]
     },
@@ -1227,7 +1242,12 @@
           ],
           "answer": "2",
           "explanation_vi": "Xin phép: はい、どうぞ.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "いいえ、{座|すわ}りたいです。",
+            "はい、どうぞ。",
+            "はい、{座|すわ}って　います。"
+          ]
         }
       ]
     },
@@ -1268,7 +1288,12 @@
           ],
           "answer": "1",
           "explanation_vi": "なにを → nói tên món.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "ラーメンを　{食|た}べます。",
+            "はい、{食|た}べます。",
+            "いいえ、{食|た}べました。"
+          ]
         }
       ]
     },
@@ -1309,7 +1334,12 @@
           ],
           "answer": "3",
           "explanation_vi": "どこへ → nói địa điểm.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "{明日|あした}　{行|い}きます。",
+            "はい、{行|い}きました。",
+            "{図書館|としょかん}へ　{行|い}きました。"
+          ]
         }
       ]
     },

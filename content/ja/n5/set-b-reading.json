@@ -58,13 +58,13 @@
         {
           "id": "q3",
           "type": "mcq",
-          "prompt": "「食堂」で　ひるごはんを　たべます。",
-          "prompt_furigana": "「食堂」で　ひるごはんを　たべます。",
+          "prompt": "「午後」は　いえに　います。",
+          "prompt_furigana": "「午後」は　いえに　います。",
           "options": [
-            "しょくどう",
-            "しょくどお",
-            "じきどう",
-            "しょくとう"
+            "ごご",
+            "ごこ",
+            "ごうご",
+            "こご"
           ],
           "option_labels": [
             "1",
@@ -73,7 +73,7 @@
             "4"
           ],
           "answer": "1",
-          "explanation_vi": "食堂 đọc là しょくどう (nhà ăn).",
+          "explanation_vi": "午後 đọc là ごご (buổi chiều); cả hai âm đều đục.",
           "skill_tag": "ja_kanji_reading"
         },
         {
@@ -83,7 +83,7 @@
           "prompt_furigana": "「七日」に　ともだちが　きます。",
           "options": [
             "しちにち",
-            "なぬか",
+            "なのっか",
             "ななか",
             "なのか"
           ],
@@ -142,13 +142,13 @@
         {
           "id": "q7",
           "type": "mcq",
-          "prompt": "「風邪」を　ひきました。",
-          "prompt_furigana": "「風邪」を　ひきました。",
+          "prompt": "きょうは　「天気」が　いいです。",
+          "prompt_furigana": "きょうは　「天気」が　いいです。",
           "options": [
-            "かぜ",
-            "ふうじゃ",
-            "かっぜ",
-            "ふぜ"
+            "てんき",
+            "てんけ",
+            "でんき",
+            "てんぎ"
           ],
           "option_labels": [
             "1",
@@ -157,7 +157,7 @@
             "4"
           ],
           "answer": "1",
-          "explanation_vi": "風邪 đọc là かぜ (cảm lạnh), là cách đọc đặc biệt.",
+          "explanation_vi": "天気 đọc là てんき (thời tiết); でんき là 電気 (điện, đèn).",
           "skill_tag": "ja_kanji_reading"
         }
       ]
@@ -177,8 +177,8 @@
         {
           "id": "q1",
           "type": "mcq",
-          "prompt": "わたしの　「おとうさん」は　いしゃです。",
-          "prompt_furigana": "わたしの　「おとうさん」は　いしゃです。",
+          "prompt": "やまださんの　「おとうさん」は　いしゃです。",
+          "prompt_furigana": "やまださんの　「おとうさん」は　いしゃです。",
           "options": [
             "お文さん",
             "お父さん",
@@ -397,8 +397,8 @@
         {
           "id": "q5",
           "type": "mcq",
-          "prompt": "この　問題は　（　　）ですから、友達に　教えて　もらいます。",
-          "prompt_furigana": "この　{問題|もんだい}は　（　　）ですから、{友達|ともだち}に　{教|おし}えて　もらいます。",
+          "prompt": "この　問題は　（　　）ですから、先生に　ききます。",
+          "prompt_furigana": "この　{問題|もんだい}は　（　　）ですから、{先生|せんせい}に　ききます。",
           "options": [
             "新しい",
             "広い",
@@ -418,7 +418,7 @@
             "4"
           ],
           "answer": "4",
-          "explanation_vi": "Bài khó nên nhờ bạn dạy: むずかしい.",
+          "explanation_vi": "Bài khó nên hỏi thầy cô: むずかしい.",
           "skill_tag": "vocabulary_in_context"
         },
         {
@@ -630,8 +630,8 @@
           "options": [
             "います",
             "あります",
-            "いきます",
-            "きます"
+            "ありません",
+            "なります"
           ],
           "option_labels": [
             "1",
@@ -640,7 +640,7 @@
             "4"
           ],
           "answer": "1",
-          "explanation_vi": "Người tồn tại dùng います.",
+          "explanation_vi": "Người tồn tại dùng います; あります/ありません dùng cho đồ vật.",
           "skill_tag": "ja_grammar_form"
         },
         {

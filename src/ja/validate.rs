@@ -7,9 +7,9 @@ use super::{kana, ruby};
 use crate::cjk::text::is_han;
 use crate::content::{Answer, Item, Library, QType};
 
-const POS: [&str; 19] = [
+const POS: [&str; 20] = [
     "n", "pron", "v1", "v5", "vs", "vk", "v-irr", "adj-i", "adj-na", "adv", "conj", "interj",
-    "prt", "aux", "ctr", "num", "pref", "suf", "exp",
+    "prt", "aux", "ctr", "num", "pref", "suf", "exp", "adj-pn",
 ];
 const LABELS: [&str; 4] = ["1", "2", "3", "4"];
 

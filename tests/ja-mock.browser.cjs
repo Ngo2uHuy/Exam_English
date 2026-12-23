@@ -87,3 +87,53 @@ test('N3 has no full paper: 409 is explained as a Vietnamese card', async () => 
     assert.match(text,/Chưa ghép được đề này/); assert.match(text,/N5 và N4/);
   } finally { await s.close(); }
 });
+
+// Answer keys come straight from the authored N5 set-a banks, so the expected score does not depend on the server's own marking.
+const keyOf = Object.fromEntries(['reading','listening'].flatMap(f => require(`../content/ja/n5/set-a-${f}.json`).items).map(i => [i.id,Object.fromEntries(i.questions.map(q => [q.id,String(Array.isArray(q.answer) ? q.answer[0] : q.answer)]))]));
+// Start the N5 mock in the UI, then jump to the 聴解 window with 言語知識 saved all-correct (the server's draft snapshot); 聴解 is saved all-correct only when `listenAnswered`.
+async function sitN5Mock(p, listenAnswered) {
+  await goTests(p);
+  await p.getByLabel('Bộ đề (chỉ đề đầy đủ)').selectOption('ja-n5-a');
+  await p.getByRole('button',{name:'Bắt đầu bài mới'}).click(); await p.locator('.jlpt-paper').waitFor();
+  const id = await attemptId(p), detail = await users.n5.request(`/tests/${id}`);
+  const ids = skill => detail.items.filter(i => i.skill === skill).map(i => i.id);
+  const pick = list => Object.fromEntries(list.map(x => [x,keyOf[x]]));
+  const draft = {...pick(ids('reading')),...pick(listenAnswered ? ids('listening') : [])};
+  assert.ok(ids('reading').every(x => keyOf[x]),'every reading item has a key'); assert.ok(ids('listening').every(x => keyOf[x]),'every listening item has a key');
+  server.db.prepare("UPDATE attempts SET deadline=unixepoch('now')+?,draft_json=? WHERE id=?").run(30 * 60 - 5,JSON.stringify(draft),id);
+  await p.reload(); await p.locator('.jlpt-paper').waitFor();
+  await p.waitForFunction(() => [...document.querySelectorAll('.test-item')].some(n => !n.hidden));
+  assert.deepEqual(await visibleBlocks(p),['choukai']);
+  return id;
+}
+
+test('N5 full mock answered all-correct: 180/180, Đạt, no section below its floor, A/B/C all A', async () => {
+  const s = await open('n5'), p = s.page;
+  try {
+    await sitN5Mock(p,true);
+    await p.getByRole('button',{name:'Nộp bài'}).click(); await p.locator('.jlpt-result').waitFor();
+    const text = await p.locator('.jlpt-result').innerText();
+    const m = text.match(/(\d+)\/180\s*·?\s*(Đạt|Chưa đạt)/); assert.ok(m,text);
+    const total = Number(m[1]), pass = Number(text.match(/Vạch đạt: (\d+)\/180/)[1]);
+    assert.ok(total > pass,`${total} > ${pass}`); assert.equal(m[2],'Đạt'); assert.equal(total,180);
+    assert.match(text,/67\/67 câu đúng/);
+    assert.ok(await p.locator('.jlpt-section').count() >= 2);
+    assert.equal(await p.locator('.jlpt-section .zh-verdict.fail').count(),0); assert.doesNotMatch(text,/Phần dưới điểm sàn/);
+    const rows = await p.locator('.jlpt-result table').first().locator('tbody tr').allInnerTexts();
+    assert.ok(rows.length >= 3); for (const r of rows) assert.match(r.split('\t').pop().trim(),/^A$/);
+    assert.match(await p.locator('.jlpt-result caption').first().innerText(),/Bảng tham khảo A\/B\/C/);
+  } finally { await s.close(); }
+});
+
+test('N5 full mock with a blank listening block: Chưa đạt and 聴解 flagged below its floor', async () => {
+  const s = await open('n5'), p = s.page;
+  try {
+    await sitN5Mock(p,false);
+    await p.getByRole('button',{name:'Nộp bài'}).click(); await p.locator('.jlpt-result').waitFor();
+    const text = await p.locator('.jlpt-result').innerText();
+    assert.match(text,/\d+\/180\s*·?\s*Chưa đạt/); assert.match(text,/Phần dưới điểm sàn: 聴解/);
+    const flagged = p.locator('.jlpt-section').filter({hasText:'dưới điểm sàn'}); assert.equal(await flagged.count(),1);
+    assert.match(await flagged.innerText(),/聴解/);
+    assert.match(text,/Dưới điểm sàn ở bất kỳ phần nào là chưa đạt dù tổng đủ điểm/);
+  } finally { await s.close(); }
+});

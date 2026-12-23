@@ -19,9 +19,9 @@ const answerFor=(q,e,variant)=>{
   return variant(e.answers[0]);
 };
 
-test('40 HSK1-3 grammar points with 5 exercises each, 2 choose + 2 build + 1 fix',()=>{
-  assert.equal(topics.length,40);assert.equal(exercises.size,200);
-  assert.deepEqual([1,2,3].map(h=>topics.filter(t=>t.hsk===h).length),[14,14,12]);
+test('41 HSK1-3 grammar points with 5 exercises each, 2 choose + 2 build + 1 fix',()=>{
+  assert.equal(topics.length,41);assert.equal(exercises.size,205);
+  assert.deepEqual([1,2,3].map(h=>topics.filter(t=>t.hsk===h).length),[14,14,13]);
   for(const t of topics){
     assert.equal(t.lang,'zh');assert.match(t.rule_vi,/Cấu trúc:[\s\S]*Ý nghĩa:[\s\S]*Cách dùng:[\s\S]*Lỗi hay gặp của người Việt:[\s\S]*Ví dụ:/);
     const mine=[...exercises.values()].filter(e=>e.topic_id===t.id);
@@ -31,7 +31,7 @@ test('40 HSK1-3 grammar points with 5 exercises each, 2 choose + 2 build + 1 fix
 
 test('zh grammar hub is scoped by language and graded in simplified Han ignoring spaces and punctuation',async()=>{
   const hub=await zh.request('/grammar?lang=zh');
-  assert.equal(hub.lang,'zh');assert.equal(hub.topics.length,40);assert.equal(hub.total,200);
+  assert.equal(hub.lang,'zh');assert.equal(hub.topics.length,41);assert.equal(hub.total,205);
   assert.ok(hub.topics.every(t=>t.topic.lang==='zh'&&t.topic.hsk>=1&&t.topic.hsk<=3));
   assert.equal((await zh.request('/grammar')).lang,'zh','active HSK profile defaults to zh');
   assert.equal((await en.request('/grammar')).lang,'en');

@@ -1,125 +1,125 @@
-4|ごみ|ごみ|home|n|rác|ごみを{捨|す}てます。|Tôi vứt rác.|d|alt=塵
-4|込む|こむ|vstate|v5|đông đúc; chật|{電車|でんしゃ}が{込|こ}んでいます。|Tàu điện đang đông.|d|alt=混む;trans=i
-4|米|こめ|food|n|gạo|{米|こめ}を{洗|あら}います。|Tôi vo gạo.|d
-4|ごらんになる|ごらんになる|keigo|v5|xem (kính ngữ)|{先生|せんせい}がごらんになりました。|Thầy đã xem.|d|alt=御覧になる;usually_kana=1
-4|これから|これから|time|adv|từ bây giờ; sau đây|これから{勉強|べんきょう}します。|Từ bây giờ tôi sẽ học.|d
-4|怖い|こわい|adji|adj-i|sợ; đáng sợ|{夜|よる}の{道|みち}は{怖|こわ}いです。|Đường ban đêm đáng sợ.|d|alt=恐い
-4|壊す|こわす|vdo|v5|làm hỏng; phá|{時計|とけい}を{壊|こわ}しました。|Tôi đã làm hỏng đồng hồ.|d|trans=t;pair=壊れる
-4|壊れる|こわれる|vstate|v1|bị hỏng; vỡ|{時計|とけい}が{壊|こわ}れました。|Đồng hồ đã bị hỏng.|d|trans=i;pair=壊す
-4|コンサート|コンサート|leisure|n|buổi hòa nhạc|コンサートに{行|い}きます。|Tôi đi nghe hòa nhạc.|d|origin=en: concert
-4|今度|こんど|time|n,adv|lần này; lần sau|{今度|こんど}の{日曜日|にちようび}は{暇|ひま}です。|Chủ nhật tới tôi rảnh.|d
-4|コンピューター|コンピューター|home|n|máy tính|コンピューターで{勉強|べんきょう}します。|Tôi học bằng máy tính.|d|origin=en: computer
-4|今夜|こんや|time|n|tối nay|{今夜|こんや}は{早|はや}く{寝|ね}ます。|Tối nay tôi đi ngủ sớm.|d
-4|最近|さいきん|time|n,adv|gần đây|{最近|さいきん}{忙|いそが}しいです。|Gần đây tôi bận.|d
-4|最後|さいご|time|n|cuối cùng|{最後|さいご}まで{読|よ}みます。|Tôi đọc đến cuối cùng.|d
-4|最初|さいしょ|time|n|đầu tiên|{最初|さいしょ}に{名前|なまえ}を{書|か}きます。|Trước hết tôi viết tên.|d
-4|坂|さか|place|n|dốc|{坂|さか}を{上|のぼ}ります。|Tôi leo dốc.|d
-4|探す|さがす|vdo|v5|tìm|かぎを{探|さが}します。|Tôi tìm chìa khóa.|d|trans=t
-4|下る|さがる|vmove|v5|đi xuống; giảm|{温度|おんど}が{下|さ}がります。|Nhiệt độ giảm.|d|alt=下がる;trans=i;pair=下げる
-4|盛ん|さかん|adjn|adj-na|thịnh vượng; sôi nổi|{野球|やきゅう}は{日本|にほん}で{盛|さか}んです。|Bóng chày thịnh hành ở Nhật.|d
-4|下げる|さげる|vdo|v1|hạ xuống; dọn đi|{値段|ねだん}を{下|さ}げます。|Tôi hạ giá.|d|trans=t;pair=下る
-4|差し上げる|さしあげる|keigo|v1|tặng (khiêm nhường)|{先生|せんせい}に{本|ほん}を{差|さ}し{上|あ}げました。|Tôi đã tặng sách cho thầy.|d|trans=t
-4|さっき|さっき|time|n,adv|ban nãy; lúc nãy|さっき{電話|でんわ}がありました。|Lúc nãy có điện thoại.|d
-4|寂しい|さびしい|adji|adj-i|cô đơn; buồn tẻ|{一人|ひとり}で{寂|さび}しいです。|Một mình tôi thấy cô đơn.|d|alt=淋しい
-4|さ来月|さらいげつ|time|n|hai tháng sau|さ{来月|らいげつ}{結婚|けっこん}します。|Hai tháng nữa tôi sẽ kết hôn.|d|alt=再来月
-4|さ来週|さらいしゅう|time|n|hai tuần sau|さ{来週|らいしゅう}{旅行|りょこう}します。|Hai tuần nữa tôi sẽ đi du lịch.|d|alt=再来週
-4|サラダ|サラダ|food|n|salad|{野菜|やさい}のサラダを{食|た}べます。|Tôi ăn salad rau.|d|origin=en: salad
-4|騒ぐ|さわぐ|vdo|v5|làm ồn; náo động|{図書館|としょかん}で{騒|さわ}がないでください。|Xin đừng làm ồn trong thư viện.|d
-4|触る|さわる|vdo|v5|chạm; sờ|{絵|え}に{触|さわ}らないでください。|Xin đừng chạm vào tranh.|d|trans=i
-4|産業|さんぎょう|work|n|công nghiệp; ngành sản xuất|{日本|にほん}の{産業|さんぎょう}を{勉強|べんきょう}します。|Tôi học về ngành công nghiệp Nhật.|d
-4|サンダル|サンダル|cloth|n|dép quai|{夏|なつ}はサンダルをはきます。|Mùa hè tôi đi dép quai.|d|origin=en: sandals
-4|サンドイッチ|サンドイッチ|food|n|bánh mì kẹp|{昼|ひる}はサンドイッチを{食|た}べます。|Buổi trưa tôi ăn bánh mì kẹp.|d|origin=en: sandwich
-4|残念|ざんねん|adjn|adj-na|tiếc; đáng tiếc|{行|い}けなくて{残念|ざんねん}です。|Tôi tiếc vì không đi được.|d
-4|市|し|place|n|thành phố|この{市|し}は{人口|じんこう}が{多|おお}いです。|Thành phố này đông dân.|d
-4|字|じ|school|n|chữ; chữ viết|きれいな{字|じ}を{書|か}きます。|Tôi viết chữ đẹp.|d
-4|試合|しあい|leisure|n,vs|trận đấu|{日曜日|にちようび}に{試合|しあい}があります。|Chủ nhật có trận đấu.|d
-4|仕方|しかた|abst|n|cách làm; cách thức|{仕方|しかた}がありません。|Không còn cách nào khác.|d
-4|しかる|しかる|vdo|v5|mắng; la|{先生|せんせい}に{叱|しか}られました。|Tôi bị thầy giáo mắng.|d|alt=叱る;usually_kana=1;trans=t
-4|試験|しけん|school|n,vs|kỳ thi|{来週|らいしゅう}{試験|しけん}があります。|Tuần sau có kỳ thi.|d
-4|事故|じこ|abst|n|tai nạn|{事故|じこ}がありました。|Đã có tai nạn.|d
-4|地震|じしん|nature|n|động đất|{日本|にほん}は{地震|じしん}が{多|おお}いです。|Nhật Bản có nhiều động đất.|d
-4|時代|じだい|time|n|thời đại|{学生|がくせい}{時代|じだい}は{楽|たの}しかったです。|Thời sinh viên rất vui.|d
-4|下着|したぎ|cloth|n|đồ lót|{下着|したぎ}を{洗|あら}います。|Tôi giặt đồ lót.|d
-4|支度|したく|vdo|n,vs|chuẩn bị|{出|で}かける{支度|したく}をします。|Tôi chuẩn bị đi ra ngoài.|d
-4|しっかり|しっかり|adv|adv|chắc chắn; chăm chỉ; vững|しっかり{勉強|べんきょう}してください。|Hãy học hành chăm chỉ.|d
-4|失敗|しっぱい|abst|n,vs|thất bại|{試験|しけん}に{失敗|しっぱい}しました。|Tôi đã thất bại trong kỳ thi.|d
-4|辞典|じてん|school|n|từ điển (loại lớn)|{辞典|じてん}で{調|しら}べます。|Tôi tra bằng từ điển.|d
-4|品物|しなもの|money|n|hàng hóa; đồ|この{店|みせ}は{品物|しなもの}が{多|おお}いです。|Cửa hàng này có nhiều hàng.|d
-4|しばらく|しばらく|time|adv|một lúc; một thời gian|しばらく{待|ま}ってください。|Xin hãy đợi một lúc.|d
-4|島|しま|nature|n|đảo|{小|ちい}さい{島|しま}に{行|い}きます。|Tôi đến một hòn đảo nhỏ.|d
-4|市民|しみん|work|n|thị dân; người dân thành phố|{市民|しみん}が{集|あつ}まりました。|Người dân thành phố đã tập trung.|d
-4|事務所|じむしょ|place|n|văn phòng|{事務所|じむしょ}は{二階|にかい}です。|Văn phòng ở tầng hai.|d
-4|社会|しゃかい|work|n|xã hội|{社会|しゃかい}の{問題|もんだい}を{考|かんが}えます。|Tôi suy nghĩ về các vấn đề xã hội.|d
-4|社長|しゃちょう|work|n|giám đốc; chủ tịch công ty|{社長|しゃちょう}は{会議|かいぎ}に{出|で}ています。|Giám đốc đang dự họp.|d
-4|じゃま|じゃま|adjn|n,adj-na|cản trở; làm phiền|{勉強|べんきょう}のじゃまをしないでください。|Xin đừng cản trở việc học của tôi.|d|alt=邪魔
-4|ジャム|ジャム|food|n|mứt|パンにジャムをつけます。|Tôi phết mứt lên bánh mì.|d|origin=en: jam
-4|自由|じゆう|abst|n,adj-na|tự do|{自由|じゆう}な{時間|じかん}がありません。|Tôi không có thời gian rảnh.|d
-4|習慣|しゅうかん|abst|n|thói quen; tập quán|{毎朝|まいあさ}{走|はし}る{習慣|しゅうかん}があります。|Tôi có thói quen chạy bộ mỗi sáng.|d
-4|住所|じゅうしょ|abst|n|địa chỉ|{住所|じゅうしょ}を{書|か}いてください。|Xin hãy viết địa chỉ.|d
-4|柔道|じゅうどう|leisure|n|judo|{兄|あに}は{柔道|じゅうどう}を{習|なら}っています。|Anh tôi đang học judo.|d
-4|十分|じゅうぶん|adv|adj-na,adv|đủ; đầy đủ|{時間|じかん}は{十分|じゅうぶん}あります。|Thời gian thì có đủ.|d
-4|出席|しゅっせき|school|n,vs|có mặt; tham dự|{会議|かいぎ}に{出席|しゅっせき}します。|Tôi tham dự cuộc họp.|d
-4|出発|しゅっぱつ|trans|n,vs|xuất phát|{朝|あさ}{七時|しちじ}に{出発|しゅっぱつ}します。|Tôi xuất phát lúc 7 giờ sáng.|d
-4|趣味|しゅみ|leisure|n|sở thích|{私|わたし}の{趣味|しゅみ}は{音楽|おんがく}です。|Sở thích của tôi là âm nhạc.|d
-4|準備|じゅんび|vdo|n,vs|chuẩn bị|{旅行|りょこう}の{準備|じゅんび}をします。|Tôi chuẩn bị cho chuyến du lịch.|d
-4|紹介|しょうかい|vdo|n,vs|giới thiệu|{友達|ともだち}を{紹介|しょうかい}します。|Tôi giới thiệu bạn tôi.|d
-4|小学校|しょうがっこう|school|n|trường tiểu học|{妹|いもうと}は{小学校|しょうがっこう}に{通|かよ}っています。|Em gái tôi học tiểu học.|d
-4|小説|しょうせつ|leisure|n|tiểu thuyết|{日本|にほん}の{小説|しょうせつ}を{読|よ}みます。|Tôi đọc tiểu thuyết Nhật.|d
-4|招待|しょうたい|vdo|n,vs|mời; lời mời|{友達|ともだち}を{家|いえ}に{招待|しょうたい}します。|Tôi mời bạn đến nhà.|d
-4|承知|しょうち|vmind|n,vs|đồng ý; biết rõ|{承知|しょうち}しました。|Tôi đã hiểu rõ ạ.|d
-4|将来|しょうらい|time|n|tương lai|{将来|しょうらい}は{医者|いしゃ}になりたいです。|Tương lai tôi muốn trở thành bác sĩ.|d
-4|食事|しょくじ|food|n,vs|bữa ăn; ăn cơm|{家族|かぞく}と{食事|しょくじ}をします。|Tôi ăn cơm cùng gia đình.|d
-4|食料品|しょくりょうひん|food|n|thực phẩm|{食料品|しょくりょうひん}は{地下|ちか}で{買|か}えます。|Thực phẩm thì mua được ở tầng hầm.|d
-4|女性|じょせい|fam|n|phụ nữ; nữ giới|{女性|じょせい}の{先生|せんせい}です。|Đó là cô giáo.|d
-4|知らせる|しらせる|vdo|v1|báo; cho biết|{友達|ともだち}に{日|ひ}を{知|し}らせます。|Tôi báo ngày cho bạn.|d|trans=t
-4|調べる|しらべる|vdo|v1|tra cứu; điều tra|インターネットで{調|しら}べます。|Tôi tra cứu trên internet.|d|trans=t
-4|人口|じんこう|abst|n|dân số|{東京|とうきょう}は{人口|じんこう}が{多|おお}いです。|Tokyo có dân số đông.|d
-4|神社|じんじゃ|place|n|đền thờ Thần đạo|{正月|しょうがつ}に{神社|じんじゃ}へ{行|い}きます。|Tết tôi đi đền.|d
-4|親切|しんせつ|adjn|adj-na|tốt bụng; tử tế|{駅|えき}で{親切|しんせつ}な{人|ひと}に{会|あ}いました。|Ở nhà ga tôi gặp một người tốt bụng.|d
-4|心配|しんぱい|vmind|n,vs|lo lắng|{母|はは}が{心配|しんぱい}しています。|Mẹ đang lo lắng.|d
-4|新聞社|しんぶんしゃ|work|n|tòa soạn báo|{新聞社|しんぶんしゃ}で{働|はたら}いています。|Tôi làm việc ở tòa soạn báo.|d
-4|水泳|すいえい|leisure|n|bơi lội|{水泳|すいえい}が{好|す}きです。|Tôi thích bơi lội.|d
-4|水道|すいどう|home|n|nước máy; hệ thống cấp nước|{水道|すいどう}の{水|みず}を{飲|の}みます。|Tôi uống nước máy.|d
-4|ずいぶん|ずいぶん|adv|adv|khá; rất; khá nhiều|ずいぶん{寒|さむ}くなりました。|Trời đã lạnh đi khá nhiều.|d|alt=随分
-4|数学|すうがく|school|n|toán học|{数学|すうがく}は{難|むずか}しいです。|Toán khó.|d
-4|スーツ|スーツ|cloth|n|bộ com-lê (vest)|{新|あたら}しいスーツを{買|か}いました。|Tôi đã mua bộ vest mới.|d|origin=en: suit
-4|スーツケース|スーツケース|trans|n|va-li|スーツケースに{服|ふく}を{入|い}れます。|Tôi bỏ quần áo vào va-li.|d|origin=en: suitcase
-4|過ぎる|すぎる|vstate|v1|quá; đi qua (thời gian)|{十時|じゅうじ}を{過|す}ぎました。|Đã quá 10 giờ.|d
-4|すく|すく|vstate|v5|vắng; trống; đói (bụng)|おなかがすきました。|Tôi đói bụng.|d|alt=空く
-4|スクリーン|スクリーン|leisure|n|màn hình chiếu; màn ảnh|{大|おお}きいスクリーンで{映画|えいが}を{見|み}ます。|Tôi xem phim trên màn ảnh lớn.|d|origin=en: screen
-4|凄い|すごい|adji|adj-i|tuyệt vời; kinh khủng|{凄|すご}い{雪|ゆき}ですね。|Tuyết to khủng khiếp nhỉ.|d|usually_kana=1
-4|進む|すすむ|vmove|v5|tiến lên; tiến triển|{道|みち}を{進|すす}みます。|Tôi đi tiếp trên đường.|d
-4|すっかり|すっかり|adv|adv|hoàn toàn; hết cả|すっかり{忘|わす}れました。|Tôi quên hết cả rồi.|d
-4|すっと|すっと|adv|adv|nhanh gọn; nhẹ nhõm|{気分|きぶん}がすっとしました。|Tôi thấy nhẹ nhõm.|d
-4|ステーキ|ステーキ|food|n|bít tết|ステーキを{食|た}べました。|Tôi đã ăn bít tết.|d|origin=en: steak
-4|捨てる|すてる|vdo|v1|vứt; bỏ|{古|ふる}い{服|ふく}を{捨|す}てました。|Tôi đã vứt quần áo cũ.|d|trans=t
-4|ステレオ|ステレオ|home|n|dàn âm thanh|ステレオで{音楽|おんがく}を{聞|き}きます。|Tôi nghe nhạc bằng dàn âm thanh.|d|origin=en: stereo
-4|砂|すな|nature|n|cát|{海|うみ}の{砂|すな}は{熱|あつ}いです。|Cát ở biển rất nóng.|d
-4|すばらしい|すばらしい|adji|adj-i|tuyệt vời|すばらしい{景色|けしき}ですね。|Phong cảnh tuyệt vời nhỉ.|d|alt=素晴らしい
-4|滑る|すべる|vmove|v5|trượt|{雪|ゆき}で{滑|すべ}りました。|Tôi bị trượt vì tuyết.|d
-4|隅|すみ|place|n|góc (trong phòng)|{部屋|へや}の{隅|すみ}に{箱|はこ}があります。|Ở góc phòng có cái hộp.|d
-4|済む|すむ|vstate|v5|xong; kết thúc|{仕事|しごと}が{済|す}みました。|Công việc đã xong.|d
-4|すり|すり|work|n|kẻ móc túi|{電車|でんしゃ}の{中|なか}ですりに{気|き}をつけてください。|Hãy cẩn thận móc túi trong tàu điện.|d|alt=掏摸;usually_kana=1
-4|すると|すると|conj|conj|thế rồi; vậy thì|すると、{電話|でんわ}が{鳴|な}りました。|Thế rồi điện thoại reo.|d
-4|生活|せいかつ|abst|n,vs|cuộc sống; sinh hoạt|{日本|にほん}の{生活|せいかつ}に{慣|な}れました。|Tôi đã quen cuộc sống ở Nhật.|d
-4|生産|せいさん|work|n,vs|sản xuất|この{工場|こうじょう}は{車|くるま}を{生産|せいさん}しています。|Nhà máy này sản xuất ô tô.|d
-4|政治|せいじ|work|n|chính trị|{政治|せいじ}のニュースを{見|み}ます。|Tôi xem tin chính trị.|d
-4|西洋|せいよう|place|n|phương Tây|{西洋|せいよう}の{音楽|おんがく}が{好|す}きです。|Tôi thích nhạc phương Tây.|d
-4|世界|せかい|place|n|thế giới|{世界|せかい}を{旅行|りょこう}したいです。|Tôi muốn đi du lịch vòng quanh thế giới.|d
-4|席|せき|place|n|chỗ ngồi|{席|せき}に{座|すわ}ってください。|Xin hãy ngồi vào chỗ.|d
-4|説明|せつめい|vdo|n,vs|giải thích|{先生|せんせい}が{説明|せつめい}します。|Thầy giải thích.|d
-4|背中|せなか|body|n|lưng|{背中|せなか}が{痛|いた}いです。|Tôi đau lưng.|d
-4|ぜひ|ぜひ|adv|adv|nhất định; rất mong|ぜひ{来|き}てください。|Xin nhất định hãy đến.|d|alt=是非
-4|世話|せわ|vdo|n,vs|chăm sóc; giúp đỡ|{犬|いぬ}の{世話|せわ}をします。|Tôi chăm sóc con chó.|d
-4|線|せん|abst|n|đường kẻ; tuyến|{線|せん}を{引|ひ}いてください。|Xin hãy kẻ đường.|d
-4|ぜんぜん|ぜんぜん|adv|adv|hoàn toàn không (đi với phủ định)|{肉|にく}はぜんぜん{食|た}べません。|Tôi hoàn toàn không ăn thịt.|d|alt=全然
-4|戦争|せんそう|abst|n|chiến tranh|{戦争|せんそう}は{嫌|きら}いです。|Tôi ghét chiến tranh.|d
-4|先輩|せんぱい|fam|n|đàn anh; tiền bối|{先輩|せんぱい}は{親切|しんせつ}です。|Đàn anh rất tốt bụng.|d
-4|そう|そう|adv|adv|như vậy; thế|そうです。|Đúng vậy.|d
-4|相談|そうだん|vdo|n,vs|bàn bạc; tham khảo ý kiến|{家族|かぞく}と{相談|そうだん}して{決|き}めます。|Tôi sẽ bàn với gia đình rồi quyết định.|d
-4|育てる|そだてる|vdo|v1|nuôi dưỡng; trồng|{花|はな}を{育|そだ}てます。|Tôi trồng hoa.|d|trans=t
-4|卒業|そつぎょう|school|n,vs|tốt nghiệp|{来年|らいねん}{大学|だいがく}を{卒業|そつぎょう}します。|Sang năm tôi tốt nghiệp đại học.|d
-4|祖父|そふ|fam|n|ông (của mình)|{祖父|そふ}は{八十歳|はちじゅっさい}です。|Ông tôi 80 tuổi.|d
-4|ソフト|ソフト|home|n|phần mềm; mềm|このソフトは{便利|べんり}です。|Phần mềm này tiện lợi.|d|origin=en: soft(ware)
-4|祖母|そぼ|fam|n|bà (của mình)|{祖母|そぼ}は{元気|げんき}です。|Bà tôi khỏe.|d
-4|それで|それで|conj|conj|vì thế; thế rồi|それで、どうしましたか。|Thế rồi bạn đã làm gì?|d
+4|ごみ|ごみ|home|n|rác|ごみを{捨|す}てます。|Tôi vứt rác.|r|alt=塵
+4|込む|こむ|vstate|v5|đông đúc; chật|{電車|でんしゃ}が{込|こ}んでいます。|Tàu điện đang đông.|r|alt=混む;trans=i
+4|米|こめ|food|n|gạo|{米|こめ}を{洗|あら}います。|Tôi vo gạo.|r
+4|ごらんになる|ごらんになる|keigo|v5|xem (kính ngữ)|{先生|せんせい}がごらんになりました。|Thầy đã xem.|r|alt=御覧になる;usually_kana=1
+4|これから|これから|time|adv|từ bây giờ; sau đây|これから{勉強|べんきょう}します。|Từ bây giờ tôi sẽ học.|r
+4|怖い|こわい|adji|adj-i|sợ; đáng sợ|{夜|よる}の{道|みち}は{怖|こわ}いです。|Đường ban đêm đáng sợ.|r|alt=恐い
+4|壊す|こわす|vdo|v5|làm hỏng; phá|{時計|とけい}を{壊|こわ}しました。|Tôi đã làm hỏng đồng hồ.|r|trans=t;pair=壊れる
+4|壊れる|こわれる|vstate|v1|bị hỏng; vỡ|{時計|とけい}が{壊|こわ}れました。|Đồng hồ đã bị hỏng.|r|trans=i;pair=壊す
+4|コンサート|コンサート|leisure|n|buổi hòa nhạc|コンサートに{行|い}きます。|Tôi đi nghe hòa nhạc.|r|origin=en: concert
+4|今度|こんど|time|n,adv|lần này; lần sau|{今度|こんど}の{日曜日|にちようび}は{暇|ひま}です。|Chủ nhật tới tôi rảnh.|r
+4|コンピューター|コンピューター|home|n|máy tính|コンピューターで{勉強|べんきょう}します。|Tôi học bằng máy tính.|r|origin=en: computer
+4|今夜|こんや|time|n|tối nay|{今夜|こんや}は{早|はや}く{寝|ね}ます。|Tối nay tôi đi ngủ sớm.|r
+4|最近|さいきん|time|n,adv|gần đây|{最近|さいきん}{忙|いそが}しいです。|Gần đây tôi bận.|r
+4|最後|さいご|time|n|cuối cùng|{最後|さいご}まで{読|よ}みます。|Tôi đọc đến cuối cùng.|r
+4|最初|さいしょ|time|n|đầu tiên|{最初|さいしょ}に{名前|なまえ}を{書|か}きます。|Trước hết tôi viết tên.|r
+4|坂|さか|place|n|dốc|{坂|さか}を{上|のぼ}ります。|Tôi leo dốc.|r
+4|探す|さがす|vdo|v5|tìm|かぎを{探|さが}します。|Tôi tìm chìa khóa.|r|trans=t
+4|下がる|さがる|vmove|v5|hạ xuống; giảm; lùi lại|{温度|おんど}が{下|さ}がります。|Nhiệt độ giảm.|r|trans=i;pair=下げる
+4|盛ん|さかん|adjn|adj-na|thịnh vượng; sôi nổi|{野球|やきゅう}は{日本|にほん}で{盛|さか}んです。|Bóng chày thịnh hành ở Nhật.|r
+4|下げる|さげる|vdo|v1|hạ xuống; dọn đi|{値段|ねだん}を{下|さ}げます。|Tôi hạ giá.|r|trans=t;pair=下がる
+4|差し上げる|さしあげる|keigo|v1|tặng (khiêm nhường)|{先生|せんせい}に{本|ほん}を{差|さ}し{上|あ}げました。|Tôi đã tặng sách cho thầy.|r|trans=t
+4|さっき|さっき|time|n,adv|ban nãy; lúc nãy|さっき{電話|でんわ}がありました。|Lúc nãy có điện thoại.|r
+4|寂しい|さびしい|adji|adj-i|cô đơn; buồn tẻ|{一人|ひとり}で{寂|さび}しいです。|Một mình tôi thấy cô đơn.|r|alt=淋しい
+4|さ来月|さらいげつ|time|n|hai tháng sau|さ{来月|らいげつ}{結婚|けっこん}します。|Hai tháng nữa tôi sẽ kết hôn.|r|alt=再来月
+4|さ来週|さらいしゅう|time|n|hai tuần sau|さ{来週|らいしゅう}{旅行|りょこう}します。|Hai tuần nữa tôi sẽ đi du lịch.|r|alt=再来週
+4|サラダ|サラダ|food|n|salad|{野菜|やさい}のサラダを{食|た}べます。|Tôi ăn salad rau.|r|origin=en: salad
+4|騒ぐ|さわぐ|vdo|v5|làm ồn; náo động|{図書館|としょかん}で{騒|さわ}がないでください。|Xin đừng làm ồn trong thư viện.|r
+4|触る|さわる|vdo|v5|chạm; sờ|{絵|え}に{触|さわ}らないでください。|Xin đừng chạm vào tranh.|r|trans=i
+4|産業|さんぎょう|work|n|công nghiệp; ngành sản xuất|{日本|にほん}の{産業|さんぎょう}を{勉強|べんきょう}します。|Tôi học về ngành công nghiệp Nhật.|r
+4|サンダル|サンダル|cloth|n|dép quai|{夏|なつ}はサンダルをはきます。|Mùa hè tôi đi dép quai.|r|origin=en: sandals
+4|サンドイッチ|サンドイッチ|food|n|bánh mì kẹp|{昼|ひる}はサンドイッチを{食|た}べます。|Buổi trưa tôi ăn bánh mì kẹp.|r|origin=en: sandwich
+4|残念|ざんねん|adjn|adj-na|tiếc; đáng tiếc|{行|い}けなくて{残念|ざんねん}です。|Tôi tiếc vì không đi được.|r
+4|市|し|place|n|thành phố|この{市|し}は{人口|じんこう}が{多|おお}いです。|Thành phố này đông dân.|r
+4|字|じ|school|n|chữ; chữ viết|きれいな{字|じ}を{書|か}きます。|Tôi viết chữ đẹp.|r
+4|試合|しあい|leisure|n,vs|trận đấu|{日曜日|にちようび}に{試合|しあい}があります。|Chủ nhật có trận đấu.|r
+4|仕方|しかた|abst|n|cách làm; cách thức|{仕方|しかた}がありません。|Không còn cách nào khác.|r
+4|しかる|しかる|vdo|v5|mắng; la|{先生|せんせい}に{叱|しか}られました。|Tôi bị thầy giáo mắng.|r|alt=叱る;usually_kana=1;trans=t
+4|試験|しけん|school|n,vs|kỳ thi|{来週|らいしゅう}{試験|しけん}があります。|Tuần sau có kỳ thi.|r|trap=Âm Hán Việt "thí nghiệm" nhưng 試験 nghĩa là "kỳ thi", thí nghiệm khoa học là 実験.
+4|事故|じこ|abst|n|tai nạn|{事故|じこ}がありました。|Đã có tai nạn.|r
+4|地震|じしん|nature|n|động đất|{日本|にほん}は{地震|じしん}が{多|おお}いです。|Nhật Bản có nhiều động đất.|r
+4|時代|じだい|time|n|thời đại|{学生|がくせい}{時代|じだい}は{楽|たの}しかったです。|Thời sinh viên rất vui.|r
+4|下着|したぎ|cloth|n|đồ lót|{下着|したぎ}を{洗|あら}います。|Tôi giặt đồ lót.|r
+4|支度|したく|vdo|n,vs|chuẩn bị|{出|で}かける{支度|したく}をします。|Tôi chuẩn bị đi ra ngoài.|r
+4|しっかり|しっかり|adv|adv|chắc chắn; chăm chỉ; vững|しっかり{勉強|べんきょう}してください。|Hãy học hành chăm chỉ.|r
+4|失敗|しっぱい|abst|n,vs|thất bại|{試験|しけん}に{失敗|しっぱい}しました。|Tôi đã thất bại trong kỳ thi.|r
+4|辞典|じてん|school|n|từ điển (loại lớn)|{辞典|じてん}で{調|しら}べます。|Tôi tra bằng từ điển.|r
+4|品物|しなもの|money|n|hàng hóa; đồ|この{店|みせ}は{品物|しなもの}が{多|おお}いです。|Cửa hàng này có nhiều hàng.|r
+4|しばらく|しばらく|time|adv|một lúc; một thời gian|しばらく{待|ま}ってください。|Xin hãy đợi một lúc.|r
+4|島|しま|nature|n|đảo|{小|ちい}さい{島|しま}に{行|い}きます。|Tôi đến một hòn đảo nhỏ.|r
+4|市民|しみん|work|n|thị dân; người dân thành phố|{市民|しみん}が{集|あつ}まりました。|Người dân thành phố đã tập trung.|r
+4|事務所|じむしょ|place|n|văn phòng|{事務所|じむしょ}は{二階|にかい}です。|Văn phòng ở tầng hai.|r
+4|社会|しゃかい|work|n|xã hội|{社会|しゃかい}の{問題|もんだい}を{考|かんが}えます。|Tôi suy nghĩ về các vấn đề xã hội.|r
+4|社長|しゃちょう|work|n|giám đốc; chủ tịch công ty|{社長|しゃちょう}は{会議|かいぎ}に{出|で}ています。|Giám đốc đang dự họp.|r|hv=xã trưởng
+4|じゃま|じゃま|adjn|n,adj-na|cản trở; làm phiền|{勉強|べんきょう}のじゃまをしないでください。|Xin đừng cản trở việc học của tôi.|r|alt=邪魔
+4|ジャム|ジャム|food|n|mứt|パンにジャムをつけます。|Tôi phết mứt lên bánh mì.|r|origin=en: jam
+4|自由|じゆう|abst|n,adj-na|tự do|{自由|じゆう}な{時間|じかん}がありません。|Tôi không có thời gian rảnh.|r
+4|習慣|しゅうかん|abst|n|thói quen; tập quán|{毎朝|まいあさ}{走|はし}る{習慣|しゅうかん}があります。|Tôi có thói quen chạy bộ mỗi sáng.|r
+4|住所|じゅうしょ|abst|n|địa chỉ|{住所|じゅうしょ}を{書|か}いてください。|Xin hãy viết địa chỉ.|r
+4|柔道|じゅうどう|leisure|n|judo|{兄|あに}は{柔道|じゅうどう}を{習|なら}っています。|Anh tôi đang học judo.|r
+4|十分|じゅうぶん|adv|adj-na,adv|đủ; đầy đủ|{時間|じかん}は{十分|じゅうぶん}あります。|Thời gian thì có đủ.|r
+4|出席|しゅっせき|school|n,vs|có mặt; tham dự|{会議|かいぎ}に{出席|しゅっせき}します。|Tôi tham dự cuộc họp.|r
+4|出発|しゅっぱつ|trans|n,vs|xuất phát|{朝|あさ}{七時|しちじ}に{出発|しゅっぱつ}します。|Tôi xuất phát lúc 7 giờ sáng.|r
+4|趣味|しゅみ|leisure|n|sở thích|{私|わたし}の{趣味|しゅみ}は{音楽|おんがく}です。|Sở thích của tôi là âm nhạc.|r|trap=Âm Hán Việt "thú vị" nhưng 趣味 nghĩa là "sở thích", "thú vị" là おもしろい.
+4|準備|じゅんび|vdo|n,vs|chuẩn bị|{旅行|りょこう}の{準備|じゅんび}をします。|Tôi chuẩn bị cho chuyến du lịch.|r
+4|紹介|しょうかい|vdo|n,vs|giới thiệu|{友達|ともだち}を{紹介|しょうかい}します。|Tôi giới thiệu bạn tôi.|r
+4|小学校|しょうがっこう|school|n|trường tiểu học|{妹|いもうと}は{小学校|しょうがっこう}に{通|かよ}っています。|Em gái tôi học tiểu học.|r
+4|小説|しょうせつ|leisure|n|tiểu thuyết|{日本|にほん}の{小説|しょうせつ}を{読|よ}みます。|Tôi đọc tiểu thuyết Nhật.|r
+4|招待|しょうたい|vdo|n,vs|mời; lời mời|{友達|ともだち}を{家|いえ}に{招待|しょうたい}します。|Tôi mời bạn đến nhà.|r
+4|承知|しょうち|vmind|n,vs|đồng ý; biết rõ|{承知|しょうち}しました。|Tôi đã hiểu rõ ạ.|r
+4|将来|しょうらい|time|n|tương lai|{将来|しょうらい}は{医者|いしゃ}になりたいです。|Tương lai tôi muốn trở thành bác sĩ.|r
+4|食事|しょくじ|food|n,vs|bữa ăn; ăn cơm|{家族|かぞく}と{食事|しょくじ}をします。|Tôi ăn cơm cùng gia đình.|r
+4|食料品|しょくりょうひん|food|n|thực phẩm|{食料品|しょくりょうひん}は{地下|ちか}で{買|か}えます。|Thực phẩm thì mua được ở tầng hầm.|r
+4|女性|じょせい|fam|n|phụ nữ; nữ giới|{女性|じょせい}の{先生|せんせい}です。|Đó là cô giáo.|r
+4|知らせる|しらせる|vdo|v1|báo; cho biết|{友達|ともだち}に{日|ひ}を{知|し}らせます。|Tôi báo ngày cho bạn.|r|trans=t
+4|調べる|しらべる|vdo|v1|tra cứu; điều tra|インターネットで{調|しら}べます。|Tôi tra cứu trên internet.|r|trans=t
+4|人口|じんこう|abst|n|dân số|{東京|とうきょう}は{人口|じんこう}が{多|おお}いです。|Tokyo có dân số đông.|r
+4|神社|じんじゃ|place|n|đền thờ Thần đạo|{正月|しょうがつ}に{神社|じんじゃ}へ{行|い}きます。|Tết tôi đi đền.|r
+4|親切|しんせつ|adjn|adj-na|tốt bụng; tử tế|{駅|えき}で{親切|しんせつ}な{人|ひと}に{会|あ}いました。|Ở nhà ga tôi gặp một người tốt bụng.|r|trap=Âm Hán Việt "thân thiết" nhưng 親切 nghĩa là "tốt bụng, tử tế".
+4|心配|しんぱい|vmind|n,vs|lo lắng|{母|はは}が{心配|しんぱい}しています。|Mẹ đang lo lắng.|r
+4|新聞社|しんぶんしゃ|work|n|tòa soạn báo|{新聞社|しんぶんしゃ}で{働|はたら}いています。|Tôi làm việc ở tòa soạn báo.|r
+4|水泳|すいえい|leisure|n|bơi lội|{水泳|すいえい}が{好|す}きです。|Tôi thích bơi lội.|r
+4|水道|すいどう|home|n|nước máy; hệ thống cấp nước|{水道|すいどう}の{水|みず}を{飲|の}みます。|Tôi uống nước máy.|r
+4|ずいぶん|ずいぶん|adv|adv|khá; rất; khá nhiều|ずいぶん{寒|さむ}くなりました。|Trời đã lạnh đi khá nhiều.|r|alt=随分
+4|数学|すうがく|school|n|toán học|{数学|すうがく}は{難|むずか}しいです。|Toán khó.|r
+4|スーツ|スーツ|cloth|n|bộ com-lê (vest)|{新|あたら}しいスーツを{買|か}いました。|Tôi đã mua bộ vest mới.|r|origin=en: suit
+4|スーツケース|スーツケース|trans|n|va-li|スーツケースに{服|ふく}を{入|い}れます。|Tôi bỏ quần áo vào va-li.|r|origin=en: suitcase
+4|過ぎる|すぎる|vstate|v1|quá; đi qua (thời gian)|{十時|じゅうじ}を{過|す}ぎました。|Đã quá 10 giờ.|r
+4|すく|すく|vstate|v5|vắng; trống; đói (bụng)|おなかがすきました。|Tôi đói bụng.|r|alt=空く
+4|スクリーン|スクリーン|leisure|n|màn hình chiếu; màn ảnh|{大|おお}きいスクリーンで{映画|えいが}を{見|み}ます。|Tôi xem phim trên màn ảnh lớn.|r|origin=en: screen
+4|凄い|すごい|adji|adj-i|tuyệt vời; kinh khủng|{凄|すご}い{雪|ゆき}ですね。|Tuyết to khủng khiếp nhỉ.|r|usually_kana=1
+4|進む|すすむ|vmove|v5|tiến lên; tiến triển|{道|みち}を{進|すす}みます。|Tôi đi tiếp trên đường.|r
+4|すっかり|すっかり|adv|adv|hoàn toàn; hết cả|すっかり{忘|わす}れました。|Tôi quên hết cả rồi.|r
+4|ずっと|ずっと|adv|adv|suốt; mãi; hơn hẳn|{朝|あさ}からずっと{雨|あめ}が{降|ふ}っています。|Trời mưa suốt từ sáng.|r
+4|ステーキ|ステーキ|food|n|bít tết|ステーキを{食|た}べました。|Tôi đã ăn bít tết.|r|origin=en: steak
+4|捨てる|すてる|vdo|v1|vứt; bỏ|{古|ふる}い{服|ふく}を{捨|す}てました。|Tôi đã vứt quần áo cũ.|r|trans=t
+4|ステレオ|ステレオ|home|n|dàn âm thanh|ステレオで{音楽|おんがく}を{聞|き}きます。|Tôi nghe nhạc bằng dàn âm thanh.|r|origin=en: stereo
+4|砂|すな|nature|n|cát|{海|うみ}の{砂|すな}は{熱|あつ}いです。|Cát ở biển rất nóng.|r
+4|すばらしい|すばらしい|adji|adj-i|tuyệt vời|すばらしい{景色|けしき}ですね。|Phong cảnh tuyệt vời nhỉ.|r|alt=素晴らしい
+4|滑る|すべる|vmove|v5|trượt|{雪|ゆき}で{滑|すべ}りました。|Tôi bị trượt vì tuyết.|r
+4|隅|すみ|place|n|góc (trong phòng)|{部屋|へや}の{隅|すみ}に{箱|はこ}があります。|Ở góc phòng có cái hộp.|r
+4|済む|すむ|vstate|v5|xong; kết thúc|{仕事|しごと}が{済|す}みました。|Công việc đã xong.|r
+4|すり|すり|work|n|kẻ móc túi|{電車|でんしゃ}の{中|なか}ですりに{気|き}をつけてください。|Hãy cẩn thận móc túi trong tàu điện.|r|alt=掏摸;usually_kana=1
+4|すると|すると|conj|conj|thế rồi; vậy thì|すると、{電話|でんわ}が{鳴|な}りました。|Thế rồi điện thoại reo.|r
+4|生活|せいかつ|abst|n,vs|cuộc sống; sinh hoạt|{日本|にほん}の{生活|せいかつ}に{慣|な}れました。|Tôi đã quen cuộc sống ở Nhật.|r
+4|生産|せいさん|work|n,vs|sản xuất|この{工場|こうじょう}は{車|くるま}を{生産|せいさん}しています。|Nhà máy này sản xuất ô tô.|r|trap=Âm Hán Việt "sinh sản" nhưng 生産 nghĩa là "sản xuất".
+4|政治|せいじ|work|n|chính trị|{政治|せいじ}のニュースを{見|み}ます。|Tôi xem tin chính trị.|r
+4|西洋|せいよう|place|n|phương Tây|{西洋|せいよう}の{音楽|おんがく}が{好|す}きです。|Tôi thích nhạc phương Tây.|r
+4|世界|せかい|place|n|thế giới|{世界|せかい}を{旅行|りょこう}したいです。|Tôi muốn đi du lịch vòng quanh thế giới.|r
+4|席|せき|place|n|chỗ ngồi|{席|せき}に{座|すわ}ってください。|Xin hãy ngồi vào chỗ.|r
+4|説明|せつめい|vdo|n,vs|giải thích|{先生|せんせい}が{説明|せつめい}します。|Thầy giải thích.|r
+4|背中|せなか|body|n|lưng|{背中|せなか}が{痛|いた}いです。|Tôi đau lưng.|r
+4|ぜひ|ぜひ|adv|adv|nhất định; rất mong|ぜひ{来|き}てください。|Xin nhất định hãy đến.|r|alt=是非
+4|世話|せわ|vdo|n,vs|chăm sóc; giúp đỡ|{犬|いぬ}の{世話|せわ}をします。|Tôi chăm sóc con chó.|r
+4|線|せん|abst|n|đường kẻ; tuyến|{線|せん}を{引|ひ}いてください。|Xin hãy kẻ đường.|r
+4|ぜんぜん|ぜんぜん|adv|adv|hoàn toàn không (đi với phủ định)|{肉|にく}はぜんぜん{食|た}べません。|Tôi hoàn toàn không ăn thịt.|r|alt=全然
+4|戦争|せんそう|abst|n|chiến tranh|{戦争|せんそう}は{嫌|きら}いです。|Tôi ghét chiến tranh.|r
+4|先輩|せんぱい|fam|n|đàn anh; tiền bối|{先輩|せんぱい}は{親切|しんせつ}です。|Đàn anh rất tốt bụng.|r
+4|そう|そう|adv|adv|như vậy; thế|そうです。|Đúng vậy.|r
+4|相談|そうだん|vdo|n,vs|bàn bạc; tham khảo ý kiến|{家族|かぞく}と{相談|そうだん}して{決|き}めます。|Tôi sẽ bàn với gia đình rồi quyết định.|r
+4|育てる|そだてる|vdo|v1|nuôi dưỡng; trồng|{花|はな}を{育|そだ}てます。|Tôi trồng hoa.|r|trans=t
+4|卒業|そつぎょう|school|n,vs|tốt nghiệp|{来年|らいねん}{大学|だいがく}を{卒業|そつぎょう}します。|Sang năm tôi tốt nghiệp đại học.|r
+4|祖父|そふ|fam|n|ông (của mình)|{祖父|そふ}は{八十歳|はちじゅっさい}です。|Ông tôi 80 tuổi.|r
+4|ソフト|ソフト|home|n|phần mềm; mềm|このソフトは{便利|べんり}です。|Phần mềm này tiện lợi.|r|origin=en: soft(ware)
+4|祖母|そぼ|fam|n|bà (của mình)|{祖母|そぼ}は{元気|げんき}です。|Bà tôi khỏe.|r
+4|それで|それで|conj|conj|vì thế; thế rồi|それで、どうしましたか。|Thế rồi bạn đã làm gì?|r

@@ -57,10 +57,14 @@ test('leeches leave review, stay private and come back on reset',async()=>{
   await a.request('/srs/leeches?lang=xx','GET',undefined,400);
   assert.equal((await a.request('/srs/status')).leeches,1);
   assert.equal((await a.request('/courses?lang=en')).due,0);
+  const dash0=await a.request('/dashboard');
+  assert.deepEqual([dash0.due.fsrs,dash0.courses.due,dash0.courses.learned],[0,0,1]);
   await a.request('/course-sessions','POST',{mode:'review',lang:'en'},400);
   card(ua,fine.id,2,now-DAY);
   const s=await a.request('/course-sessions','POST',{mode:'review',lang:'en'});
   assert.deepEqual(s.preview.map(w=>w.id),[fine.id]);
+  const dash1=await a.request('/dashboard');
+  assert.deepEqual([dash1.due.fsrs,dash1.courses.due,dash1.courses.learned],[1,1,2]);
   // B cannot reset A's card: B's own copy is reset, A's stays a leech.
   await b.request(`/srs/leeches/${encodeURIComponent(fine.id)}/reset`,'POST',{},404);
   await b.request(`/srs/leeches/${encodeURIComponent(leech.id)}/reset`,'POST',{});

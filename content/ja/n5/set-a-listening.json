@@ -233,8 +233,8 @@
           "speaker": "女",
           "voice": "ja-JP",
           "gender": "female",
-          "text": "先生、本を　借りたいです。",
-          "furigana": "{先生|せんせい}、{本|ほん}を　{借|か}りたいです。"
+          "text": "すみません、本を　借りたいです。",
+          "furigana": "すみません、{本|ほん}を　{借|か}りたいです。"
         },
         {
           "speaker": "男",
@@ -889,8 +889,8 @@
           "speaker": "男",
           "voice": "ja-JP",
           "gender": "male",
-          "text": "水曜日と　思いましたが、木曜日に　なりました。",
-          "furigana": "{水曜日|すいようび}と　{思|おも}いましたが、{木曜日|もくようび}に　なりました。"
+          "text": "水曜日でしたが、木曜日に　なりました。",
+          "furigana": "{水曜日|すいようび}でしたが、{木曜日|もくようび}に　なりました。"
         },
         {
           "speaker": "ナレーター",
@@ -1034,8 +1034,8 @@
           "speaker": "ナレーター",
           "voice": "ja-JP",
           "gender": "female",
-          "text": "食べ　終わりました。何と　言いますか。",
-          "furigana": "{食|た}べ　{終|お}わりました。{何|なん}と　{言|い}いますか。"
+          "text": "ごはんを　食べました。何と　言いますか。",
+          "furigana": "ごはんを　{食|た}べました。{何|なん}と　{言|い}いますか。"
         }
       ],
       "questions": [
@@ -1098,7 +1098,12 @@
           ],
           "answer": "2",
           "explanation_vi": "Nhờ cho mượn: かして ください.",
-          "skill_tag": "ja_utterance"
+          "skill_tag": "ja_utterance",
+          "options_furigana": [
+            "{辞書|じしょ}を　かしましょうか。",
+            "{辞書|じしょ}を　かして　ください。",
+            "{辞書|じしょ}を　かりました。"
+          ]
         }
       ]
     },
@@ -1183,7 +1188,12 @@
           ],
           "answer": "1",
           "explanation_vi": "Hỏi tên thì đáp tên.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "{山田|やまだ}です。",
+            "はい、おねがいします。",
+            "いいえ、ありません。"
+          ]
         }
       ]
     },
@@ -1266,7 +1276,12 @@
           ],
           "answer": "2",
           "explanation_vi": "Hỏi giờ thì đáp giờ.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "{三時|さんじ}に　{行|い}きます。",
+            "{三時|さんじ}です。",
+            "{三日|みっか}です。"
+          ]
         }
       ]
     },
@@ -1308,7 +1323,12 @@
           ],
           "answer": "3",
           "explanation_vi": "Đáp đúng câu hỏi tính từ: はい、ちょっと むずかしいです.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "はい、{日本語|にほんご}です。",
+            "いいえ、{日本語|にほんご}が　{好|す}きです。",
+            "はい、ちょっと　{難|むずか}しいです。"
+          ]
         }
       ]
     },
@@ -1350,7 +1370,12 @@
           ],
           "answer": "1",
           "explanation_vi": "Lời rủ ăn trưa: ええ、食べましょう.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "ええ、{食|た}べましょう。",
+            "はい、{食|た}べて　います。",
+            "いいえ、いただきます。"
+          ]
         }
       ]
     },
@@ -1392,7 +1417,12 @@
           ],
           "answer": "2",
           "explanation_vi": "だれと → đáp bằng người: 友達と.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "{駅|えき}まで　{行|い}きます。",
+            "{友達|ともだち}と　{行|い}きます。",
+            "{明日|あした}　{行|い}きます。"
+          ]
         }
       ]
     }

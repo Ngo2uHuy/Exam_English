@@ -1,8 +1,8 @@
 5|おいしい|おいしい|adji|adj-i|ngon|このラーメンはおいしいです。|Món ramen này ngon.|r|alt=美味しい
 5|多い|おおい|adji|adj-i|nhiều|{今日|きょう}は{人|ひと}が{多|おお}いです。|Hôm nay có nhiều người.|r
 5|大きい|おおきい|adji|adj-i|to; lớn|この{犬|いぬ}は{大|おお}きいです。|Con chó này to.|r
-5|大きな|おおきな|adji|adj-na|to; lớn (đứng trước danh từ)|{大|おお}きな{家|いえ}に{住|す}みたいです。|Tôi muốn sống trong một ngôi nhà lớn.|r
-5|大勢|おおぜい|adv|n,adv|đông người; nhiều người|{公園|こうえん}に{大勢|おおぜい}{人|ひと}がいます。|Trong công viên có đông người.|r
+5|大きな|おおきな|adji|adj-pn|to; lớn (đứng trước danh từ)|{大|おお}きな{家|いえ}に{住|す}みたいです。|Tôi muốn sống trong một ngôi nhà lớn.|r
+5|大勢|おおぜい|adv|n,adv|đông người; nhiều người|{公園|こうえん}に{人|ひと}が{大勢|おおぜい}います。|Trong công viên có đông người.|r
 5|お母さん|おかあさん|fam|n|mẹ (của người khác, hoặc khi gọi mẹ)|お{母|かあ}さんはお{元気|げんき}ですか。|Mẹ bạn có khỏe không?|r
 5|お菓子|おかし|food|n|bánh kẹo; đồ ngọt|{子供|こども}はお{菓子|かし}が{好|す}きです。|Trẻ con thích bánh kẹo.|r
 5|お金|おかね|money|n|tiền|お{金|かね}がありません。|Tôi không có tiền.|r
@@ -12,8 +12,8 @@
 5|お酒|おさけ|food|n|rượu; rượu sake|{父|ちち}はお{酒|さけ}を{飲|の}みます。|Bố tôi uống rượu.|r
 5|お皿|おさら|home|n|cái đĩa|お{皿|さら}を{洗|あら}います。|Tôi rửa đĩa.|r
 5|教える|おしえる|school|v1|dạy; chỉ cho biết|{先生|せんせい}が{英語|えいご}を{教|おし}えます。|Cô giáo dạy tiếng Anh.|r|trans=t
-5|伯父|おじさん|fam|n|bác (anh của bố/mẹ)|{伯父|おじ}さんは{大阪|おおさか}に{住|す}んでいます。|Bác tôi sống ở Osaka.|r|trap=Chỉ anh của bố hoặc mẹ; 叔父 là em trai.
-5|叔父|おじさん|fam|n|chú; cậu (em trai của bố/mẹ)|{叔父|おじ}さんは{先生|せんせい}です。|Chú tôi là giáo viên.|r
+5|伯父さん|おじさん|fam|n|bác; cậu (anh trai của bố/mẹ)|{伯父|おじ}さんは{大阪|おおさか}に{住|す}んでいます。|Bác tôi sống ở Osaka.|r|trap=Chỉ anh trai của bố hoặc mẹ, em trai viết là 叔父さん.
+5|叔父さん|おじさん|fam|n|chú; cậu (em trai của bố/mẹ)|{叔父|おじ}さんは{先生|せんせい}です。|Chú tôi là giáo viên.|r
 5|押す|おす|vdo|v5|ấn; đẩy|ボタンを{押|お}してください。|Xin hãy ấn nút.|r|trans=t
 5|遅い|おそい|adji|adj-i|chậm; muộn|{電車|でんしゃ}は{遅|おそ}いです。|Tàu điện chậm.|r
 5|お茶|おちゃ|food|n|trà|お{茶|ちゃ}を{飲|の}みませんか。|Bạn uống trà không?|r
@@ -41,7 +41,7 @@
 5|泳ぐ|およぐ|leisure|v5|bơi|{海|うみ}で{泳|およ}ぎます。|Tôi bơi ở biển.|r
 5|降りる|おりる|vmove|v1|xuống (xe, tàu)|{次|つぎ}の{駅|えき}で{降|お}ります。|Tôi sẽ xuống ở ga tiếp theo.|r
 5|終わる|おわる|vstate|v5|kết thúc|{授業|じゅぎょう}は{三時|さんじ}に{終|お}わります。|Tiết học kết thúc lúc 3 giờ.|r|trans=i
-5|音楽|おんがく|leisure|n|âm nhạc|{私|わたし}は{音楽|おんがく}を{聞|き}くのが{好|す}きです。|Tôi thích nghe nhạc.|r
+5|音楽|おんがく|leisure|n|âm nhạc|{私|わたし}は{音楽|おんがく}を{聞|き}くのが{好|す}きです。|Tôi thích nghe nhạc.|r|hv=âm nhạc
 5|女|おんな|fam|n|phụ nữ; nữ|あの{女|おんな}の{人|ひと}は{先生|せんせい}です。|Người phụ nữ kia là giáo viên.|r
 5|女の子|おんなのこ|fam|n|bé gái|{女|おんな}の{子|こ}が{歌|うた}っています。|Cô bé đang hát.|r
 5|外国|がいこく|place|n|nước ngoài|{外国|がいこく}へ{行|い}きたいです。|Tôi muốn đi nước ngoài.|r
@@ -62,7 +62,7 @@
 5|風|かぜ|nature|n|gió|{今日|きょう}は{風|かぜ}が{強|つよ}いです。|Hôm nay gió mạnh.|r
 5|風邪|かぜ|body|n|cảm lạnh; cảm cúm|{風邪|かぜ}をひきました。|Tôi bị cảm.|r
 5|家族|かぞく|fam|n|gia đình|{私|わたし}の{家族|かぞく}は{四人|よにん}です。|Gia đình tôi có bốn người.|r
-5|方|かた|fam|n|vị; người (kính ngữ); phía|あの{方|かた}は{先生|せんせい}です。|Vị kia là giáo viên.|r
+5|方|かた|fam|n|vị; người (kính ngữ)|あの{方|かた}は{先生|せんせい}です。|Vị kia là giáo viên.|r
 5|学校|がっこう|school|n|trường học|{学校|がっこう}は{九時|くじ}に{始|はじ}まります。|Trường học bắt đầu lúc 9 giờ.|r
 5|カップ|カップ|home|n|cốc; tách|カップにお{茶|ちゃ}を{入|い}れます。|Tôi rót trà vào tách.|r|origin=en: cup
 5|家庭|かてい|fam|n|gia đình; hộ gia đình|{楽|たの}しい{家庭|かてい}です。|Đó là một gia đình vui vẻ.|r

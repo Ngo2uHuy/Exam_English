@@ -1051,7 +1051,12 @@
           ],
           "answer": "2",
           "explanation_vi": "Lần đầu gặp: はじめまして.",
-          "skill_tag": "ja_utterance"
+          "skill_tag": "ja_utterance",
+          "options_furigana": [
+            "さようなら。",
+            "はじめまして。{山田|やまだ}です。",
+            "おげんきですか。"
+          ]
         }
       ]
     },
@@ -1094,7 +1099,12 @@
           ],
           "answer": "1",
           "explanation_vi": "Gọi nhân viên: すみません、みずを ください.",
-          "skill_tag": "ja_utterance"
+          "skill_tag": "ja_utterance",
+          "options_furigana": [
+            "すみません、{水|みず}を　ください。",
+            "{水|みず}を　のみました。",
+            "{水|みず}は　いりません。"
+          ]
         }
       ]
     },
@@ -1179,7 +1189,12 @@
           ],
           "answer": "2",
           "explanation_vi": "Lời rủ đi mua sắm: ええ、いきましょう.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "はい、{行|い}きませんでした。",
+            "ええ、{行|い}きましょう。",
+            "いいえ、{買|か}いません。"
+          ]
         }
       ]
     },
@@ -1262,7 +1277,12 @@
           ],
           "answer": "3",
           "explanation_vi": "だれの → đáp bằng người sở hữu.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "{本|ほん}です。",
+            "はい、わたしです。",
+            "{田中|たなか}さんの　です。"
+          ]
         }
       ]
     },
@@ -1304,7 +1324,12 @@
           ],
           "answer": "2",
           "explanation_vi": "もう～ましたか → いいえ、まだです.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "いいえ、{食|た}べません。",
+            "いいえ、まだです。",
+            "はい、{食|た}べましょう。"
+          ]
         }
       ]
     },
@@ -1388,7 +1413,12 @@
           ],
           "answer": "1",
           "explanation_vi": "Xin phép: はい、どうぞ.",
-          "skill_tag": "ja_quick_response"
+          "skill_tag": "ja_quick_response",
+          "options_furigana": [
+            "はい、どうぞ。",
+            "はい、{見|み}ませんでした。",
+            "いいえ、{見|み}たいです。"
+          ]
         }
       ]
     }

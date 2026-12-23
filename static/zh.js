@@ -76,11 +76,24 @@
   function stop() { current?.abort(); window.speechSynthesis?.cancel?.(); }
 
   const {playServerLine} = cjk;
+  const post = (body, signal) => fetch('/api/speech', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify(body)});
+  const serverBody = (map, line) => ({text: line.text, lang: 'zh', voice_id: serverVoice(map, line), gender: line.gender === 'female' ? 'female' : 'male'});
+  // Pre-load the model once per page and synthesise the first lines in the background so Play hits the server cache; errors/429 stay silent.
+  let warmed = false;
+  async function prefetch(lines, signal) {
+    if (!await serverZh()) return;
+    if (!warmed) { warmed = true; fetch('/api/speech/warm', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify({lang: 'zh'})}).catch(() => {}); }
+    const map = new Map();
+    for (const line of lines.slice(0, 3)) {
+      if (signal.aborted) return;
+      try { const r = await post(serverBody(map, line), signal); await r.arrayBuffer(); } catch { return; }
+    }
+  }
   async function speakServer(lines, options) {
     const {rate = .95, onLine = () => {}, isCancelled = () => false} = options, control = new AbortController(), {signal} = control, map = new Map();
     current = control;
     // Server TTS is slow on CPU: request the next line while the current one plays.
-    const request = line => fetch('/api/speech', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify({text: line.text, lang: 'zh', voice_id: serverVoice(map, line), gender: line.gender === 'female' ? 'female' : 'male'})})
+    const request = line => post(serverBody(map, line), signal)
       .then(r => { if (!r.ok) throw new Error('speech ' + r.status); return r.json(); }).then(d => d.url);
     let index = 0, pending = null;
     try {
@@ -139,5 +152,5 @@
     window.speechSynthesis.addEventListener?.('voiceschanged', done, {once: true}); setTimeout(done, 1000);
   });
 
-  window.EnglishPathZh = {LANG, composing, onEnter, countChars, hasHan, looksLatin, toneMark, numberedToMarks, ruby, setPinyin, markLang, watch, chunks, rateFor, voices, hasVoice, ready, speak, stop};
+  window.EnglishPathZh = {LANG, composing, onEnter, countChars, hasHan, looksLatin, toneMark, numberedToMarks, ruby, setPinyin, markLang, watch, chunks, rateFor, voices, hasVoice, ready, speak, prefetch, stop};
 })();

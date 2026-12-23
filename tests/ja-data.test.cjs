@@ -9,7 +9,7 @@ const {parseFuri,allKana,isHan}=require('../scripts/ja/lib.cjs');
 const n5=json('content/ja/vocab/n5.json'),n4=json('content/ja/vocab/n4.json');
 const kj=json('content/ja/kanji/kanji.json'),kc=json('content/ja/kanji/courses.json');
 const words=[...n5.course_words,...n4.course_words];
-const POS=new Set(['n','pron','num','ctr','v1','v5','vs','vk','v-irr','adj-i','adj-na','adv','prt','conj','interj','exp','pref','suf','aux']);
+const POS=new Set(['n','pron','num','ctr','v1','v5','vs','vk','v-irr','adj-i','adj-na','adv','prt','conj','interj','exp','pref','suf','aux','adj-pn']);
 const run=(s,a)=>spawnSync(process.execPath,[`scripts/ja/${s}.cjs`,...a],{cwd:root,encoding:'utf8'});
 
 test('nguồn và bảng trích khớp (chạy được khi offline)',()=>{
@@ -65,9 +65,9 @@ test('mỗi từ đủ trường, không trùng',()=>{
   }
 });
 
-test('N5 reviewed, N4 draft',()=>{
+test('N5, N4 reviewed (rà bằng AI)',()=>{
   assert.ok(n5.course_words.every(w=>w.ja.status==='reviewed'));
-  assert.ok(n4.course_words.every(w=>w.ja.status==='draft'));
+  assert.ok(n4.course_words.every(w=>w.ja.status==='reviewed'));
 });
 
 test('furigana parse được, khớp ví dụ và chứa từ',()=>{
@@ -98,7 +98,14 @@ test('trans/pair đối xứng',()=>{
 
 test('kanji: đủ trường, khớp khoá kanji',()=>{
   const ks=kj.ja_kanji;
-  assert.ok(ks.length>=240&&ks.length<=300,`kanji ${ks.length}`);
+  const waller=new Set(fs.readFileSync(path.join(root,'scripts/ja/data/waller_kanji.tsv'),'utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>l.split('\t')[1]));
+  assert.ok(waller.size>=240&&waller.size<=300,`waller ${waller.size}`);
+  assert.ok(ks.length>=700&&ks.length<=800,`kanji ${ks.length}`);
+  // Mọi kanji trong từ N5-N4 đều có thẻ; chữ ngoài danh sách Waller là draft và lấy cấp thấp nhất của từ dùng chữ.
+  const inVocab=new Map();
+  for(const w of words)for(const c of w.term)if(isHan(c)&&c!=='々')inVocab.set(c,Math.max(inVocab.get(c)||0,w.ja.jlpt));
+  const table=new Set(ks.map(k=>k.char));
+  assert.deepEqual([...inVocab.keys()].filter(c=>!table.has(c)),[]);
   assert.equal(new Set(ks.map(k=>k.char)).size,ks.length);
   for(const k of ks){
     assert.equal([...k.char].length,1);assert.ok(isHan(k.char));
@@ -107,10 +114,12 @@ test('kanji: đủ trường, khớp khoá kanji',()=>{
     assert.ok(k.on.length+k.kun.length>0,k.char);
     assert.ok(k.on.every(x=>/^[ァ-ヶー]+$/.test(x)),`${k.char} on`);
     assert.ok(k.kun.every(x=>/^[ぁ-ゟー.]+$/.test(x)),`${k.char} kun`);
-    assert.ok(k.hanviet&&k.meaning_vi,k.char);assert.equal(k.status,'reviewed');
+    assert.ok(k.hanviet&&k.meaning_vi,k.char);
+    if(waller.has(k.char))assert.equal(k.status,'reviewed',k.char);
+    else{assert.ok(['draft','reviewed'].includes(k.status),k.char);assert.equal(k.jlpt,inVocab.get(k.char),k.char)}
   }
   const ids=new Set(kc.course_words.map(w=>w.id));
-  assert.deepEqual([...ids].sort(),ks.map(k=>`jak:${k.char}`).sort());
+  assert.deepEqual([...ids].sort(),ks.filter(k=>waller.has(k.char)).map(k=>`jak:${k.char}`).sort());
   assert.deepEqual(kc.courses.map(c=>c.id).sort(),['jlpt-kanji-n4','jlpt-kanji-n5']);
   for(const l of kc.course_lessons){const n=kc.course_words.filter(w=>w.lesson_id===l.id).length;assert.ok(n>=1&&n<=25,l.id)}
 });
