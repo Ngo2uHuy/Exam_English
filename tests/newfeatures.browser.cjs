@@ -1,6 +1,7 @@
 // Real Chromium + Rust HTTP + SQLite. Speech uses the documented typed-transcript fallback;
 // these tests do not verify physical microphone, speech recognition or audible TTS.
 const {test,before,after} = require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -34,7 +35,7 @@ async function checkSelfReview(page) { for (const box of await page.locator('for
 test('website library filters the forty resources and opens source links safely',async () => {
   const s=await session(),p=s.page;
   try {
-    await p.getByRole('button',{name:'Tài liệu web',exact:true}).click();
+    await openPage(p,'Tài liệu web');
     await p.getByText('40 mục · 10 website',{exact:true}).waitFor();
     await p.getByLabel('Nguồn tài liệu',{exact:true}).selectOption('IELTS Liz');
     await p.getByLabel('Kỹ năng tài liệu',{exact:true}).selectOption('writing');
@@ -54,7 +55,7 @@ test('website library filters the forty resources and opens source links safely'
 test('real picture and Task1 chart images load and Task1 keeps its source data',async () => {
   const s=await session(),p=s.page;
   try {
-    await p.getByRole('button',{name:'Luyện Viết',exact:true}).click();
+    await openPage(p,'Luyện Viết');
     await p.locator('section.card').filter({has:p.locator('small').filter({hasText:/^w_picture$/})}).first().getByRole('button',{name:'Mở đề'}).click();
     const image=p.locator('img.task-image');
     await image.waitFor();
@@ -62,7 +63,7 @@ test('real picture and Task1 chart images load and Task1 keeps its source data',
     assert.match(await image.getAttribute('src'),/^\/api\/assets\/toeic-p1-/);
     await api.request('/profile','PUT',{exam:'ielts',target:7,daily_minutes:45});
     await p.reload();
-    await p.getByRole('button',{name:'Luyện Viết',exact:true}).click();
+    await openPage(p,'Luyện Viết');
     await p.locator('section.card').filter({has:p.locator('small').filter({hasText:/^task1_academic$/})}).first().getByRole('button',{name:'Mở đề'}).click();
     await p.waitForFunction(()=>document.querySelector('img.task-image')?.naturalWidth>0);
     await p.locator('pre').filter({hasText:'Norland'}).waitFor();
@@ -73,10 +74,10 @@ test('real picture and Task1 chart images load and Task1 keeps its source data',
   }
 });
 
-test('reading study saves real time, custom phrase persists, dashboard renders progress and reflection advice',async () => {
+test('reading study saves real time, custom phrase persists, reports render reflection advice and reading speed',async () => {
   const s=await session(),p=s.page;
   try {
-    await p.getByRole('button',{name:'Đọc/nghe mở rộng',exact:true}).click();
+    await openPage(p,'Đọc/nghe mở rộng');
     await p.getByRole('button',{name:'Mở bài',exact:true}).first().click();
     await p.getByLabel('Chế độ',{exact:true}).selectOption('scan');
     await p.getByRole('button',{name:'Bắt đầu phiên',exact:true}).click();
@@ -95,11 +96,11 @@ test('reading study saves real time, custom phrase persists, dashboard renders p
     const writing=(await api.request('/tasks?exam=toeic&skill=writing')).tasks[0];
     const sub=await api.request('/submissions','POST',{task_id:writing.id,text:'I can see a person working carefully in this place.',duration_sec:20});
     await api.request('/reflections','POST',{submission_id:sub.id,reason:'vocabulary'});
-    await p.getByRole('button',{name:'Tổng quan',exact:true}).click();
+    await openPage(p,'Thống kê & báo cáo');
     await p.getByRole('heading',{name:'Nguyên nhân sai tự đánh giá'}).waitFor();
     await p.getByText('Chưa hiểu từ: 1 lần',{exact:false}).waitFor();
     await p.getByRole('heading',{name:'Tốc độ đọc/nghe tự luyện · 20 phiên gần nhất'}).waitFor();
-    await screenshot(p,'dashboard-progress');
+    await screenshot(p,'reports-extras');
     await p.getByRole('button',{name:'Luyện cách khắc phục'}).click();
     await p.getByRole('heading',{name:/Ôn flashcard/}).waitFor();
   } finally { await s.close(); }
@@ -108,7 +109,7 @@ test('reading study saves real time, custom phrase persists, dashboard renders p
 test('writing model and scaffold feed an independent draft, then revision comparison',async () => {
   const s=await session(),p=s.page;
   try {
-    await p.getByRole('button',{name:'Luyện Viết',exact:true}).click();
+    await openPage(p,'Luyện Viết');
     const card=p.locator('section.card').filter({has:p.locator('small').filter({hasText:/^w_email$/})}).first();
     await card.getByRole('button',{name:'Mở đề'}).click();
     await p.getByRole('button',{name:'Học theo mẫu trước khi viết'}).click();
@@ -140,7 +141,7 @@ test('writing model and scaffold feed an independent draft, then revision compar
 test('speaking manual transcript preserves self-review and repeated-topic fluency charts',async () => {
   const s=await session(),p=s.page;
   try {
-    await p.getByRole('button',{name:'Luyện Nói',exact:true}).click();
+    await openPage(p,'Luyện Nói');
     const card=p.locator('section.card').filter({has:p.locator('small').filter({hasText:/^s_read_aloud$/})}).first();
     const title=await card.getByRole('heading').textContent();
     await card.getByRole('button',{name:'Mở đề'}).click();
@@ -157,7 +158,7 @@ test('speaking manual transcript preserves self-review and repeated-topic fluenc
     await checkSelfReview(p);
     await p.getByRole('button',{name:'Nộp & nhận phản hồi offline'}).click();
     await p.getByRole('heading',{name:'Phản hồi bài làm',exact:true}).waitFor();
-    await p.getByRole('button',{name:'Luyện Nói',exact:true}).click();
+    await openPage(p,'Luyện Nói');
     await p.getByRole('heading',{name:`Cùng chủ đề ${title} · tốc độ`,exact:true}).waitFor();
     await p.getByRole('heading',{name:'Từ đệm trong các lượt (không đo khoảng dừng)'}).waitFor();
     await screenshot(p,'speaking-progress');
@@ -168,7 +169,7 @@ test('combined full mock hides future and completed sections and resumes saved a
   const attempt=await api.request('/tests','POST',{exam:'toeic',skill:'general',mode:'full'});
   const s=await session(),p=s.page;
   async function resume() {
-    await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();
+    await openPage(p,'Thi thử & chẩn đoán');
     await p.getByLabel('Tiếp tục trên thiết bị khác').fill(String(attempt.attempt_id));
     await p.getByRole('button',{name:'Mở bài theo mã'}).click();
     await p.getByRole('heading',{name:`Bài thi #${attempt.attempt_id}`,exact:true}).waitFor();
@@ -202,7 +203,7 @@ test('Part 1 options-only exposes dictation and shadowing after practice',async 
   for (const q of attempt.item.questions) { if (q.prompt) lines.push(q.prompt); q.options.forEach((option,index)=>lines.push(`${q.labels[index]}. ${option}`)); }
   const s=await session(),p=s.page;
   try {
-    await p.getByRole('button',{name:'0/1 đúng · Xem lại',exact:true}).first().click();
+    await p.evaluate(id => { location.hash = '#/practice/' + id; },attempt.attempt_id);
     await p.getByRole('heading',{name:'Nghe lại → chép chính tả → shadowing'}).waitFor();
     await p.getByLabel('Chọn câu',{exact:true}).selectOption(String(lines.length-1));
     await p.getByLabel('Chép lại câu bạn nghe được',{exact:true}).fill(lines.at(-1));

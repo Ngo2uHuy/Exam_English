@@ -1,5 +1,6 @@
 // Chromium + actual Rust API + isolated SQLite. YouTube itself is never contacted.
 const {test,before,after}=require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const {startServer,client}=require('./real-server.cjs');
@@ -23,7 +24,7 @@ async function open(browser,viewport={width:1280,height:900}){
   await guard(context,external);
   const page=await context.newPage(),errors=[];page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));
   await page.goto(server.base);await page.getByRole('heading',{name:'Chào Video Learner!',exact:true}).waitFor();
-  await page.getByRole('button',{name:'YouTube',exact:true}).click();
+  await openPage(page,'YouTube');
   return {context,page,errors,external};
 }
 test('add a video then practise listening, translation and reading',async()=>{

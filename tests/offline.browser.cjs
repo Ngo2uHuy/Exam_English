@@ -1,5 +1,6 @@
 // Chromium + real Rust API: service worker shell, offline banner, local drafts, retry queue without duplicate submissions.
 const {test,before,after} = require('node:test');
+const {openPage,logout} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const {startServer,client} = require('./real-server.cjs');
@@ -170,10 +171,10 @@ test('signing out removes the API cache and the cached identity', async () => {
   const {context,page} = await open('/#/lessons',other);
   try {
     await controlled(page);
-    await page.getByRole('button',{name:'Tổng quan',exact:true}).click();
+    await openPage(page,'Tổng quan');
     await page.locator('main h1').waitFor();
     await page.waitForFunction(async () => (await caches.keys()).some(name => name.startsWith('api-')));
-    await page.getByRole('button',{name:'Đăng xuất'}).click();
+    await logout(page);
     await page.getByRole('button',{name:'Đăng nhập'}).waitFor();
     assert.deepEqual(await page.evaluate(async () => (await caches.keys()).filter(name => name.startsWith('api-'))),[]);
     assert.equal(await page.evaluate(() => localStorage.getItem('ep:session')),null);

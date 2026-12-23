@@ -52,7 +52,7 @@ async function renderReading(tab = rdTab) {
     for (const [name,node] of buttons) { node.setAttribute('aria-selected',String(name === key)); node.tabIndex = name === key ? 0 : -1; }
     void (key === 'news' ? rdNews(body) : rdBooks(body)).catch(error => { if (body.isConnected) { body.replaceChildren(rdNote(error.message || 'Không tải được.')); showError(error); } });
   }
-  view.append(tabs,body); show(tab);
+  view.append(extendTabs('reading'),tabs,body); show(tab);
 }
 
 async function rdNews(body, refresh = false) {

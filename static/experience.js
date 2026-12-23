@@ -9,6 +9,7 @@
     const result = {...defaults};
     if (!value || typeof value !== 'object') return result;
     for (const key of ['mascot','music','sfx','haptics','focus','reducedMotion']) if (typeof value[key] === 'boolean') result[key] = value[key];
+    if (result.focus) result.music = false;
     for (const key of ['musicVolume','sfxVolume','focusVolume']) if (typeof value[key] === 'number' && Number.isFinite(value[key])) result[key] = Math.max(0,Math.min(1,value[key]));
     return result;
   }
@@ -277,7 +278,7 @@
     if (!('storage' in options)) { try { storage=win.localStorage; } catch { storage=null; } }
     const userId=String(options.userId),key=`english-path.experience.${userId}`,rewardKey=`${key}.rewards`;
     let prefs=readPreferences(storage,userId),panel=null,statusNode=null,mountRoot=null,checks={},ranges={},testButton=null;
-    let audioStatus='',storageStatus='',exam=false,disposed=false,combo=0,lastTick=-1,lastInteract=0,confetti=null,toastNode=null,toastText='';
+    let ambientRadios={},mascotShown=false,audioStatus='',storageStatus='',exam=false,disposed=false,combo=0,lastTick=-1,lastInteract=0,confetti=null,toastNode=null,toastText='';
     const systemMotion=win.matchMedia?.('(prefers-reduced-motion: reduce)');
     const playback=new Map(),seen=new Set(),animationTimers=new Set(),counters=new Map();
     const node=(tag,text,className) => {const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
@@ -298,7 +299,10 @@
     function refresh() {
       if (disposed) return;
       doc.documentElement.dataset.experienceMotion=reduced()?'reduced':'full';
-      if(panel)panel.hidden=!prefs.mascot || exam;
+      if(panel)panel.hidden=!prefs.mascot || exam || !mascotShown;
+      for(const [value,input]of Object.entries(ambientRadios))input.checked=value===(prefs.focus?'brown':prefs.music?'music':'off');
+      if(ranges.focusVolume)ranges.focusVolume.row.hidden=!prefs.focus;
+      if(ranges.musicVolume)ranges.musicVolume.row.hidden=!prefs.music;
       for(const [name,input]of Object.entries(checks)){input.checked=name==='reducedMotion'?reduced():prefs[name];input.disabled=name==='reducedMotion'&&!!systemMotion?.matches;}
       for(const [name,row]of Object.entries(ranges)){row.input.value=String(Math.round(prefs[name]*100));row.output.textContent=`${Math.round(prefs[name]*100)}%`;}
       const state=sound.state();
@@ -349,31 +353,45 @@
       confetti?.remove();confetti=null;toastNode?.remove();toastNode=null;
       for(const [target,entry] of counters){win.cancelAnimationFrame?.(entry.raf);target.textContent=entry.text;}counters.clear();
     }
-    function mount(target,context={}) {
-      mountRoot=target;exam=!!context.exam;checks={};ranges={};target.replaceChildren();
-      sound.setBlocked('exam',exam);
-      const settings=node('details',undefined,'experience-settings'),summary=node('summary','Trải nghiệm học');
+    // Settings are mounted separately (goals & settings page); the mascot only appears on home/onboarding and result screens.
+    function mountSettings(target) {
+      checks={};ranges={};ambientRadios={};
+      const settings=node('section',undefined,'card experience-settings'),summary=node('h2','Trải nghiệm học');
       const body=node('div',undefined,'experience-options');settings.append(summary,body);
       function checkbox(name,label) {
         const row=node('label',undefined,'experience-choice'),input=node('input');input.type='checkbox';checks[name]=input;
         input.addEventListener('change',async()=>{prefs={...prefs,[name]:input.checked};save();await sound.unlock();refresh();});row.append(input,node('span',label));body.append(row);
       }
-      checkbox('mascot','Hiện nhân vật đồng hành');checkbox('focus','Âm nền tập trung (brown noise)');checkbox('music','Âm thanh nền');checkbox('sfx','Hiệu ứng âm thanh');checkbox('haptics','Rung nhẹ trên thiết bị');checkbox('reducedMotion','Giảm chuyển động');
+      checkbox('mascot','Hiện nhân vật đồng hành');
+      // One ambient bed at a time: off, soft music (music) or brown noise (focus).
+      const ambient=node('fieldset',undefined,'experience-ambient'),legend=node('legend','Âm nền');ambient.append(legend);
+      for(const [value,label] of [['off','Tắt'],['music','Nhạc nhẹ'],['brown','Brown noise']]){
+        const row=node('label',undefined,'experience-choice'),input=node('input');input.type='radio';input.name='ambient';input.value=value;ambientRadios[value]=input;
+        input.addEventListener('change',async()=>{if(!input.checked)return;prefs={...prefs,music:value==='music',focus:value==='brown'};save();await sound.unlock();refresh();});row.append(input,node('span',label));ambient.append(row);
+      }
+      body.append(ambient);
+      checkbox('sfx','Hiệu ứng âm thanh');checkbox('haptics','Rung nhẹ trên thiết bị');checkbox('reducedMotion','Giảm chuyển động');
       function volume(name,label) {
-        const row=node('label',undefined,'experience-volume'),input=node('input'),output=node('output');input.type='range';input.min='0';input.max='100';input.step='1';input.setAttribute('aria-label',label);ranges[name]={input,output};
+        const row=node('label',undefined,'experience-volume'),input=node('input'),output=node('output');input.type='range';input.min='0';input.max='100';input.step='1';input.setAttribute('aria-label',label);ranges[name]={input,output,row};
         input.addEventListener('input',()=>{prefs={...prefs,[name]:Number(input.value)/100};save();});row.append(node('span',label),input,output);body.append(row);
       }
-      volume('focusVolume','Âm lượng brown noise');volume('musicVolume','Âm lượng nền');volume('sfxVolume','Âm lượng hiệu ứng');
+      volume('focusVolume','Âm lượng brown noise');volume('musicVolume','Âm lượng nhạc nhẹ');volume('sfxVolume','Âm lượng hiệu ứng');
       testButton=node('button','Thử hiệu ứng','btn secondary');testButton.type='button';
       testButton.addEventListener('click',async()=>{if(await sound.unlock())sound.effect('correct');refresh();});
       statusNode=node('p',undefined,'footnote');statusNode.setAttribute('role','status');
       body.append(testButton,statusNode);
+      target.append(settings);refresh();
+    }
+    function mount(target,context={}) {
+      mountRoot=target;exam=!!context.exam;checks={};ranges={};ambientRadios={};testButton=null;statusNode=null;target.replaceChildren();
+      mascotShown=context.page==='dashboard'||context.page==='profile';
+      sound.setBlocked('exam',exam);
       panel=node('aside',undefined,'companion');panel.setAttribute('aria-label','Nhân vật đồng hành Pip');
       const art=node('div',undefined,'companion-art');art.append(companionSvg(doc));
       const copy=node('div'),name=node('p','Pip · bạn đồng hành','eyebrow'),message=node('p',undefined,'companion-message');copy.append(name,message);panel.append(art,copy);
       const guide=GUIDES[GUIDE_PAGES[context.page]];
       if(guide){const figure=node('div',undefined,'companion-guide');figure.append(guideSvg(doc,GUIDE_PAGES[context.page]),node('small',`${guide.name} · ${guide.role}`));panel.append(figure);}
-      target.append(settings,panel);
+      target.append(panel);
       lastMessage='';combo=0;
       const hello=context.page==='profile'?'Chọn mục tiêu vừa sức. Mình sẽ cùng bạn đi từng bước.':context.page==='dashboard'?'Chào bạn! Một lượt học nhỏ hôm nay cũng đáng ghi nhận.':'Đọc kỹ yêu cầu, thử nhớ lại rồi đối chiếu lời giải nhé.';
       setState(context.page==='profile'||context.page==='dashboard'?'hello':'thinking',hello);
@@ -430,6 +448,7 @@
       }else sound.effect(kind,eventId);
       haptic(kind==='retry'?12:kind==='correct'?15:[20,40,20]);
       if(kind==='complete'||kind==='goal'){
+        if(!mascotShown){mascotShown=true;refresh();}
         burst(kind==='goal'?40:30);
         const prefix=String(eventId||'').split(':')[0];
         if(FIRSTS[prefix]&&storeRewards(data=>{const keyName=`first:${prefix}`;if(data[keyName])return false;data[keyName]=1;return true;}))toast(`Lần đầu hoàn thành ${FIRSTS[prefix]}. Khởi đầu rất tốt!`);
@@ -473,7 +492,7 @@
       for(const type of ['pause','ended','emptied','error'])doc.removeEventListener(type,onPause,true);
       systemMotion?.removeEventListener?.('change',motionChange);delete doc.documentElement.dataset.experienceMotion;mountRoot?.replaceChildren();
     }
-    return {mount,hold,feedback,animate,countUp,milestone,tick,beginNavigation,setState,dispose,setExam(value){exam=!!value;sound.setBlocked('exam',exam);if(exam)clearEffects();refresh();},state:()=>({...sound.state(),preferences:{...prefs},reducedMotion:reduced(),mascot:mascot.state(),combo,confettiPieces:confetti?.childElementCount||0,toast:toastNode?toastText:''})};
+    return {mount,mountSettings,hold,feedback,animate,countUp,milestone,tick,beginNavigation,setState,dispose,setExam(value){exam=!!value;sound.setBlocked('exam',exam);if(exam)clearEffects();refresh();},state:()=>({...sound.state(),preferences:{...prefs},reducedMotion:reduced(),mascot:mascot.state(),combo,confettiPieces:confetti?.childElementCount||0,toast:toastNode?toastText:''})};
   }
   return {defaults,preferences,readPreferences,brownNoise,createSound,createMascot,create};
 });

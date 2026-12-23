@@ -1,6 +1,7 @@
 // Browser contract tests use a local fixture API; they do not execute Rust or call AI.
 // Requires playwright or playwright-core (PLAYWRIGHT_MODULE may point to an installation).
 const {test, before, after} = require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const http = require('node:http');
 const fs = require('node:fs');
@@ -161,7 +162,7 @@ test('dashboard, reading evidence, contextual SRS and error review',async () => 
   const session = await page(), p = session.page;
   try {
     await p.getByText('Chuỗi học 2 ngày',{exact:false}).waitFor();
-    await p.getByRole('button',{name:'Luyện tập',exact:true}).click();
+    await openPage(p,'Luyện tập');
     await p.locator('.card').filter({has:p.getByRole('heading',{name:'Part 7',exact:true})}).getByRole('button',{name:'Luyện phần này →'}).click();
     await p.getByLabel('A. At nine.',{exact:true}).check();
     await p.locator('textarea').fill('The office opens at nine.');
@@ -171,13 +172,13 @@ test('dashboard, reading evidence, contextual SRS and error review',async () => 
     await p.getByRole('button',{name:'office · văn phòng',exact:true}).click();
     await p.getByText('Đã thêm office.',{exact:false}).waitFor();
     assert.equal(requests.filter(r => r.url === '/api/srs' && r.method === 'POST').at(-1).input.word,'office');
-    await p.getByRole('button',{name:'Ôn flashcard',exact:true}).click();
+    await openPage(p,'Ôn flashcard');
     await p.getByRole('heading',{name:'văn phòng',exact:true}).waitFor();
     assert.equal(await p.getByRole('button',{name:'Rất dễ',exact:true}).isVisible(),false);
     await p.getByRole('button',{name:'Lật thẻ'}).click(); await p.getByRole('button',{name:'Rất dễ',exact:true}).click();
     await p.getByRole('heading',{name:'Đã ôn hết lượt này'}).waitFor();
     assert.equal(requests.find(r => r.url === '/api/srs/review').input.direction,'vi_en');
-    await p.getByRole('button',{name:'Sổ lỗi sai',exact:true}).click();
+    await openPage(p,'Sổ lỗi sai');
     await p.locator('#view details summary').click();
     await p.getByLabel('A. At nine.',{exact:true}).check();
     await p.getByRole('button',{name:'Trả lời & đối chiếu'}).click();
@@ -188,7 +189,7 @@ test('dashboard, reading evidence, contextual SRS and error review',async () => 
 test('writing feedback, explicit AI, and revision comparison',async () => {
   const session = await page(), p = session.page;
   try {
-    await p.getByRole('button',{name:'Luyện Viết',exact:true}).click();
+    await openPage(p,'Luyện Viết');
     await p.getByRole('button',{name:'Mở đề',exact:true}).click();
     assert.equal(await p.getByText('Sample reply.',{exact:true}).count(),0);
     await p.getByLabel('Bài làm',{exact:true}).fill('Thank you for your email. I can help with your office reservation. Please send the date and time you prefer.');
@@ -211,7 +212,7 @@ test('writing feedback, explicit AI, and revision comparison',async () => {
 test('recording requires stopping before submit and releases tracks on navigation',async () => {
   const session = await page(), p = session.page;
   try {
-    await p.getByRole('button',{name:'Luyện Nói',exact:true}).click(); await p.getByRole('button',{name:'Mở đề',exact:true}).click();
+    await openPage(p,'Luyện Nói'); await p.getByRole('button',{name:'Mở đề',exact:true}).click();
     await p.getByRole('button',{name:'● Ghi âm',exact:true}).click();
     await p.waitForFunction(() => document.querySelector('audio') && [...document.querySelectorAll('button')].find(b => b.textContent === '● Ghi âm').disabled);
     await p.getByLabel('Transcript có thể chỉnh sửa',{exact:true}).fill('I work in a small office.');
@@ -227,7 +228,7 @@ test('recording requires stopping before submit and releases tracks on navigatio
     assert.ok(await p.evaluate(() => window.__tracksStopped > 0));
     await p.getByRole('button',{name:'● Ghi âm',exact:true}).click();
     const before = await p.evaluate(() => window.__tracksStopped);
-    await p.getByRole('button',{name:'Tổng quan',exact:true}).click();
+    await openPage(p,'Tổng quan');
     await p.getByRole('heading',{name:'Chào Learner!'}).waitFor();
     assert.ok(await p.evaluate(() => window.__tracksStopped) > before);
   } finally { await session.close(); }
@@ -237,12 +238,12 @@ test('mock drafts persist across reload and manual submit waits for save',async 
   deadlineSeconds = 60; saved = {};
   const session = await page(), p = session.page;
   try {
-    await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();
+    await openPage(p,'Thi thử & chẩn đoán');
     await p.getByRole('button',{name:'Bắt đầu bài mới'}).click();
     await p.getByLabel('A. At nine.',{exact:true}).check();
     await p.getByText('Đã lưu nháp trên server',{exact:true}).waitFor();
     await p.reload(); await p.locator('main h1').waitFor(); await p.evaluate(() => { location.hash = '#/dashboard'; }); await p.getByRole('heading',{name:'Chào Learner!'}).waitFor();
-    await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();
+    await openPage(p,'Thi thử & chẩn đoán');
     await p.getByRole('button',{name:new RegExp(`^#${nextId} ·`)}).click();
     assert.equal(await p.getByLabel('A. At nine.',{exact:true}).isChecked(),true);
     await p.getByLabel('B. At ten.',{exact:true}).check();
@@ -257,14 +258,14 @@ test('failed draft blocks navigation until retry succeeds',async () => {
   deadlineSeconds = 60;
   const session = await page(), p = session.page;
   try {
-    await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click(); await p.getByRole('button',{name:'Bắt đầu bài mới'}).click();
+    await openPage(p,'Thi thử & chẩn đoán'); await p.getByRole('button',{name:'Bắt đầu bài mới'}).click();
     failDraft = true;
     await p.getByLabel('A. At nine.',{exact:true}).check();
     await p.getByText('Chưa lưu được nháp. Giữ trang mở và thử lại.').waitFor();
-    await p.getByRole('button',{name:'Tổng quan',exact:true}).click();
+    await openPage(p,'Tổng quan');
     assert.equal(await p.getByRole('heading',{name:`Bài thi #${nextId}`,exact:true}).isVisible(),true);
     failDraft = false;
-    await p.getByRole('button',{name:'Tổng quan',exact:true}).click();
+    await openPage(p,'Tổng quan');
     await p.getByRole('heading',{name:'Chào Learner!'}).waitFor();
     assert.equal(saved[item.id].q1,'A');
   } finally { failDraft = false; await session.close(); }
@@ -275,7 +276,7 @@ test('deadline submits automatically from saved drafts and mobile layout fits',a
   const session = await page(), p = session.page;
   try {
     await p.setViewportSize({width:390,height:844});
-    await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click(); await p.getByRole('button',{name:'Bắt đầu bài mới'}).click();
+    await openPage(p,'Thi thử & chẩn đoán'); await p.getByRole('button',{name:'Bắt đầu bài mới'}).click();
     await p.getByLabel('A. At nine.',{exact:true}).check();
     await p.getByRole('heading',{name:'1/1 câu đúng'}).waitFor();
     await p.getByText('Hết giờ: chấm theo nháp đã lưu.',{exact:false}).waitFor();
@@ -288,7 +289,7 @@ test('deadline submits automatically from saved drafts and mobile layout fits',a
 test('listening reveals transcript after practice and supports dictation and shadowing',async () => {
   const session = await page(), p = session.page;
   try {
-    await p.getByRole('button',{name:'Luyện tập',exact:true}).click();
+    await openPage(p,'Luyện tập');
     await p.locator('.card').filter({has:p.getByRole('heading',{name:'Part 2',exact:true})}).getByRole('button',{name:'Luyện phần này →'}).click();
     assert.equal(await p.getByText('When does the office open?',{exact:true}).count(),0);
     await p.getByRole('button',{name:'▶ Phát bài nghe'}).click();
@@ -312,7 +313,7 @@ test('listening reveals transcript after practice and supports dictation and sha
 test('transcript evidence and distractor labels survive the active speech highlight',async () => {
   const session=await page(),p=session.page;
   try {
-    await p.getByRole('button',{name:'Luyện tập',exact:true}).click();
+    await openPage(p,'Luyện tập');
     await p.locator('.card').filter({has:p.getByRole('heading',{name:'Part 2',exact:true})}).getByRole('button',{name:'Luyện phần này →'}).click();
     assert.equal(await p.locator('.transcript-evidence,.transcript-distractor').count(),0);
     await p.getByRole('button',{name:'Nộp bài & xem lời giải'}).click();
@@ -331,7 +332,7 @@ test('mock audio claims once and includes the audio-only choices in speech',asyn
   deadlineSeconds = 60;
   const session = await page(), p = session.page;
   try {
-    await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();
+    await openPage(p,'Thi thử & chẩn đoán');
     await p.getByLabel('Kỹ năng',{exact:true}).selectOption('listening');
     await p.getByRole('button',{name:'Bắt đầu bài mới'}).click();
     await p.getByRole('button',{name:'▶ Nghe một lượt',exact:true}).click();
@@ -339,8 +340,8 @@ test('mock audio claims once and includes the audio-only choices in speech',asyn
     assert.equal(await p.getByRole('button',{name:'Đã cấp audio · không phát lại'}).isDisabled(),true);
     assert.equal(await p.getByText('At nine.',{exact:true}).count(),0);
     const id = nextId;
-    await p.getByRole('button',{name:'Tổng quan',exact:true}).click();
-    await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();
+    await openPage(p,'Tổng quan');
+    await openPage(p,'Thi thử & chẩn đoán');
     await p.getByRole('button',{name:new RegExp(`^#${id} ·`)}).click();
     assert.equal(await p.getByRole('button',{name:'Đã cấp audio · không phát lại'}).isDisabled(),true);
     assert.equal(requests.filter(r => r.url === `/api/tests/${id}/audio`).length,1);

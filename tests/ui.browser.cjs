@@ -1,5 +1,6 @@
 // Chromium + real Rust API + isolated SQLite: layout, study stopwatch, heartbeat and lesson countdown.
 const {test,before,after}=require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -69,7 +70,7 @@ test('heartbeat is stored per user and cannot be inflated',async()=>{
 test('lesson countdown changes minutes, reports expiry and does not lock the exercise',async()=>{
   const {context,page}=await open({clock:true});
   try{
-    await page.getByRole('button',{name:'Luyện Viết',exact:true}).click();
+    await openPage(page,'Luyện Viết');
     await page.getByRole('button',{name:'Mở đề',exact:true}).first().click();
     const box=page.locator('.countdown').filter({hasText:'Thời gian viết'});
     await box.waitFor();
@@ -95,20 +96,20 @@ for(const [label,width,height] of [['desktop',1280,900],['mobile',375,800]])test
   const {context,page}=await open({width,height});
   try{
     await shot(page,`${label}-dashboard`);assert.ok(await noOverflow(page),'dashboard');
-    await page.getByRole('button',{name:'Luyện tập',exact:true}).click();
+    await openPage(page,'Luyện tập');
     await page.getByRole('button',{name:'Luyện phần này →'}).first().click();
     await page.locator('.question').first().waitFor();
     await shot(page,`${label}-reading`);assert.ok(await noOverflow(page),'reading');
-    await page.getByRole('button',{name:'Luyện Viết',exact:true}).click();await page.getByRole('button',{name:'Mở đề',exact:true}).first().click();
+    await openPage(page,'Luyện Viết');await page.getByRole('button',{name:'Mở đề',exact:true}).first().click();
     await page.locator('.countdown').first().waitFor();
     await shot(page,`${label}-writing`);assert.ok(await noOverflow(page),'writing');
-    await page.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();await page.getByRole('button',{name:'Bắt đầu bài mới'}).first().click();
+    await openPage(page,'Thi thử & chẩn đoán');await page.getByRole('button',{name:'Bắt đầu bài mới'}).first().click();
     await page.locator('.test-bar').waitFor();
     await shot(page,`${label}-mock`);assert.ok(await noOverflow(page),'mock');
-    await page.getByRole('button',{name:'Ôn flashcard',exact:true}).click();
+    await openPage(page,'Ôn flashcard');
     await page.waitForTimeout(400);
     await shot(page,`${label}-flashcard`);assert.ok(await noOverflow(page),'flashcard');
-    await page.getByRole('button',{name:'YouTube',exact:true}).click();
+    await openPage(page,'YouTube');
     await page.getByLabel('Tìm video YouTube',{exact:true}).fill('TED-Ed talks');
     await page.getByRole('button',{name:'Tìm',exact:true}).click();
     await page.locator('.yt-card').first().waitFor();

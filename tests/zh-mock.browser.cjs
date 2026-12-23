@@ -1,6 +1,7 @@
 // Chromium + real Rust backend: HSK mock exams (4C): level/skill/mode picker, per-part clock windows, pinyin rule by level,
 // writing tasks joined to the attempt, result page with part scores and pass line, HSKK mock, readable 409 when a paper cannot be built.
 const {test,before,after} = require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -35,7 +36,7 @@ async function open(user,width = 360,init) {
   return {page,async close() { await context.close(); assert.deepEqual(errors,[]); }};
 }
 const noScroll = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
-const goTests = async page => { await page.locator('.sidebar nav').getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click(); await page.getByLabel('Kỹ năng').waitFor(); };
+const goTests = async page => { await openPage(page,'Thi thử & chẩn đoán'); await page.getByLabel('Kỹ năng').waitFor(); };
 const attemptId = async page => Number((await page.evaluate(() => location.hash)).split('/').pop());
 const noAsr = () => { delete window.SpeechRecognition; delete window.webkitSpeechRecognition; };
 

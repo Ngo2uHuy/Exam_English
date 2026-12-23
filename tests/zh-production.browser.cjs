@@ -1,6 +1,7 @@
 // Chromium + real Rust backend: HSK Writing / Speaking / Translation (3C): Han-character counter, IME guard, sentence repeat with stubbed ASR,
 // typed fallback without ASR, translation result with references, "estimated" 0-100 labelling, 360px layout.
 const {test,before,after} = require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const {startServer,client} = require('./real-server.cjs');
@@ -22,7 +23,7 @@ async function open(width = 360, init) {
   return {page,async close() { await context.close(); assert.deepEqual(errors,[]); }};
 }
 const noScroll = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
-const nav = (page,name) => page.locator('.sidebar nav').getByRole('button',{name,exact:true}).click();
+const nav = (page,name) => openPage(page,name);
 const openTask = (page,id) => page.evaluate(async task => renderTaskEditor(await api(`/tasks/${task}`)),id);
 const tick = page => page.locator('form input[type=checkbox][required]').evaluateAll(nodes => nodes.forEach(n => n.click()));
 // Stubs: ASR returns a fixed transcript, the microphone and MediaRecorder are fakes so no device is needed.

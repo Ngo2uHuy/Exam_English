@@ -1,5 +1,6 @@
 // Chromium + actual Rust API + isolated SQLite; no physical audio claims.
 const {test,before,after}=require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const {startServer,client}=require('./real-server.cjs');
@@ -20,7 +21,7 @@ async function session(width=1280){
   return {page,async close(){await context.close();assert.deepEqual(errors,[]);}};
 }
 async function searchTopic(p,term){
-  await p.getByRole('button',{name:'Chủ đề & lĩnh vực',exact:true}).click();
+  await openPage(p,'Chủ đề & lĩnh vực');
   await p.getByLabel('Tìm chủ đề Việt/Anh',{exact:true}).fill(term);
   await p.getByRole('status').filter({hasText:'1 chủ đề khớp'}).waitFor();
   await p.getByRole('button',{name:'Mở chủ đề',exact:true}).click();
@@ -31,7 +32,7 @@ test('topics search, combined filters, keyboard dropdowns and mobile spacing',as
   for(const width of [1280,390]){
     const s=await session(width),p=s.page;
     try{
-      await p.getByRole('button',{name:'Chủ đề & lĩnh vực',exact:true}).click();
+      await openPage(p,'Chủ đề & lĩnh vực');
       await p.getByRole('status').filter({hasText:'160 chủ đề khớp'}).waitFor();
       await p.getByLabel('Tìm chủ đề Việt/Anh',{exact:true}).fill('suc khoe');
       await p.getByRole('status').filter({hasText:'5 chủ đề khớp'}).waitFor();
@@ -91,7 +92,7 @@ test('mock history survives empty localStorage in a new browser context and resu
   const s=await session(),p=s.page;
   try{
     assert.equal(await p.evaluate(()=>Object.keys(localStorage).filter(k=>!/^ep:(session|recent:)/.test(k)).length),0);
-    await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();
+    await openPage(p,'Thi thử & chẩn đoán');
     await p.getByRole('button',{name:new RegExp(`^#${draft.attempt_id} ·`)}).click();
     await p.getByRole('button',{name:'Nộp bài',exact:true}).waitFor();
     const row=server.db.prepare('SELECT user_id FROM attempts WHERE id=?').get(draft.attempt_id);assert.ok(row.user_id);

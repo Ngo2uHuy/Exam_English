@@ -121,9 +121,8 @@ for (const viewport of VIEWPORTS) {
           }
         }
         if (name === 'dashboard') {
-          await page.getByText('Trải nghiệm học').click(); await page.waitForTimeout(150);
-          record('settings-panel',await audit(page,viewport));
-          await page.getByText('Trải nghiệm học').click();
+          await page.evaluate(() => { location.hash = '#/profile'; }); await page.locator('.experience-settings').waitFor(); await page.waitForTimeout(150);
+          record('settings-panel',await audit(page,viewport)); await page.evaluate(() => { location.hash = '#/dashboard'; }); await settle(page);
         }
         if (name === 'reading') { await page.getByRole('tab',{name:'Sách'}).click(); await page.waitForTimeout(300); record('reading-books',await audit(page,viewport)); await page.getByRole('tab',{name:'Tin tức'}).click(); await page.waitForTimeout(300); }
         if (name === 'reports-week') { await page.getByRole('tab',{name:'Báo cáo tuần'}).click(); await page.waitForTimeout(400); }
@@ -168,6 +167,6 @@ test('top bar stays one row at 320px and keeps accessible control names', async 
   try {
     await page.goto(server.base + '/#/dashboard'); await settle(page);
     assert.ok(await page.evaluate(() => document.querySelector('.topbar').getBoundingClientRect().height <= 64),'top bar wrapped onto a second row');
-    await page.getByRole('button',{name:'Tạm dừng học'}).waitFor(); await page.getByRole('button',{name:'Đăng xuất'}).waitFor();
+    await page.getByRole('button',{name:'Tạm dừng học'}).waitFor(); await page.locator('.menu-toggle').click(); await page.getByRole('button',{name:'Đăng xuất'}).waitFor();
   } finally { await context.close(); }
 });

@@ -21,7 +21,8 @@ async function open(width = 1280, init) {
   return {page,async close() { await context.close(); assert.deepEqual(errors,[]); }};
 }
 const noScroll = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
-const nav = (page,name) => page.locator('.sidebar nav').getByRole('button',{name,exact:true});
+const {openPage} = require('./nav-helper.cjs');
+const nav = (page,name) => ({click:() => openPage(page,name)});
 
 test('vocabulary list: nav, ruby, level filter, romaji/kana/Hán Việt search, H and O toggles, 360px', async () => {
   for (const width of [1280,360]) {
@@ -247,8 +248,8 @@ test('zh and en navigation do not show the Japanese pages', async () => {
       const page = await context.newPage(); page.setDefaultTimeout(8000);
       try {
         await page.goto(server.base); await page.waitForFunction(l => document.body.dataset.lang === l,lang);
-        await nav(page,'Từ vựng').waitFor();
-        assert.equal(await nav(page,'Kanji').count(),0); assert.equal(await nav(page,'Kana').count(),0);
+        await page.locator('.primary-nav [data-nav=words]').click(); await page.locator('nav.nav-tabs').waitFor();
+        assert.equal(await page.locator('nav.nav-tabs a[data-route=kanji]').count(),0); assert.equal(await page.locator('nav.nav-tabs a[data-route=kana]').count(),0);
         assert.equal(await page.locator('.ja-toolbar').count(),0);
       } finally { await context.close(); }
     }

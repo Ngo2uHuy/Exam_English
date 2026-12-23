@@ -203,11 +203,12 @@
     const norm = e => e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toLowerCase() : e.key;
     const typing = n => !!n && (n.isContentEditable || n.tagName === 'TEXTAREA' || n.tagName === 'SELECT' || (n.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset|range|color|file|image)$/.test(n.type)));
     const examMode = () => doc.body.dataset.kbMode === 'exam';
-    const NAV = {d: 'dashboard', p: 'practice', t: 'tests', v: 'vocab', y: 'youtube', l: 'lang'};
+    // g + letter jumps to one of the five primary items; d and v stay as aliases of the old Tổng quan / Từ vựng shortcuts.
+    const NAV = {h: 'dashboard', d: 'dashboard', t: 'courses', v: 'vocab', l: 'practice', e: 'tests', p: 'reports', n: 'lang'};
     const isZh = () => doc.body.dataset.lang === 'zh', isJa = () => doc.body.dataset.lang === 'ja';
     const GLOBAL_HELP = [
-      ['Chung', '?', 'Mở bảng phím tắt'], ['Chung', '/', 'Tìm kiếm trong trang'], ['Chung', 'g rồi d / p / t / v / y', 'Tổng quan / Luyện tập / Thi thử / Từ vựng / YouTube'],
-      ['Chung', 'g rồi l', 'Chuyển ngôn ngữ học'], ['Chung', 'Esc', 'Đóng hộp thoại / bỏ chọn ô đang gõ'],
+      ['Chung', '?', 'Mở bảng phím tắt'], ['Chung', '/', 'Tìm kiếm trong trang'], ['Chung', 'g rồi h / t / l / e / p', 'Hôm nay / Từ vựng / Luyện tập / Thi thử / Tiến độ'],
+      ['Chung', 'g rồi n', 'Chuyển ngôn ngữ học'], ['Chung', 'Esc', 'Đóng hộp thoại / bỏ chọn ô đang gõ'],
     ];
     // Shown only while studying Chinese; the vocabulary/tone handlers that use these keys arrive with their own waves.
     const ZH_HELP = [['Tiếng Trung', 'P', 'Bật / tắt pinyin'], ['Tiếng Trung', 'H', 'Bật / tắt Hán Việt'], ['Tiếng Trung', 'R', 'Nghe lại'], ['Tiếng Trung', 'A–F', 'Chọn đáp án câu ghép (câu hiện tại)'], ['Tiếng Trung', '1–5', 'Chọn thanh điệu khi luyện thanh']];
@@ -229,7 +230,7 @@
         section.append(dl); body.append(section);
       }
       const close = mk('button', 'Đóng', 'btn'); close.type = 'button'; close.addEventListener('click', closeHelp);
-      dialog.append(title, body, mk('p', 'Khi đang gõ trong ô nhập, chỉ Esc và tổ hợp Ctrl hoạt động. Tắt phím tắt tại mục "Trải nghiệm học".', 'footnote'), close);
+      dialog.append(title, body, mk('p', 'Khi đang gõ trong ô nhập, chỉ Esc và tổ hợp Ctrl hoạt động. Tắt phím tắt tại "Mục tiêu & cài đặt".', 'footnote'), close);
       dialog.addEventListener('close', () => { dialog?.remove(); opener?.focus?.(); });
       doc.body.append(dialog); opener = doc.activeElement; dialog.showModal(); close.focus();
     }
@@ -285,6 +286,7 @@
         input.type = 'checkbox'; input.checked = enabled;
         input.addEventListener('change', () => { enabled = input.checked; ls.set(`ep:keys:${uid}`, enabled ? '1' : '0'); say(enabled ? 'Đã bật phím tắt' : 'Đã tắt phím tắt'); });
         row.append(input, mk('span', 'Bật phím tắt bàn phím')); container.append(row);
+        const help = mk('button', 'Xem bảng phím tắt (?)', 'btn secondary'); help.type = 'button'; help.addEventListener('click', openHelp); container.append(help);
       },
     };
   })();

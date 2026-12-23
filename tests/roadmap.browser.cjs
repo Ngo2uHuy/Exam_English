@@ -66,7 +66,7 @@ test('wizard creates a roadmap, calendar shows month and week, sessions can be d
     await detail.getByLabel('Dời sang ngày').fill(day(2)); await detail.getByRole('button',{name:'Dời buổi'}).click();
     assert.ok((await a.request('/roadmap')).today.length >= 1);
     const moved = (await a.request(`/roadmap/calendar?from=${day(2)}&to=${day(2)}`)).days[0].sessions.find(s => s.status === 'moved'); assert.ok(moved,'session moved to the chosen day');
-    await page.getByRole('button',{name:'Hôm nay'}).click();
+    await page.locator('#view').getByRole('button',{name:'Hôm nay'}).click();
     // Skip, then undo.
     await sessions.first().click(); await page.locator('.rm-detail').getByRole('button',{name:'Bỏ qua buổi này'}).click();
     await page.locator('.rm-detail').getByText('– Bỏ qua').waitFor(); await page.locator('.rm-detail').getByRole('button',{name:'Hoàn tác'}).click();

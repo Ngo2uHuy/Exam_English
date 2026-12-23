@@ -1,6 +1,7 @@
 // Chromium + real Rust backend: JLPT mondai practice (J2D): list by mondai with N filter, ★ by tap/keyboard, 「」 underline,
 // spoken-only options, hidden transcript without a voice, tap-to-lookup, ja dictation, grammar page ruby, furigana modes, 360px layout.
 const {test,before,after} = require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const {startServer,client} = require('./real-server.cjs');
@@ -32,7 +33,7 @@ async function open(width = 1280, init) {
   return {page,async close() { await context.close(); assert.deepEqual(errors,[]); }};
 }
 const noScroll = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
-const nav = (page,name) => page.locator('.sidebar nav').getByRole('button',{name,exact:true}).click();
+const nav = (page,name) => openPage(page,name);
 const start = (page,body) => page.evaluate(async b => { const attempt = await api('/practice','POST',{exam:'jlpt',mode:'drill',jlpt_level:5,...b}); renderAttempt(attempt); return attempt; },body);
 const submit = async page => { await page.getByRole('button',{name:'Nộp bài & xem lời giải'}).click(); await page.locator('.hero').waitFor(); };
 

@@ -230,6 +230,28 @@ function rpEmpty() {
   box.append(actions); return box;
 }
 
+// Sections moved here from the dashboard; same /api/dashboard fields, shown as report cards.
+const RP_REASONS = {listening:['Chưa nghe ra âm','Nghe lại câu sai, chép chính tả rồi shadowing.','practice'],vocabulary:['Chưa hiểu từ','Ôn từ đến hạn rồi đặt câu mới.','srs'],time:['Thiếu thời gian','Luyện skimming/scanning có đồng hồ.','study'],trap:['Mắc bẫy','Tìm bằng chứng và đối chiếu paraphrase trong lời giải.','errors'],grammar:['Ngữ pháp','Ôn quy tắc rồi sửa lại câu đã viết.','grammar'],other:['Nguyên nhân khác','Đọc lại lời giải và thử một bài mới.','practice']};
+const RP_DICTATION = {ending_spelling:'Khác âm cuối -s/-ed',possible_homophone:'Có thể nhầm đồng âm',missing_function_word:'Thiếu từ chức năng',substitution:'Thay từ',missing:'Thiếu từ',extra:'Thừa từ'};
+function rpExtras(dash) {
+  if (!dash) return [];
+  const out = [], lang = langOf();
+  if (dash.error_profile?.length) { const card = rpCard('Hồ sơ lỗi viết/nói'); for (const e of dash.error_profile) card.append(el('p',`${e.category}: ${e.count} lần nhận diện`)); out.push(card); }
+  if (dash.reflections?.length) {
+    const card = rpCard('Nguyên nhân sai tự đánh giá');
+    for (const r of dash.reflections) {
+      const [label,advice,pick] = RP_REASONS[r.reason] || RP_REASONS.other;
+      // zh has no grammar page (lessons instead); only English has SM-2 cards, zh/ja review through courses.
+      const target = pick === 'grammar' && lang === 'zh' ? 'lessons' : pick === 'srs' && lang !== 'en' ? 'courses' : pick;
+      const row = el('div',undefined,'row'); row.append(el('p',`${label}: ${r.count} lần · ${advice}`),button('Luyện cách khắc phục',() => navigate(target),true)); card.append(row);
+    }
+    out.push(card);
+  }
+  if (dash.dictation_errors?.length) out.push(progressChart('Lỗi đối chiếu nghe chép/shadowing · tín hiệu văn bản',dash.dictation_errors.map(e => ({label:RP_DICTATION[e.category] || e.category,value:e.count})),'lần'));
+  if (dash.study?.length) out.push(progressChart('Tốc độ đọc/nghe tự luyện · 20 phiên gần nhất',dash.study.slice().reverse().map(s => ({label:s.item_id,value:Math.round(s.words * 60 / s.seconds)})),'từ/phút'));
+  return out;
+}
+
 // ---------------------------------------------------------------- page
 async function renderReports(tab = 'overview', week = null) {
   page = 'reports';
@@ -249,7 +271,7 @@ async function renderReports(tab = 'overview', week = null) {
 
 async function rpOverview(body) {
   body.replaceChildren(el('p','Đang tính báo cáo…','muted'));
-  const data = await api(`/reports/summary?range=${rpRange}`);
+  const [data,dash] = await Promise.all([api(`/reports/summary?range=${rpRange}`),api('/dashboard').catch(() => null)]);
   if (!body.isConnected) return;
   const out = [], chips = el('div',undefined,'chips no-print'); chips.setAttribute('role','group'); chips.setAttribute('aria-label','Khoảng thời gian');
   for (const [key,label] of RP_RANGES) { const chip = el('button',label,'chip'); chip.type = 'button'; chip.setAttribute('aria-pressed',String(key === rpRange)); chip.addEventListener('click',() => { rpRange = key; void rpOverview(body).catch(showError); }); chips.append(chip); }
@@ -272,7 +294,7 @@ async function rpOverview(body) {
   out.push(kpis,el('p',pred.note_vi || '','muted'));
   if (data.vocab_coverage) out.push(rpCoverage(data.vocab_coverage));
   const langTime = rpLangTime(t.by_lang); if (langTime) out.push(langTime);
-  out.push(rpHeatmap(data.heatmap),rpMinutes(t),rpTrend(data.skills),rpMocks(data),rpSkillTable(data.skills),rpWeakness(data.weaknesses));
+  out.push(rpHeatmap(data.heatmap),rpMinutes(t),rpTrend(data.skills),rpMocks(data),rpSkillTable(data.skills),rpWeakness(data.weaknesses),...rpExtras(dash));
   body.replaceChildren(...out);
 }
 

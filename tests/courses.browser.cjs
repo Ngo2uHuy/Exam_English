@@ -1,4 +1,5 @@
 const {test,before,after}=require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const {startServer,client}=require('./real-server.cjs');
@@ -24,12 +25,12 @@ test('course catalog, native dropdown keyboard, input/button spacing and mobile 
   for(const width of [1280,390]){
     const s=await pageFor(width),p=s.page;
     try{
-      await p.getByRole('button',{name:'Đọc/nghe mở rộng',exact:true}).click();
+      await openPage(p,'Đọc/nghe mở rộng');
       const fields=p.locator('#view > .field');assert.ok(await fields.count()>=2);
       const first=await fields.nth(0).boundingBox(),second=await fields.nth(1).boundingBox();assert.ok(second.y-first.y-first.height>=12);
       const select=fields.nth(0).locator('select');await select.focus();await select.press('ArrowDown');await select.press('Enter');
       assert.ok(await select.evaluate(n=>getComputedStyle(n).backgroundImage!=='none'));
-      await p.getByRole('button',{name:'Khóa từ vựng',exact:true}).click();
+      await openPage(p,'Khóa từ vựng');
       await p.locator('#view > p.card').filter({hasText:'27 khóa'}).waitFor();
       assert.equal(await p.locator('#view > .grid > section').count(),27);
       await p.getByLabel('Tìm khóa học',{exact:true}).fill('1000 TỪ CƠ BẢN');
@@ -52,7 +53,7 @@ test('course catalog, native dropdown keyboard, input/button spacing and mobile 
 test('real browser previews five words, marks known, retries a mistake and saves to notebook',async()=>{
   const s=await pageFor(),p=s.page;
   try{
-    await p.getByRole('button',{name:'Khóa từ vựng',exact:true}).click();await p.getByRole('button',{name:'Mở khóa',exact:true}).first().click();
+    await openPage(p,'Khóa từ vựng');await p.getByRole('button',{name:'Mở khóa',exact:true}).first().click();
     await p.getByRole('button',{name:'Xem bài',exact:true}).first().click();await p.getByRole('button',{name:/Học nhóm 5 từ/}).click();
     await p.getByRole('button',{name:'Mình đã thuộc từ này',exact:true}).click();
     for(let i=0;i<4;i++){await p.getByRole('button',{name:'Lật thẻ',exact:true}).click();await p.getByRole('button',{name:'Thẻ tiếp',exact:true}).click();}

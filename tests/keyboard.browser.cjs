@@ -1,5 +1,6 @@
 // Chromium + real Rust API: central keyboard manager, typing guard, exam restriction and the per-user off switch.
 const {test,before,after} = require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const {startServer,client} = require('./real-server.cjs');
@@ -35,19 +36,19 @@ test('? opens a labelled dialog and Esc closes it', async () => {
 test('g then a letter navigates; / focuses the page search', async () => {
   const {context,page} = await open();
   try {
-    await page.keyboard.press('g'); await page.keyboard.press('t');
+    await page.keyboard.press('g'); await page.keyboard.press('e');
     await page.waitForFunction(() => location.hash === '#/tests');
     await page.keyboard.press('g'); await page.keyboard.press('v');
     await page.waitForFunction(() => location.hash === '#/vocab');
-    await page.keyboard.press('g'); await page.keyboard.press('y');
-    await page.waitForFunction(() => location.hash === '#/youtube');
-    await page.keyboard.press('g'); await page.keyboard.press('p');
+    await page.keyboard.press('g'); await page.keyboard.press('l');
     await page.waitForFunction(() => location.hash === '#/practice');
-    await page.keyboard.press('g'); await page.keyboard.press('d');
+    await page.keyboard.press('g'); await page.keyboard.press('p');
+    await page.waitForFunction(() => location.hash === '#/reports');
+    await page.keyboard.press('g'); await page.keyboard.press('h');
     await page.waitForFunction(() => location.hash === '#/dashboard');
-    await page.keyboard.press('g'); await page.keyboard.press('t');
+    await page.keyboard.press('g'); await page.keyboard.press('t'); await page.waitForFunction(() => location.hash === '#/courses');
     await page.keyboard.press('g'); await page.keyboard.press('x');
-    await page.getByRole('button',{name:'Chủ đề & lĩnh vực'}).click();
+    await openPage(page,'Chủ đề & lĩnh vực');
     await page.locator('main input[type=search]').waitFor();
     await page.keyboard.press('/');
     assert.equal(await page.evaluate(() => document.activeElement?.type),'search');
@@ -154,18 +155,18 @@ test('exam mode keeps only answer and navigation keys', async () => {
 test('shortcuts can be turned off per user and the choice is remembered', async () => {
   const {context,page} = await open();
   try {
-    await page.getByText('Trải nghiệm học').click();
+    await openPage(page,'profile'); await page.locator('.experience-settings').waitFor();
     await page.getByLabel('Bật phím tắt bàn phím').uncheck();
-    await page.keyboard.press('g'); await page.keyboard.press('t');
+    await page.keyboard.press('g'); await page.keyboard.press('e');
     await page.waitForTimeout(200);
-    assert.equal(await hash(page),'#/dashboard');
+    assert.equal(await hash(page),'#/profile');
     await page.reload(); await page.locator('main h1').waitFor();
     await page.keyboard.press('Shift+?');
     assert.equal(await page.getByRole('dialog').count(),0);
-    await page.getByText('Trải nghiệm học').click();
+    await openPage(page,'profile'); await page.locator('.experience-settings').waitFor();
     assert.equal(await page.getByLabel('Bật phím tắt bàn phím').isChecked(),false);
     await page.getByLabel('Bật phím tắt bàn phím').check();
-    await page.keyboard.press('g'); await page.keyboard.press('t');
+    await page.keyboard.press('g'); await page.keyboard.press('e');
     await page.waitForFunction(() => location.hash === '#/tests');
   } finally { await context.close(); }
 });

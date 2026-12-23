@@ -1,6 +1,7 @@
 // Real Rust/SQLite + Chromium. Web Audio, mic and speech are deterministic fakes:
 // this suite verifies coordination/UI, not physical audibility or microphone input.
 const {test,before,after}=require('node:test');
+const {openPage,logout} = require('./nav-helper.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const {startServer,client}=require('./real-server.cjs');
@@ -38,10 +39,11 @@ async function pageFor(api=a,width=1280,reducedMotion='no-preference') {
     };
   },Array.from(wav));
   const page=await context.newPage(),errors=[];page.setDefaultTimeout(8000);page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(server.base);await page.locator('#experience > details').waitFor();
+  await page.goto(server.base);await page.locator('#experience').waitFor({state:'attached'});
   return {page,context,async close(){await context.close();assert.deepEqual(errors,[]);}};
 }
-async function settings(p){const panel=p.locator('.experience-settings');if(!await panel.evaluate(n=>n.open))await panel.locator('summary').click();}
+// Settings live on the goals & settings page; the test helper opens it unless it is already showing.
+async function settings(p){if(!await p.locator('.experience-settings').count())await openPage(p,'profile');await p.locator('.experience-settings').waitFor();}
 async function screenshot(p,name){if(process.env.EXAM_ENGLISH_SCREENSHOT_DIR){fs.mkdirSync(process.env.EXAM_ENGLISH_SCREENSHOT_DIR,{recursive:true});await p.screenshot({path:path.join(process.env.EXAM_ENGLISH_SCREENSHOT_DIR,name+'.png'),fullPage:true});}}
 
 test('companion appears on onboarding/mobile, is silent by default and respects system reduced motion',async()=>{
@@ -50,7 +52,7 @@ test('companion appears on onboarding/mobile, is silent by default and respects 
     await p.getByRole('heading',{name:'Đặt mục tiêu của bạn',exact:true}).waitFor();
     await p.getByRole('complementary',{name:'Nhân vật đồng hành Pip'}).waitFor();
     assert.equal(await p.locator('.companion svg').count(),1);assert.equal(await p.locator('.companion').getAttribute('data-state'),'hello');
-    await settings(p);assert.equal(await p.getByLabel('Âm thanh nền',{exact:true}).isChecked(),false);assert.equal(await p.getByLabel('Hiệu ứng âm thanh',{exact:true}).isChecked(),false);
+    await settings(p);assert.equal(await p.getByLabel('Nhạc nhẹ',{exact:true}).isChecked(),false);assert.equal(await p.getByLabel('Hiệu ứng âm thanh',{exact:true}).isChecked(),false);
     assert.equal(await p.getByLabel('Giảm chuyển động',{exact:true}).isChecked(),true);assert.equal(await p.getByLabel('Giảm chuyển động',{exact:true}).isDisabled(),true);
     assert.equal(await p.locator('.companion-wing').evaluate(n=>getComputedStyle(n).animationName),'none');
     assert.equal(await p.evaluate(()=>window.__contexts.length),0);
@@ -63,17 +65,17 @@ test('sound, volume, mascot and motion choices persist per account without autop
   const s=await pageFor(),p=s.page;
   try {
     const me=await a.request('/me');await settings(p);
-    await p.getByLabel('Âm thanh nền',{exact:true}).check();await p.waitForFunction(()=>experience.state().musicPlaying);
+    await p.getByLabel('Nhạc nhẹ',{exact:true}).check();await p.waitForFunction(()=>experience.state().musicPlaying);
     await p.getByLabel('Hiệu ứng âm thanh',{exact:true}).check();await p.getByLabel('Giảm chuyển động',{exact:true}).check();
-    const volume=p.getByLabel('Âm lượng nền',{exact:true});await volume.focus();await volume.press('Home');await volume.press('ArrowRight');
+    const volume=p.getByLabel('Âm lượng nhạc nhẹ',{exact:true});await volume.focus();await volume.press('Home');await volume.press('ArrowRight');
     await p.getByLabel('Hiện nhân vật đồng hành',{exact:true}).uncheck();assert.equal(await p.locator('.companion').isVisible(),false);
     assert.equal(await p.evaluate(()=>experience.state().preferences.musicVolume),.01);
     await p.reload();await p.locator('.experience-settings').waitFor();assert.equal(await p.evaluate(()=>window.__contexts.length),0);
     assert.equal(await p.evaluate(()=>experience.state().musicPlaying),false);await settings(p);
-    assert.equal(await p.getByLabel('Âm thanh nền',{exact:true}).isChecked(),true);assert.equal(await volume.inputValue(),'1');
+    assert.equal(await p.getByLabel('Nhạc nhẹ',{exact:true}).isChecked(),true);assert.equal(await volume.inputValue(),'1');
     assert.equal(await p.locator('.companion').isVisible(),false);assert.equal(await p.evaluate(()=>document.documentElement.dataset.experienceMotion),'reduced');
-    await s.context.addCookies([{name:'ee_session',value:b.cookie.split('=')[1],url:server.base}]);await p.reload();await p.getByRole('heading',{name:'Chào Other Learner!'}).waitFor();await settings(p);
-    assert.equal(await p.getByLabel('Âm thanh nền',{exact:true}).isChecked(),false);assert.equal(await p.locator('.companion').isVisible(),true);
+    await s.context.addCookies([{name:'ee_session',value:b.cookie.split('=')[1],url:server.base}]);await p.goto(server.base+'/#/dashboard');await p.reload();await p.getByRole('heading',{name:'Chào Other Learner!'}).waitFor();assert.equal(await p.locator('.companion').isVisible(),true);await settings(p);
+    assert.equal(await p.getByLabel('Nhạc nhẹ',{exact:true}).isChecked(),false);assert.equal(await p.locator('.companion').isVisible(),true);
     assert.equal(await p.evaluate(id=>JSON.parse(localStorage.getItem(`english-path.experience.${id}`)).music,me.id),true);
     await screenshot(p,'experience-desktop-settings');
   }finally{await s.close();}
@@ -82,18 +84,18 @@ test('sound, volume, mascot and motion choices persist per account without autop
 test('music yields to real app speech, recorder, playback, hidden tab and navigation',async()=>{
   const s=await pageFor(),p=s.page;
   try {
-    await settings(p);await p.getByLabel('Âm thanh nền',{exact:true}).check();await p.waitForFunction(()=>experience.state().musicPlaying);
-    await p.getByRole('button',{name:'Từ vựng',exact:true}).click();await p.getByRole('button',{name:'Nghe phát âm',exact:true}).first().click();
+    await settings(p);await p.getByLabel('Nhạc nhẹ',{exact:true}).check();await p.waitForFunction(()=>experience.state().musicPlaying);
+    await openPage(p,'Từ vựng');await p.getByRole('button',{name:'Nghe phát âm',exact:true}).first().click();
     assert.ok(await p.evaluate(()=>experience.state().blocked.includes('speech')));assert.equal(await p.evaluate(()=>experience.state().musicPlaying),false);
     await p.evaluate(()=>window.__pendingSpeech.at(-1).onend());await p.waitForFunction(()=>experience.state().musicPlaying);
-    await p.getByRole('button',{name:'Luyện Nói',exact:true}).click();await p.getByRole('button',{name:'Mở đề',exact:true}).first().click();await p.getByRole('button',{name:'● Ghi âm',exact:true}).click();
+    await openPage(p,'Luyện Nói');await p.getByRole('button',{name:'Mở đề',exact:true}).first().click();await p.getByRole('button',{name:'● Ghi âm',exact:true}).click();
     await p.waitForFunction(()=>experience.state().blocked.includes('recording'));assert.equal(await p.evaluate(()=>experience.state().musicNodes),0);
     await p.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));});
     await p.getByRole('button',{name:'Dừng ghi',exact:true}).click();assert.equal(await p.evaluate(()=>experience.state().musicPlaying),false);
     await p.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'));});await p.waitForFunction(()=>experience.state().musicPlaying);
     await p.locator('audio').evaluate(async n=>{n.loop=true;await n.play();});await p.waitForFunction(()=>experience.state().blocked.includes('playback'));assert.equal(await p.evaluate(()=>experience.state().musicPlaying),false);
     await p.locator('audio').evaluate(n=>n.pause());await p.waitForFunction(()=>experience.state().musicPlaying);
-    await p.getByRole('button',{name:'Tổng quan',exact:true}).click();await p.getByRole('heading',{name:'Chào Pip Learner!'}).waitFor();assert.ok(await p.evaluate(()=>window.__stoppedTracks>0));
+    await openPage(p,'Tổng quan');await p.getByRole('heading',{name:'Chào Pip Learner!'}).waitFor();assert.ok(await p.evaluate(()=>window.__stoppedTracks>0));
     assert.deepEqual(await p.evaluate(()=>experience.state().blocked),[]);
   }finally{await s.close();}
 });
@@ -102,14 +104,14 @@ test('exam pages suppress companion and all optional sound, then restore only th
   const isolated=client(server.base);await isolated.request('/auth/login','POST',{username:'experience_a',password:'test-password-123'});
   const s=await pageFor(isolated),p=s.page;
   try {
-    await settings(p);await p.getByLabel('Âm thanh nền',{exact:true}).check();await p.getByLabel('Hiệu ứng âm thanh',{exact:true}).check();
-    await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();await p.waitForFunction(()=>experience.state().blocked.includes('exam'));
+    await settings(p);await p.getByLabel('Nhạc nhẹ',{exact:true}).check();await p.getByLabel('Hiệu ứng âm thanh',{exact:true}).check();
+    await openPage(p,'Thi thử & chẩn đoán');await p.waitForFunction(()=>experience.state().blocked.includes('exam'));
     assert.equal(await p.locator('.companion').isVisible(),false);assert.equal(await p.evaluate(()=>experience.state().musicNodes),0);
     await p.evaluate(()=>experience.feedback('goal','Must remain hidden','exam-feedback'));
-    assert.equal(await p.evaluate(()=>experience.state().effectNodes),0);await settings(p);assert.equal(await p.getByRole('button',{name:'Thử hiệu ứng',exact:true}).isDisabled(),true);
-    await p.getByLabel('Âm thanh nền',{exact:true}).uncheck();await p.getByRole('button',{name:'Tổng quan',exact:true}).click();await p.getByRole('heading',{name:'Chào Pip Learner!'}).waitFor();
+    assert.equal(await p.evaluate(()=>experience.state().effectNodes),0);await settings(p);
+    await p.getByLabel('Tắt',{exact:true}).check();await openPage(p,'Tổng quan');await p.getByRole('heading',{name:'Chào Pip Learner!'}).waitFor();
     assert.equal(await p.evaluate(()=>experience.state().musicPlaying),false);assert.equal(await p.locator('.companion').isVisible(),true);
-    await p.getByRole('button',{name:'Đăng xuất',exact:true}).click();await p.getByRole('button',{name:'Đăng nhập',exact:true}).waitFor();assert.ok(await p.evaluate(()=>window.__contexts.every(c=>c.state==='closed')));
+    await logout(p);await p.getByRole('button',{name:'Đăng nhập',exact:true}).waitFor();assert.ok(await p.evaluate(()=>window.__contexts.every(c=>c.state==='closed')));
   }finally{await s.close();}
 });
 
@@ -117,7 +119,7 @@ test('quiz feedback changes companion states and completes a learning batch with
   const s=await pageFor(),p=s.page;
   try {
     await settings(p);await p.getByLabel('Hiệu ứng âm thanh',{exact:true}).check();
-    await p.getByRole('button',{name:'Khóa từ vựng',exact:true}).click();await p.getByRole('button',{name:'Mở khóa',exact:true}).first().click();await p.getByRole('button',{name:'Xem bài',exact:true}).first().click();await p.getByRole('button',{name:/Học nhóm 5 từ/}).click();
+    await openPage(p,'Khóa từ vựng');await p.getByRole('button',{name:'Mở khóa',exact:true}).first().click();await p.getByRole('button',{name:'Xem bài',exact:true}).first().click();await p.getByRole('button',{name:/Học nhóm 5 từ/}).click();
     for(let i=0;i<5;i++){await p.getByRole('button',{name:'Lật thẻ',exact:true}).click();await p.getByRole('button',{name:'Thẻ tiếp',exact:true}).click();}
     await p.getByRole('button',{name:'Bắt đầu kiểm tra',exact:true}).click();let first=true,lastKey;
     for(let turn=0;turn<6;turn++){
@@ -164,8 +166,8 @@ test('procedural audio renders real samples offline and recording priority rende
 test('a denied microphone request releases music and offers the transcript fallback',async()=>{
   const s=await pageFor(),p=s.page;
   try {
-    await settings(p);await p.getByLabel('Âm thanh nền',{exact:true}).check();await p.waitForFunction(()=>experience.state().musicPlaying);
-    await p.getByRole('button',{name:'Luyện Nói',exact:true}).click();await p.getByRole('button',{name:'Mở đề',exact:true}).first().click();
+    await settings(p);await p.getByLabel('Nhạc nhẹ',{exact:true}).check();await p.waitForFunction(()=>experience.state().musicPlaying);
+    await openPage(p,'Luyện Nói');await p.getByRole('button',{name:'Mở đề',exact:true}).first().click();
     await p.evaluate(()=>{navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException('Denied by test','NotAllowedError');};});
     await p.getByRole('button',{name:'● Ghi âm',exact:true}).click();
     await p.getByText('Chưa được phép dùng micro. Bạn có thể cấp quyền cho trang hoặc tự nhập transcript.',{exact:true}).waitFor();
@@ -222,30 +224,32 @@ test('correct streaks build a combo toast, wrong answers reset it and the mascot
   }finally{await s.close();}
 });
 
-test('skill guides appear on matching pages, never on the dashboard, and do not overflow mobile',async()=>{
+test('skill guides sit in the mascot panel: attached on matching pages, visible on result screens, never on the dashboard, no mobile overflow',async()=>{
   const s=await pageFor(a,375),p=s.page;
   try {
     assert.equal(await p.locator('.companion-guide').count(),0);
-    await p.getByRole('button',{name:'YouTube',exact:true}).click();await p.locator('.companion-guide').waitFor();
+    // The mascot (and its guide) stays hidden on practice pages and only shows up on result screens.
+    await openPage(p,'YouTube');await p.locator('.companion-guide').waitFor({state:'attached'});assert.equal(await p.locator('.companion').isVisible(),false);
+    await p.evaluate(()=>experience.feedback('complete','Xong','practice:g1'));await p.locator('.companion-guide').waitFor();
     assert.match(await p.locator('.companion-guide').textContent(),/Thỏ Tai/);assert.equal(await p.locator('.companion-guide svg').getAttribute('aria-hidden'),'true');
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await screenshot(p,'experience-mobile-youtube');
-    await p.getByRole('button',{name:'Luyện Nói',exact:true}).click();await p.locator('.companion-guide').waitFor();assert.match(await p.locator('.companion-guide').textContent(),/Cáo Nói/);
-    await p.getByRole('button',{name:'Luyện Viết',exact:true}).click();await p.locator('.companion-guide').waitFor();assert.match(await p.locator('.companion-guide').textContent(),/Rùa Chữ/);
-    await p.getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click();await p.waitForFunction(()=>experience.state().blocked.includes('exam'));assert.equal(await p.locator('.companion-guide').isVisible().catch(()=>false),false);
+    await openPage(p,'Luyện Nói');await p.locator('.companion-guide').waitFor({state:'attached'});assert.match(await p.locator('.companion-guide').textContent(),/Cáo Nói/);
+    await openPage(p,'Luyện Viết');await p.locator('.companion-guide').waitFor({state:'attached'});assert.match(await p.locator('.companion-guide').textContent(),/Rùa Chữ/);
+    await openPage(p,'Thi thử & chẩn đoán');await p.waitForFunction(()=>experience.state().blocked.includes('exam'));assert.equal(await p.locator('.companion-guide').isVisible().catch(()=>false),false);
   }finally{await s.close();}
 });
 
 test('brown noise preferences persist per account and the signal renders low-frequency heavy but stays silent under holds',async()=>{
   const s=await pageFor(),p=s.page;
   try {
-    await settings(p);await p.getByLabel('Âm nền tập trung (brown noise)',{exact:true}).check();await p.waitForFunction(()=>experience.state().focusPlaying);
+    await settings(p);await p.getByLabel('Brown noise',{exact:true}).check();await p.waitForFunction(()=>experience.state().focusPlaying);
     await p.getByLabel('Rung nhẹ trên thiết bị',{exact:true}).check();
     const volume=p.getByLabel('Âm lượng brown noise',{exact:true});await volume.focus();await volume.press('Home');await volume.press('ArrowRight');
     assert.equal(await p.evaluate(()=>experience.state().preferences.focusVolume),.01);
     await p.reload();await p.locator('.experience-settings').waitFor();assert.equal(await p.evaluate(()=>window.__contexts.length),0,'no autoplay after reload');
-    await settings(p);assert.equal(await p.getByLabel('Âm nền tập trung (brown noise)',{exact:true}).isChecked(),true);assert.equal(await p.getByLabel('Rung nhẹ trên thiết bị',{exact:true}).isChecked(),true);
+    await settings(p);assert.equal(await p.getByLabel('Brown noise',{exact:true}).isChecked(),true);assert.equal(await p.getByLabel('Rung nhẹ trên thiết bị',{exact:true}).isChecked(),true);
     await s.context.addCookies([{name:'ee_session',value:b.cookie.split('=')[1],url:server.base}]);await p.reload();await p.locator('.experience-settings').waitFor();await settings(p);
-    assert.equal(await p.getByLabel('Âm nền tập trung (brown noise)',{exact:true}).isChecked(),false);
+    assert.equal(await p.getByLabel('Brown noise',{exact:true}).isChecked(),false);
     const r=await p.evaluate(async()=>{
       async function render(prefs,block){
         const offline=new OfflineAudioContext(1,88200,44100);

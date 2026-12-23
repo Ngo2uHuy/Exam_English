@@ -1,6 +1,7 @@
 // Chromium + real Rust backend: JLPT mock UI (J3C): picker by level, block windows that lock other blocks, listening played once,
 // result page with /180 bar, per-section floor and reference table, readable 409 for N3+.
 const {test,before,after} = require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const {startServer,client} = require('./real-server.cjs');
@@ -34,7 +35,7 @@ async function open(user,width = 1000) {
   await page.goto(server.base); await page.waitForFunction(() => document.body.dataset.lang === 'ja');
   return {page,async close() { await context.close(); assert.deepEqual(errors,[]); }};
 }
-const goTests = async page => { await page.locator('.sidebar nav').getByRole('button',{name:'Thi thử & chẩn đoán',exact:true}).click(); await page.getByLabel('Kỹ năng').waitFor(); };
+const goTests = async page => { await openPage(page,'Thi thử & chẩn đoán'); await page.getByLabel('Kỹ năng').waitFor(); };
 const attemptId = async page => Number((await page.evaluate(() => location.hash)).split('/').pop());
 const visibleBlocks = page => page.evaluate(() => [...new Set([...document.querySelectorAll('.test-item')].filter(n => !n.hidden).map(n => n.dataset.block))]);
 

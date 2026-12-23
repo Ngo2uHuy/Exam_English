@@ -1,6 +1,7 @@
 // Chromium + real Rust backend: HSK Listening/Reading practice (2C): level/type filters, shared A–F bank, tap builders, pinyin toggle,
 // zh feedback, dictation diff, tap-to-lookup in reading and extensive reading, 360px layout.
 const {test,before,after} = require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const {startServer,client} = require('./real-server.cjs');
@@ -21,7 +22,7 @@ async function open(width = 1280) {
   return {page,async close() { await context.close(); assert.deepEqual(errors,[]); }};
 }
 const noScroll = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
-const nav = (page,name) => page.locator('.sidebar nav').getByRole('button',{name,exact:true}).click();
+const nav = (page,name) => openPage(page,name);
 const start = (page,body) => page.evaluate(async b => { renderAttempt(await api('/practice','POST',{exam:'hsk',mode:'drill',...b})); },body);
 
 test('practice list: level and question-type filters, A–F items share one bank, letters by key, pinyin toggle, 360px', async () => {

@@ -1,10 +1,11 @@
 const {test,before,after}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {openPage} = require('./nav-helper.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),{startServer,client}=require('./real-server.cjs'),data=require('../content/grammar/games.json');
 let server,browser,api;
 before(async()=>{server=await startServer();api=client(server.base);await api.request('/auth/register','POST',{username:'grammar_browser',password:'test-password-123',display_name:'Game Learner'},201);await api.request('/profile','PUT',{exam:'toeic',target:750,daily_minutes:45});browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});});
 after(async()=>{await browser?.close();await server?.stop();});
 async function session(width=1280){const context=await browser.newContext({viewport:{width,height:900}});await context.addCookies([{name:'ee_session',value:api.cookie.split('=')[1],url:server.base}]);const page=await context.newPage(),errors=[];page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));await page.goto(server.base);await page.getByRole('heading',{name:'Chào Game Learner!',exact:true}).waitFor();return{page,async close(){await context.close();assert.deepEqual(errors,[]);}};}
-async function hub(p){await p.getByRole('button',{name:'Game ngữ pháp',exact:true}).click();await p.getByLabel('Chủ điểm ngữ pháp',{exact:true}).waitFor();}
+async function hub(p){await openPage(p,'Game ngữ pháp');await p.getByLabel('Chủ điểm ngữ pháp',{exact:true}).waitFor();}
 async function start(p,topic,name){await hub(p);await p.getByLabel('Chủ điểm ngữ pháp',{exact:true}).selectOption(topic);await p.locator('.grammar-modes > section').filter({has:p.getByRole('heading',{name,exact:true})}).getByRole('button',{name:'Bắt đầu chơi',exact:true}).click();await p.getByRole('button',{name:'Kiểm tra câu',exact:true}).waitFor();}
 function current(){const r=server.db.prepare('SELECT id,state_json FROM grammar_sessions ORDER BY id DESC LIMIT 1').get();return{id:r.id,...JSON.parse(r.state_json)};}
 async function shot(p,name){if(process.env.EXAM_ENGLISH_SCREENSHOT_DIR){fs.mkdirSync(process.env.EXAM_ENGLISH_SCREENSHOT_DIR,{recursive:true});await p.screenshot({path:path.join(process.env.EXAM_ENGLISH_SCREENSHOT_DIR,name+'.png'),fullPage:true});}}

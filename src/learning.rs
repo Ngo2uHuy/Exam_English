@@ -404,7 +404,9 @@ async fn reflect(
     Ok(Json(json!({"ok":true})))
 }
 
-fn make_plan(s: &AppState, u: i64) -> Result<Value, ApiError> {
+// Legacy daily plan, kept for old clients/data. Only /api/plan generates tasks;
+// the dashboard (generate=false) just reads rows that already exist.
+fn make_plan(s: &AppState, u: i64, generate: bool) -> Result<Value, ApiError> {
     let mut c = s.db.conn();
     let tx = c.transaction()?;
     type PlanProfile = (
@@ -496,7 +498,7 @@ fn make_plan(s: &AppState, u: i64) -> Result<Value, ApiError> {
         (skill, title, minutes * 3 / 5),
         ("followup", follow, minutes - minutes / 5 - minutes * 3 / 5),
     ];
-    for (kind, title, m) in allocations {
+    for (kind, title, m) in allocations.into_iter().filter(|_| generate) {
         let title = format!("{} · {}", exam.to_uppercase(), title);
         tx.execute("INSERT INTO plan_tasks(user_id,day,kind,title,payload_json,minutes) VALUES(?1,?2,?3,?4,?5,?6) ON CONFLICT(user_id,day,kind,title) DO UPDATE SET minutes=CASE WHEN plan_tasks.done=0 THEN excluded.minutes ELSE plan_tasks.minutes END,payload_json=excluded.payload_json",params![u,day.to_string(),kind,title,json!({"exam":exam,"skill":skill,"mode":if phase=="Luyện đề" && matches!(skill,"listening"|"reading") {"mock"} else if phase=="Nền tảng" {"foundation"} else {"adaptive"}}).to_string(),m])?;
     }
@@ -523,7 +525,7 @@ async fn plan(
             "Kế hoạch ngày cũ chỉ dành cho TOEIC/IELTS; JLPT dùng Lộ trình",
         ));
     }
-    Ok(Json(make_plan(&s, u)?))
+    Ok(Json(make_plan(&s, u, true)?))
 }
 async fn plan_done(
     State(s): State<AppState>,
@@ -543,7 +545,7 @@ async fn dashboard(
     State(s): State<AppState>,
     CurrentUser(u): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
-    let plan = make_plan(&s, u)?;
+    let plan = make_plan(&s, u, false)?;
     let c = s.db.conn();
     let profile=c.query_row("SELECT exam,target,est_listening,est_reading,est_writing,est_speaking,diagnostic_done,daily_minutes FROM profiles WHERE user_id=?1",[u],|r|Ok(json!({"exam":r.get::<_,String>(0)?,"target":r.get::<_,f64>(1)?,"listening":r.get::<_,Option<f64>>(2)?,"reading":r.get::<_,Option<f64>>(3)?,"writing":r.get::<_,Option<f64>>(4)?,"speaking":r.get::<_,Option<f64>>(5)?,"diagnostic_done":r.get::<_,bool>(6)?,"daily_minutes":r.get::<_,i64>(7)?}))).optional()?;
     let mut st =
@@ -653,8 +655,19 @@ async fn dashboard(
         due += i64::from(due_at <= now && !leeches.contains(&word));
     }
     let courses = json!({"learned":learned,"due":due});
+    // SM-2 flashcards are English-only; zh/ja use FSRS course cards.
+    let sm2 = if lang == "en" { srs as i64 } else { 0 };
+    let due_all = json!({"fsrs":due,"sm2":sm2,"total":due + sm2});
+    let has_roadmap = match current_exam {
+        Some(e) => c.query_row(
+            "SELECT EXISTS(SELECT 1 FROM roadmaps WHERE user_id=?1 AND exam=?2)",
+            params![u, e.as_str()],
+            |r| r.get::<_, bool>(0),
+        )?,
+        None => false,
+    };
     Ok(Json(
-        json!({"profile":profile,"overall_estimate":overall,"estimate_scales":{"listening":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","reading":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","writing":"0–9 text proxy; không phải TOEIC0–200 hoặc band giám khảo","speaking":"0–9 text proxy; thiếu đo phát âm, không phải band Speaking đầy đủ"},"overall_note_vi":"IELTS overall tham khảo kết hợp L/R và hai text proxy W/S; chưa đo phát âm, không thay thế chấm thi.","estimated":true,"streak":streak,"activity":activity,"weak_tags":weak,"srs_due":srs,"errors_due":errors,"plan":plan,"reflections":reflections,"error_profile":error_profile,"dictation_errors":dictation_errors,"study":study,"courses":courses}),
+        json!({"profile":profile,"overall_estimate":overall,"estimate_scales":{"listening":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","reading":"TOEIC5–495 hoặc IELTS0–9 theo kỳ thi","writing":"0–9 text proxy; không phải TOEIC0–200 hoặc band giám khảo","speaking":"0–9 text proxy; thiếu đo phát âm, không phải band Speaking đầy đủ"},"overall_note_vi":"IELTS overall tham khảo kết hợp L/R và hai text proxy W/S; chưa đo phát âm, không thay thế chấm thi.","estimated":true,"streak":streak,"activity":activity,"weak_tags":weak,"srs_due":srs,"errors_due":errors,"plan":plan,"reflections":reflections,"error_profile":error_profile,"dictation_errors":dictation_errors,"study":study,"courses":courses,"due":due_all,"has_roadmap":has_roadmap}),
     ))
 }
 #[derive(Deserialize)]

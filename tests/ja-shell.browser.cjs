@@ -1,6 +1,7 @@
 // Chromium + in-process API mock: 3-language switcher, JLPT goal form, Japanese-only shell behaviour, ja.js helpers.
 // The mock follows the J0 API contract (JAPANESE_PLAN.md 1.4) so the shell is verified without the Rust backend.
 const {test,before,after} = require('node:test');
+const {openPage,tabRoutes,menuLabels} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -44,6 +45,7 @@ async function open(state,{width = 1280,height = 900} = {}) {
     if (api === '/timer/heartbeat') return json({seconds:0});
     if (api === '/progress') return json({attempts:0,total:0,correct:0,history:[]});
     if (api === '/dashboard') return json({plan:{roadmap:null,phase:'Khởi động',tasks:[]},streak:0,srs_due:0,errors_due:0,weak_tags:[],activity:[],profile:{},courses:null});
+    if (api === '/study') return json({items:[]});
     return json({});
   });
   const page = await context.newPage(); page.setDefaultTimeout(8000);
@@ -63,17 +65,21 @@ test('switcher lists en/zh/ja, switching to Japanese posts jlpt, hides English-o
     assert.equal(await page.getByRole('button',{name:'+ Thêm ngôn ngữ'}).count(),0,'all three languages have profiles');
     await switchTo(page,'ja');
     assert.deepEqual(state.calls.filter(c => c.api === '/profile/active').map(c => c.body),[{exam:'jlpt'}]);
-    for (const name of ['YouTube','Chủ đề & lĩnh vực','Tin tức & sách','Tài liệu web','Bài học','Luyện Viết','Luyện Nói','Luyện thanh điệu']) assert.equal(await nav(page).getByRole('button',{name,exact:true}).count(),0,name);
-    assert.ok(await nav(page).getByRole('button',{name:'Luyện tập',exact:true}).isVisible());
-    assert.match(await page.locator('.nav-note').innerText(),/chỉ có tiếng Anh/);
+    const jaPractice = await tabRoutes(page,'practice');
+    for (const route of ['youtube','reading','writing','speaking']) assert.ok(!jaPractice.includes(route),route);
+    assert.ok(jaPractice.includes('grammar'));
+    assert.ok(!(await tabRoutes(page,'words')).includes('tones'));
+    assert.deepEqual(await menuLabels(page),['Bài học & tài liệu','Mục tiêu & cài đặt','Đăng xuất']);
+    assert.equal(await page.locator('.primary-nav button').count(),5);
+    assert.equal(await page.locator('.nav-note').count(),0);
     assert.match(await page.locator('.badge').innerText(),/JLPT · Mục tiêu N4/);
     assert.equal(await page.locator('.lang-list [aria-pressed=true]').getAttribute('data-exam'),'jlpt');
     const after = state.calls.slice(state.calls.findIndex(c => c.api === '/profile/active'));
-    for (const route of ['/progress','/dashboard']) assert.ok(after.some(c => c.api === route && c.search.includes('exam=jlpt')),`${route} sent ?exam=jlpt`);
+    for (const route of ['/dashboard']) assert.ok(after.some(c => c.api === route && c.search.includes('exam=jlpt')),`${route} sent ?exam=jlpt`);
     await page.evaluate(() => { location.hash = '#/youtube'; }); await page.reload(); await page.locator('main h1').waitFor();
     assert.equal(await page.evaluate(() => location.hash),'#/dashboard');
-    await switchTo(page,'zh'); assert.equal(await nav(page).getByRole('button',{name:'Luyện thanh điệu',exact:true}).count(),1,'zh keeps its tone page');
-    await switchTo(page,'en'); assert.ok(await nav(page).getByRole('button',{name:'YouTube',exact:true}).isVisible());
+    await switchTo(page,'zh'); assert.ok((await tabRoutes(page,'words')).includes('tones'),'zh keeps its tone page');
+    await switchTo(page,'en'); await tabRoutes(page,'practice'); await openPage(page,'youtube'); await page.getByRole('heading',{name:'Học qua YouTube'}).waitFor();
   } finally { await context.close(); }
 });
 
@@ -100,7 +106,7 @@ test('add-language at 360px preselects the first missing language, JLPT form lis
     assert.deepEqual({exam:put.body.exam,target:put.body.target,daily_minutes:put.body.daily_minutes},{exam:'jlpt',target:3,daily_minutes:30});
     assert.match(await page.locator('.lang-current').innerText(),/日 · JLPT N3/);
     assert.equal(await scrollsSideways(page),false);
-    await page.getByRole('button',{name:'Mục tiêu của tôi',exact:true}).click();
+    await openPage(page,'Mục tiêu của tôi');
     await page.locator('.profile-form select[name=exam]').selectOption('toeic');
     assert.equal(await page.locator('.profile-form input[name=target]').inputValue(),'750');
     await page.locator('.profile-form select[name=exam]').selectOption('jlpt');

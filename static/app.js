@@ -10,7 +10,44 @@ let speechConfig = null, speechController = null, speechAudio = null, speechCanc
 let fieldId = 0;
 let experience = null, experienceUserId = null, speechRelease = null;
 const platform = globalThis.EnglishPathPlatform;
-const navGroups = [['Học hôm nay',[['dashboard','Tổng quan'],['roadmap','Lộ trình'],['profile','Mục tiêu của tôi']]],['Luyện Nghe - Đọc',[['practice','Luyện tập'],['study','Đọc/nghe mở rộng'],['reading','Tin tức & sách'],['topics','Chủ đề & lĩnh vực']]],['Viết - Nói',[['writing','Luyện Viết'],['speaking','Luyện Nói']]],['Thi thử',[['tests','Thi thử & chẩn đoán'],['errors','Sổ lỗi sai']]],['Tiến độ',[['reports','Thống kê & báo cáo']]],['Từ vựng & Ngữ pháp',[['srs','Ôn flashcard'],['courses','Khóa từ vựng'],['vocab','Từ vựng'],['kanji','Kanji'],['kana','Kana'],['tones','Luyện thanh điệu'],['grammar','Game ngữ pháp']]],['YouTube',[['youtube','YouTube']]],['Tài liệu',[['lessons','Bài học'],['resources','Tài liệu web']]]];
+// Primary navigation (same five items for every language). Pages are routed through PAGES, not through the nav, so hiding a nav entry never breaks a deep link.
+const NAV = [['today','Hôm nay','◉'],['words','Từ vựng','Aa'],['practice','Luyện tập','✎'],['exam','Thi thử','▣'],['progress','Tiến độ','▤']];
+const NAV_HOME = {today:'dashboard',words:'courses',practice:'practice',exam:'tests',progress:'reports'};
+// Every routable page key -> the primary item highlighted for it ('menu' = secondary ≡ menu, no primary highlighted).
+const PAGES = {dashboard:'today',roadmap:'today',courses:'words',srs:'words',vocab:'words',kanji:'words',kana:'words',tones:'words',practice:'practice',writing:'practice',speaking:'practice',grammar:'practice',errors:'practice',study:'practice',reading:'practice',youtube:'practice',tests:'exam',reports:'progress',lessons:'menu',topics:'menu',resources:'menu',profile:'menu'};
+const MENU_ITEMS = [['Thư viện',[['lessons','Bài học & tài liệu'],['topics','Chủ đề',['en']]]],['Mục tiêu & cài đặt',[['profile','Mục tiêu & cài đặt']]]];
+// Tabs of a primary item for a language: {route (hash path), label, match(page,hash)}. 'progress' keeps the tabs reports.js renders itself.
+function navTabs(id,lang = langOf()) {
+  const t = (route,label,pages,match) => ({route,label,match:match || (pg => pages.includes(pg))});
+  const notebook = h => /^#\/courses\/notebook/.test(h);
+  const all = {
+    today:[t('dashboard','Hôm nay',['dashboard']),t('roadmap','Lộ trình',['roadmap'])],
+    words:[t('courses','Học & ôn',[],(pg,h) => ['courses','srs'].includes(pg) && !notebook(h)),
+      ...(lang === 'zh' ? [t('vocab','Từ HSK & Chữ Hán',['vocab']),t('tones','Thanh điệu',['tones'])] : lang === 'ja' ? [t('vocab','Từ JLPT',['vocab']),t('kanji','Kanji',['kanji']),t('kana','Kana',['kana'])] : [t('vocab','Sổ từ vựng',['vocab'])]),
+      t('courses/notebook','Sổ tay',[],(pg,h) => pg === 'courses' && notebook(h))],
+    practice:[t('practice','Nghe–Đọc',['practice']),...(lang === 'ja' ? [] : [t('writing','Viết',['writing']),t('speaking','Nói',['speaking'])]),...(lang === 'zh' ? [] : [t('grammar','Ngữ pháp',['grammar'])]),t('errors','Sổ lỗi sai',['errors']),t('study','Mở rộng',['study','reading','youtube'])]};
+  return all[id] || [];
+}
+// Mở rộng is one primary tab with sub-sections: graded extensive reading (all languages), plus news/books and YouTube for English.
+function extendTabs(active) {
+  const items = [['study','Bài đọc/nghe theo cấp'],...(langOf() === 'en' ? [['reading','Tin tức & sách'],['youtube','YouTube']] : [])];
+  if (items.length < 2) return null;
+  const bar = el('nav',undefined,'tabs ext-tabs'); bar.setAttribute('aria-label','Mở rộng');
+  for (const [route,label] of items) { const link = el('a',label,'tab'); link.href = `#/${route}`; link.dataset.ext = route; if (route === active) { link.setAttribute('aria-current','page'); link.classList.add('active'); } bar.append(link); }
+  return bar;
+}
+const activeTab = (id,tabs = navTabs(id)) => tabs.find(tab => tab.match(page,location.hash)) || null;
+// Tab strip of a primary item as links, so each tab is a deep-linkable #/route; `active` defaults to the tab matching the current page/hash.
+function tabsNode(id,active = activeTab(id)) {
+  const tabs = navTabs(id); if (tabs.length < 2) return null;
+  const bar = el('nav',undefined,'tabs nav-tabs'); bar.setAttribute('aria-label','Mục con');
+  for (const tab of tabs) {
+    const link = el('a',tab.label,'tab'); link.href = `#/${tab.route}`; link.dataset.route = tab.route;
+    if (tab.route === active?.route) { link.setAttribute('aria-current','page'); link.classList.add('active'); }
+    bar.append(link);
+  }
+  return bar;
+}
 const zh = globalThis.EnglishPathZh, ja = globalThis.EnglishPathJa;
 // Language is derived from the active exam profile (HSK -> zh). Pages below only exist for English content in v1.
 let profiles = null, profilePreselect = null;
@@ -21,7 +58,7 @@ const LANG_TAGS = {en:'en-US',zh:'zh-CN',ja:'ja-JP'};
 const voiceTag = () => LANG_TAGS[langOf()];
 // lang attribute for inputs that take CJK text; English keeps the browser default.
 const cjkTag = p => ({zh:'zh-CN',ja:'ja'})[langOf(p)];
-const enOnlyPages = new Set(['reading','topics','youtube','lessons','resources','grammar']);
+const enOnlyPages = new Set(['reading','topics','youtube','grammar']);
 const zhOnlyPages = new Set(['tones']);
 const jaOnlyPages = new Set(['kana','kanji']);
 // Japanese v1 has no Viết/Nói and no English-only pages.
@@ -115,7 +152,7 @@ const slug = id => encodeURIComponent(id);
 async function applyRoute() {
   if (!location.hash) history.replaceState(null,'','#/dashboard');
   const parts = location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent), [head = 'dashboard',id] = parts;
-  const pages = navGroups.flatMap(([,items]) => items.map(([key]) => key));
+  const pages = Object.keys(PAGES);
   try {
     if (id === undefined) return await navigate(pages.includes(head) ? head : 'dashboard');
     if (!profile) return await navigate('profile');
@@ -267,7 +304,7 @@ function renderAuth(register = false) {
 
 function shell(title, subtitle) {
   cleanupView();
-  root.innerHTML = `<header class="topbar"><div class="brand">english<span>path.</span></div><div class="topbar-end"><div class="study-timer" role="group" aria-label="Thời gian học"><span class="study-dot" aria-hidden="true"></span><span class="study-session"></span><span class="study-today"></span></div><span class="badge"></span><p id="user-name" class="user-name"></p></div></header><div class="layout"><aside class="sidebar" id="sidebar"><nav aria-label="Điều hướng chính"></nav></aside><main><p class="eyebrow">Không gian học tập</p><h1></h1><p class="lead" id="subtitle"></p><p id="speech-status" class="card muted" role="status" aria-live="polite" hidden></p><div id="view"></div></main></div>`;
+  root.innerHTML = `<header class="topbar"><div class="brand">english<span>path.</span></div><div class="topbar-end"><div class="study-timer" role="group" aria-label="Thời gian học"><span class="study-dot" aria-hidden="true"></span><span class="study-session"></span><span class="study-today"></span></div><span class="badge"></span><p id="user-name" class="user-name"></p></div></header><div class="layout"><aside class="sidebar" id="sidebar"><nav class="primary-nav" aria-label="Điều hướng chính"></nav><div class="more-menu" id="more-menu" role="group" aria-label="Menu phụ"></div></aside><main><p class="eyebrow">Không gian học tập</p><h1></h1><p class="lead" id="subtitle"></p><p id="speech-status" class="card muted" role="status" aria-live="polite" hidden></p><div id="view"></div></main></div>`;
   root.querySelector('#user-name').textContent = user.display_name;
   root.querySelector('main h1').textContent = title;
   root.querySelector('#subtitle').textContent = subtitle;
@@ -277,20 +314,25 @@ function shell(title, subtitle) {
   if (isZh()) zhApplyPrefs();
   if (isJa()) jaApplyPrefs();
   if (profile) root.querySelector('.topbar-end').prepend(langSwitch());
-  for (const [group,items] of navGroups) {
-    const visible = items.filter(([id]) => !hiddenPages().has(id));
-    if (!visible.length) continue;
-    root.querySelector('nav').append(el('p',group,'nav-group'));
-    for (const [id,label] of visible) {
-      const node = button(label, () => navigate(id));
-      node.className = page === id ? 'active' : '';
+  const primary = PAGES[page], nav = root.querySelector('.primary-nav'), more = root.querySelector('#more-menu');
+  for (const [id,label,icon] of NAV) {
+    const node = button('',() => { closeMore(); return navigate(NAV_HOME[id]); });
+    const glyph = el('span',icon,'nav-ico'); glyph.setAttribute('aria-hidden','true'); node.append(glyph,el('span',label,'nav-label'));
+    node.dataset.nav = id; node.className = primary === id ? 'active' : '';
+    if (primary === id) node.setAttribute('aria-current','page');
+    node.disabled = !profile;
+    nav.append(node);
+  }
+  for (const [group,items] of MENU_ITEMS) {
+    more.append(el('p',group,'nav-group'));
+    for (const [id,label,langs] of items) {
+      if (langs && !langs.includes(langOf())) continue;
+      const node = button(label,() => { closeMore(); return navigate(id); }); node.className = page === id ? 'active' : '';
       if (page === id) node.setAttribute('aria-current','page');
-      node.disabled = !profile && id !== 'profile';
-      root.querySelector('nav').append(node);
+      node.disabled = !profile && id !== 'profile'; more.append(node);
     }
   }
   if (isJa()) root.querySelector('#subtitle').after(jaToolbar());
-  if (isZh() || isJa()) root.querySelector('nav').append(el('p',isJa() ? 'Tin tức & sách, Chủ đề, YouTube và Tài liệu web hiện chỉ có tiếng Anh.' : 'Tin tức & sách, Chủ đề, YouTube, Ngữ pháp và Tài liệu web hiện chỉ có tiếng Anh.','nav-note muted'));
   const logout = button('Đăng xuất', async () => {
     if (pendingSave) await pendingSave();
     await studyTimer.flush();
@@ -300,11 +342,16 @@ function shell(title, subtitle) {
     user = null; profile = null; profiles = null; platform?.session.clear(); history.replaceState(null,'','#/');
     renderAuth();
   },true);
-  logout.classList.add('ghost'); logout.title = 'Đăng xuất'; root.querySelector('.topbar-end').append(logout);
+  logout.classList.add('ghost'); logout.title = 'Đăng xuất'; more.append(logout);
+  const toggle = button('≡',() => { const open = more.classList.toggle('open'); toggle.setAttribute('aria-expanded',String(open)); },true);
+  toggle.className = 'menu-toggle'; toggle.setAttribute('aria-label','Menu'); toggle.setAttribute('aria-haspopup','true'); toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-controls','more-menu');
+  root.querySelector('.topbar-end').append(toggle);
+  if (profile) { const strip = primary && primary !== 'menu' ? tabsNode(primary) : null; if (strip) root.querySelector('main').prepend(strip); }
   studyTimer.bind(root.querySelector('.study-timer'));
   const view = root.querySelector('#view'), experienceRoot = el('div'); experienceRoot.id = 'experience'; view.before(experienceRoot);
   ensureExperience(); experience?.mount(experienceRoot,{page,exam:page === 'tests'});
-  platform?.keys.mountSetting(experienceRoot.querySelector('.experience-options'));
+  // Learning-experience options live with the goals, not on every page.
+  if (page === 'profile') { const slot = el('div'); slot.id = 'settings-slot'; view.after(slot); experience?.mountSettings(slot); platform?.keys.mountSetting(slot.querySelector('.experience-options')); }
   cleanups.push(platform?.keys.register(appKeys) || (() => {}));
   return view;
 }
@@ -338,6 +385,7 @@ async function switchExam(exam) {
   await navigate(page);
   document.querySelector('.lang-list [aria-pressed=true]')?.focus();
 }
+function closeMore() { document.querySelector('#more-menu.open')?.classList.remove('open'); document.querySelector('.menu-toggle')?.setAttribute('aria-expanded','false'); }
 function openLangMenu() {
   const wrap = document.querySelector('.lang-switch'); if (!wrap) return;
   wrap.classList.add('open'); wrap.querySelector('.lang-current')?.setAttribute('aria-expanded','true');
@@ -410,7 +458,7 @@ async function runAction(action) {
   if (target === 'errors') errorsDictation = !!params.dictation;
   if (target === 'writing') writingRevision = !!params.revision;
   if (target === 'speaking') fluencyPlan = params.fluency ? {rounds:params.rounds_sec || [120,90,60],round:0,taskId:null} : null;
-  const pages = navGroups.flatMap(([,items]) => items.map(([key]) => key));
+  const pages = Object.keys(PAGES);
   return navigate(pages.includes(target) ? target : 'dashboard');
 }
 
@@ -456,82 +504,28 @@ function renderProfile() {
 
 async function renderDashboard() {
   const view = shell(`Chào ${user.display_name}!`, 'Một phiên học nhỏ hôm nay là một bước gần hơn đến mục tiêu.');
-  const [data, dashboard] = await Promise.all([api('/progress'),api('/dashboard')]);
+  const dashboard = await api('/dashboard');
   if (!view.isConnected) return;
-  const hero = el('section', undefined, 'card hero');
-  hero.append(el('p','Sẵn sàng cho hôm nay?','eyebrow'),el('h2',`${profile.daily_minutes} phút cho mục tiêu ${targetText(profile)}`),el('p','Bắt đầu bằng một bài Nghe hoặc Đọc. Xem lại lời giải và ghi nhớ cách tìm đáp án.','lead'),button('Bắt đầu luyện tập →',() => navigate('practice')));
-  view.append(hero,roadmapDashboardCard(dashboard.plan.roadmap));
-  const study = el('section',undefined,'card study-goal'), goalMinutes = profile.daily_minutes, goalBar = el('progress',undefined,'goal-bar'), goalText = el('p',undefined,'goal-text');
+  // Four blocks only: today's roadmap, study time + streak, due counts, predicted score. Detail lives in Tiến độ › Báo cáo.
+  const block = (name,...children) => { const card = el('section',undefined,'card dash-block'); card.dataset.block = name; card.append(...children); view.append(card); return card; };
+  const roadmap = dashboard.plan?.roadmap, hasRoadmap = dashboard.has_roadmap ?? !!roadmap;
+  if (!hasRoadmap) block('roadmap',el('h2','Lộ trình học'),el('p','Chưa có lộ trình. Lập lộ trình để biết mỗi ngày nên học gì tới ngày thi.'),button('Lập lộ trình',() => navigate('roadmap')));
+  else if (roadmap) { const card = roadmapDashboardCard(roadmap); card.classList.add('dash-block'); card.dataset.block = 'roadmap'; view.append(card); }
+  else block('roadmap',el('h2','Hôm nay theo lộ trình'),el('p','Hôm nay không có buổi nào theo lộ trình.','muted'),button('Mở lịch lộ trình',() => navigate('roadmap'),true));
+  const goalMinutes = profile.daily_minutes, goalBar = el('progress',undefined,'goal-bar'), goalText = el('p',undefined,'goal-text');
   goalBar.max = goalMinutes * 60; goalBar.setAttribute('aria-label','Tiến độ học hôm nay');
-  study.append(el('h2','Thời gian học hôm nay'),goalText,goalBar,el('small','Đồng hồ chỉ tính khi bạn đang hoạt động trong tab này.','muted'));
-  view.append(study);
+  block('time',el('h2','Thời gian học hôm nay'),goalText,goalBar,el('p',`Chuỗi học ${dashboard.streak || 0} ngày`,'streak-line'),el('small','Đồng hồ chỉ tính khi bạn đang hoạt động trong tab này.','muted'));
   api('/timer/today').then(data => { studyTimer.today = data.seconds; }).catch(() => {});
   cleanups.push(studyTimer.watch(seconds => { goalBar.value = Math.min(seconds,goalBar.max); goalText.textContent = `Hôm nay đã học ${Math.floor(seconds / 60)}/${goalMinutes} phút`; if (seconds >= goalBar.max) experience?.milestone('minutes','Bạn đã đạt mục tiêu phút học hôm nay!',{big:true}); }));
   if (dashboard.streak >= 2) experience?.milestone('streak',`Bạn đã học ${dashboard.streak} ngày liên tiếp. Giữ nhịp nhé!`);
-  if (dashboard.courses) {
-    const courses = el('section',undefined,'card');
-    courses.append(el('h2','Khóa từ vựng'),el('p',`Đã học ${dashboard.courses.learned} mục từ · ${dashboard.courses.due} từ đến hạn FSRS`),button('Học / ôn từ theo khóa',() => navigate('courses'),true));view.append(courses);
-  }
-  const metrics = el('div', undefined, 'grid metrics');
-  for (const [value,label] of [[data.attempts,'Bài đã hoàn thành'],[data.total,'Câu đã luyện'],[data.total ? `${Math.round(data.correct/data.total*100)}%` : '—','Tỷ lệ trả lời đúng']]) {
-    const card = el('div',undefined,'card metric'); const figure = el('strong'); experience?.countUp(figure,value); card.append(figure,el('span',label)); metrics.append(card);
-  }
-  view.append(metrics,el('h2','Bài luyện gần đây'));
-  const today = el('section',undefined,'card');
-  today.append(el('h2',`Hôm nay · ${dashboard.plan.phase}`),el('p',`Chuỗi học ${dashboard.streak} ngày · ${dashboard.srs_due} thẻ và ${dashboard.errors_due} câu sai đến hạn`));
-  for (const task of dashboard.plan.tasks) {
-    const row = el('div',undefined,'row');
-    row.append(el('span',`${task.done ? '✓ ' : ''}${task.title} · ${task.minutes} phút`));
-    if (!task.done) {
-      const actions = el('div',undefined,'actions');
-      actions.append(button('Mở bài',() => navigate(task.kind === 'srs' ? 'srs' : task.kind === 'followup' ? ['writing','speaking'].includes(task.payload.skill) ? task.payload.skill : 'errors' : task.payload.mode === 'mock' ? 'tests' : ['writing','speaking'].includes(task.payload.skill) ? task.payload.skill : task.payload.mode === 'foundation' ? 'study' : 'practice'),true),button('Đánh dấu xong',async () => {
-        await api(`/plan/${task.id}/done`,'POST',{}); if (!view.isConnected) return; await renderDashboard();
-        const allDone = dashboard.plan.tasks.every(t => t.id === task.id || t.done);
-        experience?.feedback(allDone ? 'goal' : 'correct',allDone ? 'Bạn đã hoàn thành kế hoạch hôm nay. Nghỉ một chút nhé!' : 'Thêm một bước tiến hôm nay. Làm tốt lắm!',`plan:${task.id}`);
-      },true));
-      row.append(actions);
-    }
-    today.append(row);
-  }
-  view.insertBefore(today,view.lastChild);
-  const estimates = el('section',undefined,'card');
-  estimates.append(el('h2','Ước tính đầu vào'));
-  for (const [skill,label] of Object.entries(skillNames).filter(([key]) => key !== 'general')) {
-    const value = dashboard.profile?.[skill];
-    estimates.append(el('p',`${label}: ${value == null ? 'chưa chẩn đoán' : value}${['writing','speaking'].includes(skill) && !isZh() ? ' · thang văn bản 0–9, chưa đo phát âm' : ''}`));
-  }
-  if (dashboard.overall_estimate != null) estimates.append(el('p',`${profile.exam === 'ielts' ? 'IELTS overall' : 'Điểm tổng'} tham khảo: ${dashboard.overall_estimate}`),el('small',dashboard.overall_note_vi));
-  estimates.append(button('Làm chẩn đoán đầu vào',() => navigate('tests'),true));
-  view.insertBefore(estimates,view.lastChild);
-  if (dashboard.weak_tags.length) {
-    const weak = el('section',undefined,'card'); weak.append(el('h2','Kỹ năng cần luyện thêm'));
-    for (const tag of dashboard.weak_tags) weak.append(el('p',`${tag.section} · ${tagLabel(tag.skill_tag)}: ${tag.correct}/${tag.n} đúng`));
-    view.insertBefore(weak,view.lastChild);
-  }
-  const history = el('div',undefined,'card');
-  if (!data.history.length) history.append(el('p','Bài luyện đầu tiên đang chờ bạn.','empty'));
-  for (const item of data.history) {
-    const row = el('div',undefined,'row');
-    row.append(el('span',`${item.exam.toUpperCase()} · ${item.section}`),button(`${item.correct}/${item.total} đúng · Xem lại`,() => item.section === 'mixed' ? openTest(item.id) : openAttempt(item.id),true)); history.append(row);
-  }
-  view.append(history);
-  view.append(progressChart('Thời gian học · 14 ngày có hoạt động gần nhất',(dashboard.activity || []).slice(0,14).reverse().map(a => ({label:a.day,value:Math.round(a.seconds/60)})),'phút'));
-  for (const skill of ['listening','reading']) view.append(progressChart(`${skillNames[skill]} · độ chính xác các bài gần đây`,data.history.filter(a => a.exam === profile.exam && a.skill === skill && a.total).reverse().map(a => ({label:`#${a.id}`,value:Math.round(a.correct/a.total*100)})),'%'));
-  if (dashboard.error_profile?.length) {
-    const errors = el('section',undefined,'card'); errors.append(el('h2','Hồ sơ lỗi viết/nói'));
-    for (const error of dashboard.error_profile) errors.append(el('p',`${error.category}: ${error.count} lần nhận diện`)); view.append(errors);
-  }
-  if (dashboard.reflections?.length) {
-    const reasons = {listening:['Chưa nghe ra âm','Nghe lại câu sai, chép chính tả rồi shadowing.','practice'],vocabulary:['Chưa hiểu từ','Ôn cụm từ bằng flashcard rồi đặt câu mới.','srs'],time:['Thiếu thời gian','Luyện skimming/scanning có đồng hồ.','study'],trap:['Mắc bẫy','Tìm bằng chứng và đối chiếu paraphrase trong lời giải.','errors'],grammar:['Ngữ pháp','Ôn quy tắc rồi sửa lại câu đã viết.','lessons'],other:['Nguyên nhân khác','Đọc lại lời giải và thử một bài mới.','practice']};
-    const box = el('section',undefined,'card'); box.append(el('h2','Nguyên nhân sai tự đánh giá'));
-    for (const reflection of dashboard.reflections) {
-      const [label,advice,target] = reasons[reflection.reason] || reasons.other;
-      const row = el('div',undefined,'row'); row.append(el('p',`${label}: ${reflection.count} lần · ${advice}`),button('Luyện cách khắc phục',() => navigate(target),true)); box.append(row);
-    }
-    view.append(box);
-  }
-  if (dashboard.dictation_errors?.length) view.append(progressChart('Lỗi đối chiếu nghe chép/shadowing · tín hiệu văn bản',dashboard.dictation_errors.map(e => ({label:({ending_spelling:'Khác âm cuối -s/-ed',possible_homophone:'Có thể nhầm đồng âm',missing_function_word:'Thiếu từ chức năng',substitution:'Thay từ',missing:'Thiếu từ',extra:'Thừa từ'})[e.category] || e.category,value:e.count})),'lần'));
-  if (dashboard.study?.length) view.append(progressChart('Tốc độ đọc/nghe tự luyện · 20 phiên gần nhất',dashboard.study.slice().reverse().map(s => ({label:s.item_id,value:Math.round(s.words*60/s.seconds)})),'từ/phút'));
+  const due = dashboard.due || {fsrs:dashboard.courses?.due || 0,sm2:isZh() || isJa() ? 0 : dashboard.srs_due || 0};
+  const dueActions = el('div',undefined,'actions');
+  dueActions.append(button(`Khóa từ · ${due.fsrs} đến hạn`,() => navigate('courses'),true));
+  if (langOf() === 'en') dueActions.append(button(`Thẻ tự lưu · ${due.sm2} đến hạn`,() => navigate('srs'),true));
+  if (dashboard.errors_due) dueActions.append(button(`Sổ lỗi sai · ${dashboard.errors_due} đến hạn`,() => navigate('errors'),true));
+  block('due',el('h2','Cần ôn hôm nay'),el('p',`${due.total ?? due.fsrs + due.sm2} mục đến hạn`),dueActions);
+  const estimate = dashboard.overall_estimate;
+  block('estimate',el('h2','Điểm dự đoán'),el('p',estimate == null ? 'Chưa đủ dữ liệu để dự đoán điểm.' : `${profile.exam === 'ielts' ? 'IELTS overall' : 'Điểm tổng'} tham khảo: ${estimate} · mục tiêu ${targetText(profile)}`),button(estimate == null ? 'Làm chẩn đoán đầu vào' : 'Xem báo cáo',() => navigate(estimate == null ? 'tests' : 'reports'),true));
 }
 
 function paraphraseCandidates(prompt, evidence) {
@@ -590,6 +584,7 @@ function addPhraseCard(view, phrase = '', meaning = '', sourceItem, title = 'Lư
 async function renderStudy() {
   go('#/study');
   const view = shell('Đọc/nghe mở rộng','Chọn bài dễ hiểu; nếu phải tra quá nhiều từ, giảm level. Skim lấy ý chính, scan tìm thông tin; không tính điểm thi.');
+  const extend = extendTabs('study'); if (extend) view.append(extend);
   const skill = select([['reading','Đọc'],['listening','Nghe']]), level = isZh() ? select([1,2,3,4,5,6,7].map(n => [String(n),n === 7 ? 'HSK 7–9' : `HSK ${n}`])) : select([['1','Level 1'],['2','Level 2'],['3','Level 3'],['4','Level 4'],['5','Level 5']]);
   level.value = isZh() ? String(Math.min(7,Math.max(1,Number(profile.target) || 1))) : '3'; const list = el('div',undefined,'grid');
   view.append(field('Kỹ năng',skill),field(isZh() ? 'Cấp HSK tối đa' : 'Độ khó tối đa',level),list);
@@ -1002,18 +997,22 @@ function renderAttempt(attempt) {
   if (result) { addReflection(view,{attempt_id:attempt.attempt_id}); addItemVocab(view,item); }
 }
 
-async function renderResources() {
-  const view = shell('Tài liệu từ website','Danh mục nguồn học TOEIC/IELTS. Mở tài liệu gốc tại website; điều kiện truy cập và quyền sử dụng theo từng nguồn.');
-  const results = await Promise.all(['toeic','ielts'].map(exam => api(`/resources?exam=${exam}`)));
+// Tài liệu web is a section of the lessons page; #/resources stays as an alias that scrolls to it.
+async function renderResources() { return renderLessons(true); }
+
+async function resourcesSection(view) {
+  const exams = isZh() ? ['hsk'] : isJa() ? ['jlpt'] : ['toeic','ielts'], examNames = {hsk:'HSK',jlpt:'JLPT',toeic:'TOEIC',ielts:'IELTS'};
+  view.append(el('h2','Tài liệu web'),el('p',`Danh mục nguồn học ${exams.map(e => examNames[e]).join('/')}. Mở tài liệu gốc tại website; điều kiện truy cập và quyền sử dụng theo từng nguồn.`,'muted'));
+  const results = await Promise.all(exams.map(exam => api(`/resources?exam=${exam}`)));
   if (!view.isConnected) return;
   const resources = [...new Map(results.flatMap(data => data.resources).map(r => [r.id,r])).values()];
   const providers = [...new Set(resources.map(r => r.provider))].sort();
-  const exam = select([['','Cả hai kỳ thi'],['toeic','TOEIC'],['ielts','IELTS']]);
+  const exam = select(exams.length > 1 ? [['','Cả hai kỳ thi'],...exams.map(e => [e,examNames[e]])] : [['',examNames[exams[0]]]]);
   const provider = select([['','Tất cả nguồn'],...providers.map(name => [name,name])]);
   const skill = select([['','Tất cả kỹ năng'],['listening','Nghe'],['reading','Đọc'],['writing','Viết'],['speaking','Nói']]);
   const search = el('input'); search.type = 'search'; search.placeholder = 'Tìm đề mẫu, Task 2, handbook…';
   const filters = el('div',undefined,'grid'), count = el('p',undefined,'muted'), list = el('div',undefined,'grid');
-  filters.append(field('Kỳ thi tài liệu',exam),field('Nguồn tài liệu',provider),field('Kỹ năng tài liệu',skill),field('Tìm tài liệu',search));
+  filters.append(...(exams.length > 1 ? [field('Kỳ thi tài liệu',exam)] : []),field('Nguồn tài liệu',provider),field('Kỹ năng tài liệu',skill),field('Tìm tài liệu',search));
   view.append(el('p',`${resources.length} mục · ${providers.length} website`, 'card'),filters,count,list);
   const accessNames = {free:'Truy cập miễn phí',free_registration:'Cần tài khoản miễn phí',free_limited:'Có phần miễn phí / tính năng giới hạn'};
   const kindNames = {practice:'Bài luyện',mock:'Thi thử',lesson:'Bài học',reference:'Tham khảo',reader:'Bài đọc'};
@@ -1040,7 +1039,7 @@ async function renderResources() {
   search.addEventListener('input',render); render();
 }
 
-async function renderLessons() {
+async function renderLessons(toResources = false) {
   const view = shell('Thư viện bài học','Chiến lược làm bài và phương pháp học, giải thích bằng tiếng Việt.');
   const lessons = await api(`/lessons?exam=${profile.exam}`);
   if (!view.isConnected) return;
@@ -1052,6 +1051,9 @@ async function renderLessons() {
     details.append(el('summary',lesson.title),body); view.append(details);
   }
   if (!lessons.length) view.append(el('p','Bài học đang được bổ sung.','empty'));
+  const section = el('section',undefined,'resources-section'); section.id = 'resources-section'; view.append(section);
+  await resourcesSection(section);
+  if (toResources && section.isConnected) section.scrollIntoView();
 }
 
 async function renderVocab(offset = 0) {
@@ -1228,6 +1230,7 @@ function addListeningReview(view, item) {
 async function renderCards() {
   page = 'srs';
   const view = shell('Ôn flashcard','Nhớ lại nghĩa hoặc cụm từ trước khi lật thẻ. Chấm theo mức bạn thực sự nhớ.');
+  if (langOf() !== 'en') { view.append(el('p','Thẻ tự lưu chỉ dành cho tiếng Anh. Với ngôn ngữ này, ôn từ vựng trong phần Học & ôn.','empty'),button('Về Học & ôn',() => navigate('courses'))); return; }
   const data = await api(`/srs?exam=${profile.exam}`);
   if (!view.isConnected) return;
   if (!data.cards.length) {
@@ -1982,10 +1985,13 @@ function srsPanel() {
 async function renderCourses() {
   page = 'courses'; go('#/courses');
   const view = shell('Khóa từ vựng','Học theo nhóm 5 từ: xem thẻ → tự nhớ lại → nghe/chọn/gõ → ôn khi đến hạn.');
-  const data = await api('/courses'); if (!view.isConnected) return;
+  const en = langOf() === 'en';
+  const [data,cards] = await Promise.all([api('/courses'),en ? api(`/srs?exam=${profile.exam}`).catch(() => null) : null]); if (!view.isConnected) return;
   const actions = el('div',undefined,'actions');
-  actions.append(button(`Ôn ${data.due} từ đến hạn`,() => startCourseSession('review'),true),button('Sổ tay từ đã học',() => renderCourseNotebook(),true),button('Xếp hạng từ vựng',renderCourseRanking,true));
+  actions.append(button(`Ôn ${data.due} từ đến hạn`,() => startCourseSession('review'),true),button('Sổ tay từ đã học',() => renderCourseNotebook(),true));
   actions.firstChild.disabled = data.due === 0;
+  // SM-2 flashcards (cards the learner saved) only exist for English; zh/ja review everything through the courses above.
+  if (en) actions.append(button(`Thẻ tự lưu · ${cards?.cards?.length ?? 0} đến hạn`,() => navigate('srs'),true));
   view.append(el('p',`${data.courses.length} khóa · ${data.courses.reduce((n,r) => n+r.words,0).toLocaleString('vi-VN')} mục từ · Đã học ${data.learned}`,'card'),actions);
   view.append(srsPanel());
   view.append(details('Cách học và lịch ôn','Mỗi lượt học 5 từ, xem nghĩa và câu ví dụ rồi kiểm tra bằng chọn nghĩa, nghe chọn từ hoặc gõ tiếng Anh. Trả lời sai sẽ gặp lại cuối lượt. Khi ôn, chỉ lần trả lời đầu được ghi vào lịch FSRS-6 (mục tiêu nhớ 90%); đúng quá 10 giây được tính Hard. Từ mới quay lại sau 10 phút; khi nhớ ổn, khoảng ôn tăng theo độ bền trí nhớ. Cấp 1–5 thể hiện độ bền, không phải điểm thi. Lịch này độc lập với Ôn flashcard TOEIC/IELTS.'));
@@ -3403,6 +3409,7 @@ function ytCard(video, onOpen, onDelete) {
 async function renderYoutube() {
   page = 'youtube'; go('#/youtube');
   const view = shell('Học qua YouTube','Tìm video có phụ đề, chọn kỹ năng Nghe, Nói, Đọc, Viết hoặc Dịch rồi bắt đầu.');
+  view.append(extendTabs('youtube'));
   const form = el('form',undefined,'yt-search'); form.setAttribute('role','search');
   const query = el('input'); query.type = 'search'; query.maxLength = 100; query.value = ytSearch.q; query.placeholder = 'Tìm video tiếng Anh: TED-Ed, IELTS speaking…';
   const submit = el('button','Tìm','btn'); submit.type = 'submit';

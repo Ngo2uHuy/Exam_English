@@ -1,6 +1,7 @@
 // Chromium + in-process API mock: language switcher, HSK goal form, English-only nav, ?exam= on scoped GETs, zh.js helpers.
 // The mock follows the Đợt 0 API contract (CHINESE_PLAN.md 1.2) so the shell can be verified without the Rust backend.
 const {test,before,after} = require('node:test');
+const {openPage,tabRoutes,menuLabels} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -39,6 +40,7 @@ async function open(state,{width = 1280,height = 900} = {}) {
     if (api === '/timer/heartbeat') return json({seconds:0});
     if (api === '/progress') return json({attempts:0,total:0,correct:0,history:[]});
     if (api === '/dashboard') return json({plan:{roadmap:null,phase:'Khởi động',tasks:[]},streak:0,srs_due:0,errors_due:0,weak_tags:[],activity:[],profile:{},courses:null});
+    if (api === '/study') return json({items:[]});
     return json({});
   });
   const page = await context.newPage(); page.setDefaultTimeout(8000);
@@ -54,30 +56,35 @@ test('switcher lists both profiles and switching posts the exam, reloads data wi
     assert.equal(await page.evaluate(() => document.body.dataset.lang),'en');
     const items = page.locator('.lang-list button[data-exam]');
     assert.deepEqual(await items.allInnerTexts(),['EN · TOEIC 750','中 · HSK 3']);
-    assert.ok(await nav(page).getByRole('button',{name:'YouTube',exact:true}).isVisible());
+    await tabRoutes(page,'practice'); await openPage(page,'youtube'); await page.getByRole('heading',{name:'Học qua YouTube'}).waitFor();
+    await openPage(page,'dashboard'); await page.locator('main h1').waitFor();
     await items.nth(1).click();
     await page.waitForFunction(() => document.body.dataset.lang === 'zh');
     assert.deepEqual(state.calls.filter(c => c.api === '/profile/active').map(c => c.body),[{exam:'hsk'}]);
-    for (const name of ['YouTube','Chủ đề & lĩnh vực','Tin tức & sách','Tài liệu web','Game ngữ pháp','Bài học']) assert.equal(await nav(page).getByRole('button',{name,exact:true}).count(),0,name);
-    assert.ok(await nav(page).getByRole('button',{name:'Luyện tập',exact:true}).isVisible());
-    assert.match(await page.locator('.nav-note').innerText(),/chỉ có tiếng Anh/);
+    await page.waitForTimeout(400);
+    const zhTabs = await tabRoutes(page,'practice');
+    for (const route of ['youtube','reading','grammar']) assert.ok(!zhTabs.includes(route),route);
+    assert.ok(zhTabs.includes('writing'));
+    assert.deepEqual(await menuLabels(page),['Bài học & tài liệu','Mục tiêu & cài đặt','Đăng xuất']);
+    assert.equal(await page.locator('.primary-nav button').count(),5);
+    assert.equal(await page.locator('.nav-note').count(),0);
     assert.equal(await page.locator('.lang-list [aria-pressed=true]').getAttribute('data-exam'),'hsk');
     const after = state.calls.slice(state.calls.findIndex(c => c.api === '/profile/active'));
-    for (const route of ['/progress','/dashboard']) assert.ok(after.some(c => c.api === route && c.search.includes('exam=hsk')),`${route} sent ?exam=hsk`);
+    for (const route of ['/dashboard']) assert.ok(after.some(c => c.api === route && c.search.includes('exam=hsk')),`${route} sent ?exam=hsk`);
     // English-only route falls back to the dashboard while studying Chinese.
     await page.evaluate(() => { location.hash = '#/youtube'; }); await page.reload(); await page.locator('main h1').waitFor();
     assert.equal(await page.evaluate(() => location.hash),'#/dashboard');
     await page.locator('.lang-list button').first().click();
     await page.waitForFunction(() => document.body.dataset.lang === 'en');
-    assert.ok(await nav(page).getByRole('button',{name:'YouTube',exact:true}).isVisible());
+    await tabRoutes(page,'practice'); await openPage(page,'youtube'); await page.getByRole('heading',{name:'Học qua YouTube'}).waitFor();
     assert.ok(state.calls.some(c => c.api === '/dashboard' && c.search.includes('exam=toeic')));
   } finally { await context.close(); }
 });
 
-test('g then l focuses the language switcher and the shortcut sheet lists Chinese keys only in Chinese mode', async () => {
+test('g then n focuses the language switcher and the shortcut sheet lists Chinese keys only in Chinese mode', async () => {
   const state = makeState({toeic:{...toeic},hsk:{...hsk}}), {context,page} = await open(state);
   try {
-    await page.keyboard.press('g'); await page.keyboard.press('l');
+    await page.keyboard.press('g'); await page.keyboard.press('n');
     assert.equal(await page.evaluate(() => document.activeElement?.closest('.lang-list') !== null && document.activeElement.getAttribute('aria-pressed')),'true');
     await page.keyboard.press('Escape');
     await page.locator('.lang-list button').nth(1).click(); await page.waitForFunction(() => document.body.dataset.lang === 'zh');
@@ -108,7 +115,7 @@ test('at 360px the switcher collapses to one compact button with a menu and the 
     assert.equal(await scrollsSideways(page),false);
     // Clicking outside closes the menu.
     await current.click(); assert.ok(await list.isVisible());
-    await page.locator('main h1').click(); assert.ok(!(await list.isVisible()));
+    await page.mouse.click(5,400); assert.ok(!(await list.isVisible()));
   } finally { await context.close(); }
 });
 
@@ -132,7 +139,7 @@ test('add-language opens the goal form with HSK preselected, a level 1-9 list an
     assert.deepEqual({exam:put.body.exam,target:put.body.target,daily_minutes:put.body.daily_minutes},{exam:'hsk',target:5,daily_minutes:30});
     assert.match(await page.locator('.lang-current').innerText(),/中 · HSK 5/);
     // Switching the exam select back to TOEIC restores the numeric goal field.
-    await page.getByRole('button',{name:'Mục tiêu của tôi',exact:true}).click();
+    await openPage(page,'Mục tiêu của tôi');
     await page.locator('.profile-form select[name=exam]').selectOption('toeic');
     assert.equal(await page.locator('.profile-form input[name=target]').inputValue(),'750');
   } finally { await context.close(); }

@@ -1,5 +1,6 @@
 // Chromium + real Rust backend: HSK vocabulary list, hanzi page, course session (5 kinds, IME guard), tone drill, shortcuts, 360px layout.
 const {test,before,after} = require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const {startServer,client} = require('./real-server.cjs');
@@ -26,8 +27,8 @@ test('vocabulary list: nav, level filter, search, ruby toggle with p key, lang a
   for (const width of [1280,360]) {
     const s = await open(width), p = s.page;
     try {
-      await p.locator('.sidebar nav').getByRole('button',{name:'Luyện thanh điệu',exact:true}).waitFor();
-      await p.locator('.sidebar nav').getByRole('button',{name:'Từ vựng',exact:true}).click();
+      await p.locator('.primary-nav [data-nav=words]').waitFor();
+      await openPage(p,'Từ vựng');
       await p.locator('.zh-word').first().waitFor();
       assert.equal(await p.locator('.zh-word .hanzi-card').first().getAttribute('lang'),'zh-CN');
       assert.ok(await p.locator('.zh-word ruby rt').count() > 0);
@@ -56,7 +57,7 @@ test('vocabulary list: nav, level filter, search, ruby toggle with p key, lang a
 test('hanzi page shows strokes, radical, Hán Việt and words; deep link works', async () => {
   const s = await open(360), p = s.page;
   try {
-    await p.locator('.sidebar nav').getByRole('button',{name:'Từ vựng',exact:true}).click();
+    await openPage(p,'Từ vựng');
     await p.locator('.zh-word',{hasText:'你好'}).first().waitFor().catch(() => {});
     await p.getByLabel('Tìm từ').fill('你好');
     await p.locator('.zh-word',{hasText:'你好'}).first().locator('.zh-char').first().click();
@@ -116,7 +117,7 @@ test('course session: all kinds render with zh-CN inputs, IME Enter is ignored, 
 test('tone drill: listen with keys 1-5, type mode, stats table, speak hidden without recognition', async () => {
   const s = await open(360,() => { delete window.SpeechRecognition; delete window.webkitSpeechRecognition; }), p = s.page;
   try {
-    await p.locator('.sidebar nav').getByRole('button',{name:'Luyện thanh điệu',exact:true}).click();
+    await openPage(p,'Luyện thanh điệu');
     await p.locator('.zh-drill .zh-options button').first().waitFor();
     assert.equal(await p.locator('.zh-modes button').count(),2);
     assert.equal(await p.locator('.zh-tone-cell').count(),20);
@@ -132,7 +133,7 @@ test('tone drill: listen with keys 1-5, type mode, stats table, speak hidden wit
   } finally { await s.close(); }
   const t = await open(1280,() => { window.SpeechRecognition = function () {}; });
   try {
-    await t.page.locator('.sidebar nav').getByRole('button',{name:'Luyện thanh điệu',exact:true}).click();
+    await openPage(t.page,'Luyện thanh điệu');
     await t.page.locator('.zh-modes button').nth(2).waitFor();
   } finally { await t.close(); }
 });

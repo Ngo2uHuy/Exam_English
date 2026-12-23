@@ -1,5 +1,6 @@
 // Chromium + real Rust API: every page and every opened item has its own URL; Back/Forward and reload stay inside the app.
 const {test,before,after} = require('node:test');
+const {openPage} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const {startServer,client} = require('./real-server.cjs');
@@ -25,17 +26,17 @@ test('Back and Forward move between pages inside the app', async () => {
   const {context,page} = await open();
   try {
     assert.equal(await hash(page),'#/dashboard');
-    await page.getByRole('button',{name:'Luyện tập',exact:true}).click();
+    await openPage(page,'Luyện tập');
     await page.getByRole('heading',{name:'Luyện tập từng phần'}).waitFor();
-    await page.getByRole('button',{name:'Từ vựng',exact:true}).click();
+    await openPage(page,'Từ vựng');
     await page.getByRole('heading',{name:'Sổ từ vựng',exact:true}).waitFor();
     assert.equal(await hash(page),'#/vocab');
-    await page.goBack();
+    await page.goBack(); await page.waitForFunction(() => location.hash === '#/courses'); await page.goBack();
     await page.getByRole('heading',{name:'Luyện tập từng phần'}).waitFor();
     assert.equal(await hash(page),'#/practice');
     await page.goBack();
     await page.waitForFunction(() => location.hash === '#/dashboard');
-    await page.goForward(); await page.goForward();
+    await page.goForward(); await page.goForward(); await page.goForward();
     await page.getByRole('heading',{name:'Sổ từ vựng',exact:true}).waitFor();
     assert.ok(page.url().startsWith(server.base),'still inside the app');
   } finally { await context.close(); }

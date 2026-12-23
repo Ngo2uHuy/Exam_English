@@ -156,6 +156,10 @@ test('course activity joins dashboard streak, ranking shares only display names 
   const before=await a.request('/profile');
   await a.request('/profile','PUT',{exam:'toeic',target:750,daily_minutes:45});
   const data=await a.request('/dashboard');assert.equal(data.courses.learned,5);assert.ok(data.activity.length>0);assert.ok(data.streak>=1);
+  assert.equal(data.due.fsrs,data.courses.due);assert.equal(data.due.total,data.due.fsrs+data.due.sm2);assert.equal(data.has_roadmap,false);
+  const uid=server.db.prepare("SELECT id FROM users WHERE username='course_a'").get().id;
+  await a.request('/dashboard');
+  assert.equal(server.db.prepare('SELECT COUNT(*) n FROM plan_tasks WHERE user_id=?').get(uid).n,0);
   await anon.request('/courses/ranking','GET',undefined,401);
   const ranking=await a.request('/courses/ranking');assert.equal(ranking.ranking[0].display_name,'Kiểm tra thiết bị');
   assert.equal(ranking.ranking[0].mine,true);
