@@ -1,0 +1,967 @@
+{
+  "note": "Danh mục nguồn dữ liệu mở. Bản tải về nằm ở local/sources/<lang>/<id>/ (gitignore). Chạy: node scripts/collect/collect.cjs. Mục có \"from\" dùng lại URL + sha256 đã ghim ở manifest khác, sửa ở đó chứ không sửa ở đây. \"rolling\": nguồn cập nhật định kỳ, tải lại sẽ lệch sha256 -> chạy --update-hashes có chủ đích.",
+  "sources": [
+    {
+      "id": "cc-cedict",
+      "lang": "zh",
+      "title": "CC-CEDICT (từ điển Trung-Anh)",
+      "homepage": "https://www.mdbg.net/chinese/dictionary?page=cc-cedict",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "CC-CEDICT, MDBG (https://www.mdbg.net/chinese/dictionary?page=cc-cedict), CC BY-SA 4.0",
+      "fields": [
+        "simplified",
+        "traditional",
+        "pinyin",
+        "gloss_en"
+      ],
+      "levels": [],
+      "format": "text (CEDICT), gzip",
+      "approx_size": "4 MB (nén), 10 MB (giải nén)",
+      "rolling": true,
+      "manual": false,
+      "fetched_at": "2026-12-23T15:48:53Z",
+      "urls": [
+        {
+          "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+          "file": "cedict_1_0_ts_utf-8_mdbg.txt.gz",
+          "sha256": "0b56997e939f5b12fac5dafec39267f563a6bfbeb0135a1281e0ef780bfeb235"
+        }
+      ]
+    },
+    {
+      "id": "cvdict",
+      "lang": "zh",
+      "title": "CVDICT (từ điển Trung-Việt dịch từ CC-CEDICT)",
+      "homepage": "https://github.com/ph0ngp/CVDICT",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://github.com/ph0ngp/CVDICT#license",
+      "attribution": "CVDICT, Phong Phan (https://github.com/ph0ngp/CVDICT), CC BY-SA 4.0; dịch từ CC-CEDICT (MDBG)",
+      "fields": [
+        "simplified",
+        "traditional",
+        "pinyin",
+        "gloss_vi"
+      ],
+      "levels": [],
+      "format": "text (CEDICT)",
+      "approx_size": "11 MB",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:48:57Z",
+      "caveat": "README tác giả ghi phần lớn nghĩa Việt do mô hình ChatGPT-4o fine-tune dịch, có rà tay một phần.",
+      "urls": [
+        {
+          "url": "https://raw.githubusercontent.com/ph0ngp/CVDICT/c379d909e308343a247e51619f7839a2060a271c/CVDICT.u8",
+          "file": "CVDICT.u8",
+          "sha256": "4dde4b204193efa9c192d7f7daeab1bb579c8ccd7c41ed90d1b6caee22ba0948"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ph0ngp/CVDICT/c379d909e308343a247e51619f7839a2060a271c/README.md",
+          "file": "README.md",
+          "sha256": "2bca2e89d327852beefaf3ab7aba1d977205ddc2918a5d20cc597b3f6f2ef9b5"
+        }
+      ]
+    },
+    {
+      "id": "hsk30-ivankra",
+      "lang": "zh",
+      "title": "HSK 3.0 (GF0025-2021), bản ivankra/hsk30",
+      "homepage": "https://github.com/ivankra/hsk30",
+      "licence": "MIT",
+      "licence_url": "https://github.com/ivankra/hsk30/blob/master/LICENSE",
+      "attribution": "ivankra/hsk30 (c) Ivan Krasilnikov, Shawky, Pleco Inc., MIT",
+      "fields": [
+        "word",
+        "traditional",
+        "pinyin",
+        "pos",
+        "level",
+        "chars"
+      ],
+      "levels": [
+        "HSK1",
+        "HSK2",
+        "HSK3",
+        "HSK4",
+        "HSK5",
+        "HSK6",
+        "HSK7-9"
+      ],
+      "format": "csv",
+      "approx_size": "1 MB",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:48:57Z",
+      "urls": [
+        {
+          "from": "scripts/zh/sources.json#ivankra-license"
+        },
+        {
+          "from": "scripts/zh/sources.json#ivankra-words-expanded"
+        },
+        {
+          "from": "scripts/zh/sources.json#ivankra-chars"
+        }
+      ]
+    },
+    {
+      "id": "hsk30-haruki",
+      "lang": "zh",
+      "title": "Đại cương HSK 2025, bản harukicoder/hsk30",
+      "homepage": "https://github.com/harukicoder/hsk30",
+      "licence": "MIT",
+      "licence_url": "https://github.com/harukicoder/hsk30/blob/main/LICENSE",
+      "attribution": "harukicoder/hsk30 (c) 2026 Alvaro Serrano, MIT",
+      "fields": [
+        "word",
+        "pinyin",
+        "pos",
+        "level",
+        "chars",
+        "writing_chars"
+      ],
+      "levels": [
+        "HSK1",
+        "HSK2",
+        "HSK3",
+        "HSK4",
+        "HSK5",
+        "HSK6",
+        "HSK7-9"
+      ],
+      "format": "tsv",
+      "approx_size": "1 MB",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:48:35Z",
+      "urls": [
+        {
+          "from": "scripts/zh/sources.json#haruki-license"
+        },
+        {
+          "from": "scripts/zh/sources.json#haruki-provenance"
+        },
+        {
+          "from": "scripts/zh/sources.json#haruki-entries"
+        },
+        {
+          "from": "scripts/zh/sources.json#haruki-chars"
+        },
+        {
+          "from": "scripts/zh/sources.json#haruki-writing"
+        }
+      ]
+    },
+    {
+      "id": "makemeahanzi",
+      "lang": "zh",
+      "title": "Make Me a Hanzi (nét chữ Hán dạng SVG + phân tích chữ)",
+      "homepage": "https://github.com/skishore/makemeahanzi",
+      "licence": "LGPL-3.0-or-later AND Arphic-1999",
+      "licence_url": "https://github.com/skishore/makemeahanzi/blob/master/COPYING",
+      "attribution": "Make Me a Hanzi, Shaunak Kishore: dictionary.txt LGPL-3.0+ (từ Unihan, CJKlib); graphics.txt Arphic Public License (từ font Arphic PL KaitiM GB, UKai)",
+      "fields": [
+        "stroke_svg",
+        "stroke_medians",
+        "decomposition",
+        "radical",
+        "etymology"
+      ],
+      "levels": [],
+      "format": "jsonl (mỗi dòng 1 JSON)",
+      "approx_size": "33 MB",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:49:09Z",
+      "urls": [
+        {
+          "from": "scripts/zh/strokes_sources.json#mmah-copying"
+        },
+        {
+          "from": "scripts/zh/strokes_sources.json#mmah-apl"
+        },
+        {
+          "from": "scripts/zh/strokes_sources.json#mmah-graphics"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/dictionary.txt",
+          "file": "dictionary.txt",
+          "sha256": "744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203"
+        }
+      ],
+      "note": "graphics.txt, COPYING, APL đã ghim ở scripts/zh/strokes_sources.json (pipeline tập viết), chỉ dictionary.txt ghim ở đây."
+    },
+    {
+      "id": "tatoeba-cmn",
+      "lang": "zh",
+      "title": "Tatoeba: câu tiếng Trung, phiên âm, liên kết sang Việt/Anh, siêu dữ liệu audio",
+      "homepage": "https://tatoeba.org/en/downloads",
+      "licence": "CC-BY-2.0-FR",
+      "licence_url": "https://tatoeba.org/en/terms_of_use",
+      "attribution": "Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv",
+      "fields": [
+        "sentence",
+        "transcription_pinyin",
+        "link_vie",
+        "link_eng",
+        "audio_meta"
+      ],
+      "levels": [],
+      "format": "tsv, bzip2",
+      "approx_size": "4 MB (nén)",
+      "rolling": true,
+      "manual": false,
+      "fetched_at": "2026-12-23T15:49:18Z",
+      "urls": [
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn_sentences.tsv.bz2",
+          "file": "cmn_sentences.tsv.bz2",
+          "sha256": "15b0a9cd4ca288c87954b2fa1e0e16fb04cf46cb58964203384140e6307bcf3a"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn_transcriptions.tsv.bz2",
+          "file": "cmn_transcriptions.tsv.bz2",
+          "sha256": "873cf4046b1696a84d5a71fac6368c4ae87249bbc3e555b9da89ebe5dfc0afb9"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn-vie_links.tsv.bz2",
+          "file": "cmn-vie_links.tsv.bz2",
+          "sha256": "bd1db1ec9741ae918c62b2fd41b5b569c0e3be44b222a9a9d417a928d7d2d26c"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn-eng_links.tsv.bz2",
+          "file": "cmn-eng_links.tsv.bz2",
+          "sha256": "2239aca6d0bf220bf11d8566af973776bfc035d9a6ca90fcf812d6a9e43858c0"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn_sentences_with_audio.tsv.bz2",
+          "file": "cmn_sentences_with_audio.tsv.bz2",
+          "sha256": "9d2fc5c03bc3967473201eb6640ee9196bc9b59acaefad0f2de93fad0677d171"
+        }
+      ]
+    },
+    {
+      "id": "jmdict-e",
+      "lang": "ja",
+      "title": "JMdict_e (từ điển Nhật-Anh, EDRDG)",
+      "homepage": "https://www.edrdg.org/jmdict/j_jmdict.html",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://www.edrdg.org/edrdg/licence.html",
+      "attribution": "JMdict, Electronic Dictionary Research and Development Group (https://www.edrdg.org), CC BY-SA 4.0",
+      "fields": [
+        "kanji",
+        "kana",
+        "gloss_en",
+        "pos",
+        "priority_tags"
+      ],
+      "levels": [],
+      "format": "xml, gzip",
+      "approx_size": "11 MB (nén), 60 MB (giải nén)",
+      "rolling": true,
+      "manual": false,
+      "fetched_at": "2026-12-23T15:49:22Z",
+      "urls": [
+        {
+          "url": "http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz",
+          "file": "JMdict_e.gz",
+          "sha256": "0c79a388b8de066dd06a360896d96ba758de5ca2c681cd482fd198a7795f4690"
+        }
+      ]
+    },
+    {
+      "id": "kanjidic2",
+      "lang": "ja",
+      "title": "KANJIDIC2 (thông tin kanji, có âm Hán Việt r_type=vietnam)",
+      "homepage": "https://www.edrdg.org/wiki/index.php/KANJIDIC_Project",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://www.edrdg.org/edrdg/licence.html",
+      "attribution": "KANJIDIC2, Electronic Dictionary Research and Development Group (https://www.edrdg.org), CC BY-SA 4.0",
+      "fields": [
+        "kanji",
+        "on",
+        "kun",
+        "meaning_en",
+        "reading_vietnam",
+        "strokes",
+        "grade",
+        "jlpt_old",
+        "freq"
+      ],
+      "levels": [
+        "JLPT cũ 1-4",
+        "grade"
+      ],
+      "format": "xml, gzip",
+      "approx_size": "1.5 MB (nén)",
+      "rolling": true,
+      "manual": false,
+      "fetched_at": "2026-12-23T15:49:24Z",
+      "urls": [
+        {
+          "url": "http://www.edrdg.org/kanjidic/kanjidic2.xml.gz",
+          "file": "kanjidic2.xml.gz",
+          "sha256": "0a406a3100a8dcaa7a082f0614a1211f2a79f6e3b76231338f6292f9e2987cae"
+        }
+      ]
+    },
+    {
+      "id": "kanjivg",
+      "lang": "ja",
+      "title": "KanjiVG (nét kanji dạng SVG, thứ tự nét)",
+      "homepage": "https://kanjivg.tagaini.net/",
+      "licence": "CC-BY-SA-3.0",
+      "licence_url": "https://github.com/KanjiVG/kanjivg/blob/master/COPYING",
+      "attribution": "KanjiVG, Ulrich Apel và cộng tác viên (https://kanjivg.tagaini.net), CC BY-SA 3.0",
+      "fields": [
+        "stroke_svg",
+        "stroke_order",
+        "components"
+      ],
+      "levels": [],
+      "format": "xml, gzip (toàn bộ SVG gộp)",
+      "approx_size": "3.4 MB (nén)",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:52:29Z",
+      "urls": [
+        {
+          "from": "scripts/ja/strokes_sources.json#kanjivg-copying"
+        },
+        {
+          "from": "scripts/ja/strokes_sources.json#kanjivg-xml"
+        }
+      ],
+      "note": "Đã ghim ở scripts/ja/strokes_sources.json (pipeline tập viết). Bản tải dùng URL github.com/releases/download mà robots.txt của github.com cấm cho crawler: collector chỉ chép từ local/ja-sources/; thiếu thì chạy node scripts/ja/build_strokes.cjs --fetch trước."
+    },
+    {
+      "id": "jlpt-tanos",
+      "lang": "ja",
+      "title": "Danh sách từ/kanji JLPT N5-N1 (Jonathan Waller, tanos.co.uk) qua Bluskyo/JLPT_Vocabulary",
+      "homepage": "https://www.tanos.co.uk/jlpt/",
+      "licence": "CC-BY",
+      "licence_url": "https://www.tanos.co.uk/jlpt/",
+      "attribution": "Jonathan Waller, tanos.co.uk/jlpt (Creative Commons BY), bản chép Bluskyo/JLPT_Vocabulary commit 4358f93 (mã MIT)",
+      "fields": [
+        "word",
+        "reading",
+        "meaning_en",
+        "level",
+        "kanji"
+      ],
+      "levels": [
+        "N5",
+        "N4",
+        "N3",
+        "N2",
+        "N1"
+      ],
+      "format": "csv",
+      "approx_size": "1 MB",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:49:32Z",
+      "urls": [
+        {
+          "from": "scripts/ja/sources.json#waller-license"
+        },
+        {
+          "from": "scripts/ja/sources.json#waller-readme"
+        },
+        {
+          "from": "scripts/ja/sources.json#waller-vocab-n5"
+        },
+        {
+          "from": "scripts/ja/sources.json#waller-vocab-n4"
+        },
+        {
+          "from": "scripts/ja/sources.json#waller-kanji-n5"
+        },
+        {
+          "from": "scripts/ja/sources.json#waller-kanji-n4"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/data/vocab/parsedData/n3_vocab_cleaned.csv",
+          "file": "n3_vocab_cleaned.csv",
+          "sha256": "18731dff12d7dd742d5e814d942581b19f78c54866e5394c34c240afc4a7ced4"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/data/vocab/parsedData/n2_vocab_cleaned.csv",
+          "file": "n2_vocab_cleaned.csv",
+          "sha256": "c5a86f37f359a919d042d6c430ebb180151163e72fd4dc8e6152048593ded75c"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/data/vocab/parsedData/n1_vocab_cleaned.csv",
+          "file": "n1_vocab_cleaned.csv",
+          "sha256": "63d46d4a1b2ee5d4e01340caf08ee382c59cac2517d12cf11b22b06252ddec13"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/data/kanji/parsedData/n3_kanji.csv",
+          "file": "n3_kanji.csv",
+          "sha256": "f32b1ac7e02efcbf29c46e9dfb75bdac9526254ed448b245d4cc3915410754ef"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/data/kanji/parsedData/n2_kanji.csv",
+          "file": "n2_kanji.csv",
+          "sha256": "3678f64b6bccaca53686f31e9c2e4825e85ef5173d2312c134008dfcfa824f95"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Bluskyo/JLPT_Vocabulary/4358f932937ad0232194a36e9f4f875094910c6b/data/kanji/parsedData/n1_kanji.csv",
+          "file": "n1_kanji.csv",
+          "sha256": "ae0e4f451f4eae702c5d99d112e6910250a59568101a2639b9e574536d8d98ee"
+        }
+      ]
+    },
+    {
+      "id": "tatoeba-jpn",
+      "lang": "ja",
+      "title": "Tatoeba: câu tiếng Nhật, furigana, chỉ mục Tanaka, liên kết sang Việt/Anh, siêu dữ liệu audio",
+      "homepage": "https://tatoeba.org/en/downloads",
+      "licence": "CC-BY-2.0-FR",
+      "licence_url": "https://tatoeba.org/en/terms_of_use",
+      "attribution": "Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv",
+      "fields": [
+        "sentence",
+        "transcription_furigana",
+        "tanaka_index",
+        "link_vie",
+        "link_eng",
+        "audio_meta"
+      ],
+      "levels": [],
+      "format": "tsv, bzip2; tar.bz2",
+      "approx_size": "12 MB (nén)",
+      "rolling": true,
+      "manual": false,
+      "fetched_at": "2026-12-23T15:49:47Z",
+      "urls": [
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences.tsv.bz2",
+          "file": "jpn_sentences.tsv.bz2",
+          "sha256": "7db1a8509190d20d20a4eea0d2c88958610c068bc10b135f1811e1578eb93f7a"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_transcriptions.tsv.bz2",
+          "file": "jpn_transcriptions.tsv.bz2",
+          "sha256": "f43a098abf357328d2b7ea7264be1672935e65c14052bba8d9986b04ff1f13f8"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn-vie_links.tsv.bz2",
+          "file": "jpn-vie_links.tsv.bz2",
+          "sha256": "81df256251b3cc0dea2c62dc5d1b472ecd1258b065de7baa8d82d5f451f40b5f"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn-eng_links.tsv.bz2",
+          "file": "jpn-eng_links.tsv.bz2",
+          "sha256": "aca73994b8a132123e8e03282b18d6b10703375e6ae1bfcd852fc9421aeaaae7"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences_with_audio.tsv.bz2",
+          "file": "jpn_sentences_with_audio.tsv.bz2",
+          "sha256": "35ca5449d1215e5aef998283bf05cd26796592b89c974aa51579b79756302c90"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/jpn_indices.tar.bz2",
+          "file": "jpn_indices.tar.bz2",
+          "sha256": "9e1818adb04c3d59e828bedfb0d22b807119bf8fadd0f9f320e0f79c085763fd"
+        }
+      ]
+    },
+    {
+      "id": "krdict",
+      "lang": "ko",
+      "title": "한국어기초사전 (Basic Korean Dictionary, NIKL): nghĩa Việt + 10 ngôn ngữ, cấp 초급/중급/고급",
+      "homepage": "https://krdict.korean.go.kr/",
+      "licence": "CC-BY-SA-2.0-KR",
+      "licence_url": "https://krdict.korean.go.kr/kor/kboardPolicy/copyRightTermsInfo",
+      "attribution": "한국어기초사전, 국립국어원 (National Institute of Korean Language), CC BY-SA 2.0 KR; bản XML đầy đủ chép lại bởi spellcheck-ko/korean-dict-nikl commit 42c0d01",
+      "fields": [
+        "word",
+        "pos",
+        "pronunciation",
+        "vocabulary_level",
+        "definition_ko",
+        "equivalent_vi",
+        "equivalent_en",
+        "examples",
+        "hanja_origin"
+      ],
+      "levels": [
+        "초급",
+        "중급",
+        "고급"
+      ],
+      "format": "xml (LMF)",
+      "approx_size": "385 MB (11 file ~35 MB)",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:50:50Z",
+      "instructions": "Bản chính thức: krdict.korean.go.kr, chân trang 'Tải toàn bộ từ điển' (사전 전체 내려받기) ra file XML ZIP; giao diện có thể hỏi email/mục đích. Bản chép trên GitHub dưới đây là cùng dữ liệu, cùng giấy phép CC BY-SA 2.0 KR.",
+      "urls": [
+        {
+          "url": "https://raw.githubusercontent.com/spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/001.xml",
+          "file": "001.xml",
+          "sha256": "6afb7140dba366f26cd0ea9939e988b9cd7e92ad791cdf48882d9a970461542b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/002.xml",
+          "file": "002.xml",
+          "sha256": "767c025e635ff564f069f9883a9c7f90f11a90027539dc3f91ef86145d9d6a59"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/003.xml",
+          "file": "003.xml",
+          "sha256": "4f4e9cc63335552f0328823ea5ce71ded3235638036bfa9ba55f8f55c092bba8"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/004.xml",
+          "file": "004.xml",
+          "sha256": "8f81f9746d1f36002a3b70f2b709e3fa4d0aab97f2d8a2e0f6db4e75fe1c4970"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/005.xml",
+          "file": "005.xml",
+          "sha256": "d4335b24fb3cc6de4b738dd1ebd91b866f201b0949ebb76ee3eb78022e988dbb"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/006.xml",
+          "file": "006.xml",
+          "sha256": "91f6624556499121907c7aba5e04542b2b4493e95a11ebc46a80ffe8f53d55fa"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/007.xml",
+          "file": "007.xml",
+          "sha256": "eb13f91d3560d2a5542eeb67e99d2382df18b4e4811c460d97e816b54ca41254"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/008.xml",
+          "file": "008.xml",
+          "sha256": "e2ecaa74595a74b4bea7b8e1f84a61c095772a6f7153290c7af9c9f633ed69e3"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/009.xml",
+          "file": "009.xml",
+          "sha256": "66508a3725cbd572777bfc9130304f90e2cadd6d2372a8cbdd2e73572160b23b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/010.xml",
+          "file": "010.xml",
+          "sha256": "c79c3835fc50f16fbec8a465631d16d382823789edc7b0f0ba287424d9d1f36b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spellcheck-ko/korean-dict-nikl/42c0d01889f34536e9cf94fe57f62bd2055b1bde/krdict/011.xml",
+          "file": "011.xml",
+          "sha256": "5129db19f52b58970a8eea7614824ef7a1fe1ab0edced7aa8f72f2c7912aa7d6"
+        }
+      ]
+    },
+    {
+      "id": "nikl-vocab",
+      "lang": "ko",
+      "title": "한국어 학습용 어휘 목록 (NIKL 2003, ~6.000 từ, cấp A/B/C)",
+      "homepage": "https://www.korean.go.kr/",
+      "licence": "UNKNOWN",
+      "licence_url": "https://www.korean.go.kr/",
+      "attribution": "국립국어원, 한국어 학습용 어휘 목록 (2003)",
+      "fields": [
+        "word",
+        "pos",
+        "level"
+      ],
+      "levels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "format": "xls/hwp",
+      "approx_size": "<1 MB",
+      "manual": true,
+      "instructions": "Chưa tìm được bản tải trực tiếp kèm giấy phép mở (KOGL/CC). Tìm trong 자료실 của korean.go.kr ('한국어 학습용 어휘 목록'), kiểm tra loại 공공누리 trên trang tải; chỉ dùng nếu là KOGL loại 1 hoặc CC. Đặt file vào local/sources/ko/nikl-vocab/ rồi thêm url + sha256 vào catalog. Cấp 초급/중급/고급 của krdict có thể thay thế cho TOPIK I.",
+      "fetched_at": null,
+      "urls": []
+    },
+    {
+      "id": "libhangul-hanja",
+      "lang": "ko",
+      "title": "Bảng Hangul-Hanja của libhangul (âm Hàn của chữ Hán + từ Hán-Hàn)",
+      "homepage": "https://github.com/libhangul/libhangul",
+      "licence": "BSD-3-Clause",
+      "licence_url": "https://github.com/libhangul/libhangul/blob/main/data/hanja/hanja.txt",
+      "attribution": "libhangul hanja.txt, Copyright (c) 2005,2006 Choe Hwanjin, BSD-3-Clause",
+      "fields": [
+        "hangul",
+        "hanja",
+        "meaning_ko"
+      ],
+      "levels": [],
+      "format": "text (hangul:hanja:nghĩa)",
+      "approx_size": "6.5 MB",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:50:52Z",
+      "urls": [
+        {
+          "url": "https://raw.githubusercontent.com/libhangul/libhangul/7aa71a1477093f8e26598e702bb74a08d880bf51/data/hanja/hanja.txt",
+          "file": "hanja.txt",
+          "sha256": "b1004034589f1357daaea3534a6136f6b5ef825afa8779886b20f0b7908bbe3b"
+        }
+      ]
+    },
+    {
+      "id": "tatoeba-kor",
+      "lang": "ko",
+      "title": "Tatoeba: câu tiếng Hàn, liên kết sang Việt/Anh",
+      "homepage": "https://tatoeba.org/en/downloads",
+      "licence": "CC-BY-2.0-FR",
+      "licence_url": "https://tatoeba.org/en/terms_of_use",
+      "attribution": "Tatoeba (https://tatoeba.org), CC BY 2.0 FR",
+      "fields": [
+        "sentence",
+        "link_vie",
+        "link_eng"
+      ],
+      "levels": [],
+      "format": "tsv, bzip2",
+      "approx_size": "0.3 MB (nén)",
+      "rolling": true,
+      "manual": false,
+      "fetched_at": "2026-12-23T15:48:41Z",
+      "urls": [
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/kor/kor_sentences.tsv.bz2",
+          "file": "kor_sentences.tsv.bz2",
+          "sha256": "7d9ac016ac2f8e557de33c2781c7fca431b3a8b141533072dd659e74ae834246"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/kor/kor-vie_links.tsv.bz2",
+          "file": "kor-vie_links.tsv.bz2",
+          "sha256": "07dbcaf59a8cadbfd5e59ebed08a207b2b379fdd133baed88c32f0fdf7cdcff1"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/kor/kor-eng_links.tsv.bz2",
+          "file": "kor-eng_links.tsv.bz2",
+          "sha256": "d978a22803fffeb978c4236a77546112ffc4dccc5be18d04f910272b4162e792"
+        }
+      ]
+    },
+    {
+      "id": "ngsl",
+      "lang": "en",
+      "title": "New General Service List 1.2 (2.800 từ lõi) + danh sách bổ sung",
+      "homepage": "https://www.newgeneralservicelist.com/new-general-service-list",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Browne, C., Culligan, B., & Phillips, J. The New General Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0",
+      "fields": [
+        "lemma",
+        "rank",
+        "frequency",
+        "word_family",
+        "definition_en"
+      ],
+      "levels": [
+        "NGSL 1-2800"
+      ],
+      "format": "csv, xlsx",
+      "approx_size": "0.6 MB",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:50:57Z",
+      "urls": [
+        {
+          "url": "https://www.newgeneralservicelist.com/s/NGSL_12_stats.csv",
+          "file": "NGSL_12_stats.csv",
+          "sha256": "2098bab8955a120a9766c6282a51d7d578c6cb0a7d946600d2ffb73ba25a0b44"
+        },
+        {
+          "url": "https://www.newgeneralservicelist.com/s/NGSL_12_lemmatized_for_teaching.csv",
+          "file": "NGSL_12_lemmatized_for_teaching.csv",
+          "sha256": "b54e297244988237457e04f823aa8dca68e3d646938dc76d383e099f04cb7666"
+        },
+        {
+          "url": "https://www.newgeneralservicelist.com/s/NGSL_12_with_English_definitions.xlsx",
+          "file": "NGSL_12_with_English_definitions.xlsx",
+          "sha256": "27f8bb4e0948719ffef01a42de0f9e01089b78a12bd576b480d5f14df5e3341c"
+        },
+        {
+          "url": "https://www.newgeneralservicelist.com/s/SUP_lemmatized.csv",
+          "file": "SUP_lemmatized.csv",
+          "sha256": "7bb4c76cbe43ae87240be4ac7ada370b9e1a0d9d631d8c4430138646965d03f6"
+        }
+      ]
+    },
+    {
+      "id": "nawl",
+      "lang": "en",
+      "title": "New Academic Word List 1.2 (~960 từ học thuật, IELTS/TOEFL)",
+      "homepage": "https://www.newgeneralservicelist.com/new-academic-word-list",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Browne, C., Culligan, B., & Phillips, J. The New Academic Word List (https://www.newgeneralservicelist.com), CC BY-SA 4.0",
+      "fields": [
+        "lemma",
+        "rank",
+        "frequency",
+        "word_family",
+        "definition_en"
+      ],
+      "levels": [
+        "academic"
+      ],
+      "format": "csv",
+      "approx_size": "0.3 MB",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:51:00Z",
+      "urls": [
+        {
+          "url": "https://www.newgeneralservicelist.com/s/NAWL_12_stats.csv",
+          "file": "NAWL_12_stats.csv",
+          "sha256": "4c99a9512730496fb19b7fbdd69831a1333ac3dd5f10cafb71487dd03c8f41f0"
+        },
+        {
+          "url": "https://www.newgeneralservicelist.com/s/NAWL_12_lemmatized_for_teaching.csv",
+          "file": "NAWL_12_lemmatized_for_teaching.csv",
+          "sha256": "1790b0fa22c5815ebf5a9a15c9363c03a6e906c77bf217f99033734f1459137b"
+        },
+        {
+          "url": "https://www.newgeneralservicelist.com/s/NAWL_12_with_en_definitions.csv",
+          "file": "NAWL_12_with_en_definitions.csv",
+          "sha256": "2eca6b402b2cd17a8a0ce79f0ab6880bef8af2f4dbab38d045321cecaa3284a4"
+        }
+      ]
+    },
+    {
+      "id": "tsl",
+      "lang": "en",
+      "title": "TOEIC Service List 1.2 (~1.200 từ TOEIC)",
+      "homepage": "https://www.newgeneralservicelist.com/toeic-service-list",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Browne, C., & Culligan, B. The TOEIC Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0",
+      "fields": [
+        "lemma",
+        "rank",
+        "frequency",
+        "word_family",
+        "definition_en"
+      ],
+      "levels": [
+        "TOEIC"
+      ],
+      "format": "csv, xlsx",
+      "approx_size": "0.3 MB",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:51:03Z",
+      "urls": [
+        {
+          "url": "https://www.newgeneralservicelist.com/s/TSL_12_stats.csv",
+          "file": "TSL_12_stats.csv",
+          "sha256": "2259df25a1077b04067ef0c0e9e4c98b46c91e4d539741dfaceba88651ff486d"
+        },
+        {
+          "url": "https://www.newgeneralservicelist.com/s/TSL_12_lemmatized_for_teaching.csv",
+          "file": "TSL_12_lemmatized_for_teaching.csv",
+          "sha256": "aca322f1e8b55c9c85e8b9f04ea384a2fcb069019e6e77fff3eb141ee2b67929"
+        },
+        {
+          "url": "https://www.newgeneralservicelist.com/s/TSL_12_definitions.xlsx",
+          "file": "TSL_12_definitions.xlsx",
+          "sha256": "c218acb24db0734498a4e175205c96ebb4981bd30542029868d37b3c0a772e74"
+        }
+      ]
+    },
+    {
+      "id": "bsl",
+      "lang": "en",
+      "title": "Business Service List 1.20 (~1.700 từ tiếng Anh thương mại)",
+      "homepage": "https://www.newgeneralservicelist.com/business-service-list",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Browne, C., & Culligan, B. The Business Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0",
+      "fields": [
+        "lemma",
+        "rank",
+        "frequency",
+        "word_family"
+      ],
+      "levels": [
+        "business"
+      ],
+      "format": "csv",
+      "approx_size": "0.2 MB",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:48:43Z",
+      "urls": [
+        {
+          "url": "https://www.newgeneralservicelist.com/s/BSL_120_stats.csv",
+          "file": "BSL_120_stats.csv",
+          "sha256": "45055265eb4e74c65f5d26edabbc1a0da38c45bbb924cd9bd01fd391b74ff157"
+        },
+        {
+          "url": "https://www.newgeneralservicelist.com/s/BSL_120_lemmatized_for_teaching.csv",
+          "file": "BSL_120_lemmatized_for_teaching.csv",
+          "sha256": "0073a91b4186dc0bba0960f2ed9486bd117177403f4e0ac9f3738474f2b2a3c9"
+        }
+      ]
+    },
+    {
+      "id": "fvdp-en-vi",
+      "lang": "en",
+      "title": "Free Vietnamese Dictionary Project: từ điển Anh-Việt (Hồ Ngọc Đức)",
+      "homepage": "https://vi.wiktionary.org/wiki/Wiktionary:Ngu%E1%BB%93n_g%E1%BB%91c/FVDP",
+      "licence": "GPL-2.0-or-later",
+      "licence_url": "https://vi.wiktionary.org/wiki/Wiktionary:Ngu%E1%BB%93n_g%E1%BB%91c/FVDP",
+      "attribution": "Copyright (c) 1997-2004 Ho Ngoc Duc and the Free Vietnamese Dictionary Project, GNU GPL v2+",
+      "fields": [
+        "headword_en",
+        "ipa",
+        "pos",
+        "gloss_vi",
+        "examples"
+      ],
+      "levels": [],
+      "format": "DICT / StarDict",
+      "approx_size": "~10 MB",
+      "manual": true,
+      "instructions": "Trang tải gốc informatik.uni-leipzig.de/~duc/Dict/install.html đã 404 (kiểm 2026-12-23). Lấy StarDict-AnhViet_VietAnh.zip từ bản lưu web.archive.org của trang đó, đặt vào local/sources/en/fvdp-en-vi/ rồi thêm url + sha256. Phần lớn FVDP đã được nhập vào vi.wiktionary nên kaikki-viwiktionary đã phủ một phần. GPL là copyleft cho cả cơ sở dữ liệu: cân nhắc trước khi đóng gói vào app.",
+      "fetched_at": null,
+      "urls": []
+    },
+    {
+      "id": "tatoeba-eng",
+      "lang": "en",
+      "title": "Tatoeba: câu tiếng Anh (toàn bộ, lọc câu có liên kết tiếng Việt khi nhập), liên kết sang Việt, siêu dữ liệu audio",
+      "homepage": "https://tatoeba.org/en/downloads",
+      "licence": "CC-BY-2.0-FR",
+      "licence_url": "https://tatoeba.org/en/terms_of_use",
+      "attribution": "Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv",
+      "fields": [
+        "sentence",
+        "link_vie",
+        "audio_meta"
+      ],
+      "levels": [],
+      "format": "tsv, bzip2",
+      "approx_size": "29 MB (nén)",
+      "rolling": true,
+      "manual": false,
+      "fetched_at": "2026-12-23T15:51:23Z",
+      "note": "Tatoeba không có bản xuất eng lọc theo vie; tải cả eng_sentences rồi lọc theo eng-vie_links khi nhập.",
+      "urls": [
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/eng/eng-vie_links.tsv.bz2",
+          "file": "eng-vie_links.tsv.bz2",
+          "sha256": "372a0de3afb0dc0ae4aa8781515a013144b030e20395c281edf0c3fbed071ab8"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2",
+          "file": "eng_sentences.tsv.bz2",
+          "sha256": "3de4dfae557e97f78f579501f465af0623981aa51bcc56254277196c7258c347"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences_with_audio.tsv.bz2",
+          "file": "eng_sentences_with_audio.tsv.bz2",
+          "sha256": "c1fbdcfe58c77c37f83f1455716425ff5fea549a30f40d4652f33391900efee9"
+        }
+      ]
+    },
+    {
+      "id": "unihan",
+      "lang": "multi",
+      "title": "Unihan (kVietnamese, kHanyuPinyin, kMandarin, kHangul, kJapaneseOn/Kun, số nét, bộ thủ)",
+      "homepage": "https://www.unicode.org/charts/unihan.html",
+      "licence": "Unicode-3.0",
+      "licence_url": "https://www.unicode.org/license.txt",
+      "attribution": "Unihan Database, (c) 1991-2026 Unicode, Inc., Unicode License v3",
+      "fields": [
+        "han_viet",
+        "pinyin",
+        "hangul",
+        "on",
+        "kun",
+        "strokes",
+        "radical"
+      ],
+      "levels": [],
+      "format": "zip (txt)",
+      "approx_size": "8 MB (nén), 45 MB (giải nén)",
+      "manual": false,
+      "fetched_at": "2026-12-23T15:48:44Z",
+      "urls": [
+        {
+          "from": "scripts/zh/sources.json#unihan"
+        }
+      ]
+    },
+    {
+      "id": "tatoeba-vie",
+      "lang": "multi",
+      "title": "Tatoeba: câu tiếng Việt (đích của mọi liên kết *-vie)",
+      "homepage": "https://tatoeba.org/en/downloads",
+      "licence": "CC-BY-2.0-FR",
+      "licence_url": "https://tatoeba.org/en/terms_of_use",
+      "attribution": "Tatoeba (https://tatoeba.org), CC BY 2.0 FR",
+      "fields": [
+        "sentence_vi"
+      ],
+      "levels": [],
+      "format": "tsv, bzip2",
+      "approx_size": "0.4 MB (nén)",
+      "rolling": true,
+      "manual": false,
+      "fetched_at": "2026-12-23T15:51:23Z",
+      "urls": [
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/vie/vie_sentences.tsv.bz2",
+          "file": "vie_sentences.tsv.bz2",
+          "sha256": "a0125e3b17c0c6c308f0d47504ab25b994e8575c7fd5544a58758153c5687be2"
+        }
+      ]
+    },
+    {
+      "id": "kaikki-viwiktionary",
+      "lang": "multi",
+      "title": "Wiktionary tiếng Việt trích bởi wiktextract (kaikki.org): nghĩa Việt cho từ Trung/Nhật/Hàn/Anh",
+      "homepage": "https://kaikki.org/viwiktionary/rawdata.html",
+      "licence": "CC-BY-SA-4.0 AND GFDL-1.3-or-later",
+      "licence_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "attribution": "Wiktionary tiếng Việt (https://vi.wiktionary.org), CC BY-SA 4.0 / GFDL; trích xuất: Tatu Ylonen, Wiktextract (LREC 2022), kaikki.org",
+      "fields": [
+        "word",
+        "lang_code",
+        "pos",
+        "gloss_vi",
+        "han_viet",
+        "pronunciation",
+        "examples",
+        "translations"
+      ],
+      "levels": [],
+      "format": "jsonl, gzip",
+      "approx_size": "34 MB (nén), 275 MB (giải nén)",
+      "rolling": true,
+      "manual": false,
+      "extract": false,
+      "fetched_at": "2026-12-23T15:51:31Z",
+      "note": "Không giải nén sẵn (275 MB): đọc trực tiếp bằng zlib.createGunzip khi nhập.",
+      "urls": [
+        {
+          "url": "https://kaikki.org/viwiktionary/raw-wiktextract-data.jsonl.gz",
+          "file": "raw-wiktextract-data.jsonl.gz",
+          "sha256": "6b25aeaf710bb39f8f2a9bf70749ce045308c6788dbcd75b263719123f4f93c0"
+        }
+      ]
+    },
+    {
+      "id": "commons-audio",
+      "lang": "multi",
+      "title": "Wikimedia Commons / Lingua Libre: file phát âm từ",
+      "homepage": "https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation",
+      "licence": "per-file (CC-BY-SA-4.0 phần lớn, CC0, CC-BY)",
+      "licence_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "attribution": "Ghi tác giả và giấy phép theo từng file trên Wikimedia Commons",
+      "fields": [
+        "audio"
+      ],
+      "levels": [],
+      "format": "ogg/wav",
+      "approx_size": "rất lớn (hàng chục GB toàn bộ)",
+      "manual": true,
+      "instructions": "Không có danh sách siêu dữ liệu gọn để tải hàng loạt: giấy phép nằm ở từng file. Khi cần, dùng API commons.wikimedia.org (categorymembers trong Category:Lingua_Libre_pronunciation-cmn/-jpn/-kor/-eng/-vie, prop=imageinfo&iiprop=extmetadata) cho từng từ đã chọn, lưu kèm tác giả + giấy phép, tôn trọng giới hạn API. Không tải toàn bộ.",
+      "fetched_at": null,
+      "urls": []
+    }
+  ]
+}

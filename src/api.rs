@@ -257,6 +257,7 @@ pub fn router(state: AppState) -> Router {
         .merge(crate::timer::routes())
         .merge(crate::zh::routes())
         .merge(crate::ja::routes())
+        .merge(crate::cjk::strokes::routes())
         .fallback(|| async { ApiError::not_found() })
         .layer(DefaultBodyLimit::max(64 * 1024))
         .layer(middleware::from_fn_with_state(state.clone(), exam_scope))

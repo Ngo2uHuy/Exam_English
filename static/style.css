@@ -782,3 +782,23 @@ body:not([data-ja-romaji=on]) .ja-romaji{display:none}
 .leech-row{display:flex;gap:var(--s3);align-items:center;justify-content:space-between;flex-wrap:wrap}
 
 .rp-review-link { color: var(--accent, #2563eb); font-weight: 600; text-decoration: underline; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+/* Stroke-order writing board (cjk.js strokeWriter): the SVG takes raw pointer input, so the page must not scroll under the pen. */
+.sw-panel{max-width:440px}
+.sw-host{width:min(100%,360px);aspect-ratio:1;margin-inline:auto}
+.sw-board{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--surface);border:2px solid var(--border-strong);border-radius:var(--r-md);cursor:crosshair}
+.sw-grid line{stroke:var(--border);stroke-width:4;stroke-dasharray:18 14}
+.sw-outline path{fill:var(--border)}
+.sw-quiz .sw-outline{display:none}
+.sw-filled{fill:var(--text)}
+.sw-pen{fill:none;stroke:var(--text);stroke-width:180;stroke-linecap:round;stroke-linejoin:round}
+.sw-num circle{fill:var(--primary)}
+.sw-num text{fill:var(--on-primary);font:700 44px var(--font)}
+.sw-ink{fill:none;stroke:var(--primary);stroke-width:30;stroke-linecap:round;stroke-linejoin:round}
+.sw-hint-stroke{fill:var(--warn);opacity:.55}
+.sw-hint-start{fill:var(--error)}
+.sw-shake{animation:sw-shake .35s;border-color:var(--error)}
+.sw-snap{animation:sw-snap .25s ease-out}
+.sw-controls select{width:auto}
+@keyframes sw-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes sw-snap{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sw-shake,.sw-snap{animation:none}}

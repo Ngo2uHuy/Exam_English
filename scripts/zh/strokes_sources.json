@@ -1,0 +1,27 @@
+{
+  "note": "Nguồn dữ liệu thứ tự nét (tập viết). Bản thô nằm ở local/zh-sources/ (gitignore). Chạy: node scripts/zh/build_strokes.cjs --fetch --pin để tải và ghim sha256. Ghim cả file graphics.txt (~9.500 chữ) nên thêm cấp HSK mới không cần tải lại.",
+  "files": [
+    {
+      "id": "mmah-copying",
+      "path": "mmah/COPYING",
+      "url": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/COPYING",
+      "license": "Ghi chú giấy phép của Make Me a Hanzi (graphics.txt theo Arphic Public License)",
+      "sha256": "26fa6b699b32401de4b75a4af574c2e0a99b3df6cb12df9313d257ee4634359c"
+    },
+    {
+      "id": "mmah-apl",
+      "path": "mmah/APL/english/ARPHICPL.TXT",
+      "url": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/APL/english/ARPHICPL.TXT",
+      "license": "Arphic Public License (văn bản giấy phép)",
+      "sha256": "3a5e90c0957524a89e48203febcd4492ca4393678abaa7e5b4d70f3ff32b386d"
+    },
+    {
+      "id": "mmah-graphics",
+      "path": "mmah/graphics.txt",
+      "url": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/graphics.txt",
+      "license": "Arphic Public License (Make Me a Hanzi, Shaunak Kishore; từ phông Arphic PL KaitiM GB / UKai)",
+      "version": "commit bddc96d (2026-03-08)",
+      "sha256": "a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee"
+    }
+  ]
+}

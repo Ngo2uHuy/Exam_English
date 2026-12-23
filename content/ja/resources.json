@@ -23,10 +23,24 @@
       "skill": "general",
       "kind": "reference",
       "access": "free",
-      "license_note_vi": "Unicode License v3 (© 1991-2026 Unicode, Inc.); phải giữ thông báo bản quyền. Dự án dùng số nét, bộ thủ, cờ Jōyō và cách đọc on/kun (kJapanese) để đối chiếu; Hán Việt, nghĩa Việt do dự án tự soạn. Không dùng KANJIDIC2, KanjiVG, JMdict.",
+      "license_note_vi": "Unicode License v3 (© 1991-2026 Unicode, Inc.); phải giữ thông báo bản quyền. Dự án dùng số nét, bộ thủ, cờ Jōyō và cách đọc on/kun (kJapanese) để đối chiếu; Hán Việt, nghĩa Việt do dự án tự soạn. Không dùng KANJIDIC2, JMdict.",
       "description_vi": "Cơ sở dữ liệu chữ Hán của Unicode: số nét, bộ thủ, cách đọc tiếng Nhật.",
       "verified_at": "2026-12-23",
       "check_note_vi": "Dữ liệu lấy từ Unihan.zip (Unicode 18.0.0), sha256 ghim trong scripts/ja/sources.json."
+    },
+    {
+      "id": "web-ja-kanjivg",
+      "title": "KanjiVG: thứ tự nét kana và kanji (Ulrich Apel)",
+      "provider": "KanjiVG (Ulrich Apel)",
+      "url": "https://kanjivg.tagaini.net/",
+      "exam": "jlpt",
+      "skill": "general",
+      "kind": "reference",
+      "access": "free",
+      "license_note_vi": "CC BY-SA 3.0 (© 2009-2013 Ulrich Apel). Dự án dùng đường tâm nét của kana và kanji cho phần Tập viết, đổi sang hộp 1024 và tô dày thành viền nét; file dẫn xuất content/ja/strokes/{kana,kanji}.json giữ giấy phép CC BY-SA 3.0 và ghi công KanjiVG.",
+      "description_vi": "Dữ liệu SVG thứ tự nét cho chữ Nhật: mỗi nét một đường, đánh số theo thứ tự viết.",
+      "verified_at": "2026-12-23",
+      "check_note_vi": "Dữ liệu lấy từ kanjivg-20260714.xml.gz (release r20260714), sha256 ghim trong scripts/ja/strokes_sources.json."
     },
     {
       "id": "web-ja-marugoto",

@@ -1382,3 +1382,37 @@ async fn ielts_short_mocks_take_one_part_per_skill_and_mock_notes_fit_the_exam()
             .contains("IELTS")
     );
 }
+
+/// Stroke-order API: session required, one character, 404 for unknown lang or character.
+#[tokio::test]
+async fn strokes_api_serves_each_language_and_404s_missing() {
+    let (_, app, cookie, _) = setup();
+    let get = |url: &'static str| req(&app, &cookie, "GET", url, Value::Null);
+    let ten = ok(get("/api/strokes/zh/%E5%8D%81").await);
+    assert_eq!(ten["char"], "十");
+    assert_eq!(ten["strokes"].as_array().unwrap().len(), 2);
+    assert_eq!(ten["medians"].as_array().unwrap().len(), 2);
+    // 十: horizontal first (left to right), then vertical (top to bottom); y points down.
+    let m = &ten["medians"];
+    assert!(m[0][0][0].as_i64() < m[0][1][0].as_i64());
+    assert!(m[1][0][1].as_i64() < m[1][1][1].as_i64());
+    let a = ok(get("/api/strokes/ja/%E3%81%82").await);
+    assert_eq!(a["strokes"].as_array().unwrap().len(), 3);
+    let ieung = ok(get("/api/strokes/ko/%E3%85%87").await);
+    assert_eq!(ieung["strokes"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        get("/api/strokes/ko/%E5%8D%81").await.0,
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(
+        get("/api/strokes/fr/%E5%8D%81").await.0,
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(
+        get("/api/strokes/zh/%F0%A0%80%80").await.0,
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(get("/api/strokes/zh/ab").await.0, StatusCode::BAD_REQUEST);
+    let anonymous = req(&app, "", "GET", "/api/strokes/zh/%E5%8D%81", Value::Null).await;
+    assert_eq!(anonymous.0, StatusCode::UNAUTHORIZED);
+}

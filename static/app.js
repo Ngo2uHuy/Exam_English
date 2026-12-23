@@ -2262,25 +2262,42 @@ function courseReadingAids(node, item) {
   if (typeof item.show_furigana === 'boolean') node.dataset.furigana = item.show_furigana ? 'on' : 'off';
   if (item.show_pinyin === false) node.dataset.pinyin = 'off';
 }
-// Handwriting card: the learner writes on paper, flips to see the character, then rates Quên/Nhớ (keys 1/2).
+// Handwriting card: the learner writes the character on the stroke board from memory (quiz mode); 0–1 mistakes
+// grade as Nhớ, more as Quên. Characters without stroke data, or "Viết trên giấy", keep the paper + self-grade flow (keys 1/2).
 function courseWriteCard(q, card, controls, submit) {
   if (q.context) {
     const ctx = el('div',undefined,'stack write-context'), text = el('p',q.context.text,'zh-prompt'); text.lang = 'zh-CN';
     ctx.append(text,el('p',q.context.pinyin,'zh-py muted'),el('p',q.context.vi,'muted')); card.append(ctx);
   }
-  card.append(el('small','Viết chữ còn thiếu lên giấy trước khi lật thẻ.','muted'));
-  const flip = button('Lật thẻ',() => {
-    const r = q.reveal || {}, box = el('div',undefined,'stack write-reveal'), term = el('p',r.term || '','zh-prompt hanzi-card'); term.lang = 'zh-CN';
+  const r = q.reveal || {}, ch = r.term || '';
+  const revealBox = () => {
+    const box = el('div',undefined,'stack write-reveal'), term = el('p',ch,'zh-prompt hanzi-card'); term.lang = 'zh-CN';
     const bits = [r.strokes ? `${r.strokes} nét` : '',r.radical_vi ? `bộ ${r.radical_vi}` : '',r.hanviet ? `Hán Việt: ${r.hanviet}` : ''].filter(Boolean);
     box.append(term); if (bits.length) box.append(el('p',bits.join(' · '),'muted'));
-    const rate = (label,answer) => { const node = button(label,async () => {
-      const buttons = [...controls.querySelectorAll('button')]; buttons.forEach(b => { b.disabled = true; });
-      try { await submit(answer); } catch (error) { buttons.forEach(b => { b.disabled = false; }); throw error; }
-    },true); node.dataset.answer = answer; return node; };
-    controls.replaceChildren(box,rate('Quên (1)','again'),rate('Nhớ (2)','good'));
+    return box;
+  };
+  const rate = (label,answer) => { const node = button(label,async () => {
+    const buttons = [...controls.querySelectorAll('button')]; buttons.forEach(b => { b.disabled = true; });
+    try { await submit(answer); } catch (error) { buttons.forEach(b => { b.disabled = false; }); throw error; }
+  },true); node.dataset.answer = answer; return node; };
+  const note = el('small','Viết chữ còn thiếu lên giấy trước khi lật thẻ.','muted');
+  const flip = button('Lật thẻ',() => {
+    controls.replaceChildren(revealBox(),rate('Quên (1)','again'),rate('Nhớ (2)','good'));
     experience?.animate(card,'flip'); controls.querySelector('button')?.focus();
   });
-  controls.append(flip);
+  card.append(note);
+  const strokes = globalThis.EnglishPathCjk?.strokes;
+  if ([...ch].length !== 1 || !strokes) { controls.append(flip); return; }
+  note.textContent = 'Viết chữ còn thiếu lên bảng theo đúng thứ tự nét. Sai tối đa 1 nét thì tính là Nhớ.';
+  const panel = strokes.writerPanel('zh',ch,{modes:['quiz'],onDone:({mistakes}) => {
+    const answer = mistakes <= 1 ? 'good' : 'again', label = answer === 'good' ? 'Nhớ' : 'Quên';
+    const result = el('p',`${mistakes} lỗi → ${label}`,'write-result'); result.dataset.answer = answer;
+    controls.replaceChildren(revealBox(),result,rate(`Tiếp tục (${label})`,answer));
+    experience?.animate(card,'flip'); controls.querySelector('button')?.focus();
+  }});
+  const paper = button('Viết trên giấy, tự chấm',() => { note.textContent = 'Viết chữ còn thiếu lên giấy trước khi lật thẻ.'; controls.replaceChildren(flip); },true);
+  controls.append(panel.el,paper);
+  void panel.ready.then(writer => { if (!writer && panel.el.isConnected) { note.textContent = 'Viết chữ còn thiếu lên giấy trước khi lật thẻ.'; controls.replaceChildren(flip); } });
 }
 
 async function runCourseQuiz(id,view,box,mode,lessonId,topicId) {
@@ -2790,6 +2807,7 @@ function zhLookupBox() {
         const line = el('p'); line.append(el('strong',entry.term),document.createTextNode(` ${entry.pinyin}${entry.hanviet ? ` · ${entry.hanviet}` : ''} · ${entry.meaning_vi}${entry.hsk ? ` · HSK ${entry.hsk === 7 ? '7–9' : entry.hsk}` : ''}`)); line.firstChild.lang = 'zh-CN'; box.append(line);
       }
     }
+    for (const ch of [...new Set([...(matches[0]?.text || '')].filter(c => zh.hasHan(c)))].slice(0,4)) box.append(writeToggle('zh',ch,`Tập viết ${ch}`));
     box.append(button('Đóng',() => { box.hidden = true; },true));
   }
   return {box,show};
@@ -2946,6 +2964,18 @@ async function renderZhVocab() {
   await load();
 }
 
+// "Tập viết" toggle for one character; the stroke board is fetched only when opened.
+function writeToggle(lang, ch, label = 'Tập viết') {
+  const box = el('div',undefined,'stack sw-toggle'); let panel = null;
+  const toggle = button(label,() => {
+    if (panel) { panel.el.remove(); panel = null; toggle.setAttribute('aria-expanded','false'); return; }
+    panel = globalThis.EnglishPathCjk.strokes.writerPanel(lang,ch); box.append(panel.el); toggle.setAttribute('aria-expanded','true');
+    return panel.ready;
+  },true);
+  toggle.setAttribute('aria-expanded','false'); toggle.dataset.write = ch; box.append(toggle);
+  return box;
+}
+
 async function openHanzi(ch) {
   page = 'vocab'; go(`#/vocab/hanzi/${slug(ch)}`);
   const view = shell('Chữ Hán','Số nét, bộ thủ, Hán Việt và các từ HSK có chứa chữ này.');
@@ -2956,7 +2986,7 @@ async function openHanzi(ch) {
   fact('Cách đọc',(c.readings || []).map(r => r.hanviet ? `${r.pinyin} (${r.hanviet})` : r.pinyin).join('; '));
   fact('Phồn thể',(c.trad || []).join(' '));
   fact('HSK nhận diện',c.hsk_read); fact('HSK viết',c.hsk_write);
-  card.append(big,facts,button('Nghe',() => speak([{text:c.char}]),true));
+  card.append(big,facts,button('Nghe',() => speak([{text:c.char}]),true),writeToggle('zh',c.char));
   if (c.status === 'draft') card.append(el('small','AI đã rà, chưa có người bản ngữ rà.','muted'));
   const words = el('div',undefined,'grid zh-grid'); for (const w of data.words) {
     const item = el('section',undefined,'card stack zh-entry'), head = el('div',undefined,'hanzi-card hanzi-small'); head.lang = 'zh-CN'; head.append(zh.ruby([[w.term,w.pinyin]]));
@@ -3129,7 +3159,7 @@ async function openKanji(ch) {
   fact('Hán Việt',k.hanviet,'ja-hv');
   fact('Hán Việt theo âm On',Object.entries(k.on_hv || {}).map(([on,hv]) => `${on} → ${hv}`),'ja-hv');
   fact('Nghĩa',k.meaning_vi);
-  card.append(big,facts,button('Nghe',() => speak([{text:k.char,...(k.on?.[0] || k.kun?.[0] ? {reading:ja.toHira([...(k.kun?.[0] || k.on[0])].filter(c => c !== '.' && c !== '-').join(''))} : {})}]),true));
+  card.append(big,facts,button('Nghe',() => speak([{text:k.char,...(k.on?.[0] || k.kun?.[0] ? {reading:ja.toHira([...(k.kun?.[0] || k.on[0])].filter(c => c !== '.' && c !== '-').join(''))} : {})}]),true),writeToggle('ja',k.char));
   if (k.status === 'draft') card.append(el('small','AI đã rà, chưa có người bản ngữ rà.','muted'));
   const words = el('div',undefined,'grid zh-grid');
   for (const w of data.words) {
@@ -3171,7 +3201,7 @@ function gateBanner(kind, lines, gate) {
   return box;
 }
 const KANA_SETS = [['hira','Hiragana'],['kata','Katakana'],['both','Cả hai']];
-const KANA_MODES = [['listen','Nghe & chọn'],['type','Gõ kana từ romaji'],['read','Đọc kana ra romaji']];
+const KANA_MODES = [['listen','Nghe & chọn'],['type','Gõ kana từ romaji'],['read','Đọc kana ra romaji'],['write','Tập viết']];
 const KANA_FEEDBACK = {voicing:'Sai âm đục / bán đục (゛ ゜)',small:'Sai chữ nhỏ (ゃ ゅ ょ ぁ…)',long:'Sai trường âm',sokuon:'Sai っ (âm ngắt)',look_alike:'Nhầm với chữ có hình giống nhau',wrong:'Chưa đúng'};
 const kanaState = {mode:'listen',focus:'basic',set:'hira',script:'hira'};
 function kanaTable(name, rows, cols, script) {
@@ -3241,9 +3271,18 @@ async function renderKana() {
   }
   async function next() {
     const mine = ++epoch; stopAudio();
+    if (kanaState.mode === 'write') { drawWrite(); return; }
     drill.replaceChildren(el('p','Đang tải…','muted'));
     const data = await api(`/ja/kana?mode=${kanaState.mode}&set=${kanaState.set}&focus=${kanaState.focus}`); if (mine !== epoch || !view.isConnected) return;
     kanaGate = data.gate || kanaGate; drawStats(data.stats); drawDrill(data);
+  }
+  // Writing practice is client-side only: a random kana from the chosen group and script on the stroke board.
+  function drawWrite() {
+    const pool = (kanaState.focus === 'dakuten' ? KANA_DAKU : KANA_BASIC).flatMap(row => row.split(' ')).filter(c => c !== '_');
+    const base = pool[Math.floor(Math.random() * pool.length)], script = kanaState.set === 'both' ? (Math.random() < .5 ? 'hira' : 'kata') : kanaState.set;
+    const ch = script === 'kata' ? ja.toKata(base) : base, prompt = el('h2',`${ch} · ${base === 'を' ? 'wo' : jaRomaji(base)}`,'zh-prompt'); prompt.lang = 'ja';
+    const panel = globalThis.EnglishPathCjk.strokes.writerPanel('ja',ch);
+    drill.replaceChildren(el('p','Xem thứ tự nét, tô theo viền rồi tự viết lại bằng chuột, ngón tay hoặc bút.','eyebrow'),prompt,panel.el,button('Chữ tiếp theo',() => next()));
   }
   function drawDrill(d) {
     drill.replaceChildren();

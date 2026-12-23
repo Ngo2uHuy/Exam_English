@@ -1,0 +1,6 @@
+# Generated content is checked byte-for-byte by the build scripts, so keep LF on every platform.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.wav binary

@@ -26,6 +26,8 @@ pub struct Library {
     pub grammar_exercises: Vec<crate::grammar::Exercise>,
     pub zh_chars: Vec<crate::zh::hanzi::ZhChar>,
     pub ja_kanji: Vec<crate::ja::kanji::JaKanji>,
+    /// Stroke-order data per language (zh, ja, ko): char -> outlines and medians.
+    pub strokes: HashMap<String, HashMap<String, crate::cjk::strokes::StrokeChar>>,
     item_idx: HashMap<String, usize>,
     task_idx: HashMap<String, usize>,
     word_idx: HashMap<String, usize>,
@@ -219,6 +221,10 @@ impl Library {
                     ));
                 }
             }
+            if let Some(value) = obj.get("char_strokes") {
+                matched = true;
+                crate::cjk::strokes::load(&name, value, &mut lib, &mut rep);
+            }
             if !matched {
                 rep.errors
                     .push(format!("{name}: cần khoá items/tasks/words/lessons"));
@@ -256,6 +262,7 @@ impl Library {
         crate::zh::validate::chars(&lib, &mut rep.errors, &mut rep.warnings);
         crate::ja::validate::vocab(&lib, &mut rep.errors, &mut rep.warnings);
         crate::ja::validate::kanji(&lib, &mut rep.errors);
+        crate::cjk::strokes::validate(&lib, &mut rep.errors, &mut rep.warnings);
         let course_lang: HashMap<&str, &str> = lib
             .courses
             .iter()

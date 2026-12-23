@@ -1,0 +1,20 @@
+{
+  "note": "Nguồn dữ liệu thứ tự nét (tập viết). Bản thô nằm ở local/ja-sources/ (gitignore). Chạy: node scripts/ja/build_strokes.cjs --fetch --pin để tải và ghim sha256. Ghim cả bản XML đầy đủ của KanjiVG nên thêm cấp JLPT mới không cần tải lại.",
+  "files": [
+    {
+      "id": "kanjivg-copying",
+      "path": "kanjivg/COPYING",
+      "url": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/COPYING",
+      "license": "CC BY-SA 3.0 (văn bản giấy phép của KanjiVG)",
+      "sha256": "d255e07978fd16ddfec38bc59dc9d857b885dd44ddbf4e79baf207d30746bdcc"
+    },
+    {
+      "id": "kanjivg-xml",
+      "path": "kanjivg/kanjivg-20260714.xml.gz",
+      "url": "https://github.com/KanjiVG/kanjivg/releases/download/r20260714/kanjivg-20260714.xml.gz",
+      "license": "CC BY-SA 3.0, Copyright (C) 2009-2013 Ulrich Apel (KanjiVG)",
+      "version": "release r20260714 (tag commit d95a976)",
+      "sha256": "d4a8e5e11533fe6a5d81a158b2c153964322641d2982c90a919461f3c06dca6b"
+    }
+  ]
+}

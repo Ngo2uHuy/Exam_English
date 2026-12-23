@@ -31,13 +31,16 @@ async function open(user) {
   return {page,async close() { await context.close(); assert.deepEqual(errors,[]); }};
 }
 
-test('handwriting card: flip reveals the character, Quên/Nhớ rate it (keys 1/2)', async () => {
+test('handwriting card: paper fallback, flip reveals the character, Quên/Nhớ rate it (keys 1/2)', async () => {
   const s = await open(hsk), p = s.page;
   try {
     await p.goto(server.base);
     await p.waitForFunction(() => typeof runAction === 'function' && document.querySelector('#view h1,#view h2'));
     await p.evaluate(() => runAction({page:'courses',params:{mode:'learn',course_id:'zh-handwriting'}}));
     await toQuiz(p);
+    // The stroke board (quiz mode) is the default; "Viết trên giấy" switches to the self-graded paper flow.
+    await p.locator('.sw-board.sw-quiz').waitFor();
+    await p.getByRole('button',{name:'Viết trên giấy, tự chấm'}).click();
     const flip = p.getByRole('button',{name:'Lật thẻ'}); await flip.waitFor();
     assert.equal(await p.locator('.write-reveal').count(),0,'character hidden before the flip');
     assert.ok(await p.locator('#view .eyebrow',{hasText:'Viết chữ Hán'}).count() >= 1);

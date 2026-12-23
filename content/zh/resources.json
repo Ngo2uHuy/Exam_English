@@ -237,6 +237,20 @@
       "description_vi": "Tổng quan kỳ thi HSK: khung 3 giai đoạn 9 cấp năm 2021, đại cương 2025 và cấu trúc đề; dùng để theo dõi thay đổi HSK 3.0. Đối chiếu với trang chính thức của Chinese Testing International khi cần.",
       "verified_at": "2026-12-23",
       "check_note_vi": "Đã mở trang ngày 2026-12-23. Trang chinesetest.cn không truy cập được lúc kiểm tra nên không đưa vào."
+    },
+    {
+      "id": "web-zh-makemeahanzi",
+      "title": "Make Me a Hanzi: thứ tự nét chữ Hán (Shaunak Kishore)",
+      "provider": "skishore (GitHub)",
+      "url": "https://github.com/skishore/makemeahanzi",
+      "exam": "hsk",
+      "skill": "general",
+      "kind": "reference",
+      "access": "free",
+      "license_note_vi": "graphics.txt phân phối theo Arphic Public License (bắt nguồn từ phông Arphic PL KaitiM GB / UKai); dự án giữ bản giấy phép ở content/zh/strokes/ARPHICPL.TXT. Dùng viền nét và đường tâm cho phần Tập viết, chỉ các chữ có trong nội dung.",
+      "description_vi": "Dữ liệu viền nét và đường tâm theo thứ tự viết của hơn 9.000 chữ Hán.",
+      "verified_at": "2026-12-23",
+      "check_note_vi": "Đã xem COPYING và APL/; ghim commit bddc96d và sha256 trong scripts/zh/strokes_sources.json."
     }
   ]
 }

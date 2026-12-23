@@ -82,6 +82,12 @@ async fn run() -> anyhow::Result<()> {
             library.grammar_exercises.len()
         );
         println!(
+            "Thứ tự nét (tập viết): {}",
+            ["zh", "ja", "ko"]
+                .map(|l| format!("{l} {} chữ", library.strokes.get(l).map_or(0, |t| t.len())))
+                .join("; ")
+        );
+        println!(
             "Kho từ vựng (EnglishMoMo + tự soạn): {} khóa; {} bài; {} mục từ",
             library.courses.len(),
             library.course_lessons.len(),

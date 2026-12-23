@@ -1,20 +1,67 @@
 # English Path
 
-Ứng dụng Rust/Axum luyện TOEIC và IELTS Academic, giao diện tiếng Việt, SQLite lưu dữ liệu tại máy.
+Ứng dụng Rust/Axum luyện thi tiếng Anh (TOEIC, IELTS Academic), tiếng Trung (HSK 1–3) và tiếng Nhật (JLPT N5–N4). Giao diện tiếng Việt, nhiều tài khoản, SQLite lưu dữ liệu tại máy.
 
-## Chạy
+## Hướng dẫn chạy
+
+### 1. Cài đặt
+
+- **Rust** stable mới (edition 2024, Rust 1.85 trở lên): cài bằng [rustup](https://rustup.rs).
+- **Node.js 24+**: chỉ cần khi chạy test hoặc script dữ liệu, không cần để chạy app.
+- Tuỳ chọn: runtime và model Supertonic-3 của SuperMOOO để có giọng đọc local (xem bảng biến môi trường bên dưới). Thiếu thì app dùng giọng của trình duyệt.
+
+### 2. Chạy lần đầu
 
 ```powershell
-cargo run -- validate
-cargo run -- stats
-cargo run -- serve
+cd D:\Project\Exam_English
+cargo build --release
+.\target\release\exam_english.exe validate   # kiểm nội dung trong content/, phải 0 lỗi
+.\target\release\exam_english.exe serve      # không truyền command cũng là serve
 ```
 
-Mở <http://127.0.0.1:8080>, tạo tài khoản, lưu mục tiêu rồi chọn **Luyện tập** hoặc **Thi thử & chẩn đoán**. Không truyền command cũng chạy `serve`. HTML/CSS/JS được nhúng trong binary; thay đổi giao diện cần build lại.
+Mở <http://127.0.0.1:8080>, tạo tài khoản, chọn ngôn ngữ/kỳ thi và mục tiêu rồi bắt đầu học. Server chỉ nghe trên `127.0.0.1`; dừng bằng `Ctrl+C`.
+
+Database `exam_english.db` được tạo ở thư mục chạy lệnh. Migration trong `migrations/` tự chạy khi `serve` khởi động.
+
+Khi phát triển có thể dùng `cargo run -- serve` (bản debug, build nhanh hơn nhưng chạy chậm hơn). HTML/CSS/JS được nhúng trong binary, nên sửa `static/` xong phải build lại.
+
+### 3. Lệnh khác
+
+| Lệnh | Tác dụng |
+| --- | --- |
+| `exam_english.exe validate` | Kiểm toàn bộ JSON trong `content/`; lỗi thì exit code khác 0 |
+| `exam_english.exe stats` | In số bài, câu, từ theo từng phần |
+| `exam_english.exe --help` | In cách dùng |
+
+### 4. Cập nhật bản mới
+
+1. Dừng server đang chạy.
+2. Sao lưu database, chép cả 3 file: `exam_english.db`, `exam_english.db-wal`, `exam_english.db-shm`. Ví dụ: `Copy-Item exam_english.db* local\`.
+3. `git pull`, rồi `cargo build --release`.
+4. Chạy lại `.\target\release\exam_english.exe serve`. Migration mới tự áp dụng; không quay lại bản cũ được nếu không có bản sao lưu.
+
+### 5. Ví dụ đổi cổng hoặc database
 
 ```powershell
-cargo build
-cargo test --all-targets
+$env:PORT = '9000'
+$env:DB_PATH = 'D:\data\exam.db'
+.\target\release\exam_english.exe serve
+```
+
+### 6. Chấm AI (tuỳ chọn)
+
+Chỉ cần nếu muốn dùng nút **Chấm AI** cho bài Viết/Nói. Đặt thông tin xác thực Anthropic API trong biến môi trường, ví dụ `$env:ANTHROPIC_API_KEY = '...'`, trước khi chạy `serve`. Không đặt thì nút chấm AI bị ẩn, mọi phần chấm offline vẫn chạy.
+
+### 7. Kiểm tra trước khi commit
+
+```powershell
+cargo fmt --check
+cargo clippy -q --all-targets -- -D warnings
+cargo test -q
+cargo build -q
+.\target\debug\exam_english.exe validate
+node scripts/ja/build_lexicon.cjs --check
+node --test --test-concurrency=1 --test-timeout=180000 tests/*.cjs   # ~15 phút, cần Playwright (xem "Kiểm tra giao diện")
 ```
 
 Biến môi trường đang dùng:
@@ -41,9 +88,21 @@ Biến môi trường đang dùng:
 | `LOCAL_TTS_RUNTIME` | tự tìm trong Tools/tools | Ghi đè đường dẫn runtime đã cài, không tải model tự động |
 | `ZH_LOCAL_TTS` | tắt | `1` bật giọng tiếng Trung local Qwen3-TTS 1.7B CustomVoice Q8 qua cùng `audiocpp_server` (cần `LOCAL_TTS_RUNTIME`/runtime đã cài). Mặc định tắt: tiếng Trung dùng giọng `zh-CN` của trình duyệt, không có giọng thì hiện transcript. Đo trên CPU: lần đầu ~90 giây (gồm nạp model ~2,7 GB, RAM ~3 GB), câu ngắn khi model đã nạp ~35 giây cho ~16 giây audio, chậm hơn thời gian thực; mỗi câu tối đa 200 ký tự, kết quả được cache theo text+giọng. Giọng: `vivian`/`serena` (nữ), `uncle_fu`/`eric`/`aiden`/`ryan` (nam) |
 | `ZH_TTS_MODEL` | `<Models>/native_tts/Qwen3TTS/qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf` | Ghi đè đường dẫn model Qwen3-TTS (chỉ dùng khi `ZH_LOCAL_TTS=1`) |
+| `JA_LOCAL_TTS` | tắt | `1` bật giọng tiếng Nhật local Supertonic-3 (cần runtime/model như trên); tắt thì dùng giọng `ja-JP` của trình duyệt |
+| `JA_TTS_INPUT` | (trống) | `kana` gửi cách đọc kana thay cho chữ kanji vào model tiếng Nhật, tránh đọc sai âm Hán |
 | `TTS_CACHE_DIR` | `local/tts` | Cấu hình, log và cache WAV riêng theo user của Exam_English |
 
 Đường dẫn tương đối tính từ thư mục chạy command. `validate` và `stats` không tạo database. Thư mục không tồn tại, không có JSON hoặc nội dung lỗi đều trả exit code khác 0; `serve` cũng từ chối khởi động nếu nội dung lỗi.
+
+### 8. Thu thập dữ liệu mở
+
+```powershell
+node scripts/collect/collect.cjs --list            # xem danh mục nguồn
+node scripts/collect/collect.cjs [--lang ko] [--only krdict,unihan] [--update-hashes]
+node scripts/collect/collect.cjs --check           # kiểm sha256 offline
+```
+
+Tải từ điển, danh sách từ theo cấp, câu ví dụ và dữ liệu nét chữ có giấy phép mở (danh mục, giấy phép, ghi công ở `scripts/collect/catalog.json`) về `local/sources/<lang>/<id>/` (gitignore, kèm `extracted/` và `local/sources/manifest.json`). Đây chỉ là bản thô, chưa nhập vào `content/`. Phần lớn nguồn là CC BY-SA (CC-CEDICT, CVDICT, JMdict, KanjiVG, krdict, NGSL, Wiktionary): nội dung dẫn xuất phải ghi công và giữ cùng giấy phép. Nguồn `manual` chỉ in hướng dẫn tải tay.
 
 ## Đã sử dụng được
 
@@ -70,7 +129,7 @@ Biến môi trường đang dùng:
 
 Kho hiện có **221 item Nghe/Đọc, 145 task Viết/Nói, 750 từ và 40 bài học**, gồm 30 bài đọc/nghe mở rộng và 30 bài phát âm chung. Đã đủ nội dung để ghép đề TOEIC full và hai bộ IELTS L/R. Có 19 ảnh: 12 tranh gốc dùng cho Part 1 và các nhiệm vụ mô tả tranh, 7 biểu đồ/bản đồ IELTS Task 1 dựng theo dữ liệu. Xem [nguồn ảnh và cách dựng lại](content/assets/README.md). Số lượng và validator không thay thế thẩm định chuyên môn về độ khó hoặc chất lượng đề.
 
-Mục **Tài liệu web** có **40 liên kết từ 10 website** do người dùng yêu cầu, gồm 6 PDF chính thức. Có bộ lọc kỳ thi, nguồn, kỹ năng và từ khóa; mỗi mục ghi điều kiện truy cập, ngày kiểm tra và quyền sử dụng. Xem [MATERIALS.md](MATERIALS.md) hoặc [metadata JSON](content/resources/websites.json). Tài liệu bên ngoài được mở tại nguồn, không nhập vào ngân hàng đề tự soạn. Kiểm tra lại bằng `node scripts/resources_catalog.cjs --check-links` khi cần.
+Mục **Tài liệu web** có **59 liên kết từ 24 website**, gồm 6 PDF chính thức. Có bộ lọc kỳ thi, nguồn, kỹ năng và từ khóa; mỗi mục ghi điều kiện truy cập, ngày kiểm tra và quyền sử dụng. Xem [MATERIALS.md](MATERIALS.md) hoặc [metadata JSON](content/resources/websites.json). Tài liệu bên ngoài được mở tại nguồn, không nhập vào ngân hàng đề tự soạn. Kiểm tra lại bằng `node scripts/resources_catalog.cjs --check-links` khi cần.
 
 Mục **Khóa từ vựng** tích hợp EnglishMoMo: **26 khóa, 1.062 bài, 9.790 mục từ và 3.251 ảnh local**. Có học nhóm 5 từ, nghe/chọn/gõ, hỏi lại từ sai, FSRS-6, sổ tay và bảng xếp hạng; số từ đến hạn xuất hiện ở Tổng quan. Chạy độc lập project cũ. Xem [báo cáo chuyển và vị trí backup riêng](ENGLISHMOMO_MIGRATION.md).
 
@@ -125,14 +184,16 @@ Từ vựng HSK1-3 (1.000 từ) và bảng chữ nằm ở `content/zh/vocab` v�
 - [ivankra/hsk30](https://github.com/ivankra/hsk30): pinyin, phồn thể, cấp GF0025-2021 và bảng phồn→giản `src/zh/t2s.tsv`. MIT, © Ivan Krasilnikov, Shawky, Pleco Inc.
 - [Unihan](https://www.unicode.org/charts/unihan.html) (Unicode License v3, © 1991-2026 Unicode, Inc.): số nét, bộ thủ, cách đọc dùng để đối chiếu pinyin.
 - Nghĩa Việt, Hán Việt, từ loại, câu ví dụ, tên 214 bộ thủ và cách chia bài do dự án tự soạn. Không đóng gói CC-CEDICT. Mục `status: draft` là chưa được người rà soát.
+- [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (Shaunak Kishore), `graphics.txt` ghim commit bddc96d: thứ tự nét cho phần Tập viết, `content/zh/strokes/hanzi.json`. Dữ liệu bắt nguồn từ phông Arphic PL KaitiM GB / UKai, phân phối theo Arphic Public License (bản đầy đủ: `content/zh/strokes/ARPHICPL.TXT`). Sinh bằng `node scripts/zh/build_strokes.cjs` (nguồn ghim sha256 trong `scripts/zh/strokes_sources.json`, `--fetch --pin` để tải, `--check` để kiểm); bộ chữ lấy từ bảng chữ và từ vựng trong `content/zh/`, nên thêm cấp HSK chỉ cần chạy lại.
 
 ## Nguồn dữ liệu tiếng Nhật
 
-Từ vựng JLPT N5-N4 (1.317 từ) và kanji (245 chữ) nằm ở `content/ja/vocab` và `content/ja/kanji`; chỉ dùng nội bộ. Pipeline: `scripts/ja/extract_sources.cjs` (đọc `local/ja-sources/`, kiểm sha256 trong `scripts/ja/sources.json`) rồi `scripts/ja/build_lexicon.cjs`; thêm `--check` để kiểm sinh lại khớp byte, chạy được khi offline.
+Từ vựng JLPT N5-N4 (1.317 từ) và kanji (725 chữ) nằm ở `content/ja/vocab` và `content/ja/kanji`; chỉ dùng nội bộ. Pipeline: `scripts/ja/extract_sources.cjs` (đọc `local/ja-sources/`, kiểm sha256 trong `scripts/ja/sources.json`) rồi `scripts/ja/build_lexicon.cjs`; thêm `--check` để kiểm sinh lại khớp byte, chạy được khi offline.
 
 - [Jonathan Waller, JLPT N5-N1 lists](https://www.tanos.co.uk/jlpt/) (CC BY): danh sách từ/kanji và cấp N, lấy qua bản chép [Bluskyo/JLPT_Vocabulary](https://github.com/Bluskyo/JLPT_Vocabulary) ghim commit 4358f93 (mã MIT). JLPT N5-N1 vocabulary and kanji lists by Jonathan Waller (tanos.co.uk), CC BY. Không phải danh sách chính thức của JLPT.
 - [Unihan](https://www.unicode.org/charts/unihan.html) (Unicode License v3, © 1991-2026 Unicode, Inc.): số nét, bộ thủ, cờ Jōyō, cách đọc on/kun để đối chiếu.
-- Nghĩa Việt, Hán Việt, từ loại, câu ví dụ có furigana, tên bộ thủ và cách chia bài do dự án tự soạn. Không đóng gói JMdict, KANJIDIC2, KanjiVG hay dữ liệu CC BY-SA. N5 và kanji là `reviewed` sau khi tự đọc lại; N4 còn `draft`; furigana chưa có người Nhật bản ngữ rà.
+- [KanjiVG](https://kanjivg.tagaini.net) (© 2009-2013 Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)), bản r20260714: thứ tự nét kana và kanji cho phần Tập viết, `content/ja/strokes/{kana,kanji}.json`. Đã đổi đường tâm sang hộp 1024 và tô dày thành viền nét; hai file này là bản phái sinh nên **giữ giấy phép CC BY-SA 3.0**. Sinh bằng `node scripts/ja/build_strokes.cjs` (nguồn ghim sha256 trong `scripts/ja/strokes_sources.json`, `--fetch --pin` để tải, `--check` để kiểm); bộ kanji lấy từ bảng kanji và từ vựng trong `content/ja/`.
+- Nghĩa Việt, Hán Việt, từ loại, câu ví dụ có furigana, tên bộ thủ và cách chia bài do dự án tự soạn. Không đóng gói JMdict, KANJIDIC2; dữ liệu CC BY-SA chỉ có ở `content/ja/strokes/` (KanjiVG). N5 và kanji là `reviewed` sau khi tự đọc lại; N4 còn `draft`; furigana chưa có người Nhật bản ngữ rà.
 
 ## Hợp đồng API hiện tại
 

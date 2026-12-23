@@ -105,7 +105,7 @@ test('kana page: hiragana/katakana tables and the three drill modes with feedbac
     assert.match(await p.locator('.ja-kana-group').first().innerText(),/あ[\s\S]*a/);
     await p.getByRole('button',{name:'Katakana',exact:true}).first().click();
     assert.match(await p.locator('.ja-kana-group').first().innerText(),/ア/);
-    assert.equal(await p.locator('.ja-modes button[data-mode]').count(),3);
+    assert.equal(await p.locator('.ja-modes button[data-mode]').count(),4);
     assert.equal(await p.locator('.ja-kana-cell').first().evaluate(n => n.getBoundingClientRect().height >= 44),true);
     // Listen: keys 1-4 pick an option.
     await p.locator('.zh-drill [data-kb-choices] button').first().waitFor();
