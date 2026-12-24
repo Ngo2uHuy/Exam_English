@@ -25,6 +25,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/019_ko_drill.sql"),
     include_str!("../migrations/020_read_paths.sql"),
     include_str!("../migrations/021_learning_metrics.sql"),
+    include_str!("../migrations/022_ability_state.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.
@@ -619,7 +620,7 @@ mod tests {
         c.execute_batch(
             "INSERT INTO study_time_page VALUES(1,'2026-12-01','en','practice',30);
              INSERT INTO ux_events(user_id,kind,ms,taps) VALUES(1,'ttfq',900,1);
-             INSERT INTO ability_snapshots VALUES(1,'toeic','reading','2026-12-01',0.5,0.3,20);
+             INSERT INTO ability_snapshots(user_id,exam,skill,day,theta,se,n) VALUES(1,'toeic','reading','2026-12-01',0.5,0.3,20);
              INSERT INTO user_flags(user_id,flag,value) VALUES(1,'predictor_v2',1);
              DELETE FROM users WHERE id=1;",
         )

@@ -78,7 +78,6 @@ pub fn arm(user: i64, flag: &str, unit: &str) -> u8 {
 }
 
 /// Per-learner flag; off unless a row turns it on (decision 4: A/B flags default off).
-#[allow(dead_code)] // first caller: E2 predictor_v2
 pub fn flag(c: &Connection, u: i64, flag: &str) -> rusqlite::Result<bool> {
     Ok(c.query_row_cached(
         "SELECT value FROM user_flags WHERE user_id=?1 AND flag=?2",
@@ -269,6 +268,7 @@ pub(crate) fn compute(
     Ok(json!({
         "exam": e, "days": days, "from": from_day,
         "m1_baseline": {"theta_weekly": theta_weeks},
+        "m1": crate::ability::m1_json(c, u, exam, today)?,
         "m2": {"recall_7d": rate(m2.0, m2.1), "n_7d": m2.0, "recall_30d": rate(m2.2, m2.3), "n_30d": m2.2},
         "m3": {"cards_due": cards_due, "cards_due_7d": cards_week, "errors_due": errors_due,
                "reviews": reviews, "new_words": new_words, "review_per_new": (new_words > 0).then(|| (reviews - new_words) as f64 / new_words as f64)},

@@ -1,3 +1,4 @@
+mod ability;
 mod ai;
 mod api;
 mod auth;

@@ -1456,6 +1456,9 @@ pub(crate) fn summary_json(
         "heatmap": {"from": heat_from.to_string(), "to": today.to_string(), "weeks": 12, "days": heat_days},
         "skills": skills,
         "prediction": prediction(&p, &status),
+        // E2 runs beside v1 (beta); the flag only decides which one the report shows first.
+        "prediction_v2": crate::ability::prediction_json(c, lib, u, &p, &status, today)?,
+        "predictor_primary": if crate::metrics::flag(c, u, "predictor_v2")? { "v2" } else { "v1" },
         "mock_timeline": mock_timeline(c, u, p.exam)?,
         "weaknesses": weaknesses(c, lib, u, p.exam, from, today)?,
         "comparison": {

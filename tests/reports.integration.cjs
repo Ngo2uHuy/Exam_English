@@ -43,6 +43,26 @@ test('practice and study time show up per skill, are not double counted and stay
   assert.equal(other.time.total_minutes,0);assert.ok(other.skills.every(x=>x.questions===0));
 });
 
+test('predictor v2 runs beside v1 as beta, skips retries and the flag only picks the primary',async()=>{
+  const before=await a.request('/reports/summary?range=30d');
+  const v2=before.prediction_v2,reading=v2.parts.find(x=>x.skill==='reading');
+  assert.equal(v2.beta,true);assert.equal(before.predictor_primary,'v1');assert.ok(before.prediction);
+  assert.equal(reading.source,'rasch');assert.ok(reading.n>0);assert.ok(reading.lo<=reading.value&&reading.value<=reading.hi);
+  assert.ok(v2.value==null||(v2.lo<=v2.value&&v2.value<=v2.hi));
+  const item=server.db.prepare('SELECT item_id FROM answers WHERE user_id=? LIMIT 1').get(aId).item_id;
+  const again=await a.request('/practice','POST',{exam:'toeic',skill:'reading',section:'part5',item_id:item});
+  const r2=await a.request(`/practice/${again.attempt_id}/submit`,'POST',{answers:{}});
+  const after=(await a.request('/reports/summary?range=30d')).prediction_v2.parts.find(x=>x.skill==='reading');
+  assert.equal(after.n,reading.n);assert.equal(after.retries_excluded,reading.retries_excluded+r2.total);
+  assert.ok(server.db.prepare("SELECT COUNT(*) n FROM ability_snapshots WHERE user_id=? AND day=date('now','localtime')").get(aId).n>=1);
+  const bv2=(await b.request('/reports/summary?range=30d')).prediction_v2;
+  assert.ok(bv2.parts.every(x=>x.n===0&&x.source!=='rasch'));
+  server.db.prepare("INSERT INTO user_flags(user_id,flag,value) VALUES(?,'predictor_v2',1)").run(aId);
+  assert.equal((await a.request('/reports/summary?range=30d')).predictor_primary,'v2');
+  assert.equal((await b.request('/reports/summary?range=30d')).predictor_primary,'v1');
+  const m=await a.request('/metrics');assert.ok(m.m1.skills.some(x=>x.skill==='reading'));
+});
+
 test('weekly report has structure, validates week and is fast',async()=>{
   const w=await a.request('/reports/weekly');
   assert.match(w.week,/^\d{4}-W\d{2}$/);assert.ok(w.achievements.length>=1);assert.ok(w.summary_vi.includes('phút'));

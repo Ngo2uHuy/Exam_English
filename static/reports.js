@@ -282,6 +282,15 @@ async function renderReports(tab = 'overview', week = null) {
   catch (error) { if (body.isConnected) body.replaceChildren(rdNote(error.message || 'Không tải được báo cáo.'),button('Thử lại',() => renderReports(tab,week),true)); }
 }
 
+function rpForecast(f) {
+  if (!f) return '';
+  if (f.reached) return 'Đã đạt mục tiêu theo dự đoán v2';
+  if (f.no_progress) return 'Chưa tính được ngày đạt mục tiêu: điểm chưa tăng theo giờ học';
+  if (f.hours_needed == null) return '';
+  const pace = f.extra_minutes_per_day > 0 ? ` · cần thêm ${f.extra_minutes_per_day} phút/ngày để kịp ngày thi` : f.days_left ? ' · kịp ngày thi với nhịp hiện tại' : '';
+  return `Còn ~${rpNum(f.hours_needed)} giờ học${f.eta ? ` (dự kiến ${f.eta})` : ''}${pace}${f.slope_source === 'prior' ? ' · tốc độ ước lượng thô (prior)' : ''}`;
+}
+
 async function rpOverview(body) {
   body.replaceChildren(el('p','Đang tính báo cáo…','muted'));
   const [data,dash,progress] = await Promise.all([api(`/reports/summary?range=${rpRange}`),api('/dashboard').catch(() => null),api('/progress').catch(() => null)]);
@@ -300,10 +309,18 @@ async function rpOverview(body) {
   kpi('Chuỗi ngày học',`${t.streak_current} ngày`,`Dài nhất ${t.streak_longest} ngày`);
   kpi('Độ chính xác Nghe/Đọc',cur.accuracy == null ? '—' : `${rpNum(cur.accuracy)}%`,`${cur.questions} câu trong ${cur.exercises} bài`,rpDelta(cmp.delta?.accuracy,'điểm %'));
   const jl = profile.exam === 'jlpt' && pred.scale != null, scaleOf = jl ? `/${pred.scale}` : '';
-  const card = kpi('Điểm dự đoán',pred.value == null ? 'Chưa đủ dữ liệu' : `${rpNum(pred.value)}${scaleOf}`,pred.value == null ? pred.note_vi : profile.exam === 'topik' ? `Mục tiêu cấp ${pred.topik_level} (từ ${rpNum(pred.target)} điểm)${pred.level ? ` · đang ở cấp ${pred.level}` : ''}` : jl ? `Mục tiêu N${pred.jlpt_level || pred.target}${pred.passed == null ? '' : pred.passed ? ' · đủ điểm đạt (ước tính)' : pred.gap > 0 ? ` · còn thiếu ${rpNum(pred.gap)} điểm` : ' · chưa đạt điểm sàn'}` : `Mục tiêu ${rpNum(pred.target)}${pred.gap > 0 ? ` · còn thiếu ${rpNum(pred.gap)}` : ' · đã đạt'}`);
+  const v2 = data.prediction_v2, v2First = data.predictor_primary === 'v2';
+  const card = kpi(v2First ? 'Điểm dự đoán v1' : 'Điểm dự đoán',pred.value == null ? 'Chưa đủ dữ liệu' : `${rpNum(pred.value)}${scaleOf}`,pred.value == null ? pred.note_vi : profile.exam === 'topik' ? `Mục tiêu cấp ${pred.topik_level} (từ ${rpNum(pred.target)} điểm)${pred.level ? ` · đang ở cấp ${pred.level}` : ''}` : jl ? `Mục tiêu N${pred.jlpt_level || pred.target}${pred.passed == null ? '' : pred.passed ? ' · đủ điểm đạt (ước tính)' : pred.gap > 0 ? ` · còn thiếu ${rpNum(pred.gap)} điểm` : ' · chưa đạt điểm sàn'}` : `Mục tiêu ${rpNum(pred.target)}${pred.gap > 0 ? ` · còn thiếu ${rpNum(pred.gap)}` : ' · đã đạt'}`);
   card.append(el('span',`Độ tin cậy ${pred.confidence_vi?.toLowerCase() || ''} · ${typeof pred.samples === 'object' ? Object.values(pred.samples).reduce((sum,n) => sum + n,0) : pred.samples} mẫu`,`badge confidence ${pred.confidence || ''}`));
   if (pred.missing?.length) card.append(el('small',`Thiếu dữ liệu: ${pred.missing.map(s => RP_SKILLS[s] || s).join(', ')}`,'muted'));
   if (pred.parts?.length) card.append(el('small',pred.parts.map(p => `${p.label_vi} ${rpNum(p.value)}/${p.max || 100}${p.below_min ? ' (dưới điểm sàn)' : ''}`).join(' · '),'muted'));
+  if (v2) {
+    const c2 = kpi(v2First ? 'Điểm dự đoán' : 'Điểm dự đoán v2',v2.value == null ? 'Chưa đủ dữ liệu' : `${rpNum(v2.value)}${scaleOf}`,v2.value == null ? '' : `Khoảng 80%: ${rpNum(v2.lo)}–${rpNum(v2.hi)}${v2.target == null ? '' : ` · mục tiêu ${rpNum(v2.target)}`}`);
+    c2.classList.add('prediction-v2'); c2.title = v2.note_vi || '';
+    c2.append(el('span','Beta','badge'));
+    const fc = rpForecast(v2.forecast); if (fc) c2.append(el('small',fc,'muted'));
+    if (v2First) kpis.insertBefore(c2,card);
+  }
   out.push(kpis,el('p',pred.note_vi || '','muted'));
   if (data.vocab_coverage) out.push(rpCoverage(data.vocab_coverage));
   const langTime = rpLangTime(t.by_lang); if (langTime) out.push(langTime);
