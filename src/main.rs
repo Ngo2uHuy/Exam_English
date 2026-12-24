@@ -21,6 +21,7 @@ mod regression;
 mod reports;
 mod roadmap;
 mod scoring;
+mod session;
 mod speech;
 mod srs;
 mod tests_api;

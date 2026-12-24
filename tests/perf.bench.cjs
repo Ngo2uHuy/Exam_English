@@ -149,6 +149,12 @@ async function round(ctx) {
   await mock(ja,'jlpt n5 full',{exam:'jlpt',skill:'general',mode:'full'});
   // Navigation data
   await nav(en,'en','en'); await nav(zh,'zh','zh'); await nav(ja,'ja','ja');
+  // "Học ngay": resume today's run (built in the warm-up round), read it, and a Dừng that only records taps.
+  for (const [u,tag] of [[en,'en'],[zh,'zh'],[ja,'ja']]) {
+    const run = await u.call(`session today ${tag}`,'/session/today','POST',{});
+    await u.call(`session get ${tag}`,'/session');
+    if (run?.id) await u.call(`session next (pause) ${tag}`,`/session/${run.id}/next`,'POST',{step:run.step,outcome:'pause',nav_taps:1});
+  }
   // Speech: local TTS off by default, the browser voice is used.
   await en.call('speech (tts off)','/speech','POST',{text:'Please check the meeting time.'},[200,503]);
 }

@@ -941,3 +941,11 @@ thead th{position:sticky;top:0;z-index:1;background:var(--surface)}
 .ko-key:active,.ko-key[aria-pressed=true]{background:var(--primary-soft);border-color:var(--primary)}
 .ko-key-wide{max-width:4.5rem}
 .ko-key-space{flex-grow:4;max-width:16rem;font-size:var(--fs-sm)}
+/* Học ngay (static/session.js): the run's bar heads every step; the dashboard button is the day's one tap. */
+.session-bar{display:flex;flex-direction:column;gap:var(--s2);margin-bottom:var(--s4);border-color:var(--primary);background:var(--primary-soft)}
+.session-head{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:baseline}
+.session-bar .goal-bar{margin:0}
+.session-cta{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin:var(--s2) 0 var(--s3)}
+.session-cta p{margin:0}
+.btn.session-go{min-height:52px;padding:var(--s3) var(--s6);font-size:var(--fs-lg)}
+.session-steps{padding-left:var(--s5)}

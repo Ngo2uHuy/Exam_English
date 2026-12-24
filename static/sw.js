@@ -3,7 +3,7 @@
 // so any deploy produces a new worker, a new shell cache and drops the old one.
 const VERSION = '__VERSION__';
 const SHELL_CACHE = `shell-${VERSION}`, ASSET_CACHE = 'assets-v1', META_CACHE = 'meta-v1', API_PREFIX = 'api-';
-const SHELL = ['/', '/app.js', '/experience.js', '/platform.js', '/reading.js', '/reports.js', '/roadmap.js', '/cjk.js', '/zh.js', '/ja.js', '/ko.js', '/style.css', '/manifest.webmanifest', '/icon.svg'];
+const SHELL = ['/', '/app.js', '/experience.js', '/platform.js', '/reading.js', '/reports.js', '/roadmap.js', '/session.js', '/cjk.js', '/zh.js', '/ja.js', '/ko.js', '/style.css', '/manifest.webmanifest', '/icon.svg'];
 // Allow-list of GET endpoints that never carry unsubmitted answers. Practice, tests, sessions, srs, speech,
 // auth and /api/me are deliberately absent and always go to the network. The cache key includes the query string, so every
 // language-dependent endpoint must be requested with ?exam= (see api() in app.js) or offline reads could cross languages.

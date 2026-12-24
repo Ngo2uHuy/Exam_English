@@ -48,7 +48,7 @@ function tabsNode(id,active = activeTab(id)) {
   }
   return bar;
 }
-const zh = globalThis.EnglishPathZh, ja = globalThis.EnglishPathJa, ko = globalThis.EnglishPathKo;
+const zh = globalThis.EnglishPathZh, ja = globalThis.EnglishPathJa, ko = globalThis.EnglishPathKo, studyFlow = globalThis.EnglishPathSession;
 // Language is derived from the active exam profile (HSK -> zh). Pages below only exist for English content in v1.
 let profiles = null, profilePreselect = null;
 const langOf = (p = profile) => p?.lang === 'ko' || p?.exam === 'topik' ? 'ko' : p?.lang === 'ja' || p?.exam === 'jlpt' ? 'ja' : p?.lang === 'zh' || p?.exam === 'hsk' ? 'zh' : 'en';
@@ -378,6 +378,7 @@ function shell(title, subtitle) {
   // Learning-experience options live with the goals, not on every page.
   if (page === 'profile') { const slot = el('div'); slot.id = 'settings-slot'; view.after(slot); experience?.mountSettings(slot); platform?.keys.mountSetting(slot.querySelector('.experience-options')); }
   cleanups.push(platform?.keys.register(appKeys) || (() => {}));
+  studyFlow?.decorate(view);
   return view;
 }
 
@@ -580,6 +581,8 @@ async function renderDashboard() {
   block('due',el('h2','Cần ôn hôm nay'),el('p',`${due.total ?? due.fsrs + due.sm2} mục đến hạn`),dueActions);
   const estimate = dashboard.overall_estimate;
   block('estimate',el('h2','Điểm dự đoán'),el('p',estimate == null ? 'Chưa đủ dữ liệu để dự đoán điểm.' : `${profile.exam === 'ielts' ? 'IELTS overall' : 'Điểm tổng'} tham khảo: ${estimate} · mục tiêu ${targetText(profile)}`),button(estimate == null ? 'Làm chẩn đoán đầu vào' : 'Xem báo cáo',() => navigate(estimate == null ? 'tests' : 'reports'),true));
+  // The day's one tap sits under the first block's heading, so the dashboard keeps its four blocks.
+  if (studyFlow) view.querySelector('.dash-block h2')?.after(studyFlow.card(dashboard.session));
 }
 
 function paraphraseCandidates(prompt, evidence) {
@@ -964,7 +967,7 @@ function renderAttempt(attempt) {
   if (!result && item.skill === 'reading') addCountdown(view,isZh() ? Math.max(60,Math.round(zh.countChars(zhReadText) * .6) + item.questions.length * 20) : item.exam === 'ielts' ? 1200 : item.questions.length * 60,'Định mức đọc (~100 chữ/phút)');
   else if (!result && item.skill === 'listening') addCountdown(view,isZh() ? Math.max(60,Math.round(hanLength(audioLines) * .25) + item.questions.length * 20) : jaOn ? Math.max(60,Math.round(audioLines.map(line => line.text || '').join('').length * .25) + item.questions.length * 20) : Math.max(60,Math.round(audioLines.map(line => line.text ?? line).join(' ').split(/\s+/).length * .4) + item.questions.length * 15),'Định mức nghe');
   if (!result && item.skill === 'listening') view.append(el('p','Trước khi nghe: đọc câu hỏi, dự đoán loại thông tin (tên, số, thời gian, lý do) và chú ý câu tự sửa.','card'));
-  view.append(button(attempt.topic_id ? '← Về chủ đề' : '← Chọn phần khác',() => attempt.topic_id ? openTopic(attempt.topic_id) : navigate('practice'),true));
+  if (!studyFlow?.flowing()) view.append(button(attempt.topic_id ? '← Về chủ đề' : '← Chọn phần khác',() => attempt.topic_id ? openTopic(attempt.topic_id) : navigate('practice'),true));
   if (item.context) view.append(zhOn ? zhPassage({text:item.context},lookup) : el('p',item.context,'passage'));
   if (item.image) appendImage(view,item.image);
   if (item.image_description && (!item.image || result)) view.append(el('p',`Mô tả tranh: ${item.image_description}`,'passage'));
@@ -1091,7 +1094,7 @@ function renderAttempt(attempt) {
     view.append(transcript);
     addListeningReview(view,item);
   }
-  if (result) { addReflection(view,{attempt_id:attempt.attempt_id}); addItemVocab(view,item); }
+  if (result) { addReflection(view,{attempt_id:attempt.attempt_id}); addItemVocab(view,item); studyFlow?.done('practice'); }
 }
 
 // Tài liệu web is a section of the lessons page; #/resources stays as an alias that scrolls to it.
@@ -2425,7 +2428,9 @@ async function runCourseQuiz(id,view,box,mode,lessonId,topicId) {
   box.append(el('p',`Đã nhớ đúng ${state.completed}/${state.total} từ`,'eyebrow'));
   if (!state.question) {
     const complete = el('h2','Hoàn thành lượt học!'); complete.tabIndex = -1;
-    box.append(complete,el('p','Các từ đã được lưu vào sổ tay và lịch ôn FSRS.'),button('Về khóa từ vựng',renderCourses)); complete.focus();
+    box.append(complete,el('p','Các từ đã được lưu vào sổ tay và lịch ôn FSRS.')); complete.focus();
+    if (studyFlow?.flowing()) return studyFlow.done('cards');
+    box.append(button('Về khóa từ vựng',renderCourses));
     if (topicId) box.append(button('Về chủ đề / học nhóm tiếp',() => openTopic(topicId),true));
     else if (mode === 'learn') box.append(button('Về bài học / học nhóm tiếp',() => openCourseLesson(lessonId),true));
     return;
@@ -4270,7 +4275,7 @@ async function runQueued(item) {
   }
 }
 
-const KB_PRIMARY = ['Kiểm tra câu','Kiểm tra','Câu tiếp theo','Xem kết quả lượt chơi','Tiếp tục','Thẻ tiếp','Bắt đầu kiểm tra','Nộp bài & xem lời giải'];
+const KB_PRIMARY = ['Kiểm tra câu','Kiểm tra','Câu tiếp theo','Xem kết quả lượt chơi','Tiếp tục','Tiếp','Thẻ tiếp','Bắt đầu kiểm tra','Nộp bài & xem lời giải'];
 const kbVisible = node => node.offsetParent !== null && !node.closest('[hidden]');
 const kbButton = (...labels) => [...document.querySelectorAll('#view button, .study-timer button')].find(node => kbVisible(node) && !node.disabled && labels.includes(node.textContent.trim()));
 const kbClick = node => { if (!node) return false; node.click(); return true; };
@@ -4350,7 +4355,7 @@ platform?.keys.onNavigate(id => { if (!profile) return; if (id === 'lang') openL
 document.addEventListener('click',event => { if (!event.target.closest?.('.lang-switch')) document.querySelector('.lang-switch.open')?.classList.remove('open'); });
 document.addEventListener('keydown',event => { if (event.key === 'Escape') document.querySelector('.lang-switch.open')?.classList.remove('open'); });
 
-const KB_HINTS = {'Lật thẻ':'Space','Kiểm tra câu':'Enter','Câu tiếp theo':'Enter','Tiếp tục':'Enter','Thẻ tiếp':'Enter','Nộp bài & xem lời giải':'Enter','Nộp & nhận phản hồi offline':'Ctrl+Enter','● Ghi âm':'M','Dừng ghi':'M','Tạm dừng học':'T','Tiếp tục học':'T','▶ Phát bài nghe':'Space','▶ Nghe câu này':'Space','▶ Phát đoạn':'R','← Câu trước':',','Câu sau →':'.'};
+const KB_HINTS = {'Lật thẻ':'Space','Kiểm tra câu':'Enter','Câu tiếp theo':'Enter','Tiếp tục':'Enter','Tiếp':'Enter','Thẻ tiếp':'Enter','Nộp bài & xem lời giải':'Enter','Nộp & nhận phản hồi offline':'Ctrl+Enter','● Ghi âm':'M','Dừng ghi':'M','Tạm dừng học':'T','Tiếp tục học':'T','▶ Phát bài nghe':'Space','▶ Nghe câu này':'Space','▶ Phát đoạn':'R','← Câu trước':',','Câu sau →':'.'};
 let hintFrame = 0;
 function annotateKeys() {
   hintFrame = 0;

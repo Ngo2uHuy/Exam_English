@@ -221,6 +221,16 @@ pub fn router(state: AppState) -> Router {
                 )
             }),
         )
+        .route(
+            "/session.js",
+            get(|h: HeaderMap| async move {
+                static_asset(
+                    &h,
+                    "text/javascript; charset=utf-8",
+                    include_str!("../static/session.js"),
+                )
+            }),
+        )
         .route("/sw.js", get(|| async { service_worker() }))
         .route(
             "/manifest.webmanifest",
@@ -268,6 +278,7 @@ pub fn router(state: AppState) -> Router {
         .merge(crate::roadmap::routes())
         .merge(crate::timer::routes())
         .merge(crate::metrics::routes())
+        .merge(crate::session::routes())
         .merge(crate::zh::routes())
         .merge(crate::ja::routes())
         .merge(crate::ko::routes())
@@ -351,9 +362,10 @@ fn fnv1a(bytes: &[u8]) -> u64 {
 
 /// The worker's version is a hash of every embedded asset, so each build gets its own cache.
 fn service_worker() -> Response {
-    const ASSETS: [&str; 14] = [
+    const ASSETS: [&str; 15] = [
         include_str!("../static/index.html"),
         include_str!("../static/app.js"),
+        include_str!("../static/session.js"),
         include_str!("../static/experience.js"),
         include_str!("../static/platform.js"),
         include_str!("../static/reading.js"),
