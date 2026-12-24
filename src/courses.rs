@@ -74,6 +74,50 @@ pub struct CourseWord {
     pub zh: Option<ZhWord>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ja: Option<JaWord>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ko: Option<KoWord>,
+}
+/// Korean-only fields of a course word (KOREAN_PLAN.md §2.1); validated by ko::validate.
+/// `src` maps each field to the catalog id (or self/rule/template/ai-norm/ai) it came from.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct KoWord {
+    /// TOPIK 급 1..6, matching the `topik{n}.json` file name.
+    pub topik: u8,
+    /// 품사 as krdict writes it (명사, 동사…).
+    pub pos: String,
+    /// Standard pronunciation in Hangul, only when it differs from the spelling.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pron: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hanja: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hanviet: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hv_trap: Option<String>,
+    /// Irregular conjugation class: ㄷ ㅂ ㅅ ㅎ 르 러 우.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub conj: Option<String>,
+    #[serde(default)]
+    pub examples: Vec<KoExample>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub origin: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub semcat: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub krdict_id: Option<u32>,
+    pub src: std::collections::BTreeMap<String, String>,
+    /// `draft` | `reviewed`.
+    pub status: String,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct KoExample {
+    pub ko: String,
+    #[serde(default)]
+    pub vi: String,
+    #[serde(default)]
+    pub src: std::collections::BTreeMap<String, String>,
 }
 /// Japanese-only fields of a course word or kanji card (`kind:"kanji"`, id `jak:<字>`);
 /// validated by ja::validate. Kanji cards carry only `kind` and `jlpt`.
@@ -540,6 +584,7 @@ fn learner_for(c: &rusqlite::Connection, u: i64, lang: &str) -> Result<Learner, 
     let exam = match lang {
         "zh" => Some(Exam::Hsk),
         "ja" => Some(Exam::Jlpt),
+        "ko" => Some(Exam::Topik),
         _ => c
             .query_row(
                 "SELECT exam FROM exam_profiles WHERE user_id=?1 AND exam IN ('toeic','ielts') ORDER BY exam=(SELECT active_exam FROM users WHERE id=?1) DESC,updated_at DESC LIMIT 1",
@@ -562,6 +607,7 @@ fn learner_for(c: &rusqlite::Connection, u: i64, lang: &str) -> Result<Learner, 
     let level = match (exam, target) {
         (Exam::Hsk, Some(t)) => crate::reports::hsk_level(t),
         (Exam::Jlpt, Some(t)) => t.round().clamp(1.0, 5.0) as u8,
+        (Exam::Topik, Some(t)) => t.round().clamp(1.0, 6.0) as u8,
         _ => 0,
     };
     let zh = exam == Exam::Hsk;
@@ -1267,6 +1313,7 @@ mod tests {
             image_url: None,
             zh: None,
             ja: None,
+            ko: None,
         }
     }
 

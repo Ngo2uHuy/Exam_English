@@ -205,7 +205,7 @@ pub fn recommended_courses(exam: Exam, target: f64) -> &'static [&'static str] {
         Exam::Toeic => &["mochi-course-10"],
         Exam::Ielts if target >= 7.0 => &["mochi-course-6", "mochi-course-12", "mochi-course-13"],
         Exam::Ielts => &["mochi-course-6", "mochi-course-12"],
-        Exam::Hsk | Exam::Jlpt => &[],
+        Exam::Hsk | Exam::Jlpt | Exam::Topik => &[],
     }
 }
 /// Handwritten characters a day (HSK2–3, handwriting on).
@@ -232,7 +232,7 @@ pub fn day_mix(exam: Exam, level: u8) -> DayMix {
         Exam::Toeic => (0.18, 0.65),
         Exam::Ielts => (0.15, 0.6),
         Exam::Hsk if level <= 1 => (0.25, 0.7),
-        Exam::Hsk | Exam::Jlpt => (0.2, 0.65),
+        Exam::Hsk | Exam::Jlpt | Exam::Topik => (0.2, 0.65),
     };
     DayMix {
         vocab,
@@ -268,6 +268,12 @@ pub fn base_weights(exam: Exam, level: u8) -> Vec<(&'static str, f64)> {
             4 => vec![("vocabulary", 30.0), ("reading", 40.0), ("listening", 30.0)],
             _ => vec![("reading", 55.0), ("listening", 45.0)],
         },
+        // KOREAN_PLAN.md §2.6 minutes: TOPIK I 40 + 60, II 60 + 70; words weigh like the mean
+        // paper part at 급 1–2. TOPIK II writing joins with its tasks (K5).
+        Exam::Topik if level <= 2 => {
+            vec![("vocabulary", 50.0), ("listening", 40.0), ("reading", 60.0)]
+        }
+        Exam::Topik => vec![("listening", 60.0), ("reading", 70.0)],
         Exam::Toeic | Exam::Ielts => vec![],
     };
     let mean = raw.iter().map(|x| x.1).sum::<f64>() / raw.len().max(1) as f64;
@@ -322,7 +328,8 @@ pub fn gate(exam: Exam) -> Option<&'static Gate> {
     match exam {
         Exam::Hsk => Some(&TONE_GATE),
         Exam::Jlpt => Some(&KANA_GATE),
-        Exam::Toeic | Exam::Ielts => None,
+        // The Hangul gate (HANGUL_GATE on ko_drill_log) arrives with the drill in K1.
+        Exam::Toeic | Exam::Ielts | Exam::Topik => None,
     }
 }
 
@@ -496,6 +503,7 @@ mod tests {
             (Exam::Ielts, 1..=1),
             (Exam::Hsk, 1..=9),
             (Exam::Jlpt, 1..=5),
+            (Exam::Topik, 1..=6),
         ] {
             for level in levels {
                 for gate in [false, true] {

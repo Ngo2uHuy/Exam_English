@@ -205,7 +205,7 @@
     const examMode = () => doc.body.dataset.kbMode === 'exam';
     // g + letter jumps to one of the five primary items; d and v stay as aliases of the old Tổng quan / Từ vựng shortcuts.
     const NAV = {h: 'dashboard', d: 'dashboard', t: 'courses', v: 'vocab', l: 'practice', e: 'tests', p: 'reports', n: 'lang'};
-    const isZh = () => doc.body.dataset.lang === 'zh', isJa = () => doc.body.dataset.lang === 'ja';
+    const isZh = () => doc.body.dataset.lang === 'zh', isJa = () => doc.body.dataset.lang === 'ja', isKo = () => doc.body.dataset.lang === 'ko';
     const GLOBAL_HELP = [
       ['Chung', '?', 'Mở bảng phím tắt'], ['Chung', '/', 'Tìm kiếm trong trang'], ['Chung', 'g rồi h / t / l / e / p', 'Hôm nay / Từ vựng / Luyện tập / Thi thử / Tiến độ'],
       ['Chung', 'g rồi n', 'Chuyển ngôn ngữ học'], ['Chung', 'Esc', 'Đóng hộp thoại / bỏ chọn ô đang gõ'],
@@ -213,13 +213,14 @@
     // Shown only while studying Chinese; the vocabulary/tone handlers that use these keys arrive with their own waves.
     const ZH_HELP = [['Tiếng Trung', 'P', 'Bật / tắt pinyin'], ['Tiếng Trung', 'H', 'Bật / tắt Hán Việt'], ['Tiếng Trung', 'R', 'Nghe lại'], ['Tiếng Trung', 'A–F', 'Chọn đáp án câu ghép (câu hiện tại)'], ['Tiếng Trung', '1–5', 'Chọn thanh điệu khi luyện thanh']];
     const JA_HELP = [['Tiếng Nhật', 'P', 'Đổi chế độ furigana (tất cả / chỉ chữ vượt cấp / tắt)'], ['Tiếng Nhật', 'H', 'Bật / tắt Hán Việt'], ['Tiếng Nhật', 'O', 'Bật / tắt romaji'], ['Tiếng Nhật', 'R', 'Nghe lại'], ['Tiếng Nhật', '1–4', 'Chọn đáp án hoặc chọn kana']];
+    const KO_HELP = [['Tiếng Hàn', '1–4', 'Chọn đáp án ①–④']];
     function register(list) { lists.add(list); return () => lists.delete(list); }
     function closeHelp() { if (dialog?.open) dialog.close(); }
     function openHelp() {
       closeHelp(); dialog?.remove();
       dialog = mk('dialog', undefined, 'shortcut-dialog'); dialog.setAttribute('role', 'dialog'); dialog.setAttribute('aria-modal', 'true'); dialog.setAttribute('aria-labelledby', 'shortcut-title');
       const title = mk('h2', 'Phím tắt', undefined); title.id = 'shortcut-title';
-      const rows = [...GLOBAL_HELP, ...(isZh() ? ZH_HELP : []), ...(isJa() ? JA_HELP : [])];
+      const rows = [...GLOBAL_HELP, ...(isZh() ? ZH_HELP : []), ...(isJa() ? JA_HELP : []), ...(isKo() ? KO_HELP : [])];
       for (const list of lists) for (const entry of list) if (entry.help) rows.push(entry.help);
       const groups = new Map();
       for (const [group, keysText, text] of rows) { if (!groups.has(group)) groups.set(group, new Map()); groups.get(group).set(`${keysText}|${text}`, [keysText, text]); }

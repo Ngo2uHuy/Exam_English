@@ -205,6 +205,54 @@ pub fn jlpt_total(level: u8, sections: &[f64]) -> JlptTotal {
     }
 }
 
+/// TOPIK part score on the PBT scale 0–100 from points earned out of `max` (KOREAN_PLAN.md §3.5).
+pub fn topik_section(points: f64, max: f64) -> f64 {
+    if max <= 0.0 {
+        return 0.0;
+    }
+    (100.0 * points.clamp(0.0, max) / max).round()
+}
+
+pub struct TopikTotal {
+    pub value: f64,
+    /// 급 the total reaches; None below 1급 (paper I) or 3급 (paper II).
+    pub level: Option<u8>,
+}
+
+/// PBT total a 급 needs (§2.6): 1 → 80, 2 → 140, 3 → 120, 4 → 150, 5 → 190, 6 → 230.
+pub fn topik_cut(level: u8) -> f64 {
+    match level {
+        0 | 1 => 80.0,
+        2 => 140.0,
+        3 => 120.0,
+        4 => 150.0,
+        5 => 190.0,
+        _ => 230.0,
+    }
+}
+
+/// Total of the part scores (0–100 each, PBT scale) of TOPIK I (listening, reading) or II
+/// (listening, writing, reading), with the 급 cut-offs of §2.6. A missing part counts as 0.
+/// IBT totals are a linear estimate: NIIED does not publish the raw-to-scale mapping.
+pub fn topik_total(paper_two: bool, ibt: bool, parts: &[f64]) -> TopikTotal {
+    let n = if paper_two { 3 } else { 2 };
+    let pbt: f64 = (0..n)
+        .map(|i| parts.get(i).copied().unwrap_or(0.0).clamp(0.0, 100.0))
+        .sum();
+    let scale = if ibt { 2.0 } else { 1.0 };
+    let value = (pbt * scale).round();
+    let cuts: &[(f64, u8)] = match (paper_two, ibt) {
+        (false, false) => &[(140.0, 2), (80.0, 1)],
+        (false, true) => &[(236.0, 2), (121.0, 1)],
+        (true, false) => &[(230.0, 6), (190.0, 5), (150.0, 4), (120.0, 3)],
+        (true, true) => &[(431.0, 6), (361.0, 5), (291.0, 4), (191.0, 3)],
+    };
+    TopikTotal {
+        value,
+        level: cuts.iter().find(|(min, _)| value >= *min).map(|c| c.1),
+    }
+}
+
 pub fn overall(bands: [f64; 4]) -> f64 {
     (bands.iter().sum::<f64>() / 4.0 * 2.0).round() / 2.0
 }
@@ -216,6 +264,7 @@ pub fn estimate(exam: Exam, skill: Skill, correct: usize, total: usize) -> Score
             Exam::Ielts => ielts(correct, total, skill),
             Exam::Hsk => hsk(correct, total),
             Exam::Jlpt => jlpt(correct, total, skill),
+            Exam::Topik => topik_section(correct as f64, total as f64),
         },
         estimated: true,
         note_vi: "Ước tính tham khảo từ bài luyện ngắn; không phải điểm thi chính thức hay chẩn đoán đầy đủ.",
@@ -225,6 +274,23 @@ pub fn estimate(exam: Exam, skill: Skill, correct: usize, total: usize) -> Score
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn topik_total_maps_to_levels() {
+        assert_eq!(topik_section(3.0, 4.0), 75.0);
+        assert_eq!(topik_section(5.0, 0.0), 0.0);
+        let t = topik_total(false, false, &[70.0, 70.0]);
+        assert_eq!((t.value, t.level), (140.0, Some(2)));
+        assert_eq!(topik_total(false, false, &[40.0, 39.0]).level, None);
+        assert_eq!(topik_total(true, false, &[50.0, 50.0, 50.0]).level, Some(4));
+        assert_eq!(
+            topik_total(true, false, &[100.0, 100.0, 30.0]).level,
+            Some(6)
+        );
+        assert_eq!(topik_total(true, false, &[60.0, 59.0]).level, None);
+        let ibt = topik_total(true, true, &[50.0, 50.0, 50.0]);
+        assert_eq!((ibt.value, ibt.level), (300.0, Some(4)));
+    }
 
     #[test]
     fn toeic_is_bounded_and_monotonic() {

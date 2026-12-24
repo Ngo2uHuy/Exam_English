@@ -168,6 +168,7 @@ pub(crate) fn level_words(
         "ja" => tally(c, lib, u, lang, |w| {
             w.ja.as_ref().filter(|j| !j.is_kanji()).map(|j| j.jlpt)
         }),
+        "ko" => tally(c, lib, u, lang, |w| w.ko.as_ref().map(|k| k.topik)),
         _ => tally(c, lib, u, lang, |w| {
             w.zh.as_ref().filter(|_| !w.is_handwriting()).map(|z| z.hsk)
         }),
@@ -199,6 +200,15 @@ pub(crate) fn jlpt_missing(words: &[LevelWords; 7], n: u8) -> i64 {
     words
         .iter()
         .filter(|w| w.level <= 5 && w.level >= n)
+        .map(|w| w.total - w.learned)
+        .sum()
+}
+
+/// TOPIK words of 급 1 up to the target that the learner has not started yet.
+pub(crate) fn topik_missing(words: &[LevelWords; 7], level: u8) -> i64 {
+    words
+        .iter()
+        .filter(|w| (1..=level).contains(&w.level))
         .map(|w| w.total - w.learned)
         .sum()
 }
@@ -306,22 +316,30 @@ fn lang_minutes(c: &Connection, u: i64, from: NaiveDate, to: NaiveDate) -> rusql
         })?
         .collect::<Result<_, _>>()?;
     let all: i64 = seconds.values().sum();
-    // en/zh rows are always listed (their shape predates Japanese); ja only once it is used.
-    let ja_used = seconds.contains_key("ja")
-        || c.query_row(
-            "SELECT EXISTS(SELECT 1 FROM exam_profiles WHERE user_id=?1 AND exam=?2)",
-            params![u, Exam::Jlpt.as_str()],
-            |r| r.get::<_, bool>(0),
-        )?;
+    // en/zh rows are always listed (their shape predates Japanese); ja/ko only once used.
+    let used = |lang: &str, exam: Exam| -> rusqlite::Result<bool> {
+        Ok(seconds.contains_key(lang)
+            || c.query_row(
+                "SELECT EXISTS(SELECT 1 FROM exam_profiles WHERE user_id=?1 AND exam=?2)",
+                params![u, exam.as_str()],
+                |r| r.get::<_, bool>(0),
+            )?)
+    };
+    let (ja_used, ko_used) = (used("ja", Exam::Jlpt)?, used("ko", Exam::Topik)?);
     Ok(json!(
         content::LANGS
             .iter()
-            .filter(|lang| **lang != "ja" || ja_used)
+            .filter(|lang| match **lang {
+                "ja" => ja_used,
+                "ko" => ko_used,
+                _ => true,
+            })
             .map(|lang| {
                 let s = seconds.get(*lang).copied().unwrap_or(0);
                 let label = match *lang {
                     "zh" => "Tiếng Trung",
                     "ja" => "Tiếng Nhật",
+                    "ko" => "Tiếng Hàn",
                     _ => "Tiếng Anh",
                 };
                 json!({"lang": lang, "label_vi": label, "minutes": s / 60, "pct": share(s, all)})
@@ -743,12 +761,14 @@ pub(crate) fn skill_status(
             (Exam::Hsk, _) => hsk_part_target(p.target, skill),
             // Per-part 基準点 and pass marks arrive with the JLPT prediction (J3).
             (Exam::Jlpt, _) => None,
+            // Per-part TOPIK targets come with the roadmap (K1F); the total decides the 급.
+            (Exam::Topik, _) => None,
         };
         let gap = current.zip(target).map(|(c, t)| (t - c).max(0.0));
         let gap_norm = gap.map(|g| match p.exam {
             Exam::Toeic => g / 55.0,
             Exam::Ielts => g,
-            Exam::Hsk | Exam::Jlpt => g / 10.0,
+            Exam::Hsk | Exam::Jlpt | Exam::Topik => g / 10.0,
         });
         out.push(SkillStatus {
             skill,
@@ -942,6 +962,51 @@ fn prediction(p: &Prof, status: &[SkillStatus]) -> Value {
             "note_vi": "Ước tính: mỗi phần = điểm tối đa × tỉ lệ đúng 60 câu gần nhất của kỹ năng (N3–N1: 言語知識 và 読解 cùng lấy tỉ lệ Đọc); JLPT dùng 尺度得点 nên chỉ tham khảo. Đỗ khi tổng ≥ mốc đạt và mọi phần ≥ 基準点 (theo JAPANESE_PLAN.md §2.6, chưa đối chiếu lại jlpt.jp). JLPT không thi Nói/Viết."
         });
     }
+    if p.exam == Exam::Topik {
+        // Without this branch TOPIK would fall into the IELTS overall below. Parts are on the
+        // PBT 0–100 scale; the roadmap always predicts on PBT (KOREAN_PLAN.md §3.5).
+        let level = p.target.round().clamp(1.0, 6.0) as u8;
+        let paper_two = level >= 3;
+        let parts: &[&str] = if paper_two {
+            &["listening", "writing", "reading"]
+        } else {
+            &["listening", "reading"]
+        };
+        let values: Vec<Option<f64>> = parts
+            .iter()
+            .map(|s| get(s).and_then(|s| s.current))
+            .collect();
+        let complete = values.iter().all(Option::is_some);
+        let total = complete.then(|| {
+            scoring::topik_total(
+                paper_two,
+                false,
+                &values.iter().flatten().copied().collect::<Vec<_>>(),
+            )
+        });
+        let cut = scoring::topik_cut(level);
+        let lr = ["listening", "reading"];
+        let (conf, conf_vi) = confidence(
+            &lr.iter()
+                .filter_map(|s| get(s))
+                .map(level_lr)
+                .collect::<Vec<_>>(),
+        );
+        return json!({
+            "value": total.as_ref().map(|t| t.value),
+            "scale": format!("TOPIK {} tổng 0–{} (cấp {level} từ {cut})", crate::ko::paper(level), if paper_two { 300 } else { 200 }),
+            "topik_level": level,
+            "level": total.as_ref().and_then(|t| t.level),
+            "target": cut,
+            "gap": total.as_ref().map(|t| (cut - t.value).max(0.0)),
+            "passed": total.as_ref().map(|t| t.level.is_some_and(|l| l >= level)),
+            "missing": parts.iter().zip(&values).filter(|(_, v)| v.is_none()).map(|(s, _)| *s).collect::<Vec<_>>(),
+            "confidence": if complete {conf} else {"low"},
+            "confidence_vi": if complete {conf_vi} else {"Thấp"},
+            "samples": samples,
+            "note_vi": "Ước tính trên thang PBT: mỗi phần = 100 × tỉ lệ đúng gần nhất; cấp xét theo tổng điểm (TOPIK I: 80/140, TOPIK II: 120/150/190/230). TOPIK I không thi Viết."
+        });
+    }
     if p.exam == Exam::Toeic {
         let (l, r) = (get("listening"), get("reading"));
         let value = l
@@ -1015,6 +1080,10 @@ fn status_json(s: &SkillStatus, exam: Exam) -> Value {
             Exam::Jlpt if s.skill == "listening" => "JLPT 聴解 0–60",
             Exam::Jlpt if s.skill == "reading" => "JLPT 言語知識・読解 0–120",
             Exam::Jlpt => "JLPT không thi phần này",
+            Exam::Topik if s.skill == "writing" && s.target.is_none() && s.current.is_none() => {
+                "TOPIK 0–100 (chỉ TOPIK II có Viết)"
+            }
+            Exam::Topik => "TOPIK 0–100",
         },
         "source": s.source,
         "samples": s.samples,
@@ -1373,7 +1442,8 @@ pub(crate) fn summary_json(
                 &level_kanji(c, lib, u)?,
                 p.target,
             ),
-            Exam::Toeic | Exam::Ielts => Value::Null,
+            // Level coverage 1–6 arrives with the TOPIK roadmap (K1F).
+            Exam::Topik | Exam::Toeic | Exam::Ielts => Value::Null,
         },
         "heatmap": {"from": heat_from.to_string(), "to": today.to_string(), "weeks": 12, "days": heat_days},
         "skills": skills,

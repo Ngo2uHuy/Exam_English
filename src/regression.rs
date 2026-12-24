@@ -1093,6 +1093,97 @@ async fn jlpt_profile_stays_out_of_english_and_chinese_branches() {
     assert!(started.elapsed() < std::time::Duration::from_secs(1));
 }
 
+/// TOPIK (KOREAN_PLAN.md K0): its own profile with targets 1–6, ko levels, PBT prediction and
+/// no fall-through into the English/IELTS branches.
+#[tokio::test]
+async fn topik_profile_stays_out_of_english_branches() {
+    let (_s, app, a, _) = setup();
+    let get = |url: &'static str| {
+        let (app, a) = (app.clone(), a.clone());
+        async move { ok(req(&app, &a, "GET", url, Value::Null).await) }
+    };
+    ok(req(
+        &app,
+        &a,
+        "PUT",
+        "/api/profile",
+        json!({"exam":"topik","target":2,"daily_minutes":30}),
+    )
+    .await);
+    assert_eq!(get("/api/courses").await["lang"], "ko");
+    let levels = get("/api/ko/levels").await;
+    let papers: Vec<&str> = levels
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|l| l["paper"].as_str().unwrap())
+        .collect();
+    assert_eq!(papers, ["I", "I", "II", "II", "II", "II"]);
+    assert!(levels[0]["items"].as_u64().unwrap() >= 1);
+    let catalog = get("/api/catalog?exam=topik").await;
+    assert!(
+        catalog["sections"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|s| s["section"] == "r1_topic" && s["items"].as_u64() >= Some(1))
+    );
+    // A 급 2 learner never gets TOPIK II items from practice.
+    assert_eq!(
+        req(
+            &app,
+            &a,
+            "POST",
+            "/api/practice",
+            json!({"exam":"topik","skill":"reading","section":"r2_insert"}),
+        )
+        .await
+        .0,
+        StatusCode::CONFLICT
+    );
+    let practice = ok(req(
+        &app,
+        &a,
+        "POST",
+        "/api/practice",
+        json!({"exam":"topik","skill":"reading","section":"r1_topic"}),
+    )
+    .await);
+    assert_eq!(practice["item"]["topik_level"], 1);
+    let summary = get("/api/reports/summary").await;
+    assert!(
+        summary["prediction"]["scale"]
+            .as_str()
+            .unwrap()
+            .starts_with("TOPIK I"),
+        "{}",
+        summary["prediction"]
+    );
+    assert_eq!(get("/api/speech/status").await["langs"]["ko"], false);
+    assert_eq!(
+        req(&app, &a, "POST", "/api/speech/warm", json!({"lang":"ko"}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        req(
+            &app,
+            &a,
+            "POST",
+            "/api/tests",
+            json!({"exam":"topik","skill":"general","mode":"full"})
+        )
+        .await
+        .0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        req(&app, &a, "GET", "/api/plan", Value::Null).await.0,
+        StatusCode::BAD_REQUEST
+    );
+}
+
 /// Romaji answers to Japanese cards: `n'` separates ん from a vowel/y (ten'in, hon'yaku) and `-`
 /// is the long-vowel mark (kare-), as the preview under the input shows. Normalising answers
 /// dropped the apostrophe (ten'in read as てにん) and turned `-` into ー before the romaji check.

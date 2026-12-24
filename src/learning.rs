@@ -450,7 +450,9 @@ fn make_plan(s: &AppState, u: i64, generate: bool) -> Result<Value, ApiError> {
     let toeic = match Exam::parse(&exam) {
         Some(Exam::Toeic) => true,
         Some(Exam::Ielts) => false,
-        Some(Exam::Hsk | Exam::Jlpt) => return Ok(json!({"tasks":[],"phase":"Lộ trình"})),
+        Some(Exam::Hsk | Exam::Jlpt | Exam::Topik) => {
+            return Ok(json!({"tasks":[],"phase":"Lộ trình"}));
+        }
         None => return Err(ApiError::internal("invalid stored exam")),
     };
     let days = date
@@ -546,6 +548,11 @@ async fn plan(
     if crate::api::active_exam(&s.db.conn(), u)? == Some(Exam::Jlpt) {
         return Err(ApiError::bad_request(
             "Kế hoạch ngày cũ chỉ dành cho TOEIC/IELTS; JLPT dùng Lộ trình",
+        ));
+    }
+    if crate::api::active_exam(&s.db.conn(), u)? == Some(Exam::Topik) {
+        return Err(ApiError::bad_request(
+            "Kế hoạch ngày cũ chỉ dành cho TOEIC/IELTS; TOPIK dùng Lộ trình",
         ));
     }
     Ok(Json(make_plan(&s, u, true)?))

@@ -195,7 +195,7 @@ test('an expired session also drops the API cache and cached identity', async ()
     await page.evaluate(() => { location.hash = '#/reports'; });
     await page.getByRole('button',{name:'Đăng nhập'}).waitFor();
     // The sign-in page names every exam the app teaches.
-    await page.getByText('Góc học TOEIC, IELTS, HSK & JLPT của bạn',{exact:false}).waitFor();
+    await page.getByText('Góc học TOEIC, IELTS, HSK, JLPT & TOPIK của bạn',{exact:false}).waitFor();
     await page.waitForFunction(async () => !(await caches.keys()).some(name => name.startsWith('api-')));
     assert.equal(await page.evaluate(() => localStorage.getItem('ep:session')),null);
   } finally { await context.close(); }

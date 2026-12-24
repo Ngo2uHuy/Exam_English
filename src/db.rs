@@ -22,6 +22,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/016_ja_drill.sql"),
     include_str!("../migrations/017_srs_params.sql"),
     include_str!("../migrations/018_perf_indexes.sql"),
+    include_str!("../migrations/019_ko_drill.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.
@@ -386,7 +387,7 @@ mod tests {
         let version: i64 = c
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(version, 18);
+        assert_eq!(version, MIGRATIONS.len() as i64);
         let plan = |sql: &str| -> String {
             c.prepare(&format!("EXPLAIN QUERY PLAN {sql}"))
                 .unwrap()
@@ -404,6 +405,54 @@ mod tests {
             crate::tests_api::locked_items(&c, 1).unwrap(),
             std::collections::HashSet::from(["i1".to_string()])
         );
+    }
+
+    #[test]
+    fn upgrade_from_18_adds_ko_drill_log_and_keeps_profiles() {
+        let conn = Connection::open_in_memory().unwrap();
+        for sql in &MIGRATIONS[..18] {
+            conn.execute_batch(sql).unwrap();
+        }
+        conn.execute_batch(
+            "PRAGMA user_version=18;
+             INSERT INTO users(id,username,display_name,password_hash) VALUES(1,'a','A','x'),(2,'b','B','x');
+             INSERT INTO exam_profiles(user_id,exam,target) VALUES(1,'jlpt',4),(1,'hsk',3);
+             INSERT INTO ja_drill_log(user_id,kind,item,mode,expected,answered,correct) VALUES(1,'kana','あ','read','a','a',1);",
+        )
+        .unwrap();
+        let db = Db::init(conn).unwrap();
+        let c = db.conn();
+        let version: i64 = c
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(version, 19);
+        let kept: i64 = c
+            .query_row(
+                "SELECT (SELECT COUNT(*) FROM exam_profiles) + (SELECT COUNT(*) FROM ja_drill_log)",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(kept, 3);
+        c.execute(
+            "INSERT INTO ko_drill_log(user_id,kind,item,mode,focus,expected,answered,correct,feedback) VALUES(2,'hangul','가','read','laryngeal','ga','ka',0,'{}')",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO ko_drill_log(user_id,kind,item,mode,expected,answered,correct) VALUES(1,'write','ㄱ','write','0','0',1)",
+            [],
+        )
+        .unwrap();
+        c.execute("DELETE FROM users WHERE id=2", []).unwrap();
+        let left: Vec<i64> = c
+            .prepare("SELECT user_id FROM ko_drill_log")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap();
+        assert_eq!(left, [1]);
     }
 
     #[test]

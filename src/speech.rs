@@ -283,7 +283,15 @@ impl Speech {
             None | Some("en") => (false, false),
             Some("zh") => (true, false),
             Some("ja") => (false, true),
-            Some(_) => return Err(ApiError::bad_request("lang cần là en, zh hoặc ja")),
+            // Supertonic ko arrives with KO_LOCAL_TTS (KOREAN_PLAN.md K1D); the browser's ko-KR
+            // voice reads Korean until then.
+            Some("ko") => {
+                return Err(ApiError(
+                    StatusCode::SERVICE_UNAVAILABLE,
+                    "Chưa có giọng đọc local cho ngôn ngữ này; dùng giọng trình duyệt".into(),
+                ));
+            }
+            Some(_) => return Err(ApiError::bad_request("lang cần là en, zh, ja hoặc ko")),
         };
         let stamp = if zh {
             self.zh.as_ref().map(|z| z.stamp.as_str())
@@ -443,7 +451,7 @@ pub fn routes() -> Router<AppState> {
 }
 async fn status(State(s): State<AppState>, _: CurrentUser) -> Json<Value> {
     Json(
-        json!({"engine":if s.speech.assets.is_some(){"supertonic3"}else{"browser"},"available":s.speech.assets.is_some(),"model":"Supertonic-3","voices":VOICES,"local":s.speech.assets.is_some(),"langs":{"en":s.speech.assets.is_some(),"zh":s.speech.zh.is_some(),"ja":s.speech.ja},"zh_voices":ZH_VOICES,"note_vi":"Model local đọc tiếng Anh; giọng nam/nữ có sẵn, không bảo đảm tái tạo accent của metadata bài học. Tạo lần đầu có thể cần chờ; các lần sau dùng cache."}),
+        json!({"engine":if s.speech.assets.is_some(){"supertonic3"}else{"browser"},"available":s.speech.assets.is_some(),"model":"Supertonic-3","voices":VOICES,"local":s.speech.assets.is_some(),"langs":{"en":s.speech.assets.is_some(),"zh":s.speech.zh.is_some(),"ja":s.speech.ja,"ko":false},"zh_voices":ZH_VOICES,"note_vi":"Model local đọc tiếng Anh; giọng nam/nữ có sẵn, không bảo đảm tái tạo accent của metadata bài học. Tạo lần đầu có thể cần chờ; các lần sau dùng cache."}),
     )
 }
 #[derive(Deserialize)]
@@ -462,6 +470,7 @@ async fn warm(
     let available = match lang {
         Some("zh") => s.speech.zh.is_some(),
         Some("ja") => s.speech.ja,
+        Some("ko") => false,
         _ => s.speech.assets.is_some(),
     };
     if !available {

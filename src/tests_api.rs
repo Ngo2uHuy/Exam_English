@@ -256,6 +256,9 @@ async fn start(
     let Some((exam, target)) = profile.filter(|(exam, _)| exam == i.exam.as_str()) else {
         return Err(ApiError::bad_request("Lưu hồ sơ đúng kỳ thi trước"));
     };
+    if i.exam == Exam::Topik && i.mode == "full" {
+        return Err(ApiError::bad_request("Chưa có đề TOPIK đầy đủ"));
+    }
     let built = if exam == Exam::Hsk.as_str() {
         build_hsk(&s, u, &i, crate::reports::hsk_level(target))?
     } else if exam == Exam::Jlpt.as_str() {
@@ -693,6 +696,11 @@ fn jlpt_top_up<'a>(
 }
 /// A full JLPT paper of `level` can be assembled from the level's pool; the roadmap schedules
 /// JLPT mocks only then.
+/// TOPIK full papers follow `ko::blueprint`, which arrives with the mocks (KOREAN_PLAN.md K3);
+/// until then no 급 has a full paper.
+pub(crate) fn topik_full_ready(_lib: &crate::content::Library, _level: u8) -> bool {
+    false
+}
 pub(crate) fn jlpt_full_ready(lib: &crate::content::Library, level: u8) -> bool {
     let paper = jlpt_bp::paper(level);
     if !paper.checked() {
@@ -918,6 +926,11 @@ impl Record {
                     .filter(|(_, len)| *len > 0)
                     .collect()
             }
+            // TOPIK I order: 듣기 40 minutes, then 읽기 (full papers arrive in K3).
+            Exam::Topik => vec![
+                (Skill::Listening, 2400),
+                (Skill::Reading, self.duration - 2400),
+            ],
         }
     }
     fn jlpt_level(&self) -> u8 {
@@ -1285,14 +1298,17 @@ fn finish(
     // The practice note ("bài luyện ngắn") would misdescribe a timed mock; each exam gets its own.
     let score = if r.skill != Skill::General {
         let mut score = json!(scoring::estimate(r.exam, r.skill, correct, total));
-        score["note_vi"] = json!(if r.exam == Exam::Toeic {
-            "Quy đổi ước tính theo tỉ lệ câu đúng (5–495); ETS quy đổi riêng từng đề nên đây không phải điểm chính thức."
-        } else {
-            "Band ước tính theo bảng quy đổi số câu đúng /40; không phải điểm IELTS chính thức."
+        score["note_vi"] = json!(match r.exam {
+            Exam::Toeic =>
+                "Quy đổi ước tính theo tỉ lệ câu đúng (5–495); ETS quy đổi riêng từng đề nên đây không phải điểm chính thức.",
+            Exam::Topik =>
+                "Điểm phần ước tính 0–100 theo tỉ lệ câu đúng (thang PBT); không phải điểm TOPIK chính thức.",
+            _ =>
+                "Band ước tính theo bảng quy đổi số câu đúng /40; không phải điểm IELTS chính thức.",
         });
         score
     } else {
-        json!({"value":match r.exam {Exam::Toeic | Exam::Hsk => Some(scores.values().filter_map(|v|v["score"]["value"].as_f64()).sum::<f64>()), Exam::Ielts | Exam::Jlpt => None},"estimated":true,"note_vi":if r.exam == Exam::Toeic {"Tổng = Nghe + Đọc quy đổi ước tính (10–990)."} else {"IELTS không cộng điểm Nghe + Đọc; overall chỉ có khi đủ bốn kỹ năng."}})
+        json!({"value":match r.exam {Exam::Toeic | Exam::Hsk | Exam::Topik => Some(scores.values().filter_map(|v|v["score"]["value"].as_f64()).sum::<f64>()), Exam::Ielts | Exam::Jlpt => None},"estimated":true,"note_vi":match r.exam {Exam::Toeic => "Tổng = Nghe + Đọc quy đổi ước tính (10–990).", Exam::Topik => "Tổng = Nghe + Đọc thang PBT ước tính (0–200).", _ => "IELTS không cộng điểm Nghe + Đọc; overall chỉ có khi đủ bốn kỹ năng."}})
     };
     let elapsed = elapsed_sec(r);
     let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"correct":correct,"total":total,"score":score,"scores":scores,"feedback":feedback,"expired":expired,"elapsed_sec":elapsed,"note_vi":"Điểm ước tính từ bộ tự biên soạn; không phải điểm thi chính thức."});

@@ -8,6 +8,7 @@ mod courses;
 mod db;
 mod grammar;
 mod ja;
+mod ko;
 mod learning;
 mod method;
 mod production;
@@ -144,6 +145,26 @@ async fn run() -> anyhow::Result<()> {
                 .items
                 .iter()
                 .filter(|i| i.exam == content::Exam::Jlpt && i.status.as_deref() == Some("draft"))
+                .count()
+        );
+        let ko_words: Vec<_> = library
+            .course_words
+            .iter()
+            .filter_map(|w| w.ko.as_ref())
+            .collect();
+        let ko_items: Vec<_> = library
+            .items
+            .iter()
+            .filter(|i| i.exam == content::Exam::Topik)
+            .collect();
+        println!(
+            "Tiếng Hàn: {} từ TOPIK ({} draft chưa rà soát); {} item TOPIK ({} draft chưa rà soát)",
+            ko_words.len(),
+            ko_words.iter().filter(|k| k.status == "draft").count(),
+            ko_items.len(),
+            ko_items
+                .iter()
+                .filter(|i| i.status.as_deref() == Some("draft"))
                 .count()
         );
         for (section, count, questions) in library.stats() {

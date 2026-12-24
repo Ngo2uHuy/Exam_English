@@ -144,6 +144,10 @@ pub(crate) fn main_skills(exam: Exam, target: f64) -> &'static [&'static str] {
         // JLPT has no Speaking/Writing paper; words + kanji are a main skill at N5–N4.
         Exam::Jlpt if target >= 3.5 => &["listening", "reading", "vocabulary"],
         Exam::Jlpt => &["listening", "reading"],
+        // TOPIK I has no writing; words are a main skill at 급 1–2. TOPIK II writing joins
+        // with its tasks (KOREAN_PLAN.md K5).
+        Exam::Topik if target < 2.5 => &["listening", "reading", "vocabulary"],
+        Exam::Topik => &["listening", "reading"],
     }
 }
 
@@ -164,13 +168,67 @@ fn hsk_sections(level: u8, skill: &str) -> &'static [&'static str] {
     }
 }
 
+/// TOPIK sections of the target's paper (KOREAN_PLAN.md §2.5): 급 1–2 sit TOPIK I, 3–6 TOPIK II.
+fn topik_sections(level: u8, skill: &str) -> &'static [&'static str] {
+    match (skill, level <= 2) {
+        ("listening", true) => &[
+            "l1_answer",
+            "l1_next",
+            "l1_place",
+            "l1_topic",
+            "l1_picture",
+            "l1_detail",
+            "l1_main",
+            "l1_pair",
+        ],
+        ("reading", true) => &[
+            "r1_topic",
+            "r1_blank",
+            "r1_not_true",
+            "r1_true",
+            "r1_main",
+            "r1_pair",
+            "r1_order",
+            "r1_pair_long",
+        ],
+        ("listening", false) => &[
+            "l2_picture",
+            "l2_next",
+            "l2_action",
+            "l2_detail",
+            "l2_main",
+            "l2_pair",
+            "l2_lecture",
+        ],
+        ("reading", false) => &[
+            "r2_grammar",
+            "r2_similar",
+            "r2_topic",
+            "r2_true",
+            "r2_order",
+            "r2_blank",
+            "r2_pair",
+            "r2_headline",
+            "r2_blank_long",
+            "r2_true_long",
+            "r2_main",
+            "r2_insert",
+            "r2_novel",
+            "r2_long",
+        ],
+        ("writing", false) => &["w_51", "w_52", "w_53", "w_54"],
+        _ => &[],
+    }
+}
+
 /// Exams whose plan may add optional speaking practice outside the scored skills.
 fn speaking_opt_in(exam: Exam, target: f64) -> bool {
     match exam {
         Exam::Toeic => true,
         // HSKK is registered alongside the written exam from level 3.
         Exam::Hsk => hsk_level(target) >= 3,
-        Exam::Ielts | Exam::Jlpt => false,
+        // TOPIK Speaking is a separate IBT-only exam, deferred to the last wave.
+        Exam::Ielts | Exam::Jlpt | Exam::Topik => false,
     }
 }
 
@@ -429,11 +487,12 @@ fn make(
     }
 }
 
-/// HSK level 1..9, JLPT N 1..5 (5 = N5); 0 for English.
+/// HSK level 1..9, JLPT N 1..5 (5 = N5), TOPIK 급 1..6; 0 for English.
 pub(crate) fn exam_level(exam: Exam, target: f64) -> u8 {
     match exam {
         Exam::Hsk => hsk_level(target),
         Exam::Jlpt => target.round().clamp(1.0, 5.0) as u8,
+        Exam::Topik => target.round().clamp(1.0, 6.0) as u8,
         Exam::Toeic | Exam::Ielts => 0,
     }
 }
@@ -458,7 +517,8 @@ fn pick_section(plan: &Plan, level: u8, skill: &str, n: usize, production: bool)
         Exam::Jlpt if skill == "reading" => {
             method::jlpt_sections(level, method::jlpt_language_turn(level, n))
         }
-        _ => &[],
+        Exam::Topik => topik_sections(level, skill),
+        Exam::Jlpt | Exam::Toeic | Exam::Ielts => &[],
     };
     if !level_sections.is_empty() {
         plan.sections
@@ -485,7 +545,7 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
     // HSK and JLPT mocks need a full paper of the target level in the library.
     let no_mock = match plan.exam {
         Exam::Hsk => !plan.mock_ok,
-        Exam::Jlpt => !plan.mock_ok,
+        Exam::Jlpt | Exam::Topik => !plan.mock_ok,
         Exam::Toeic | Exam::Ielts => false,
     };
     let level = exam_level(plan.exam, plan.target);
@@ -558,7 +618,7 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
     let mut diag_days: Vec<NaiveDate> = Vec::new();
     if !plan.diagnostic_done && weeks >= 2 {
         let needs: &[u32] = match plan.exam {
-            Exam::Toeic | Exam::Hsk | Exam::Jlpt => &[30],
+            Exam::Toeic | Exam::Hsk | Exam::Jlpt | Exam::Topik => &[30],
             Exam::Ielts => &[30, 40, 15],
         };
         let mut candidates = days(plan.start, last).filter(|d| plan.cap(*d) > 0);
@@ -668,6 +728,9 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                         2 => 155,
                         _ => 165,
                     },
+                    // TOPIK I 듣기 + 읽기 40 + 60; II 듣기 + 쓰기 + 읽기 60 + 50 + 70 (§2.6).
+                    Exam::Topik if level <= 2 => 100,
+                    Exam::Topik => 180,
                 })
                 .and_then(|full| {
                     let limit = cap * OVERLOAD_PCT / 100;
@@ -1144,6 +1207,9 @@ pub(crate) struct Availability {
     /// HSK2–3: handwriting practice; `None` keeps the default (on).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub handwriting: Option<bool>,
+    /// TOPIK: `pbt` (default) | `ibt`; decides the mock layout and the total's scale.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub topik_format: Option<String>,
 }
 
 /// Handwriting is offered for HSK2–3 (the paper asks for written characters from HSK2) and on
@@ -1298,6 +1364,8 @@ fn diagnostic_settled(c: &Connection, lib: &Library, u: i64, p: &Prof) -> rusqli
     }
     Ok(match p.exam {
         Exam::Toeic | Exam::Ielts => false,
+        // No TOPIK paper in the library yet (mocks arrive in K3): the diagnostic waits.
+        Exam::Topik => true,
         Exam::Jlpt => {
             let level = p.target.round().clamp(1.0, 5.0) as u8;
             let cards: i64 = c.query_row(
@@ -1339,7 +1407,9 @@ pub(crate) struct Quota {
 /// main sessions where words are a main skill. Days under 30 minutes have cards every third day.
 fn card_minutes(exam: Exam, target: f64, days: &[u32; 7]) -> u32 {
     let study: Vec<u32> = days.iter().copied().filter(|d| *d > 0).collect();
-    let avg = f64::from(study.iter().sum::<u32>()) / study.len().max(1) as f64;
+    // Days may run to 720 minutes, but card time (and so the new-word cap) stays at the
+    // 240-minute pacing: the extra time goes to practice, review and mocks.
+    let avg = (f64::from(study.iter().sum::<u32>()) / study.len().max(1) as f64).min(240.0);
     if avg < 30.0 {
         return round5(avg / 3.0).max(5);
     }
@@ -1411,6 +1481,7 @@ fn vocab_quota(
     let missing = match exam {
         Exam::Hsk => reports::hsk_missing(&reports::hsk_words(c, lib, u)?, target),
         Exam::Jlpt => reports::jlpt_missing(&reports::level_words(c, lib, u, "ja")?, level),
+        Exam::Topik => reports::topik_missing(&reports::level_words(c, lib, u, "ko")?, level),
         Exam::Toeic | Exam::Ielts => {
             course_missing(c, lib, u, method::recommended_courses(exam, target))?
         }
@@ -1517,6 +1588,7 @@ fn plan_of(
         mock_ok: match rm.exam {
             Exam::Hsk => crate::tests_api::hsk_full_ready(lib, level),
             Exam::Jlpt => crate::tests_api::jlpt_full_ready(lib, level),
+            Exam::Topik => crate::tests_api::topik_full_ready(lib, level),
             Exam::Toeic | Exam::Ielts => false,
         },
         grammar_ok: lib.grammar_topics.iter().any(|t| t.lang == rm.exam.lang()),
@@ -1612,6 +1684,8 @@ pub(crate) struct CreateInput {
     pub include_speaking_writing: Option<bool>,
     /// HSK2–3 handwriting practice (default on); ignored for other exams and levels.
     pub handwriting: Option<bool>,
+    /// TOPIK paper format `pbt` | `ibt` (default pbt); ignored for other exams.
+    pub topik_format: Option<String>,
 }
 
 fn parse_input_day(s: &str) -> Result<NaiveDate, ApiError> {
@@ -1660,13 +1734,13 @@ fn resolve(
                     .iter()
                     .position(|d| d == k)
                     .ok_or_else(|| ApiError::bad_request("availability dùng khóa mon..sun"))?;
-                if *v != 0 && !(10..=240).contains(v) {
-                    return Err(ApiError::bad_request("Mỗi ngày học 10–240 phút (0 = nghỉ)"));
+                if *v != 0 && !(10..=720).contains(v) {
+                    return Err(ApiError::bad_request("Mỗi ngày học 10–720 phút (0 = nghỉ)"));
                 }
                 days[idx] = *v;
             }
         }
-        None => days = [p.daily_minutes.clamp(10, 240) as u32; 7],
+        None => days = [p.daily_minutes.clamp(10, 720) as u32; 7],
     }
     if days.iter().all(|d| *d == 0) {
         return Err(ApiError::bad_request(
@@ -1698,7 +1772,15 @@ fn resolve(
         include_speaking_writing: speaking_opt_in(p.exam, p.target)
             && i.include_speaking_writing.unwrap_or(false),
         handwriting: handwriting_level(p.exam, p.target).then(|| i.handwriting.unwrap_or(true)),
+        topik_format: (p.exam == Exam::Topik)
+            .then(|| i.topik_format.clone().unwrap_or_else(|| "pbt".into())),
     };
+    if i.topik_format
+        .as_deref()
+        .is_some_and(|f| !["pbt", "ibt"].contains(&f))
+    {
+        return Err(ApiError::bad_request("Dạng thi TOPIK là pbt hoặc ibt"));
+    }
     let rest_set: HashSet<NaiveDate> = avail
         .rest_dates
         .iter()
@@ -2315,7 +2397,11 @@ fn availability_json(a: &Availability, exam: Exam, target: f64) -> Value {
         .map(|(k, v)| (k.to_string(), json!(v)))
         .collect();
     let handwriting = handwriting_level(exam, target).then(|| a.handwriting.unwrap_or(true));
-    json!({"days":days,"start_time":a.start_time,"rest_dates":a.rest_dates,"include_speaking_writing":a.include_speaking_writing,"handwriting":handwriting})
+    let mut v = json!({"days":days,"start_time":a.start_time,"rest_dates":a.rest_dates,"include_speaking_writing":a.include_speaking_writing,"handwriting":handwriting});
+    if exam == Exam::Topik {
+        v["topik_format"] = json!(a.topik_format.as_deref().unwrap_or("pbt"));
+    }
+    v
 }
 
 const METHOD_NOTES: [&str; 8] = [
@@ -2337,6 +2423,12 @@ const JLPT_METHOD_NOTES: [&str; 7] = [
     "Từ trước, kanji đi kèm: mỗi lượt học từ mới tự thêm tối đa 3 kanji có trong các từ đó, tối đa 5 kanji/ngày. Hạn mức từ mới/ngày ≤ 15 và ≤ số phút thẻ × 5 ÷ 10 (mỗi từ mới kéo theo khoảng 10 lượt ôn/ngày).",
     "Thẻ từ: mới học thì nhận diện (có furigana); từ độ bền 3 ẩn furigana và hỏi cách đọc, cách viết (漢字読み, 表記); gõ từ tiếng Nhật rất ít vì JLPT không thi sản sinh. Cách đọc kanji riêng lẻ (gợi ý Hán Việt) chỉ từ mục tiêu N4.",
     "Buổi bị lỡ được dời trong 7 ngày, không vượt 130% số phút của ngày. Ngưỡng cổng và tỷ lệ thời gian là giả định của ứng dụng.",
+];
+
+const TOPIK_METHOD_NOTES: [&str; 3] = [
+    "Giai đoạn: nền tảng → xây kỹ năng → luyện đề có giờ → tổng ôn & giảm tải. Thi thử TOPIK chưa xếp lịch (chờ khung đề và bộ đề).",
+    "Cấp 1–2 thi TOPIK I (Nghe, Đọc) và học thêm Từ vựng; cấp 3–6 thi TOPIK II (Nghe, Viết, Đọc), vẫn đi qua nền từ và ngữ pháp cấp 1–2. Phần Viết TOPIK II được thêm cùng bộ đề viết.",
+    "Buổi bị lỡ được dời trong 7 ngày, không vượt 130% số phút của ngày. Tỷ lệ thời gian là giả định của ứng dụng.",
 ];
 
 const HSK_METHOD_NOTES: [&str; 8] = [
@@ -2402,6 +2494,8 @@ fn vocab_quota_json(
             v["missing_kanji"] = json!(q.missing_kanji);
             v["kanji_per_day"] = json!(q.kanji_per_day);
         }
+        // TOPIK words come from the 급 courses topik-1 … topik-6; nothing extra to show yet.
+        Exam::Topik => {}
         Exam::Hsk if handwriting => {
             v["handwriting"] = json!({"missing": q.missing_chars, "per_day": q.write_per_day,
                 "course_id": crate::courses::HANDWRITING_COURSE});
@@ -2499,7 +2593,7 @@ fn defaults(
         .and_then(|d| NaiveDate::parse_from_str(d, "%Y-%m-%d").ok())
         .filter(|d| *d > today && (*d - today).num_days() <= 364);
     let weeks = exam_date.map_or(12, |d| ((d - today).num_days() + 6) / 7);
-    let m = p.daily_minutes.clamp(10, 240);
+    let m = p.daily_minutes.clamp(10, 720);
     Ok(
         json!({"exam_date":exam_date.map(|d| d.to_string()),"weeks":weeks,"availability":{"days":WEEKDAYS.iter().map(|d| (d.to_string(), json!(m))).collect::<serde_json::Map<_,_>>(),"start_time":"19:00","rest_dates":[],"include_speaking_writing":false,"handwriting":handwriting_level(p.exam, p.target).then_some(true)},
         "phases":phase_plan(weeks as u32, diagnostic_settled(c, lib, u, p)?).iter().map(|p| p.key()).collect::<Vec<_>>()}),
@@ -2599,7 +2693,7 @@ pub(crate) fn overview(
             "completion_pct": if total[0] > 0 { (total[1] * 1000 / total[0]) as f64 / 10.0 } else { 0.0 },
         },
         "sync": changes,
-        "method_note_vi": match rm.exam { Exam::Hsk => &HSK_METHOD_NOTES[..], Exam::Jlpt => &JLPT_METHOD_NOTES[..], Exam::Toeic | Exam::Ielts => &METHOD_NOTES[..] },
+        "method_note_vi": match rm.exam { Exam::Hsk => &HSK_METHOD_NOTES[..], Exam::Jlpt => &JLPT_METHOD_NOTES[..], Exam::Topik => &TOPIK_METHOD_NOTES[..], Exam::Toeic | Exam::Ielts => &METHOD_NOTES[..] },
         "vocab_quota": vocab_quota_json(c, lib, u, &rm, today)?,
         "combined": combined_load(c, u, &rm, today)?,
         "gate_progress": gate_progress(c, u, rm.exam, exam_level(rm.exam, rm.target))?,
@@ -3001,6 +3095,7 @@ pub(crate) fn ics_body(c: &Connection, u: i64, rm: &Roadmap) -> Result<String, A
         description: match rm.exam {
             Exam::Hsk => format!("Mục tiêu: HSK {}", hsk_level(rm.target)),
             Exam::Jlpt => format!("Mục tiêu: JLPT N{}", rm.target as u8),
+            Exam::Topik => format!("Mục tiêu: TOPIK cấp {}", rm.target as u8),
             Exam::Toeic | Exam::Ielts => format!("Mục tiêu: {}", rm.target),
         },
     });
@@ -4100,6 +4195,13 @@ mod tests {
             card_minutes(Exam::Hsk, 3.0, &[60; 7]) > card_minutes(Exam::Toeic, 800.0, &[60; 7])
         );
         assert!(handwriting_level(Exam::Hsk, 2.0) && !handwriting_level(Exam::Hsk, 1.0));
+        // Days past 240 minutes add practice time, never card time or new words.
+        for (exam, target) in [(Exam::Hsk, 1.0), (Exam::Jlpt, 5.0), (Exam::Topik, 1.0)] {
+            assert_eq!(
+                card_minutes(exam, target, &[720; 7]),
+                card_minutes(exam, target, &[240; 7])
+            );
+        }
     }
 
     #[test]

@@ -37,7 +37,7 @@ function rmWizard(body, defaults, onCancel) {
   const days = el('fieldset',undefined,'rm-days'); days.append(el('legend','Ngày học trong tuần và số phút mỗi ngày'));
   const rows = RM_DAYS.map(([key,name]) => {
     const row = el('div',undefined,'rm-day'), tick = el('input'), minutes = el('input'), label = el('label'), cap = Number(avail.days?.[key] ?? profile.daily_minutes) || profile.daily_minutes;
-    tick.type = 'checkbox'; tick.checked = cap > 0; minutes.type = 'number'; minutes.min = 10; minutes.max = 240; minutes.step = 5; minutes.value = String(cap > 0 ? cap : profile.daily_minutes);
+    tick.type = 'checkbox'; tick.checked = cap > 0; minutes.type = 'number'; minutes.min = 10; minutes.max = 720; minutes.step = 5; minutes.value = String(cap > 0 ? cap : profile.daily_minutes);
     minutes.setAttribute('aria-label',`Số phút ${name}`); minutes.disabled = !tick.checked;
     tick.addEventListener('change',() => { minutes.disabled = !tick.checked; });
     label.append(tick,el('span',name)); row.append(label,minutes,el('small','phút','muted')); days.append(row); return {key,tick,minutes,name};
@@ -63,7 +63,12 @@ function rmWizard(body, defaults, onCancel) {
   const hw = el('input'), hwRow = el('label',undefined,'option'), hwOffered = avail.handwriting != null;
   hw.type = 'checkbox'; hw.checked = avail.handwriting !== false; hw.dataset.handwriting = '';
   hwRow.append(hw,el('span','Luyện viết tay chữ Hán (5–10 phút/ngày)'));
+  // TOPIK paper format (PBT/IBT) lives with the roadmap; the goal form's choice is the default.
+  const fmt = select([['pbt','PBT (thi giấy)'],['ibt','IBT (thi máy)']]), fmtOffered = profile.exam === 'topik';
+  fmt.name = 'topik_format';
+  try { fmt.value = avail.topik_format || (localStorage.getItem(`ep:ko:format:${user?.id ?? 0}`) === 'ibt' ? 'ibt' : 'pbt'); } catch { fmt.value = avail.topik_format || 'pbt'; }
   form.append(days,field('Giờ bắt đầu học',start));
+  if (fmtOffered) form.append(field('Dạng thi TOPIK',fmt));
   if (hwOffered) form.append(hwRow);
   if (swOffered) form.append(swRow);
   form.append(restRow,restList,error,actions);
@@ -71,10 +76,11 @@ function rmWizard(body, defaults, onCancel) {
     event.preventDefault(); error.hidden = true;
     const chosen = rows.filter(r => r.tick.checked);
     if (!chosen.length) { error.textContent = 'Chọn ít nhất một ngày học trong tuần.'; error.hidden = false; return; }
-    const availability = Object.fromEntries(rows.map(r => [r.key,r.tick.checked ? Math.min(240,Math.max(10,Math.round(Number(r.minutes.value)) || 10)) : 0]));
+    const availability = Object.fromEntries(rows.map(r => [r.key,r.tick.checked ? Math.min(720,Math.max(10,Math.round(Number(r.minutes.value)) || 10)) : 0]));
     const payload = {availability,start_time:start.value || '19:00',rest_dates:[...rest]};
     if (swOffered) payload.include_speaking_writing = sw.checked;
     if (hwOffered) payload.handwriting = hw.checked;
+    if (fmtOffered) payload.topik_format = fmt.value;
     if (exam.value) payload.exam_date = exam.value; else if (weeks.value) payload.weeks = Math.min(52,Math.max(1,Math.round(Number(weeks.value))));
     submit.disabled = true;
     try {
@@ -133,7 +139,7 @@ const rmDoneGoals = data => (data?.weeks || []).filter(w => w.current).flatMap(w
 
 // Vocabulary quota card: words/day against the cap set by the card minutes, plus kanji, handwriting or recommended courses.
 function rmQuotaCard(quota) {
-  const card = el('section',undefined,'card rm-quota'), target = profile.exam === 'jlpt' ? `N${quota.target_level}` : profile.exam === 'hsk' ? `HSK ${quota.target_level}` : null;
+  const card = el('section',undefined,'card rm-quota'), target = profile.exam === 'jlpt' ? `N${quota.target_level}` : profile.exam === 'topik' ? `TOPIK cấp ${quota.target_level}` : profile.exam === 'hsk' ? `HSK ${quota.target_level}` : null;
   card.dataset.quota = ''; card.append(el('h2','Từ mới mỗi ngày'));
   const missing = quota.missing_words ?? quota.missing;
   card.append(el('p',quota.per_day > 0 ? `${quota.per_day} từ/ngày để học nốt ${missing} từ${target ? ` tới ${target}` : ''}${quota.days_remaining != null ? ` trong ${quota.days_remaining} ngày` : ''}.` : target ? `Đã mở đủ từ của kho tới ${target}; tập trung ôn thẻ.` : 'Không còn từ mới cần mở trong các khóa khuyến nghị; tập trung ôn thẻ.'));
@@ -153,7 +159,7 @@ function rmDrawSummary(box, data, body) {
   box.rmData = data;
   const r = data.roadmap, st = data.stats, out = [];
   const head = el('section',undefined,'card rm-head');
-  head.append(el('p',r.exam === 'hsk' ? `HSK · Mục tiêu cấp ${r.target}` : r.exam === 'jlpt' ? `JLPT · Mục tiêu N${r.target}` : `${r.exam.toUpperCase()} · Mục tiêu ${r.target}`,'eyebrow'),el('h2',`Thi ngày ${rmFull(r.exam_date)} · còn ${r.days_remaining} ngày`),el('p',`${r.weeks_total} tuần · ${st.sessions_done}/${st.sessions_total} buổi đã hoàn thành (${Math.round(st.completion_pct)}%) · ${st.minutes_done}/${st.minutes_planned} phút`,'muted'));
+  head.append(el('p',r.exam === 'hsk' ? `HSK · Mục tiêu cấp ${r.target}` : r.exam === 'jlpt' ? `JLPT · Mục tiêu N${r.target}` : r.exam === 'topik' ? `TOPIK ${r.target <= 2 ? 'I' : 'II'} · Mục tiêu cấp ${r.target}` : `${r.exam.toUpperCase()} · Mục tiêu ${r.target}`,'eyebrow'),el('h2',`Thi ngày ${rmFull(r.exam_date)} · còn ${r.days_remaining} ngày`),el('p',`${r.weeks_total} tuần · ${st.sessions_done}/${st.sessions_total} buổi đã hoàn thành (${Math.round(st.completion_pct)}%) · ${st.minutes_done}/${st.minutes_planned} phút`,'muted'));
   const total = el('progress',undefined,'goal-bar'); total.max = Math.max(1,st.sessions_total); total.value = st.sessions_done; total.setAttribute('aria-label','Tiến độ toàn lộ trình'); head.append(total);
   if (data.combined?.warning_vi) { const warn = el('p',`⚠ ${data.combined.warning_vi}`,'banner warn'); warn.setAttribute('role','status'); head.append(warn); }
   const confirm = el('div',undefined,'rm-confirm'); confirm.hidden = true;

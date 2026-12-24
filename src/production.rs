@@ -705,8 +705,9 @@ pub fn update_diagnostic(c: &rusqlite::Connection, u: i64) -> Result<(), rusqlit
         Some(Exam::Hsk) => {
             "UPDATE exam_profiles SET diagnostic_done=(est_listening IS NOT NULL AND est_reading IS NOT NULL AND est_writing IS NOT NULL) WHERE user_id=?1 AND exam=?2"
         }
-        // JLPT has no Speaking/Writing paper (JAPANESE_PLAN.md §0.4).
-        Some(Exam::Jlpt) => {
+        // JLPT has no Speaking/Writing paper (JAPANESE_PLAN.md §0.4). TOPIK writing is only
+        // estimated once a TOPIK II learner has written (KOREAN_PLAN.md §1.3), so it never blocks.
+        Some(Exam::Jlpt | Exam::Topik) => {
             "UPDATE exam_profiles SET diagnostic_done=(est_listening IS NOT NULL AND est_reading IS NOT NULL) WHERE user_id=?1 AND exam=?2"
         }
         Some(Exam::Toeic | Exam::Ielts) | None => {

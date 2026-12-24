@@ -1,5 +1,5 @@
 'use strict';
-// Helpers shared by the Chinese and Japanese shells: IME-safe Enter, sentence chunking, lang marking, voice picking.
+// Helpers shared by the Chinese, Japanese and Korean shells: IME-safe Enter, sentence chunking, lang marking, voice picking.
 (() => {
   // Enter while composing picks an IME candidate; Safari reports it as keyCode 229 with isComposing already false.
   const composing = event => !!event && (event.isComposing === true || event.keyCode === 229);

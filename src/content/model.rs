@@ -8,10 +8,11 @@ pub enum Exam {
     Ielts,
     Hsk,
     Jlpt,
+    Topik,
 }
 
 impl Exam {
-    pub const ALL: [Exam; 4] = [Exam::Toeic, Exam::Ielts, Exam::Hsk, Exam::Jlpt];
+    pub const ALL: [Exam; 5] = [Exam::Toeic, Exam::Ielts, Exam::Hsk, Exam::Jlpt, Exam::Topik];
     /// Every `exam` code stored for a language, foundation pseudo-exams included.
     pub fn codes_for_lang(lang: &str) -> Vec<&'static str> {
         let mut codes: Vec<&'static str> = Exam::ALL
@@ -29,6 +30,7 @@ impl Exam {
             Exam::Ielts => "ielts",
             Exam::Hsk => "hsk",
             Exam::Jlpt => "jlpt",
+            Exam::Topik => "topik",
         }
     }
     pub fn parse(s: &str) -> Option<Exam> {
@@ -37,6 +39,7 @@ impl Exam {
             "ielts" => Some(Exam::Ielts),
             "hsk" => Some(Exam::Hsk),
             "jlpt" => Some(Exam::Jlpt),
+            "topik" => Some(Exam::Topik),
             _ => None,
         }
     }
@@ -46,6 +49,7 @@ impl Exam {
             Exam::Toeic | Exam::Ielts => "en",
             Exam::Hsk => "zh",
             Exam::Jlpt => "ja",
+            Exam::Topik => "ko",
         }
     }
     /// Pseudo-exam stored for shared topic practice. One per language, otherwise the
@@ -55,19 +59,26 @@ impl Exam {
             Exam::Toeic | Exam::Ielts => "foundation",
             Exam::Hsk => "foundation_zh",
             Exam::Jlpt => "foundation_ja",
+            Exam::Topik => "foundation_ko",
         }
     }
-    /// Content level for level-scaled exams (HSK level, JLPT N); None for TOEIC/IELTS.
-    pub fn level_of(self, hsk_level: Option<u8>, jlpt_level: Option<u8>) -> Option<u8> {
+    /// Content level for level-scaled exams (HSK level, JLPT N, TOPIK 급); None for TOEIC/IELTS.
+    pub fn level_of(
+        self,
+        hsk_level: Option<u8>,
+        jlpt_level: Option<u8>,
+        topik_level: Option<u8>,
+    ) -> Option<u8> {
         match self {
             Exam::Hsk => hsk_level,
             Exam::Jlpt => jlpt_level,
+            Exam::Topik => topik_level,
             Exam::Toeic | Exam::Ielts => None,
         }
     }
 }
 
-pub const LANGS: [&str; 3] = ["en", "zh", "ja"];
+pub const LANGS: [&str; 4] = ["en", "zh", "ja", "ko"];
 
 /// Vocab and lessons may apply to several exams. `Both` means TOEIC + IELTS only.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
@@ -78,6 +89,7 @@ pub enum ExamScope {
     Both,
     Hsk,
     Jlpt,
+    Topik,
 }
 
 impl ExamScope {
@@ -89,6 +101,7 @@ impl ExamScope {
                 | (ExamScope::Ielts, Exam::Ielts)
                 | (ExamScope::Hsk, Exam::Hsk)
                 | (ExamScope::Jlpt, Exam::Jlpt)
+                | (ExamScope::Topik, Exam::Topik)
         )
     }
 }
@@ -177,12 +190,16 @@ pub struct Item {
     /// JLPT N level 1..5 (N5 = 5 is the easiest); compare difficulty through `ja::rank`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub jlpt_level: Option<u8>,
+    /// TOPIK 급 1..6: paper I takes 1–2, paper II 3–6 (estimated difficulty of the question).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub topik_level: Option<u8>,
 }
 
 impl Item {
-    /// HSK level or JLPT N, whichever the item's exam uses.
+    /// HSK level, JLPT N or TOPIK 급, whichever the item's exam uses.
     pub fn exam_level(&self) -> Option<u8> {
-        self.exam.level_of(self.hsk_level, self.jlpt_level)
+        self.exam
+            .level_of(self.hsk_level, self.jlpt_level, self.topik_level)
     }
 }
 
@@ -455,11 +472,12 @@ impl Question {
 
 /// Mastery key for an item's skill tag. HSK keeps one Elo per level band (7–9 share a paper),
 /// so ability earned at HSK 1 never drives HSK 3 selection.
-/// JLPT likewise keeps one per N level.
+/// JLPT likewise keeps one per N level. TOPIK keeps one per paper (I: 1–2, II: 3–6).
 pub fn mastery_tag(item: &Item, tag: &str) -> String {
-    match (item.exam, item.hsk_level, item.jlpt_level) {
-        (Exam::Hsk, Some(l), _) => format!("{tag}@h{}", l.min(7)),
-        (Exam::Jlpt, _, Some(n)) => format!("{tag}@n{n}"),
+    match (item.exam, item.hsk_level, item.jlpt_level, item.topik_level) {
+        (Exam::Hsk, Some(l), _, _) => format!("{tag}@h{}", l.min(7)),
+        (Exam::Jlpt, _, Some(n), _) => format!("{tag}@n{n}"),
+        (Exam::Topik, _, _, Some(l)) => format!("{tag}@k{}", if l <= 2 { 1 } else { 2 }),
         _ => tag.to_string(),
     }
 }
@@ -544,6 +562,12 @@ pub struct Task {
     pub jlpt_level: Option<u8>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub prompt_furigana: Option<String>,
+    /// TOPIK 급 1..6, required for TOPIK tasks and forbidden elsewhere.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub topik_level: Option<u8>,
+    /// Upper bound in 원고지 characters (TOPIK 53: 300, 54: 700).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_chars: Option<u32>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -999,6 +1023,219 @@ pub const SECTIONS: &[SectionInfo] = &[
     s(Exam::Jlpt, Skill::Listening, "l_hatsuwa", "聴解 – 発話表現"),
     s(Exam::Jlpt, Skill::Listening, "l_sokuji", "聴解 – 即時応答"),
     s(Exam::Jlpt, Skill::Listening, "l_togo", "聴解 – 統合理解"),
+    // TOPIK sections are question formats; paper I uses l1_/r1_, paper II l2_/r2_/w_ (§2.5).
+    // The 급 lives in `topik_level`, points per question in the blueprint.
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l1_answer",
+        "듣기 I – 물음에 맞는 대답",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l1_next",
+        "듣기 I – 이어지는 말",
+    ),
+    s(Exam::Topik, Skill::Listening, "l1_place", "듣기 I – 장소"),
+    s(Exam::Topik, Skill::Listening, "l1_topic", "듣기 I – 화제"),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l1_picture",
+        "듣기 I – 알맞은 그림",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l1_detail",
+        "듣기 I – 같은 내용",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l1_main",
+        "듣기 I – 중심 생각",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l1_pair",
+        "듣기 I – Câu ghép cặp",
+    ),
+    s(Exam::Topik, Skill::Reading, "r1_topic", "읽기 I – 화제"),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r1_blank",
+        "읽기 I – Điền trống",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r1_not_true",
+        "읽기 I – 맞지 않는 것",
+    ),
+    s(Exam::Topik, Skill::Reading, "r1_true", "읽기 I – 같은 내용"),
+    s(Exam::Topik, Skill::Reading, "r1_main", "읽기 I – 중심 생각"),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r1_pair",
+        "읽기 I – Câu ghép cặp",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r1_order",
+        "읽기 I – Sắp xếp câu",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r1_pair_long",
+        "읽기 I – Ghép cặp dài",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l2_picture",
+        "듣기 II – Tranh/biểu đồ",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l2_next",
+        "듣기 II – 이어지는 말",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l2_action",
+        "듣기 II – Hành động tiếp theo",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l2_detail",
+        "듣기 II – 같은 내용",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l2_main",
+        "듣기 II – 중심 생각",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l2_pair",
+        "듣기 II – Câu ghép cặp",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Listening,
+        "l2_lecture",
+        "듣기 II – Bài giảng, phỏng vấn",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_grammar",
+        "읽기 II – Ngữ pháp điền trống",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_similar",
+        "읽기 II – Biểu hiện tương đương",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_topic",
+        "읽기 II – Văn bản nói về gì",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_true",
+        "읽기 II – 같은 내용",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_order",
+        "읽기 II – Sắp xếp câu",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_blank",
+        "읽기 II – Điền trống",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_pair",
+        "읽기 II – Câu ghép cặp",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_headline",
+        "읽기 II – Tít báo",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_blank_long",
+        "읽기 II – Điền trống (văn bản dài)",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_true_long",
+        "읽기 II – 같은 내용 (dài)",
+    ),
+    s(Exam::Topik, Skill::Reading, "r2_main", "읽기 II – Chủ đề"),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_insert",
+        "읽기 II – Vị trí câu ㉠–㉣",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_novel",
+        "읽기 II – Tiểu thuyết",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Reading,
+        "r2_long",
+        "읽기 II – Văn bản dài",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Writing,
+        "w_51",
+        "쓰기 51 – Hoàn thành câu (thực dụng)",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Writing,
+        "w_52",
+        "쓰기 52 – Hoàn thành câu (giải thích)",
+    ),
+    s(
+        Exam::Topik,
+        Skill::Writing,
+        "w_53",
+        "쓰기 53 – Mô tả số liệu",
+    ),
+    s(Exam::Topik, Skill::Writing, "w_54", "쓰기 54 – Nghị luận"),
 ];
 
 /// HSK objective writing sections are authored as items, not tasks.

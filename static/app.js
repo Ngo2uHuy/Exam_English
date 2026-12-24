@@ -23,9 +23,9 @@ function navTabs(id,lang = langOf()) {
   const all = {
     today:[t('dashboard','Hôm nay',['dashboard']),t('roadmap','Lộ trình',['roadmap'])],
     words:[t('courses','Học & ôn',[],(pg,h) => ['courses','srs'].includes(pg) && !notebook(h)),
-      ...(lang === 'zh' ? [t('vocab','Từ HSK & Chữ Hán',['vocab']),t('tones','Thanh điệu',['tones'])] : lang === 'ja' ? [t('vocab','Từ JLPT',['vocab']),t('kanji','Kanji',['kanji']),t('kana','Kana',['kana'])] : [t('vocab','Sổ từ vựng',['vocab'])]),
+      ...(lang === 'zh' ? [t('vocab','Từ HSK & Chữ Hán',['vocab']),t('tones','Thanh điệu',['tones'])] : lang === 'ja' ? [t('vocab','Từ JLPT',['vocab']),t('kanji','Kanji',['kanji']),t('kana','Kana',['kana'])] : lang === 'ko' ? [] : [t('vocab','Sổ từ vựng',['vocab'])]),
       t('courses/notebook','Sổ tay',[],(pg,h) => pg === 'courses' && notebook(h))],
-    practice:[t('practice','Nghe–Đọc',['practice']),...(lang === 'ja' ? [] : [t('writing','Viết',['writing']),t('speaking','Nói',['speaking'])]),t('grammar','Ngữ pháp',['grammar']),t('errors','Sổ lỗi sai',['errors']),t('study','Mở rộng',['study','reading','youtube'])]};
+    practice:[t('practice','Nghe–Đọc',['practice']),...(lang === 'ja' || lang === 'ko' ? [] : [t('writing','Viết',['writing']),t('speaking','Nói',['speaking'])]),t('grammar','Ngữ pháp',['grammar']),t('errors','Sổ lỗi sai',['errors']),t('study','Mở rộng',['study','reading','youtube'])]};
   return all[id] || [];
 }
 // Mở rộng is one primary tab with sub-sections: graded extensive reading (all languages), plus news/books and YouTube for English.
@@ -48,27 +48,37 @@ function tabsNode(id,active = activeTab(id)) {
   }
   return bar;
 }
-const zh = globalThis.EnglishPathZh, ja = globalThis.EnglishPathJa;
+const zh = globalThis.EnglishPathZh, ja = globalThis.EnglishPathJa, ko = globalThis.EnglishPathKo;
 // Language is derived from the active exam profile (HSK -> zh). Pages below only exist for English content in v1.
 let profiles = null, profilePreselect = null;
-const langOf = (p = profile) => p?.lang === 'ja' || p?.exam === 'jlpt' ? 'ja' : p?.lang === 'zh' || p?.exam === 'hsk' ? 'zh' : 'en';
+const langOf = (p = profile) => p?.lang === 'ko' || p?.exam === 'topik' ? 'ko' : p?.lang === 'ja' || p?.exam === 'jlpt' ? 'ja' : p?.lang === 'zh' || p?.exam === 'hsk' ? 'zh' : 'en';
 const isZh = (p = profile) => langOf(p) === 'zh';
 const isJa = (p = profile) => langOf(p) === 'ja';
-const LANG_TAGS = {en:'en-US',zh:'zh-CN',ja:'ja-JP'};
+const isKo = (p = profile) => langOf(p) === 'ko';
+const LANG_TAGS = {en:'en-US',zh:'zh-CN',ja:'ja-JP',ko:'ko-KR'};
 const voiceTag = () => LANG_TAGS[langOf()];
 // lang attribute for inputs that take CJK text; English keeps the browser default.
-const cjkTag = p => ({zh:'zh-CN',ja:'ja'})[langOf(p)];
+const cjkTag = p => ({zh:'zh-CN',ja:'ja',ko:'ko'})[langOf(p)];
 const enOnlyPages = new Set(['reading','topics','youtube','grammar']);
 const zhOnlyPages = new Set(['tones']);
 const jaOnlyPages = new Set(['kana','kanji']);
+const koOnlyPages = new Set(['hangul']);
 // Japanese v1 has no Viết/Nói and no English-only pages.
 // Grammar topics are filtered by lang on the server, so the game is shared with Chinese and Japanese.
-const jaHiddenPages = new Set([...[...enOnlyPages].filter(id => id !== 'grammar'),'tones','writing','speaking']);
-const zhHiddenPages = new Set([...[...enOnlyPages].filter(id => id !== 'grammar'),...jaOnlyPages]), enHiddenPages = new Set([...zhOnlyPages,...jaOnlyPages]);
-const hiddenPages = () => ({zh:zhHiddenPages,ja:jaHiddenPages,en:enHiddenPages})[langOf()];
-const targetText = p => p.exam === 'hsk' ? `cấp ${p.target}` : p.exam === 'jlpt' ? `N${p.target}` : p.target;
-const LANG_MARK = {en:'EN',zh:'中',ja:'日'}, EXAM_NAME = {hsk:'HSK',jlpt:'JLPT'};
-const examLabel = p => `${LANG_MARK[langOf(p)]} · ${EXAM_NAME[p.exam] || p.exam.toUpperCase()} ${p.exam === 'jlpt' ? 'N' : ''}${p.target}`;
+const jaHiddenPages = new Set([...[...enOnlyPages].filter(id => id !== 'grammar'),'tones','writing','speaking',...koOnlyPages]);
+// Korean: TOPIK I has no Viết and TOPIK Speaking is a separate exam; TOPIK II writing comes with its tasks.
+// The word list (vocab) and the Hangul page arrive with the TOPIK word data.
+const koHiddenPages = new Set([...[...enOnlyPages].filter(id => id !== 'grammar'),...zhOnlyPages,...jaOnlyPages,'writing','speaking','vocab']);
+const zhHiddenPages = new Set([...[...enOnlyPages].filter(id => id !== 'grammar'),...jaOnlyPages,...koOnlyPages]), enHiddenPages = new Set([...zhOnlyPages,...jaOnlyPages,...koOnlyPages]);
+const hiddenPages = () => ({zh:zhHiddenPages,ja:jaHiddenPages,ko:koHiddenPages,en:enHiddenPages})[langOf()];
+const targetText = p => p.exam === 'hsk' || p.exam === 'topik' ? `cấp ${p.target}` : p.exam === 'jlpt' ? `N${p.target}` : p.target;
+const LANG_MARK = {en:'EN',zh:'中',ja:'日',ko:'한'}, EXAM_NAME = {hsk:'HSK',jlpt:'JLPT',topik:'TOPIK'};
+// TOPIK 급 1–2 sit TOPIK I, 3–6 TOPIK II.
+const topikPaper = level => Number(level) <= 2 ? 'TOPIK I' : 'TOPIK II';
+const examLabel = p => `${LANG_MARK[langOf(p)]} · ${EXAM_NAME[p.exam] || p.exam.toUpperCase()} ${p.exam === 'jlpt' ? 'N' : p.exam === 'topik' ? 'cấp ' : ''}${p.target}`;
+// PBT/IBT is stored with the TOPIK roadmap (availability.topik_format); this keeps the choice made in the goal form until then.
+const koFormatKey = () => `ep:ko:format:${user?.id ?? 0}`;
+const koFormat = () => { try { return localStorage.getItem(koFormatKey()) === 'ibt' ? 'ibt' : 'pbt'; } catch { return 'pbt'; } };
 // GET endpoints whose data depends on the exam; the service worker keys its cache on the URL, so ?exam= must always be sent.
 const EXAM_SCOPED = /^\/(dashboard|progress|plan|roadmap(\/calendar)?|reports\/(summary|weekly)|courses(\/[^?]*)?|course-lessons\/[^?]*|grammar|submissions(\/\d+)?|srs|errors)(\?|$)/;
 const skillNames = {listening:'Nghe',reading:'Đọc',writing:'Viết',speaking:'Nói',general:'Nghe + Đọc'};
@@ -287,7 +297,7 @@ function ensureExperience() {
 function renderAuth(register = false) {
   cleanupView(); studyTimer.stop();
   experience?.dispose(); experience = null; experienceUserId = null; delete document.body.dataset.lang;
-  root.innerHTML = `<div class="auth"><section class="auth-story"><div class="brand">english<span>path.</span></div><p class="eyebrow">Mỗi ngày một bước tiến</p><h1>Mục tiêu rõ ràng.<br>Tiến bộ từng ngày.</h1><p class="lead">Góc học TOEIC, IELTS, HSK &amp; JLPT của bạn, với bài luyện theo từng phần và giải thích bằng tiếng Việt.</p></section><section class="auth-panel"><div><p class="eyebrow">Bắt đầu hành trình</p><h2></h2><p class="muted">Lưu lại từng bài luyện, theo dõi những gì bạn đã học.</p><form class="stack"><label class="field">Tên đăng nhập<input name="username" autocomplete="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]+" required></label><label class="field">Mật khẩu<input name="password" type="password" minlength="10" maxlength="128" required></label><label class="field" id="display-field">Tên hiển thị<input name="display_name" maxlength="80" autocomplete="nickname"></label><button class="btn" type="submit"></button></form><div id="auth-toggle"></div></div></section></div>`;
+  root.innerHTML = `<div class="auth"><section class="auth-story"><div class="brand">english<span>path.</span></div><p class="eyebrow">Mỗi ngày một bước tiến</p><h1>Mục tiêu rõ ràng.<br>Tiến bộ từng ngày.</h1><p class="lead">Góc học TOEIC, IELTS, HSK, JLPT &amp; TOPIK của bạn, với bài luyện theo từng phần và giải thích bằng tiếng Việt.</p></section><section class="auth-panel"><div><p class="eyebrow">Bắt đầu hành trình</p><h2></h2><p class="muted">Lưu lại từng bài luyện, theo dõi những gì bạn đã học.</p><form class="stack"><label class="field">Tên đăng nhập<input name="username" autocomplete="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]+" required></label><label class="field">Mật khẩu<input name="password" type="password" minlength="10" maxlength="128" required></label><label class="field" id="display-field">Tên hiển thị<input name="display_name" maxlength="80" autocomplete="nickname"></label><button class="btn" type="submit"></button></form><div id="auth-toggle"></div></div></section></div>`;
   root.querySelector('.auth-panel h2').textContent = register ? 'Tạo tài khoản' : 'Chào mừng bạn trở lại';
   root.querySelector('#display-field').hidden = !register;
   const form = root.querySelector('form');
@@ -373,8 +383,8 @@ function langSwitch() {
     const item = button(examLabel(p),async () => { wrap.classList.remove('open'); if (p.exam !== profile.exam) await switchExam(p.exam); },true);
     item.dataset.exam = p.exam; item.setAttribute('aria-pressed',String(p.exam === profile.exam)); if (cjkTag(p)) item.lang = cjkTag(p); list.append(item);
   }
-  // Another language is offered while any of English/Chinese/Japanese has no profile yet; the goal form lists the rest.
-  const missing = [['hsk','zh'],['jlpt','ja'],['toeic','en']].find(([,lang]) => !rows.some(p => langOf(p) === lang))?.[0] || null;
+  // Another language is offered while any of English/Chinese/Japanese/Korean has no profile yet; the goal form lists the rest.
+  const missing = [['hsk','zh'],['jlpt','ja'],['topik','ko'],['toeic','en']].find(([,lang]) => !rows.some(p => langOf(p) === lang))?.[0] || null;
   if (missing) list.append(button('+ Thêm ngôn ngữ',() => { wrap.classList.remove('open'); profilePreselect = missing; return navigate('profile'); },true));
   wrap.append(toggle,list); return wrap;
 }
@@ -468,22 +478,25 @@ async function runAction(action) {
 
 function renderProfile() {
   const view = shell('Đặt mục tiêu của bạn', 'Chọn kỳ thi và nhịp học phù hợp với lịch sinh hoạt. Bạn có thể thay đổi bất cứ lúc nào.');
-  view.innerHTML = `<form class="card stack profile-form"><label class="field">Kỳ thi<select name="exam"><option value="toeic">TOEIC</option><option value="ielts">IELTS Academic</option><option value="hsk">HSK 3.0 (tiếng Trung)</option><option value="jlpt">JLPT (tiếng Nhật)</option></select></label><label class="field">Điểm mục tiêu<input type="number" name="target" required><select name="hsk_level" hidden>${[1,2,3,4,5,6,7,8,9].map(n => `<option value="${n}">HSK ${n}</option>`).join('')}</select><select name="jlpt_level" hidden>${[5,4,3,2,1].map(n => `<option value="${n}">N${n}</option>`).join('')}</select></label><p class="muted jlpt-note" hidden>JLPT thi tháng 7 và tháng 12 hằng năm (chọn ngày thi gần nhất). Kỳ thi không có phần Nói/Viết. Đổi cấp N sẽ xóa ước tính điểm cũ.</p><p class="muted hsk-note" hidden>HSK 3.0 có 9 cấp. Chọn cấp 7, 8 hay 9 đều thi chung một đề 7–9. HSKK (thi nói) là kỳ thi riêng.</p><div class="grid"><label class="field">Ngày thi (không bắt buộc)<input type="date" name="exam_date"></label><label class="field">Số phút học mỗi ngày<input type="number" name="daily_minutes" min="15" max="240" required></label></div><div><button class="btn" type="submit">Lưu mục tiêu</button></div><small>Khi chuyển kỳ thi, lịch sử bài luyện của kỳ thi trước vẫn được giữ lại.</small></form>`;
+  view.innerHTML = `<form class="card stack profile-form"><label class="field">Kỳ thi<select name="exam"><option value="toeic">TOEIC</option><option value="ielts">IELTS Academic</option><option value="hsk">HSK 3.0 (tiếng Trung)</option><option value="jlpt">JLPT (tiếng Nhật)</option><option value="topik">TOPIK (tiếng Hàn)</option></select></label><label class="field">Điểm mục tiêu<input type="number" name="target" required><select name="hsk_level" hidden>${[1,2,3,4,5,6,7,8,9].map(n => `<option value="${n}">HSK ${n}</option>`).join('')}</select><select name="jlpt_level" hidden>${[5,4,3,2,1].map(n => `<option value="${n}">N${n}</option>`).join('')}</select><select name="topik_level" hidden>${[1,2,3,4,5,6].map(n => `<option value="${n}">Cấp ${n} · ${topikPaper(n)}</option>`).join('')}</select></label><label class="field topik-format" hidden>Dạng thi TOPIK<select name="topik_format"><option value="pbt">PBT (thi giấy)</option><option value="ibt">IBT (thi máy)</option></select></label><p class="muted topik-note" hidden>1–2: TOPIK I (Nghe, Đọc) · 3–6: TOPIK II (Nghe, Viết, Đọc). Cấp xét theo tổng điểm. IBT tính trên thang 400/600 nên chỉ là ước tính. Đổi cấp sẽ xóa ước tính điểm cũ.</p><p class="muted jlpt-note" hidden>JLPT thi tháng 7 và tháng 12 hằng năm (chọn ngày thi gần nhất). Kỳ thi không có phần Nói/Viết. Đổi cấp N sẽ xóa ước tính điểm cũ.</p><p class="muted hsk-note" hidden>HSK 3.0 có 9 cấp. Chọn cấp 7, 8 hay 9 đều thi chung một đề 7–9. HSKK (thi nói) là kỳ thi riêng.</p><div class="grid"><label class="field">Ngày thi (không bắt buộc)<input type="date" name="exam_date"></label><label class="field">Số phút học mỗi ngày<input type="number" name="daily_minutes" min="15" max="720" required></label></div><div><button class="btn" type="submit">Lưu mục tiêu</button></div><small>Khi chuyển kỳ thi, lịch sử bài luyện của kỳ thi trước vẫn được giữ lại.</small></form>`;
   const form = view.querySelector('form');
   const fields = form.elements;
   fields.exam.value = profilePreselect || profile?.exam || 'toeic'; profilePreselect = null;
   // The form edits the profile of the chosen exam: reuse its saved values when that exam already has one.
   const saved = exam => (profile?.exam === exam ? profile : profiles?.find(p => p.exam === exam));
   function updateTarget() {
-    const kind = fields.exam.value, toeic = kind === 'toeic', hsk = kind === 'hsk', jlpt = kind === 'jlpt', old = saved(kind), band = hsk || jlpt;
+    const kind = fields.exam.value, toeic = kind === 'toeic', hsk = kind === 'hsk', jlpt = kind === 'jlpt', topik = kind === 'topik', old = saved(kind), band = hsk || jlpt || topik;
     fields.target.hidden = band; fields.target.disabled = band; fields.hsk_level.hidden = !hsk; fields.hsk_level.disabled = !hsk; fields.jlpt_level.hidden = !jlpt; fields.jlpt_level.disabled = !jlpt;
-    form.querySelector('.hsk-note').hidden = !hsk; form.querySelector('.jlpt-note').hidden = !jlpt;
+    fields.topik_level.hidden = !topik; fields.topik_level.disabled = !topik; fields.topik_format.disabled = !topik;
+    form.querySelector('.hsk-note').hidden = !hsk; form.querySelector('.jlpt-note').hidden = !jlpt; form.querySelector('.topik-note').hidden = !topik; form.querySelector('.topik-format').hidden = !topik;
     fields.target.min = toeic ? 450 : 5;
     fields.target.max = toeic ? 990 : 8.5;
     fields.target.step = toeic ? 5 : .5;
     fields.target.value = old && !band ? old.target : (toeic ? 750 : 6.5);
     fields.hsk_level.value = old && hsk ? old.target : 3;
     fields.jlpt_level.value = old && jlpt ? old.target : 4;
+    fields.topik_level.value = old && topik ? old.target : 2;
+    fields.topik_format.value = koFormat();
   }
   updateTarget();
   fields.exam.addEventListener('change', () => { updateTarget(); const old = saved(fields.exam.value); if (old) { fields.daily_minutes.value = old.daily_minutes || 45; fields.exam_date.value = old.exam_date || ''; } });
@@ -497,7 +510,8 @@ function renderProfile() {
     const submit = form.querySelector('button');
     submit.disabled = true;
     try {
-      const picked = {hsk:fields.hsk_level,jlpt:fields.jlpt_level}[fields.exam.value] || fields.target;
+      const picked = {hsk:fields.hsk_level,jlpt:fields.jlpt_level,topik:fields.topik_level}[fields.exam.value] || fields.target;
+      if (fields.exam.value === 'topik') { try { localStorage.setItem(koFormatKey(),fields.topik_format.value); } catch { /* storage blocked: PBT stays the default */ } }
       profile = await api('/profile', 'PUT', { exam: fields.exam.value, target: Number(picked.value), exam_date: fields.exam_date.value || null, daily_minutes: Number(fields.daily_minutes.value) });
       platform?.session.save(user,profile); await loadProfiles();
       await navigate('dashboard');
@@ -720,6 +734,7 @@ async function renderPracticeList() {
 function speak(lines, rate = .9, onLine = () => {}) {
   if (isZh()) return speakZh(lines,rate,onLine);
   if (isJa()) return speakJa(lines,rate,onLine);
+  if (isKo()) return speakKo(lines,rate,onLine);
   if (speechConfig?.engine === 'supertonic3') return speakLocal(lines,rate,onLine);
   if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) throw new Error('Trình duyệt chưa hỗ trợ đọc văn bản. Hãy dùng Chrome hoặc Edge.');
   const release = experience?.hold('speech');
@@ -779,6 +794,26 @@ async function speakJa(lines, rate, onLine) {
         status.hidden = false; status.replaceChildren(el('span',reason),...(jaHideScript ? [] : [el('span',lines.map(line => ja.plain(line.text)).join('\n'),'zh-transcript')]));
         status.lang = 'ja';
       } else showError(new Error('Không phát được giọng đọc tiếng Nhật.'));
+    } else if (status && epoch === speechEpoch) status.hidden = true;
+  } finally { finish(); }
+}
+
+// Korean uses the browser's ko-KR voices unless the server reports langs.ko === true; without a voice the transcript is shown.
+async function speakKo(lines, rate, onLine) {
+  stopAudio(); const epoch = speechEpoch, release = experience?.hold('speech'), status = document.querySelector('#speech-status');
+  speechRelease = release;
+  const finish = () => { release?.(); if (speechRelease === release) speechRelease = null; };
+  try {
+    await ko.ready();
+    if (epoch !== speechEpoch) return;
+    const result = await ko.speak(lines,{rate,onLine,isCancelled:() => epoch !== speechEpoch});
+    if (!result.ok && epoch === speechEpoch) {
+      if (status) {
+        const noVoice = result.reason === 'no-voice' || result.reason === 'unsupported';
+        const reason = (noVoice ? 'Thiết bị chưa có giọng đọc tiếng Hàn (ko-KR). Cài giọng tại Settings → Time & Language → Speech (Windows) hoặc dùng Edge.' : 'Không phát được giọng đọc tiếng Hàn.') + ' Transcript:';
+        status.hidden = false; status.replaceChildren(el('span',reason),el('span',lines.map(line => line.text).join('\n'),'zh-transcript'));
+        status.lang = 'ko';
+      } else showError(new Error('Không phát được giọng đọc tiếng Hàn.'));
     } else if (status && epoch === speechEpoch) status.hidden = true;
   } finally { finish(); }
 }
@@ -1025,7 +1060,7 @@ function renderAttempt(attempt) {
 async function renderResources() { return renderLessons(true); }
 
 async function resourcesSection(view) {
-  const exams = isZh() ? ['hsk'] : isJa() ? ['jlpt'] : ['toeic','ielts'], examNames = {hsk:'HSK',jlpt:'JLPT',toeic:'TOEIC',ielts:'IELTS'};
+  const exams = isZh() ? ['hsk'] : isJa() ? ['jlpt'] : isKo() ? ['topik'] : ['toeic','ielts'], examNames = {hsk:'HSK',jlpt:'JLPT',topik:'TOPIK',toeic:'TOEIC',ielts:'IELTS'};
   view.append(el('h2','Tài liệu web'),el('p',`Danh mục nguồn học ${exams.map(e => examNames[e]).join('/')}. Mở tài liệu gốc tại website; điều kiện truy cập và quyền sử dụng theo từng nguồn.`,'muted'));
   const results = await Promise.all(exams.map(exam => api(`/resources?exam=${exam}`)));
   if (!view.isConnected) return;
@@ -1387,6 +1422,8 @@ async function renderTests(offset = 0) {
   // JLPT: full papers are fixed sets (N5/N4 only); mini and diagnostic ignore the set and the server draws questions at random.
   const jlptOn = profile.exam === 'jlpt', jlptSets = {5:[['ja-n5-a','Đề N5 A'],['ja-n5-b','Đề N5 B']],4:[['ja-n4-mock1','Đề N4 số 1'],['ja-n4-mock2','Đề N4 số 2']]}[level] || [];
   const paperSet = select([['','Ghép ngẫu nhiên'],...jlptSets]);
+  // TOPIK full papers arrive with the TOPIK blueprint; until then only short mocks and the diagnostic.
+  if (profile.exam === 'topik') { skill.replaceChildren(...select([['general','Nghe + Đọc'],['listening','Nghe'],['reading','Đọc']]).children); mode.replaceChildren(...select([['mini','Thi thử ngắn'],['diagnostic','Chẩn đoán đầu vào']]).children); }
   if (jlptOn) {
     skill.replaceChildren(...select([['general','Đủ 3 phần: Chữ vựng, Ngữ pháp/Đọc, Nghe'],['reading','Đọc (Chữ vựng, Ngữ pháp, Đọc hiểu)'],['listening','Nghe (聴解)']]).children);
     mode.replaceChildren(...select([['full','Đề đầy đủ theo cấu trúc JLPT'],['mini','Thi thử ngắn'],['diagnostic','Chẩn đoán đầu vào']]).children);
@@ -1562,7 +1599,7 @@ function renderTest(data) {
         const played = data.audio_claimed.includes(item.id);
         // play_once items never offer a replay; the server hands the audio out a single time.
         const play = button(played ? 'Đã cấp audio · không phát lại' : '▶ Nghe một lượt',async () => {
-          if (isJa() ? !(await ja.canSpeak()) : isZh() ? !(await zh.canSpeak()) : speechConfig?.engine !== 'supertonic3' && (!window.speechSynthesis || !window.SpeechSynthesisUtterance)) throw new Error(isJa() ? 'Chưa có giọng đọc tiếng Nhật (ja-JP) nên không thể làm phần nghe có giờ. Cài giọng hoặc dùng Edge, rồi thử lại.' : isZh() ? 'Chưa có giọng đọc tiếng Trung (zh-CN) nên không thể làm phần nghe có giờ. Cài giọng hoặc dùng Edge, rồi thử lại.' : 'Trình duyệt chưa có TTS. Kiểm tra giọng đọc trước khi nhận audio.');
+          if (isJa() ? !(await ja.canSpeak()) : isKo() ? !(await ko.canSpeak()) : isZh() ? !(await zh.canSpeak()) : speechConfig?.engine !== 'supertonic3' && (!window.speechSynthesis || !window.SpeechSynthesisUtterance)) throw new Error(isJa() ? 'Chưa có giọng đọc tiếng Nhật (ja-JP) nên không thể làm phần nghe có giờ. Cài giọng hoặc dùng Edge, rồi thử lại.' : isKo() ? 'Chưa có giọng đọc tiếng Hàn (ko-KR) nên không thể làm phần nghe có giờ. Cài giọng hoặc dùng Edge, rồi thử lại.' : isZh() ? 'Chưa có giọng đọc tiếng Trung (zh-CN) nên không thể làm phần nghe có giờ. Cài giọng hoặc dùng Edge, rồi thử lại.' : 'Trình duyệt chưa có TTS. Kiểm tra giọng đọc trước khi nhận audio.');
           // tick() re-enables section buttons every 250ms; keep this one locked while the one-time claim is in flight.
           play.dataset.keepDisabled = 'true';
           let audio;
@@ -3895,7 +3932,7 @@ function annotateKeys() {
   for (const node of root.querySelectorAll('button')) { const hint = KB_HINTS[node.textContent.trim()]; if (hint) platform.keys.tag(node,hint); }
   kbGrades().forEach((node,index,list) => { if (list.length === 5) platform.keys.tag(node,String(index + 1)); });
 }
-zh?.watch(root); ja?.watch(root);
+zh?.watch(root); ja?.watch(root); ko?.watch(root);
 if (platform) new MutationObserver(() => { if (!hintFrame) hintFrame = requestAnimationFrame(annotateKeys); }).observe(root,{childList:true,subtree:true});
 
 (async () => {

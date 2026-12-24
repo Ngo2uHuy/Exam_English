@@ -694,6 +694,8 @@ fn write_task(prompt: &str, min_words: usize) -> crate::content::Task {
         required_terms: vec![],
         jlpt_level: None,
         prompt_furigana: None,
+        topik_level: None,
+        max_chars: None,
     }
 }
 

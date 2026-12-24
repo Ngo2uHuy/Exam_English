@@ -240,16 +240,21 @@ impl Library {
                         .map(|t| t.lang.as_str()),
                 );
             for lang in langs {
-                // zh keeps its own check (and message); ja content belongs under ja/ only.
+                // zh keeps its own check (and message); ja/ko content belongs under ja/, ko/ only.
                 let zh_ok = crate::zh::validate::placed_right(&name, lang == "zh");
-                if !zh_ok || (lang == "ja") != (file_lang(&name) == "ja") {
-                    rep.warnings.push(if zh_ok {
+                let ja_ok = (lang == "ja") == (file_lang(&name) == "ja");
+                if !zh_ok || !ja_ok || (lang == "ko") != (file_lang(&name) == "ko") {
+                    rep.warnings.push(if !zh_ok {
+                        format!(
+                            "{name}: nội dung tiếng Trung phải nằm trong content/zh/ và ngược lại"
+                        )
+                    } else if !ja_ok {
                         format!(
                             "{name}: nội dung tiếng Nhật phải nằm trong content/ja/ và ngược lại"
                         )
                     } else {
                         format!(
-                            "{name}: nội dung tiếng Trung phải nằm trong content/zh/ và ngược lại"
+                            "{name}: nội dung tiếng Hàn phải nằm trong content/ko/ và ngược lại"
                         )
                     });
                     break;
@@ -262,6 +267,7 @@ impl Library {
         crate::zh::validate::chars(&lib, &mut rep.errors, &mut rep.warnings);
         crate::ja::validate::vocab(&lib, &mut rep.errors, &mut rep.warnings);
         crate::ja::validate::kanji(&lib, &mut rep.errors);
+        crate::ko::validate::vocab(&lib, &mut rep.errors, &mut rep.warnings);
         crate::cjk::strokes::validate(&lib, &mut rep.errors, &mut rep.warnings);
         let course_lang: HashMap<&str, &str> = lib
             .courses
@@ -286,6 +292,7 @@ impl Library {
         crate::grammar::validate(&lib, &mut rep.errors);
         crate::zh::validate::grammar(&lib, &mut rep.errors);
         crate::ja::validate::grammar(&lib, &mut rep.errors);
+        crate::ko::validate::grammar(&lib, &mut rep.errors);
         for (id, image) in lib
             .items
             .iter()
@@ -330,10 +337,11 @@ impl Library {
                 || r.license_note_vi.is_empty()
                 || !url_valid
                 || !ids.insert(r.id.clone())
-                // Unique per language: zh and ja may both cite the same reference (Unihan).
+                // Unique per language: zh, ja and ko may all cite the same reference (Unihan).
                 || !urls.insert((
                     matches!(r.exam, ExamScope::Hsk),
                     matches!(r.exam, ExamScope::Jlpt),
+                    matches!(r.exam, ExamScope::Topik),
                     r.url.trim_end_matches('/').to_string(),
                 ))
                 || !["practice", "mock", "lesson", "reference", "reader"].contains(&r.kind.as_str())
@@ -379,6 +387,11 @@ impl Library {
             }
             if (t.jlpt_level.is_some() || t.prompt_furigana.is_some()) && t.exam != Exam::Jlpt {
                 errs.push("jlpt_level/prompt_furigana chỉ dùng cho JLPT".into());
+            }
+            if t.exam == Exam::Topik {
+                errs.extend(crate::ko::validate::task(&t, &mut rep.warnings));
+            } else if t.topik_level.is_some() || t.max_chars.is_some() {
+                errs.push("topik_level/max_chars chỉ dùng cho TOPIK".into());
             }
             if is_item_section(t.exam, t.skill, &t.section) {
                 errs.push("section này dùng item, không dùng task".into());
@@ -505,12 +518,13 @@ fn collect_json(dir: &Path, out: &mut Vec<PathBuf>, rep: &mut LoadReport) {
     }
 }
 
-/// Language tree of a content file: `zh`/`ja` from its first path component, else `en`.
+/// Language tree of a content file: `zh`/`ja`/`ko` from its first path component, else `en`.
 /// Compared per component so `\` and `/` separators both work.
 fn file_lang(file: &str) -> &'static str {
     match Path::new(file).components().next() {
         Some(std::path::Component::Normal(c)) if c == "zh" => "zh",
         Some(std::path::Component::Normal(c)) if c == "ja" => "ja",
+        Some(std::path::Component::Normal(c)) if c == "ko" => "ko",
         _ => "en",
     }
 }
@@ -611,6 +625,11 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
         e.extend(crate::ja::validate::item(it, &mut rep.warnings));
     } else if it.jlpt_level.is_some() || it.questions.iter().any(|q| q.star_order.is_some()) {
         e.push("jlpt_level/star_order chỉ dùng cho JLPT".into());
+    }
+    if it.exam == Exam::Topik {
+        e.extend(crate::ko::validate::item(it, &mut rep.warnings));
+    } else if it.topik_level.is_some() {
+        e.push("topik_level chỉ dùng cho TOPIK".into());
     }
 
     let haystack = squash(
@@ -1130,6 +1149,53 @@ mod tests {
         assert_eq!(lib.tasks.len(), 2);
         assert_eq!(report.warnings.len(), 1, "{:?}", report.warnings);
         assert!(report.warnings[0].starts_with("misplaced.json"));
+    }
+
+    #[test]
+    fn topik_files_live_under_ko_and_topik_fields_stay_in_topik() {
+        let dir = std::env::temp_dir().join(format!(
+            "ee_ko_{}_{}",
+            std::process::id(),
+            rand::random::<u64>()
+        ));
+        std::fs::create_dir_all(dir.join("ko")).unwrap();
+        let item = |id: &str, exam: &str| {
+            serde_json::json!({"id":id,"exam":exam,"skill":"reading","section":if exam == "topik" {"r1_topic"} else {"part7_single"},"level":1,"topik_level":1,"status":"reviewed","title":"t","passages":[{"text":"가족"}],
+            "questions":[{"id":"q1","type":"mcq","prompt":"?","options":["가","나","다","라"],"option_labels":["①","②","③","④"],"answer":"①","explanation_vi":"x"}]})
+        };
+        let write = |name: &str, v: Value| {
+            std::fs::write(
+                dir.join(name),
+                serde_json::json!({ "items": [v] }).to_string(),
+            )
+            .unwrap()
+        };
+        write("ko/ok.json", item("ko-ok", "topik"));
+        write("ko-out.json", item("ko-out", "topik"));
+        write("en.json", item("en-topik-level", "toeic"));
+        let (lib, report) = Library::load(&dir);
+        std::fs::remove_dir_all(&dir).ok();
+        assert_eq!(report.errors.len(), 1, "{:?}", report.errors);
+        assert!(report.errors[0].contains("topik_level chỉ dùng cho TOPIK"));
+        assert_eq!(lib.items.len(), 2);
+        assert_eq!(report.warnings.len(), 1, "{:?}", report.warnings);
+        assert!(
+            report.warnings[0].starts_with("ko-out.json")
+                && report.warnings[0].contains("content/ko/")
+        );
+        assert_eq!(file_lang("ko/vocab/topik1.json"), "ko");
+        assert_eq!(Exam::parse("topik"), Some(Exam::Topik));
+        assert_eq!(
+            (Exam::Topik.lang(), Exam::Topik.foundation_code()),
+            ("ko", "foundation_ko")
+        );
+        assert_eq!(Exam::codes_for_lang("ko"), vec!["foundation_ko", "topik"]);
+        assert!(LANGS.contains(&"ko") && ExamScope::Topik.matches(Exam::Topik));
+        assert!(!ExamScope::Both.matches(Exam::Topik));
+        let it: Item = serde_json::from_value(item("rt", "topik")).unwrap();
+        assert_eq!(serde_json::to_value(&it).unwrap()["exam"], "topik");
+        assert_eq!(it.exam_level(), Some(1));
+        assert_eq!(crate::content::mastery_tag(&it, "detail"), "detail@k1");
     }
 
     #[test]

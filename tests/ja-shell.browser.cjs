@@ -59,10 +59,10 @@ const switchTo = async (page,lang) => { await page.locator(`.lang-list [data-exa
 test('switcher lists en/zh/ja, switching to Japanese posts jlpt, hides English-only/Viết/Nói pages and scopes GETs with ?exam=jlpt', async () => {
   const state = makeState({toeic:{...toeic},hsk:{...hsk},jlpt:{...jlpt}}), {context,page} = await open(state);
   try {
-    assert.deepEqual(await page.locator('.lang-list button').allInnerTexts(),['EN · TOEIC 750','中 · HSK 3','日 · JLPT N4']);
+    assert.deepEqual(await page.locator('.lang-list button[data-exam]').allInnerTexts(),['EN · TOEIC 750','中 · HSK 3','日 · JLPT N4']);
     assert.equal(await page.locator('.lang-list button').nth(2).getAttribute('lang'),'ja');
     assert.equal(await page.locator('.lang-list button').nth(1).getAttribute('lang'),'zh-CN');
-    assert.equal(await page.getByRole('button',{name:'+ Thêm ngôn ngữ'}).count(),0,'all three languages have profiles');
+    assert.equal(await page.getByRole('button',{name:'+ Thêm ngôn ngữ'}).count(),1,'Korean has no profile yet');
     await switchTo(page,'ja');
     assert.deepEqual(state.calls.filter(c => c.api === '/profile/active').map(c => c.body),[{exam:'jlpt'}]);
     const jaPractice = await tabRoutes(page,'practice');
@@ -90,7 +90,7 @@ test('add-language at 360px preselects the first missing language, JLPT form lis
     await page.getByRole('button',{name:'+ Thêm ngôn ngữ'}).click();
     await page.getByRole('heading',{name:'Đặt mục tiêu của bạn'}).waitFor();
     const form = page.locator('.profile-form'), exam = form.locator('select[name=exam]');
-    assert.deepEqual(await exam.locator('option').allInnerTexts(),['TOEIC','IELTS Academic','HSK 3.0 (tiếng Trung)','JLPT (tiếng Nhật)']);
+    assert.deepEqual(await exam.locator('option').allInnerTexts(),['TOEIC','IELTS Academic','HSK 3.0 (tiếng Trung)','JLPT (tiếng Nhật)','TOPIK (tiếng Hàn)']);
     await exam.selectOption('jlpt');
     const level = form.locator('select[name=jlpt_level]');
     assert.ok(await level.isVisible()); assert.ok(!(await form.locator('input[name=target]').isVisible())); assert.ok(!(await form.locator('select[name=hsk_level]').isVisible()));
@@ -232,7 +232,7 @@ test('at 360px the Japanese shell does not scroll sideways, the menu lists three
   try {
     const current = page.locator('.lang-current'), list = page.locator('.lang-list');
     assert.ok(await current.isVisible()); assert.ok(!(await list.isVisible()));
-    await current.click(); assert.equal(await list.locator('button').count(),3);
+    await current.click(); assert.equal(await list.locator('button[data-exam]').count(),3);
     for (const button of await list.locator('button').all()) { const b = await button.boundingBox(); assert.ok(b.x >= 0 && b.x + b.width <= 360 && b.height >= 40); }
     await list.locator('button').nth(2).click();
     await page.waitForFunction(() => document.body.dataset.lang === 'ja');

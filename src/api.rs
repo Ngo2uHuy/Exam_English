@@ -210,6 +210,16 @@ pub fn router(state: AppState) -> Router {
                 )
             }),
         )
+        .route(
+            "/ko.js",
+            get(|h: HeaderMap| async move {
+                static_asset(
+                    &h,
+                    "text/javascript; charset=utf-8",
+                    include_str!("../static/ko.js"),
+                )
+            }),
+        )
         .route("/sw.js", get(|| async { service_worker() }))
         .route(
             "/manifest.webmanifest",
@@ -257,6 +267,7 @@ pub fn router(state: AppState) -> Router {
         .merge(crate::timer::routes())
         .merge(crate::zh::routes())
         .merge(crate::ja::routes())
+        .merge(crate::ko::routes())
         .merge(crate::cjk::strokes::routes())
         .fallback(|| async { ApiError::not_found() })
         .layer(DefaultBodyLimit::max(64 * 1024))
@@ -337,7 +348,7 @@ fn fnv1a(bytes: &[u8]) -> u64 {
 
 /// The worker's version is a hash of every embedded asset, so each build gets its own cache.
 fn service_worker() -> Response {
-    const ASSETS: [&str; 13] = [
+    const ASSETS: [&str; 14] = [
         include_str!("../static/index.html"),
         include_str!("../static/app.js"),
         include_str!("../static/experience.js"),
@@ -348,6 +359,7 @@ fn service_worker() -> Response {
         include_str!("../static/zh.js"),
         include_str!("../static/cjk.js"),
         include_str!("../static/ja.js"),
+        include_str!("../static/ko.js"),
         include_str!("../static/style.css"),
         include_str!("../static/manifest.webmanifest"),
         include_str!("../static/icon.svg"),
@@ -612,13 +624,17 @@ async fn profile_put(
             }
             Exam::Hsk => (1.0..=9.0).contains(&input.target) && input.target.fract() == 0.0,
             Exam::Jlpt => (1.0..=5.0).contains(&input.target) && input.target.fract() == 0.0,
+            Exam::Topik => (1.0..=6.0).contains(&input.target) && input.target.fract() == 0.0,
         };
     if input.exam == Exam::Jlpt && !valid_target {
         return Err(ApiError::bad_request("Mục tiêu JLPT là N1–N5"));
     }
-    if !valid_target || !(15..=240).contains(&input.daily_minutes) {
+    if input.exam == Exam::Topik && !valid_target {
+        return Err(ApiError::bad_request("Mục tiêu TOPIK là cấp 1–6"));
+    }
+    if !valid_target || !(15..=720).contains(&input.daily_minutes) {
         return Err(ApiError::bad_request(
-            "Mục tiêu: TOEIC 450–990 (bước 5), IELTS 5.0–8.5 (bước 0.5), HSK cấp 1–9, JLPT N1–N5; thời gian 15–240 phút/ngày",
+            "Mục tiêu: TOEIC 450–990 (bước 5), IELTS 5.0–8.5 (bước 0.5), HSK cấp 1–9, JLPT N1–N5, TOPIK cấp 1–6; thời gian 15–720 phút/ngày",
         ));
     }
     if let Some(date) = &input.exam_date {
@@ -629,8 +645,9 @@ async fn profile_put(
         }
     }
     // Each exam keeps its own estimates. HSK and JLPT section scores depend on the level sat
-    // (JLPT 得点区分 differ between N1–N3 and N4–N5), so a new target level invalidates them.
-    let level_bound = matches!(input.exam, Exam::Hsk | Exam::Jlpt);
+    // (JLPT 得点区分 differ between N1–N3 and N4–N5, TOPIK I has no writing while II does),
+    // so a new target level invalidates them.
+    let level_bound = matches!(input.exam, Exam::Hsk | Exam::Jlpt | Exam::Topik);
     let mut conn = state.db.conn();
     let tx = conn.transaction()?;
     tx.execute(
@@ -819,6 +836,10 @@ async fn practice_start(
             None => candidates.retain(|it| it.jlpt_level.is_none_or(|n| crate::ja::rank(n) <= cap)),
         }
     }
+    if input.exam == Exam::Topik {
+        let cap = profile.target as u8;
+        candidates.retain(|it| it.topik_level.is_none_or(|l| l <= cap));
+    }
     if let Some(kind) = input.qtype {
         candidates.retain(|it| it.questions.iter().any(|q| q.kind == kind));
     }
@@ -840,6 +861,7 @@ async fn practice_start(
         Exam::Ielts => (profile.target - 3.).clamp(1., 5.),
         Exam::Hsk => f64::from(crate::zh::blueprint::difficulty_band(profile.target as u8).1),
         Exam::Jlpt => f64::from(crate::ja::validate::difficulty_band(profile.target as u8).1),
+        Exam::Topik => f64::from(crate::ko::validate::difficulty_band(profile.target as u8).1),
     };
     let rank = |item: &&content::Item| {
         let ability = item
@@ -1708,6 +1730,36 @@ mod tests {
         )
         .await;
         assert_eq!((status, ja["lang"].as_str()), (StatusCode::OK, Some("ja")));
+        // TOPIK: integer 급 1..6 from the start, both papers.
+        for target in [0.0, 3.5, 7.0] {
+            let (status, err) = call(
+                Method::PUT,
+                "/api/profile",
+                Some(json!({"exam":"topik","target":target,"daily_minutes":30})),
+            )
+            .await;
+            assert_eq!(
+                (status, err["error"].as_str()),
+                (StatusCode::BAD_REQUEST, Some("Mục tiêu TOPIK là cấp 1–6"))
+            );
+        }
+        let (status, ko) = call(
+            Method::PUT,
+            "/api/profile",
+            Some(json!({"exam":"topik","target":6,"daily_minutes":30})),
+        )
+        .await;
+        assert_eq!((status, ko["lang"].as_str()), (StatusCode::OK, Some("ko")));
+        let (status, ja) = call(
+            Method::POST,
+            "/api/profile/active",
+            Some(json!({ "exam": "jlpt" })),
+        )
+        .await;
+        assert_eq!(
+            (status, ja["exam"].as_str()),
+            (StatusCode::OK, Some("jlpt"))
+        );
         let (_, list) = call(Method::GET, "/api/profiles", None).await;
         let langs: Vec<_> = list["profiles"]
             .as_array()
@@ -1715,9 +1767,9 @@ mod tests {
             .iter()
             .map(|p| p["lang"].as_str().unwrap())
             .collect();
-        assert_eq!(langs, ["en", "zh", "ja"]);
+        assert_eq!(langs, ["en", "zh", "ja", "ko"]);
         assert_eq!(list["active"], "jlpt");
-        for exam in ["hsk", "toeic", "jlpt"] {
+        for exam in ["hsk", "toeic", "topik", "jlpt"] {
             let (status, active) = call(
                 Method::POST,
                 "/api/profile/active",
@@ -1737,7 +1789,7 @@ mod tests {
                 |r| r.get(0),
             )
             .unwrap();
-        assert_eq!(kept, 3);
+        assert_eq!(kept, 4);
         assert_eq!(
             call(Method::GET, "/api/plan", None).await.0,
             StatusCode::BAD_REQUEST

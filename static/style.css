@@ -721,6 +721,9 @@ body[data-zh-hv=off] .zh-hv{display:none}
 body[data-lang=ja] .passage,body[data-lang=ja] .question h3{line-height:1.9}
 body[data-lang=ja] .flashcard .kanji-card,.kanji-card{font-size:clamp(48px,12vw,96px);line-height:1.2;text-align:center}
 .ja-note{margin:var(--s2) 0 0;font-size:var(--fs-xs)}
+/* Korean: Hangul fonts first so Han characters in Hanja words keep Korean glyph forms; keep-all wraps at spaces (어절). */
+:lang(ko){font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",sans-serif;letter-spacing:0;word-break:keep-all}
+body[data-lang=ko] .passage,body[data-lang=ko] .question h3{line-height:1.8}
 
 /* ---- Japanese vocabulary, kanji and kana (J1E) ---- */
 body[data-ja-hv=off] .ja-hv{display:none}
