@@ -37,17 +37,23 @@ async function advance(page,action){
   await page.locator('main h1').waitFor();
 }
 
+// Clicks a button whose handler loads the next screen part, and waits until that button is gone: a poll in between
+// would still see the old, disabled control (and the next question already stored on the server).
+async function clickGone(locator){const handle=await locator.first().elementHandle();await handle.click();await handle.waitForElementState('hidden');}
+
 async function answerCourse(page,words){
   const state=JSON.parse(server.db.prepare('SELECT state_json FROM course_sessions ORDER BY id DESC LIMIT 1').get().state_json),q=state.question,w=words.get(q.word_id)||{};
   if(q.kind==='write'){
     if(await visible(page.getByRole('button',{name:'Viết trên giấy, tự chấm'})))await page.getByRole('button',{name:'Viết trên giấy, tự chấm'}).click();
-    await page.getByRole('button',{name:'Lật thẻ',exact:true}).click();return page.getByRole('button',{name:'Nhớ (2)'}).click();
+    await page.getByRole('button',{name:'Lật thẻ',exact:true}).click();await page.getByRole('button',{name:'Nhớ (2)'}).click();
+  }else{
+    const answer=['en2vi','zh2vi'].includes(q.kind)?w.meaning_vi:q.kind==='pinyin'?(w.zh?.pinyin||w.term):w.term;
+    const input=page.locator('#view form input:not([type=radio])');
+    if(await visible(input)){await input.first().fill(String(answer||'x'));await page.getByRole('button',{name:'Kiểm tra',exact:true}).click();}
+    else await page.locator('#view [data-kb-choices]').getByRole('button',{name:q.options.includes(answer)?answer:q.options[0],exact:true}).first().click();
   }
-  const answer=['en2vi','zh2vi'].includes(q.kind)?w.meaning_vi:q.kind==='pinyin'?(w.zh?.pinyin||w.term):w.term;
-  const input=page.locator('#view form input:not([type=radio])');
-  if(await visible(input)){await input.first().fill(String(answer||'x'));return page.getByRole('button',{name:'Kiểm tra',exact:true}).click();}
-  const option=q.options.includes(answer)?answer:q.options[0];
-  return page.locator('#view [data-kb-choices]').getByRole('button',{name:option,exact:true}).first().click();
+  // Every answer ends on its feedback; only then does the card show the server's next question.
+  await clickGone(page.getByRole('button',{name:'Tiếp tục',exact:true}));
 }
 
 // Drives the run like a learner: answer what is on screen, then the session's own Tiếp. Never touches menus or back buttons.
@@ -87,10 +93,8 @@ async function drive(page,words,{context,reload=false,offline=false}={}){
     if(await visible(page.getByRole('button',{name:'Lật thẻ',exact:true}))&&await visible(page.getByRole('button',{name:'Mình đã thuộc từ này'}))){
       await page.getByRole('button',{name:'Lật thẻ',exact:true}).click();await page.getByRole('button',{name:'Thẻ tiếp',exact:true}).click();continue;
     }
-    if(await visible(page.getByRole('button',{name:'Bắt đầu kiểm tra'}))){await page.getByRole('button',{name:'Bắt đầu kiểm tra'}).click();continue;}
-    // The previous answer's button is disabled and replaced while the next question loads.
-    if(await visible(page.getByRole('button',{name:'Tiếp tục',exact:true}))){await page.getByRole('button',{name:'Tiếp tục',exact:true}).click({timeout:2000}).catch(()=>{});continue;}
-    if(await visible(page.locator('#view > .stack > .card [data-kb-choices], #view > .stack > .card form'))){await answerCourse(page,words);await page.waitForTimeout(50);continue;}
+    if(await visible(page.getByRole('button',{name:'Bắt đầu kiểm tra'}))){await clickGone(page.getByRole('button',{name:'Bắt đầu kiểm tra'}));continue;}
+    if(await visible(page.locator('#view > .stack > .card [data-kb-choices] button:enabled, #view > .stack > .card form input:enabled'))){await answerCourse(page,words);continue;}
     if(await visible(bar.getByRole('button',{name:'Xong, tiếp'}))){await advance(page,()=>bar.getByRole('button',{name:'Xong, tiếp'}).click());continue;}
     await page.waitForTimeout(100);
   }
