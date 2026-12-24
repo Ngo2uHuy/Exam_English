@@ -913,3 +913,31 @@ thead th{position:sticky;top:0;z-index:1;background:var(--surface)}
 .ext-tabs .tab{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;font-size:var(--fs-sm)}
 .ext-tabs .tab.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
 @media(max-width:767px){nav.ext-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.ext-tabs .tab{flex:0 0 auto}}
+/* korean */
+.ko-head{text-align:center}
+.ko-head p,.ko-example p,.ko-hanja p,.ko-steps p{margin:0}
+.ko-example{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.ko-example>.btn{flex:0 0 auto;min-width:44px}
+.ko-write{align-items:flex-start}
+.ko-write>.sw-toggle:has(.sw-panel){flex-basis:100%}
+.ko-jamo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:var(--s2)}
+.ko-jamo{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:64px;padding:var(--s1);border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text);cursor:pointer}
+.ko-jamo-char{font-size:var(--fs-xl);line-height:1.2}
+.ko-jamo small{font-size:var(--fs-xs);color:var(--muted)}
+.ko-rep{display:flex;gap:var(--s4);align-items:baseline;border-bottom:1px solid var(--border);padding-block:var(--s2)}
+.ko-rep strong{min-width:2rem;font-size:var(--fs-xl)}
+.ko-build{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.ko-drill-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ko-built{margin:0;text-align:center}
+.ko-tiles .btn{min-width:56px;min-height:52px}
+.ko-tiles .btn[aria-pressed=true]{background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:700}
+.zh-drill progress{width:100%}
+.ko-kb-box{max-width:36rem}
+.ko-kb-toggle{align-self:flex-start}
+.ko-kb{display:flex;flex-direction:column;gap:var(--s1)}
+.ko-kb[hidden]{display:none}
+.ko-kb-row{display:flex;justify-content:center;gap:3px}
+.ko-key{flex:1 1 0;min-width:0;max-width:3.2rem;min-height:44px;padding:0;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font-size:var(--fs-lg);cursor:pointer}
+.ko-key:active,.ko-key[aria-pressed=true]{background:var(--primary-soft);border-color:var(--primary)}
+.ko-key-wide{max-width:4.5rem}
+.ko-key-space{flex-grow:4;max-width:16rem;font-size:var(--fs-sm)}

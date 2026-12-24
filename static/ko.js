@@ -1,6 +1,6 @@
 'use strict';
-// Korean (TOPIK) shell helpers. K0 skeleton: lang marking and speech; the Hangul table, 두벌식 keyboard,
-// romaja preview, pronunciation steps and drills (KOREAN_PLAN.md K1E) fill in the remaining members.
+// Korean (TOPIK) shell helpers: lang marking, speech, Hangul composition, 두벌식 keyboard and romaja preview.
+// Grading stays on the server; the client-side conversion here is for preview and on-screen typing only.
 (() => {
   const cjk = window.EnglishPathCjk, LANG = 'ko-KR';
   // Hangul syllables, compatibility jamo and conjoining jamo.
@@ -108,5 +108,136 @@
   // True when a ko-KR browser voice or the local ko engine can speak; timed listening needs it before the one-time audio is claimed.
   const canSpeak = async () => (await ready()) || await serverKo();
 
-  window.EnglishPathKo = {LANG, composing: cjk.composing, onEnter: cjk.onEnter, hasHangul, markLang, watch, chunks, rateFor, voices, hasVoice, ready, canSpeak, speak, prefetch, stop};
+  // Unicode order of syllable parts: 0xAC00 + (lead*21 + vowel)*28 + tail.
+  const LEADS = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
+  const VOWELS = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'];
+  const TAILS = [...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+  const PAIRS = {ㄳ:'ㄱㅅ',ㄵ:'ㄴㅈ',ㄶ:'ㄴㅎ',ㄺ:'ㄹㄱ',ㄻ:'ㄹㅁ',ㄼ:'ㄹㅂ',ㄽ:'ㄹㅅ',ㄾ:'ㄹㅌ',ㄿ:'ㄹㅍ',ㅀ:'ㄹㅎ',ㅄ:'ㅂㅅ',ㅘ:'ㅗㅏ',ㅙ:'ㅗㅐ',ㅚ:'ㅗㅣ',ㅝ:'ㅜㅓ',ㅞ:'ㅜㅔ',ㅟ:'ㅜㅣ',ㅢ:'ㅡㅣ'};
+  const join = (a, b) => Object.keys(PAIRS).find(k => PAIRS[k] === a + b);
+  function compose(lead, vowel, tail) {
+    const l = LEADS.indexOf(lead), v = VOWELS.indexOf(vowel), t = tail ? TAILS.indexOf(tail) + 1 : 0;
+    return l < 0 || v < 0 || (tail && !t) ? null : String.fromCharCode(0xAC00 + (l * 21 + v) * 28 + t);
+  }
+  function decompose(ch) {
+    const n = String(ch || '').charCodeAt(0) - 0xAC00;
+    return n >= 0 && n < 11172 ? {lead: LEADS[Math.floor(n / 588)], vowel: VOWELS[Math.floor(n / 28) % 21], tail: n % 28 ? TAILS[n % 28 - 1] : null} : null;
+  }
+  // One key press of a 두벌식 keyboard applied to the text before the caret.
+  function typeJamo(text, jamo) {
+    const last = text.slice(-1), head = text.slice(0, -1), s = decompose(last), vowel = VOWELS.includes(jamo);
+    if (s && vowel) {
+      if (!s.tail) { const v = join(s.vowel, jamo); return v ? head + compose(s.lead, v) : text + jamo; }
+      // The final (or its second half) moves on to start the next syllable.
+      const [keep, moved] = PAIRS[s.tail] ? [...PAIRS[s.tail]] : [null, s.tail];
+      return LEADS.includes(moved) ? head + compose(s.lead, s.vowel, keep) + compose(moved, jamo) : text + jamo;
+    }
+    if (s) {
+      const t = s.tail ? join(s.tail, jamo) : jamo;
+      return t && TAILS.includes(t) ? head + compose(s.lead, s.vowel, t) : text + jamo;
+    }
+    if (vowel && LEADS.includes(last)) return head + compose(last, jamo);
+    const v = vowel && join(last, jamo);
+    return v ? head + v : text + jamo;
+  }
+  function backspace(text) {
+    const last = text.slice(-1), head = text.slice(0, -1), s = decompose(last);
+    if (!s) return PAIRS[last] ? head + PAIRS[last][0] : head;
+    if (s.tail) return head + compose(s.lead, s.vowel, PAIRS[s.tail]?.[0]);
+    return head + (PAIRS[s.vowel] ? compose(s.lead, PAIRS[s.vowel][0]) : s.lead);
+  }
+
+  // Same spellings as src/ko/romaja.rs. Only the first reading is previewed; the standard romanisation
+  // table goes first so "hakgyo" shows 학교, the letter-by-letter one covers the rest.
+  const R_LEADS = ['g','kk','n','d','tt','l','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  const R_VOWELS = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  const R_TAILS = ['g','kk','gs','n','nj','nh','d','l','lg','lm','lb','ls','lt','lp','lh','m','b','bs','s','ss','ng','j','ch','k','t','p','h'];
+  const table = rr => ({
+    leads: [...R_LEADS.map((r, i) => [r, LEADS[i]]).filter(([r]) => r), ...(rr ? [['r', 'ㄹ']] : [])],
+    tails: new Map([...R_TAILS.map((r, i) => [r, TAILS[i]]), ...(rr ? [['k', 'ㄱ'], ['t', 'ㄷ'], ['p', 'ㅂ']] : [])]),
+  });
+  const TABLES = [table(true), table(false)];
+  const VOWEL_AT = [...R_VOWELS].sort((a, b) => b.length - a.length);
+  function parseChunk(chunk, {leads, tails}) {
+    const runs = [''], vowels = [];
+    for (let i = 0; i < chunk.length;) {
+      const hit = VOWEL_AT.find(v => chunk.startsWith(v, i));
+      if (hit) { vowels.push(VOWELS[R_VOWELS.indexOf(hit)]); runs.push(''); i += hit.length; }
+      else runs[runs.length - 1] += chunk[i++];
+    }
+    const lead = run => leads.find(([r]) => r === run)?.[1];
+    let next = runs[0] ? lead(runs[0]) : 'ㅇ', out = '';
+    if (!vowels.length || !next) return null;
+    for (let k = 0; k < vowels.length; k++) {
+      const run = runs[k + 1];
+      let tail = null, following = 'ㅇ';
+      if (k === vowels.length - 1) { if (run && !(tail = tails.get(run))) return null; }
+      else if (run) {
+        // The longest initial wins.
+        const split = leads.filter(([r]) => run.endsWith(r) && (r === run || tails.has(run.slice(0, -r.length)))).sort((a, b) => b[0].length - a[0].length)[0];
+        if (!split) return null;
+        following = split[1]; tail = split[0] === run ? null : tails.get(run.slice(0, -split[0].length));
+      }
+      out += compose(next, vowels[k], tail); next = following;
+    }
+    return out;
+  }
+  // "hakgyo" -> "학교"; '' when the text is not wholly romanised Korean.
+  function toHangul(text) {
+    const words = String(text || '').trim().toLowerCase().split(/\s+/);
+    if (!words[0] || !words.every(w => /^[a-z-]+$/.test(w))) return '';
+    const out = words.map(word => word.split('-').filter(Boolean).map(c => parseChunk(c, TABLES[0]) || parseChunk(c, TABLES[1])));
+    return out.every(parts => parts.length && parts.every(Boolean)) ? out.map(parts => parts.join('')).join(' ') : '';
+  }
+
+  const KEY_ROWS = [['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ', 'ㅃㅉㄸㄲㅆㅛㅕㅑㅒㅖ'], ['ㅁㄴㅇㄹㅎㅗㅓㅏㅣ'], ['ㅋㅌㅊㅍㅠㅜㅡ']];
+  const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  // Toggle plus on-screen keyboard writing into `input` at the caret; fires `input` so previews and searches follow.
+  function keyboard(input) {
+    const box = make('div', 'ko-kb-box stack'), toggle = make('button', 'btn secondary ko-kb-toggle', 'Bàn phím 한글'), pad = make('div', 'ko-kb');
+    toggle.type = 'button'; toggle.setAttribute('aria-expanded', 'false'); pad.hidden = true;
+    pad.setAttribute('role', 'group'); pad.setAttribute('aria-label', 'Bàn phím 두벌식');
+    let shift = false;
+    const apply = edit => {
+      if (input.disabled) return;
+      const at = input.selectionStart ?? input.value.length, end = input.selectionEnd ?? at;
+      const before = input.value.slice(0, at), after = input.value.slice(end), next = at !== end && edit === backspace ? before : edit(before);
+      if (input.maxLength > 0 && (next + after).length > input.maxLength) return;
+      input.value = next + after; input.focus(); input.setSelectionRange(next.length, next.length);
+      input.dispatchEvent(new Event('input', {bubbles: true}));
+    };
+    const key = (label, action, cls) => {
+      const node = make('button', `ko-key${cls ? ` ${cls}` : ''}`, label); node.type = 'button';
+      // Keeps the caret in the input while pressing keys.
+      node.addEventListener('pointerdown', event => event.preventDefault());
+      node.addEventListener('click', action);
+      return node;
+    };
+    const letters = [];
+    for (const [plain, shifted = plain] of KEY_ROWS) {
+      const row = make('div', 'ko-kb-row');
+      for (let i = 0; i < [...plain].length; i++) {
+        const node = key([...plain][i], () => { const jamo = node.textContent; apply(t => typeJamo(t, jamo)); if (shift) setShift(false); });
+        node.lang = 'ko'; letters.push([node, [...plain][i], [...shifted][i]]); row.append(node);
+      }
+      pad.append(row);
+    }
+    const shiftKey = key('⇧', () => setShift(!shift), 'ko-key-wide'); shiftKey.setAttribute('aria-label', 'Shift (phụ âm căng)');
+    const setShift = on => { shift = on; shiftKey.setAttribute('aria-pressed', String(on)); for (const [node, a, b] of letters) node.textContent = on ? b : a; };
+    setShift(false);
+    const erase = key('⌫', () => apply(backspace), 'ko-key-wide'); erase.setAttribute('aria-label', 'Xóa');
+    const space = key('Cách', () => apply(t => t + ' '), 'ko-key-space');
+    const bottom = make('div', 'ko-kb-row'); bottom.append(shiftKey, space, erase); pad.append(bottom);
+    toggle.addEventListener('click', () => { pad.hidden = !pad.hidden; toggle.setAttribute('aria-expanded', String(!pad.hidden)); });
+    box.append(toggle, pad);
+    return box;
+  }
+  // Live "→ 학교" line under an input that accepts romanised typing.
+  function preview(input) {
+    const node = make('small', 'muted zh-preview'); node.setAttribute('aria-live', 'polite');
+    input.addEventListener('input', () => { const hangul = toHangul(input.value); node.lang = 'ko'; node.textContent = hangul ? `→ ${hangul}` : ''; });
+    return node;
+  }
+
+  window.EnglishPathKo = {LANG, composing: cjk.composing, onEnter: cjk.onEnter, hasHangul, markLang, watch, chunks, rateFor, voices, hasVoice, ready, canSpeak, speak, prefetch, stop,
+    LEADS, VOWELS, TAILS, compose, decompose, typeJamo, backspace, toHangul, keyboard, preview};
 })();
