@@ -55,6 +55,9 @@ pub struct Speech {
     /// `JA_TTS_INPUT=kana`: lines carrying a kana `reading` are sent as kana, so Supertonic cannot
     /// misread jukujikun (今日, 一日). Default sends the written text.
     ja_kana: bool,
+    /// Korean through Supertonic `language:"ko"`: opt-in (`KO_LOCAL_TTS=1`) until the listening
+    /// gate (KOREAN_PLAN.md §4) passes; the browser ko-KR voice is the default.
+    ko: bool,
     cache: PathBuf,
     client: reqwest::Client,
     engine: Mutex<Option<Engine>>,
@@ -159,11 +162,13 @@ impl Speech {
             None
         };
         let ja = std::env::var("JA_LOCAL_TTS").as_deref() == Ok("1") && assets.is_some();
+        let ko = std::env::var("KO_LOCAL_TTS").as_deref() == Ok("1") && assets.is_some();
         Ok(Self {
             assets,
             zh,
             ja,
             ja_kana: std::env::var("JA_TTS_INPUT").as_deref() == Ok("kana"),
+            ko,
             cache: std::env::var_os("TTS_CACHE_DIR")
                 .map(PathBuf::from)
                 .unwrap_or_else(|| PathBuf::from("local/tts")),
@@ -279,23 +284,15 @@ impl Speech {
         ))
     }
     async fn synthesize(&self, user: i64, input: Input) -> Result<String, ApiError> {
-        let (zh, ja) = match input.lang.as_deref() {
-            None | Some("en") => (false, false),
-            Some("zh") => (true, false),
-            Some("ja") => (false, true),
-            // Supertonic ko arrives with KO_LOCAL_TTS (KOREAN_PLAN.md K1D); the browser's ko-KR
-            // voice reads Korean until then.
-            Some("ko") => {
-                return Err(ApiError(
-                    StatusCode::SERVICE_UNAVAILABLE,
-                    "Chưa có giọng đọc local cho ngôn ngữ này; dùng giọng trình duyệt".into(),
-                ));
-            }
+        let lang = match input.lang.as_deref() {
+            None => "en",
+            Some(l @ ("en" | "zh" | "ja" | "ko")) => l,
             Some(_) => return Err(ApiError::bad_request("lang cần là en, zh, ja hoặc ko")),
         };
+        let (zh, ja) = (lang == "zh", lang == "ja");
         let stamp = if zh {
             self.zh.as_ref().map(|z| z.stamp.as_str())
-        } else if ja && !self.ja {
+        } else if (ja && !self.ja) || (lang == "ko" && !self.ko) {
             None
         } else {
             self.assets.as_ref().map(|a| a.stamp.as_str())
@@ -320,14 +317,14 @@ impl Speech {
             _ => input.text.trim(),
         };
         // Qwen3-TTS runs ~2x slower than real time on CPU; short lines keep one request under the timeout.
-        let max_chars = if zh || ja { 200 } else { 4000 };
+        let max_chars = if lang == "en" { 4000 } else { 200 };
         if text.is_empty()
             || text.len() > 8000
             || text.chars().count() > max_chars
             || text.chars().any(|c| c.is_control() && !c.is_whitespace())
         {
             return Err(ApiError::bad_request(
-                "Lời đọc cần 1–4000 ký tự (tiếng Trung/Nhật tối đa 200), tối đa 8000 byte",
+                "Lời đọc cần 1–4000 ký tự (tiếng Trung/Nhật/Hàn tối đa 200), tối đa 8000 byte",
             ));
         }
         let female = input.gender.as_deref() == Some("female");
@@ -347,18 +344,7 @@ impl Speech {
                 "Giọng local cần M1–M5 hoặc F1–F5"
             }));
         }
-        // Japanese shares the Supertonic stamp with English, so its key also carries the
-        // language ("OK", "123" must not return English audio). English keeps the old key
-        // so its cache survives.
-        let key = if ja {
-            format!("{stamp}\0{user}\0ja\0{voice}\0{text}")
-        } else {
-            format!("{stamp}\0{user}\0{voice}\0{text}")
-        };
-        let id: String = Sha256::digest(key)
-            .iter()
-            .map(|b| format!("{b:02x}"))
-            .collect();
+        let id = audio_id(stamp, user, lang, &voice, text);
         let dir = self.cache.join(user.to_string());
         let file = dir.join(format!("{id}.wav"));
         if tokio::fs::metadata(&file).await.is_ok() {
@@ -378,7 +364,7 @@ impl Speech {
         let body = if zh {
             json!({"model":"qwen3tts","input":text,"response_format":"wav","language":"zh","options":{"voice_id":voice,"language":"zh","do_sample":false,"max_tokens":(text.chars().count() * 12 + 60).min(1500)}})
         } else {
-            json!({"model":"supertonic","input":text,"response_format":"wav","language":if ja {"ja"} else {"en"},"options":{"voice_id":voice}})
+            json!({"model":"supertonic","input":text,"response_format":"wav","language":lang,"options":{"voice_id":voice}})
         };
         let response = self
             .client
@@ -429,13 +415,28 @@ impl Speech {
         Ok(id)
     }
 }
+// Japanese and Korean share the Supertonic stamp with English, so their keys also carry the
+// language ("OK", "123" must not return English audio). English and Chinese keep the old key
+// so their caches survive.
+fn audio_id(stamp: &str, user: i64, lang: &str, voice: &str, text: &str) -> String {
+    let key = if matches!(lang, "ja" | "ko") {
+        format!("{stamp}\0{user}\0{lang}\0{voice}\0{text}")
+    } else {
+        format!("{stamp}\0{user}\0{voice}\0{text}")
+    };
+    Sha256::digest(key)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Input {
     text: String,
     voice_id: Option<String>,
     gender: Option<String>,
-    /// `en` (default) | `zh` (needs `ZH_LOCAL_TTS=1`) | `ja` (needs `JA_LOCAL_TTS=1`).
+    /// `en` (default) | `zh` (needs `ZH_LOCAL_TTS=1`) | `ja` (needs `JA_LOCAL_TTS=1`)
+    /// | `ko` (needs `KO_LOCAL_TTS=1`).
     #[serde(default)]
     lang: Option<String>,
     /// Kana reading of `text` (ja only); replaces `text` when `JA_TTS_INPUT=kana`.
@@ -451,7 +452,7 @@ pub fn routes() -> Router<AppState> {
 }
 async fn status(State(s): State<AppState>, _: CurrentUser) -> Json<Value> {
     Json(
-        json!({"engine":if s.speech.assets.is_some(){"supertonic3"}else{"browser"},"available":s.speech.assets.is_some(),"model":"Supertonic-3","voices":VOICES,"local":s.speech.assets.is_some(),"langs":{"en":s.speech.assets.is_some(),"zh":s.speech.zh.is_some(),"ja":s.speech.ja,"ko":false},"zh_voices":ZH_VOICES,"note_vi":"Model local đọc tiếng Anh; giọng nam/nữ có sẵn, không bảo đảm tái tạo accent của metadata bài học. Tạo lần đầu có thể cần chờ; các lần sau dùng cache."}),
+        json!({"engine":if s.speech.assets.is_some(){"supertonic3"}else{"browser"},"available":s.speech.assets.is_some(),"model":"Supertonic-3","voices":VOICES,"local":s.speech.assets.is_some(),"langs":{"en":s.speech.assets.is_some(),"zh":s.speech.zh.is_some(),"ja":s.speech.ja,"ko":s.speech.ko},"zh_voices":ZH_VOICES,"note_vi":"Model local đọc tiếng Anh; giọng nam/nữ có sẵn, không bảo đảm tái tạo accent của metadata bài học. Tạo lần đầu có thể cần chờ; các lần sau dùng cache."}),
     )
 }
 #[derive(Deserialize)]
@@ -470,7 +471,7 @@ async fn warm(
     let available = match lang {
         Some("zh") => s.speech.zh.is_some(),
         Some("ja") => s.speech.ja,
-        Some("ko") => false,
+        Some("ko") => s.speech.ko,
         _ => s.speech.assets.is_some(),
     };
     if !available {
@@ -489,6 +490,9 @@ async fn warm(
                 }
                 Some("ja") => {
                     json!({"model":"supertonic","input":"はい","response_format":"wav","language":"ja","options":{"voice_id":"F1"}})
+                }
+                Some("ko") => {
+                    json!({"model":"supertonic","input":"네","response_format":"wav","language":"ko","options":{"voice_id":"F1"}})
                 }
                 _ => {
                     json!({"model":"supertonic","input":"Hi.","response_format":"wav","language":"en","options":{"voice_id":"F1"}})
@@ -642,5 +646,18 @@ struct ProcessJob;
 impl ProcessJob {
     fn attach(_: u32) -> std::io::Result<Self> {
         Ok(Self)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::audio_id;
+
+    #[test]
+    fn cache_key_separates_supertonic_languages() {
+        let id = |lang| audio_id("stamp", 1, lang, "F1", "123");
+        assert_ne!(id("ko"), id("en"));
+        assert_ne!(id("ko"), id("ja"));
+        assert_eq!(id("ko").len(), 64);
     }
 }

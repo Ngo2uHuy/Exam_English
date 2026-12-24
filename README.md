@@ -90,6 +90,7 @@ Biến môi trường đang dùng:
 | `ZH_TTS_MODEL` | `<Models>/native_tts/Qwen3TTS/qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf` | Ghi đè đường dẫn model Qwen3-TTS (chỉ dùng khi `ZH_LOCAL_TTS=1`) |
 | `JA_LOCAL_TTS` | tắt | `1` bật giọng tiếng Nhật local Supertonic-3 (cần runtime/model như trên); tắt thì dùng giọng `ja-JP` của trình duyệt |
 | `JA_TTS_INPUT` | (trống) | `kana` gửi cách đọc kana thay cho chữ kanji vào model tiếng Nhật, tránh đọc sai âm Hán |
+| `KO_LOCAL_TTS` | tắt | `1` bật giọng tiếng Hàn local Supertonic-3 (cần runtime/model như trên), chỉ bật sau khi nghe duyệt mẫu; tắt thì dùng giọng `ko-KR` của trình duyệt. Tạo mẫu nghe: đặt `RUN_LOCAL_TTS=1` rồi chạy `node --test tests/ko-speech.integration.cjs`, mở `local/ko-listening-gate/index.html` |
 | `TTS_CACHE_DIR` | `local/tts` | Cấu hình, log và cache WAV riêng theo user của Exam_English |
 
 Đường dẫn tương đối tính từ thư mục chạy command. `validate` và `stats` không tạo database. Thư mục không tồn tại, không có JSON hoặc nội dung lỗi đều trả exit code khác 0; `serve` cũng từ chối khởi động nếu nội dung lỗi.

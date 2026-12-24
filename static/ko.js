@@ -35,6 +35,18 @@
   const post = (body, signal) => fetch('/api/speech', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify(body)});
   const serverBody = (map, line) => ({text: String(line.text || '').slice(0, 200), lang: 'ko', voice_id: serverVoice(map, line), gender: line.gender === 'female' ? 'female' : 'male'});
 
+  // Pre-load the model once per page and synthesise the first lines in the background so Play hits the server cache; errors/429 stay silent.
+  let warmed = false;
+  async function prefetch(lines, signal) {
+    if (!await serverKo()) return;
+    if (!warmed) { warmed = true; fetch('/api/speech/warm', {method: 'POST', credentials: 'same-origin', signal, headers: {'Content-Type': 'application/json', 'X-Exam-Request': '1'}, body: JSON.stringify({lang: 'ko'})}).catch(() => {}); }
+    const map = new Map();
+    for (const line of lines.slice(0, 3)) {
+      if (signal.aborted) return;
+      try { const r = await post(serverBody(map, line), signal); await r.arrayBuffer(); } catch { return; }
+    }
+  }
+
   async function speakServer(lines, options) {
     const {rate = .9, onLine = () => {}, isCancelled = () => false} = options, control = new AbortController(), {signal} = control, map = new Map();
     current = control;
@@ -96,5 +108,5 @@
   // True when a ko-KR browser voice or the local ko engine can speak; timed listening needs it before the one-time audio is claimed.
   const canSpeak = async () => (await ready()) || await serverKo();
 
-  window.EnglishPathKo = {LANG, composing: cjk.composing, onEnter: cjk.onEnter, hasHangul, markLang, watch, chunks, rateFor, voices, hasVoice, ready, canSpeak, speak, stop};
+  window.EnglishPathKo = {LANG, composing: cjk.composing, onEnter: cjk.onEnter, hasHangul, markLang, watch, chunks, rateFor, voices, hasVoice, ready, canSpeak, speak, prefetch, stop};
 })();
