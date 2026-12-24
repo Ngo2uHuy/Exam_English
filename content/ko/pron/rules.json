@@ -1,0 +1,15 @@
+{
+  "source": "Tự soạn theo 표준발음법 (국립국어원); ví dụ là từ thông dụng cấp 1–2. Cấp gán cho từng quy tắc là giả định của ứng dụng (KOREAN_PLAN.md §8.1 #3). ㄴ첨가 phụ thuộc hình vị nên engine không tự suy ra; ví dụ của nó lấy theo từ điển.",
+  "ko_pron_rules": [
+    {"id":"cluster","name_ko":"겹받침 단순화","name_vi":"Rút gọn phụ âm cuối kép","rule_vi":"겹받침 cuối âm tiết hoặc trước phụ âm chỉ đọc một phụ âm: ㄳ ㄺ → ㄱ, ㄵ ㄶ → ㄴ, ㄼ ㄽ ㄾ ㅀ → ㄹ, ㄻ → ㅁ, ㄿ ㅄ → ㅂ (밟- đọc ㅂ).","order":1,"level":1,"examples":[{"word":"값","pron":"갑"},{"word":"닭","pron":"닥"},{"word":"넓다","pron":"널따"}]},
+    {"id":"aspiration","name_ko":"격음화","name_vi":"Bật hơi hóa","rule_vi":"ㅎ gặp ㄱ ㄷ ㅂ ㅈ (trước hoặc sau) thì hợp lại thành ㅋ ㅌ ㅍ ㅊ.","order":2,"level":2,"examples":[{"word":"좋다","pron":"조타"},{"word":"축하","pron":"추카"},{"word":"입학","pron":"이팍"}]},
+    {"id":"h_drop","name_ko":"ㅎ 탈락","name_vi":"Rụng ㅎ","rule_vi":"ㅎ (ㄶ, ㅀ) cuối âm tiết đứng trước nguyên âm thì không đọc.","order":3,"level":2,"examples":[{"word":"좋아","pron":"조아"},{"word":"많이","pron":"마니"},{"word":"싫어","pron":"시러"}]},
+    {"id":"liaison","name_ko":"연음","name_vi":"Nối âm","rule_vi":"Phụ âm cuối đứng trước âm tiết bắt đầu bằng ㅇ thì chuyển sang làm phụ âm đầu của âm tiết sau.","order":4,"level":1,"examples":[{"word":"음악","pron":"으막"},{"word":"읽어","pron":"일거"},{"word":"한국어","pron":"한구거"}]},
+    {"id":"palatalization","name_ko":"구개음화","name_vi":"Vòm hóa","rule_vi":"ㄷ, ㅌ cuối âm tiết gặp 이 (hoặc 히) thì đọc thành 지, 치.","order":5,"level":2,"examples":[{"word":"같이","pron":"가치"},{"word":"굳이","pron":"구지"},{"word":"해돋이","pron":"해도지"}]},
+    {"id":"final_sound","name_ko":"7 대표음","name_vi":"Bảy âm cuối đại diện","rule_vi":"Ở cuối âm tiết chỉ có 7 âm: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ. ㄲ ㅋ → ㄱ; ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ → ㄷ; ㅍ → ㅂ.","order":6,"level":1,"examples":[{"word":"꽃","pron":"꼳"},{"word":"부엌","pron":"부억"},{"word":"옷","pron":"옫"}]},
+    {"id":"tensification","name_ko":"경음화","name_vi":"Căng hóa","rule_vi":"Sau âm cuối ㄱ ㄷ ㅂ, phụ âm đầu ㄱ ㄷ ㅂ ㅅ ㅈ đọc thành âm căng ㄲ ㄸ ㅃ ㅆ ㅉ.","order":7,"level":1,"examples":[{"word":"학교","pron":"학꾜"},{"word":"식당","pron":"식땅"},{"word":"읽고","pron":"일꼬"}]},
+    {"id":"nasalization","name_ko":"비음화","name_vi":"Mũi hóa","rule_vi":"Âm cuối ㄱ ㄷ ㅂ trước ㄴ, ㅁ đọc thành ㅇ ㄴ ㅁ; ㄹ sau ㅁ, ㅇ đọc thành ㄴ.","order":8,"level":1,"examples":[{"word":"합니다","pron":"함니다"},{"word":"국민","pron":"궁민"},{"word":"종로","pron":"종노"}]},
+    {"id":"liquidization","name_ko":"유음화","name_vi":"Lỏng hóa","rule_vi":"ㄴ đứng cạnh ㄹ (trước hoặc sau) thì đọc thành ㄹ.","order":9,"level":2,"examples":[{"word":"신라","pron":"실라"},{"word":"설날","pron":"설랄"},{"word":"연락","pron":"열락"}]},
+    {"id":"n_insertion","name_ko":"ㄴ 첨가","name_vi":"Thêm ㄴ","rule_vi":"Trong từ ghép, âm tiết sau bắt đầu bằng 이 야 여 요 유 mà âm tiết trước có phụ âm cuối thì thêm ㄴ. Phụ thuộc cấu tạo từ, nên xem phát âm trong từ điển.","order":10,"level":3,"examples":[{"word":"한여름","pron":"한녀름"},{"word":"색연필","pron":"생년필"},{"word":"무슨 일","pron":"무슨 닐"}]}
+  ]
+}

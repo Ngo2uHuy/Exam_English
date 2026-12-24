@@ -375,6 +375,89 @@ pub fn hanja(
     }
 }
 
+/// `ko_jamo`: only the 40 letters and 11 겹받침, each once, with data the engine agrees with.
+pub fn jamo(lib: &Library, errors: &mut Vec<String>) {
+    use super::hangul::{LEADS, TAILS, VOWELS, decompose, split};
+    let mut seen = HashSet::new();
+    let known: HashSet<&str> = lib.ko_jamo.iter().map(|j| j.jamo.as_str()).collect();
+    for j in &lib.ko_jamo {
+        let id = format!("ko_jamo {}", j.jamo);
+        let mut cs = j.jamo.chars();
+        let (Some(c), None) = (cs.next(), cs.next()) else {
+            errors.push(format!("{id}: jamo phải là một chữ"));
+            continue;
+        };
+        let double = TAILS.contains(&c) && split(c).is_some();
+        if !(LEADS.contains(&c) || VOWELS.contains(&c) || double) || !seen.insert(c) {
+            errors.push(format!("{id}: ngoài 40 chữ cái + 11 겹받침 hoặc trùng"));
+        }
+        let vowel = VOWELS.contains(&c);
+        if j.kind != if vowel { "vowel" } else { "consonant" } {
+            errors.push(format!("{id}: kind sai"));
+        }
+        let group_ok = match j.group.as_str() {
+            "vowel" | "compound_vowel" => vowel,
+            "double_final" => double,
+            "basic" | "tense" | "aspirated" => LEADS.contains(&c),
+            _ => false,
+        };
+        if !group_ok {
+            errors.push(format!("{id}: group sai"));
+        }
+        let rep = TAILS
+            .contains(&c)
+            .then(|| super::pron::final_sound(c).to_string());
+        if j.rep_final != rep {
+            errors.push(format!("{id}: rep_final phải là {rep:?}"));
+        }
+        let syl = j.example.syllable.chars().next().and_then(decompose);
+        let holds = syl.is_some_and(|(l, v, t)| l == c || v == c || t == Some(c));
+        if !holds
+            || j.example.syllable.chars().count() != 1
+            || !j.example.word.contains(&j.example.syllable)
+        {
+            errors.push(format!(
+                "{id}: example phải là âm tiết chứa chữ và nằm trong word"
+            ));
+        }
+        if j.look_alike
+            .iter()
+            .any(|x| !known.contains(x.as_str()) || *x == j.jamo)
+        {
+            errors.push(format!("{id}: look_alike phải là chữ khác trong bảng"));
+        }
+    }
+}
+
+/// Rules whose examples depend on morphemes, so they follow the dictionary, not the engine.
+const DICT_ONLY_RULES: [&str; 1] = ["n_insertion"];
+
+/// `ko_pron_rules`: every example is what the engine says, through the rule it illustrates.
+pub fn pron_rules(lib: &Library, errors: &mut Vec<String>) {
+    let mut seen = HashSet::new();
+    for r in &lib.ko_pron_rules {
+        let id = format!("ko_pron_rules {}", r.id);
+        if !seen.insert(r.id.as_str()) || r.examples.is_empty() || !(1..=6).contains(&r.level) {
+            errors.push(format!("{id}: id trùng, thiếu ví dụ hoặc level ngoài 1..6"));
+        }
+        if DICT_ONLY_RULES.contains(&r.id.as_str()) {
+            continue;
+        }
+        for e in &r.examples {
+            let p = super::pron::pron(&e.word);
+            if p.text != e.pron || !p.steps.iter().any(|s| s.rule == r.id) {
+                errors.push(format!(
+                    "{id}: {} → engine ra {} (bước {:?}), ví dụ ghi {}",
+                    e.word,
+                    p.text,
+                    p.steps.iter().map(|s| s.rule).collect::<Vec<_>>(),
+                    e.pron
+                ));
+            }
+        }
+    }
+}
+
 pub fn grammar(lib: &Library, errors: &mut Vec<String>) {
     for t in &lib.grammar_topics {
         match (t.lang == "ko", t.topik) {

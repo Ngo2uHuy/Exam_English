@@ -444,7 +444,7 @@ pub(crate) fn scope_lang(
             .iter()
             .copied()
             .find(|l| *l == lang)
-            .ok_or_else(|| ApiError::bad_request("lang phải là en, zh hoặc ja"));
+            .ok_or_else(|| ApiError::bad_request("lang phải là en, zh, ja hoặc ko"));
     }
     if let Some(exam) = exam {
         return Ok(exam.lang());
@@ -962,12 +962,27 @@ fn make_question(
             },
             k => k,
         };
+    } else if let Some(k) = w.ko.as_ref() {
+        // KOREAN_PLAN.md §8.3: kinds a word has no content for fall back.
+        kind = match kind {
+            "hv2ko" if k.hanviet.is_none() => "ko2vi",
+            "pron" => match ko_pron_options(w) {
+                Some(options) => {
+                    reading_options = Some(options);
+                    kind
+                }
+                None => "ko2vi",
+            },
+            "cloze" if ko_cloze_example(w).is_none() => "ko2vi",
+            "dictation" if k.examples.is_empty() => "listen",
+            k => k,
+        };
     } else if kind == "cloze" && zh && cloze_example(w).is_none() {
         kind = "zh2vi";
     } else if kind == "cloze" && !zh && en_cloze(w).is_none() {
         kind = "en2vi";
     }
-    let by_meaning = matches!(kind, "en2vi" | "zh2vi" | "ja2vi" | "kanji2vi");
+    let by_meaning = matches!(kind, "en2vi" | "zh2vi" | "ja2vi" | "kanji2vi" | "ko2vi");
     // Words of the course's lessons in content order, without scanning every word.
     let index = course_index(lib);
     let mut pool: Vec<usize> = lessons
@@ -986,6 +1001,12 @@ fn make_question(
         .collect();
     if kind == "hyoki" {
         candidates.retain(|p| crate::cjk::text::has_han(&p.term));
+    }
+    if kind == "hv2ko" {
+        // Only Sino-Korean words, and none read the same in Hán Việt.
+        let hv = |p: &CourseWord| p.ko.as_ref().and_then(|k| k.hanviet.clone());
+        let own = hv(w);
+        candidates.retain(|p| hv(p).is_some() && hv(p) != own);
     }
     candidates.shuffle(&mut rng);
     let mut options = vec![if by_meaning {
@@ -1013,11 +1034,16 @@ fn make_question(
             "pinyin"
         } else if ja.is_some() {
             "vi2ja"
+        } else if w.ko.is_some() {
+            "vi2ko"
         } else {
             "vi2en"
         };
     }
-    if matches!(kind, "vi2en" | "pinyin" | "vi2ja" | "reading") {
+    if matches!(
+        kind,
+        "vi2en" | "pinyin" | "vi2ja" | "reading" | "vi2ko" | "dictation"
+    ) {
         options.clear();
     } else {
         options.shuffle(&mut rng);
@@ -1088,6 +1114,32 @@ fn ja_cloze_example(w: &CourseWord) -> Option<&JaExample> {
         .iter()
         .find(|e| e.ja.contains(&w.term))
 }
+/// First Korean example sentence that holds the term as written, for the cloze kind.
+fn ko_cloze_example(w: &CourseWord) -> Option<&KoExample> {
+    w.ko.as_ref()?
+        .examples
+        .iter()
+        .find(|e| e.ko.contains(&w.term))
+}
+/// Choices for the `pron` kind, the standard pronunciation first: the spelling and the
+/// engine's partial results are where learners stop (학교 → 학교).
+fn ko_pron_options(w: &CourseWord) -> Option<Vec<String>> {
+    let said = w.ko.as_ref()?.pron.clone()?;
+    let engine = crate::ko::pron::pron(&w.term);
+    let mut out = vec![said];
+    for o in std::iter::once(w.term.clone())
+        .chain(engine.stages)
+        .chain([engine.text])
+    {
+        if out.len() == 4 {
+            break;
+        }
+        if !out.contains(&o) {
+            out.push(o);
+        }
+    }
+    (out.len() >= 2).then_some(out)
+}
 /// Byte range of the first whole-word, case-insensitive match of `term` in an English sentence.
 fn en_gap(sentence: &str, term: &str) -> Option<(usize, usize)> {
     let (hay, needle) = (
@@ -1136,7 +1188,27 @@ fn question_view(lib: &Library, q: &Question, w: &CourseWord, l: &Learner) -> Va
             || (w.term.clone(), None),
             |e| (e.ja.replacen(&w.term, "＿＿", 1), Some(e.vi.clone())),
         ),
-        "en2vi" | "zh2vi" | "ja2vi" | "kanji2vi" => (w.term.clone(), None),
+        "en2vi" | "zh2vi" | "ja2vi" | "kanji2vi" | "ko2vi" => (w.term.clone(), None),
+        "pron" => (w.term.clone(), Some(w.meaning_vi.clone())),
+        "hv2ko" => {
+            let k = w.ko.as_ref();
+            let hv = k.and_then(|k| k.hanviet.clone()).unwrap_or_default();
+            let prompt = match k.and_then(|k| k.hanja.as_ref()) {
+                Some(h) => format!("{hv} ({h})"),
+                None => hv,
+            };
+            (prompt, Some(w.meaning_vi.clone()))
+        }
+        "cloze" if w.ko.is_some() => ko_cloze_example(w).map_or_else(
+            || (w.term.clone(), None),
+            |e| (e.ko.replacen(&w.term, "＿＿", 1), Some(e.vi.clone())),
+        ),
+        "dictation" => (
+            "Nghe và gõ lại câu".to_string(),
+            w.ko.as_ref()
+                .and_then(|k| k.examples.first())
+                .map(|e| e.vi.clone()),
+        ),
         "listen" => ("Nghe và chọn từ đúng".to_string(), None),
         "pinyin" => (w.term.clone(), Some(w.meaning_vi.clone())),
         "cloze" if w.zh.is_some() => cloze_example(w).map_or_else(
@@ -1152,6 +1224,11 @@ fn question_view(lib: &Library, q: &Question, w: &CourseWord, l: &Learner) -> Va
         && let Some(j) = w.ja.as_ref().filter(|j| !j.kana.is_empty())
     {
         v["audio_reading"] = json!(j.kana);
+    }
+    if q.kind == "dictation"
+        && let Some(e) = w.ko.as_ref().and_then(|k| k.examples.first())
+    {
+        v["audio_text"] = json!(e.ko);
     }
     display_flags(&mut v, w, l, q.level.max(1));
     v
@@ -1192,7 +1269,8 @@ fn grade(lib: &Library, kind: &str, w: &CourseWord, given: &str) -> (bool, Optio
     match kind {
         // Self-rated after writing on paper: the learner says whether it came back.
         "write" => (given.trim() == "good", None),
-        "zh2vi" | "ja2vi" | "kanji2vi" => (typed(given) == typed(&w.meaning_vi), None),
+        "zh2vi" | "ja2vi" | "kanji2vi" | "ko2vi" => (typed(given) == typed(&w.meaning_vi), None),
+        _ if w.ko.is_some() => ko_grade(kind, w, given),
         "reading" if w.ja.is_some() => {
             let g =
                 w.ja.as_ref()
@@ -1228,6 +1306,36 @@ fn grade(lib: &Library, kind: &str, w: &CourseWord, given: &str) -> (bool, Optio
         }
     }
 }
+/// Korean kinds (KOREAN_PLAN.md §3.4). Near misses of typed answers are still recalled: their
+/// feedback (`KO_HARD`) makes the rating Hard; a spacing slip is right with a reminder.
+fn ko_grade(kind: &str, w: &CourseWord, given: &str) -> (bool, Option<&'static str>) {
+    use crate::ko::{
+        grade::{Verdict, dictation_accuracy, dictation_verdict, grade_typed},
+        text::normalize_ko,
+    };
+    let verdict = |v: Verdict| match v {
+        Verdict::Correct => (true, Some("ok")),
+        Verdict::Near(k) => (true, Some(k.name())),
+        Verdict::Hard => (true, Some("partial")),
+        Verdict::Wrong => (false, Some("wrong")),
+    };
+    let Some(k) = w.ko.as_ref() else {
+        return (false, None);
+    };
+    match kind {
+        "vi2ko" => verdict(grade_typed(&w.term, given, true)),
+        "dictation" => k.examples.first().map_or((false, None), |e| {
+            verdict(dictation_verdict(dictation_accuracy(&e.ko, given)))
+        }),
+        "pron" => (
+            normalize_ko(given) == normalize_ko(k.pron.as_deref().unwrap_or(&w.term)),
+            None,
+        ),
+        _ => (normalize_ko(given) == normalize_ko(&w.term), None),
+    }
+}
+/// Korean feedback that rates a recalled answer Hard.
+const KO_HARD: [&str; 5] = ["laryngeal", "batchim", "vowel", "liaison", "partial"];
 // Mobile keyboards type curly apostrophes and doubled spaces; 75 terms contain "'".
 fn typed(s: &str) -> String {
     s.replace(['\u{2018}', '\u{2019}'], "'")
@@ -1282,9 +1390,10 @@ async fn answer(
         .flatten();
     let elapsed = (Utc::now().timestamp_millis() - q.shown_at).clamp(0, 600000);
     // Typing (IME, pinyin) gets more time before an answer counts as Hard (method.rs).
+    let near = word.ko.is_some() && feedback.is_some_and(|f| KO_HARD.contains(&f));
     let rating = if !correct {
         1
-    } else if method::hard_after_ms(&q.kind).is_some_and(|limit| elapsed > limit) {
+    } else if near || method::hard_after_ms(&q.kind).is_some_and(|limit| elapsed > limit) {
         2
     } else {
         3
@@ -1416,6 +1525,44 @@ mod tests {
             drill: None,
             status: None,
         }
+    }
+
+    fn ko_word(term: &str, pron: Option<&str>, example: Option<&str>) -> CourseWord {
+        let examples: Vec<Value> = example
+            .into_iter()
+            .map(|e| json!({"ko":e,"vi":"câu"}))
+            .collect();
+        serde_json::from_value(
+            json!({"id":format!("ko:{term}"),"lesson_id":"l","term":term,
+            "meaning_vi":"trường học","image_url":null,"ko":{"topik":1,"pos":"명사","pron":pron,
+            "examples":examples,"src":{},"status":"reviewed"}}),
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn korean_kinds_grade_near_misses_as_hard_and_fall_back_without_content() {
+        let lib = Library::default();
+        let w = ko_word("학교", Some("학꾜"), Some("학교에 가요."));
+        let g = |kind: &str, given: &str| grade(&lib, kind, &w, given);
+        assert_eq!(g("vi2ko", "학교"), (true, Some("ok")));
+        assert_eq!(g("vi2ko", "hakgyo"), (true, Some("ok")));
+        assert_eq!(g("vi2ko", "학꾜"), (true, Some("liaison")));
+        assert_eq!(g("vi2ko", "나무"), (false, Some("wrong")));
+        assert_eq!(g("dictation", "학교에가요"), (true, Some("ok")));
+        assert_eq!(g("dictation", "학교 가요"), (true, Some("partial")));
+        assert_eq!(g("pron", "학꾜"), (true, None));
+        assert_eq!(g("pron", "학교"), (false, None));
+        assert_eq!(g("listen", " 학교 "), (true, None));
+        assert_eq!(g("ko2vi", "trường học"), (true, None));
+        assert!(["liaison", "partial"].iter().all(|f| KO_HARD.contains(f)));
+        assert!(!KO_HARD.contains(&"spacing"));
+        let options = ko_pron_options(&w).unwrap();
+        assert_eq!(options[0], "학꾜");
+        assert!(options.contains(&"학교".to_string()));
+        assert!(ko_pron_options(&ko_word("나무", None, None)).is_none());
+        assert!(ko_cloze_example(&w).is_some());
+        assert!(ko_cloze_example(&ko_word("가다", None, Some("학교에 가요."))).is_none());
     }
 
     #[test]

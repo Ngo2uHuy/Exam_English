@@ -82,6 +82,7 @@ function build() {
   const { entries, unihan, hanja, tatoeba, kaikki } = loadExtract();
   const posVi = table('pos_vi.tsv'), semVi = table('semcat_vi.tsv');
   const reviewed = table('review.tsv');
+  const pronFix = table('pron_fix.tsv');
   const fills = new Map(readTsv(path.join(authDir, 'ai_fill.tsv')).map(([id, field, value]) => [`${id}\t${field}`, value]));
   const tables = hanvietTables(kaikki);
   const warns = [];
@@ -108,9 +109,15 @@ function build() {
     const latin = /[A-Za-z]/.test(origin);
     const compact = s => s.replace(/\s/g, '');
     const sameShape = p => [...compact(p)].every(c => c >= '\uAC00' && c <= '\uD7A3') && syllables(p).length === syllables(w.term).length;
-    if (w.pron && sameShape(w.pron)) {
+    if (pronFix.has(w.wid)) {
+      ko.pron = pronFix.get(w.wid)[0];
+      src.pron = 'self';
+    } else if (w.pron && sameShape(w.pron)) {
       src.pron = 'krdict';
       if (compact(w.pron) !== compact(w.term)) ko.pron = w.pron;
+      // Một phụ âm cuối (trừ ㅇ, ㅎ) đứng trước âm tiết bắt đầu bằng ㅇ mà không nối âm là dấu hiệu krdict ghi sai.
+      const sy = [...compact(w.pron)].map(decompose);
+      if (sy.some((s, i) => sy[i + 1] && s[2] && s[2] !== 21 && s[2] !== 27 && sy[i + 1][0] === 11)) warns.push(`${w.wid}: 발음 ${w.pron} không nối âm, rà rồi thêm vào pron_fix.tsv`);
     } else if (!w.pron) {
       // krdict không ghi 발음 cho từ mượn và vài phụ tố/từ ghép đọc theo quy tắc hiển nhiên.
       const said = simplePron(w.term.replace(/-/g, ''));

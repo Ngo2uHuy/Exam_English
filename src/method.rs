@@ -14,7 +14,7 @@ pub struct Learner {
     /// Exam of the card's language; `None` keeps the uniform English ladder.
     #[serde(default)]
     pub exam: Option<Exam>,
-    /// HSK level 1..9, JLPT N (5 = N5); 0 when unknown.
+    /// HSK level 1..9, JLPT N (5 = N5), TOPIK 급 1..6; 0 when unknown.
     #[serde(default)]
     pub level: u8,
     /// Chinese: tone gate passed, so typed-pinyin cards may appear.
@@ -40,6 +40,7 @@ pub fn card_kinds(
     match lang {
         "zh" => zh_kinds(l, card_level, handwriting),
         "ja" => ja_kinds(l, card_level, kanji),
+        "ko" => ko_kinds(l, card_level),
         _ => en_kinds(l.exam, card_level),
     }
 }
@@ -132,6 +133,35 @@ fn ja_kinds(l: &Learner, lv: u8, kanji: bool) -> Kinds {
     }
 }
 
+/// KOREAN_PLAN.md §8.3. Typing the word (`vi2ko`) weighs more from a 급 3 target, where the
+/// paper has a writing part; `courses` drops kinds a word has no content for.
+fn ko_kinds(l: &Learner, lv: u8) -> Kinds {
+    let target = if l.exam == Some(Exam::Topik) {
+        l.level
+    } else {
+        0
+    };
+    match lv {
+        1 | 2 => vec![("ko2vi", 2.0), ("listen", 2.0)],
+        3 => vec![
+            ("ko2vi", 1.0),
+            ("listen", 1.0),
+            ("cloze", 1.0),
+            ("hv2ko", 1.0),
+            ("pron", 0.5),
+            ("dictation", 0.5),
+        ],
+        _ => vec![
+            ("listen", 1.0),
+            ("cloze", 2.0),
+            ("dictation", 1.0),
+            ("ko2vi", 1.0),
+            ("hv2ko", 0.5),
+            ("vi2ko", if target >= 3 { 1.5 } else { 0.5 }),
+        ],
+    }
+}
+
 /// Picks one kind; `roll` is uniform in [0, 1).
 pub fn pick(kinds: &[(&'static str, f32)], roll: f32) -> &'static str {
     let total: f32 = kinds.iter().map(|k| k.1.max(0.0)).sum();
@@ -147,7 +177,10 @@ pub fn pick(kinds: &[(&'static str, f32)], roll: f32) -> &'static str {
 
 /// Kinds answered by typing (IME or pinyin keyboards are slower than a tap).
 pub fn is_typing(kind: &str) -> bool {
-    matches!(kind, "vi2en" | "pinyin" | "vi2ja" | "reading")
+    matches!(
+        kind,
+        "vi2en" | "pinyin" | "vi2ja" | "reading" | "vi2ko" | "dictation"
+    )
 }
 
 /// Answers slower than this are rated Hard: 10 s to tap, 20 s to type [GĐ]. Self-rated cards
@@ -324,11 +357,24 @@ pub const KANA_GATE: Gate = Gate {
     word_share: 0.3,
 };
 
+/// KOREAN_PLAN.md §8.1 #1: all Hangul drill answers, and triplets + 받침 on their own.
+pub const HANGUL_GATE: Gate = Gate {
+    activity: "hangul",
+    max_days: 10,
+    window: 100,
+    main_pct: 90,
+    main_min: 50,
+    second_pct: 75,
+    second_min: 20,
+    drill_share: 0.5,
+    word_share: 0.3,
+};
+
 pub fn gate(exam: Exam) -> Option<&'static Gate> {
     match exam {
         Exam::Hsk => Some(&TONE_GATE),
         Exam::Jlpt => Some(&KANA_GATE),
-        // The Hangul gate (HANGUL_GATE on ko_drill_log) arrives with the drill in K1.
+        // HANGUL_GATE is measured by ko::drill; the roadmap's Hangul stage turns it on (K1F).
         Exam::Toeic | Exam::Ielts | Exam::Topik => None,
     }
 }
@@ -519,7 +565,7 @@ mod tests {
             }
         }
         for l in &learners {
-            for lang in ["en", "zh", "ja"] {
+            for lang in ["en", "zh", "ja", "ko"] {
                 for lv in 1..=5 {
                     for (kanji, hw) in [(false, false), (true, false), (false, true)] {
                         let k = card_kinds(lang, l, lv, kanji, hw);
@@ -531,6 +577,30 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn korean_cards_grow_from_recognition_to_typing() {
+        let names = |k: Kinds| k.into_iter().map(|x| x.0).collect::<Vec<_>>();
+        let weight = |k: &Kinds, name: &str| k.iter().find(|x| x.0 == name).map_or(0.0, |x| x.1);
+        let l1 = learner(Exam::Topik, 1);
+        assert_eq!(
+            names(card_kinds("ko", &l1, 1, false, false)),
+            ["ko2vi", "listen"]
+        );
+        let mid = card_kinds("ko", &l1, 3, false, false);
+        assert_eq!((weight(&mid, "pron"), weight(&mid, "vi2ko")), (0.5, 0.0));
+        let late1 = card_kinds("ko", &l1, 5, false, false);
+        let late3 = card_kinds("ko", &learner(Exam::Topik, 3), 5, false, false);
+        assert_eq!(
+            (weight(&late1, "vi2ko"), weight(&late3, "vi2ko")),
+            (0.5, 1.5)
+        );
+        assert_eq!(weight(&late1, "cloze"), 2.0);
+        assert!(is_typing("vi2ko") && is_typing("dictation") && !is_typing("ko2vi"));
+        assert_eq!(hard_after_ms("dictation"), Some(20_000));
+        assert!(gate_passed(&HANGUL_GATE, (50, 45), (20, 15)));
+        assert!(!gate_passed(&HANGUL_GATE, (50, 45), (19, 19)));
     }
 
     #[test]

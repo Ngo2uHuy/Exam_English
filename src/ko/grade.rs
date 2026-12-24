@@ -15,6 +15,19 @@ pub enum NearKind {
     Spacing,
 }
 
+impl NearKind {
+    /// Feedback code shown to the client, as serialized.
+    pub fn name(self) -> &'static str {
+        match self {
+            NearKind::Laryngeal => "laryngeal",
+            NearKind::Batchim => "batchim",
+            NearKind::Vowel => "vowel",
+            NearKind::Liaison => "liaison",
+            NearKind::Spacing => "spacing",
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Verdict {
     Correct,
@@ -26,7 +39,7 @@ pub enum Verdict {
 }
 
 /// Vowels learners confuse by ear.
-fn confusable(a: char, b: char) -> bool {
+pub(crate) fn confusable(a: char, b: char) -> bool {
     ["ㅓㅗ", "ㅐㅔ", "ㅡㅜ", "ㅢㅣ", "ㅚㅙㅞ"]
         .iter()
         .any(|set| set.contains(a) && set.contains(b))

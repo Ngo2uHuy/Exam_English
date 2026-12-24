@@ -1,16 +1,24 @@
 //! Korean (TOPIK 1–6) code, KOREAN_PLAN.md. Shared files only hold hook points into these
 //! modules so later waves can work here in parallel.
-//! K0A: validate + `/api/ko/levels`. Later waves add hangul, romaja, pron, text, grade, drill,
-//! vocab_api, hanja, dictation, lookup, conjugate, blueprint and writing next to them.
+//! K0A: validate + `/api/ko/levels`. K1B: hangul, romaja, pron, text, grade. K1C: drill
+//! (Hangul table, drill, pron API), vocab_api, hanja. Later waves add dictation, lookup,
+//! conjugate, blueprint and writing next to them.
 
+pub mod drill;
 pub mod grade;
 pub mod hangul;
+pub mod hanja;
 pub mod pron;
 pub mod romaja;
 pub mod text;
 pub mod validate;
+pub mod vocab_api;
 
-use axum::{Json, Router, extract::State, routing::get};
+use axum::{
+    Json, Router,
+    extract::State,
+    routing::{get, post},
+};
 use serde_json::{Value, json};
 
 use crate::api::{ApiError, AppState};
@@ -23,7 +31,14 @@ pub fn paper(level: u8) -> &'static str {
 }
 
 pub fn routes() -> Router<AppState> {
-    Router::new().route("/api/ko/levels", get(levels))
+    Router::new()
+        .route("/api/ko/levels", get(levels))
+        .route("/api/ko/words", get(vocab_api::words))
+        .route("/api/ko/hangul", get(drill::table))
+        .route("/api/ko/drill", get(drill::drill))
+        .route("/api/ko/drill/answer", post(drill::answer))
+        .route("/api/ko/pron", get(drill::pronounce))
+        .route("/api/ko/hanja/{ch}", get(hanja::hanja))
 }
 
 /// `[{level, paper, words, grammar, items, reviewed}]` for 급 1–6, so the shell can show how
