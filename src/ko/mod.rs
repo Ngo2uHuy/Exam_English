@@ -3,6 +3,11 @@
 //! K0A: validate + `/api/ko/levels`. Later waves add hangul, romaja, pron, text, grade, drill,
 //! vocab_api, hanja, dictation, lookup, conjugate, blueprint and writing next to them.
 
+pub mod grade;
+pub mod hangul;
+pub mod pron;
+pub mod romaja;
+pub mod text;
 pub mod validate;
 
 use axum::{Json, Router, extract::State, routing::get};

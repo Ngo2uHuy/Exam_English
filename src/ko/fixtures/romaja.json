@@ -1,0 +1,13 @@
+{
+  "translit": [
+    ["집","jib"],["짚","jip"],["밖","bakk"],["값","gabs"],["붓꽃","buskkoch"],["먹는","meogneun"],["독립","doglib"],["문리","munli"],["물엿","mul-yeos"],["굳이","gud-i"],["좋다","johda"],["가곡","gagog"],["조랑말","jolangmal"],["없었습니다","eobs-eoss-seubnida"],
+    ["한글","hangeul"],["학교","haggyo"],["한국어","hangug-eo"],["음악","eum-ag"],["읽어","ilg-eo"],["앉다","anjda"],["많다","manhda"],["싫어","silh-eo"],["닭고기","dalggogi"],["삶","salm"],["여덟","yeodeolb"],["외국","oegug"],["의사","uisa"],["왜","wae"],["웨","we"],["위","wi"],["원","won"],["얘기","yaegi"],["예","ye"],["여우","yeo-u"],["우유","u-yu"],["빵","ppang"],["딸","ttal"],["쓰다","sseuda"],["짜다","jjada"],["꿈","kkum"],["차","cha"],["코","ko"],["타","ta"],["파","pa"],["하늘","haneul"],["부엌","bu-eok"],["있다","issda"],["안녕하세요","annyeonghase-yo"],["감사합니다","gamsahabnida"],["학교에 가요","haggyo-e ga-yo"],["바꾸다","bakkuda"],["밖에","bakk-e"],["갔어","gass-eo"]
+  ],
+  "rr": [
+    ["신라","Silla"],["백마","Baengma"],["해돋이","haedoji"],["좋고","joko"],["압구정","Apgujeong"],["구미","Gumi"],["영동","Yeongdong"],["합덕","Hapdeok"],["옥천","Okcheon"],["월곶","Wolgot"],["벚꽃","beotkkot"],["한밭","Hanbat"],["광희문","Gwanghuimun"],["속리산","Songnisan"],["대관령","Daegwallyeong"],["왕십리","Wangsimni"],["별내","Byeollae"],["종로","Jongno"],["울릉","Ulleung"],["구리","Guri"],["설악","Seorak"],["칠곡","Chilgok"],["임실","Imsil"],["같이","gachi"],["낳지","nachi"],["합니다","hamnida"]
+  ],
+  "rr_noun": [["묵호","Mukho"],["집현전","Jiphyeonjeon"]],
+  "input": [
+    ["hangul","한굴"],["hangeul","한글"],["eumak","음악"],["hamnida","합니다"],["gagog","가곡"],["kimchi","킴치"],["seoul","서울"],["annyeong","안녕"],["gamsahamnida","감사합니다"],["hanguk","한국"],["bang-a","방아"],["banga","반가"],["Gimchi","김치"],["haggyo","학교"],["silla","실라"]
+  ]
+}

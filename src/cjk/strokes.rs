@@ -2,6 +2,8 @@
 //! (an object char -> {strokes, medians}), in a 1024×1024 box with y pointing down.
 //! Built by scripts/{zh,ja,ko}/build_strokes.cjs; served by `GET /api/strokes/{lang}/{char}`.
 
+use std::collections::HashMap;
+
 use axum::{
     Json, Router,
     extract::{Path, State},
@@ -14,6 +16,7 @@ use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
     content::{Library, LoadReport},
+    ko::hangul,
 };
 
 pub const LANGS: [&str; 3] = ["zh", "ja", "ko"];
@@ -123,6 +126,106 @@ pub fn validate(lib: &Library, errors: &mut Vec<String>, warnings: &mut Vec<Stri
     }
 }
 
+/// Target rectangle of one jamo inside the syllable box: x0, y0, x1, y1.
+type Rect = [i32; 4];
+
+/// Rectangles for lead, vowel and final, by where the vowel sits (right, below or around).
+fn layout(vowel: char, has_tail: bool) -> (Rect, Rect, Rect) {
+    let mixed = hangul::split(vowel).is_some();
+    let below = matches!(vowel, 'ㅗ' | 'ㅛ' | 'ㅜ' | 'ㅠ' | 'ㅡ');
+    let (lead, v) = match (mixed, below, has_tail) {
+        (true, _, false) => ([130, 130, 520, 500], [90, 100, 930, 920]),
+        (true, _, true) => ([150, 90, 520, 320], [90, 70, 930, 610]),
+        (_, true, false) => ([250, 100, 774, 470], [90, 560, 934, 920]),
+        (_, true, true) => ([270, 80, 754, 320], [90, 400, 934, 580]),
+        (_, false, false) => ([90, 180, 500, 840], [640, 100, 900, 920]),
+        (_, false, true) => ([110, 100, 500, 540], [640, 70, 900, 590]),
+    };
+    let tail = if below {
+        [240, 670, 784, 940]
+    } else {
+        [220, 660, 804, 930]
+    };
+    (lead, v, tail)
+}
+
+/// Scale and offset taking `lo..hi` onto `to0..to1`; a flat extent (ㅡ, ㅣ) is only centred.
+fn fit(lo: i32, hi: i32, to0: i32, to1: i32) -> (f64, f64) {
+    let scale = if hi > lo {
+        f64::from(to1 - to0) / f64::from(hi - lo)
+    } else {
+        0.75
+    };
+    let offset = f64::from(to0 + to1) / 2.0 - scale * f64::from(lo + hi) / 2.0;
+    (scale, offset)
+}
+
+/// Appends `jamo` scaled into `rect`. Paths hold only M, L and Z with absolute coordinates.
+fn place(jamo: &StrokeChar, rect: Rect, out: &mut StrokeChar) {
+    let points = || jamo.medians.iter().flatten();
+    let extent = |i: usize| {
+        let values = points().map(move |p| p[i]);
+        (values.clone().min(), values.max())
+    };
+    let ((Some(x0), Some(x1)), (Some(y0), Some(y1))) = (extent(0), extent(1)) else {
+        return;
+    };
+    let axes = [fit(x0, x1, rect[0], rect[2]), fit(y0, y1, rect[1], rect[3])];
+    let map = |v: i32, axis: usize| (f64::from(v) * axes[axis].0 + axes[axis].1).round() as i32;
+    for d in &jamo.strokes {
+        let spaced = d
+            .replace('M', " M ")
+            .replace('L', " L ")
+            .replace('Z', " Z ");
+        let mut axis = 0;
+        let parts: Vec<String> = spaced
+            .split_whitespace()
+            .map(|tok| match tok.parse::<i32>() {
+                Ok(v) => {
+                    let mapped = map(v, axis);
+                    axis = 1 - axis;
+                    mapped.to_string()
+                }
+                Err(_) => tok.to_string(),
+            })
+            .collect();
+        out.strokes.push(parts.join(" "));
+    }
+    for m in &jamo.medians {
+        out.medians
+            .push(m.iter().map(|p| [map(p[0], 0), map(p[1], 1)]).collect());
+    }
+}
+
+/// Stroke data of a Hangul syllable, composed from the jamo table in writing order.
+pub fn syllable_strokes(table: &HashMap<String, StrokeChar>, ch: char) -> Option<StrokeChar> {
+    let (lead, vowel, tail) = hangul::decompose(ch)?;
+    let (lead_box, vowel_box, tail_box) = layout(vowel, tail.is_some());
+    let mut out = StrokeChar {
+        strokes: Vec::new(),
+        medians: Vec::new(),
+    };
+    let mut add = |c: char, rect: Rect| {
+        place(table.get(&c.to_string())?, rect, &mut out);
+        Some(())
+    };
+    add(lead, lead_box)?;
+    add(vowel, vowel_box)?;
+    if let Some(t) = tail {
+        // 겹받침 have no glyph of their own: the two letters share the final's place.
+        match hangul::split(t) {
+            Some((a, b)) => {
+                let [x0, y0, x1, y1] = tail_box;
+                let mid = (x0 + x1) / 2;
+                add(a, [x0 - 60, y0, mid - 30, y1])?;
+                add(b, [mid + 30, y0, x1 + 60, y1])?;
+            }
+            None => add(t, tail_box)?,
+        }
+    }
+    Some(out)
+}
+
 /// `GET /api/strokes/{lang}/{ch}`: stroke outlines and medians of one character.
 async fn one(
     State(s): State<AppState>,
@@ -132,12 +235,20 @@ async fn one(
     if ch.chars().count() != 1 {
         return Err(ApiError::bad_request("Chỉ tra một chữ"));
     }
-    let data = s
+    let table = s
         .library
         .strokes
         .get(&lang)
-        .and_then(|t| t.get(&ch))
         .ok_or_else(ApiError::not_found)?;
+    let data = match table.get(&ch) {
+        Some(d) => d.clone(),
+        None => ch
+            .chars()
+            .next()
+            .filter(|_| lang == "ko")
+            .and_then(|c| syllable_strokes(table, c))
+            .ok_or_else(ApiError::not_found)?,
+    };
     Ok(Json(
         json!({"lang":lang,"char":ch,"strokes":data.strokes,"medians":data.medians}),
     ))
@@ -187,6 +298,33 @@ mod tests {
         assert_eq!(ja["九"].strokes.len(), 2);
         assert!(ja["九"].medians[0][0][1] < 300);
         assert_eq!(zh["我"].strokes.len(), 7);
+    }
+
+    #[test]
+    fn every_composed_syllable_is_valid() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("content");
+        let jamo = std::fs::read_to_string(dir.join("ko/strokes/jamo.json")).unwrap();
+        let value: Value = serde_json::from_str(&jamo).unwrap();
+        let mut lib = Library::default();
+        let mut rep = LoadReport::default();
+        load(
+            "ko/strokes/jamo.json",
+            &value["char_strokes"],
+            &mut lib,
+            &mut rep,
+        );
+        let table = lib.strokes.get_mut("ko").unwrap();
+        let all: Vec<(String, StrokeChar)> = ('가'..='힣')
+            .map(|c| (c.to_string(), syllable_strokes(table, c).unwrap()))
+            .collect();
+        assert_eq!(all.len(), 11_172);
+        // 닭: ㄷ(2) ㅏ(2) ㄹ(3) ㄱ(1)
+        assert_eq!(syllable_strokes(table, '닭').unwrap().strokes.len(), 8);
+        assert!(syllable_strokes(table, 'a').is_none());
+        table.extend(all);
+        let mut errors = Vec::new();
+        validate(&lib, &mut errors, &mut Vec::new());
+        assert!(errors.is_empty(), "{:?}", &errors[..errors.len().min(5)]);
     }
 
     #[test]
