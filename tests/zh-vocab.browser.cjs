@@ -170,3 +170,18 @@ test('pinyin question (stubbed session): zh-CN input, composing Enter ignored, w
     assert.equal(answers,1);
   } finally { await s.close(); }
 });
+
+test('word cards name the source of each field and flag unreviewed AI text (LEVELS_PLAN.md §4.2)', async () => {
+  const s = await open(), p = s.page;
+  try {
+    const lines = await p.evaluate(async () => {
+      const ex = {zh:'我来安排。',pinyin:'wǒ lái ānpái.',vi:'Tôi sắp xếp.',src:'tatoeba-cmn:1234567',vi_src:'tatoeba-eng:1~ai'};
+      const word = extra => ({id:'zh:安排:ānpái',lesson_id:'x',term:'安排',meaning_vi:'sắp xếp',zh:{pinyin:'ānpái',hsk:4,pos:['v'],status:'draft',examples:[ex]},...extra});
+      const cards = [zhWordCard(word({src:{meaning_vi:'cvdict'}})),zhWordCard(word({src:{meaning_vi:'cvdict'},reviewed_by:'Lan'})),zhWordCard(word({zh:{pinyin:'ānpái',hsk:4,pos:['v'],status:'reviewed',examples:[]}}))];
+      document.querySelector('#view').append(...cards);
+      await sourceLoad;
+      return cards.map(c => c.querySelector('.word-src')?.textContent ?? null);
+    });
+    assert.deepEqual(lines,['Nghĩa: CVDICT · Ví dụ: Tatoeba #1234567 · Dịch: AI (chưa rà)','Nghĩa: CVDICT · Ví dụ: Tatoeba #1234567 · Dịch: AI',null]);
+  } finally { await s.close(); }
+});

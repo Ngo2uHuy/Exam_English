@@ -4,7 +4,7 @@ use std::collections::{HashMap, HashSet};
 use std::path::{Component, Path};
 
 use super::text::{count_han, halfwidth_punct_near_han, has_han};
-use crate::content::{Answer, Item, LANGS, Library, QType, Task};
+use crate::content::{Answer, Grouped, Item, LANGS, Library, QType, Task};
 
 const POS: [&str; 15] = [
     "n", "v", "adj", "adv", "pron", "num", "mw", "prep", "conj", "part", "interj", "onom", "aux",
@@ -25,6 +25,14 @@ fn allowed_types(section: &str) -> &'static [QType] {
     }
 }
 
+fn hsk_label(level: Option<u8>) -> String {
+    match level {
+        Some(7..) => "HSK7–9".into(),
+        Some(l) => format!("HSK{l}"),
+        None => "HSK".into(),
+    }
+}
+
 fn level_and_status(
     id: &str,
     hsk_level: Option<u8>,
@@ -32,6 +40,7 @@ fn level_and_status(
     status: Option<&str>,
     errors: &mut Vec<String>,
     warnings: &mut Vec<String>,
+    grouped: &mut Grouped,
 ) {
     match hsk_level {
         Some(h @ 1..=9) => {
@@ -46,7 +55,10 @@ fn level_and_status(
     }
     match status {
         Some("reviewed") => {}
-        Some("draft") => warnings.push(format!("{id}: status draft (chưa rà soát)")),
+        Some("draft") => grouped.add(
+            format!("{}: {{n}} bài draft (chưa rà soát)", hsk_label(hsk_level)),
+            format!("{id}: status draft (chưa rà soát)"),
+        ),
         _ => errors.push("status phải là draft/reviewed".into()),
     }
 }
@@ -78,7 +90,7 @@ fn tiles(rest: &str, pieces: &mut Vec<String>) -> bool {
 }
 
 /// Errors for an `exam:"hsk"` item; soft issues go to `warnings`.
-pub fn item(it: &Item, warnings: &mut Vec<String>) -> Vec<String> {
+pub fn item(it: &Item, warnings: &mut Vec<String>, grouped: &mut Grouped) -> Vec<String> {
     let mut e = Vec::new();
     level_and_status(
         &it.id,
@@ -87,6 +99,7 @@ pub fn item(it: &Item, warnings: &mut Vec<String>) -> Vec<String> {
         it.status.as_deref(),
         &mut e,
         warnings,
+        grouped,
     );
     if it.passages.is_empty()
         && it.audio_script.is_empty()
@@ -185,7 +198,7 @@ pub fn item(it: &Item, warnings: &mut Vec<String>) -> Vec<String> {
 }
 
 /// Errors for an `exam:"hsk"` task.
-pub fn task(t: &Task, warnings: &mut Vec<String>) -> Vec<String> {
+pub fn task(t: &Task, warnings: &mut Vec<String>, grouped: &mut Grouped) -> Vec<String> {
     let mut e = Vec::new();
     level_and_status(
         &t.id,
@@ -194,6 +207,7 @@ pub fn task(t: &Task, warnings: &mut Vec<String>) -> Vec<String> {
         t.status.as_deref(),
         &mut e,
         warnings,
+        grouped,
     );
     if t.section.starts_with("t_")
         && (t.source_text.as_deref().is_none_or(|s| s.trim().is_empty())
@@ -208,7 +222,12 @@ pub fn task(t: &Task, warnings: &mut Vec<String>) -> Vec<String> {
 }
 
 /// Rules for course words carrying a `zh` block and for course languages.
-pub fn vocab(lib: &Library, errors: &mut Vec<String>, warnings: &mut Vec<String>) {
+pub fn vocab(
+    lib: &Library,
+    errors: &mut Vec<String>,
+    warnings: &mut Vec<String>,
+    grouped: &mut Grouped,
+) {
     for c in &lib.courses {
         if !LANGS.contains(&c.lang.as_str()) {
             errors.push(format!("{}: lang phải là en/zh/ja", c.id));
@@ -296,7 +315,10 @@ pub fn vocab(lib: &Library, errors: &mut Vec<String>, warnings: &mut Vec<String>
             warnings.push(format!("{}: phồn thể khác độ dài", w.id));
         }
         if z.hsk <= 4 && z.examples.is_empty() {
-            warnings.push(format!("{}: HSK1–4 thiếu câu ví dụ", w.id));
+            grouped.add(
+                format!("{}: {{n}} từ thiếu câu ví dụ", hsk_label(Some(z.hsk))),
+                format!("{}: HSK1–4 thiếu câu ví dụ", w.id),
+            );
         }
         if z.examples.iter().any(|x| !x.zh.contains(&w.term)) {
             warnings.push(format!("{}: câu ví dụ không chứa từ", w.id));
@@ -323,25 +345,35 @@ pub fn chars(lib: &Library, errors: &mut Vec<String>, warnings: &mut Vec<String>
             ));
         }
     }
-    let mut missing: Vec<char> = lib
+    // Every level (LEVELS_PLAN.md §4.7-7); a character counts at the lowest level using it.
+    let mut first_level: HashMap<char, u8> = HashMap::new();
+    for (c, hsk) in lib
         .course_words
         .iter()
-        .filter(|w| w.zh.as_ref().is_some_and(|z| z.hsk <= 3))
-        .flat_map(|w| w.term.chars())
-        .filter(|&c| super::text::is_han(c) && !seen.contains(c.to_string().as_str()))
-        .collect();
-    missing.sort_unstable();
-    missing.dedup();
-    if !missing.is_empty() {
+        .filter_map(|w| Some((w, w.zh.as_ref()?.hsk)))
+        .flat_map(|(w, hsk)| w.term.chars().map(move |c| (c, hsk)))
+        .filter(|&(c, _)| super::text::is_han(c) && !seen.contains(c.to_string().as_str()))
+    {
+        let l = first_level.entry(c).or_insert(hsk);
+        *l = (*l).min(hsk);
+    }
+    let mut by_level: std::collections::BTreeMap<u8, Vec<char>> = Default::default();
+    for (c, l) in first_level {
+        by_level.entry(l).or_default().push(c);
+    }
+    for (l, mut missing) in by_level {
+        missing.sort_unstable();
         warnings.push(format!(
-            "bảng chữ thiếu {} chữ dùng trong từ HSK1–3: {}",
+            "bảng chữ thiếu {} chữ dùng trong từ {}: {}",
             missing.len(),
+            hsk_label(Some(l)),
             missing.iter().take(20).collect::<String>()
         ));
     }
 }
 
-/// Grammar rules for `lang:"zh"` topics: HSK 1..3 on the topic (and only there), example lines in
+/// Grammar rules for `lang:"zh"` topics: HSK 1..7 on the topic and only there (7 is the shared
+/// 7–9 paper), example lines in
 /// `rule_vi` shaped `N. 汉字 (pinyin) — nghĩa` with a pinyin syllable count equal to the Han count,
 /// and Han-only answers/pieces (typed answers are compared in simplified Han, so Latin or pinyin
 /// in an answer key could never match).
@@ -355,8 +387,11 @@ pub fn grammar(lib: &Library, errors: &mut Vec<String>) {
             continue;
         }
         zh_topics.insert(t.id.as_str());
-        if !t.hsk.is_some_and(|n| (1..=3).contains(&n)) {
-            errors.push(format!("{}: chủ điểm zh cần hsk 1..3", t.id));
+        if !t.hsk.is_some_and(|n| (1..=7).contains(&n)) {
+            errors.push(format!(
+                "{}: chủ điểm zh cần hsk 1..7 (7 = đề chung 7–9)",
+                t.id
+            ));
         }
         let mut examples = 0;
         for line in t.rule_vi.lines() {
@@ -477,5 +512,72 @@ mod tests {
         let mut e = Vec::new();
         grammar(&lib, &mut e);
         assert_eq!(e.len(), 4, "{e:?}");
+    }
+
+    #[test]
+    fn grammar_levels_reach_the_shared_7_9_paper() {
+        let mut lib = Library::default();
+        let topic = |id: &str, hsk: u8| serde_json::json!({"id":id,"name_vi":"a","rule_vi":"r","level":1,"order":1,"lang":"zh","hsk":hsk});
+        lib.grammar_topics = serde_json::from_value(serde_json::json!([
+            topic("h4", 4),
+            topic("h7", 7),
+            topic("h8", 8)
+        ]))
+        .unwrap();
+        let mut e = Vec::new();
+        grammar(&lib, &mut e);
+        let level_errors: Vec<_> = e.iter().filter(|m| m.contains("cần hsk")).collect();
+        assert_eq!(
+            level_errors,
+            ["h8: chủ điểm zh cần hsk 1..7 (7 = đề chung 7–9)"]
+        );
+    }
+
+    #[test]
+    fn missing_characters_are_reported_per_level() {
+        let mut lib = Library::default();
+        let word = |term: &str, hsk: u8| {
+            serde_json::json!({"id":format!("zh:{term}:x"),"lesson_id":"l","term":term,"meaning_vi":"m","image_url":null,
+                "zh":{"pinyin":"x","hsk":hsk,"status":"draft"}})
+        };
+        lib.course_words = serde_json::from_value(serde_json::json!([
+            word("安排", 4),
+            word("安", 6),
+            word("龘", 7)
+        ]))
+        .unwrap();
+        let (mut e, mut w) = (Vec::new(), Vec::new());
+        chars(&lib, &mut e, &mut w);
+        assert_eq!(
+            w,
+            [
+                "bảng chữ thiếu 2 chữ dùng trong từ HSK4: 安排",
+                "bảng chữ thiếu 1 chữ dùng trong từ HSK7–9: 龘"
+            ]
+        );
+    }
+
+    #[test]
+    fn draft_items_are_counted_per_level() {
+        let mut grouped = Grouped::default();
+        let (mut e, mut w) = (Vec::new(), Vec::new());
+        for id in ["a", "b"] {
+            level_and_status(id, Some(4), 3, Some("draft"), &mut e, &mut w, &mut grouped);
+        }
+        level_and_status("c", Some(8), 5, Some("draft"), &mut e, &mut w, &mut grouped);
+        assert!(e.is_empty() && w.is_empty(), "{e:?} {w:?}");
+        assert_eq!(grouped.details.len(), 3);
+        let mut lib_rep = crate::content::LoadReport {
+            grouped,
+            ..Default::default()
+        };
+        lib_rep.warnings = lib_rep.grouped.summary();
+        assert_eq!(
+            lib_rep.warnings,
+            [
+                "HSK4: 2 bài draft (chưa rà soát)",
+                "HSK7–9: 1 bài draft (chưa rà soát)"
+            ]
+        );
     }
 }

@@ -1262,6 +1262,15 @@ fn finish(
     // Elo replayed in memory: one read and one write per tag instead of two statements per
     // question; the sequence of updates, and so the stored values, are unchanged.
     let mut mastery: Vec<(Exam, &str, String, f64, i64, i64)> = Vec::new();
+    // Mock answers are not timed one by one: each gets the sitting's mean time per question.
+    let questions: usize = r
+        .ids
+        .iter()
+        .filter_map(|id| s.library.item(id))
+        .map(|it| it.questions.len())
+        .sum();
+    let sat = chrono::Utc::now().timestamp().min(r.deadline) - (r.deadline - r.duration);
+    let time_ms = crate::metrics::answer_ms(None, sat, questions);
     for item_id in &r.ids {
         let it = s.library.item(item_id).ok_or_else(ApiError::not_found)?;
         // HSK Elo is kept per level (`tag@hN`, CHINESE_PLAN.md §1.2 Đợt 2B); answers keep the plain tag.
@@ -1279,7 +1288,7 @@ fn finish(
             counts.0 += usize::from(ok);
             counts.1 += 1;
             *per_item.entry(it.id.as_str()).or_default() += usize::from(ok);
-            c.prepare_cached("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)")?.execute(params![id,u,it.id,q.id,it.exam.as_str(),it.section,q.skill_tag,it.level,response,ok])?;
+            c.prepare_cached("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct,time_ms) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)")?.execute(params![id,u,it.id,q.id,it.exam.as_str(),it.section,q.skill_tag,it.level,response,ok,time_ms])?;
             if !ok {
                 c.prepare_cached("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,?5) ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,due_at=excluded.due_at,stage=0,resolved=0,wrong_count=wrong_count+1")?.execute(params![u,it.id,q.id,response,db::after_days(1)])?;
             }

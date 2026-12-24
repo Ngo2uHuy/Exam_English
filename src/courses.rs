@@ -17,7 +17,7 @@ use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
-    content::{Exam, LANGS, Library},
+    content::{Exam, LANGS, Library, SrcMap},
     method::{self, Learner},
     srs::Scheduling,
 };
@@ -77,6 +77,19 @@ pub struct CourseWord {
     pub ja: Option<JaWord>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ko: Option<KoWord>,
+    /// Field → source code (LEVELS_PLAN.md §4.6), nested fields as `zh.hanviet`; absent means
+    /// `legacy`. Korean keeps its own map in `ko.src`.
+    #[serde(default, skip_serializing_if = "SrcMap::is_empty")]
+    pub src: SrcMap,
+    /// Native reviewer, written from `reviews.txt` only: agents never set it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reviewed_by: Option<String>,
+    /// `recognize`: the low-frequency tail is drilled meaning-only (§4.4).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub drill: Option<String>,
+    /// `draft` | `reviewed` for English words, which have no language block to carry it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
 }
 /// Korean-only fields of a course word (KOREAN_PLAN.md §2.1); validated by ko::validate.
 /// `src` maps each field to the catalog id (or self/rule/template/ai-norm/ai) it came from.
@@ -174,6 +187,10 @@ pub struct JaExample {
     pub ja: String,
     pub furigana: String,
     pub vi: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub src: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub vi_src: Option<String>,
 }
 /// Chinese-only fields of a course word; validated by zh::validate.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -206,6 +223,10 @@ pub struct ZhExample {
     pub zh: String,
     pub pinyin: String,
     pub vi: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub src: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub vi_src: Option<String>,
 }
 
 pub fn validate(lib: &Library, errors: &mut Vec<String>) {
@@ -255,6 +276,12 @@ pub fn routes() -> Router<AppState> {
         .route("/api/course-sessions/{id}", get(session))
         .route("/api/course-sessions/{id}/answer", post(answer))
         .route("/api/course-sessions/{id}/known", post(known))
+        .route("/api/sources", get(sources))
+}
+
+/// Source registry for the provenance line of word cards; public like the README credits.
+async fn sources(State(state): State<AppState>) -> Json<Value> {
+    Json(crate::content::provenance::sources_json(&state.library))
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -457,9 +484,14 @@ pub(crate) fn course_index(lib: &crate::content::Library) -> &CourseIndex {
                 .filter(|l| l.course_id == c.id)
                 .map(|l| &l.id)
                 .collect();
-            let words = (0..lib.course_words.len())
-                .filter(|&i| lessons.contains(&lib.course_words[i].lesson_id))
+            // Through the lesson index: a scan of every word per course grows as courses × words.
+            let mut words: Vec<usize> = lessons
+                .iter()
+                .filter_map(|l| words_by_lesson.get(*l))
+                .flatten()
+                .copied()
                 .collect();
+            words.sort_unstable();
             by_course.insert(c.id.clone(), (lessons.len(), words));
         }
         CourseIndex {
@@ -1379,6 +1411,10 @@ mod tests {
             zh: None,
             ja: None,
             ko: None,
+            src: Default::default(),
+            reviewed_by: None,
+            drill: None,
+            status: None,
         }
     }
 

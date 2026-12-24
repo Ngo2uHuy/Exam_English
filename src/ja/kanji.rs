@@ -32,6 +32,10 @@ pub struct JaKanji {
     #[serde(default)]
     pub meaning_vi: String,
     pub status: String,
+    #[serde(default, skip_serializing_if = "crate::content::SrcMap::is_empty")]
+    pub src: crate::content::SrcMap,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reviewed_by: Option<String>,
 }
 
 use axum::{

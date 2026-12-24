@@ -10,7 +10,9 @@ mod grammar;
 mod ja;
 mod ko;
 mod learning;
+mod levels;
 mod method;
+mod metrics;
 mod production;
 mod reading;
 #[cfg(test)]
@@ -26,7 +28,7 @@ mod topics;
 mod youtube;
 mod zh;
 
-use std::{process::ExitCode, sync::Arc};
+use std::{collections::HashMap, process::ExitCode, sync::Arc};
 
 #[tokio::main]
 async fn main() -> ExitCode {
@@ -43,22 +45,73 @@ async fn main() -> ExitCode {
 async fn run() -> anyhow::Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let command = args.first().map(String::as_str).unwrap_or("serve");
-    if args.len() > 1 || !matches!(command, "serve" | "validate" | "stats" | "--help" | "-h") {
-        anyhow::bail!("Cách dùng: exam_english [serve|validate|stats]");
+    const USAGE: &str = "exam_english [serve | validate [--verbose] | stats [--provenance [--lang L] [--level N] [--json]] | review-queue [--lang L] [--level N] [--field F]]";
+    let mut opts: HashMap<&str, Option<&str>> = HashMap::new();
+    let mut flags = args.iter().skip(1);
+    while let Some(flag) = flags.next() {
+        let value = match flag.as_str() {
+            "--verbose" | "--provenance" | "--json" => None,
+            "--lang" | "--level" | "--field" => Some(
+                flags
+                    .next()
+                    .map(String::as_str)
+                    .ok_or_else(|| anyhow::anyhow!("{flag} cần giá trị"))?,
+            ),
+            _ => anyhow::bail!("Cách dùng: {USAGE}"),
+        };
+        opts.insert(flag, value);
+    }
+    let allowed: &[&str] = match command {
+        "validate" => &["--verbose"],
+        "stats" => &["--provenance", "--lang", "--level", "--json"],
+        "review-queue" => &["--lang", "--level", "--field"],
+        "serve" | "--help" | "-h" => &[],
+        _ => anyhow::bail!("Cách dùng: {USAGE}"),
+    };
+    let report_only = command == "review-queue" || opts.contains_key("--provenance");
+    if !opts.keys().all(|k| allowed.contains(k))
+        || (command == "stats" && !report_only && !opts.is_empty())
+    {
+        anyhow::bail!("Cách dùng: {USAGE}");
     }
     if matches!(command, "--help" | "-h") {
-        println!(
-            "exam_english [serve|validate|stats]\nEnv: PORT, DB_PATH, CONTENT_DIR, COOKIE_SECURE"
-        );
+        println!("{USAGE}\nEnv: PORT, DB_PATH, CONTENT_DIR, COOKIE_SECURE");
         return Ok(());
     }
+    let filter = content::provenance::Filter {
+        lang: opts.get("--lang").copied().flatten(),
+        level: match opts.get("--level").copied().flatten() {
+            Some(l) => Some(l.parse().map_err(|_| anyhow::anyhow!("--level cần số"))?),
+            None => None,
+        },
+        field: opts.get("--field").copied().flatten(),
+    };
     let config = config::Config::from_env();
     let (library, report) = content::Library::load(&config.content_dir);
     for warning in &report.warnings {
         eprintln!("Cảnh báo: {warning}");
     }
+    if opts.contains_key("--verbose") {
+        for detail in &report.grouped.details {
+            eprintln!("Chi tiết: {detail}");
+        }
+    }
     for error in &report.errors {
         eprintln!("Lỗi nội dung: {error}");
+    }
+    if report_only {
+        if command == "review-queue" {
+            print!("{}", content::provenance::review_queue(&library, &filter));
+        } else {
+            let coverage = content::provenance::coverage(&library, &filter);
+            if opts.contains_key("--json") {
+                println!("{coverage}");
+            } else {
+                print!("{}", content::provenance::coverage_text(&coverage));
+            }
+        }
+        anyhow::ensure!(report.errors.is_empty(), "nội dung chưa hợp lệ");
+        return Ok(());
     }
     println!(
         "{} file; {} item; {} câu hỏi; {} task; {} từ; {} bài học; {} liên kết ngoài; {} lỗi; {} cảnh báo",

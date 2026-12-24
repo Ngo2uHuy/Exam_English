@@ -1,4 +1,6 @@
 use serde::{Deserialize, Serialize};
+
+pub use super::provenance::SrcMap;
 use serde_json::{Value, json};
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
@@ -193,6 +195,11 @@ pub struct Item {
     /// TOPIK 급 1..6: paper I takes 1–2, paper II 3–6 (estimated difficulty of the question).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub topik_level: Option<u8>,
+    /// Field → source code for `passage`, `transcript`, `questions` (LEVELS_PLAN.md §4.6).
+    #[serde(default, skip_serializing_if = "SrcMap::is_empty")]
+    pub src: SrcMap,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reviewed_by: Option<String>,
 }
 
 impl Item {
@@ -568,6 +575,10 @@ pub struct Task {
     /// Upper bound in 원고지 characters (TOPIK 53: 300, 54: 700).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max_chars: Option<u32>,
+    #[serde(default, skip_serializing_if = "SrcMap::is_empty")]
+    pub src: SrcMap,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reviewed_by: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -639,6 +650,9 @@ pub struct Resource {
     pub verified_at: Option<String>,
     #[serde(default)]
     pub check_note_vi: String,
+    /// Exam levels the resource suits (HSK level, JLPT N, TOPIK 급); empty = every level.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub levels: Vec<u8>,
 }
 
 fn one() -> u8 {

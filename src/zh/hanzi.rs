@@ -19,6 +19,10 @@ pub struct ZhChar {
     #[serde(default)]
     pub hsk_write: Option<u8>,
     pub status: String,
+    #[serde(default, skip_serializing_if = "crate::content::SrcMap::is_empty")]
+    pub src: crate::content::SrcMap,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reviewed_by: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

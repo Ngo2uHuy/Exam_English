@@ -115,6 +115,10 @@ function rmSessionLine(session, after) {
     const startBtn = button('Bắt đầu',() => runAction(session.action),true); startBtn.setAttribute('aria-label',`Bắt đầu: ${session.title}`);
     const doneBtn = button('Đánh dấu xong',async () => { await api(`/roadmap/sessions/${session.id}`,'PATCH',{action:'done'}); experience?.feedback('correct','Thêm một buổi học hoàn thành. Làm tốt lắm!',`roadmap:session:${session.id}`); await after(); },true); doneBtn.setAttribute('aria-label',`Đánh dấu xong: ${session.title}`);
     actions.append(startBtn,doneBtn);
+  } else if (session.status === 'done' && session.action) {
+    // Reaching the dose is a floor, not a stop: the block can always go on.
+    const more = button('Học tiếp',() => runAction(session.action),true); more.setAttribute('aria-label',`Học tiếp: ${session.title}`);
+    actions.append(more);
   }
   row.append(info,actions); return row;
 }
@@ -314,7 +318,7 @@ function rmCalendar(box, roadmap, onChange) {
     };
     const actions = el('div',undefined,'actions');
     if (rmOpen(session.status)) actions.append(button('Bắt đầu',() => runAction(session.action)),button('Đánh dấu xong',() => act('done'),true),button('Bỏ qua buổi này',() => act('skip'),true));
-    else actions.append(button('Hoàn tác',() => act('undo'),true));
+    else actions.append(...(session.status === 'done' && session.action ? [button('Học tiếp',() => runAction(session.action),true)] : []),button('Hoàn tác',() => act('undo'),true));
     card.append(actions);
     if (rmOpen(session.status)) {
       const when = el('input'), move = button('Dời buổi',() => act('move',{day:when.value}),true); when.type = 'date'; when.min = rmToday(); when.max = rmAdd(roadmap.exam_date,-1); when.value = '';

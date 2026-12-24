@@ -1,7 +1,8 @@
 pub mod model;
 pub mod paper;
+pub mod provenance;
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use serde_json::Value;
@@ -28,6 +29,8 @@ pub struct Library {
     pub ja_kanji: Vec<crate::ja::kanji::JaKanji>,
     /// Stroke-order data per language (zh, ja, ko): char -> outlines and medians.
     pub strokes: HashMap<String, HashMap<String, crate::cjk::strokes::StrokeChar>>,
+    /// Source registry `content/sources.json` that `src` codes point into.
+    pub sources: Vec<provenance::Source>,
     item_idx: HashMap<String, usize>,
     task_idx: HashMap<String, usize>,
     word_idx: HashMap<String, usize>,
@@ -42,6 +45,7 @@ pub struct Library {
     pub(crate) ja_keys: std::sync::OnceLock<Vec<Option<crate::ja::vocab_api::WordKeys>>>,
     pub(crate) course_index: std::sync::OnceLock<crate::courses::CourseIndex>,
     pub(crate) zh_tone_words: std::sync::OnceLock<Vec<crate::zh::tones::ToneWord>>,
+    pub(crate) zh_grade: std::sync::OnceLock<crate::zh::grade::Profile>,
 }
 
 #[derive(Default, Debug)]
@@ -49,6 +53,29 @@ pub struct LoadReport {
     pub files: usize,
     pub errors: Vec<String>,
     pub warnings: Vec<String>,
+    pub grouped: Grouped,
+}
+
+/// Per-entry warnings that grow with the content (thousands at HSK 7–9), counted per level and
+/// kind (LEVELS_PLAN.md §4.7-6); `validate --verbose` prints the entries.
+#[derive(Default, Debug)]
+pub struct Grouped {
+    counts: BTreeMap<String, usize>,
+    pub details: Vec<String>,
+}
+
+impl Grouped {
+    /// `group` holds `{n}` for the count, e.g. "HSK4: {n} từ thiếu câu ví dụ".
+    pub fn add(&mut self, group: String, detail: String) {
+        *self.counts.entry(group).or_default() += 1;
+        self.details.push(detail);
+    }
+    pub(crate) fn summary(&self) -> Vec<String> {
+        self.counts
+            .iter()
+            .map(|(g, n)| g.replace("{n}", &n.to_string()))
+            .collect()
+    }
 }
 
 impl Library {
@@ -165,6 +192,7 @@ impl Library {
                 "ko_correspondence",
                 "ko_coverage",
                 "ko_attribution",
+                "sources",
             ] {
                 if let Some(value) = obj.get(key) {
                     matched = true;
@@ -200,6 +228,9 @@ impl Library {
             }
             if let Some(arr) = obj.get("course_words").and_then(Value::as_array) {
                 parse_each(&name, arr, &mut lib.course_words, &mut rep);
+            }
+            if let Some(arr) = obj.get("sources").and_then(Value::as_array) {
+                parse_each(&name, arr, &mut lib.sources, &mut rep);
             }
             if let Some(arr) = obj.get("topic_domains").and_then(Value::as_array) {
                 parse_each(&name, arr, &mut lib.topic_domains, &mut rep);
@@ -283,7 +314,7 @@ impl Library {
         }
         lib.validate_and_index(&mut rep);
         crate::courses::validate(&lib, &mut rep.errors);
-        crate::zh::validate::vocab(&lib, &mut rep.errors, &mut rep.warnings);
+        crate::zh::validate::vocab(&lib, &mut rep.errors, &mut rep.warnings, &mut rep.grouped);
         crate::zh::validate::chars(&lib, &mut rep.errors, &mut rep.warnings);
         crate::ja::validate::vocab(&lib, &mut rep.errors, &mut rep.warnings);
         crate::ja::validate::kanji(&lib, &mut rep.errors);
@@ -313,6 +344,9 @@ impl Library {
         crate::zh::validate::grammar(&lib, &mut rep.errors);
         crate::ja::validate::grammar(&lib, &mut rep.errors);
         crate::ko::validate::grammar(&lib, &mut rep.errors);
+        provenance::validate(&lib, &mut rep.errors);
+        let grouped = rep.grouped.summary();
+        rep.warnings.extend(grouped);
         for (id, image) in lib
             .items
             .iter()
@@ -403,7 +437,11 @@ impl Library {
                 errs.push("level phải 1..5".to_string());
             }
             if t.exam == Exam::Hsk {
-                errs.extend(crate::zh::validate::task(&t, &mut rep.warnings));
+                errs.extend(crate::zh::validate::task(
+                    &t,
+                    &mut rep.warnings,
+                    &mut rep.grouped,
+                ));
             }
             if (t.jlpt_level.is_some() || t.prompt_furigana.is_some()) && t.exam != Exam::Jlpt {
                 errs.push("jlpt_level/prompt_furigana chỉ dùng cho JLPT".into());
@@ -639,7 +677,11 @@ fn validate_item(it: &Item, rep: &mut LoadReport) -> Vec<String> {
         _ => e.push("item chỉ dành cho listening/reading (HSK thêm viết khách quan)".into()),
     }
     if it.exam == Exam::Hsk {
-        e.extend(crate::zh::validate::item(it, &mut rep.warnings));
+        e.extend(crate::zh::validate::item(
+            it,
+            &mut rep.warnings,
+            &mut rep.grouped,
+        ));
     }
     if it.exam == Exam::Jlpt {
         e.extend(crate::ja::validate::item(it, &mut rep.warnings));
@@ -1048,7 +1090,10 @@ mod tests {
     fn hsk_errors(value: Value) -> (Vec<String>, Vec<String>) {
         let item: Item = serde_json::from_value(value).unwrap();
         let mut report = LoadReport::default();
-        (validate_item(&item, &mut report), report.warnings)
+        let errors = validate_item(&item, &mut report);
+        // Grouped entries (draft status) count as warnings here: the summary comes at load end.
+        report.warnings.extend(report.grouped.details);
+        (errors, report.warnings)
     }
 
     #[test]

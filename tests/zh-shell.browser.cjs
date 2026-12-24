@@ -3,6 +3,7 @@
 const {test,before,after} = require('node:test');
 const {openPage,tabRoutes,menuLabels} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
+const LEVELS = require('./fixtures/levels.json');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -31,6 +32,7 @@ async function open(state,{width = 1280,height = 900} = {}) {
     const api = url.pathname.slice(4), method = request.method(), body = request.postData() ? JSON.parse(request.postData()) : null;
     state.calls.push({method,api,search:url.search,body});
     if (api === '/me') return json({id:1,username:'zh_learner',display_name:'Zh Learner'});
+    if (api === '/levels') return json(LEVELS);
     if (api === '/profile' && method === 'GET') return json(state.profiles[state.active] ? state.row(state.active) : null);
     if (api === '/profile' && method === 'PUT') { state.profiles[body.exam] = {target:body.target,daily_minutes:body.daily_minutes}; state.active = body.exam; return json(state.row(body.exam)); }
     if (api === '/profiles') return json({active:state.active,profiles:Object.keys(state.profiles).map(state.row)});
@@ -129,7 +131,7 @@ test('add-language opens the goal form with HSK preselected, a level 1-9 list an
     assert.equal(await form.locator('select[name=exam]').inputValue(),'hsk');
     const level = form.locator('select[name=hsk_level]');
     assert.ok(await level.isVisible()); assert.ok(!(await form.locator('input[name=target]').isVisible()));
-    assert.deepEqual(await level.locator('option').allInnerTexts(),['HSK 1','HSK 2','HSK 3','HSK 4','HSK 5','HSK 6','HSK 7','HSK 8','HSK 9']);
+    assert.deepEqual(await level.locator('option').allInnerTexts(),['HSK 1','HSK 2','HSK 3','HSK 4','HSK 5','HSK 6','HSK 7 · Đề chung 7–9','HSK 8 · Đề chung 7–9','HSK 9 · Đề chung 7–9']);
     assert.match(await form.locator('.hsk-note').innerText(),/7–9[\s\S]*HSKK/);
     assert.equal(await scrollsSideways(page),false);
     await level.selectOption('5'); await form.locator('input[name=daily_minutes]').fill('30');
@@ -142,6 +144,21 @@ test('add-language opens the goal form with HSK preselected, a level 1-9 list an
     await openPage(page,'Mục tiêu của tôi');
     await page.locator('.profile-form select[name=exam]').selectOption('toeic');
     assert.equal(await page.locator('.profile-form input[name=target]').inputValue(),'750');
+    // Bounds, milestone chips and the CEFR hint come from /api/levels (LEVELS_PLAN.md §4.2).
+    const target = page.locator('.profile-form input[name=target]'), chips = page.locator('.profile-form .target-milestones .chip'), hint = page.locator('.profile-form .target-cefr');
+    assert.deepEqual([await target.getAttribute('min'),await target.getAttribute('max'),await target.getAttribute('step')],['250','990','5']);
+    assert.deepEqual(await chips.allInnerTexts(),['250','400','550','650','785','860','945','990']);
+    assert.equal(await hint.innerText(),'≈ B1 (CEFR)');
+    await chips.filter({hasText:'400'}).click();
+    assert.equal(await target.inputValue(),'400');
+    assert.equal(await chips.filter({hasText:'400'}).getAttribute('aria-pressed'),'true');
+    assert.match(await hint.innerText(),/A2 \(CEFR\) · lộ trình bắt đầu bằng giai đoạn Khởi động/);
+    await page.locator('.profile-form select[name=exam]').selectOption('ielts');
+    assert.deepEqual(await chips.allInnerTexts(),['3.5','4.5','5.5','6.5','7.0','8.0','9.0']);
+    await target.fill('3');
+    assert.match(await hint.innerText(),/^Dưới B1 \(CEFR\)/);
+    await page.locator('.profile-form select[name=exam]').selectOption('hsk');
+    assert.ok(!(await page.locator('.profile-form .target-hints').isVisible()));
   } finally { await context.close(); }
 });
 

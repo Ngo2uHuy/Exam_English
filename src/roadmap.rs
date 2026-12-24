@@ -42,14 +42,16 @@ const CARDS_PER_MINUTE: f64 = 5.0;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Phase {
     Diagnostic,
+    Starter,
     Foundation,
     Skills,
     Timed,
     Taper,
 }
 
-const PHASES: [Phase; 5] = [
+const PHASES: [Phase; 6] = [
     Phase::Diagnostic,
+    Phase::Starter,
     Phase::Foundation,
     Phase::Skills,
     Phase::Timed,
@@ -60,6 +62,7 @@ impl Phase {
     pub fn key(self) -> &'static str {
         match self {
             Phase::Diagnostic => "diagnostic",
+            Phase::Starter => "starter",
             Phase::Foundation => "foundation",
             Phase::Skills => "skills",
             Phase::Timed => "timed",
@@ -72,6 +75,7 @@ impl Phase {
     pub fn name_vi(self) -> &'static str {
         match self {
             Phase::Diagnostic => "Chẩn đoán",
+            Phase::Starter => "Khởi động",
             Phase::Foundation => "Nền tảng",
             Phase::Skills => "Xây kỹ năng",
             Phase::Timed => "Luyện đề có giờ",
@@ -82,6 +86,9 @@ impl Phase {
         match self {
             Phase::Diagnostic => {
                 "Làm bài chẩn đoán có giờ để biết điểm xuất phát và dạng câu yếu; kết quả quyết định trọng số kỹ năng cho các tuần sau."
+            }
+            Phase::Starter => {
+                "Làm quen ở mức A1–A2: từ vựng thông dụng nhất, ngữ pháp cơ bản và bài luyện độ khó thấp, chưa cần làm đề có giờ."
             }
             Phase::Foundation => {
                 "Củng cố từ vựng, ngữ pháp và luyện adaptive ở độ khó vừa sức; ôn thẻ từ mỗi ngày theo lặp lại ngắt quãng (spaced repetition)."
@@ -100,25 +107,34 @@ impl Phase {
 }
 
 /// Week-by-week phases. Short plans drop the foundation block and keep at least one timed week.
-pub(crate) fn phase_plan(weeks: u32, diagnostic_done: bool) -> Vec<Phase> {
+/// A starter target (LEVELS_PLAN.md §2.3) opens with Khởi động weeks, kept to 2–3 when the
+/// plan is too short for a foundation block.
+pub(crate) fn phase_plan(weeks: u32, diagnostic_done: bool, starter: bool) -> Vec<Phase> {
     let w = weeks.max(1) as usize;
     if w == 1 {
         return vec![Phase::Timed];
     }
     let diag = usize::from(w >= 4 && !diagnostic_done);
     let rest = w - diag - 1;
+    let starter = match (starter, w) {
+        (false, _) => 0,
+        (true, 8..) => ((rest as f64 * 0.15).round() as usize).max(2),
+        (true, _) => (rest / 2).min(3),
+    };
     let foundation = if w >= 8 {
         (rest as f64 * 0.3).round() as usize
     } else {
         0
     };
-    let mut timed = ((rest as f64 * 0.3).round() as usize).clamp(1, rest);
-    let mut skills = rest - foundation - timed;
+    let mut timed =
+        ((rest as f64 * 0.3).round() as usize).clamp(1, (rest - starter - foundation).max(1));
+    let mut skills = rest - starter - foundation - timed;
     if skills == 0 && timed > 1 {
         timed -= 1;
         skills = 1;
     }
     let mut out = vec![Phase::Diagnostic; diag];
+    out.extend(std::iter::repeat_n(Phase::Starter, starter));
     out.extend(std::iter::repeat_n(Phase::Foundation, foundation));
     out.extend(std::iter::repeat_n(Phase::Skills, skills));
     out.extend(std::iter::repeat_n(Phase::Timed, timed));
@@ -158,7 +174,8 @@ fn hsk_sections(level: u8, skill: &str) -> &'static [&'static str] {
     match (skill, level) {
         ("writing", 2) => &["w_component", "w_pinyin"],
         ("writing", 3) => &["w_pinyin", "w_sentence"],
-        ("writing", 4) => &["w_arrange", "w_short"],
+        // HSK4 65–69 is 看图，用词造句 in the 2025 sample paper, not arranging words.
+        ("writing", 4) => &["w_sentence", "w_short"],
         ("writing", 5) => &["w_pic_story", "w_essay"],
         ("writing", 6) => &["w_practical", "w_essay"],
         ("writing", 7..) => &["w_chart", "w_topic"],
@@ -349,6 +366,9 @@ fn action(exam: Exam, skill: &str, activity: &str, section: Option<&str>, extra:
             if !extra["new_kanji"].is_null() {
                 a["params"]["new_kanji"] = extra["new_kanji"].clone();
             }
+            if !extra["course_ids"].is_null() {
+                a["params"]["course_ids"] = extra["course_ids"].clone();
+            }
             a
         }
         "tones" => json!({"page":"courses","params":{"mode":"tones"}}),
@@ -490,12 +510,7 @@ fn make(
 
 /// HSK level 1..9, JLPT N 1..5 (5 = N5), TOPIK 급 1..6; 0 for English.
 pub(crate) fn exam_level(exam: Exam, target: f64) -> u8 {
-    match exam {
-        Exam::Hsk => hsk_level(target),
-        Exam::Jlpt => target.round().clamp(1.0, 5.0) as u8,
-        Exam::Topik => target.round().clamp(1.0, 6.0) as u8,
-        Exam::Toeic | Exam::Ielts => 0,
-    }
+    crate::levels::level(exam, target)
 }
 
 /// `n` of the days, spread over the week; `shift` moves the spread for a second drill.
@@ -575,6 +590,11 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
         let mut extra = json!({"new_words": per_day.saturating_mul(days)});
         if plan.kanji_per_day > 0 {
             extra["new_kanji"] = json!(plan.kanji_per_day.saturating_mul(days));
+        }
+        // The quota counts these courses, so the session must open them, not library order.
+        let courses = method::recommended_courses(plan.exam, plan.target);
+        if !courses.is_empty() {
+            extra["course_ids"] = json!(courses);
         }
         Some(extra)
     };
@@ -663,11 +683,12 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
             })
             .collect();
         let script_on = spread(&regular, script_week, 0);
-        let dictation_on = if english && matches!(phase, Phase::Foundation | Phase::Skills) {
-            spread(&regular, method::dictation_per_week(regular.len()), 1)
-        } else {
-            vec![]
-        };
+        let dictation_on =
+            if english && matches!(phase, Phase::Starter | Phase::Foundation | Phase::Skills) {
+                spread(&regular, method::dictation_per_week(regular.len()), 1)
+            } else {
+                vec![]
+            };
         let mut fluency_week = false;
         for d in study {
             if d < from {
@@ -803,16 +824,14 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                 }
                 continue;
             }
-            if cap < 30 && study_n.is_multiple_of(3) {
-                add("vocabulary", "flashcards", cap, 1, None, json!({}));
-                continue;
-            }
+            // Short days keep a daily 5-minute word block so new words never stop (E1).
             let (vocab, mut main_m, mut follow_m) = if cap < 30 {
-                (0, cap, 0)
+                (5, cap.saturating_sub(5), 0)
             } else {
                 let vocab = round5(f64::from(cap) * mix.vocab).clamp(mix.vocab_min, mix.vocab_max);
                 let rest = cap - vocab;
-                let (m, f) = if rest >= 40 {
+                // From 30 minutes left a follow-up fits, so 45-minute days get error review too.
+                let (m, f) = if rest >= 30 {
                     let m = round5(f64::from(rest) * mix.main);
                     (m, rest - m)
                 } else {
@@ -850,7 +869,7 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                 }
             } else {
                 match phase {
-                    Phase::Diagnostic | Phase::Foundation => "adaptive",
+                    Phase::Diagnostic | Phase::Starter | Phase::Foundation => "adaptive",
                     Phase::Skills if w >= skills_mid && n % 3 == 2 => "mixed",
                     Phase::Skills if n % 2 == 0 => "drill",
                     Phase::Skills => "adaptive",
@@ -945,9 +964,12 @@ pub(crate) fn generate(plan: &Plan, from: NaiveDate, skip_mock_weeks: &HashSet<u
                     }
                 } else {
                     match phase {
-                        Phase::Diagnostic | Phase::Foundation => {
+                        Phase::Diagnostic | Phase::Starter | Phase::Foundation => {
                             if study_n.is_multiple_of(2) {
                                 "grammar"
+                            } else if cap < 60 {
+                                // One follow-up slot on short days: alternate grammar and mistakes.
+                                "error_review"
                             } else {
                                 match skill {
                                     "reading" => "extensive",
@@ -1015,11 +1037,14 @@ pub(crate) fn goals_for<'a>(
     };
     let band = (exam == Exam::Ielts).then(|| {
         let minus = match phase {
-            Phase::Diagnostic | Phase::Foundation => 1.5,
+            Phase::Diagnostic | Phase::Starter | Phase::Foundation => 1.5,
             Phase::Skills => 1.0,
             _ => 0.5,
         };
-        (((target - minus) * 2.0).floor() / 2.0).max(4.0)
+        // Targets below 4.0 exist since LEVELS_PLAN.md L0A; a weekly band never exceeds them.
+        (((target - minus) * 2.0).floor() / 2.0)
+            .max(4.0)
+            .min(target)
     });
     let both = "Nghe + Đọc";
     let mut goals: Vec<Value> = counts
@@ -1408,14 +1433,14 @@ pub(crate) struct Quota {
 }
 
 /// Card minutes on an average study day: the word block, plus the vocabulary share of the
-/// main sessions where words are a main skill. Days under 30 minutes have cards every third day.
+/// main sessions where words are a main skill. Days under 30 minutes have a 5-minute word block.
 fn card_minutes(exam: Exam, target: f64, days: &[u32; 7]) -> u32 {
     let study: Vec<u32> = days.iter().copied().filter(|d| *d > 0).collect();
     // Days may run to 720 minutes, but card time (and so the new-word cap) stays at the
     // 240-minute pacing: the extra time goes to practice, review and mocks.
     let avg = (f64::from(study.iter().sum::<u32>()) / study.len().max(1) as f64).min(240.0);
     if avg < 30.0 {
-        return round5(avg / 3.0).max(5);
+        return 5;
     }
     let mix = method::day_mix(exam, exam_level(exam, target));
     let vocab = round5(avg * mix.vocab).clamp(mix.vocab_min, mix.vocab_max);
@@ -1831,7 +1856,11 @@ pub(crate) fn create_roadmap(
     c.execute_cached("INSERT INTO roadmaps(user_id,exam,start_date,exam_date,target,availability_json,weights_json,version) VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
         params![u,p.exam.as_str(),today.to_string(),exam_date.to_string(),p.target,serde_json::to_string(&avail)?,serde_json::to_string(&weights)?,old.map_or(1,|v| v+1)])?;
     let id = c.last_insert_rowid();
-    let phases = phase_plan(weeks as u32, diagnostic_settled(c, lib, u, p)?);
+    let phases = phase_plan(
+        weeks as u32,
+        diagnostic_settled(c, lib, u, p)?,
+        crate::levels::is_starter(p.exam, p.target),
+    );
     for (w, phase) in phases.iter().enumerate() {
         let start = today + Duration::days(7 * w as i64);
         let end = (start + Duration::days(6)).min(exam_date - Duration::days(1));
@@ -1866,7 +1895,8 @@ fn evidence_class(activity: &str) -> &'static str {
     }
 }
 
-/// How many sessions of this class a day's real activity can complete.
+/// A day's real activity of this class: questions answered for practice, reviews for cards and
+/// mistakes (both measured against the dose in `auto_complete`), otherwise sessions it completes.
 fn evidence(
     c: &Connection,
     u: i64,
@@ -1883,7 +1913,7 @@ fn evidence(
     Ok(match class {
         "practice" => count(
             c,
-            "SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND kind='practice' AND skill=?2 AND exam IN (?3,?7) AND started_at>=?4 AND finished_at>=?5 AND finished_at<?6",
+            "SELECT COALESCE(SUM(total),0) FROM attempts WHERE user_id=?1 AND kind='practice' AND skill=?2 AND exam IN (?3,?7) AND started_at>=?4 AND finished_at>=?5 AND finished_at<?6",
             params![u, skill, e, before, f, t, exam.foundation_code()],
         )?,
         "mock_mini" | "mock_full" | "diagnostic" => count(
@@ -1896,14 +1926,11 @@ fn evidence(
             "SELECT COUNT(*) FROM submissions WHERE user_id=?1 AND skill=?2 AND exam=?3 AND created_at>=?4 AND created_at<?5",
             params![u, skill, e, f, t],
         )?,
-        "flashcards" => at_least(
-            count(
-                c,
-                "SELECT COUNT(*) FROM course_reviews WHERE user_id=?1 AND reviewed_at>=?2 AND reviewed_at<?3 AND lang=?4",
-                params![u, fx, tx, exam.lang()],
-            )?,
-            10,
-        ),
+        "flashcards" => count(
+            c,
+            "SELECT COUNT(*) FROM course_reviews WHERE user_id=?1 AND reviewed_at>=?2 AND reviewed_at<?3 AND lang=?4",
+            params![u, fx, tx, exam.lang()],
+        )?,
         "grammar" => count(
             c,
             "SELECT COUNT(*) FROM grammar_sessions WHERE user_id=?1 AND started_at>=?2 AND started_at<?3 AND lang=?4 AND json_array_length(state_json,'$.seen')>=5",
@@ -1960,15 +1987,48 @@ fn evidence(
             )?,
             5,
         ),
-        _ => at_least(
-            count(
-                c,
-                "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1) AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?4,?5))",
-                params![u, f, t, e, exam.foundation_code()],
-            )?,
-            3,
-        ),
+        _ => count(
+            c,
+            "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND updated_at>=?2 AND updated_at<?3 AND (stage>0 OR resolved=1) AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?4,?5))",
+            params![u, f, t, e, exam.foundation_code()],
+        )?,
     })
+}
+
+/// Sessions, in plan order, whose summed minutes the day's dose covers: `per_minute` units a
+/// minute, or 80% of those minutes spent on the practice page (EFFECTIVENESS_PLAN.md §2.1).
+fn dose_covered(units: i64, per_minute: f64, seconds: i64, minutes: &[u32]) -> i64 {
+    let mut sum = 0i64;
+    minutes
+        .iter()
+        .take_while(|m| {
+            sum += i64::from(**m);
+            units as f64 >= (sum as f64 * per_minute).ceil() || seconds * 10 >= sum * 60 * 8
+        })
+        .count() as i64
+}
+
+/// Nothing left to review today: cards (leeches aside) or mistakes of the roadmap's exam.
+fn review_cleared(c: &Connection, u: i64, exam: Exam, class: &str) -> rusqlite::Result<bool> {
+    let left = if class == "flashcards" {
+        count(
+            c,
+            "SELECT EXISTS(SELECT 1 FROM course_cards WHERE user_id=?1 AND lang=?2 AND due_at<=?3 AND lapses-leech_base<?4)",
+            params![
+                u,
+                exam.lang(),
+                chrono::Utc::now().timestamp(),
+                method::LEECH_LAPSES
+            ],
+        )?
+    } else {
+        count(
+            c,
+            "SELECT EXISTS(SELECT 1 FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?3,?4)))",
+            params![u, crate::db::today(), exam.as_str(), exam.foundation_code()],
+        )?
+    };
+    Ok(left == 0)
 }
 
 fn auto_complete(
@@ -1977,15 +2037,17 @@ fn auto_complete(
     rm: &Roadmap,
     today: NaiveDate,
 ) -> Result<usize, ApiError> {
-    let rows: Vec<(i64, String, String, String, String)> = c
-        .prepare_cached("SELECT id,day,skill,activity,status FROM roadmap_sessions WHERE roadmap_id=?1 AND user_id=?2 AND status IN ('planned','moved','done') AND day>=?3 AND day<=?4 ORDER BY day,id")?
+    let rows: Vec<(i64, String, String, String, String, u32)> = c
+        .prepare_cached("SELECT id,day,skill,activity,status,minutes FROM roadmap_sessions WHERE roadmap_id=?1 AND user_id=?2 AND status IN ('planned','moved','done') AND day>=?3 AND day<=?4 ORDER BY day,id")?
         .query_map(params![rm.id, u, rm.start.to_string(), today.to_string()], |r| {
-            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?))
         })?
         .collect::<Result<_, _>>()?;
-    // Sessions of one class share the day's evidence, so one attempt completes one session.
-    let mut groups: BTreeMap<(String, &'static str, String), (i64, Vec<i64>)> = BTreeMap::new();
-    for (id, d, skill, activity, status) in rows {
+    // Sessions of one class share the day's evidence. Practice, cards and mistakes need a dose
+    // that fills the planned minutes; one attempt is a few minutes, not a 35-minute block.
+    type Group = (i64, Vec<i64>, Vec<u32>);
+    let mut groups: BTreeMap<(String, &'static str, String), Group> = BTreeMap::new();
+    for (id, d, skill, activity, status, minutes) in rows {
         let class = evidence_class(&activity);
         let skill = if matches!(class, "practice" | "production" | "mock_mini") {
             skill
@@ -1993,6 +2055,7 @@ fn auto_complete(
             String::new()
         };
         let g = groups.entry((d, class, skill)).or_default();
+        g.2.push(minutes);
         if status == "done" {
             g.0 += 1;
         } else {
@@ -2000,7 +2063,8 @@ fn auto_complete(
         }
     }
     let mut done = 0;
-    for ((d, class, skill), (already, pending)) in groups {
+    let mut pace: Option<f64> = None;
+    for ((d, class, skill), (already, pending, minutes)) in groups {
         if pending.is_empty() {
             continue;
         }
@@ -2009,7 +2073,45 @@ fn auto_complete(
         } else {
             skill.as_str()
         };
-        let available = evidence(c, u, rm.exam, day(&d)?, class, skill)? - already;
+        let on = day(&d)?;
+        let units = evidence(c, u, rm.exam, on, class, skill)?;
+        let covered = match class {
+            "practice" => {
+                let seconds = count(
+                    c,
+                    "SELECT COALESCE(SUM(seconds),0) FROM study_time_page WHERE user_id=?1 AND day=?2 AND lang=?3 AND page='practice'",
+                    params![u, d, rm.exam.lang()],
+                )?;
+                // The learner's pace only matters when the slowest and fastest paces disagree.
+                let (fast, slow) = (
+                    dose_covered(units, 3.0, seconds, &minutes),
+                    dose_covered(units, 0.5, seconds, &minutes),
+                );
+                if fast == slow {
+                    fast
+                } else {
+                    let per_minute = match pace {
+                        Some(p) => p,
+                        None => *pace.insert(crate::metrics::pace_per_minute(c, u)?),
+                    };
+                    dose_covered(units, per_minute, seconds, &minutes)
+                }
+            }
+            "flashcards" | "error_review" => {
+                if units > 0 && on == today && review_cleared(c, u, rm.exam, class)? {
+                    minutes.len() as i64
+                } else {
+                    let per_minute = if class == "flashcards" {
+                        f64::from(method::CARDS_PER_MINUTE)
+                    } else {
+                        2.0
+                    };
+                    dose_covered(units, per_minute, 0, &minutes)
+                }
+            }
+            _ => units,
+        };
+        let available = covered - already;
         for id in pending.into_iter().take(available.max(0) as usize) {
             done += c.execute_cached("UPDATE roadmap_sessions SET status='done',done_source='auto',done_at=datetime('now') WHERE id=?1 AND user_id=?2", params![id, u])?;
         }
@@ -2663,7 +2765,7 @@ fn defaults(
     let m = p.daily_minutes.clamp(10, 720);
     Ok(
         json!({"exam_date":exam_date.map(|d| d.to_string()),"weeks":weeks,"availability":{"days":WEEKDAYS.iter().map(|d| (d.to_string(), json!(m))).collect::<serde_json::Map<_,_>>(),"start_time":"19:00","rest_dates":[],"include_speaking_writing":false,"handwriting":handwriting_level(p.exam, p.target).then_some(true)},
-        "phases":phase_plan(weeks as u32, diagnostic_settled(c, lib, u, p)?).iter().map(|p| p.key()).collect::<Vec<_>>()}),
+        "phases":phase_plan(weeks as u32, diagnostic_settled(c, lib, u, p)?, crate::levels::is_starter(p.exam, p.target)).iter().map(|p| p.key()).collect::<Vec<_>>()}),
     )
 }
 
@@ -3343,10 +3445,16 @@ mod tests {
     #[test]
     fn phases_scale_with_total_weeks() {
         use Phase::*;
-        assert_eq!(phase_plan(1, false), vec![Timed]);
-        assert_eq!(phase_plan(4, false), vec![Diagnostic, Skills, Timed, Taper]);
-        assert_eq!(phase_plan(4, true), vec![Skills, Skills, Timed, Taper]);
-        let p12 = phase_plan(12, false);
+        assert_eq!(phase_plan(1, false, false), vec![Timed]);
+        assert_eq!(
+            phase_plan(4, false, false),
+            vec![Diagnostic, Skills, Timed, Taper]
+        );
+        assert_eq!(
+            phase_plan(4, true, false),
+            vec![Skills, Skills, Timed, Taper]
+        );
+        let p12 = phase_plan(12, false, false);
         assert_eq!(p12.len(), 12);
         assert_eq!(p12[0], Diagnostic);
         let n = |p: &[Phase], x: Phase| p.iter().filter(|y| **y == x).count();
@@ -3354,23 +3462,35 @@ mod tests {
             (n(&p12, Foundation), n(&p12, Skills), n(&p12, Timed)),
             (3, 4, 3)
         );
-        let p26 = phase_plan(26, false);
+        let p26 = phase_plan(26, false, false);
         assert_eq!(p26.len(), 26);
         assert_eq!(
             (n(&p26, Foundation), n(&p26, Skills), n(&p26, Timed)),
             (7, 10, 7)
         );
         assert_eq!(*p26.last().unwrap(), Taper);
-        for w in 1..=52 {
-            let p = phase_plan(w, false);
-            assert_eq!(p.len(), w as usize, "{w}");
-            // Phases never go backwards.
-            assert!(
-                p.windows(2).all(|x| PHASES.iter().position(|y| *y == x[0])
-                    <= PHASES.iter().position(|y| *y == x[1])),
-                "{w}"
-            );
+        for starter in [false, true] {
+            for w in 1..=52 {
+                let p = phase_plan(w, false, starter);
+                assert_eq!(p.len(), w as usize, "{w}");
+                assert!(p.contains(&Timed), "{w}");
+                // Phases never go backwards.
+                assert!(
+                    p.windows(2).all(|x| PHASES.iter().position(|y| *y == x[0])
+                        <= PHASES.iter().position(|y| *y == x[1])),
+                    "{w}"
+                );
+            }
         }
+        // Low targets open with Khởi động; short plans keep it to 2–3 weeks.
+        let s12 = phase_plan(12, false, true);
+        assert_eq!(&s12[..3], &[Diagnostic, Starter, Starter]);
+        assert_eq!(n(&s12, Starter), 2);
+        assert_eq!(
+            phase_plan(6, true, true),
+            vec![Starter, Starter, Skills, Timed, Timed, Taper]
+        );
+        assert!(!phase_plan(26, false, false).contains(&Starter));
     }
 
     fn plan(exam: Exam, weeks: u32, weights: &[(&str, f64)]) -> Plan {
@@ -3382,7 +3502,7 @@ mod tests {
             exam_date: start + Duration::days(7 * i64::from(weeks)),
             days: [60, 60, 60, 60, 60, 100, 0],
             rest: HashSet::new(),
-            phases: phase_plan(weeks, true),
+            phases: phase_plan(weeks, true, false),
             weights: weights.iter().map(|(k, v)| (k.to_string(), *v)).collect(),
             diagnostic_done: true,
             sections: HashMap::new(),
@@ -3648,6 +3768,21 @@ mod tests {
         assert_eq!(main["activity"], "adaptive");
         assert_eq!(main["status"], "planned");
         c.execute_cached("INSERT INTO attempts(user_id,kind,exam,skill,section,started_at,finished_at,total,correct) VALUES(?1,'practice','toeic','listening','part2',datetime('now'),datetime('now'),5,4)", [a]).unwrap();
+        let main_status = |cal: &Value| {
+            cal["days"][0]["sessions"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|s| s["id"] == main["id"])
+                .unwrap()["status"]
+                .clone()
+        };
+        // Five questions are not the dose of a planned block (EFFECTIVENESS_PLAN.md §2.1).
+        let cal = calendar_json(&c, &lib, a, &p, None, None, today).unwrap();
+        assert_eq!(main_status(&cal), "planned");
+        // 80% of the planned minutes on the practice page complete it.
+        let seconds = main["minutes"].as_i64().unwrap() * 48;
+        c.execute_cached("INSERT INTO study_time_page(user_id,day,lang,page,seconds) VALUES(?1,?2,'en','practice',?3)", params![a, today.to_string(), seconds]).unwrap();
         let cal = calendar_json(&c, &lib, a, &p, None, None, today).unwrap();
         let s = cal["days"][0]["sessions"]
             .as_array()
@@ -3994,7 +4129,10 @@ mod tests {
                 .filter(|g| g.skill == "writing" && g.priority == 2)
                 .all(|g| {
                     g.activity == "writing_task"
-                        && matches!(g.payload["section"].as_str(), Some("w_arrange" | "w_short"))
+                        && matches!(
+                            g.payload["section"].as_str(),
+                            Some("w_sentence" | "w_short")
+                        )
                 })
         );
         let speaking: Vec<&Gen> = gens
@@ -4137,6 +4275,70 @@ mod tests {
             })
             .count();
         assert_eq!(mocks, expected);
+    }
+
+    #[test]
+    fn dose_needs_questions_at_pace_or_most_of_the_minutes() {
+        assert_eq!(dose_covered(5, 1.0, 0, &[35]), 0);
+        assert_eq!(dose_covered(35, 1.0, 0, &[35]), 1);
+        assert_eq!(dose_covered(18, 0.5, 0, &[35]), 1);
+        assert_eq!(dose_covered(0, 1.0, 35 * 48, &[35]), 1);
+        assert_eq!(dose_covered(0, 1.0, 35 * 48 - 1, &[35]), 0);
+        // Two sessions of a class need the dose of both, in plan order.
+        assert_eq!(dose_covered(40, 1.0, 0, &[35, 20]), 1);
+        assert_eq!(dose_covered(55, 1.0, 0, &[35, 20]), 2);
+    }
+
+    #[test]
+    fn short_and_45_minute_days_keep_new_words_and_a_follow_up() {
+        for exam in [Exam::Toeic, Exam::Ielts] {
+            for minutes in [25u32, 45, 60] {
+                let mut p = plan(exam, 8, &[("listening", 1.0), ("reading", 1.0)]);
+                p.days = [minutes; 7];
+                p.new_per_day = 5;
+                let gens = generate(&p, p.start, &HashSet::new());
+                for (w, phase) in p.phases.iter().enumerate() {
+                    if !matches!(phase, Phase::Foundation | Phase::Skills) {
+                        continue;
+                    }
+                    let days = |f: &dyn Fn(&Gen) -> bool| {
+                        gens.iter()
+                            .filter(|g| g.week == w && f(g))
+                            .map(|g| g.day)
+                            .collect::<HashSet<_>>()
+                            .len()
+                    };
+                    let words = days(&|g| g.activity == "new_words");
+                    assert!(
+                        words >= 2,
+                        "{exam:?} {minutes}m week {w}: {words} word days"
+                    );
+                    if minutes >= 45 {
+                        let follow = days(&|g| {
+                            g.priority == 1
+                                && g.minutes >= 10
+                                && matches!(
+                                    g.activity,
+                                    "error_review" | "grammar" | "youtube" | "extensive"
+                                )
+                        });
+                        assert!(follow >= 3, "{exam:?} {minutes}m week {w}: {follow}");
+                    }
+                    if minutes == 45 {
+                        assert!(
+                            days(&|g| g.activity == "error_review") >= 1,
+                            "{exam:?} week {w}"
+                        );
+                    }
+                }
+                // The word session opens the courses the quota counts (TOEIC 800: NEW TOEIC).
+                let new = gens.iter().find(|g| g.activity == "new_words").unwrap();
+                assert_eq!(
+                    new.payload["action"]["params"]["course_ids"],
+                    json!(method::recommended_courses(exam, p.target))
+                );
+            }
+        }
     }
 
     #[test]

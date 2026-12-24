@@ -108,7 +108,7 @@ pub(crate) fn today() -> NaiveDate {
 
 /// HSK target level 1..9; 7, 8 and 9 share one paper and one word band.
 pub(crate) fn hsk_level(target: f64) -> u8 {
-    target.round().clamp(1.0, 9.0) as u8
+    crate::levels::level(Exam::Hsk, target)
 }
 
 /// Words added per band in the 2025 syllabus (cumulative 300/500/1000/2000/3600/5400/11000,

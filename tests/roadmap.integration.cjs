@@ -130,3 +130,37 @@ test('English roadmaps list recommended courses with titles in vocab_quota.cours
   assert.deepEqual(q.courses,['mochi-course-6','mochi-course-12','mochi-course-13']);
   assert.deepEqual(q.courses_detail,q.courses.map(id=>({id,title:title(id)})));
 });
+
+test('a low TOEIC target opens the roadmap with Khởi động weeks',async()=>{
+  const low=client(server.base);
+  await low.request('/auth/register','POST',{username:'roadmap_low',password:'test-password-123',display_name:'low'},201);
+  await low.request('/profile','PUT',{exam:'toeic',target:245,daily_minutes:45},400);
+  await low.request('/profile','PUT',{exam:'toeic',target:300,daily_minutes:45});
+  const r=await low.request('/roadmap','POST',{weeks:8,availability:everyDay});
+  assert.deepEqual(r.phases.map(p=>p.key),['diagnostic','starter','foundation','skills','timed','taper']);
+  assert.equal(r.phases.find(p=>p.key==='starter').name_vi,'Khởi động');
+  assert.equal(r.phases.reduce((n,p)=>n+p.weeks,0),8);
+});
+
+test('practice blocks complete at their dose, 45-minute days review mistakes, words open the quota courses',async()=>{
+  const c=client(server.base);
+  await c.request('/auth/register','POST',{username:'roadmap_dose',password:'test-password-123',display_name:'dose'},201);
+  await c.request('/profile','PUT',{exam:'toeic',target:750,daily_minutes:45});
+  const id=(await c.request('/me')).id;
+  server.db.prepare('UPDATE exam_profiles SET diagnostic_done=1 WHERE user_id=?').run(id);
+  const r=await c.request('/roadmap','POST',{weeks:8,availability:Object.fromEntries(Object.keys(everyDay).map(d=>[d,45]))});
+  const main=r.today.find(s=>s.priority===2&&['adaptive','drill','mixed'].includes(s.activity));
+  assert.ok(main,'a practice block today');
+  const attempt=total=>server.db.prepare("INSERT INTO attempts(user_id,kind,exam,skill,section,started_at,finished_at,total,correct) VALUES(?,'practice','toeic',?,'part5',datetime('now'),datetime('now'),?,1)").run(id,main.skill,total);
+  const status=async()=>(await c.request('/roadmap')).today.find(s=>s.id===main.id);
+  attempt(3);
+  assert.equal((await status()).status,'planned','one short attempt is not the block');
+  attempt(main.minutes);
+  const done=await status();
+  assert.equal(done.status,'done');assert.equal(done.done_source,'auto');
+  const days=(await c.request(`/roadmap/calendar?from=${day(0)}&to=${day(20)}`)).days;
+  const sessions=days.flatMap(d=>d.sessions);
+  assert.ok(days.filter(d=>d.sessions.some(s=>s.activity==='error_review')).length>=3,'error review on 45-minute days');
+  const words=sessions.find(s=>s.activity==='new_words');
+  assert.deepEqual(words.action.params.course_ids,['mochi-course-10']);
+});

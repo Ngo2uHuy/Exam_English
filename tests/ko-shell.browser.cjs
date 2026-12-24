@@ -3,6 +3,7 @@
 const {test,before,after} = require('node:test');
 const {tabRoutes,menuLabels} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
+const LEVELS = require('./fixtures/levels.json');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -32,6 +33,7 @@ async function open(state,{width = 1280,height = 900} = {}) {
     const api = url.pathname.slice(4), method = request.method(), body = request.postData() ? JSON.parse(request.postData()) : null;
     state.calls.push({method,api,search:url.search,body});
     if (api === '/me') return json({id:9,username:'ko_learner',display_name:'Ko Learner'});
+    if (api === '/levels') return json(LEVELS);
     if (api === '/profile' && method === 'GET') return json(state.profiles[state.active] ? state.row(state.active) : null);
     if (api === '/profile' && method === 'PUT') {
       if (body.exam === 'topik' && !(Number.isInteger(body.target) && body.target >= 1 && body.target <= 6)) return json({error:'Mục tiêu TOPIK là cấp 1–6'},400);

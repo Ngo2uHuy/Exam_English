@@ -158,6 +158,8 @@ audio{max-width:100%;width:100%}
 .lesson{white-space:pre-wrap;line-height:1.85}
 .word{font-size:var(--fs-xl);font-weight:750}
 .vocab-note{font-size:var(--fs-sm)}
+.word-src{font-size:var(--fs-xs)}
+.target-hints{gap:var(--s2)}
 .audio{background:var(--primary-soft);padding:var(--s4);border-radius:var(--r-md);margin:var(--s4) 0}
 .profile-form{max-width:640px}
 .flashcard{max-width:680px;margin:var(--s5) auto;text-align:center;padding:var(--s7) var(--s5);box-shadow:var(--shadow-2)}

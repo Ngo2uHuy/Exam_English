@@ -37,6 +37,13 @@ pub struct Topic {
     /// TOPIK 급 1..6 for `lang:"ko"` topics.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub topik: Option<u8>,
+    /// Field → source code (LEVELS_PLAN.md §4.6); `ai` entries stay `draft` until reviewed.
+    #[serde(default, skip_serializing_if = "crate::content::SrcMap::is_empty")]
+    pub src: crate::content::SrcMap,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reviewed_by: Option<String>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -55,6 +62,13 @@ pub struct Exercise {
     pub tip_vi: String,
     #[serde(default)]
     pub contrast_vi: String,
+    /// Field → source code (LEVELS_PLAN.md §4.6); `ai` entries stay `draft` until reviewed.
+    #[serde(default, skip_serializing_if = "crate::content::SrcMap::is_empty")]
+    pub src: crate::content::SrcMap,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reviewed_by: Option<String>,
 }
 /// Answer comparison key per language: Japanese ignores spaces, 。 and kana script/width
 /// (§3.3); Chinese ignores spaces, punctuation and traditional/simplified; every other

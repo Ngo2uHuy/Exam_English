@@ -24,6 +24,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/018_perf_indexes.sql"),
     include_str!("../migrations/019_ko_drill.sql"),
     include_str!("../migrations/020_read_paths.sql"),
+    include_str!("../migrations/021_learning_metrics.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.
@@ -589,6 +590,48 @@ mod tests {
         assert!(plan("SELECT items_json,tasks_json FROM attempts WHERE user_id=1 AND kind IN ('mock_mini','mock_full','diagnostic') AND score_json IS NULL AND deadline>unixepoch('now')").contains("idx_attempts_open_mock"));
         assert!(plan("SELECT id FROM attempts WHERE user_id=1 AND exam='toeic' AND kind IN ('diagnostic','mock_mini','mock_full') AND finished_at IS NOT NULL ORDER BY finished_at DESC,id DESC LIMIT 30").contains("idx_attempts_mock_done"));
         assert!(plan(&format!("SELECT skill,created_at,COUNT(*),TOTAL({0}),COUNT({0}) FROM submissions WHERE user_id=1 AND exam='toeic' AND skill IN ('writing','speaking') AND created_at>='a' AND created_at<'b' GROUP BY skill,created_at", crate::reports::BAND_SQL)).contains("COVERING INDEX idx_submissions_exam_skill"));
+    }
+
+    #[test]
+    fn upgrade_from_20_adds_metric_tables_and_keeps_answers() {
+        let conn = Connection::open_in_memory().unwrap();
+        for sql in &MIGRATIONS[..20] {
+            conn.execute_batch(sql).unwrap();
+        }
+        conn.execute_batch(
+            r#"PRAGMA user_version=20;
+             INSERT INTO users(id,username,display_name,password_hash) VALUES(1,'a','A','x');
+             INSERT INTO attempts(id,user_id,kind,exam,skill) VALUES(1,1,'practice','toeic','reading');
+             INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(1,1,'i1','q1','toeic','part5','grammar',1,'A',1);"#,
+        )
+        .unwrap();
+        let db = Db::init(conn).unwrap();
+        let c = db.conn();
+        let kept: (i64, Option<i64>, i64) = c
+            .query_row(
+                "SELECT COUNT(*),MAX(confidence),(SELECT COUNT(*) FROM answer_groups) FROM answers",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .unwrap();
+        assert_eq!(kept, (1, None, 1));
+        assert!(c.execute("UPDATE answers SET confidence=2", []).is_err());
+        c.execute_batch(
+            "INSERT INTO study_time_page VALUES(1,'2026-12-01','en','practice',30);
+             INSERT INTO ux_events(user_id,kind,ms,taps) VALUES(1,'ttfq',900,1);
+             INSERT INTO ability_snapshots VALUES(1,'toeic','reading','2026-12-01',0.5,0.3,20);
+             INSERT INTO user_flags(user_id,flag,value) VALUES(1,'predictor_v2',1);
+             DELETE FROM users WHERE id=1;",
+        )
+        .unwrap();
+        let left: i64 = c
+            .query_row(
+                "SELECT (SELECT COUNT(*) FROM study_time_page)+(SELECT COUNT(*) FROM ux_events)+(SELECT COUNT(*) FROM ability_snapshots)+(SELECT COUNT(*) FROM user_flags)",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(left, 0);
     }
 
     #[test]

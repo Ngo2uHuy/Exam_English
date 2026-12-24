@@ -30,6 +30,17 @@ pub fn routes() -> Router<AppState> {
 #[derive(Deserialize)]
 struct Beat {
     seconds: u64,
+    // Older clients send no page; their seconds still count, under "other".
+    #[serde(default)]
+    page: String,
+}
+
+/// Page names are client input stored as keys: keep them short and plain.
+pub(crate) fn page_key(page: &str) -> &str {
+    let ok = !page.is_empty()
+        && page.len() <= 24
+        && page.bytes().all(|b| b.is_ascii_lowercase() || b == b'_');
+    if ok { page } else { "other" }
 }
 
 /// Claimed seconds are capped by the per-beat limit and by real time since the last beat.
@@ -72,6 +83,10 @@ async fn heartbeat(
             "INSERT INTO study_time_lang(user_id,day,lang,seconds) VALUES(?1,?2,?3,?4) ON CONFLICT(user_id,day,lang) DO UPDATE SET seconds=seconds+?4",
             params![u, day, lang, add as i64],
         )?;
+        c.execute_cached(
+            "INSERT INTO study_time_page(user_id,day,lang,page,seconds) VALUES(?1,?2,?3,?4,?5) ON CONFLICT(user_id,day,lang,page) DO UPDATE SET seconds=seconds+?5",
+            params![u, day, lang, page_key(&b.page), add as i64],
+        )?;
     }
     Ok(Json(
         json!({"accepted":add,"seconds":today_seconds(&c, u, &day)?}),
@@ -107,6 +122,16 @@ mod tests {
         assert_eq!(accepted(0, Some(Duration::from_secs(40))), 0);
         assert_eq!(accepted(60, None), 35);
         assert_eq!(accepted(10, None), 10);
+    }
+
+    #[test]
+    fn page_keys_are_plain_or_other() {
+        assert_eq!(page_key("practice"), "practice");
+        assert_eq!(page_key("study_time"), "study_time");
+        assert_eq!(page_key(""), "other");
+        assert_eq!(page_key("Practice"), "other");
+        assert_eq!(page_key("a'; DROP"), "other");
+        assert_eq!(page_key(&"x".repeat(25)), "other");
     }
 
     #[test]

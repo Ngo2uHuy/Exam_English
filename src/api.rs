@@ -252,6 +252,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/progress", get(progress))
         .route("/api/lessons", get(lessons))
         .route("/api/vocab", get(vocab))
+        .merge(crate::levels::routes())
         .merge(crate::courses::routes())
         .merge(crate::srs::routes())
         .merge(crate::topics::routes())
@@ -266,6 +267,7 @@ pub fn router(state: AppState) -> Router {
         .merge(crate::reports::routes())
         .merge(crate::roadmap::routes())
         .merge(crate::timer::routes())
+        .merge(crate::metrics::routes())
         .merge(crate::zh::routes())
         .merge(crate::ja::routes())
         .merge(crate::ko::routes())
@@ -616,27 +618,9 @@ async fn profile_put(
     CurrentUser(id): CurrentUser,
     Json(input): Json<Profile>,
 ) -> Result<Json<Value>, ApiError> {
-    let valid_target = input.target.is_finite()
-        && match input.exam {
-            Exam::Toeic => (450.0..=990.0).contains(&input.target) && input.target % 5.0 == 0.0,
-            Exam::Ielts => {
-                (5.0..=8.5).contains(&input.target)
-                    && input.target * 2.0 == (input.target * 2.0).round()
-            }
-            Exam::Hsk => (1.0..=9.0).contains(&input.target) && input.target.fract() == 0.0,
-            Exam::Jlpt => (1.0..=5.0).contains(&input.target) && input.target.fract() == 0.0,
-            Exam::Topik => (1.0..=6.0).contains(&input.target) && input.target.fract() == 0.0,
-        };
-    if input.exam == Exam::Jlpt && !valid_target {
-        return Err(ApiError::bad_request("Mục tiêu JLPT là N1–N5"));
-    }
-    if input.exam == Exam::Topik && !valid_target {
-        return Err(ApiError::bad_request("Mục tiêu TOPIK là cấp 1–6"));
-    }
-    if !valid_target || !(15..=720).contains(&input.daily_minutes) {
-        return Err(ApiError::bad_request(
-            "Mục tiêu: TOEIC 450–990 (bước 5), IELTS 5.0–8.5 (bước 0.5), HSK cấp 1–9, JLPT N1–N5, TOPIK cấp 1–6; thời gian 15–720 phút/ngày",
-        ));
+    crate::levels::validate_target(input.exam, input.target).map_err(ApiError::bad_request)?;
+    if !(15..=720).contains(&input.daily_minutes) {
+        return Err(ApiError::bad_request("Thời gian học 15–720 phút/ngày"));
     }
     if let Some(date) = &input.exam_date {
         let date = chrono::NaiveDate::parse_from_str(date, "%Y-%m-%d")
@@ -686,7 +670,7 @@ struct CatalogQuery {
 
 /// HSK 7–9 share one paper, so levels compare by band.
 fn hsk_band(level: u8) -> u8 {
-    level.min(7)
+    crate::levels::paper(Exam::Hsk, level)
 }
 
 fn item_in_level(item: &content::Item, level: Option<u8>) -> bool {
@@ -695,7 +679,9 @@ fn item_in_level(item: &content::Item, level: Option<u8>) -> bool {
 
 /// `jlpt_level` filter: 1..5 and only for JLPT, like `hsk_level` for HSK.
 fn check_jlpt_level(exam: Exam, level: Option<u8>) -> Result<(), ApiError> {
-    if level.is_some_and(|n| exam != Exam::Jlpt || !(1..=5).contains(&n)) {
+    if level.is_some_and(|n| {
+        exam != Exam::Jlpt || crate::levels::validate_target(exam, f64::from(n)).is_err()
+    }) {
         return Err(ApiError::bad_request("jlpt_level 1–5, chỉ dùng cho JLPT"));
     }
     Ok(())
@@ -955,6 +941,9 @@ async fn practice_get(
 struct PracticeAnswers {
     answers: HashMap<String, String>,
     evidence: Option<HashMap<String, String>>,
+    // Client time on the item; the server clock since the attempt started bounds it.
+    elapsed_ms: Option<u64>,
+    confidence: Option<HashMap<String, bool>>,
 }
 
 async fn practice_submit(
@@ -1023,6 +1012,7 @@ async fn practice_submit(
     {
         return Err(ApiError::bad_request("Bằng chứng không hợp lệ"));
     }
+    let time_ms = crate::metrics::answer_ms(input.elapsed_ms, seconds, item.questions.len());
     for question in &item.questions {
         let response = input
             .answers
@@ -1031,8 +1021,9 @@ async fn practice_submit(
             .unwrap_or("");
         let ok = question.is_correct(response);
         correct += usize::from(ok);
-        tx.execute_cached("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
-            params![id,user_id,item.id,question.id,if item.foundation {item.exam.foundation_code()} else {item.exam.as_str()},item.section,question.skill_tag,item.level,response,ok])?;
+        let sure = input.confidence.as_ref().and_then(|c| c.get(&question.id));
+        tx.execute_cached("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct,time_ms,confidence) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)",
+            params![id,user_id,item.id,question.id,if item.foundation {item.exam.foundation_code()} else {item.exam.as_str()},item.section,question.skill_tag,item.level,response,ok,time_ms,sure])?;
         if !ok {
             tx.execute_cached("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,?5)
                 ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,stage=0,resolved=0,wrong_count=wrong_count+1,due_at=excluded.due_at,updated_at=datetime('now')",
@@ -1802,5 +1793,41 @@ mod tests {
             call(Method::GET, "/api/plan", None).await.0,
             StatusCode::BAD_REQUEST
         );
+        // TOEIC 250–990 step 5, IELTS 3.0–9.0 step 0.5 (LEVELS_PLAN.md L0A).
+        for (exam, target, ok) in [
+            ("toeic", 245.0, false),
+            ("toeic", 250.0, true),
+            ("toeic", 252.0, false),
+            ("toeic", 990.0, true),
+            ("toeic", 995.0, false),
+            ("ielts", 2.5, false),
+            ("ielts", 3.0, true),
+            ("ielts", 6.25, false),
+            ("ielts", 9.0, true),
+            ("ielts", 9.5, false),
+        ] {
+            let (status, body) = call(
+                Method::PUT,
+                "/api/profile",
+                Some(json!({"exam":exam,"target":target,"daily_minutes":30})),
+            )
+            .await;
+            assert_eq!(status == StatusCode::OK, ok, "{exam} {target}");
+            if !ok {
+                assert!(body["error"].as_str().unwrap().contains("bước"), "{body}");
+            }
+        }
+        let (status, levels) = call(Method::GET, "/api/levels", None).await;
+        assert_eq!(status, StatusCode::OK);
+        let exams = levels["exams"].as_array().unwrap();
+        assert_eq!(exams.len(), 5);
+        assert_eq!(
+            (&exams[0]["min"], &exams[0]["starter_below"]),
+            (&json!(250.0), &json!(400.0))
+        );
+        assert_eq!(exams[1]["cefr"][0]["label"], "B1");
+        assert_eq!(exams[2]["levels"][8]["paper"], 7);
+        assert_eq!(exams[3]["levels"][0]["label"], "N5");
+        assert_eq!(exams[4]["levels"][2]["note"], "TOPIK II");
     }
 }

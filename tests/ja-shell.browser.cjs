@@ -3,6 +3,7 @@
 const {test,before,after} = require('node:test');
 const {openPage,tabRoutes,menuLabels} = require('./nav-helper.cjs');
 const assert = require('node:assert/strict');
+const LEVELS = require('./fixtures/levels.json');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -32,6 +33,7 @@ async function open(state,{width = 1280,height = 900} = {}) {
     const api = url.pathname.slice(4), method = request.method(), body = request.postData() ? JSON.parse(request.postData()) : null;
     state.calls.push({method,api,search:url.search,body});
     if (api === '/me') return json({id:7,username:'ja_learner',display_name:'Ja Learner'});
+    if (api === '/levels') return json(LEVELS);
     if (api === '/profile' && method === 'GET') return json(state.profiles[state.active] ? state.row(state.active) : null);
     if (api === '/profile' && method === 'PUT') {
       if (body.exam === 'jlpt' && !(Number.isInteger(body.target) && body.target >= 1 && body.target <= 5)) return json({error:'Mục tiêu JLPT là N1–N5'},400);

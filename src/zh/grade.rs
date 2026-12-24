@@ -32,7 +32,7 @@ fn sentences(text: &str) -> usize {
 }
 
 /// Word level lookup (HSK 1–7) plus segmenter, built from the course words of the library.
-struct Profile {
+pub(crate) struct Profile {
     levels: HashMap<String, u8>,
     lex: Lexicon,
 }
@@ -80,7 +80,7 @@ fn err(category: &str, original: &str, explanation: &str) -> Value {
 
 pub fn grade_zh(task: &Task, text: &str, duration: u32, lib: &Library) -> Value {
     let level = task.hsk_level.unwrap_or(1);
-    let profile = Profile::new(lib);
+    let profile = lib.zh_grade.get_or_init(|| Profile::new(lib));
     let count = length(text);
     let sent = sentences(text);
     let norm = normalize_zh(text);

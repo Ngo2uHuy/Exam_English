@@ -231,7 +231,8 @@ async fn exam_errors_list_jlpt() {
     )
     .await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
-    assert!(body["error"].as_str().unwrap().contains("JLPT"), "{body}");
+    // Target messages are per exam now (levels.rs); this one is about the minutes.
+    assert!(body["error"].as_str().unwrap().contains("15–720"), "{body}");
 }
 
 #[tokio::test]

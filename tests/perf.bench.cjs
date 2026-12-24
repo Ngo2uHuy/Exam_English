@@ -238,6 +238,46 @@ async function browserBench(server,ctx) {
   return rows;
 }
 
+// PERF_ONLY=synth: a copy of content/ grown to PERF_SYNTH_WORDS (default 45 000) course words with
+// synthetic HSK 7–9 and English words (LEVELS_PLAN.md §4.8), timing start-up, /courses, lookup and grading.
+function synthContent() {
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(),'exam-english-synth-'));
+  fs.cpSync(path.join(root,'content'),dir,{recursive:true});
+  const total = Number(process.env.PERF_SYNTH_WORDS || 45000);
+  let have = 0;
+  (function count(d) { for (const e of fs.readdirSync(d,{withFileTypes:true})) { const p = path.join(d,e.name); if (e.isDirectory()) count(p); else if (e.name.endsWith('.json')) have += (JSON.parse(fs.readFileSync(p,'utf8')).course_words || []).length; } })(dir);
+  const extra = Math.max(0,total - have), zhN = Math.min(11000,Math.floor(extra / 2)), enN = extra - zhN;
+  const course = (id,lang) => ({id,slug:id,title:id,goal:'perf',description:'synthetic',order:900,lang});
+  const lessons = (cid,n) => Array.from({length:Math.ceil(n / 25)},(_,i) => ({id:`${cid}-l${i}`,course_id:cid,title:`L${i}`,subtitle:'',emoji:'',image_url:null,order:i}));
+  // Two-character terms from the CJK block: unique, Han only, outside HSK 1–3 lists in practice.
+  const han = i => String.fromCodePoint(0x4e00 + 400 + Math.floor(i / 160)) + String.fromCodePoint(0x6000 + (i % 160));
+  const zh = Array.from({length:zhN},(_,i) => ({id:`zh:${han(i)}:syn${i}`,lesson_id:`perf-zh-l${Math.floor(i / 25)}`,term:han(i),meaning_vi:`nghĩa ${i}`,image_url:null,
+    zh:{pinyin:`syn${i}`,hsk:7,pos:['n'],status:'draft'},src:{meaning_vi:'ai'}}));
+  const en = Array.from({length:enN},(_,i) => ({id:`perf-en-${i}`,lesson_id:`perf-en-l${Math.floor(i / 25)}`,term:`synthword${i}`,meaning_vi:`nghĩa ${i}`,example_en:`The synthword${i} is here.`,example_vi:'Câu ví dụ.',image_url:null}));
+  fs.writeFileSync(path.join(dir,'zh','perf-synthetic.json'),JSON.stringify({courses:[course('perf-zh','zh')],course_lessons:lessons('perf-zh',zhN),course_words:zh}));
+  fs.writeFileSync(path.join(dir,'perf-synthetic-en.json'),JSON.stringify({courses:[course('perf-en','en')],course_lessons:lessons('perf-en',enN),course_words:en}));
+  return {dir,words:have + zhN + enN};
+}
+
+async function synthBench() {
+  const {dir,words} = synthContent();
+  try {
+    const t = performance.now();
+    const server = await startServer({env:{CONTENT_DIR:dir}});
+    const startMs = performance.now() - t;
+    try {
+      const ctx = await setup(server.base,server.db);
+      recording = true;
+      await ctx.zh.call('synth first: zh lookup','/zh/lookup?q='+encodeURIComponent('学习'));
+      await ctx.zh.call('synth first: zh courses','/courses?lang=zh');
+      for (let i = 0; i < Math.max(3,RUNS / 4); i++) await round(ctx);
+      recording = false;
+      console.log(`\n${words} course words: start-up (load + validate + first response) ${startMs.toFixed(0)} ms`);
+      return {words,start_ms:startMs,rounds:table(`Server, ${words} course words`)};
+    } finally { await server.stop(); stats.clear(); }
+  } finally { fs.rmSync(dir,{recursive:true,force:true}); }
+}
+
 async function ttsBench(server) {
   const u = user(server.base);
   await u.call(null,'/auth/register','POST',{username:'perf_tts',password:'test-password-123'});
@@ -256,6 +296,12 @@ async function ttsBench(server) {
 
 (async () => {
   const report = {};
+  if (process.env.PERF_ONLY === 'synth') {
+    report.synth = await synthBench();
+    if (problems.size) console.log('\nUnexpected statuses:\n'+[...problems].slice(0,40).join('\n'));
+    if (process.env.PERF_OUT) fs.writeFileSync(process.env.PERF_OUT,JSON.stringify(report,null,1));
+    return;
+  }
   const server = await startServer({localTts:process.env.LOCAL_TTS === '1'});
   try {
     const ctx = await setup(server.base,server.db);

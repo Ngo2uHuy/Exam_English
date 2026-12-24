@@ -697,6 +697,8 @@ fn write_task(prompt: &str, min_words: usize) -> crate::content::Task {
         prompt_furigana: None,
         topik_level: None,
         max_chars: None,
+        src: Default::default(),
+        reviewed_by: None,
     }
 }
 

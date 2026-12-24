@@ -73,8 +73,6 @@ const zhHiddenPages = new Set([...[...enOnlyPages].filter(id => id !== 'grammar'
 const hiddenPages = () => ({zh:zhHiddenPages,ja:jaHiddenPages,ko:koHiddenPages,en:enHiddenPages})[langOf()];
 const targetText = p => p.exam === 'hsk' || p.exam === 'topik' ? `cấp ${p.target}` : p.exam === 'jlpt' ? `N${p.target}` : p.target;
 const LANG_MARK = {en:'EN',zh:'中',ja:'日',ko:'한'}, EXAM_NAME = {hsk:'HSK',jlpt:'JLPT',topik:'TOPIK'};
-// TOPIK 급 1–2 sit TOPIK I, 3–6 TOPIK II.
-const topikPaper = level => Number(level) <= 2 ? 'TOPIK I' : 'TOPIK II';
 const examLabel = p => `${LANG_MARK[langOf(p)]} · ${EXAM_NAME[p.exam] || p.exam.toUpperCase()} ${p.exam === 'jlpt' ? 'N' : p.exam === 'topik' ? 'cấp ' : ''}${p.target}`;
 // PBT/IBT is stored with the TOPIK roadmap (availability.topik_format); this keeps the choice made in the goal form until then.
 const koFormatKey = () => `ep:ko:format:${user?.id ?? 0}`;
@@ -115,7 +113,7 @@ const studyTimer = (() => {
     if (!user || seconds < 1 || platform?.connectivity.isOffline()) return;
     unsent -= seconds * 1000;
     try {
-      const response = await fetch('/api/timer/heartbeat', {method:'POST',credentials:'same-origin',keepalive,headers:{'Content-Type':'application/json','X-Exam-Request':'1'},body:JSON.stringify({seconds})});
+      const response = await fetch('/api/timer/heartbeat', {method:'POST',credentials:'same-origin',keepalive,headers:{'Content-Type':'application/json','X-Exam-Request':'1'},body:JSON.stringify({seconds,page})});
       if (response.ok) { const data = await response.json(); base = data.seconds; unsent = Math.max(0,unsent); }
       else if (response.status !== 401) unsent += seconds * 1000;
     } catch { unsent += seconds * 1000; }
@@ -146,6 +144,20 @@ const studyTimer = (() => {
     async flush() { step(); await send(); },
     watch(fn) { listeners.add(fn); fn(total()); return () => listeners.delete(fn); },
     set today(seconds) { base = seconds; draw(); },
+  };
+})();
+
+// M5 (EFFECTIVENESS_PLAN.md §3): taps and ms from signing in to the first question on screen, once per app open.
+const firstQuestion = (() => {
+  let t0 = 0, taps = 0, sent = true;
+  document.addEventListener('click',() => { taps++; },{capture:true,passive:true});
+  return {
+    start() { t0 = performance.now(); taps = 0; sent = false; },
+    shown() {
+      if (sent || !user) return;
+      sent = true;
+      api('/metrics/event','POST',{kind:'ttfq',page,ms:Math.round(performance.now() - t0),taps}).catch(() => {});
+    },
   };
 })();
 
@@ -416,7 +428,7 @@ async function loadUser() {
   }
   // Local speech is optional; its failure must not keep a signed-in learner on the login form.
   speechConfig = await api('/speech/status').catch(() => null);
-  studyTimer.start();
+  studyTimer.start(); firstQuestion.start();
   platform?.setUser(user.id); void platform?.sw.setUser(user.id);
   platform?.queue.setRunner(runQueued);
   if (!profile) return navigate('profile');
@@ -476,26 +488,50 @@ async function runAction(action) {
   return navigate(pages.includes(target) ? target : 'dashboard');
 }
 
-function renderProfile() {
+// Target ranges, milestones and levels come from the server table (src/levels.rs) so the form cannot drift from validation.
+let levelsTable = null;
+async function loadLevels() {
+  if (!levelsTable) { const data = await api('/levels'); if (Array.isArray(data?.exams)) levelsTable = data.exams; }
+  return levelsTable || [];
+}
+const scoreText = (spec,value) => Number(value).toFixed(spec.step < 1 ? 1 : 0);
+function cefrHint(spec,value) {
+  if (spec?.kind !== 'score' || !Number.isFinite(value) || !spec.cefr?.length) return '';
+  const band = spec.cefr.filter(c => value >= c.from).pop();
+  const text = band ? `≈ ${band.label} (CEFR)` : `Dưới ${spec.cefr[0].label} (CEFR)`;
+  return value <= spec.starter_below ? `${text} · lộ trình bắt đầu bằng giai đoạn Khởi động (A1–A2)` : text;
+}
+
+async function renderProfile() {
+  const table = await loadLevels(), levelSpec = exam => table.find(e => e.exam === exam);
   const view = shell('Đặt mục tiêu của bạn', 'Chọn kỳ thi và nhịp học phù hợp với lịch sinh hoạt. Bạn có thể thay đổi bất cứ lúc nào.');
-  view.innerHTML = `<form class="card stack profile-form"><label class="field">Kỳ thi<select name="exam"><option value="toeic">TOEIC</option><option value="ielts">IELTS Academic</option><option value="hsk">HSK 3.0 (tiếng Trung)</option><option value="jlpt">JLPT (tiếng Nhật)</option><option value="topik">TOPIK (tiếng Hàn)</option></select></label><label class="field">Điểm mục tiêu<input type="number" name="target" required><select name="hsk_level" hidden>${[1,2,3,4,5,6,7,8,9].map(n => `<option value="${n}">HSK ${n}</option>`).join('')}</select><select name="jlpt_level" hidden>${[5,4,3,2,1].map(n => `<option value="${n}">N${n}</option>`).join('')}</select><select name="topik_level" hidden>${[1,2,3,4,5,6].map(n => `<option value="${n}">Cấp ${n} · ${topikPaper(n)}</option>`).join('')}</select></label><label class="field topik-format" hidden>Dạng thi TOPIK<select name="topik_format"><option value="pbt">PBT (thi giấy)</option><option value="ibt">IBT (thi máy)</option></select></label><p class="muted topik-note" hidden>1–2: TOPIK I (Nghe, Đọc) · 3–6: TOPIK II (Nghe, Viết, Đọc). Cấp xét theo tổng điểm. IBT tính trên thang 400/600 nên chỉ là ước tính. Đổi cấp sẽ xóa ước tính điểm cũ.</p><p class="muted jlpt-note" hidden>JLPT thi tháng 7 và tháng 12 hằng năm (chọn ngày thi gần nhất). Kỳ thi không có phần Nói/Viết. Đổi cấp N sẽ xóa ước tính điểm cũ.</p><p class="muted hsk-note" hidden>HSK 3.0 có 9 cấp. Chọn cấp 7, 8 hay 9 đều thi chung một đề 7–9. HSKK (thi nói) là kỳ thi riêng.</p><div class="grid"><label class="field">Ngày thi (không bắt buộc)<input type="date" name="exam_date"></label><label class="field">Số phút học mỗi ngày<input type="number" name="daily_minutes" min="15" max="720" required></label></div><div><button class="btn" type="submit">Lưu mục tiêu</button></div><small>Khi chuyển kỳ thi, lịch sử bài luyện của kỳ thi trước vẫn được giữ lại.</small></form>`;
+  view.innerHTML = `<form class="card stack profile-form"><label class="field">Kỳ thi<select name="exam"><option value="toeic">TOEIC</option><option value="ielts">IELTS Academic</option><option value="hsk">HSK 3.0 (tiếng Trung)</option><option value="jlpt">JLPT (tiếng Nhật)</option><option value="topik">TOPIK (tiếng Hàn)</option></select></label><label class="field">Điểm mục tiêu<input type="number" name="target" required><select name="hsk_level" hidden></select><select name="jlpt_level" hidden></select><select name="topik_level" hidden></select></label><div class="stack target-hints"><div class="chips target-milestones" aria-label="Mốc điểm gợi ý"></div><small class="muted target-cefr" aria-live="polite"></small></div><label class="field topik-format" hidden>Dạng thi TOPIK<select name="topik_format"><option value="pbt">PBT (thi giấy)</option><option value="ibt">IBT (thi máy)</option></select></label><p class="muted topik-note" hidden>1–2: TOPIK I (Nghe, Đọc) · 3–6: TOPIK II (Nghe, Viết, Đọc). Cấp xét theo tổng điểm. IBT tính trên thang 400/600 nên chỉ là ước tính. Đổi cấp sẽ xóa ước tính điểm cũ.</p><p class="muted jlpt-note" hidden>JLPT thi tháng 7 và tháng 12 hằng năm (chọn ngày thi gần nhất). Kỳ thi không có phần Nói/Viết. Đổi cấp N sẽ xóa ước tính điểm cũ.</p><p class="muted hsk-note" hidden>HSK 3.0 có 9 cấp. Chọn cấp 7, 8 hay 9 đều thi chung một đề 7–9. HSKK (thi nói) là kỳ thi riêng.</p><div class="grid"><label class="field">Ngày thi (không bắt buộc)<input type="date" name="exam_date"></label><label class="field">Số phút học mỗi ngày<input type="number" name="daily_minutes" min="15" max="720" required></label></div><div><button class="btn" type="submit">Lưu mục tiêu</button></div><small>Khi chuyển kỳ thi, lịch sử bài luyện của kỳ thi trước vẫn được giữ lại.</small></form>`;
   const form = view.querySelector('form');
   const fields = form.elements;
+  for (const exam of ['hsk','jlpt','topik']) fields[`${exam}_level`].replaceChildren(...(levelSpec(exam)?.levels || []).map(l => new Option(l.note ? `${l.label} · ${l.note}` : l.label, l.value)));
+  const hints = form.querySelector('.target-hints'), chips = form.querySelector('.target-milestones'), cefr = form.querySelector('.target-cefr');
+  function showHint() {
+    const spec = levelSpec(fields.exam.value), value = Number(fields.target.value);
+    cefr.textContent = fields.target.value === '' ? '' : cefrHint(spec,value);
+    for (const chip of chips.children) chip.setAttribute('aria-pressed',String(Number(chip.dataset.value) === value));
+  }
+  fields.target.addEventListener('input',showHint);
   fields.exam.value = profilePreselect || profile?.exam || 'toeic'; profilePreselect = null;
   // The form edits the profile of the chosen exam: reuse its saved values when that exam already has one.
   const saved = exam => (profile?.exam === exam ? profile : profiles?.find(p => p.exam === exam));
   function updateTarget() {
-    const kind = fields.exam.value, toeic = kind === 'toeic', hsk = kind === 'hsk', jlpt = kind === 'jlpt', topik = kind === 'topik', old = saved(kind), band = hsk || jlpt || topik;
+    const kind = fields.exam.value, hsk = kind === 'hsk', jlpt = kind === 'jlpt', topik = kind === 'topik', old = saved(kind), band = hsk || jlpt || topik;
     fields.target.hidden = band; fields.target.disabled = band; fields.hsk_level.hidden = !hsk; fields.hsk_level.disabled = !hsk; fields.jlpt_level.hidden = !jlpt; fields.jlpt_level.disabled = !jlpt;
     fields.topik_level.hidden = !topik; fields.topik_level.disabled = !topik; fields.topik_format.disabled = !topik;
     form.querySelector('.hsk-note').hidden = !hsk; form.querySelector('.jlpt-note').hidden = !jlpt; form.querySelector('.topik-note').hidden = !topik; form.querySelector('.topik-format').hidden = !topik;
-    fields.target.min = toeic ? 450 : 5;
-    fields.target.max = toeic ? 990 : 8.5;
-    fields.target.step = toeic ? 5 : .5;
-    fields.target.value = old && !band ? old.target : (toeic ? 750 : 6.5);
-    fields.hsk_level.value = old && hsk ? old.target : 3;
-    fields.jlpt_level.value = old && jlpt ? old.target : 4;
-    fields.topik_level.value = old && topik ? old.target : 2;
+    const spec = levelSpec(kind), score = spec?.kind === 'score' ? spec : null;
+    if (score) { fields.target.min = score.min; fields.target.max = score.max; fields.target.step = score.step; }
+    fields.target.value = old && !band ? old.target : (score?.default ?? '');
+    chips.replaceChildren(...(score?.milestones || []).map(m => { const chip = el('button',scoreText(score,m),'chip'); chip.type = 'button'; chip.dataset.value = m; chip.addEventListener('click',() => { fields.target.value = m; showHint(); }); return chip; }));
+    hints.hidden = band || !score; showHint();
+    fields.hsk_level.value = old && hsk ? old.target : levelSpec('hsk')?.default;
+    fields.jlpt_level.value = old && jlpt ? old.target : levelSpec('jlpt')?.default;
+    fields.topik_level.value = old && topik ? old.target : levelSpec('topik')?.default;
     fields.topik_format.value = koFormat();
   }
   updateTarget();
@@ -846,6 +882,7 @@ function prefetchSpeech(lines) {
   (async()=>{
     const post=(path,body)=>fetch(`/api${path}`,{method:'POST',credentials:'same-origin',signal:control.signal,headers:{'Content-Type':'application/json','X-Exam-Request':'1'},body:JSON.stringify(body)});
     if(isZh()||isJa())return (isZh()?zh:ja).prefetch(lines,control.signal);
+    if(isKo())return window.EnglishPathKo?.prefetch(lines,control.signal);
     if(speechConfig?.engine!=='supertonic3')return;
     if(!speechWarmed){speechWarmed=true;post('/speech/warm',{lang:'en'}).catch(()=>{});}
     const voiceFor=localVoicer();
@@ -1005,6 +1042,7 @@ function renderAttempt(attempt) {
   }
   let draft = null, queued = false;
   if (!result) {
+    const shownAt = performance.now(); firstQuestion.shown();
     const submit = el('button','Nộp bài & xem lời giải','btn'); submit.type = 'submit'; form.append(submit);
     form.append(el('p','Câu bỏ trống được tính là chưa đúng.','footnote'));
     form.addEventListener('submit',async event => {
@@ -1013,7 +1051,7 @@ function renderAttempt(attempt) {
       try {
         const answers = Object.fromEntries([...inputs].map(([id,name]) => [id,data.get(name) || '']));
         const evidence = evidenceInputs.size ? Object.fromEntries([...evidenceInputs].map(([id,input]) => [id,input.value.trim()])) : undefined;
-        const graded = await submitOrQueue('practice_submit',`/practice/${attempt.attempt_id}/submit`,{answers,evidence},`Bài luyện tập #${attempt.attempt_id}`);
+        const graded = await submitOrQueue('practice_submit',`/practice/${attempt.attempt_id}/submit`,{answers,evidence,elapsed_ms:Math.round(performance.now() - shownAt)},`Bài luyện tập #${attempt.attempt_id}`);
         if (!graded) { queued = true; return; }
         draft?.clear();
       if (view.isConnected) {
@@ -1524,6 +1562,7 @@ function renderTest(data) {
   const skillLabel = zhOn && hskk ? 'HSKK' : zhOn && data.skill === 'general' && (data.tasks?.length || data.items.some(i => i.skill === 'writing')) ? 'Nghe + Đọc + Viết' : skillNames[data.skill];
   const view = shell(`Bài thi #${data.attempt_id}`,`${data.exam.toUpperCase()}${zhOn ? ' ' + (data.hsk_level === 7 ? '7–9' : data.hsk_level) : ''} · ${skillLabel} · ${{mock_mini:'Thi thử ngắn',mock_full:'Đề đầy đủ',diagnostic:'Chẩn đoán'}[data.mode] || data.mode} · ${clock(data.duration_sec)}`);
   const result = data.result, answers = structuredClone(data.answers || {}), jaOn = isJa(), jlptOn = data.paper?.kind === 'jlpt';
+  if (!result) firstQuestion.shown();
   if (jaOn) { jaHideScript = !result; cleanups.push(() => { jaHideScript = false; }); }
   if (zhOn) { zhHideScript = !result; cleanups.push(() => { zhHideScript = false; }); }
   const form = el('form'), bar = el('div',undefined,'test-bar card');
@@ -2008,6 +2047,8 @@ function courseWord(w) {
   const image = courseImage(w.image_url,`Minh họa: ${w.term}`); if (image) card.append(image);
   if (w.example_en) card.append(el('p',w.example_en));
   if (w.example_vi) card.append(el('p',w.example_vi,'muted'));
+  const enSrc = provenanceLine(w); if (enSrc) card.append(enSrc);
+  if (w.status === 'draft') card.append(el('small','AI đã rà, chưa có người bản ngữ rà.','muted'));
   card.append(button('Nghe từ & ví dụ',() => speak([{text:w.term},...(w.example_en ? [{text:w.example_en}] : [])]),true));
   if (w.progress) card.append(el('small',`Cấp ${w.progress.level}/5 · ${w.progress.reps} lượt ôn · Đến hạn ${new Date(w.progress.due_at*1000).toLocaleString('vi-VN')}`));
   return card;
@@ -2279,7 +2320,7 @@ async function startCourseSession(mode,lessonId,topicId) {
   const data = await api('/course-sessions','POST',{mode,...(lessonId ? {lesson_id:lessonId} : {}),...(topicId ? {topic_id:topicId} : {})});
   if (isJa()) await jaLoadLevels();
   if (!previous?.isConnected) return;
-  page = 'courses'; const view = shell(mode === 'learn' ? 'Làm quen 5 từ' : 'Ôn từ đến hạn','Trả lời sai sẽ gặp lại; mỗi từ chỉ được cập nhật lịch một lần trong lượt.');
+  page = 'courses'; firstQuestion.shown(); const view = shell(mode === 'learn' ? 'Làm quen 5 từ' : 'Ôn từ đến hạn','Trả lời sai sẽ gặp lại; mỗi từ chỉ được cập nhật lịch một lần trong lượt.');
   const box = el('div',undefined,'stack'); view.append(box);
   if (mode !== 'learn') return runCourseQuiz(data.id,view,box,mode,lessonId,topicId);
   let index = 0;
@@ -2297,6 +2338,7 @@ async function startCourseSession(mode,lessonId,topicId) {
     else {
       body.append(el('p',w.meaning_vi,'flash-meaning'));
       if (w.example_en) { const ex = el('div',undefined,'flash-example'); ex.append(el('p',w.example_en),...(w.example_vi ? [el('p',w.example_vi,'muted')] : [])); body.append(ex); }
+      const src = provenanceLine(w); if (src) body.append(src);
     }
     const image = courseImage(w.image_url,w.term); if (image) { back.classList.add('has-image'); back.append(image); }
     back.append(body);
@@ -2957,6 +2999,29 @@ function zhHead(w) {
   const head = el('div',undefined,'hanzi-card'); head.lang = 'zh-CN'; head.append(zh.ruby([[w.term,w.zh.pinyin]])); return head;
 }
 // Meaning, Hán Việt, notes, examples and per-character links; shared by the vocabulary list, lessons, quiz feedback and preview back.
+// Provenance line of a word card (LEVELS_PLAN.md §4.2) from its `src` codes; source names load once from /api/sources.
+let sourceNames = null, sourceLoad = null;
+const SRC_LOCAL = {ai:'AI','ai-norm':'AI chuẩn hóa',manual:'nhập tay',auto:'tự suy',self:'tự suy',rule:'quy tắc',template:'mẫu'};
+function sourceLabel(code) {
+  if (SRC_LOCAL[code]) return SRC_LOCAL[code];
+  if (code.endsWith('~ai')) return 'AI';
+  const [id,ref] = code.split(/:(.*)/), name = (sourceNames?.[id]?.title || id).split(/ \(|: /)[0];
+  return ref ? `${name} #${ref}` : name;
+}
+function provenanceLine(w) {
+  const block = w.zh || w.ja, first = block?.examples?.[0];
+  const parts = [['Nghĩa',w.src?.meaning_vi],['Ví dụ',first ? first.src : w.src?.example_en],['Dịch',first ? first.vi_src : w.src?.example_vi]].filter(([,code]) => code && code !== 'legacy');
+  if (!parts.length) return null;
+  const unreviewed = !w.reviewed_by, node = el('small','','muted word-src');
+  const render = () => { node.textContent = parts.map(([label,code]) => `${label}: ${sourceLabel(code)}${unreviewed && (code === 'ai' || code === 'ai-norm' || code.endsWith('~ai')) ? ' (chưa rà)' : ''}`).join(' · '); };
+  render();
+  if (!sourceNames) {
+    sourceLoad ||= api('/sources').then(list => { sourceNames = Object.fromEntries((Array.isArray(list) ? list : []).map(s => [s.id,s])); }).catch(() => { sourceLoad = null; });
+    sourceLoad.then(render);
+  }
+  return node;
+}
+
 function zhDetails(w) {
   const z = w.zh, box = el('div',undefined,'stack zh-details');
   const meta = [z.hsk ? `HSK ${z.hsk === 7 ? '7–9' : z.hsk}` : '',...(z.pos || []),z.trad ? `phồn thể ${z.trad}` : '',z.measure ? `lượng từ ${z.measure}` : ''].filter(Boolean).join(' · ');
@@ -2975,6 +3040,7 @@ function zhDetails(w) {
     for (const ch of chars) { const node = button(ch,() => openHanzi(ch),true); node.lang = 'zh-CN'; node.classList.add('zh-char'); node.setAttribute('aria-label',`Xem chữ ${ch}: số nét, bộ thủ, các từ chứa chữ này`); row.append(node); }
     box.append(row);
   }
+  const zhSrc = provenanceLine(w); if (zhSrc) box.append(zhSrc);
   if (z.status === 'draft') box.append(el('small','AI đã rà, chưa có người bản ngữ rà.','muted'));
   return box;
 }
@@ -3121,6 +3187,7 @@ function jaDetails(w) {
     for (const ch of chars) { const node = button(ch,() => openKanji(ch),true); node.lang = 'ja'; node.classList.add('zh-char'); node.setAttribute('aria-label',`Xem chữ ${ch}: on/kun, số nét, bộ, các từ chứa chữ này`); row.append(node); }
     box.append(row);
   }
+  const jaSrc = provenanceLine(w); if (jaSrc) box.append(jaSrc);
   if (j.status === 'draft') box.append(el('small','AI đã rà, chưa có người bản ngữ rà.','muted'));
   return box;
 }
@@ -3494,7 +3561,10 @@ async function runCourseAction(params) {
   if (params.mode === 'tones') return navigate('tones');
   if (params.mode === 'review') return startCourseSession('review');
   if (params.mode === 'learn') {
-    for (const row of (await api('/courses')).courses) {
+    // The roadmap's word quota counts its recommended courses (course_ids), so they go first.
+    const preferred = params.course_ids || [];
+    const rank = row => { const i = preferred.indexOf(row.course.id); return i < 0 ? preferred.length : i; };
+    for (const row of (await api('/courses')).courses.sort((a,b) => rank(a) - rank(b))) {
       if (params.course_id && row.course.id !== params.course_id) continue;
       const lesson = (await api(`/courses/${encodeURIComponent(row.course.id)}`)).lessons.find(r => r.learned < r.words);
       if (lesson) return startCourseSession('learn',lesson.lesson.id);

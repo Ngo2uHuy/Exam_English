@@ -146,3 +146,16 @@ test('TOEIC wizard offers S&W and a writing session opens its task directly',asy
     await page.getByLabel('Bài làm').waitFor();
   } finally { await context.close(); }
 });
+
+test('a roadmap word session opens the course its quota counts, not library order',async () => {
+  const {context,page} = await open(fresh);
+  try {
+    await page.goto(server.base + '/#/dashboard');
+    await page.locator('main h1').first().waitFor();
+    const lessons = (await fresh.request('/courses/mochi-course-10')).lessons.map(l => l.lesson.id);
+    const posted = page.waitForRequest(r => r.url().endsWith('/api/course-sessions') && r.method() === 'POST');
+    await page.evaluate(() => runAction({page:'courses',params:{mode:'learn',new_words:5,course_ids:['mochi-course-10']}}));
+    const body = JSON.parse((await posted).postData());
+    assert.ok(lessons.includes(body.lesson_id),body.lesson_id);
+  } finally { await context.close(); }
+});
