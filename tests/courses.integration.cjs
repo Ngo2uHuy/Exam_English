@@ -65,8 +65,8 @@ test('cached images match their checksums and only the upstream 404 stays uncach
 test('course API authenticates, retains Unicode and exposes all 9790 lesson entries',async()=>{
   await anon.request('/courses','GET',undefined,401);
   assert.equal((await a.request('/me')).display_name,'Kiểm tra thiết bị');
-  const data=await a.request('/courses');assert.equal(data.courses.length,27);
-  const imported=data.courses.filter(c=>c.course.id!=='topic-foundations');
+  const data=await a.request('/courses');assert.equal(data.courses.length,30);
+  const imported=data.courses.filter(c=>c.course.id!=='topic-foundations'&&!['ngsl','tsl','bsl'].includes(c.course.id));
   assert.equal(imported.length,26);
   assert.equal(imported.reduce((n,c)=>n+c.words,0),9790);
   assert.equal(imported.reduce((n,c)=>n+c.lessons,0),1062);

@@ -7,10 +7,10 @@ const {startServer,client}=require('./real-server.cjs');
 const root=path.join(__dirname,'..');
 const jaDir=path.join(root,'content','ja');
 const read=f=>JSON.parse(fs.readFileSync(path.join(jaDir,f),'utf8'));
-const vocab=['vocab/n5.json','vocab/n4.json'].map(read);
+const vocab=['vocab/n5.json','vocab/n4.json','vocab/n3.json'].map(read);
 const kanjiCourses=read('kanji/courses.json');
-const kanjiTable=read('kanji/kanji.json').ja_kanji;
-const jaCourses=[...vocab,kanjiCourses].flatMap(f=>f.courses).sort((x,y)=>x.order-y.order);
+const kanjiTable=[...read('kanji/kanji.json').ja_kanji,...read('kanji/kanji_n3.json').ja_kanji];
+const jaCourses=[...vocab,kanjiCourses,read('kanji/courses_n3.json')].flatMap(f=>f.courses).sort((x,y)=>x.order-y.order);
 // Sample items are the only reviewed JLPT items; the other ~250 are draft, so tests name them.
 const sample=id=>'jlpt-n5-'+id+'-sample-01';
 const n5Lesson=vocab[0].course_lessons.find(l=>l.order===1);
@@ -58,7 +58,7 @@ test('Japanese courses load the pipeline data; kanji cards and words stay in the
   assert.deepEqual(ja.courses.map(c=>c.course).sort((x,y)=>x.order-y.order).map(c=>c.id),jaCourses.map(c=>c.id));
   for(const c of ja.courses)assert.equal(c.kind,c.course.id.includes('kanji')?'kanji':'word');
   const en=await a.request('/courses?lang=en');
-  assert.equal(en.courses.length,27);assert.ok(en.courses.every(c=>!('kind' in c)));
+  assert.equal(en.courses.length,30);assert.ok(en.courses.every(c=>!('kind' in c)));
   assert.ok((await a.request('/courses?lang=zh')).courses.every(c=>!('kind' in c)));
   await a.request('/courses?lang=fr','GET',undefined,400);
   const lesson=await a.request('/course-lessons/'+encodeURIComponent(n5Lesson.id));

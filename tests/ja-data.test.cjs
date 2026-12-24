@@ -129,3 +129,26 @@ test('kanji mẫu: 日 và 楽',()=>{
   assert.equal(by.get('日').strokes,4);assert.ok(by.get('日').on.includes('ニチ'));
   assert.ok(by.get('楽').on.includes('ガク')&&by.get('楽').on.includes('ラク'));
 });
+
+test('N3 nhập từ nguồn: trường, src, draft; kanji mới ở file riêng; import --check',()=>{
+  const r=run('import_level',['--level','3','--check']);assert.equal(r.status,0,r.stderr+r.stdout);
+  const v=json('content/ja/vocab/n3.json'),nk=json('content/ja/kanji/kanji_n3.json'),nc=json('content/ja/kanji/courses_n3.json');
+  assert.ok(/CC BY-SA/.test(v.source)&&/CC BY-SA/.test(nk.source));
+  const ids=new Set(words.map(w=>w.id));
+  for(const w of v.course_words){
+    assert.ok(!ids.has(w.id),`trùng ${w.id}`);ids.add(w.id);
+    assert.equal(w.ja.jlpt,3);assert.equal(w.ja.status,'draft');
+    assert.ok(w.meaning_vi&&w.src.meaning_vi&&w.src['ja.kana']&&allKana(w.ja.kana),w.id);
+    assert.ok(w.ja.pos.length&&w.ja.pos.every(p=>POS.has(p)),w.id);
+    for(const x of w.ja.examples||[]){const f=parseFuri(x.furigana);assert.ok(!f.errors.length&&f.plain===x.ja&&x.vi&&x.vi_src,w.id);}
+  }
+  const table=new Set(kj.ja_kanji.map(k=>k.char));
+  for(const k of nk.ja_kanji){
+    assert.ok(!table.has(k.char)&&isHan(k.char),k.char);table.add(k.char);
+    assert.equal(k.jlpt,3);assert.equal(k.status,'draft');
+    assert.ok(k.hanviet&&k.meaning_vi&&k.src.meaning_vi.endsWith('~ai'),k.char);
+    assert.ok(k.on.every(o=>/^[\u30a1-\u30fc]+$/.test(o)),k.char);
+  }
+  assert.deepEqual(nc.courses.map(c=>c.id),['jlpt-kanji-n3']);
+  for(const w of nc.course_words)assert.ok(table.has(w.term),w.term);
+});

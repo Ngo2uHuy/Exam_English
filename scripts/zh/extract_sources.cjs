@@ -5,7 +5,7 @@
 //   --check   sinh lại và so byte với data/*.tsv; thiếu bản thô thì chỉ kiểm data/*.tsv còn nguyên (chạy offline)
 const zlib = require('zlib');
 const crypto = require('crypto');
-const { fs, path, srcDir, dataDir, parseSyl, makeSyl, isHan, parseCsv, readTsv } = require('./lib.cjs');
+const { fs, path, srcDir, dataDir, parseSyl, makeSyl, isHan, parseCsv, readTsv, segment } = require('./lib.cjs');
 const manifestFile = path.join(__dirname, 'sources.json');
 const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
 const args = new Set(process.argv.slice(2));
@@ -148,30 +148,4 @@ async function main() {
   console.log(JSON.stringify({ entries: rows.length, chars: crow.length, syllables: syllSet.size, t2s: t2s.length, noMatch2021: unmatched.length }));
 }
 function readTsvText(t) { return t.split('\n').filter(l => l).map(l => l.split('\t')); }
-// Tách pinyin liền thành đúng n âm tiết, n = số chữ Hán (儿 ứng với 'r' hoặc 'er').
-// Chọn cách tách ít âm tiết lạ nhất so với kMandarin của từng chữ (tránh dàng+āo thay vì dàn+gāo).
-function segment(word, pinyin, syllSet, readings) {
-  const chars = [...word];
-  const p = pinyin.split('/')[0].normalize('NFC').toLowerCase().replace(/[\s'’\-·]/g, '');
-  const memo = new Map();
-  function go(ci, pi) {
-    if (ci === chars.length) return pi === p.length ? { cost: 0, s: [] } : null;
-    const k = ci * 1000 + pi; if (memo.has(k)) return memo.get(k);
-    let best = null;
-    const rd = readings.get(chars[ci]);
-    const consider = (len, forced) => {
-      const sy = p.slice(pi, pi + len); if (sy.length < len) return;
-      const t = go(ci + 1, pi + len); if (!t) return;
-      const ps = parseSyl(sy);
-      const known = forced || !rd || rd.has(sy) || rd.has(ps.base);
-      const cost = t.cost + (known ? 0 : 1);
-      if (!best || cost < best.cost) best = { cost, s: [sy, ...t.s] };
-    };
-    if (chars[ci] === '儿' && p[pi] === 'r') consider(1, true);
-    for (let len = 6; len >= 1; len--) { const sy = p.slice(pi, pi + len); if (sy.length === len && syllSet.has(parseSyl(sy).base) && parseSyl(sy).base !== 'r') consider(len, false); }
-    memo.set(k, best); return best;
-  }
-  const r = go(0, 0);
-  return r && r.s;
-}
 main().catch(e => { console.error(e); process.exit(1); });

@@ -5,7 +5,7 @@ const {startServer,client}=require('./real-server.cjs');
 // Japanese vocabulary, kanji and kana drill (JAPANESE_PLAN.md J1C).
 const jaDir=path.join(__dirname,'..','content','ja');
 const read=f=>JSON.parse(fs.readFileSync(path.join(jaDir,f),'utf8'));
-const vocab=['vocab/n5.json','vocab/n4.json'].map(read);
+const vocab=['vocab/n5.json','vocab/n4.json','vocab/n3.json'].map(read);
 const words=vocab.flatMap(f=>f.course_words);
 const kanjiCourses=read('kanji/courses.json');
 const kanjiTable=read('kanji/kanji.json').ja_kanji;

@@ -921,6 +921,10 @@
         {
           "pinyin": "jià",
           "hanviet": "giả"
+        },
+        {
+          "pinyin": "jiǎ",
+          "hanviet": "giả"
         }
       ],
       "hsk_read": 3,
@@ -1119,6 +1123,10 @@
         {
           "pinyin": "xìng",
           "hanviet": "hứng"
+        },
+        {
+          "pinyin": "xīng",
+          "hanviet": "hưng"
         }
       ],
       "trad": [
@@ -1978,6 +1986,10 @@
         {
           "pinyin": "fā",
           "hanviet": "phát"
+        },
+        {
+          "pinyin": "fà",
+          "hanviet": "phát"
         }
       ],
       "trad": [
@@ -2390,6 +2402,10 @@
         {
           "pinyin": "hé",
           "hanviet": "hoà"
+        },
+        {
+          "pinyin": "huo",
+          "hanviet": "hoà"
         }
       ],
       "hsk_read": 1,
@@ -2523,6 +2539,10 @@
       "readings": [
         {
           "pinyin": "a",
+          "hanviet": "a"
+        },
+        {
+          "pinyin": "ā",
           "hanviet": "a"
         }
       ],
@@ -2999,6 +3019,10 @@
       "readings": [
         {
           "pinyin": "dà",
+          "hanviet": "đại"
+        },
+        {
+          "pinyin": "dài",
           "hanviet": "đại"
         }
       ],
@@ -3588,6 +3612,10 @@
         {
           "pinyin": "shǎo",
           "hanviet": "thiểu"
+        },
+        {
+          "pinyin": "shào",
+          "hanviet": "thiếu"
         }
       ],
       "hsk_read": 1,
@@ -3756,6 +3784,10 @@
       "readings": [
         {
           "pinyin": "chà",
+          "hanviet": "sai"
+        },
+        {
+          "pinyin": "chāi",
           "hanviet": "sai"
         }
       ],
@@ -3960,6 +3992,10 @@
       "readings": [
         {
           "pinyin": "yīng",
+          "hanviet": "ứng"
+        },
+        {
+          "pinyin": "yìng",
           "hanviet": "ứng"
         }
       ],
@@ -6780,6 +6816,10 @@
         {
           "pinyin": "de",
           "hanviet": "đích"
+        },
+        {
+          "pinyin": "dì",
+          "hanviet": "đích"
         }
       ],
       "hsk_read": 1,
@@ -7110,6 +7150,10 @@
         {
           "pinyin": "zhǒng",
           "hanviet": "chủng"
+        },
+        {
+          "pinyin": "zhòng",
+          "hanviet": "chủng"
         }
       ],
       "trad": [
@@ -7141,6 +7185,10 @@
       "readings": [
         {
           "pinyin": "kōng",
+          "hanviet": "không"
+        },
+        {
+          "pinyin": "kòng",
           "hanviet": "không"
         }
       ],
@@ -7257,6 +7305,10 @@
       "readings": [
         {
           "pinyin": "dá",
+          "hanviet": "đáp"
+        },
+        {
+          "pinyin": "dā",
           "hanviet": "đáp"
         }
       ],
@@ -7408,6 +7460,10 @@
       "readings": [
         {
           "pinyin": "lèi",
+          "hanviet": "luỵ"
+        },
+        {
+          "pinyin": "lěi",
           "hanviet": "luỵ"
         }
       ],
@@ -8736,6 +8792,10 @@
         {
           "pinyin": "tiáo",
           "hanviet": "điều"
+        },
+        {
+          "pinyin": "diào",
+          "hanviet": "điều"
         }
       ],
       "trad": [
@@ -9355,6 +9415,10 @@
         {
           "pinyin": "dōu",
           "hanviet": "đô"
+        },
+        {
+          "pinyin": "dū",
+          "hanviet": "đô"
         }
       ],
       "hsk_read": 1,
@@ -9400,6 +9464,10 @@
       "readings": [
         {
           "pinyin": "zhòng",
+          "hanviet": "trọng"
+        },
+        {
+          "pinyin": "chóng",
           "hanviet": "trọng"
         }
       ],

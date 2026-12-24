@@ -1,0 +1,3352 @@
+{
+  "source": "Kanji JLPT N3 chưa có trong kanji.json. Danh sách và cấp: Jonathan Waller, tanos.co.uk/jlpt (CC BY). Số nét, bộ thủ, Jōyō, âm on/kun, Hán Việt: KANJIDIC2 (CC BY-SA 4.0, EDRDG). Nghĩa Việt: AI dịch từ nghĩa Anh KANJIDIC2 (draft). Nguồn từng trường ghi trong src. Tệp phát hành theo CC BY-SA 4.0.",
+  "ja_kanji": [
+    {
+      "char": "与",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 3,
+      "radical": 1,
+      "radical_vi": "nhất",
+      "on": [
+        "ヨ"
+      ],
+      "kun": [
+        "あた.える",
+        "あずか.る",
+        "くみ.する",
+        "ともに"
+      ],
+      "hanviet": "dữ",
+      "meaning_vi": "ban cho; tham dự",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "互",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 7,
+      "radical_vi": "nhị",
+      "on": [
+        "ゴ"
+      ],
+      "kun": [
+        "たが.い",
+        "かたみ.に"
+      ],
+      "hanviet": "hỗ",
+      "meaning_vi": "lẫn nhau",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "他",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "タ"
+      ],
+      "kun": [
+        "ほか"
+      ],
+      "hanviet": "tha",
+      "meaning_vi": "khác; người khác",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "件",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ケン"
+      ],
+      "kun": [
+        "くだん"
+      ],
+      "hanviet": "kiện",
+      "meaning_vi": "vụ việc; sự kiện",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "任",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ニン"
+      ],
+      "kun": [
+        "まか.せる",
+        "まか.す"
+      ],
+      "hanviet": "nhậm",
+      "meaning_vi": "trách nhiệm; nhiệm vụ",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "位",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "イ"
+      ],
+      "kun": [
+        "くらい",
+        "ぐらい"
+      ],
+      "hanviet": "vị",
+      "meaning_vi": "vị trí; cấp bậc",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "余",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ヨ"
+      ],
+      "kun": [
+        "あま.る",
+        "あま.り",
+        "あま.す",
+        "あんま.り"
+      ],
+      "hanviet": "dư",
+      "meaning_vi": "dư thừa; còn lại",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "信",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "シン"
+      ],
+      "kun": [],
+      "hanviet": "tín",
+      "meaning_vi": "tin tưởng; lòng tin",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "候",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "コウ"
+      ],
+      "kun": [
+        "そうろう"
+      ],
+      "hanviet": "hậu",
+      "meaning_vi": "khí hậu; mùa",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "値",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "チ"
+      ],
+      "kun": [
+        "ね",
+        "あたい"
+      ],
+      "hanviet": "trị",
+      "meaning_vi": "giá trị; giá",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "偉",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "イ"
+      ],
+      "kun": [
+        "えら.い"
+      ],
+      "hanviet": "vĩ",
+      "meaning_vi": "vĩ đại; xuất chúng",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "側",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "ソク"
+      ],
+      "kun": [
+        "かわ",
+        "がわ",
+        "そば"
+      ],
+      "hanviet": "trắc",
+      "meaning_vi": "bên; phía",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "偶",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 9,
+      "radical_vi": "nhân",
+      "on": [
+        "グウ"
+      ],
+      "kun": [
+        "たま"
+      ],
+      "hanviet": "ngẫu",
+      "meaning_vi": "ngẫu nhiên; số chẵn",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "共",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 12,
+      "radical_vi": "bát",
+      "on": [
+        "キョウ"
+      ],
+      "kun": [
+        "とも",
+        "とも.に",
+        "-ども"
+      ],
+      "hanviet": "cộng",
+      "meaning_vi": "cùng nhau; chung",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "処",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 16,
+      "radical_vi": "kỷ",
+      "on": [
+        "ショ"
+      ],
+      "kun": [
+        "ところ",
+        "-こ",
+        "お.る"
+      ],
+      "hanviet": "xứ",
+      "meaning_vi": "xử lý; nơi chốn",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "列",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 18,
+      "radical_vi": "đao",
+      "on": [
+        "レツ",
+        "レ"
+      ],
+      "kun": [],
+      "hanviet": "liệt",
+      "meaning_vi": "hàng; dãy",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "判",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 18,
+      "radical_vi": "đao",
+      "on": [
+        "ハン",
+        "バン"
+      ],
+      "kun": [
+        "わか.る"
+      ],
+      "hanviet": "phán",
+      "meaning_vi": "phán đoán; con dấu",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "到",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 18,
+      "radical_vi": "đao",
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "いた.る"
+      ],
+      "hanviet": "đáo",
+      "meaning_vi": "đến; đạt tới",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "制",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 18,
+      "radical_vi": "đao",
+      "on": [
+        "セイ"
+      ],
+      "kun": [],
+      "hanviet": "chế",
+      "meaning_vi": "chế độ; quy định",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "刻",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 18,
+      "radical_vi": "đao",
+      "on": [
+        "コク"
+      ],
+      "kun": [
+        "きざ.む",
+        "きざ.み"
+      ],
+      "hanviet": "khắc",
+      "meaning_vi": "khắc; thời khắc",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "加",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 19,
+      "radical_vi": "lực",
+      "on": [
+        "カ"
+      ],
+      "kun": [
+        "くわ.える",
+        "くわ.わる"
+      ],
+      "hanviet": "gia",
+      "meaning_vi": "thêm; cộng vào",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "助",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 19,
+      "radical_vi": "lực",
+      "on": [
+        "ジョ"
+      ],
+      "kun": [
+        "たす.ける",
+        "たす.かる",
+        "す.ける",
+        "すけ"
+      ],
+      "hanviet": "trợ",
+      "meaning_vi": "giúp đỡ; cứu",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "努",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 19,
+      "radical_vi": "lực",
+      "on": [
+        "ド"
+      ],
+      "kun": [
+        "つと.める"
+      ],
+      "hanviet": "nỗ",
+      "meaning_vi": "nỗ lực; cố gắng",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "労",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 19,
+      "radical_vi": "lực",
+      "on": [
+        "ロウ"
+      ],
+      "kun": [
+        "ろう.する",
+        "いたわ.る",
+        "いた.ずき",
+        "ねぎら",
+        "つか.れる",
+        "ねぎら.う"
+      ],
+      "hanviet": "lao",
+      "meaning_vi": "lao động; vất vả",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "収",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 29,
+      "radical_vi": "hựu",
+      "on": [
+        "シュウ"
+      ],
+      "kun": [
+        "おさ.める",
+        "おさ.まる"
+      ],
+      "hanviet": "thu",
+      "meaning_vi": "thu nhập; thu được",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "否",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "ヒ"
+      ],
+      "kun": [
+        "いな",
+        "いや"
+      ],
+      "hanviet": "phủ",
+      "meaning_vi": "phủ định; không",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "告",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "コク"
+      ],
+      "kun": [
+        "つ.げる"
+      ],
+      "hanviet": "cáo",
+      "meaning_vi": "thông báo; báo cho biết",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "和",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "ワ",
+        "オ",
+        "カ"
+      ],
+      "kun": [
+        "やわ.らぐ",
+        "やわ.らげる",
+        "なご.む",
+        "なご.やか",
+        "あ.える"
+      ],
+      "hanviet": "hoà",
+      "meaning_vi": "hoà hợp; kiểu Nhật",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "商",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 30,
+      "radical_vi": "khẩu",
+      "on": [
+        "ショウ"
+      ],
+      "kun": [
+        "あきな.う"
+      ],
+      "hanviet": "thương",
+      "meaning_vi": "buôn bán; thương mại",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "在",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 32,
+      "radical_vi": "thổ",
+      "on": [
+        "ザイ"
+      ],
+      "kun": [
+        "あ.る"
+      ],
+      "hanviet": "tại",
+      "meaning_vi": "tồn tại; ở",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "完",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "カン"
+      ],
+      "kun": [],
+      "hanviet": "hoàn",
+      "meaning_vi": "hoàn thành; trọn vẹn",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "実",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "ジツ",
+        "シツ"
+      ],
+      "kun": [
+        "み",
+        "みの.る",
+        "まこと",
+        "みの",
+        "みち.る"
+      ],
+      "hanviet": "thực",
+      "meaning_vi": "thực tế; quả",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "害",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "ガイ"
+      ],
+      "kun": [],
+      "hanviet": "hại",
+      "meaning_vi": "tác hại; tổn hại",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "容",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "ヨウ"
+      ],
+      "kun": [
+        "い.れる"
+      ],
+      "hanviet": "dung",
+      "meaning_vi": "dung chứa; dung mạo",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "富",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 40,
+      "radical_vi": "miên",
+      "on": [
+        "フ",
+        "フウ"
+      ],
+      "kun": [
+        "と.む",
+        "とみ"
+      ],
+      "hanviet": "phú",
+      "meaning_vi": "giàu có; phong phú",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "師",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 50,
+      "radical_vi": "cân",
+      "on": [
+        "シ"
+      ],
+      "kun": [
+        "いくさ"
+      ],
+      "hanviet": "sư",
+      "meaning_vi": "thầy; chuyên gia",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "平",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 51,
+      "radical_vi": "can",
+      "on": [
+        "ヘイ",
+        "ビョウ",
+        "ヒョウ"
+      ],
+      "kun": [
+        "たい.ら",
+        "たい.らげる",
+        "ひら"
+      ],
+      "hanviet": "bình",
+      "meaning_vi": "bằng phẳng; hoà bình",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "幸",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 51,
+      "radical_vi": "can",
+      "on": [
+        "コウ"
+      ],
+      "kun": [
+        "さいわ.い",
+        "さち",
+        "しあわ.せ"
+      ],
+      "hanviet": "hạnh",
+      "meaning_vi": "hạnh phúc; may mắn",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "幾",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 52,
+      "radical_vi": "yêu",
+      "on": [
+        "キ"
+      ],
+      "kun": [
+        "いく-",
+        "いく.つ",
+        "いく.ら"
+      ],
+      "hanviet": "kỉ",
+      "meaning_vi": "bao nhiêu; mấy",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "式",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 56,
+      "radical_vi": "dặc",
+      "on": [
+        "シキ"
+      ],
+      "kun": [],
+      "hanviet": "thức",
+      "meaning_vi": "kiểu; nghi lễ",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "得",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 60,
+      "radical_vi": "xích",
+      "on": [
+        "トク"
+      ],
+      "kun": [
+        "え.る",
+        "う.る"
+      ],
+      "hanviet": "đắc",
+      "meaning_vi": "được; đạt được",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "恐",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "キョウ"
+      ],
+      "kun": [
+        "おそ.れる",
+        "おそ.る",
+        "おそ.ろしい",
+        "こわ.い",
+        "こわ.がる"
+      ],
+      "hanviet": "khủng",
+      "meaning_vi": "sợ hãi",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "情",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "ジョウ",
+        "セイ"
+      ],
+      "kun": [
+        "なさ.け"
+      ],
+      "hanviet": "tình",
+      "meaning_vi": "tình cảm; cảm xúc",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "想",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "ソウ",
+        "ソ"
+      ],
+      "kun": [
+        "おも.う"
+      ],
+      "hanviet": "tưởng",
+      "meaning_vi": "ý tưởng; suy nghĩ",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "愛",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "アイ"
+      ],
+      "kun": [
+        "いと.しい",
+        "かな.しい",
+        "め.でる",
+        "お.しむ",
+        "まな"
+      ],
+      "hanviet": "ái",
+      "meaning_vi": "yêu; tình yêu",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "感",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 61,
+      "radical_vi": "tâm",
+      "on": [
+        "カン"
+      ],
+      "kun": [],
+      "hanviet": "cảm",
+      "meaning_vi": "cảm xúc; cảm giác",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "成",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 62,
+      "radical_vi": "qua",
+      "on": [
+        "セイ",
+        "ジョウ"
+      ],
+      "kun": [
+        "な.る",
+        "な.す",
+        "-な.す"
+      ],
+      "hanviet": "thành",
+      "meaning_vi": "trở thành; thành công",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "才",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 3,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "サイ"
+      ],
+      "kun": [],
+      "hanviet": "tài",
+      "meaning_vi": "tài năng; tuổi",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "抜",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "バツ",
+        "ハツ",
+        "ハイ"
+      ],
+      "kun": [
+        "ぬ.く",
+        "-ぬ.く",
+        "ぬ.き",
+        "ぬ.ける",
+        "ぬ.かす",
+        "ぬ.かる"
+      ],
+      "hanviet": "bạt",
+      "meaning_vi": "rút ra; nhổ",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "抱",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 64,
+      "radical_vi": "thủ",
+      "on": [
+        "ホウ"
+      ],
+      "kun": [
+        "だ.く",
+        "いだ.く",
+        "かか.える"
+      ],
+      "hanviet": "bão",
+      "meaning_vi": "ôm; ôm ấp",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "断",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 69,
+      "radical_vi": "cân",
+      "on": [
+        "ダン"
+      ],
+      "kun": [
+        "た.つ",
+        "ことわ.る",
+        "さだ.める"
+      ],
+      "hanviet": "đoạn",
+      "meaning_vi": "cắt đứt; từ chối; quyết đoán",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "更",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 73,
+      "radical_vi": "viết",
+      "on": [
+        "コウ"
+      ],
+      "kun": [
+        "さら",
+        "さら.に",
+        "ふ.ける",
+        "ふ.かす"
+      ],
+      "hanviet": "canh",
+      "meaning_vi": "thay đổi; càng thêm",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "望",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 74,
+      "radical_vi": "nguyệt",
+      "on": [
+        "ボウ",
+        "モウ"
+      ],
+      "kun": [
+        "のぞ.む",
+        "もち"
+      ],
+      "hanviet": "vọng",
+      "meaning_vi": "mong muốn; hy vọng",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "期",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 74,
+      "radical_vi": "nguyệt",
+      "on": [
+        "キ",
+        "ゴ"
+      ],
+      "kun": [],
+      "hanviet": "kì",
+      "meaning_vi": "thời kỳ; kỳ hạn",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "未",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "ミ",
+        "ビ"
+      ],
+      "kun": [
+        "いま.だ",
+        "ま.だ",
+        "ひつじ"
+      ],
+      "hanviet": "vị",
+      "meaning_vi": "chưa",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "末",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "マツ",
+        "バツ"
+      ],
+      "kun": [
+        "すえ",
+        "うら",
+        "うれ"
+      ],
+      "hanviet": "mạt",
+      "meaning_vi": "cuối; ngọn",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "杯",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "ハイ"
+      ],
+      "kun": [
+        "さかずき"
+      ],
+      "hanviet": "bôi",
+      "meaning_vi": "chén; cốc",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "格",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "カク",
+        "コウ",
+        "キャク",
+        "ゴウ"
+      ],
+      "kun": [],
+      "hanviet": "cách",
+      "meaning_vi": "tư cách; cấp bậc",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "様",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "ヨウ",
+        "ショウ"
+      ],
+      "kun": [
+        "さま",
+        "さん"
+      ],
+      "hanviet": "dạng",
+      "meaning_vi": "dáng vẻ; cách thức; ngài",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "権",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 75,
+      "radical_vi": "mộc",
+      "on": [
+        "ケン",
+        "ゴン"
+      ],
+      "kun": [
+        "おもり",
+        "かり",
+        "はか.る"
+      ],
+      "hanviet": "quyền",
+      "meaning_vi": "quyền; quyền lực",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "欠",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 76,
+      "radical_vi": "khiếm",
+      "on": [
+        "ケツ",
+        "ケン"
+      ],
+      "kun": [
+        "か.ける",
+        "か.く"
+      ],
+      "hanviet": "khiếm",
+      "meaning_vi": "thiếu; khuyết",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "殺",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 79,
+      "radical_vi": "thù",
+      "on": [
+        "サツ",
+        "サイ",
+        "セツ"
+      ],
+      "kun": [
+        "ころ.す",
+        "-ごろ.し",
+        "そ.ぐ",
+        "あや.める"
+      ],
+      "hanviet": "sát",
+      "meaning_vi": "giết",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "求",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "キュウ",
+        "グ"
+      ],
+      "kun": [
+        "もと.める"
+      ],
+      "hanviet": "cầu",
+      "meaning_vi": "yêu cầu; tìm kiếm",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "流",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "リュウ",
+        "ル"
+      ],
+      "kun": [
+        "なが.れる",
+        "なが.れ",
+        "なが.す",
+        "-なが.す"
+      ],
+      "hanviet": "lưu",
+      "meaning_vi": "dòng chảy; chảy",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "浮",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "フ"
+      ],
+      "kun": [
+        "う.く",
+        "う.かれる",
+        "う.かぶ",
+        "う.かべる"
+      ],
+      "hanviet": "phù",
+      "meaning_vi": "nổi",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "満",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "マン",
+        "バン"
+      ],
+      "kun": [
+        "み.ちる",
+        "み.つ",
+        "み.たす"
+      ],
+      "hanviet": "mãn",
+      "meaning_vi": "đầy; thoả mãn",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "演",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 85,
+      "radical_vi": "thuỷ",
+      "on": [
+        "エン"
+      ],
+      "kun": [],
+      "hanviet": "diễn",
+      "meaning_vi": "diễn; biểu diễn",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "然",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 86,
+      "radical_vi": "hoả",
+      "on": [
+        "ゼン",
+        "ネン"
+      ],
+      "kun": [
+        "しか",
+        "しか.り",
+        "しか.し",
+        "さ"
+      ],
+      "hanviet": "nhiên",
+      "meaning_vi": "như vậy; tự nhiên",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "煙",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 86,
+      "radical_vi": "hoả",
+      "on": [
+        "エン"
+      ],
+      "kun": [
+        "けむ.る",
+        "けむり",
+        "けむ.い"
+      ],
+      "hanviet": "yên",
+      "meaning_vi": "khói",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "犯",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 94,
+      "radical_vi": "khuyển",
+      "on": [
+        "ハン",
+        "ボン"
+      ],
+      "kun": [
+        "おか.す"
+      ],
+      "hanviet": "phạm",
+      "meaning_vi": "phạm tội; vi phạm",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "状",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 94,
+      "radical_vi": "khuyển",
+      "on": [
+        "ジョウ"
+      ],
+      "kun": [],
+      "hanviet": "trạng",
+      "meaning_vi": "tình trạng; thư",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "王",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 4,
+      "radical": 96,
+      "radical_vi": "ngọc",
+      "on": [
+        "オウ"
+      ],
+      "kun": [],
+      "hanviet": "vương",
+      "meaning_vi": "vua",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "現",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 96,
+      "radical_vi": "ngọc",
+      "on": [
+        "ゲン"
+      ],
+      "kun": [
+        "あらわ.れる",
+        "あらわ.す",
+        "うつつ",
+        "うつ.つ"
+      ],
+      "hanviet": "hiện",
+      "meaning_vi": "hiện tại; xuất hiện",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "球",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 96,
+      "radical_vi": "ngọc",
+      "on": [
+        "キュウ"
+      ],
+      "kun": [
+        "たま"
+      ],
+      "hanviet": "cầu",
+      "meaning_vi": "quả cầu; bóng",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "疑",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 103,
+      "radical_vi": "sơ",
+      "on": [
+        "ギ"
+      ],
+      "kun": [
+        "うたが.う"
+      ],
+      "hanviet": "nghi",
+      "meaning_vi": "nghi ngờ",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "破",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 112,
+      "radical_vi": "thạch",
+      "on": [
+        "ハ"
+      ],
+      "kun": [
+        "やぶ.る",
+        "やぶ.れる",
+        "わ.れる"
+      ],
+      "hanviet": "phá",
+      "meaning_vi": "phá; xé rách",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "示",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 5,
+      "radical": 113,
+      "radical_vi": "thị",
+      "on": [
+        "ジ",
+        "シ"
+      ],
+      "kun": [
+        "しめ.す"
+      ],
+      "hanviet": "thị",
+      "meaning_vi": "chỉ ra; biểu thị",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "福",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 113,
+      "radical_vi": "thị",
+      "on": [
+        "フク"
+      ],
+      "kun": [],
+      "hanviet": "phúc",
+      "meaning_vi": "phúc; may mắn",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "程",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 115,
+      "radical_vi": "hoà",
+      "on": [
+        "テイ"
+      ],
+      "kun": [
+        "ほど",
+        "-ほど"
+      ],
+      "hanviet": "trình",
+      "meaning_vi": "mức độ; trình độ",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "種",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 115,
+      "radical_vi": "hoà",
+      "on": [
+        "シュ"
+      ],
+      "kun": [
+        "たね",
+        "-ぐさ"
+      ],
+      "hanviet": "chủng",
+      "meaning_vi": "loại; giống; hạt giống",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "積",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 16,
+      "radical": 115,
+      "radical_vi": "hoà",
+      "on": [
+        "セキ"
+      ],
+      "kun": [
+        "つ.む",
+        "-づ.み",
+        "つ.もる",
+        "つ.もり"
+      ],
+      "hanviet": "tích",
+      "meaning_vi": "chất đống; tích luỹ; diện tích",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "突",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 8,
+      "radical": 116,
+      "radical_vi": "huyệt",
+      "on": [
+        "トツ",
+        "カ"
+      ],
+      "kun": [
+        "つ.く"
+      ],
+      "hanviet": "đột",
+      "meaning_vi": "đâm; đột ngột",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "精",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 119,
+      "radical_vi": "mễ",
+      "on": [
+        "セイ",
+        "ショウ"
+      ],
+      "kun": [
+        "しら.げる",
+        "くわ.しい"
+      ],
+      "hanviet": "tinh",
+      "meaning_vi": "tinh tế; tinh thần",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "給",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "キュウ"
+      ],
+      "kun": [
+        "たま.う",
+        "たも.う",
+        "-たま.え"
+      ],
+      "hanviet": "cấp",
+      "meaning_vi": "lương; cung cấp",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "絶",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 120,
+      "radical_vi": "mịch",
+      "on": [
+        "ゼツ"
+      ],
+      "kun": [
+        "た.える",
+        "た.やす",
+        "た.つ"
+      ],
+      "hanviet": "tuyệt",
+      "meaning_vi": "tuyệt; cắt đứt",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "罪",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 122,
+      "radical_vi": "võng",
+      "on": [
+        "ザイ"
+      ],
+      "kun": [
+        "つみ"
+      ],
+      "hanviet": "tội",
+      "meaning_vi": "tội",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "老",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 6,
+      "radical": 125,
+      "radical_vi": "lão",
+      "on": [
+        "ロウ"
+      ],
+      "kun": [
+        "お.いる",
+        "ふ.ける"
+      ],
+      "hanviet": "lão",
+      "meaning_vi": "già; người già",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "職",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 18,
+      "radical": 128,
+      "radical_vi": "nhĩ",
+      "on": [
+        "ショク",
+        "ソク"
+      ],
+      "kun": [],
+      "hanviet": "chức",
+      "meaning_vi": "nghề nghiệp; chức vụ",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "能",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 130,
+      "radical_vi": "nhục",
+      "on": [
+        "ノウ"
+      ],
+      "kun": [
+        "よ.く",
+        "あた.う"
+      ],
+      "hanviet": "năng",
+      "meaning_vi": "năng lực; khả năng",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "腹",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 130,
+      "radical_vi": "nhục",
+      "on": [
+        "フク"
+      ],
+      "kun": [
+        "はら"
+      ],
+      "hanviet": "phúc",
+      "meaning_vi": "bụng",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "船",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 137,
+      "radical_vi": "chu",
+      "on": [
+        "セン"
+      ],
+      "kun": [
+        "ふね",
+        "ふな-"
+      ],
+      "hanviet": "thuyền",
+      "meaning_vi": "thuyền; tàu",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "良",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 7,
+      "radical": 138,
+      "radical_vi": "cấn",
+      "on": [
+        "リョウ"
+      ],
+      "kun": [
+        "よ.い",
+        "-よ.い",
+        "い.い",
+        "-い.い"
+      ],
+      "hanviet": "lương",
+      "meaning_vi": "tốt",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "観",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 18,
+      "radical": 147,
+      "radical_vi": "kiến",
+      "on": [
+        "カン"
+      ],
+      "kun": [
+        "み.る",
+        "しめ.す"
+      ],
+      "hanviet": "quan",
+      "meaning_vi": "quan sát; quan điểm",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "解",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 148,
+      "radical_vi": "giác",
+      "on": [
+        "カイ",
+        "ゲ"
+      ],
+      "kun": [
+        "と.く",
+        "と.かす",
+        "と.ける",
+        "ほど.く",
+        "ほぐ.す",
+        "わか.る",
+        "さと.る"
+      ],
+      "hanviet": "giải",
+      "meaning_vi": "giải; tháo gỡ",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "許",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "キョ"
+      ],
+      "kun": [
+        "ゆる.す",
+        "もと"
+      ],
+      "hanviet": "hứa",
+      "meaning_vi": "cho phép",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "認",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "ニン"
+      ],
+      "kun": [
+        "みと.める",
+        "したた.める"
+      ],
+      "hanviet": "nhận",
+      "meaning_vi": "công nhận; thừa nhận",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "誤",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 14,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "ゴ"
+      ],
+      "kun": [
+        "あやま.る",
+        "-あやま.る"
+      ],
+      "hanviet": "ngộ",
+      "meaning_vi": "sai lầm; nhầm",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "論",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "ロン"
+      ],
+      "kun": [
+        "あげつら.う"
+      ],
+      "hanviet": "luận",
+      "meaning_vi": "luận; lý luận",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "識",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 19,
+      "radical": 149,
+      "radical_vi": "ngôn",
+      "on": [
+        "シキ"
+      ],
+      "kun": [
+        "し.る",
+        "しる.す"
+      ],
+      "hanviet": "thức",
+      "meaning_vi": "nhận biết; tri thức",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "貧",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 154,
+      "radical_vi": "bối",
+      "on": [
+        "ヒン",
+        "ビン"
+      ],
+      "kun": [
+        "まず.しい"
+      ],
+      "hanviet": "bần",
+      "meaning_vi": "nghèo",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "責",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 154,
+      "radical_vi": "bối",
+      "on": [
+        "セキ"
+      ],
+      "kun": [
+        "せ.める"
+      ],
+      "hanviet": "trách",
+      "meaning_vi": "trách nhiệm; trách mắng",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "費",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 154,
+      "radical_vi": "bối",
+      "on": [
+        "ヒ"
+      ],
+      "kun": [
+        "つい.やす",
+        "つい.える"
+      ],
+      "hanviet": "phí",
+      "meaning_vi": "chi phí; tiêu tốn",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "資",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 154,
+      "radical_vi": "bối",
+      "on": [
+        "シ"
+      ],
+      "kun": [],
+      "hanviet": "tư",
+      "meaning_vi": "tư bản; tài nguyên",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "賛",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 15,
+      "radical": 154,
+      "radical_vi": "bối",
+      "on": [
+        "サン"
+      ],
+      "kun": [
+        "たす.ける",
+        "たた.える"
+      ],
+      "hanviet": "tán",
+      "meaning_vi": "tán thành; ca ngợi",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "路",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 13,
+      "radical": 157,
+      "radical_vi": "túc",
+      "on": [
+        "ロ",
+        "ル"
+      ],
+      "kun": [
+        "-じ",
+        "みち"
+      ],
+      "hanviet": "lộ",
+      "meaning_vi": "đường",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "迷",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "メイ"
+      ],
+      "kun": [
+        "まよ.う"
+      ],
+      "hanviet": "mê",
+      "meaning_vi": "lạc; bối rối",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "追",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 162,
+      "radical_vi": "sước",
+      "on": [
+        "ツイ"
+      ],
+      "kun": [
+        "お.う"
+      ],
+      "hanviet": "truy",
+      "meaning_vi": "đuổi theo",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "限",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 170,
+      "radical_vi": "phụ",
+      "on": [
+        "ゲン"
+      ],
+      "kun": [
+        "かぎ.る",
+        "かぎ.り",
+        "-かぎ.り"
+      ],
+      "hanviet": "hạn",
+      "meaning_vi": "giới hạn",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "陽",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 12,
+      "radical": 170,
+      "radical_vi": "phụ",
+      "on": [
+        "ヨウ"
+      ],
+      "kun": [
+        "ひ"
+      ],
+      "hanviet": "dương",
+      "meaning_vi": "mặt trời; dương",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "面",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 9,
+      "radical": 176,
+      "radical_vi": "diện",
+      "on": [
+        "メン",
+        "ベン"
+      ],
+      "kun": [
+        "おも",
+        "おもて",
+        "つら"
+      ],
+      "hanviet": "diện",
+      "meaning_vi": "mặt; bề mặt",
+      "status": "draft",
+      "src": {
+        "hanviet": "manual",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "頂",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 11,
+      "radical": 181,
+      "radical_vi": "hiệt",
+      "on": [
+        "チョウ"
+      ],
+      "kun": [
+        "いただ.く",
+        "いただき"
+      ],
+      "hanviet": "đính",
+      "meaning_vi": "đỉnh; nhận",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "顔",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 18,
+      "radical": 181,
+      "radical_vi": "hiệt",
+      "on": [
+        "ガン"
+      ],
+      "kun": [
+        "かお"
+      ],
+      "hanviet": "nhan",
+      "meaning_vi": "khuôn mặt",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "願",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 19,
+      "radical": 181,
+      "radical_vi": "hiệt",
+      "on": [
+        "ガン"
+      ],
+      "kun": [
+        "ねが.う",
+        "-ねがい"
+      ],
+      "hanviet": "nguyện",
+      "meaning_vi": "mong ước; thỉnh cầu",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "類",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 18,
+      "radical": 181,
+      "radical_vi": "hiệt",
+      "on": [
+        "ルイ"
+      ],
+      "kun": [
+        "たぐ.い"
+      ],
+      "hanviet": "loại",
+      "meaning_vi": "loại; chủng loại",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    },
+    {
+      "char": "馬",
+      "jlpt": 3,
+      "joyo": true,
+      "strokes": 10,
+      "radical": 187,
+      "radical_vi": "mã",
+      "on": [
+        "バ",
+        "メ",
+        "マ",
+        "ボ",
+        "モ"
+      ],
+      "kun": [
+        "うま",
+        "ま"
+      ],
+      "hanviet": "mã",
+      "meaning_vi": "ngựa",
+      "status": "draft",
+      "src": {
+        "hanviet": "kanjidic2",
+        "jlpt": "jlpt-tanos",
+        "joyo": "kanjidic2",
+        "kun": "kanjidic2",
+        "meaning_vi": "kanjidic2~ai",
+        "on": "kanjidic2",
+        "radical": "kanjidic2",
+        "radical_vi": "auto",
+        "strokes": "kanjidic2"
+      }
+    }
+  ]
+}

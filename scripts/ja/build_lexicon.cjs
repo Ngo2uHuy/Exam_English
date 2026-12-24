@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Sinh content/ja/vocab/n{5,4}.json, content/ja/kanji/{kanji,courses}.json
 // từ scripts/ja/data/*.tsv (trích từ nguồn mở) và scripts/ja/authoring/* (tự soạn).
+// Cấp N3 trở lên: scripts/ja/data/import/n<cấp>{,_kanji}.tsv (import_level.cjs) + authoring/fill_n<cấp>_NNN.txt
+// (AI/người lấp chỗ nguồn thiếu, mỗi dòng id|field|value|src) -> content/ja/vocab/n<cấp>.json,
+// content/ja/kanji/{kanji,courses}_n<cấp>.json, có src từng trường.
 //   --check  sinh lại và so byte với file trong repo
 const { fs, path, root, dataDir, authDir, readTsv, isHan, allKana, allHira, allKata, toHira, splitFields, parseFuri, loadHanviet, loadRadicals, loadUnihan, readLines } = require('./lib.cjs');
 const check = process.argv.includes('--check');
@@ -259,6 +262,126 @@ outputs['content/ja/kanji/courses.json'] = JSON.stringify({
 }, null, 2) + '\n';
 stats.kanji = jaKanji.length; stats.kanjiExtra = extraKanji.length; stats.kanjiReviewed = jaKanji.filter(k => k.status === 'reviewed').length;
 stats.warnings = warns.length; stats.strokeDiffAdobe = strokeDiff;
+
+// --- cấp nhập từ nguồn (N3 trở lên) ---
+const importDir = path.join(dataDir, 'import');
+const importLevels = fs.existsSync(importDir) ? fs.readdirSync(importDir).map(n => /^n(\d)\.tsv$/.exec(n)).filter(Boolean).map(m => +m[1]).sort().reverse() : [];
+const isAi = src => src === 'ai' || src === 'ai-norm' || src.endsWith('~ai');
+// File vá: id|field|value|src (furigana không chứa '|' ở các trường vá). id từ là id JSON; kanji là kanji:<chữ>.
+const fills = new Map();
+for (const fn of fs.readdirSync(authDir).filter(n => /^fill_n\d_\d{3}\.txt$/.test(n)).sort()) {
+  for (const l of readLines(path.join(authDir, fn))) {
+    const p = l.split('|');
+    if (p.length !== 4 || !p[0] || !p[1] || !p[2].trim() || !p[3]) { fail(`${fn}: dòng phải là id|field|value|src: ${l.slice(0, 40)}`); continue; }
+    const k = p[0] + '|' + p[1];
+    if (fills.has(k)) fail(`${fn}: trùng ${k}`);
+    fills.set(k, { value: p[2].trim(), src: p[3], file: fn, used: false });
+  }
+}
+function patched(id, field, value, src) {
+  const f = fills.get(id + '|' + field);
+  if (!f) return [value, src];
+  f.used = true;
+  if (value && src && isAi(f.src) && !isAi(src)) { fail(`${f.file}: ${id} ${field}: dòng AI đè giá trị có nguồn ${src}`); return [value, src]; }
+  return [f.value, f.src];
+}
+const SRC_IMPORT = 'Danh sách từ và cấp: Jonathan Waller, tanos.co.uk/jlpt (CC BY). Từ loại, tự/tha động từ, thường viết kana, thứ tự tần suất: JMdict (CC BY-SA 4.0, EDRDG). Hán Việt: ghép từ âm từng chữ (bảng kanji của dự án, KANJIDIC2 CC BY-SA 4.0). Nghĩa Việt: Wiktionary tiếng Việt qua kaikki.org (CC BY-SA 4.0) khi khớp cả chữ lẫn cách đọc, còn lại AI dịch từ nghĩa Anh JMdict (draft). Câu ví dụ, furigana và bản dịch: Tatoeba (CC BY 2.0 FR), bản dịch thiếu do AI dịch (draft). Nguồn từng trường ghi trong src. Tệp phát hành theo CC BY-SA 4.0.';
+const kanjiOrder = { 3: 45, 2: 55, 1: 65 }, vocabOrder = { 3: 25, 2: 27, 1: 29 };
+const tableKanji = new Map(jaKanji.map(k => [k.char, k]));
+for (const lv of importLevels) {
+  const kRows = new Map(readTsv(path.join(importDir, `n${lv}_kanji.tsv`)).map(r => [r[0], { listed: r[1] === '1', strokes: +r[2], radical: +r[3], grade: r[4] ? +r[4] : null, on: r[6].split(' ').filter(Boolean), kun: r[7].split(' ').filter(Boolean), hv: r[8] ? r[8].split(',') : [] }]));
+  const kHv = ch => { const h = hvOf(ch); if (h) return [h, null]; const r = kRows.get(ch); return patched(`kanji:${ch}`, 'hanviet', r && r.hv[0] || null, r && r.hv[0] ? 'kanjidic2' : null); };
+  const list = [];
+  for (const r of readTsv(path.join(importDir, `n${lv}.tsv`))) {
+    const [term, kana, seq, pos, trans, uk, rank, , meaning, meaningSrc, exId, exJa, exFuri, exVi, exViSrc, , exEn] = r;
+    const key = term + ':' + kana;
+    const n = (baseCount.get(key) || 0) + 1; baseCount.set(key, n);
+    const id = `ja:${key}` + (n > 1 ? `#${n}` : '');
+    if (seenId.has(id)) fail(`trùng id ${id}`); seenId.add(id);
+    const src = { term: 'jlpt-tanos' };
+    const [mv, ms] = patched(id, 'meaning_vi', meaning, meaningSrc);
+    if (!mv) fail(`${id}: thiếu nghĩa (thêm dòng ${id}|meaning_vi|...|src vào fill_n${lv}_NNN.txt)`); else src.meaning_vi = ms;
+    let hv = null, prev = null; const hvs = [];
+    for (const c of term) {
+      if (!isHan(c)) continue;
+      if (c === '々') { hvs.push(prev); continue; }
+      const [h] = kHv(c); hvs.push(h); prev = h;
+    }
+    if (hvs.length && hvs.every(Boolean)) hv = hvs.join(' ');
+    const ja = { kana };
+    src['ja.kana'] = 'jlpt-tanos';
+    if (hv) { ja.hanviet = hv; src['ja.hanviet'] = 'auto'; }
+    ja.jlpt = lv; src['ja.jlpt'] = 'jlpt-tanos';
+    ja.pos = pos.split(',').filter(Boolean); src['ja.pos'] = `jmdict-e:${seq}`;
+    for (const p of ja.pos) if (!POS.has(p)) fail(`${id}: từ loại lạ ${p}`);
+    if (uk) { ja.usually_kana = true; src['ja.usually_kana'] = `jmdict-e:${seq}`; }
+    if (trans) { ja.trans = trans === 't' ? 'transitive' : 'intransitive'; src['ja.trans'] = `jmdict-e:${seq}`; }
+    // Câu ví dụ chỉ hiện khi có bản Việt (Tatoeba hoặc dòng vá); bản Anh chỉ là đầu vào để dịch.
+    const [vi, viSrc] = patched(id, 'ja.examples.0.vi', exVi, exViSrc);
+    if (exId && vi) {
+      const fr = parseFuri(exFuri);
+      if (fr.errors.length || fr.plain !== exJa) fail(`${id}: furigana ví dụ sai: ${exFuri}`);
+      ja.examples = [{ ja: exJa, furigana: exFuri, vi, src: `tatoeba-jpn:${exId}`, vi_src: viSrc }];
+    } else if (vi) fail(`${id}: có bản dịch nhưng không có câu ví dụ`);
+    if (viSrc && viSrc.startsWith('tatoeba-eng:') && !exEn) fail(`${id}: vi_src ${viSrc} nhưng câu không có bản Anh`);
+    ja.status = 'draft';
+    list.push({ rank: +rank, order: list.length, rec: { id, term, meaning_vi: mv || '', image_url: null, ja, src: Object.fromEntries(Object.entries(src).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) } });
+  }
+  // Học theo tần suất JMdict (§4.4), mỗi bài 20 từ.
+  const cid = `jlpt-n${lv}`, sorted = [...list].sort((a, b) => a.rank - b.rank || a.order - b.order);
+  const course_lessons = [], course_words = [];
+  for (let i = 0; i * 20 < sorted.length; i++) {
+    const part = sorted.slice(i * 20, (i + 1) * 20), lid = `${cid}-l${String(i + 1).padStart(2, '0')}`;
+    course_lessons.push({ id: lid, course_id: cid, title: `N${lv} · Bài ${i + 1}`, subtitle: part.slice(0, 5).map(w => w.rec.term).join(' · '), emoji: '📙', image_url: null, order: i + 1 });
+    for (const w of part) course_words.push({ id: w.rec.id, lesson_id: lid, term: w.rec.term, meaning_vi: w.rec.meaning_vi, image_url: null, ja: w.rec.ja, src: w.rec.src });
+  }
+  stats.byLevel[lv] = { words: course_words.length, lessons: course_lessons.length, examples: course_words.filter(w => w.ja.examples).length };
+  outputs[`content/ja/vocab/n${lv}.json`] = JSON.stringify({
+    source: SRC_IMPORT,
+    courses: [{ id: cid, slug: cid, title: `JLPT N${lv}`, goal: `Từ vựng JLPT N${lv}`, description: `${course_words.length} từ JLPT N${lv} chưa có ở N5–N4, xếp theo tần suất. Nghĩa Việt và bản dịch ví dụ phần lớn do AI dịch, đang chờ rà.`, order: vocabOrder[lv], lang: 'ja' }],
+    course_lessons, course_words,
+  }, null, 2) + '\n';
+  // Kanji danh sách cấp này chưa có trong bảng: thêm bản ghi KANJIDIC2; khóa kanji gồm mọi chữ trong danh sách.
+  const newKanji = [];
+  for (const [ch, k] of kRows) {
+    if (!k.listed || tableKanji.has(ch)) continue;
+    const [h, hs] = kHv(ch);
+    const [m, ms] = patched(`kanji:${ch}`, 'meaning_vi', null, null);
+    if (!h || !m) { fail(`kanji ${ch}: thiếu Hán Việt/nghĩa (dòng kanji:${ch}|meaning_vi|...|src)`); continue; }
+    if (!(k.strokes >= 1 && k.strokes <= 30) || !(k.radical >= 1 && k.radical <= 214)) fail(`kanji ${ch}: số nét/bộ`);
+    if (!k.on.every(allKata)) fail(`kanji ${ch}: on phải là katakana`);
+    const o = { char: ch, jlpt: lv };
+    if (k.grade && k.grade <= 8) o.joyo = true;
+    o.strokes = k.strokes; o.radical = k.radical; o.radical_vi = radicals[k.radical - 1];
+    o.on = k.on; o.kun = k.kun; o.hanviet = h; o.meaning_vi = m; o.status = 'draft';
+    const src = { hanviet: hs || 'manual', jlpt: 'jlpt-tanos', kun: 'kanjidic2', meaning_vi: ms, on: 'kanjidic2', radical: 'kanjidic2', radical_vi: 'auto', strokes: 'kanjidic2' };
+    if (o.joyo) src.joyo = 'kanjidic2';
+    if (!o.kun.length) delete src.kun;
+    if (!o.on.length) delete src.on;
+    o.src = Object.fromEntries(Object.entries(src).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+    newKanji.push(o); tableKanji.set(ch, o);
+  }
+  outputs[`content/ja/kanji/kanji_n${lv}.json`] = JSON.stringify({
+    source: `Kanji JLPT N${lv} chưa có trong kanji.json. Danh sách và cấp: Jonathan Waller, tanos.co.uk/jlpt (CC BY). Số nét, bộ thủ, Jōyō, âm on/kun, Hán Việt: KANJIDIC2 (CC BY-SA 4.0, EDRDG). Nghĩa Việt: AI dịch từ nghĩa Anh KANJIDIC2 (draft). Nguồn từng trường ghi trong src. Tệp phát hành theo CC BY-SA 4.0.`,
+    ja_kanji: newKanji,
+  }, null, 2) + '\n';
+  const cardList = [...kRows].filter(([, k]) => k.listed).map(([ch]) => tableKanji.get(ch)).filter(Boolean)
+    .sort((a, b) => (kRows.get(a.char).grade || 99) - (kRows.get(b.char).grade || 99) || a.strokes - b.strokes || a.char.codePointAt(0) - b.char.codePointAt(0));
+  const kcid = `jlpt-kanji-n${lv}`, kL = [], kW = [];
+  const parts = Math.ceil(cardList.length / 10), size = Math.ceil(cardList.length / parts);
+  for (let i = 0; i < parts; i++) {
+    const chunk = cardList.slice(i * size, (i + 1) * size), lid = `${kcid}-l${String(i + 1).padStart(2, '0')}`;
+    kL.push({ id: lid, course_id: kcid, title: `Kanji N${lv} - bài ${i + 1}`, subtitle: chunk.map(k => k.char).join(' '), emoji: '🈶', image_url: null, order: i + 1 });
+    for (const k of chunk) kW.push({ id: `jak:${k.char}`, lesson_id: lid, term: k.char, meaning_vi: `${k.hanviet} — ${k.meaning_vi}`, image_url: null, ja: { kind: 'kanji', jlpt: lv } });
+  }
+  stats[`kanjiN${lv}`] = cardList.length; stats[`kanjiNewN${lv}`] = newKanji.length;
+  outputs[`content/ja/kanji/courses_n${lv}.json`] = JSON.stringify({
+    source: `Khóa kanji N${lv} sinh tự động từ content/ja/kanji/kanji.json và kanji_n${lv}.json (xem nguồn trong hai file đó).`,
+    courses: [{ id: kcid, slug: kcid, title: `Kanji JLPT N${lv}`, goal: `Kanji JLPT N${lv}`, description: `${cardList.length} chữ kanji JLPT N${lv} với âm on/kun, Hán Việt và nghĩa Việt.`, order: kanjiOrder[lv], lang: 'ja' }],
+    course_lessons: kL, course_words: kW,
+  }, null, 2) + '\n';
+}
+for (const [k, f] of fills) if (!f.used) fail(`${f.file}: id/field không khớp mục nào: ${k}`);
 
 if (process.argv.includes('--warn')) console.error(warns.join('\n'));
 if (errors.length) { console.error(errors.slice(0, process.argv.includes('--all') ? 1e9 : 120).join('\n')); console.error(`${errors.length} lỗi`); process.exit(1); }

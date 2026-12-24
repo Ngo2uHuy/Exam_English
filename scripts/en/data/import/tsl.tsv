@@ -1,0 +1,585 @@
+# TSL: từ chưa có trong kho app (đã trừ từ của danh sách trước), theo hạng. Sinh bằng scripts/en/import_level.cjs.
+# Nguồn: lemma, rank = tsl; pos, meaning, ipa = kaikki-viwiktionary (CC BY-SA 4.0; via = lấy từ mục của cách viết khác); ex = tatoeba-eng, ex_vi = tatoeba-vie (CC BY 2.0 FR).
+# rank	lemma	pos	meaning	ipa	via	ex_id	ex_en	ex_vi_id	ex_vi
+1	mister	noun	ông; như sir; người thường (đối lại với quý tộc)			327147	"Mister"ing a tick? You're a funny kid.		
+2	vacation	noun	sự bỏ trống, sự bỏ không; sự bỏ, sự thôi			259042	I went to Los Angeles on vacation last month.	1543744	Tháng rồi tôi vừa đi nghỉ ở Los Angeles.
+4	e-book					13675162	I downloaded the e-book.	13675728	Tôi đã tải sách điện tử về.
+9	fax	noun	bản fax			1798994	Why did I forget to write the fax number?		
+10	o'clock					11304630	I have lunch at one o'clock in the afternoon.	11304633	Tôi ăn trưa lúc một giờ chiều.
+11	sincerely	adverb	thành thật, thật thà, ngay thật, chân thành, thành khẩn			1477303	I won’t forgive you unless you apologise sincerely.	1542940	Tôi sẽ không tha thứ cho bạn trừ khi bạn thành thật xin lỗi.
+12	sometime	adverb	một lúc nào đó ((cũng) some_time); trước kia			4665520	Maybe I'll call you sometime.	5145670	Có lẽ tôi sẽ gọi cho cậu lúc nào đó.
+21	noon	noun	trưa, buổi trưa; đỉnh cao nhất (trong sự nghiệp... )	/nuːn/		1581152	Sometimes I like a lie-in until noon on Sunday mornings.	1581155	Thỉnh thoảng sáng chủ nhật, tôi thích ngủ nướng đến tận trưa.
+31	cloth	noun	vải; khăn; khăn lau; khăn trải (bàn); áo thầy tu			253182	I bought many types of cloth.	13870253	Tôi đã mua nhiều loại vải.
+34	traveler	noun	người đi, người đi du lịch, người đi du hành, lữ khách, người hay đi			325579	There are many rest stops along the freeway for the convenience of travelers.	1548738	Có nhiều điểm dừng dọc đường tạo sự thuận lợi cho khách du lịch.
+35	caller	noun	người đến thăm, người gọi			279321	The caller refused to give us his name.		
+36	subway	noun	đường ngầm, hầm ngầm			11399211	Subway is a train that goes underground.	11399212	Tàu điện ngầm là tàu chạy dưới lòng đất.
+43	cafeteria	noun	quán ăn tự phục vụ			13502326	I had lunch in the school cafeteria today.	13503032	Tôi ăn trưa ở căng tin trường hôm nay.
+51	preview	noun	sự xem trước, sự duyệt trước (phim ảnh, ảnh... )			1211845	The freakin' previews scare the crap out of me!		
+52	attendant	adjective	tham dự, có mặt; đi theo, kèm theo			48538	The plan was supported by practically all the attendants.		
+56	clue	noun	đầu mối; manh mối; dòng tư tưởng; mạch câu chuyện			11364029	On the contrary, we have a clue.	11364034	Ngược lại, chúng ta có một manh mối.
+68	inference	noun	sự suy ra, sự luận ra; điều suy ra, điều luận ra; kết luận			12285295	Select the statements which are observations rather than inferences.		
+69	cellphone					1021047	Please don't look at your cellphone while we're eating.		
+78	tactic	noun	chiến thuật quân sự			280046	I suggest we adopt flexible tactics for the moment.		
+82	replacement	noun	sự thay thế; vật thay thế, người thay thế; sự đặt lại chỗ cũ			2831186	I hadn't thought about something: about the replacement glasses.		
+83	dine	verb	ăn cơm (trưa, chiều)			11223952	The dog isn't allowed in the dining room.	11262318	Con chó không được phép vào phòng ăn.
+85	coworker	noun	bạn cùng làm việc với nhau; bạn đồng nghiệp			2805570	His coworker pulled the rug out from under him.		
+86	upcoming	adjective	chỉ những gì sắp diễn ra			13891097	What do you think about the upcoming election?	13896379	Bạn nghĩ gì về cuộc bầu cử sắp tới?
+87	cabinet	noun	tủ (có nhiều ngăn, đựng đồ dạc quý); vỏ (máy thu thanh, máy ghi âm)			45487	The minister was obliged to resign from the cabinet.		
+89	explanatory	adjective	để giảng, để giảng giải, để giải nghĩa; để giải thích, để thanh minh			3361950	Is the drawing quite explanatory?		
+90	instructor	noun	người dạy, thầy giáo; trợ giáo (đại học)			19004	My driving instructor says I should be more patient.		
+93	supermarket	noun	cửa hàng tự động lớn (bán đồ ăn và đồ dùng trong nhà)			11333146	I'm going to buy some apples at the supermarket.	11333147	Tôi sẽ mua một ít táo ở siêu thị.
+97	underline	noun	đường gạch dưới (một chữ... )			10385963	I underlined all the words that I didn't know.		
+98	electrical	adjective	điện			2549886	We need an electrical engineer for this job.	6275715	Bọn mình cần thợ điện để làm việc này.
+99	airplane	noun	máy bay, tàu bay	/ˈɛrˌpleɪn/		317989	Airplanes have taken the place of electric trains.	1571592	Máy bay đã thế chỗ của xe điện.
+101	exit	noun	sự đi vào (của diễn viên); sự ra, sự đi ra, sự đi khỏi	/ˈɛksɪt/		323757	The blind man felt his way toward the exit.	6535216	Người đàn ông mù lần mò về phía lối ra.
+104	birthday	noun	ngày sinh; lễ sinh nhật			315753	She gave me an album as a birthday present.	11344728	Cô ấy đã tặng tôi một cuốn album làm quà sinh nhật.
+105	café	noun	tiệm cà phê; quán ăn; tiệm rượu	/ˌkæˈfeɪ/		1798424	The manager is having his breakfast at a café.		
+110	renew	verb	hồi phục lại, làm hồi lại; thay mới, đổi mới			2953151	It's time for you to renew your domain name.		
+114	mini	noun	xe mini (một loại xe nhỏ); váy mini (một loại váy cộc)			9935668	He bought a mini fridge for his dorm room.		
+118	closet	noun	buồng nhỏ, buồng riêng; phòng để đồ; phòng kho			256305	I was afraid of being put into a closet.		
+119	unreal	adjective	không thực, không thực tế, h o huyền			3451653	I find the concept of Globish restrictive and unreal.		
+120	distractor	noun	người làm phân tâm, quấy rầy, sao đãng, không tập trung						
+121	expire	verb	thở ra	/ɪkˈspaɪə(ɹ)/		1434573	My driver's license expires at the end of this month.	13769766	Bằng lái xe của tôi sẽ hết hạn vào cuối tháng.
+122	folder	noun	bìa hay vỏ của tập hồ sơ, chứa các hồ sơ			5975	In which folder did you save the file?	13769957	Bạn đã lưu tệp vào thư mục nào rồi?
+123	photocopy	noun	bản sao chụp			2142989	Do you make photocopies? I need ten of them.		
+125	sunny	adjective	nắng, có nhiều ánh nắng; vui vẻ, hớn hở, tươi sáng			2035	I have to do laundry while it's still sunny.	5886	Tôi phải giặt đồ trong khi trời còn nắng.
+129	shortly	adverb	không lâu nữa, chẳng mấy chốc; vắn tắt, tóm lại; cộc lốc			489573	Your Unikey Vietnamese Input Method download will start shortly.	13340586	Bộ gõ tiếng Việt Unikey của bạn sẽ sớm được tải xuống.
+132	copier	noun	người sao lục, người chép lại; người bắt chước, người mô phỏng			12277697	I'm off to the library to use the copier.		
+141	merger	noun	sự hợp, sự hợp nhất (nhiều công ty lại làm một... )			22385	The office has been topsy-turvy since the merger upset everything.		
+145	rewrite	verb	viết lại, chép lại; viết lại theo một hình thức khác			57230	You should rewrite this sentence. It doesn't make sense.		
+151	indoor	adjective	trong nhà			26930	I stayed indoors because it rained.	9734350	Tôi ở trong nhà vì trời mưa.
+154	container	noun	cái đựng, cái chứa (chai, lọ, bình, thành, hộp...), vật chứa; côngtenơ			9086648	Algeria is building a world-class container port in Tipasa.		
+155	drawer	noun	người kéo; người nhổ (răng); người lính (séc... ); người vẽ			7735125	I'm going to keep this in the top drawer.	10257769	Tôi sẽ cất nó ở ngăn tủ trên cùng.
+156	lab	noun	phòng thí nghiệm; phòng pha chế			396727	He runs off to the lab every half hour.		
+158	bulletin	noun	thông cáo, thông báo; tập san			12195459	Tom put up some bulletin boards at the company.		
+169	briefcase	noun	cái cặp để giấy tờ, tài liệu			554211	I left my briefcase on the bus.	5772397	Tôi để quên cái cặp táp trên xe buýt.
+174	overnight	adverb	qua đêm; đêm trước			14082859	This book promises to turn its readers into billionaires overnight.	14083108	Cuốn sách này hứa hẹn sẽ biến độc giả thành tỉ phú chỉ sau một đêm.
+176	commuter	noun	người đi làm bằng vé tháng			278411	Commuters were deprived of their transport by the strike.		
+179	advisor	noun	người khuyên bảo, người chỉ bảo, cố vấn			394939	The student is optimistic, but his advisor is a pessimist.		
+180	cartridge	noun	đạn, vỏ đạn; đầu máy quay đĩa; cuộn phim chụp ảnh			481732	Please replace the empty ink cartridge in the printer.		
+181	cloudy	adjective	có mây phủ, đầy mây; u ám; đục, vẩn			11273470	The sky was dark and cloudy last night.	11273471	Bầu trời tối và đầy mây vào đêm qua.
+182	photographer	noun	nhà nhiếp ảnh, thợ nhiếp ảnh			11356357	He is a great photographer and is famous for his beautiful pictures.	11356359	Anh ấy là một nhiếp ảnh gia tuyệt vời và nổi tiếng với những bức ảnh đẹp đẽ của mình.
+183	shopper	noun	người đi mua hàng			279518	This street will come alive with shoppers on Saturday.		
+184	tag	noun	một nhãn nhỏ; một trò chơi trẻ con, giống như chơi đồ			8078983	Attach this tag to your suitcase.	13342797	Gắn cái nhãn này vào va li của bạn đi.
+185	announcer	noun	người loan báo, người báo tin			68343	The mother of that child is an announcer.	4608370	Mẹ của đứa bé kia là một phát thanh viên.
+194	weekday	noun	ngày thường trong tuần (bất cứ ngày nào trừ ngày chủ nhật)	/ˈwikˌdeɪ/		3086256	The weekdays are: Monday, Tuesday, Wednesday, Thursday, and Friday.		
+201	cleaner	noun	người lau chùi, người quét tước, người rửa ráy; thoạ đánh giày, thợ tẩy quần áo, thợ nạo vét (kênh, máng... )			6660038	I sent all of my suits to the cleaners.		
+203	headquarter					13516698	We have a secret headquarters.	13517464	Chúng tôi có một trụ sở bí mật.
+207	alike	adjective	giống, tương tự			14082888	You and Tom look nothing alike.	14083107	Bạn và Tom trông không hề giống nhau.
+208	flavor	noun	hương vị, mùi vị, vị ngon, mùi thơm; hương vị phảng phất	/ˈfleɪvə/		4702960	I will eat coffee flavored pudding.	9037742	Tôi sẽ ăn món pudding cà phê.
+219	annoy	verb	làm trái ý, làm khó chịu, làm bực mình; chọc tức, làm cho tức giận			1687	So annoying... Now I get a headache whenever I use the computer!	13870179	Phiền quá... Hễ khi nào dùng máy tính, tôi lại đau đầu.
+223	quit	adjective	vị ngữ thoát khỏi, giũ sạch được	/kwɪt/		65012	The chances are that she'll quit her job.	9015794	Có khả năng là cô ấy sẽ nghỉ việc.
+228	trainer	noun	người dạy (súc vật); người huấn luyện, huấn luyện viên			8742434	Tom works as an elephant trainer in a circus.		
+233	midnight	noun	nửa đêm, mười hai giờ đêm			2961440	Tom never goes to sleep before midnight.	6275232	Tom chả bao giờ đi ngủ trước nửa đêm.
+235	rainy	adjective	có mưa; có nhiều mưa; hay mưa			26684	There is no telling when the rainy season will be over.	13841090	Không có dấu hiệu cho thấy mùa mưa sắp kết thúc.
+239	unhappy	adjective	không có hạnh phúc, khổ sở, khốn khổ			67026	For all his wealth and fame, he is unhappy.	9419030	Mặc dù sở hữu nhiều tài sản và danh tiếng đến thế, nhưng anh ấy lại không hạnh phúc.
+243	incomplete	adjective	thiếu, chưa đầy đủ; chưa hoàn thành, chưa xong			13494222	Misunderstandings often arise from incomplete information.	13496498	Sự hiểu lầm thường bắt nguồn từ thông tin không hoàn chỉnh.
+246	dock	noun	giống cây chút chít; khấu đuôi (ngựa... )			2268114	The engineers drew up plans for a new dock.	3467902	Những người kỹ sư vẽ ra các kế hoạch cho bến tàu mới.
+248	lately	adverb	cách đây không lâu, mới gần đây			592855	Speaking of Mr. Tanaka, have you seen him lately?	592862	Nói về ông Tanaka, anh có trông thấy ông ta gần đây không?
+249	machinery	noun	máy móc,cơ giới; cách cấu tạo, cơ cấu các bộ phận máy; bộ máy, cơ quan			8295570	The viruses commandeer the internal machinery of their hosts.		
+250	presenter	noun	người dẫn chương trình (trên truyền thanh hoặc truyền hình), xướng ngôn viên			3693322	A drunk TV presenter vomited during a live broadcast.		
+251	seldom	adverb	ít khi, hiếm khi			389172	Being careful about his health, he seldom gets sick.	5754205	Rất quan tâm đến sức khỏe nên anh ấy hiếm khi bị ốm.
+259	memorandum	noun	sự ghi để nhớ; giác thư, bị vong lục			3652777	This memorandum shall be published in the Federal Register.		
+261	suite	noun	dãy, bộ; đoàn tuỳ tùng; tổ khúc			13580101	This car is perfectly suited to my needs.	13581103	Chiếc ô tô này hoàn toàn phù hợp với nhu cầu của tôi.
+264	cater	verb	cung cấp thực phẩm, lương thực; phục vụ cho, mua vui cho, giải trí cho			21338	This is a store that caters specially to students.	337944	Cửa hàng này chỉ phục vụ học sinh sinh viên.
+265	dental	adjective	(Thuộc) răng; (Thuộc) nha khoa			11277770	The doctor will have to check their dental records.	11277771	Bác sĩ sẽ phải kiểm tra các hồ sơ nha khoa của họ.
+267	lounge	noun	sự đi thơ thẩn, sự lang thang không mục đích			248563	We ate a quick lunch in a coffee lounge.		
+268	painter	noun	thợ sơn, hoạ sĩ			7520808	I know that Tom is a painter.	9375127	Tôi biết Tom là một họa sĩ.
+273	stack	noun	cây rơm, đụn rơm; xtec (đơn vị đo gỗ bằng khoảng 3 mét khối)			27532	Only one stack had a real bill on top.		
+275	salesperson	noun	người bán hàng			44854	The salesperson persuaded her to buy the dress.		
+277	completion	noun	sự hoàn thành, sự làm xong; sự làm cho hoàn toàn, sự làm cho đầy đủ			59444	This building is near completion.	3620510	Toà nhà này sắp hoàn thành rồi.
+279	garbage	noun	lòng, ruột (thú... ); rác (nhà bếp)			11278056	I think their ideas are a lot of garbage.	11278057	Tôi nghĩ các ý tưởng của họ rất vớ vẩn.
+280	omit	verb	bỏ sót, bỏ quên, bỏ đi (một từ... )	/əʊˈmɪt/		43944	You can omit the last chapter of the book.		
+281	spite	noun	sự giận, sự không bằng lòng; sự thù oán; mối hận thù			26774	He went out in spite of the rain.	1541951	Anh ta đi ra ngoài bất chấp cơn mưa.
+283	cab	noun	xe tắc xi; xe ngựa thuê; buồng lái; cabin, buồng lái (ở xe vận tải)			8762117	The cab driver was Muslim.	8961865	Người tài xế taxi đó là người Hồi giáo.
+285	ladder	noun	thang ((nghĩa đen) & (nghĩa bóng))			255386	I went up to the roof by means of a ladder.	9006352	Tôi đã dùng thang để leo lên mái nhà.
+290	defective	adjective	có thiếu sót, có nhược điểm; có tật xấu, có khuyết điểm; kém, không hoàn toàn			306426	They replaced the defective TV with a new one.		
+292	leak	noun	lỗ thủng, lỗ rò, khe hở; chỗ dột (trên mái nhà); sự rò; độ rò			1418224	The roof leaks every time it rains.	1550462	Mái dột mỗi khi trời mưa.
+295	renewal	noun	sự phục hồi, sự khôi phục, sự tái sinh; sự thay mới, sự đổi mới			12365389	At that time, there was a successful social renewal.		
+299	delete	verb	gạch đi, xoá đi, bỏ đi	/dɪˈliːt/		13917077	You should delete any unnecessary words from your thesis.	13918408	Bạn nên xoá hết những từ không cần thiết ra khỏi luận văn của bạn.
+300	illogical	adjective	không lôgíc, phi lý			9989094	Some observers think the debate is fundamentally illogical.		
+301	pet	noun	cơn giận, cơn giận dỗi; con vật yêu quý, vật cưng			2820767	My mother won't let us keep pets in the house.	5758853	Mẹ tôi sẽ không cho chúng tôi nuôi thú cưng trong nhà.
+304	cabin	noun	cabin, buồng ngủ (ở tàu thuỷ, máy bay); nhà gỗ nhỏ, túp lều			62346	This is snowy weather is giving me cabin fever.		
+305	conductor	noun	người chỉ huy, người chỉ đạo, người điều khiển, người dẫn đường			21978	Judging from his appearance, he must be the conductor.		
+310	congratulation	noun	sự chúc mừng, sự khen ngợi; lời chúc mừng, lời khen ngợi			260711	I wired him a message of congratulation on his graduation.		
+312	graph	noun	đồ thị; mạch			10893427	When would you use a graph database versus a relational database?	13334143	Khi nào thì bạn nên dùng một cơ sở dữ liệu đồ thị thay cho cơ sở dữ liệu quan hệ?
+313	taker	noun	người lấy, người nhận; người nhận đánh cuộc			2755198	Many innocent people were saved from the hostage takers.		
+316	banker	noun	chủ ngân hàng, giám đốc ngân hàng; người có cổ phần ở ngân hàng			287097	There is nothing of the banker in his bearing.		
+317	behalf	noun	on (in) behalf of thay mặt cho, nhân danh			1549295	I'm appealing on behalf of the famine victims.	1549294	Tôi khẩn khoản kêu gọi các ngài nhân danh các nạn nhân của vụ đói kém.
+320	paycheck					2954872	You'll be receiving your last paycheck in the mail.		
+323	seller	noun	người bán, người phát hàng; thứ bán được, đồ bán được			5263951	The seller weighs the cheese on the copper scales.		
+325	sightsee	verb	tham quan; du lãm			20927	I want to get a sightseeing visa.	1818184	Tôi muốn có một thị thực du lịch.
+332	fountain	noun	suối nước, nguồn sông; vòi nước, vòi phun (công viên); máy nước			3064590	A young woman was playing a guitar while singing along in front of the fountain.	13485407	Một cô gái đang vừa chơi ghi ta vừa hát theo ở trước đài phun nước.
+333	juice	noun	nước ép (của quả, thịt, rau); dịch			65662	The waitress set a glass of juice in front of me.	8991765	Người nữ bồi bàn đã đặt một cốc nước quả trước mặt tôi.
+334	lane	noun	làn (đường); đường nhỏ, đường làng; đường hẻm, ngõ hẻm (ở thành phố)			36583	It is a long lane that has no turning.		
+341	cumulative	adjective	tích lũy, dồn lại, chồng chất mãi lên			9445676	Lost sleep has a cumulative effect, I've been told.		
+347	organizer	noun	người tổ chức; người tổ chức nghiệp đoàn			9481382	As one of the organizers, I've been very busy.		
+351	booklet	noun	cuốn sách nhỏ			8305415	The ukelele chords are always in her CD booklet.		
+352	conditioner	noun	air-conditioner; người thử, người kiểm tra phẩm chất (hàng hoá)			7180192	Tom said that he's been trying to fix the air conditioner all day.	8961892	Tom nói là anh ta đã cố sửa cái điều hòa cả ngày.
+353	enroll	verb	tuyển (quân... ); kết nạp vào, ghi tên cho vào (hội... )			68808	I'd like to enroll you as a member of our club.	1550250	Tôi muốn nhận cậu trở thành thành viên của câu lạc bộ của chúng tôi.
+354	frustrate	verb	làm thất bại, làm hỏng; làm thất vọng, làm vỡ mộng			8860310	I don't doubt that the delay will frustrate her.		
+358	packet	noun	gói nhỏ; tàu chở thư ((cũng) packet boat)			5786069	Soon you are going to receive a valuable packet.		
+359	plumber	noun	thợ hàn chì			681811	The plumber pumped the water out of the pipe.		
+361	auto	noun	xe ô tô			65544	Our car is being repaired at the auto shop.		
+364	definite	adjective	xác định, định rõ; rõ ràng; hạn định			43940	There is a definite time to return the book.		
+366	efficiently	adverb	có hiệu quả, hiệu nghiệm; ưu việt (tiết kiệm, gọn, nhanh chóng)			8629806	The government and health authorities responded promptly and efficiently.		
+371	oven	noun	lò (để hấp bánh, để dùng trong thí nghiệm hoá học)			11275853	The chicken is cooking in the oven.	11275854	Gà đang được nấu trong lò.
+372	pant	noun	sự thở hổn hển; sự đập thình thình (ngực... ); hơi thở hổn hển			1553	Oh, my white pants! And they were new.	5764	Kìa mấy cái quần trắng của mình! Vẫn còn mới!
+373	profitable	adjective	có lợi, có ích; sinh lãi, mang lợi			17952	What you've done is profitable only to the enemy.		
+379	broker	noun	người môi giới, người mối lái buôn bán; người bán đồ cũ			12832823	So, brokers, what do you want to give me?		
+384	thoroughly	adverb	hoàn toàn, hoàn hảo; hết mực, hết sức, rất			11273410	I want time to study this contract thoroughly before signing it.	11273411	Tôi muốn có thời gian để nghiên cứu hợp đồng này kỹ lưỡng trước khi ký nó.
+385	trash	noun	bã; bã mía ((cũng) cane-trash); cành cây tỉa bớt			4014283	You forgot to take the trash out this morning.	5150498	Bạn đã quên mang rác ra ngoài sáng nay.
+387	windy	adjective	có gió, lắm gió, lộng gió; mưa gió, gió bão; đầy hơi			13614945	The weather's often windy and cool in autumn.	13615179	Trời thường có gió và mát vào mùa thu.
+389	ferry	noun	bến phà; phà; quyền chở phà			23009	We had a rough crossing on an old ferry.		
+390	finalize	verb	làm xong, hoàn thành; vào chung kết			676315	The divorce was finalized this morning at the attorney's office.		
+393	loyal	adjective	trung thành, trung nghĩa, trung kiên			6044274	Tom is a famous restaurateur with a loyal following.		
+394	luncheon	noun	tiệc trưa			271165	It was a good luncheon, as hotels go.		
+395	microphone	noun	micrô, ống nói, máy vi âm			4135204	Speak into the microphone.	13666265	Hãy nói vào mic.
+401	accustom	verb	làm cho quen, tập cho quen			314003	She found it necessary to accustom her child to getting up early.	1574554	Cô ấy nhận ra điều cần thiết là tập cho bọn trẻ của cô ấy thức dậy sớm.
+403	desktop	noun	mặt bàn			14025724	GNOME is a desktop environment.	14026309	GNOME là một môi trường desktop.
+404	jog	noun	cái lắc nhẹ, cái xóc nhẹ; cái đẩy nhẹ; cái hích nhẹ (bằng cùi tay)			296239	He may be jogging around the park.	1250190	Có thể anh ấy đang đi dạo quanh công viên.
+408	sender	noun	người gửi (thư, quà... ); máy điện báo			13803770	Don't flip-flop the addresses of the sender and recipient!		
+409	vacuum	noun	chân không; (như) vacuum_cleaner			13919739	Nothing can exceed the speed of light in a vacuum.	13921341	Không gì có thể vượt qua tốc độ ánh sáng trong chân không.
+411	yearly	adjective	hằng năm; kéo dài một năm, suốt một năm	/ˈjɪɹli/		11468893	I prefer to have a yearly eye exam.		
+413	cargo	noun	hàng hoá (chở trên tàu thuỷ)			1963072	This is a cargo ship, not a passenger ship.		
+415	distract	verb	làm sao lãng, làm lãng đi, làm lãng trí; làm rối bời, làm rối trí			13564374	Sorry, I don't want to distract you from your studies.	13565032	Xin lỗi, tôi không muốn làm phiền bạn đang học.
+417	exemption	noun	sự miễn (thuế... )			21876	We give foreign tourists the privilege of tax exemption.		
+418	furnish	verb	cung cấp; trang bị đồ đạc cho (phòng, nhà... )	/ˈfɝnɪʃ/		1029848	Tom and Mary furnished their house with inexpensive furniture.		
+419	hourly	adjective	hằng giờ, từng giờ, mỗi giờ một lần			2031946	I want an hourly update about what's happening.		
+422	mechanical	adjective	máy móc; (thuộc) cơ khí; (thuộc) cơ học; máy móc, không sáng tạo			53204	Could you lend me a few mechanical pencil leads?		
+428	seeker	noun	người đi tìm			11685717	Claudio was the seeker and Isabella was the hider.		
+429	temporarily					9444421	The motorway is temporarily blocked because of recovery work.		
+431	unattended	adjective	không có người đi theo (hầu, giữ, chăm nom, phục dịch)			13929196	We left the land unattended.	13929230	Chúng tôi để mảnh đất không ai trông coi.
+433	afterward	adverb	sau này, về sau, sau đấy, sau đó, rồi thì			2267188	I'll tell you afterwards.	12576922	Tôi sẽ nói với bạn sau này
+434	apology	noun	lời biện bạch, lời biện giải; sự xin lỗi, sự tạ lỗi; cái tồi, vật tồi			2390878	I really owe you an apology.	5911245	Tôi nợ bạn một lời xin lỗi.
+437	boardroom	noun	phòng họp của ban giám đốc			6213428	The meeting with the CEO was in the boardroom.		
+439	caterer	noun	người cung cấp lương thực, thực phẩm; chủ khách sạn, quản lý khách sạn			2710870	Markku made his pile as a caterer for the well-to-do.		
+447	patience	noun	tính kiên nhẫn, tính nhẫn nại; sự bền chí, sự nhẫn nại; sự chịu đựng			13647621	Driving my clunker requires a lot of patience and optimism.	13647632	Để lái chiếc xe cũ của tôi, cần phải có rất nhiều sự kiên nhẫn và lạc quan.
+455	withdrawal	noun	sự rút khỏi; sự rút ra; sự rút quân			663739	The withdrawal symptoms are more severe than I thought.	8997821	Những triệu chứng cai thuốc còn trầm trọng hơn tôi tưởng.
+456	anytime	adverb	bất cứ lúc nào			39360	You can see the large exhibition at the department store anytime.	13840960	Bạn có thể tham quan buổi triển lãm lớn ở cửa hàng bách hoá lúc nào cũng được.
+457	badge	noun	huy hiệu, phù hiệu; quân hàm, lon	/ˈbædʒ/		276914	Each boy student has a school badge on his cap.		
+458	brake	noun	bụi cây; bracken			292645	He pressed the brake pedal.	8841561	Anh ấy đạp phanh.
+461	costly	adjective	đắt tiền, quý giá			3851596	This is the world's most costly earthquake.	13379461	Đây là trận động đất tốn kém nhất thế giới.
+462	equip	verb	trang bị (cho ai... cái gì)	/ɪˈkwɪp/		378624	Most computers made today are equipped with multi-core processors.	13173463	Phần lớn máy tính ngày nay được trang bị các bộ xử lý đa nhân.
+464	graphic	adjective	đồ thị; minh hoạ bằng đồ thị; sinh động; tạo hình			8942995	He is a graphic designer for a video game company.	8943000	Anh ấy là một người thiết kế đồ họa cho một công ty game.
+465	inexperience	noun	sự thiếu kinh nghiệm			1093436	Tom is still young and inexperienced.	3322903	Tom vẫn còn trẻ và thiếu kinh nghiệm.
+467	librarian	noun	thủ thư; người công tác thư viện, cán bộ thư viện			7515945	I know Tom wants to become a librarian.	11371122	Tôi biết Tom muốn trở thành một thủ thư.
+468	meantime	noun	trong lúc ấy, trong khi ấy			3415281	What should I do in the meantime?	3681138	Tôi nên làm gì trong lúc ấy?
+472	pizza	noun	bánh pizza			2407775	I think I have some leftover pizza in the fridge.	6486443	Tôi nghĩ là tôi còn một chút pizza thừa trong tủ lạnh
+473	resignation	noun	sự từ chức; đơn xin từ chức; sự cam chịu; sự nhẫn nhục			22371	The company appealed for people to take voluntary resignation.		
+474	reviewer	noun	nhà phê bình (sách... )			46670	The reviewer is sharply critical of the novel.		
+475	terminate	verb	vạch giới hạn, định giới hạn; làm xong, kết thúc, hoàn thành, chấm dứt			13868917	She decided to terminate her pregnancy.	13870222	Cô ấy quyết định phá thai.
+477	unfamiliar	adjective	không quen, không biết, lạ			253598	I am unfamiliar with the customs of this country.		
+481	congratulate	verb	chúc mừng, khen ngợi			8532531	She congratulated him on his promotion.	10257530	Cổ chúc mừng ảnh được thăng chức.
+483	inexpensive	adjective	không đắt, rẻ			1029848	Tom and Mary furnished their house with inexpensive furniture.		
+484	mask	noun	mạng che mặt của phụ nữ ngày xưa; mặt nạ ((nghĩa đen) & (nghĩa bóng))			8510430	Tom took his mask off.	10222698	Tom cởi khẩu trang ra rồi đấy.
+485	purchaser	noun	người mua, người tậu						
+487	realtor	noun	địa ốc viên, chuyên viên địa ốc, chuyên viên bất động sản			8257061	The realtor was talking about the house.		
+488	rearrange	verb	sắp xếp lại, bố trí lại, sắp đặt lại			403859	If I could rearrange the alphabet, I would put U and I together.	13173487	Nếu tôi có thể xếp lại bảng chữ cái, tôi sẽ để U và I cạnh nhau.
+489	reopen	verb	mở lại; lại tiếp tục, bắt đầu lại (sau một thời gian gián đoạn)			13190439	A historical landmark has been restored and will reopen.		
+491	spokesperson	noun	người nói hoặc được chọn để nói (thay mặt cho một nhóm); người phát ngôn (cả nam lẫn nữ)			8008118	I'm delighted to have Mennad as my new spokesperson.		
+493	airfare					602916	Your school is so kind to reimburse you for the return airfare.		
+495	businessperson					13583946	What do you think: should we say businessperson instead of businessman?		
+496	considerably	adverb	đáng kể, lớn lao, nhiều			28355	The situation has improved considerably compared with what it was.	1542046	Tình huống đã được cải thiện đáng kể so với trước đây.
+497	faulty	adjective	có thiếu sót, mắc khuyết điểm; mắc lỗi; không tốt, không chính xác			5788656	I cannot forgive the makers of these faulty microscopes.		
+499	informal	adjective	không theo thủ tục quy định, không chính thức, không chính quy			65673	Women's Liberation is a broad-based but informal popular movement.		
+500	kilometer	noun	kilômet			21552	The school is two kilometers ahead.	1550273	Ngôi trường ở phía trước 2 cây số.
+502	microscope	noun	kính hiển vi			296042	He was looking through a microscope.	3484780	Anh ta nhìn bằng kính hiển vi.
+504	misplace	verb	để không đúng chỗ ((nghĩa đen) & (nghĩa bóng))			257822	I seem to have misplaced my key last night.		
+506	overhead	adjective	Ở trên đầu; cao hơn mặt đất			60656	Should I put this bag in the overhead compartment?		
+508	rack	noun	những đám mây trôi giạt			831353	We need to rack our brains some more.	3309406	Chúng ta cần phải động não hơn nữa
+509	remodel	verb	làm lại, sửa đổi, tu sửa; tổ chức lại			3634090	Tom hired a local contractor to remodel his kitchen.		
+512	unlimited	adjective	không giới hạn, vô vùng, vô tận, vô kể			5995350	The Eurail pass allows for unlimited travel inside Europe.		
+513	vitamin	noun	sinh tố, chất bổ, vi-ta-min			319779	Take lots of vitamin C to avoid catching cold.	3470008	Uống thật nhiều vitamin C để đề phòng bị cảm.
+516	auditorium	noun	phòng thính giả, giảng đường			241181	The auditorium is filled to capacity with anxious applicants.		
+520	electrician	noun	thợ lắp điện; thợ điện			749787	Next week the electrician is coming to fix the wires.		
+523	icy	adjective	đóng băng; phủ băng, có băng; băng giá, lạnh lẽo			53246	Jim slipped on the icy road and got hurt.		
+524	irregular	adjective	không đều; bất quy tắc, không theo quy tắc, bất quy ước			812390	My hobby: inventing irregular forms of verbs.	14025008	Sở thích của tôi: sáng tạo ra các dạng bất quy tắc của động từ.
+525	login	noun	khởi nhập, đăng nhập			2595681	Your login attempt was not successful. Please try again.	8991302	Đăng nhập không thành công. Xin hãy đăng nhập lại.
+527	mineral	adjective	khoáng; vô cơ	/ˈmɪnəɹəl/		407540	Rich mineral deposits have been discovered recently in Afghanistan.	13173496	Các mỏ giàu khoáng sản đã được phát hiện gần đây ở Afghanistan.
+529	necessity	noun	sự cần thiết, điều tất yếu, điều bắt buộc			71574	There is no necessity for you to do that.		
+530	planner	noun	người đặt kế hoạch			8573312	Algerian urban planners should work hard to redesign Algiers.		
+531	programmer	noun	người lập trình (trên máy tính)			8570191	Getting acquainted with Kotlin makes me a better programmer.	13510629	Làm quen với Kotlin giúp tôi lập trình tốt hơn.
+533	recruiter	noun	nhà tuyển dụng			5257523	Tom thought about enlisting after being approached by an army recruiter.		
+536	steadily	adverb	vững, vững chắc, vững vàng; đều đặn, đều đều			280855	Trade between the two countries has been steadily growing.		
+537	stockholder	noun	mỹ cổ đông			21197	The stockholders are making money hand over fist.		
+538	vacant	adjective	trống, rỗng; bỏ không, trống; khuyết, thiếu			313346	She parked her car in a vacant lot.	5767729	Cô ấy đỗ xe vào chỗ trống.
+540	assembly	noun	cuộc họp; hội đồng			46693	The assembly consisted of people concerned about human rights.		
+541	basket	noun	cái rổ, cái giỏ, cái thúng; tay cầm của roi song; roi song; roi mây			6135827	Please put socks in the basket.	6135838	Quý khách vui lòng bỏ vớ vào giỏ.
+542	certification	noun	sự cấp giấy chứng nhận; giấy chứng nhận			12315811	I've completed all the classes necessary for my certification.		
+545	downstairs	adjective	Ở dưới nhàn, ở tầng dưới			9714558	At midnight, Yanni went downstairs.	13380106	Giữa đêm, Yanni đi xuống dưới tầng.
+546	expiration	noun	sự thở ra; sự thở hắt ra; sự tắt thở, sự chết; sự mãn hạn, sự kết thúc			10604399	Do not use the product past its expiration date.		
+553	sleeve	noun	tay áo; ống ngoài, ống bọc ngoài, măngsông			13954291	You have to roll up your sleeves.	13954886	Bạn phải cuốn tay áo lại.
+556	unsure	adjective	không chắc chắn; không thật, không xác thực			430668	He was unsure what he would be, and whether.		
+557	upstairs	adverb	Ở trên gác, ở tầng trên; lên gác, lên tầng trên			11438825	I could hear people moving about upstairs.	11438826	Tôi có thể nghe thấy tiếng mọi người đi lại trên lầu.
+562	absent	adjective	(không so sánh được) Vắng mặt, đi vắng, nghỉ; (đôi khi) mất tích. [chứng thực lần đầu từ năm 1350 đến 1470.]	/ˈæbsn̩t/		303103	He was absent from school because he was sick.	9053794	Anh ấy đã nghỉ học vì bị ốm.
+572	effectiveness	noun	sự có hiệu lực; ấn tượng sâu sắc			13035073	Translation is a precious experience, learning with proven effectiveness.		
+575	gasoline	noun	dầu lửa, dầu hoả; xăng, dầu xăng			3722968	I'll never get used to skyrocketing prices for gasoline.		
+576	inappropriate	adjective	không thích hợp, không thích đáng			8078843	I hope that I haven't said anything inappropriate.	10257838	Mong rằng tôi chưa nói cái gì không phù hợp.
+580	lunchtime	noun	giờ ăn trưa			321388	We pigged out on pizza and chicken at lunchtime.		
+582	pharmaceutical	adjective	dược khoa			12115438	Without water, pharmaceutical preparations and dilutions can't be made.		
+583	plausible	adjective	có vẻ hợp lý, có vẻ đúng (lời nói, lý lẽ)			8257604	I still think that that's the most plausible reason.		
+584	premium	noun	phần thưởng; tiền thưởng; tiền đóng bảo hiểm			47753	I got a premium for subscribing to the magazine.		
+585	safely	adverb	an toàn, chắc chắn (được che chở khỏi nguy hiểm, thiệt hại)			11299670	The aeroplane has landed safely.	11299672	Máy bay đã hạ cánh an toàn.
+587	specialty	noun	hợp đồng (đặc biệt) có đóng dấu; ngành chuyên môn, ngành chuyên khoa			12712328	His specialty is to break apart already engaged couples.		
+588	tech	adjective	(thuộc) Kỹ thuật cao, (thuộc) công nghệ cao			2082718	The tech was asked to make a light-tight box.		
+590	unspecified	adjective	không chỉ rõ, không nói rõ	/ʌnˈspɛsɪfaɪd/		5265672	This wildcard character stands for an unspecified symbol.		
+591	adhere	verb	dính chặt vào, bám chặt vào; tham gia, gia nhập			63569	The gum adhered to the sole of the shoe.		
+593	caution	noun	sự thận trọng, sự cẩn thận; lời cảnh cáo, lời quở trách			303748	He cautioned me against being careless of my health.		
+594	clip	noun	cái ghim, cái cặp, cái kẹp; cái nạp đạn			6048465	Can you pick a lock with a paper clip?		
+595	comply	verb	tuân theo, chiếu theo, đồng ý làm theo			54295	We shall be pleased to comply with your request.		
+596	diner	noun	người dự bữa ăn, người dự tiệc; toa ăn (trên xe lửa); quán ăn rẻ tiền			6127725	Sami and Layla hung out at the local diner.		
+598	eager	adjective	ham, háo hức, hăm hở, thiết tha, hau háu; nồng (rượu... ); rét ngọt			27798	Many were eager to get in on the act.		
+599	economist	noun	nhà kinh tế học; người tiết kiệm; người quản lý (tiền bạc... )			66886	Those gloom and doom economists aren't worth their salt.		
+600	embassy	noun	chức đại sứ, hàm đại sứ; toà đại sứ, sứ quán; đại sứ và cán bộ nhân viên (ở toà đại sứ)			4303023	I would like to call my embassy.	4305267	Tôi muốn gọi cho đại sứ quán của tôi.
+601	fasten	verb	buộc chặt, trói chặt; đóng chặt; dán mắt nhìn; tập trung (suy nghĩ)			20951	Check all the loose knots and fasten them tight.		
+605	kit	noun	của kitten; mèo con; thùng gỗ; chậu gỗ			2541119	I have a first aid kit in my car.		
+606	locally	adverb	với tính chất địa phương, cục bộ			46708	The practice still prevails locally in parts of Japan.		
+611	physician	noun	thầy thuốc; người chữa			326103	Mr Suzuki is not a dentist but a physician.		
+612	polish	noun	nước bóng, nước láng; nước đánh bóng, xi			59572	These shoes need polishing.	14028607	Những chiếc giày này cần được đánh bóng.
+613	postage	noun	bưu phí			9589	You have bought more postage stamps than are necessary.		
+617	satisfactory	adjective	làm thoả mãn, làm vừa ý; đầy đủ, tốt đẹp; để đền tội, để chuộc tội			242042	I hope the new plan will work out satisfactorily.		
+621	unnecessary	adjective	không cần thiết, thừa, vô ích			13581699	Whenever I go shopping, I always buy unnecessary things.	13582221	Mỗi khi tôi đi mua sắm, tôi toàn mua những thứ không cần thiết.
+622	accordingly	adverb	do đó, vì vậy, cho nên; cho thích hợp (với hoàn cảnh)			329403	There are various types of wines and the way they are matured varies accordingly.	8989102	Rượu vang có nhiều loại, và tùy vào từng loại rượu thì cũng sẽ có những cách ủ khác nhau.
+625	auction	noun	sự bán đấu giá			3080983	The magnificent stallion fetched a huge price at auction.		
+627	basement	noun	nền móng, móng (của một bức tường... ); tầng hầm			1096082	The only place Tom hadn't looked was in the basement.	12132397	Nơi duy nhất Tom chưa tìm là dưới tầng hầm.
+629	culinary	adjective	nấu nướng, (thuộc) việc bếp núc; xào nấu được (rau)			10808863	We can only look forward to more culinary delights.		
+631	downturn	noun	sự suy sụp (trong hoạt động (kinh tế))			6932300	The best companies are usually investing during an economic downturn.		
+634	excessive	adjective	quá mức, thừa; quá thể, quá đáng			402580	Excessive drinking is one of the causes of impotence.		
+635	generic	adjective	có đặc điểm chung của một giống loài; (thuộc) giống loài; chung			2399368	Generic ibuprofen is just as effective as name-brand ibuprofen.		
+636	jazz	noun	nhạc ja; điệu nhảy ja; trò vui nhộn, trò ồn ào; trò lố bịch tức cười			1549292	Does jazz hold any appeal for you?	1549289	Nhạc jazz có hấp dẫn anh chút nào không?
+639	maximize	verb	làm tăng lên đến tột độ			4371430	I minimized the document and then maximized it again.		
+640	mild	adjective	nhẹ; êm dịu, không gắt, không xóc (thức ăn, thuốc lá, thuốc men... )			22252	Surrounded by the sea, Japan has a mild climate.	5147618	Bao quanh bở biển, Nhật Bản có khí hậu ôn hoà.
+643	pie	noun	ác là			6243319	Tom and I baked three pies this afternoon.	9010169	Chiều nay Tom và tôi đã nướng 3 cái bánh.
+644	plug	noun	nút (chậu sứ rửa mặt, bể nước... ); chốt; cái phích	/plʌɡ/		11227027	Pull out the plug.	11262226	Rút phích cắm ra.
+645	recruitment	noun	sự tuyển mộ (lính), sự lấy thêm, sự tuyển thêm (người vào một tổ chức... )			8076726	Widespread obesity makes Trump's military recruitment goals a challenge.		
+646	referee	noun	, (pháp lý) trọng tài			63178	The captain appealed to the referee against the decision.		
+648	renown	noun	danh tiếng, tiếng tăm			8109019	Noam Chomsky is a Jewish intellectual of international renown.		
+649	runner	noun	người tuỳ phái (ở ngân hàng); đấu thủ chạy đua; người buôn lậu			29534	Before the race, the runners have to warm up.		
+650	sock	noun	bít tất ngắn cổ; để lót (để vào trong giày cho ấm)			27077	You have your right sock on wrong side out.		
+651	spam	noun	đồ hộp Mỹ; thư rác			13356024	She blocked a bunch of spam bots on Twitter.		
+655	aboard	adverb	trên tàu, trên boong tàu, trên thuyền, trên xe lửa; trên máy bay			2912521	How many sailors were aboard the ship that sunk?		
+656	advancement	noun	sự tiến lên, sự tiến tới, sự tiến bộ; sự thúc đẩy, sự làm cho tiến lên			18660	The advancement of modern medicine was a long process.		
+657	advertiser	noun	người báo cho biết trước			718064	She works as an advertiser at a New Jersey firm.		
+659	amuse	verb	(ngoại động từ) Làm vui, làm thích thú, làm buồn cười; giải trí, tiêu khiển	/əˈmjuːz/		7177700	Tom said that Mary was amused by what was going on.	12132362	Tom nói Mary rất thích thú với những gì đang diễn ra.
+660	attorney	noun	người được uỷ quyền đại diện trước toà			70067	You should confer with your attorney on this matter.		
+661	authorization	noun	sự cho quyền, sự cho phép; uỷ quyền, quyền được cho phép			2803606	I went to the military camp with Kordobas's authorization.		
+670	consistently	adverb	phù hợp với, thích hợp với; kiên định, trước sau như một			13913563	Studying consistently is the only way to get safisfactory results in your exams.	13913702	Chăm chỉ học tập là cách duy nhất để có kết quả như ý trong kì thi.
+672	deck	noun	boong tàu, sàn tàu; tầng trên, tầng nóc (xe buýt hai tầng)			1536	Place the deck of cards on the oaken table.	5759	Làm ơn để bộ bài trên bàn gỗ sồi.
+673	descriptive	adjective	diễn tả, mô tả, miêu tả; hoạ pháp			11951617	This is a command, not truly a descriptive sentence.		
+674	detach	verb	gỡ ra, tháo ra, tách ra, lấy riêng ra			9807337	Yanni detached himself from Skura a long time ago.		
+678	familiarize	verb	phổ biến (một vấn đề); làm cho quen (với vấn đề gì, công việc gì... )			13664140	If I were you, I'd familiarize myself with the rules before diving in.	13666249	Nếu tôi là bạn, tôi sẽ làm quen với các luật lệ trước khi tiến sâu vào.
+684	overlook	verb	trông nom, giám sát; nhìn kỹ, xem kỹ, xem xét, quan sát từ trên cao trông xuống			19079	The church is on the hill overlooking the city.		
+686	payable	adjective	có thể trả, phải trả; có lợi			2290598	Checks should be made payable to the ABC Company.		
+688	salesman	noun	người bán hàng (nam)			43398	The old man was taken in by a salesman.		
+689	sauna	noun	sự tắm hơi; nhà tắm hơi			10601680	Neo liked sitting in the sauna in the bathhouse.		
+691	sunshine	noun	ánh sáng mặt trời, ánh nắng; sự vui tươi, sự hớn hở, sự tươi sáng			3344547	The roof is glittering in the sunshine.	3341820	Mái nhà sáng loáng dưới ánh nắng mặt trời.
+692	tow	noun	xơ (lanh, gai); sự dắt, sự lai, sự kéo (tàu thuyền, đoàn toa móc)			1897685	If you park here, your car will get towed.		
+693	translator	noun	người dịch, người phiên dịch, người thông dịch			13928909	My dream is to become a translator, because I love languages.	13929038	Ước mơ của tôi là trở thành một biên dịch viên, bởi vì tôi thích các ngôn ngữ.
+695	unavailable	adjective	không sẵn sàng để dùng; không dùng được; không có giá trị (vé xe... )			6226223	Tom told Mary that he thought John was unavailable.		
+697	webpage					250222	Visit my webpage and find out more about me.		
+702	booth	noun	quán, rạp, lều; phòng điện thoại công cộng			245029	I have left my umbrella in the phone booth.		
+706	correction	noun	sự sửa, sự sửa chữa, sự hiệu chỉnh; cái đúng; chỗ sửa			707242	Thank you for the correction.	14028706	Cảm ơn bạn đã sửa lại.
+707	customize	verb	điều chỉnh, tùy chỉnh, tùy biến; đặc chế			8658016	The interior can be customized according to your desire.		
+710	discontinue	verb	ngừng đình chỉ; gián đoạn; bỏ (một thói quen)			5899200	This product was discontinued due to low sales.		
+714	entrée	noun	quyền vào, quyền gia nhập; món ăn đầu tiên			10557221	For the entrée, I would like chicken filet.		
+716	freight	noun	hàng hóa được chuyên chở; tiền cước chuyên chở			2040148	To wish another well bears more freight in Italian.		
+718	gallon	noun	galông (đơn vị đo lường chất lỏng bằng 4, 54 lít ở Anh, 3, 78 lít ở Mỹ)			681813	I pumped five gallons of gas into my car.		
+720	ideally	adverb	lý tưởng, đúng như lý tưởng; theo lý tưởng; trong lý tưởng			2463495	Ideally we would like the project completed by Friday.		
+722	insufficient	adjective	không đủ, thiếu			323740	Don't read under insufficient light, for it is bad for your eyes.	6535205	Đừng đọc dưới ánh sáng yếu, nó rất hại cho mắt bạn.
+723	introductory	adjective	để giới thiệu; mở đầu			9054024	I would like to volunteer to teach introductory courses.		
+724	junk	noun	ghe mành, thuyền mành			1830429	Tom never used to eat so much junk food.		
+725	ma'am					8160549	Excuse me, ma'am! Do you know how late it is?		
+726	mileage	noun	tổng số dặm đã đi được; phụ cấp đi đường (tính theo dặm)			58747	What is the fuel mileage of this car?		
+729	parcel	noun	gói; bưu kiện ((cũng) postal parcel); mảnh đất, miếng đất			14073405	Tom sent me a parcel a month ago, but it still hasn't arrived.	14073527	Tom đã gửi tôi một kiện hàng vào tháng trước, nhưng nó vẫn chưa đến.
+731	periodical	adjective	chu kỳ; định kỳ, thường kỳ; tuần hoàn			278449	Periodicals may not be removed from the reading room.		
+732	pill	noun	viên thuốc; điều cay đắng, điều tủi nhục, điều sỉ nhục			10669849	Tom takes vitamin and mineral pills every day.	10669859	Tom uống thuốc vitamin và khoáng chất mỗi ngày
+735	recreation	noun	sự giải lao, sự giải trí, sự tiêu khiển			38272	Every now and then, I play tennis for recreation.		
+738	rumor	noun	(như) rumour			13152628	She's the one who spread the false rumors.	13232138	Cô ta là người lan truyền tin đồn sai sự thật.
+740	seaside	noun	bờ biển			294691	He is a waiter in a seaside restaurant.	515845	Anh ấy làm bồi bàn cho một nhà hàng bên bờ biển
+741	shorten	verb	thu ngắn lại, thu hẹp vào; mặc quần soóc (cho trẻ em)			9363986	The day is beginning to shorten.	558946	Ngày lại bắt đầu ngắn lại.
+742	specially	adverb	đặc biệt, riêng biệt			21338	This is a store that caters specially to students.	337944	Cửa hàng này chỉ phục vụ học sinh sinh viên.
+744	spouse	noun	; (từ cổ, nghĩa cổ) chồng; vợ			909528	How much time do you spend with your spouse?		
+746	tablet	noun	tấm, bản, thẻ, phiến (bằng gỗ, ngà để viết, khắc); bài vị			29728	It says on the label to take two tablets.		
+748	vend	verb	bán (những hàng lặt vặt); công bố			58870	This vending machine isn't working.	9034895	Cái máy bán hàng tự động này không hoạt động.
+749	yoga	noun	thuyết du già			3393695	Yoga is becoming more and more popular every year.		
+751	advisory	adjective	để hỏi, để xin ý kiến; cho ý kiến, cố vấn			1343901	The committee can only act in an advisory capacity.		
+752	asleep	adverb	ngủ, đang ngủ; tê cóng, tê bại (chân tay); quay tít (con cù)			6902566	I went to bed, but I couldn't fall asleep.	13344246	Tôi lên giường, nhưng tôi không ngủ được.
+755	carton	noun	hộp bìa cứng (đựng hàng); bìa cứng (để làm hộp)			47452	That child shut up a cat in the carton.	8992156	Đứa trẻ đó nhốt con mèo vào trong một cái thùng các tông.
+759	conveniently	adverb	tiện lợi, thuận tiện			60476	This hotel is conveniently located in terms of public transportation.		
+760	cosmetic	noun	thuốc xức (làm mượt tóc), (thuộc) mỹ dung (phấn, sáp, kem... )			546773	Cosmetic surgery is not covered by most insurance plans.		
+761	courtesy	noun	tác phong lịch thiệp, tác phong nhã nhặn	/ˈkɜːtəsi/		315825	She did me the courtesy of answering my letter.		
+765	dissatisfy	verb	không làm bằng lòng, không làm hài lòng, không làm thoả mãn, làm bất mãn						
+769	foreman	noun	quản đốc, đốc công; chủ tịch ban hội thẩm (toà đại hình)			12440427	The workers didn't want Tom to be their foreman.		
+770	forum	noun	diễn đàn ((nghĩa đen) & (nghĩa bóng)); toà án; chỗ hội họp			14026692	More than four hundred people participated in the forum.	14028356	Hơn bốn trăm người đã tham gia diễn đàn.
+772	fundraise					7176965	Tom said that the fundraising event was a success.		
+773	graphics	noun	môn đồ họa, môn đồ hình; thiết bị đồ họa/đồ hình			370529	Does bump mapping generate more graphics load than parallax?		
+774	handy	adjective	thuận tiện, tiện tay, vừa tầm tay; dễ cầm, dễ sử dụng; khéo tay			13880985	Keep these scissors nearby, they might come in handy.	13881395	Cứ để kéo ở gần đi, sau này sẽ cần dùng đến.
+779	nationwide	adjective	khắp cả nước; toàn quốc			238331	The police have started a nationwide hunt for the criminal.		
+780	pad	noun	đường cái; ngựa dễ cưỡi ((cũng) pad nag)			2519927	I wrote the phone number on the writing pad.		
+782	placement	noun	sắp đặt, sắp xếp việc làm			7863691	You need to take a placement test in Berber.		
+783	postal	adjective	bưu điện			8958543	Don't you know the postal code of your city?		
+785	renter	noun	người thuê (nhà, đất); người cấy nộp tô; người bán buôn phim ảnh			1452528	It'll be easy to find a renter for this house.		
+786	repairperson								
+788	restroom					2697134	There was a long line at the women's restrooms.		
+789	silently	adverb	yên lặng, âm thầm			24748	Not knowing what to do, I stood there silently.		
+791	spreadsheet	noun	bảng tính (trong máy tính)			8792387	The link to your spreadsheet has invalid characters.		
+793	streamline	noun	dòng nước; luồng không khí; dáng thuôn, dáng khí động (tàu xe)			5254077	Broadcasting everything in Tweets definitely streamlines the presidential debates.		
+795	teller	noun	người kể chuyện, người hay kể chuyện; người tự thuật; người kiểm phiếu			932985	My son tried to become a rakugo story teller.		
+796	tidy	adjective	sạch sẽ, ngăn nắp, gọn gàng; khá nhiều, kha khá; khá khoẻ			319619	After the room was tidied up, she went out.		
+797	toll	noun	thuế qua đường, thuế qua cầu; thuế đậu bến; thuế chỗ ngồi (ở chợ... )			32290	The missile attack took a heavy toll of lives.		
+798	toner	noun	mực toner	/ˈtoʊnɚ/		6190885	The toner cartridge needs to be replaced.		
+799	urgently					11211775	We were informed that food supplies were urgently needed.		
+800	walkway	noun	đường dành cho người đi bộ			8983317	Flambeaus lit the walkway.		
+802	administer	verb	trông nom, quản lý; cai quản, cai trị; thi hành, thực hiện			246159	The mayor administers the affairs of the city.		
+803	ample	adjective	rộng, lụng thụng; nhiều, phong phú, dư dật			73104	Ten million yen will be ample for the project.		
+804	antique	adjective	cổ, cổ xưa; theo lối cổ, theo kiểu cổ; lỗi thời, không hợp thời			7186343	I doubt Tom would ever consider selling his antique car.	9715274	Tôi cho rằng anh Tom sẽ không đời nào tính đến chuyện bán chiếc ô tô cổ điển của mình đâu.
+807	bye	adjective	thứ yếu, phụ			290043	He departed without so much as saying good bye.		
+809	collector	noun	người thu thập, người sưu tầm; người thu (thuế, tiền... )			2028541	Al-Ghazali likens the emotions to a kingdom's tax collectors.		
+812	contradiction	noun	sự mâu thuẫn, sự trái ngược; sự cãi lại			8130033	Have you ever come across contradictions in the Quran?		
+813	contrary	adjective	trái ngược, nghịch; trái thói, bướng bỉnh, ngang ngược, khó bảo			1637	And yet, the contrary is always true as well.	5797	Nhưng, sự trái ngược cũng luôn luôn có lý.
+816	dive	noun	sự nhảy lao đầu xuống (nước... ); sự lặn; sự lặn (tàu ngầm)			269592	Who wants to find pearls, has to dive deep.		
+817	energetic	adjective	mạnh mẽ, mãnh liệt, đầy nghị lực, đầy sinh lực; hoạt động			3426324	Tom is young and energetic.	10703665	Tom trẻ trung và tràn đầy năng lượng.
+819	escalator	noun	thang cuốn, cầu thang tự động			10641564	Do not lean against nonmoving parts of the escalator.		
+822	generalization	noun	sự tổng quát hoá; sự tổng hợp, sự khái quát, sự suy rộng			1633097	The pitfalls of easy generalization are to be avoided.		
+824	gum	noun	chất gôm; kẹo gôm; [[|]] nướu răng, lợi			3312529	I often chew some mentholated gum after a meal.	9518439	Tôi thường ăn kẹo cao su bạc hà sau bữa ăn
+827	individually	adverb	cá nhân, cá thể, riêng biệt, riêng lẻ, từng người một, từng cái một			6331956	The bristlecone pine is the oldest individually growing organism.		
+831	morale	noun	tính thần, chí khí, nhuệ khí			2268397	The morale of those men was excellent.		
+833	organizational	adjective	tổ chức, cơ quan; sự tổ chức, cấu tạo			2514667	Fortunately, the organizational changes did not involve any layoffs.		
+836	pole	noun	sào; cột	/pəʊl/		51995	Scott was the first man to reach the pole.		
+838	reflexive	adjective	ngôn phản thân; phản xạ			2054005	The relationship "A loves B" is not reflexive, transitive, or symmetric.		
+839	snowy	adjective	đầy tuyết, phủ tuyết, nhiều tuyết			62346	This is snowy weather is giving me cabin fever.		
+840	steak	noun	miếng cá để nướng, miếng thịt để nướng			1830570	I wish I could eat steak more often.	10669068	Tôi ước tôi có thể ăn bít tết thường xuyên hơn.
+841	sticker	noun	người chọc; dao chọc (tiết lợn... ); gai, ngạnh; người dán			2457392	I love Chinese food, especially pot stickers and rice.		
+843	timely	adjective	đúng lúc, hợp thời			21239	You must perform all assignments in a timely manner.		
+844	uncomfortable	adjective	bất tiện, không tiện; không thoải mái; bực bội, khó chịu; lo lắng			1479	Stop it! You're making her feel uncomfortable!	5742	Đừng! Mày đang làm cô ấy bực bội đấy.
+846	approximate	adjective	giống với, giống hệt với; xấp xỉ, gần đúng; rất gần nhau	/əˈpɹɒksɪmət/		282200	My annual income approximates fifteen million yen, I suppose.		
+847	await	verb	đợi, chờ đợi; để dự trữ cho, dành cho			7112989	I don't know what awaits me.	13070637	tôi không biết cái gì đang chờ đợi mình
+848	barbecue	noun	lợn (bò, cừu) nướng (quay) cả con			1987670	I haven't had a barbecue for a long time.		
+849	beginner	noun	người bắt đầu; người mới học; người mới ra đời; người mới vào nghề			267054	Do you have a course for beginners?	5146448	Bạn có khoá học nào cho người mới bắt đầu không?
+852	chairperson	noun	chủ tịch			8533282	The chairperson thumped the table with their fist.		
+855	cooler	noun	máy ướp lạnh, thùng lạnh; đồ uống ướp lạnh pha rượu; xà lim			37634	Can you guess which cooler is the most efficient?		
+856	crane	noun	con sếu; cần trục; xiphông			888647	Teach me how to fold a paper crane. I forgot how to fold it.	9171865	Bạn dạy tôi cách gấp hạc giấy đi. Tôi quên cách gấp mất rồi.
+859	disconnect	verb	làm rời ra, cắt rời ra, tháo rời ra; phân cách ra			11549568	She disconnects the phones when she goes to bed.		
+860	dispose	verb	sắp đặt , sắp xếp, bố trí			329601	Good points: The pleasure of disposing of enemies with a variety of combos.	8962896	Điểm tốt: Niềm vui sướng khi được thoải mái làm gỏi đối phương bằng nhiều loại combo khác nhau.
+863	enthusiastically	adverb	phấn khởi, hăng hái, nồng nhiệt			8135147	Many people in Raqqa enthusiastically welcomed the Daesh terrorists.		
+864	freelance	verb	làm nghề tự do			7506604	I think that Tom is a freelance computer programmer.		
+865	grill	noun	grille; vỉ (nướng chả); món thịt nướng, chả			268177	I don't like grilled fish, let alone raw fish.		
+866	habitual	adjective	thường, thường lệ, quen thuộc, thường dùng			65092	Grandfather sat in his habitual place near the fire.		
+867	internationally	adverb	trên bình diện quốc tế			12580859	In Europe, only crime and capitalism are organized internationally.		
+868	invaluable	adjective	vô giá			12842563	Your knowledge is invaluable.	13603296	Kiến thức của bạn là vô giá.
+870	paperback	noun	sách đóng trên bìa giấy mềm; sách bìa mềm			3207055	Unsold paperback books often have their covers torn off.		
+873	reproduce	verb	tái sản xuất; làm sinh sôi nẩy nở; tái sinh, mọc lại			4094029	Love is nature's way of tricking people into reproducing.		
+877	stripe	noun	sọc, vằn; quân hàm, lon; loại			135791	I would like to try the blue striped skirt.	13870241	Tôi muốn thử chiếc váy sọc xanh dương này.
+878	teen					13739397	Teen pregnancy carries a high risk of maternal mortality.	13740752	Mang thai ở tuổi vị thành niên mang đến rủi ro tử vong cao ở người mẹ.
+880	timer	noun	người bấm giờ; đồng hồ bấm giờ			10236794	Ziri asked Rima if he could borrow her timer.		
+882	unusually	adverb	cực kỳ; khác thường			13876639	The city is unusually quiet this morning; there's almost no traffic.	13877208	Sáng nay thành phố im lạ thường; như thể không có xe cộ đi.
+883	vacate	verb	bỏ trống, bỏ không; bỏ, thôi, xin thôi; huỷ bỏ (hợp đồng... )			7117582	We've given them a week to vacate the area.		
+884	whale	noun	cá voi; A whale of cái to lớn mênh mông; việc lạ lùng kỳ dị			395401	Whales are very large mammals that live in the ocean.	9016063	Cá voi là một loài động vật có vú khổng lồ sống ở biển.
+886	amateur	noun	tài tử; người ham chuộng; có tính chất tài tử, nghiệp dư, không chuyên			48703	The association has excluded amateurs ever since its foundation.		
+888	anew	adverb	lại, một lần nữa; lại nữa; bằng cách khác			13845756	It doesn't matter how burdensome yesterday was, as you can always start anew today.	13846148	Không quan trọng ngày hôm qua nặng nề thế nào, bạn luôn có thể bắt đầu lại vào hôm nay.
+889	architectural	adjective	kiến trúc			1955505	Most of our business is derived from architectural competitions.		
+890	attain	verb	đến tới, đạt tới	/əˈteɪn/		36743	I have to attain my purpose at all costs.		
+891	balloon	noun	khí cầu, quả bóng; bình cầu			18250	The balloon descended gradually as the air came out.		
+892	blueprint	verb	thiết kế, lên kế hoạch			3066910	Tom wanted a closer look at the blueprints.		
+895	circuit	noun	chu vi, đường vòng quanh; sự đi vòng quanh			50341	A protection system has been built into this circuit.		
+897	commerce	noun	sự buôn bán; thương mại; thương nghiệp; sự quan hệ, sự giao thiệp			281247	Along with Tokyo, Osaka is a center of commerce.		
+899	cord	noun	dây thừng nhỏ; dây; đường sọc nối (ở vải)			2982265	The father was the one who cut the cord.		
+900	counselor	noun	như counsellor			6067494	Layla has been seeing a counselor twice a month.		
+901	debit	noun	sự ghi nợ; món nợ, khoản nợ; bên nợ			8685401	Is that a credit card or a debit card?		
+903	dependence	noun	sự phụ thuộc, sự tuỳ thuộc, sự tuỳ theo; tính phụ thuộc			9192055	We need to reduce our dependence on fossil fuels.		
+905	downsize					11886686	You may downsize to a smaller house.		
+911	flextime								
+912	fortunately	adverb	may mắn, may thay			240769	Fortunately, the weather was good.	1574429	May mắn thay, thời tiết rất tốt.
+913	freighter	noun	người chất hàng (lên tàu); người gửi hàng chở bằng đường bộ			2401211	Tom used to be a freighter captain.		
+914	generator	noun	người sinh ra, người tạo ra, cái sinh thành			454584	I have two three-phase power generators in my cellar.		
+915	hallway	noun	phòng trước; hành lang			11231609	Ziri heard a dragging sound in the hallway.	11534446	Ziri nghe tiếng lê lết ngoài hành lang.
+916	hamburger	noun	thịt băm viên; xúc xích hambua			11452702	I like to eat hamburgers and fries.	11452704	Tôi thích ăn hamburger và khoai tây chiên.
+918	homeowner					11196427	Ziri saw who he assumed to be the homeowner.		
+920	inflate	verb	thổi phồng, bơm phồng; làm tự mãn, tự túc, làm vênh váo; làm vui mừng			13645124	Tom and his son Johannes inflated colorful balloons together.		
+922	lecturer	noun	người diễn thuyết, người thuyết trình; giảng viên (ở trường đại học)			263020	We were deeply impressed by the lecturer's eloquent speech.		
+925	merchant	noun	nhà buôn, lái buôn			43970	The merchant accumulated tremendous fortune during the postwar era.		
+926	modification	noun	sự sửa đổi, sự biến cải, sự thay đổi			2938677	Do not make any modifications before you get confirmations.		
+928	overcharge	noun	gánh quá nặng (chở thêm); sự nhồi nhiều chất nổ quá; sự nạp quá điện			1897729	It was never our intention to overcharge you.		
+929	oversee	verb	trông nom, giám thị; quan sát			3860105	Tom is in charge of overseeing the entire project.		
+932	popcorn	noun	ngô rang nở			530574	I bought myself this superfast popcorn machine as a Christmas present.	5772393	Tôi tự mua cho mình một chiếc máy làm bỏng ngô siêu tốc coi như quà Giáng sinh.
+934	professionally	adverb	thành thạo, như nhà nghề, như chuyên nghiệp			1094954	Tom decided to give up playing guitar professionally.	1577524	Tom đã quyết định từ bỏ chơi ghita chuyên nghiệp.
+936	ray	noun	cá đuối			42899	There is not a ray of truth in it.		
+937	redecorate	verb	bài trí lại			11849951	She is obsessed with redecorating her living space.		
+938	refinery	noun	nhà máy luyện tinh (kim loại); nhà máy lọc, nhà máy tinh chế (dầu, đường... )			5589600	Tom works long hours at the oil refinery.		
+939	refresh	verb	làm cho tỉnh (người) lại, làm cho khoẻ khoắn, làm cho khoan khoái, làm cho tươi tỉnh lại			550281	I feel refreshed after taking a walk.	11368571	Tôi cảm thấy sảng khoái sau khi đi dạo.
+940	refundable	adjective	có thể được trả lại tiền			5580496	Is there a refundable deposit on the bottle?		
+943	reluctant	adjective	miễn cưỡng, bất đắc dĩ, không thích, không sẵn lòng			303762	He reluctantly agreed to my proposal.	3681112	Anh ta miễn cưỡng đồng ý với đề nghị của tôi.
+945	skate	noun	cá đuối			59365	It is safe to skate on this lake.	1554979	Trượt băng trên hồ này an toàn.
+947	sleepy	adjective	buồn ngủ, ngái ngủ; làm buồn ngủ; uể oải, kém hoạt động			72870	I slept only two hours. No wonder I'm sleepy.	1541705	Tôi ngủ có 2 tiếng à. Hèn chi (bây giờ) buồn ngủ ghê.
+949	termination	noun	sự làm xong, sự kết thúc, sự hoàn thành, sự chấm dứt			6143162	I was devastated when I received my termination notice.		
+950	theft	noun	sự ăn trộm, sự trộm cắp			238360	The police accused him of theft.	1541937	Cảnh sát buộc tội anh ta ăn cướp.
+954	unused	adjective	không dùng; chưa dùng đến; không quen			4573503	I have many unused cross stitch patterns at home.		
+955	waive	verb	bỏ, từ bỏ, khước từ			6031502	We waived those requirements so you can graduate.		
+956	yen	noun	đồng yên (tiền Nhật Bản)			25950	The yen is rising and the dollar is falling.	13840981	Đồng yên tăng lên và đồng đô la giảm xuống.
+958	additionally	adverb	thêm nữa, ngoài ra			10224455	Additionally Tom and Mary both have ample personality.		
+959	affirmative	adjective	khẳng định; quả quyết			9400677	Of all affirmative answers, the simplest one is yes.		
+961	brainstorm	noun	sự náo động tâm tư bất thần dữ dội; sự xúc động mãnh liệt			290318	He had a brainstorm when he invented that machine!		
+962	cage	noun	lồng, chuồng, cũi; trại giam tù binh; nhà giam, nhà lao			29847	The lion struggled to get out of his cage.		
+967	cordless	noun	không dây, vô tuyến			3238057	Tom has a cordless phone with two handsets.		
+971	dispatch	noun	sự gửi đi (thư, thông điệp... ); sự sai phái đi			11117936	Firefighters dispatched to the scene quickly requested police support.		
+972	drawback	noun	điều trở ngại, mặt hạn chế, mặt không thuận lợi; sự khấu trừ, sự giảm			2735181	What are the advantages and drawbacks of this method?		
+973	dull	adjective	chậm hiểu, tối dạ, ngu đần, đần độn; vô tri vô giác (vật)	/dʌl/		354192	Frankly speaking, his speeches are always dull.	9007674	Nói trắng ra thì bài thuyết trình của ông ấy lúc nào cũng đều nhàm chán như nhau vậy.
+974	economically	adverb	về phương diện kinh tế, về mặt kinh tế			257158	I am economically independent of my parents.	4255256	Tôi không phụ thuộc chuyện tiền bạc vào bố mẹ tôi
+975	evenly	adverb	bằng phẳng; ngang nhau, bằng nhau; đều			13361013	N is evenly divisible by m.	13472155	N chia hết cho m.
+976	excellence	noun	sự trội hơn, sự xuất sắc, sự ưu tú; tính ưu tú; điểm trội, sở trường			300758	He won the prize for excellence in all subjects.		
+977	exclusively					13655314	I add sentences exclusively in my mother tongue.	13657171	Tôi chỉ thêm những câu bằng tiếng mẹ đẻ của mình.
+978	farewell	interjection	tam biệt!			3446488	I bid you farewell.	5754286	Xin được nói lời tạm biệt với bạn.
+981	fleet	noun	đội tàu, hạm đội; đội máy bay, phi đội; đoàn tàu, đoàn xe (của ai)			29161	Our combined fleet broke through the enemy's defense zone.		
+983	fog	noun	cỏ mọc lại; cỏ để mọc dài không cắt (về mùa đông)			44350	The flight was cancelled because of the thick fog.	9712820	Chuyến bay đó đã bị hủy vì sương mù dày đặc.
+985	gram	noun	gam; đậu Thổ Nhĩ Kỳ; đậu xanh			3326726	A teaspoon of ground cinnamon is about two grams.		
+986	handbook	noun	sổ tay hướng dẫn; sách chỉ nam			9854932	Tom spent the afternoon reading a survival handbook.		
+987	headphone	noun	ống nghe (điện đài)			5418398	Apple's new iPhone doesn't have a headphone jack.		
+988	heater	noun	bếp lò, lò (để sưởi, đun nước, hâm thức ăn... ); , (từ lóng) súng lục			54087	Don't let the cops find a heater on you.		
+989	helmet	noun	mũ sắt (bộ đội, lính cứu hoả... ); mũ bảo hiểm; mũ cát			1495722	You should wear a helmet when riding a motorcycle.	8833065	Bạn nên đội một cái mũ bảo hiểm khi đi xe máy.
+990	hiker	noun	người đi bộ đường dài			681524	The hiker has reached the top of the mountain.		
+992	lighter	noun	người thắp đèn; cái bật lửa			14035548	The cherry tree has blossomed. Everything seems lighter.	14035557	Cây anh đào đã nở. Vạn vật như sáng hơn.
+993	loudly	adverb	ầm ĩ, inh ỏi; nhiệt liệt, kịch liệt (ca ngợi, phản kháng)			1027461	I wish Tom wouldn't sing so loudly late at night.	1572625	Tôi mong sao Tom đừng hát quá to lúc đêm khuya.
+996	misidentify								
+997	neat	adjective	sạch gọn, ngăn nắp; rõ ràng, rành mạch; ngắn gọn			310388	She is always neatly dressed.	9010661	Cô ấy lúc nào cũng ăn mặc gọn gàng.
+998	nomination	noun	sự chỉ định, sự bổ nhiệm (người nào vào một chức vụ gì); quyền chỉ định, quyền bổ nhiệm	/ˌnɑmɪˈneɪʃən/		310239	She won an Oscar nomination for best supporting actress.		
+999	officially	adverb	chính thức			11444648	You’re officially on leave until further notice.	11444649	Bạn chính thức được nghỉ phép cho đến khi có thông báo tiếp.
+1000	outfit	noun	đồ trang bị, quần áo giày mũ...; bộ đồ nghề; tổ, đội (thợ... )			1418926	The Seattle-based outfit plays indie rock and electronic music.		
+1001	pastry	noun	bột nhồi, bột nhão; bánh ngọt			62628	From childhood I dreamed of being a pastry cook.		
+1003	poorly	adverb	nghèo nàn, thiếu thốn; xoàng, tồi			244206	Muriel is living poorly off of her part-time job.		
+1005	purser	noun	người phụ trách tài vụ, người quản lý (trên tàu thuỷ chở khách)			13373881	The purser acts as the crew's private merchant aboard the ship.		
+1008	reunion	noun	sự sum họp, sự họp lại, sự hợp nhất lại; tình trạng được sum hợp, tình trạng được hợp nhất			1092288	Tom went to his high school reunion last week.		
+1009	revolutionize	verb	làm cho (một nước) nổi lên làm cách mạng; cách mạng hoá			13230428	The researcher's groundbreaking discovery revolutionized the field of psychiatry.		
+1012	slot	noun	đường đi của hươu nai, vết đi của hươu nai			1241201	I don't like to play on the slot machines.		
+1013	steer	verb	lái (tàu thuỷ, ô tô); hướng (bước... ) về			292462	He turned the steering wheel the other way about.		
+1015	superb	adjective	nguy nga, tráng lệ, oai hùng, hùng vĩ; cao cả; tuyệt vời, rất cao			9333478	The weather is superb, and the sea is calm.		
+1016	traditionally					9698913	Ashkenazi Jews are traditionally not named after living relatives.		
+1018	underway	adjective	đang trên đường đi; đang vận động; đang thực hiện			268193	A national campaign for energy saving is underway.		
+1019	unpleasant	adjective	khó ưa, xấu, khó chịu, đáng ghét			262527	We had an unpleasant experience there.	9016734	Chúng tôi đã có một trải nghiệm không mấy dễ chịu ở đó.
+1023	adapter	noun	người phỏng theo, người sửa lại cho hợp (tác phẩm văn học,...)			12103750	Do you have an adapter that I could borrow?		
+1024	advisable	adjective	nên, thích hợp, đáng theo; khôn, khôn ngoan			43541	It is advisable for you to take the medicine.		
+1028	athletic	adjective	có tính chất lực sĩ, lực lưỡng, khoẻ mạnh; điền kinh; (thuộc) thể thao			26544	The athletic meet was put off until next week.		
+1030	auditor	noun	người kiểm tra sổ sách; người nghe, thính giả	/ˈɔːdɪtɚ/		3670516	The auditor picked up some anomalies in the company's accounts.		
+1032	bulk	noun	khối, đống; trọng tải hàng hoá; hàng hoá; phần lớn hơn, số lớn hơn			304488	He finished the bulk of his work before dinner.		
+1033	butter	noun	bơ; lời nịnh hót; sự bợ đỡ, sự nịnh nọt đê tiện	/ˈbʌtəɹ/		35193	You've run through all the butter?	9734565	Bạn dùng hết bơ rồi à?
+1034	centimeter	noun	xentimet			13612916	In a meter, there are a hundred centimeters.	13615228	Một mét bằng một trăm xăng-ti-mét.
+1036	comb	noun	cái lược; bàn chải len; lỗ tổ ong			63034	Lend me your comb for a minute, will you?	9016801	Cho tôi mượn cái lược của bạn một lát có được không?
+1039	contraction	noun	sự tiêm nhiễm, sự mắc (bệnh, nợ)			7928954	Contractions seems to be a slippery slope towards illiteracy.		
+1040	cookbook	noun	sách hướng dẫn, sách cẩm nang; sách dạy nấu ăn			6508344	Tom and Mary say they have about thirty cookbooks.		
+1041	cushion	noun	cái đệm, cái nệm; đường biên bàn bia; cái độn tóc			326912	The old woman was snugly sitting on a cushion.		
+1044	embed	verb	ấn vào, đóng vào, gắn vào; ghi vào (trí nhớ); ôm lấy, bao lấy			8398407	The reporter was embedded with an elite military unit.		
+1046	expedite	verb	xúc tiến; thanh toán, giải quyết (công việc)			1238337	Expedited delivery will cost an additional ten dollars.		
+1047	extinguisher	noun	người dập tắt, người làm tắt; máy dập lửa (chữa cháy)	/ɪkˈstɪŋɡwɪʃə(ɹ)/		2872535	I have bought a new fire extinguisher.	11456003	Tôi đã mua một cái bình cứu hỏa mới.
+1048	familiarity	noun	sự thân mật; sự đối xử bình dân (với kẻ dưới)			13201096	Love's intensity can wane as familiarity grows.		
+1049	flaw	noun	thiếu sót, sai lầm; sự thiếu sót về thủ tục			1371	I am a flawed person, but these are flaws that can easily be fixed.	5703	Tôi là người có nhiều thói xấu nhưng những thói xấu này có thể dễ dàng sửa.
+1052	honestly	adverb	lương thiện; trung thực; chân thật, thành thật			1623074	Honestly, I don't believe it's a matter of plagiarism.		
+1053	housekeep								
+1058	interfere	verb	gây trở ngại, quấy rầy; can thiệp, xen vào, dính vào; giao thoa			7911036	Don't interfere in other people's relationships.	9023399	Đừng xía vào chuyện tình yêu của người khác.
+1061	lightweight	adjective	thể (thuộc) hạng cân nhẹ			3686485	This titanium bicycle made in Italy is incredibly lightweight.		
+1062	merit	noun	giá trị; công, công lao, công trạng; công tội; (pháp lý) kẽ phải trái			22541	At the meeting I pointed out the plan's merit.		
+1064	needy	adjective	nghèo túng			8301570	He was in a position to help the needy.		
+1065	overpay	verb	trả quá nhiều, trả thù lao quá cao (ai, việc gì)						
+1066	pamphlet	noun	pamfơlê, cuốn sách nhỏ (bàn về một vấn đề thời sự... )			11162153	The breakfast menu has been written in the pamphlet.		
+1067	partial	adjective	bộ phận; cục bộ, một phần, bán phần; thiên vị; không công bằng			2459183	The math teacher explained the concept of partial differentiation.	13249684	Giảng viên toán giải thích về khái niệm đạo hàm riêng.
+1068	penalize	verb	trừng trị, trừng phạt; phạt (cầu thủ đá trái phép... )			5293182	Women get penalized for being assertive at work.		
+1070	prescribe	verb	ra lệnh, truyền lệnh, sai khiến, bắt phải; cho, kê (đơn... )			246161	The mayor prescribed to the citizens how to act.		
+1077	rider	noun	người cưỡi ngựa; người cưỡi ngựa giỏi; người biểu diễn môn cưỡi ngựa (trong một đoàn xiếc); người dô kề (cưỡi ngựa đua)			803296	Then he would give his letters to another rider.		
+1080	salespeople	noun	những người bán hàng			8960674	All the salespeople are going on strike next week.		
+1081	sharply	adverb	sắc, nhọn, bén; rõ nghĩa, dễ nhận, rõ ràng, sắc nét			241344	Thanks to the heavy rain, vegetable prices rose sharply.		
+1082	similarity	noun	sự giống nhau, sự tương tự; sự đồng dạng			3690772	There are similarities between the Indonesian and Polish flags.		
+1083	someday	adverb	một ngày nào đó; rồi đây			2144	Do you think mankind will someday colonize the Moon?	5922	Bạn thực sự nghĩ rằng con người một ngày nào đó có thể định cư trên Mặt trăng không?
+1084	spectator	noun	người xem, khán giả			6877340	What's the most popular spectator sport in your country?		
+1085	stereo	noun	bản in đúc; kính nhìn nổi			14026129	The resonating stereo sound is deafening.	14026240	Âm thanh stereo cộng hưởng thật chói tai.
+1086	storeroom	noun	buồng kho; kho thực phẩm (trên tàu)			319976	I forgot to lock the storeroom.	5172008	Tôi quên khoá cửa nhà kho.
+1088	suspicious	adjective	đáng ngờ, khả nghi; ám muội, mập mờ (thái độ... )			13731108	It looks extremely suspicious.	13731198	Nó trông cực kì đáng ngờ.
+1090	terrific	adjective	hoàn hảo, kỳ diệu; cực kỳ lớn			1300150	The natural sweet-fish broiled with salt is absolutely terrific.		
+1092	unpaid	adjective	không trả, không thanh toán; không trả công, không trả lương			1093712	Tom has a whole pile of unpaid parking tickets.		
+1095	whoever	pronoun	ai, người nào, bất cứ ai, bất cứ người nào, dù ai			276457	You may invite to the festival whoever wants to come.	5148861	Bạn có thể mời bất ai muốn đến Festival.
+1099	anyhow	adverb	thế nào cũng được, cách nào cũng được			26885	It may rain, but I will go today anyhow.		
+1100	appetizer	noun	rượu khai vị; món ăn khai vị			7270599	Sami came out of the kitchen, holding an appetizer.		
+1101	arc	noun	hình cung; cung; cầu võng			12483993	Carbon arc lamps emit a spectrum similar to sunlight.		
+1102	audition	noun	sức nghe; sự nghe; thính giác			5357474	Mary is preparing for her audition at the conservatory.		
+1104	ballroom	noun	phòng khiêu vũ			2711555	Tom and Mary are dancing in the grand ballroom.		
+1107	bound					3537668	The plane bound for Beijing is going to take off soon.	3537930	Máy bay đi Bắc Kinh sắp cất cánh.
+1108	broom	noun	cây đậu chổi; cái chổi	/bɹuːm/		312160	She sweeps the room with a broom.	1564039	Cô ấy quét phòng bằng cây chổi.
+1109	cheeseburger	noun	thịt băm có lẫn phó mát			2031329	I want a cheeseburger, a coke and some fries.		
+1110	chilly	adjective	lạnh, lạnh lẽo, giá lạnh; ớn lạnh, rùng mình (vì lạnh)			2155122	For this time of year, the weather is chilly.		
+1113	consignment	noun	sự gửi (hàng hoá); sự gửi hàng để bán; gửi hàng để bán			11535982	I bought this at the consignment shop.		
+1114	continental	adjective	lục địa, (thuộc) đại lục; lục địa Châu âu (đối với nước Anh)			8115453	Esther didn't have time to eat the continental breakfast.		
+1118	departmental	adjective	thuộc cục; thuộc sở, thuộc ty; thuộc ban; thuộc khoa; thuộc bộ			3260065	I missed the departmental meeting because I was sick.		
+1119	desperate	adjective	liều mạng, liều lĩnh; không còn hy vọng, tuyệt vọng			7403761	She said she felt desperate.	8987723	Cô ấy nói là cô ấy đã cảm thấy tuyệt vọng.
+1121	diagnostic	adjective	chẩn đoán			10472053	We use the latest diagnostic and treatment methods.		
+1122	diagram	noun	biểu đồ			55156	These diagrams demonstrate different possible approaches to job seeking.		
+1124	disable	verb	làm cho bất lực, làm cho không đủ năng lực (làm gì)			9712393	Yanni used a stun gun to disable Skura.		
+1125	disgust	verb	làm ghê tởm, làm kinh tởm; làm chán ghét, làm ghét cay ghét đắng			271738	When it comes to raw fish, I feel disgusted.		
+1126	donut	noun	bánh rán			2331572	I had a donut and a cup of coffee.		
+1127	doorman	noun	người gác cửa, người gác cổng	/ˈdɔːmən/		8173637	The doorman refused to let Tom into the club.		
+1128	electronically					3493051	A simple multi-stage adjustment of the air flow is provided electronically.		
+1129	elevate	verb	nâng lên, đưa lên, giương (súng... ); ngẩng lên; ngước (mắt); cất cao (giọng nói)			5085376	An elevated seaside bike path collapsed in Rio.		
+1131	enrollment	noun	như enrolment			8452350	According to the AP, enrollment in journalism programs is up.		
+1135	foster	verb	nuôi dưỡng, nuôi nấng; bồi dưỡng; ấp ủ, nuôi			2253217	They did everything they could to foster good relations.		
+1136	getaway	noun	sự chạy trốn, sự trốn thoát (kẻ trộm); sự mở máy chạy (ô tô)			1056749	A sunny weekend is perfect for a mountain getaway.		
+1139	hardworking					18653	Mr Kondo is the most hardworking in his company.		
+1141	indirect	adjective	gián tiếp; không thẳng, quanh co			878275	Be careful interpreting indirect translations. Genders may have changed.		
+1142	interpreter	noun	người giải thích, người làm sáng tỏ; người trình diễn, người diễn xuất			874745	Interpreters do not translate turn by turn.	1575835	Những thông dịch viên không dịch lần lượt.
+1144	irrelevant	adjective	không thích đáng; không thích hợp			3665281	My name and my birthplace are irrelevant, my friend.		
+1147	letterhead	noun	phần in đầu giấy viết thư (tên, địa chỉ...)			5379926	Tom needs to send a congratulatory telegram on decorated letterhead.		
+1148	lifeguard					3165761	Tom is a lifeguard at the local swimming pool.		
+1149	modem	noun	bộ điều giải, modem			13778386	You should turn your modem off and on.		
+1152	obligate	verb	bắt buộc, ép buộc			6994441	There's nothing obligating you to spend the night here.		
+1154	occurrence	noun	sự kiện, sự cố, chuyện xảy ra; an everyday occurrence			1126523	We will study the underlying molecular occurrences of fertilization.		
+1155	operational	adjective	hoạt động, thuộc quá trình hoạt động; thao tác			10134208	When will be the El Hamdania seaport operational?		
+1157	overcrowd	verb	kéo vào quá đông, dồn vào quá đông			11886697	Don't overcrowd the turtle's tank with too many decorations.		
+1158	paralegal					10993376	My wife is a paralegal.		
+1161	permanently					2309378	I didn't steal it. I just borrowed it permanently.		
+1162	plow	noun	cái cày; đất đã cày; cần (tàu điện... )			1722863	Have you ever plowed a field with a horse?		
+1166	reconsider					6253195	I think we should reconsider that.	10669069	Tôi nghĩ chúng ta nên xem xét lại điều đó.
+1167	redesign	verb	thiết kế lại một phần mềm từ đầu			8573312	Algerian urban planners should work hard to redesign Algiers.		
+1171	retreat	noun	sự rút lui, sự rút quân; hiệu lệnh rút quân; sự ẩn dật			4332921	The army was in retreat.	4332923	Quân đội đã rút lui
+1172	salon	noun	phòng tiếp khách; cuộc họp mặt nghệ sĩ (ở nhà một nhân vật nổi danh)			9812199	I need to get my hair bleached at the salon.	9812200	Tôi cần phải tẩy tóc ở tiệm.
+1175	serial	adjective	theo từng hàng, theo từng dãy, theo từng chuỗi, theo thứ tự			44399	The television serial is getting more and more interesting.		
+1176	sew	verb	may khâu; đóng (trang sách)	/ˈsoʊ/		10185232	You're very good at sewing.	13668124	Bạn rất giỏi may vá.
+1179	soar	noun	sự bay vút lên; tầm bay vút lên			21210	The stock price index soared to an all-time high.		
+1181	stockbroker	noun	người mua bán cổ phần chứng khoán			13406155	The stockbroker advised investing in safe assets.		
+1182	tablecloth					56378	I'm afraid I spilled coffee on the tablecloth.	9023385	Xin lỗi, tôi đã làm đổ cà phê lên bàn mất rồi.
+1184	thrill	noun	sự run lên, sự rộn lên, sự rộn ràng (vì sung sướng); sự rùng mình (kinh sợ)			51394	They do it just for the thrill of it.		
+1185	tile	noun	ngói (để lợp nhà); đá lát; ca rô, gạch vuông; mũ chóp cao			681435	Building materials can include tiles, carpet, blinds and tools.		
+1186	toiletry					8606205	Most hotels these days provide free toiletries for showering.		
+1187	trademark	noun	thương hiệu, nhãn hiệu: tên của sản phẩm hay tổ chức, dùng cho giao dịch, thường là đã được đăng ký để được bảo hộ bởi nhà cầm quyền			9536580	I refuse to believe "emoji" is a trademark.		
+1191	validate	verb	làm cho có giá trị, làm cho có hiệu lực, làm cho hợp lệ; phê chuẩn			7813703	You must validate the ticket before boarding the train.		
+1192	vanilla	noun	cây vani; quả vani; vani			4736894	She made a vanilla chocolate cake for four people.		
+1193	willingness	noun	sự bằng lòng, sự vui lòng; sự sẵn sàng, sự sốt sắng; sự tự nguyện			269846	Willingness to take responsibility is a sign of maturity.		
+1194	wristwatch					14037861	He's lost his wristwatch and now he's looking for them.	14039102	Anh ấy bị mất đồng hồ đeo tay và giờ đang tìm nó.
+1196	actively	adverb	tích cực hoạt động; nhanh nhẹn, linh lợi; có hiệu lực			8250146	He became actively involved with the Nation of Islam.		
+1199	automotive	adjective	tự động; máy móc tự động; Ô tô			530561	The Chinese automotive import market shows signs of slight growth.		
+1200	bacteria	noun	vi khuẩn			680326	Hand washing is one way to control bacteria.	14028398	Rửa tay là một cách kiểm soát vi khuẩn.
+1203	by-law	noun	luật lệ (của) địa phương; quy chế (của một) ngành						
+1204	cheer	noun	sự vui vẻ, sự khoái trá; sự cổ vũ, sự khuyến khích			610688	Cheer up John. There are more fish in the sea.	9000485	Vui lên nào John. Ngoài biển thiếu gì cá.
+1208	decoration	noun	sự trang hoàng; trang sức; huy chương			65736	You've done a wonderful job on the interior decoration.		
+1210	drastically	adverb	mạnh mẽ, quyết liệt; trầm trọng			1632	The cost of life increased drastically.	5795	Giá sinh hoạt đã nhất loạt tăng.
+1211	erase	verb	xoá, xoá bỏ			13506136	I wish I could erase every memory of you from my mind.	13508475	Ước gì tôi có thể xoá hết kí ức về bạn ra khỏi tâm trí tôi.
+1214	fixture	noun	vật cố định, đồ đạc đặt ở chỗ cố định			12117387	Be gentle with the sink's fixtures to prevent damage.		
+1215	footwear	noun	giày dép	/ˈfʊtwɛə(ɹ)/		10220478	From this point onward outdoor footwear is prohibited.		
+1218	hereby	adverb	bằng biện pháp này, bằng cách này; do đó, nhờ đó, nhờ thế			61827	I hereby declare the opening of the Olympic Games.		
+1220	homemade					2882748	I'm always eating in restaurants, but I prefer homemade foods.	5759027	Tôi lúc nào cũng ăn ngoài hàng, nhưng tôi thích đồ ăn nhà làm hơn.
+1222	incoming	noun	sự vào, sự đến; thu nhập, doanh thu, lợi tức			8643416	Turning the tide, you are on the incoming wave.		
+1223	induction	noun	sự làm lễ nhậm chức (cho ai); sự bước đầu làm quen nghề (cho ai)			4903086	Induction cookers use magnets to directly heat pots and pans.		
+1225	intently	adverb	chăm chú, chú ý			13166028	He paused, listening intently to the sounds around him.		
+1226	mower	noun	thợ cắt, thợ gặt; máy cắt, máy gặt			566456	This lawn mower runs on petrol.	849459	Cái máy cắt cỏ này chạy bằng xăng.
+1228	restatement	noun	sự phát biểu, sự trình bày, sự nói lại						
+1229	sedan	noun	ghế kiệu			11255007	Ziri noticed a blue sedan parked in Rima's driveway.		
+1230	sunscreen					1867952	Tom said I needed to put on some sunscreen.		
+1231	wellness					3303128	It is a stunning exhibition on wellness and holistic healing from awe-inspiring India.		
+1232	workbook	noun	sách bài tập			8251144	How can I learn Berber without a workbook?		
+1233	bookcase	noun	tủ sách	/ˈbʊkˌkeɪs/		11377041	There's a painting over the bookcase.	11377043	Có một bức tranh bên trên tủ sách.
+1234	cleanliness	noun	tính sạch sẽ, tình trạng sạch sẽ			8592944	Algiers should become a model of order and cleanliness.		
+1236	ethics	noun	đạo đức, luân lý, luân thường đạo lý; đạo đức học			56460	The paper discusses the problem in terms of ethics.		
+1237	healthful	adjective	lành mạnh; có lợi cho sức khoẻ, làm tăng sức khoẻ			8281886	More Vietnamese citizens are looking for food products that are healthful.	13340597	Ngày càng có nhiều người dân Việt Nam tìm kiếm những sản phẩm thức ăn lành mạnh.
+1238	inefficient	adjective	thiếu khả năng, không có khả năng, bất tài; không có hiệu quả			7856833	Algeria has a very costly but inefficient health system.		
+1239	liter	noun	lít			3087409	How many liters does it take to fill a hot tub?	5144912	Cần bao nhiêu lít để đổ đầy bồn tắm nóng?
+1242	unreliable	adjective	không tin cậy được (người); không đáng tin, không xác thực (tin tức)			2957354	Tom is very unreliable.	11449703	Tom rất là không thể tin cậy được.
+1243	acclaim	noun	tiếng hoan hô; sự hoan nghênh (của nhà phê bình)			12434390	The band's final album was met with universal acclaim.		
+1246	resemble	verb	giống với (người nào, vật gì)			30546	Of course they resemble each other in some ways.		
+1247	unauthorized	adjective	không được phép; trái phép; không chính đáng; lạm dụng			11887598	Use a password to protect your laptop from unauthorized access.		
+1249	unplug	verb	tháo nút ra			1552887	Please do not power off or unplug your machine.		
+1250	videoconference					12036748	Villagers receive care from doctors at the hospital through videoconferencing.		

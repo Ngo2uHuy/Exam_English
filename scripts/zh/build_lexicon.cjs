@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Sinh content/zh/vocab/hsk{1,2,3}.json, content/zh/hanzi/chars.json và src/zh/t2s.tsv
 // từ scripts/zh/data/*.tsv (trích từ nguồn mở) và scripts/zh/authoring/* (tự soạn).
+// Cấp 4 trở lên: scripts/zh/data/import/hsk<cấp>.tsv (import_level.cjs) + authoring/fill_hsk<cấp>_NNN.txt
+// (AI/người lấp chỗ nguồn thiếu, mỗi dòng id|field|value|src) -> content/zh/vocab/hsk<cấp>.json có src từng trường.
 //   --check  sinh lại và so byte với file trong repo
 const { fs, path, root, dataDir, parseSyl, makeSyl, isHan, readTsv } = require('./lib.cjs');
 const authDir = path.join(__dirname, 'authoring');
@@ -100,7 +102,7 @@ for (const lv of [1, 2, 3]) {
   lessonsByLevel[lv] = fs.readFileSync(file, 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => { const p = l.split('|'); return { title: p[0], emoji: p[1], subtitle: p[2], ids: p[3].split(',').map(Number) }; });
 }
 const words = []; const seenId = new Set(); const baseCount = new Map();
-const wordHv = new Map(), charReadings = new Map(); // ký tự -> Map(âm tiết gốc có thanh -> hv)
+const wordHv = new Map(), charReadings = new Map(), importedSyl = new Map(); // ký tự -> Map(âm tiết gốc có thanh -> hv)
 for (const e of entries) {
   const a = authored.get(e.idx);
   if (!a) { fail(`thiếu soạn idx ${e.idx} ${e.term}`); continue; }
@@ -132,6 +134,87 @@ for (const e of entries) {
   zh.status = a.status === 'r' ? 'reviewed' : 'draft';
   words.push({ idx: e.idx, hsk: e.hsk, term: e.term, rec: { id, term: e.term, meaning_vi: a.meaning, image_url: null, zh } });
 }
+
+// --- cấp nhập từ nguồn (4+) ---
+const importDir = path.join(dataDir, 'import');
+const importLevels = fs.existsSync(importDir) ? fs.readdirSync(importDir).map(n => /^hsk(\d)\.tsv$/.exec(n)).filter(Boolean).map(m => +m[1]).sort() : [];
+const isAi = src => src === 'ai' || src === 'ai-norm' || src.endsWith('~ai');
+// File vá: id|field|value|src. id từ là id JSON; chữ là hanzi:<chữ> hoặc hanzi:<chữ>:<pinyin>.
+const fills = new Map();
+for (const fn of fs.readdirSync(authDir).filter(n => /^fill_hsk\d_\d{3}\.txt$/.test(n)).sort()) {
+  for (const l of fs.readFileSync(path.join(authDir, fn), 'utf8').split('\n')) {
+    if (!l || l[0] === '#') continue;
+    const p = l.split('|');
+    if (p.length !== 4 || !p[0] || !p[1] || !p[2].trim() || !p[3]) { fail(`${fn}: dòng phải là id|field|value|src: ${l.slice(0, 40)}`); continue; }
+    const k = p[0] + '|' + p[1];
+    if (fills.has(k)) fail(`${fn}: trùng ${k}`);
+    fills.set(k, { value: p[2].trim(), src: p[3], file: fn, used: false });
+  }
+}
+// Giá trị nguồn + vá: vá AI không được đè giá trị đã có nguồn.
+function patched(id, field, value, src) {
+  const f = fills.get(id + '|' + field);
+  if (!f) return [value, src];
+  f.used = true;
+  if (value && src && isAi(f.src) && !isAi(src)) { fail(`${f.file}: ${id} ${field}: dòng AI đè giá trị có nguồn ${src}`); return [value, src]; }
+  return [f.value, f.src];
+}
+const importedChars = new Map(); // chữ -> { strokes, radical, trad, read, write, cands, candSrc }
+const charHvSrc = new Map(); // chữ -> Map(âm tiết -> src) cho Hán Việt không lấy từ hanviet.txt
+function hvFor(ch, syl) {
+  const h = hvOf(ch, syl);
+  if (h) return [h, null];
+  const c = importedChars.get(ch);
+  const [v, src] = patched(`hanzi:${ch}:${syl}`, 'hanviet', null, null);
+  if (v) return [v, src];
+  const [d, dsrc] = patched(`hanzi:${ch}`, 'hanviet', c && c.cands[0] || null, c && c.cands[0] ? c.candSrc : null);
+  return [d, dsrc];
+}
+const importedWords = new Map(); // cấp -> [{ freq, rec }]
+for (const lv of importLevels) {
+  for (const r of readTsv(path.join(importDir, `hsk${lv}_chars.tsv`))) {
+    if (!importedChars.has(r[0])) importedChars.set(r[0], { strokes: +r[1], radical: +r[2], trad: r[3] ? r[3].split(',') : [], read: r[4] ? +r[4] : null, write: r[5] ? +r[5] : null, cands: r[6] ? r[6].split(',') : [], candSrc: r[7] });
+  }
+  const list = [];
+  for (const r of readTsv(path.join(importDir, `hsk${lv}.tsv`))) {
+    const [idx, term, sylStr, pos, posSrc, trad, tradSrc, lv21, meaning, meaningSrc, freq, exId, exZh, exPy, exVi, exViSrc, , exEn] = r;
+    const syl = sylStr.split(' ');
+    const key = term + ':' + syl.map(numbered).join('');
+    const n = (baseCount.get(key) || 0) + 1; baseCount.set(key, n);
+    const id = `zh:${key}` + (n > 1 ? `#${n}` : '');
+    if (seenId.has(id)) fail(`trùng id ${id}`); seenId.add(id);
+    const src = { term: 'hsk30-haruki' };
+    const [mv, ms] = patched(id, 'meaning_vi', meaning, meaningSrc);
+    if (!mv) fail(`${id}: thiếu nghĩa (thêm dòng ${id}|meaning_vi|...|src vào fill_hsk${lv}_NNN.txt)`);
+    else src.meaning_vi = ms;
+    const [pv, ps] = patched(id, 'zh.pos', pos, posSrc);
+    const posList = (pv || '').split(',').filter(Boolean);
+    for (const p of posList) if (!POS.has(p)) fail(`${id}: pos lạ ${p}`);
+    const chars = [...term];
+    const hvs = chars.map((c, i) => { const [h, hs] = hvFor(c, syl[i]); if (h && hs) (charHvSrc.get(c) || charHvSrc.set(c, new Map()).get(c)).set(syl[i], hs); return h; });
+    chars.forEach((c, i) => { if (hvs[i]) { const m = charReadings.get(c) || charReadings.set(c, new Map()).get(c); if (!m.has(syl[i])) { m.set(syl[i], hvs[i]); (importedSyl.get(c) || importedSyl.set(c, new Set()).get(c)).add(syl[i]); } } });
+    const zh = { pinyin: joinSyl(syl) };
+    src['zh.pinyin'] = 'hsk30-haruki';
+    if (hvs.every(Boolean)) { zh.hanviet = hvs.join(' '); src['zh.hanviet'] = 'auto'; }
+    if (trad) { zh.trad = trad; src['zh.trad'] = tradSrc; }
+    zh.hsk = lv; src['zh.hsk'] = 'hsk30-haruki';
+    if (lv21) { zh.hsk2021 = +lv21; src['zh.hsk2021'] = 'hsk30-ivankra'; }
+    zh.pos = posList; if (posList.length) src['zh.pos'] = ps;
+    // Câu ví dụ chỉ hiện khi có bản Việt (Tatoeba hoặc dòng vá); bản Anh chỉ là đầu vào để dịch.
+    const [vi, viSrc] = patched(id, 'zh.examples.0.vi', exVi, exViSrc);
+    if (exId && vi) {
+      const al = alignPinyin(exZh, exPy);
+      if (!al || al.bad) fail(`${id}: pinyin ví dụ lệch: ${exZh} / ${exPy}`);
+      zh.examples = [{ zh: exZh, pinyin: exPy, vi, src: `tatoeba-cmn:${exId}`, vi_src: viSrc }];
+    } else if (vi) fail(`${id}: có bản dịch nhưng không có câu ví dụ`);
+    if (viSrc && viSrc.startsWith('tatoeba-eng:') && !exEn) fail(`${id}: vi_src ${viSrc} nhưng câu không có bản Anh`);
+    zh.status = 'draft';
+    const rec = { id, term, meaning_vi: mv || '', image_url: null, zh, src };
+    list.push({ idx: +idx, freq: +freq, rec });
+  }
+  importedWords.set(lv, list);
+}
+for (const [k, f] of fills) if (!f.used) fail(`${f.file}: id/field không khớp mục nào: ${k}`);
 
 // phân bài: bài soạn tay + bài tự gom phần còn lại theo từ loại
 function buildLessons(lv) {
@@ -170,36 +253,80 @@ for (const lv of [1, 2, 3]) {
   }, null, 2) + '\n';
 }
 
+// Cấp nhập: học theo tần suất trong Tatoeba (LEVELS_PLAN §4.4), mỗi bài 20 từ.
+const IMPORT_SOURCE = 'Danh sách, pinyin, từ loại, cấp: harukicoder/hsk30 (MIT, (c) 2026 Alvaro Serrano; đại cương HSK 3.0 2025). Phồn thể, cấp 2021: ivankra/hsk30 (MIT, (c) Ivan Krasilnikov, Shawky, Pleco Inc.). Nghĩa Việt: CVDICT (CC BY-SA 4.0, ph0ngp/CVDICT, dịch máy từ CC-CEDICT, chưa có người rà). Câu ví dụ và bản dịch: Tatoeba (CC BY 2.0 FR, tatoeba.org). Hán Việt: KANJIDIC2 (CC BY-SA 4.0, EDRDG). Phần còn thiếu do AI soạn, để draft. Nguồn từng trường ghi trong src. Tệp phát hành theo CC BY-SA 4.0.';
+for (const [lv, list] of importedWords) {
+  const cid = `hsk${lv}`, sorted = [...list].sort((a, b) => b.freq - a.freq || a.idx - b.idx);
+  const course_lessons = [], course_words = [];
+  for (let i = 0; i * 20 < sorted.length; i++) {
+    const part = sorted.slice(i * 20, (i + 1) * 20), lid = `${cid}-l${String(i + 1).padStart(2, '0')}`;
+    course_lessons.push({ id: lid, course_id: cid, title: `HSK ${lv} · Bài ${i + 1}`, subtitle: part.slice(0, 5).map(w => w.rec.term).join(' · '), emoji: '📗', image_url: null, order: i + 1 });
+    for (const w of part) course_words.push({ id: w.rec.id, lesson_id: lid, term: w.rec.term, meaning_vi: w.rec.meaning_vi, image_url: null, zh: w.rec.zh, src: w.rec.src });
+  }
+  outputs[`content/zh/vocab/hsk${lv}.json`] = JSON.stringify({
+    source: IMPORT_SOURCE,
+    courses: [{ id: cid, slug: cid, title: `HSK ${lv}`, goal: `Từ vựng HSK ${lv} (đại cương 2025)`, description: `${course_words.length} từ HSK ${lv} theo đại cương 2025, xếp theo tần suất. Nghĩa Việt dịch máy (CVDICT) và câu ví dụ Tatoeba, đang chờ rà.`, order: lv * 10, lang: 'zh' }],
+    course_lessons, course_words,
+  }, null, 2) + '\n';
+}
+
 // --- bảng chữ ---
 const PARTICLES = new Set([...'么们吗吧呢啊的']); // chỉ có thanh nhẹ
-const zhChars = [];
-for (const [ch, r] of [...charRows].sort((a, b) => a[0].codePointAt(0) - b[0].codePointAt(0))) {
+// Bản ghi một chữ; null khi chữ không có cách đọc nào từ từ vựng.
+function charRecord(ch, r) {
   const rd = charReadings.get(ch);
+  // Cách đọc thêm từ cấp nhập xếp sau, để bản ghi và cách đọc đầu của chữ HSK1–3 (khóa viết tay dùng) giữ nguyên.
+  const late = new Set(r.imported ? [] : importedSyl.get(ch));
   // Từ vựng chỉ cho cách đọc thanh nhẹ (行李 xíng li, 漂亮 piào liang): bổ sung thanh gốc từ readings.tsv, trừ trợ từ.
-  if (rd && !PARTICLES.has(ch) && ![...rd.keys()].some(k => { const t = parseSyl(k).tone; return t >= 1 && t <= 4; })) {
+  if (rd && !PARTICLES.has(ch) && ![...rd.keys()].some(k => { const t = parseSyl(k).tone; return !late.has(k) && t >= 1 && t <= 4; })) {
     for (const x of readingsTsv.get(ch) || []) {
       const t = parseSyl(x).tone; if (t < 1 || t > 4) continue;
-      const h = hvOf(ch, x); if (!h) { fail(`chữ ${ch}: thiếu Hán Việt cho thanh gốc ${x}`); continue; }
-      rd.set(x, h);
+      const [h, hs] = hvFor(ch, x); if (!h) { fail(`chữ ${ch}: thiếu Hán Việt cho thanh gốc ${x}`); continue; }
+      if (hs) (charHvSrc.get(ch) || charHvSrc.set(ch, new Map()).get(ch)).set(x, hs);
+      rd.set(x, h); late.delete(x);
     }
   }
-  if (!rd) { fail(`chữ ${ch} không có cách đọc từ từ vựng`); continue; }
+  if (!rd) { fail(`chữ ${ch} không có cách đọc từ từ vựng`); return null; }
   // gộp thanh nhẹ vào cách đọc cùng âm gốc
   const keys = [...rd.keys()];
-  const kept = keys.filter(k => parseSyl(k).tone !== 5 || !keys.some(o => o !== k && parseSyl(o).base === parseSyl(k).base && parseSyl(o).tone !== 5));
-  const readings = kept.sort().map(k => ({ pinyin: k, hanviet: rd.get(k) }));
+  const kept = keys.filter(k => parseSyl(k).tone !== 5 || !keys.some(o => o !== k && parseSyl(o).base === parseSyl(k).base && parseSyl(o).tone !== 5 && (late.has(k) || !late.has(o))));
+  const readings = kept.sort((a, b) => late.has(a) - late.has(b) || (a < b ? -1 : a > b ? 1 : 0)).map(k => ({ pinyin: k, hanviet: rd.get(k) }));
   if (!r.strokes || r.strokes < 1 || r.strokes > 64) fail(`chữ ${ch}: số nét ${r.strokes}`);
   if (!r.radical || r.radical < 1 || r.radical > 214) fail(`chữ ${ch}: bộ ${r.radical}`);
   const o = { char: ch, strokes: r.strokes, radical: r.radical, radical_vi: radicals[r.radical - 1], readings };
   if (r.trad.length) o.trad = r.trad;
   if (r.read) o.hsk_read = r.read; if (r.write) o.hsk_write = r.write;
   o.status = hvUncertain.has(ch) ? 'draft' : 'reviewed';
-  zhChars.push(o);
+  // Chữ nhập từ nguồn, hoặc chữ cũ có thêm cách đọc ngoài hanviet.txt: ghi src, để draft tới khi rà.
+  const extra = charHvSrc.get(ch);
+  if (r.imported || (extra && readings.some(x => extra.has(x.pinyin)))) {
+    const src = {};
+    if (r.imported) Object.assign(src, { strokes: 'unihan', radical: 'unihan', radical_vi: 'auto', readings: 'hsk30-haruki' });
+    readings.forEach((x, i) => { if (extra && extra.has(x.pinyin)) src[`readings.${i}.hanviet`] = extra.get(x.pinyin); });
+    if (r.imported && o.trad) src.trad = 'hsk30-ivankra';
+    if (r.imported && o.hsk_read) src.hsk_read = 'hsk30-haruki';
+    if (r.imported && o.hsk_write) src.hsk_write = 'hsk30-haruki';
+    o.status = 'draft';
+    o.src = Object.fromEntries(Object.entries(src).sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0)));
+  }
+  return o;
 }
+const byCode = (a, b) => a[0].codePointAt(0) - b[0].codePointAt(0);
+const zhChars = [...charRows].sort(byCode).map(([ch, r]) => charRecord(ch, r)).filter(Boolean);
 outputs['content/zh/hanzi/chars.json'] = JSON.stringify({
   source: 'Số nét, bộ thủ: Unihan (Unicode License v3, (c) 1991-2026 Unicode, Inc.). Cấp chữ: harukicoder/hsk30 (MIT). Phồn thể: ivankra/hsk30 (MIT). Hán Việt, tên bộ thủ: tự soạn cho dự án. Chỉ dùng nội bộ.',
   zh_chars: zhChars,
 }, null, 2) + '\n';
+// Chữ mới của mỗi cấp nhập nằm ở file riêng: dữ liệu KANJIDIC2 (CC BY-SA) không trộn vào bảng HSK1–3.
+for (const lv of importLevels) {
+  const inLv = new Set(importedWords.get(lv).flatMap(w => [...w.rec.term]));
+  const list = [...importedChars].filter(([ch]) => inLv.has(ch) && !charRows.has(ch)).sort(byCode).map(([ch, c]) => { charRows.set(ch, c); return charRecord(ch, { ...c, imported: true }); }).filter(Boolean);
+  zhChars.push(...list);
+  outputs[`content/zh/hanzi/chars_hsk${lv}.json`] = JSON.stringify({
+    source: `Chữ mới của HSK ${lv}. Số nét, bộ thủ: Unihan (Unicode License v3). Cấp chữ: harukicoder/hsk30 (MIT). Phồn thể: ivankra/hsk30 (MIT). Cách đọc: pinyin của từ HSK ${lv}. Hán Việt: KANJIDIC2 (CC BY-SA 4.0, EDRDG; đọc qua chữ phồn/Nhật), chỗ nguồn không có do AI điền. Nguồn từng trường ghi trong src. Tệp phát hành theo CC BY-SA 4.0.`,
+    zh_chars: list,
+  }, null, 2) + '\n';
+}
 
 // --- t2s ---
 outputs['src/zh/t2s.tsv'] = '# Bảng phồn -> giản (một chữ mỗi dòng: phồn<TAB>giản), 3000 chữ HSK.\n# Nguồn: ivankra/hsk30 hsk30-chars.csv (MIT, (c) Ivan Krasilnikov, Shawky, Pleco Inc.). Dòng bắt đầu bằng # là chú thích.\n' + t2s.map(r => r.join('\t')).join('\n') + '\n';

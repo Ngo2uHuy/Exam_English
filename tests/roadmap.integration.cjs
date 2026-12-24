@@ -117,7 +117,7 @@ test('writing/speaking sessions open one concrete task; TOEIC S&W is opt-in',asy
 });
 
 test('English roadmaps list recommended courses with titles in vocab_quota.courses_detail',async()=>{
-  const {courses}=require('../content/englishmomo/courses.json');
+  const courses=[...require('../content/englishmomo/courses.json').courses,...['ngsl','tsl','bsl'].flatMap(l=>require(`../content/wordlists/${l}.json`).courses)];
   const title=id=>courses.find(c=>c.id===id).title;
   const toeic=(await a.request('/roadmap')).vocab_quota;
   assert.deepEqual(toeic.courses_detail,toeic.courses.map(id=>({id,title:title(id)})));
@@ -162,5 +162,5 @@ test('practice blocks complete at their dose, 45-minute days review mistakes, wo
   const sessions=days.flatMap(d=>d.sessions);
   assert.ok(days.filter(d=>d.sessions.some(s=>s.activity==='error_review')).length>=3,'error review on 45-minute days');
   const words=sessions.find(s=>s.activity==='new_words');
-  assert.deepEqual(words.action.params.course_ids,['mochi-course-10']);
+  assert.deepEqual(words.action.params.course_ids,['mochi-course-10','tsl','bsl']);
 });

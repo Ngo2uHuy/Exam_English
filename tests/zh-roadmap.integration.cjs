@@ -65,7 +65,7 @@ test('HSK roadmap: level skills, word quota, no English-only activities, own cal
   // Switching back shows the English roadmap with the same warning from its side.
   await a.request('/profile/active','POST',{exam:'toeic'});
   const en=await a.request('/roadmap');
-  assert.equal(en.roadmap.exam,'toeic');assert.deepEqual(en.vocab_quota.courses,['mochi-course-10']);
+  assert.equal(en.roadmap.exam,'toeic');assert.deepEqual(en.vocab_quota.courses,['mochi-course-10','tsl','bsl']);
   assert.ok(en.vocab_quota.per_day<=en.vocab_quota.new_cap&&en.vocab_quota.per_day<=20);assert.deepEqual(en.combined.other_exams,['hsk']);
   await a.request('/profile/active','POST',{exam:'hsk'});
   // A learner with one roadmap has nothing to combine, and never sees another learner's plan.

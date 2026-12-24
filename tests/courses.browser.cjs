@@ -31,8 +31,8 @@ test('course catalog, native dropdown keyboard, input/button spacing and mobile 
       const select=fields.nth(0).locator('select');await select.focus();await select.press('ArrowDown');await select.press('Enter');
       assert.ok(await select.evaluate(n=>getComputedStyle(n).backgroundImage!=='none'));
       await openPage(p,'Khóa từ vựng');
-      await p.locator('#view > p.card').filter({hasText:'27 khóa'}).waitFor();
-      assert.equal(await p.locator('#view > .grid > section').count(),27);
+      await p.locator('#view > p.card').filter({hasText:'30 khóa'}).waitFor();
+      assert.equal(await p.locator('#view > .grid > section').count(),30);
       await p.getByLabel('Tìm khóa học',{exact:true}).fill('1000 TỪ CƠ BẢN');
       assert.equal(await p.locator('#view > .grid > section').count(),1);
       await p.getByRole('button',{name:'Mở khóa',exact:true}).click();await p.getByLabel('Tìm bài học').waitFor();

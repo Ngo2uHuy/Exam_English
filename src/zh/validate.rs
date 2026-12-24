@@ -314,7 +314,9 @@ pub fn vocab(
         {
             warnings.push(format!("{}: phồn thể khác độ dài", w.id));
         }
-        if z.hsk <= 4 && z.examples.is_empty() {
+        // Words imported with per-field `src` carry a Tatoeba example only when a translated
+        // sentence exists; `stats --provenance` reports that coverage instead.
+        if z.hsk <= 4 && z.examples.is_empty() && w.src.is_empty() {
             grouped.add(
                 format!("{}: {{n}} từ thiếu câu ví dụ", hsk_label(Some(z.hsk))),
                 format!("{}: HSK1–4 thiếu câu ví dụ", w.id),

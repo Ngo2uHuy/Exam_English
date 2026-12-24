@@ -234,8 +234,10 @@ pub fn new_word_ceiling(exam: Exam) -> u32 {
 /// exam's own list (PLAN.md "Tiếng Anh" #3; NGSL + TSL cover 98.5% of TOEIC [NC]).
 pub fn recommended_courses(exam: Exam, target: f64) -> &'static [&'static str] {
     match exam {
-        Exam::Toeic if target < 600.0 => &["mochi-course-1", "mochi-course-10"],
-        Exam::Toeic => &["mochi-course-10"],
+        // NGSL/TSL/BSL hold only the list words missing from the other courses (LEVELS_PLAN §2.1).
+        Exam::Toeic if target < 400.0 => &["mochi-course-1", "ngsl", "mochi-course-10"],
+        Exam::Toeic if target < 600.0 => &["mochi-course-1", "ngsl", "mochi-course-10", "tsl"],
+        Exam::Toeic => &["mochi-course-10", "tsl", "bsl"],
         Exam::Ielts if target >= 7.0 => &["mochi-course-6", "mochi-course-12", "mochi-course-13"],
         Exam::Ielts => &["mochi-course-6", "mochi-course-12"],
         Exam::Hsk | Exam::Jlpt | Exam::Topik => &[],

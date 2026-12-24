@@ -45,15 +45,15 @@ test('profiles: one per exam, switching keeps each profile and its estimates',as
 test('courses, notebook and ranking are filtered by the active language',async()=>{
   await a.request('/profile/active','POST',{exam:'toeic'});
   const en=await a.request('/courses');
-  assert.equal(en.lang,'en');assert.equal(en.courses.length,27);
+  assert.equal(en.lang,'en');assert.equal(en.courses.length,30);
   assert.ok(en.courses.every(c=>c.course.lang==='en'));
   await a.request('/profile/active','POST',{exam:'hsk'});
   const zh=await a.request('/courses');
   // The generated handwriting deck (content/zh/writing) follows the HSK word courses.
   assert.equal(zh.lang,'zh');assert.deepEqual(zh.courses.map(c=>c.course.id),[...zhCourses.map(c=>c.id),'zh-handwriting']);
   assert.ok(zh.courses.every(c=>c.course.lang==='zh'));
-  assert.equal((await a.request('/courses?exam=toeic')).courses.length,27);
-  assert.equal((await a.request('/courses?lang=en')).courses.length,27);
+  assert.equal((await a.request('/courses?exam=toeic')).courses.length,30);
+  assert.equal((await a.request('/courses?lang=en')).courses.length,30);
   await a.request('/courses?lang=fr','GET',undefined,400);
   const lesson=await a.request('/course-lessons/'+encodeURIComponent(zhLesson.id));
   assert.deepEqual(lesson.words.map(w=>[w.term,w.zh.pinyin]),zhWords.map(w=>[w.term,w.zh.pinyin]));

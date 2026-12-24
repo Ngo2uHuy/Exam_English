@@ -1,0 +1,1133 @@
+# NGSL: từ chưa có trong kho app (đã trừ từ của danh sách trước), theo hạng. Sinh bằng scripts/en/import_level.cjs.
+# Nguồn: lemma, rank = ngsl; pos, meaning, ipa = kaikki-viwiktionary (CC BY-SA 4.0; via = lấy từ mục của cách viết khác); ex = tatoeba-eng, ex_vi = tatoeba-vie (CC BY 2.0 FR).
+# rank	lemma	pos	meaning	ipa	via	ex_id	ex_en	ex_vi_id	ex_vi
+1	the	article	cái, con, người, đứa..; ấy, này (người, cái, con...)			1400	The police will get you to find the bullets.	5709	Cảnh sát sẽ bắt bạn tìm ra mấy viên đạn.
+2	be	verb	đang; bị, được; phải, định, sẽ			1357	I think it is best not to be impolite.	12534008	tôi nghĩ điều tốt nhất là không mất lịch sự
+3	and	conjunction	và, cùng, với; còn; là, thì			1637	And yet, the contrary is always true as well.	5797	Nhưng, sự trái ngược cũng luôn luôn có lý.
+4	of	preposition	của; thuộc, của, ở; về			1536	Place the deck of cards on the oaken table.	5759	Làm ơn để bộ bài trên bàn gỗ sồi.
+5	to	preposition	đến, tới, về; cho đến; cho, với			1304	I'll do my best not to disturb your studying.	5679	Tôi sẽ cố không quấy rầy bạn học hành.
+6	a	article	một; một (như kiểu); một (nào đó); cái, con, chiếc, cuốn, người, đứa..			1535	If you see a mistake, then please correct it.	12547702	Nếu bạn nhìn thấy 1 lỗi , vui lòng hãy sửa nó sau đó
+7	in	preposition	Ở, tại, trong (nơi chốn, không gian...)			1544	One million people lost their lives in the war.	5761	Một triệu người đã ngã xuống trong cuộc chiến đó.
+8	have	verb	có; nhận được, biết được; ăn; uống; hút			1606	I couldn't have done it without you. Thank you.	12550082	Tôi không thể hoàn thành nó mà không có bạn. Cảm ơn
+9	it	pronoun	cái đó, điều đó, con vật đó; trời, thời tiết; ngày; đường..			1347	It would take forever for me to explain everything.	12534000	tôi sẽ mất mãi mãi để giải thích mọi thứ
+10	you	pronoun	anh, chị, ông, bà, ngài, ngươi, mày; các anh, các chị, các ông, các bà, các ngài, các người, chúng mày			1400	The police will get you to find the bullets.	5709	Cảnh sát sẽ bắt bạn tìm ra mấy viên đạn.
+11	he	pronoun	nó, anh ấy, ông ấy... (chỉ người và động vật giống đực)			1513	"This is what I was looking for!" he exclaimed.	5753	"Đây đúng là thứ mà tôi đang tìm" anh ta kêu lên.
+12	for	preposition	thay cho, thế cho, đại diện cho; ủng hộ, về phe, về phía	/fɔːr/		1347	It would take forever for me to explain everything.	12534000	tôi sẽ mất mãi mãi để giải thích mọi thứ
+13	they	pronoun	chúng nó, chúng, họ; người ta			1739	Don't ask what they think. Ask what they do.	12557706	Đừng hỏi họ nghĩ gì . Hãy hỏi họ làm gì
+14	not	adverb	không			1304	I'll do my best not to disturb your studying.	5679	Tôi sẽ cố không quấy rầy bạn học hành.
+15	that	conjunction	rằng, là; để, để mà; đến nỗi			21338	This is a store that caters specially to students.	337944	Cửa hàng này chỉ phục vụ học sinh sinh viên.
+16	we	pronoun	chúng tôi, chúng ta			2056	Life begins when we realize who we really are.	14024994	Cuộc sống bắt đầu khi ta nhận ra ta thực sự là ai.
+17	on	preposition	trên, ở trên; dựa trên, dựa vào; vào, lúc khi			1536	Place the deck of cards on the oaken table.	5759	Làm ơn để bộ bài trên bàn gỗ sồi.
+18	with	preposition	với, cùng, cùng với; có; Ở, ở ni			1704	How did you come up with this crazy idea?	12556799	Bạn đã phát triển với ý tưởng điên rồ đó như thế nào
+19	this	determiner	này; dùng trong liệt kê cái gì đó hoặc ai đó gần đây	/ðɪs/		1513	"This is what I was looking for!" he exclaimed.	5753	"Đây đúng là thứ mà tôi đang tìm" anh ta kêu lên.
+20	i	noun	vật hình I			1357	I think it is best not to be impolite.	12534008	tôi nghĩ điều tốt nhất là không mất lịch sự
+21	do	verb	làm, thực hiện; làm, làm cho, gây cho			1304	I'll do my best not to disturb your studying.	5679	Tôi sẽ cố không quấy rầy bạn học hành.
+22	as	conjunction	lúc khi, trong khi mà; đúng lúc mà ((cũng) just as); vì, bởi vì	/ˈæs/		1637	And yet, the contrary is always true as well.	5797	Nhưng, sự trái ngược cũng luôn luôn có lý.
+23	at	noun	Ở tại (chỉ vị trí); vào, vào lúc, vào hồi (chỉ thời gian)			1850	I'm at the hospital. I got struck by lightning.	12560341	Tôi đang ở trong bệnh viện. Tôi bị đánh bởi sấm sét
+24	she	pronoun	nó, bà ấy, chị ấy, cô ấy..; người đàn bà, chị			51671	All the signs are that she is getting better.	9006480	Mọi dấu hiệu đã cho thấy cô ấy đang hồi phục.
+25	but	conjunction	nhưng, nhưng mà; nếu không; không còn cách nào khác; mà lại không			2454	The spirit is willing, but the flesh is weak.	8994393	Lực bất tòng tâm.
+27	by	preposition	gần, cạnh, kề, bên; về phía			1850	I'm at the hospital. I got struck by lightning.	12560341	Tôi đang ở trong bệnh viện. Tôi bị đánh bởi sấm sét
+29	or	conjunction	hoặc, hay là; hoặc... hoặc..; nếu không; tức là			256895	I want to live in Kyoto or in Nara.	9734024	Tôi muốn sống ở Kyoto hoặc là Nara.
+30	say	noun	vải chéo	/seɪ/		17966	I will help him no matter what you say.	837199	Tôi sẽ giúp anh ta bất kể bạn nói gì.
+31	go	verb	đi, đi đến, đi tới; thành, thành ra, hoá thành			2116	Are you just going to stand there all day?	5910	Cậu định đứng đó cả ngày hay sao?
+32	so	adverb	như thế, như vậy; cũng thế, cũng vậy			18026	I didn't expect you to get here so soon.	9712956	Tôi không nghĩ bạn sẽ đến sớm thế này đâu.
+33	all	adjective	tất cả, hết thảy, toàn bộ, suốt trọn, mọi			2116	Are you just going to stand there all day?	5910	Cậu định đứng đó cả ngày hay sao?
+34	if	conjunction	nếu, nếu như; có... không, có... chăng, không biết... có không	/ɪf/		1392	My physics teacher doesn't care if I skip classes.	5707	Thầy vật lý không để ý đến việc lên lớp của tôi.
+36	would	verb	đã sẽ; trợ động từ will chia ở thời quá khứ			1347	It would take forever for me to explain everything.	12534000	tôi sẽ mất mãi mãi để giải thích mọi thứ
+37	about	adverb	xung quanh, quanh quẩn, đây đó, rải rác; đằng sau; khoảng chừng, gần			18931	He is not just interested, he's crazy about it.	5172059	Anh ta không những thích thú mà còn phát điên về nó.
+38	can	noun	bình, bi đông, lon, ca (đựng nước); vỏ đồ hộp, hộp đồ hộp			29306	Can you recommend a place to stay in London?	1573241	Bạn có thể giới thiệu tôi chỗ ở tại Luân đôn không?
+39	which					56251	This is the book which you are looking for.	9432192	Đây là cuốn sách mà bạn đang tìm.
+40	there	adverb	Ở đó, tại đó, chỗ đó, chỗ ấy, đấy; (dùng để nhấn mạnh, không dịch)			2116	Are you just going to stand there all day?	5910	Cậu định đứng đó cả ngày hay sao?
+41	know	verb	biết; hiểu biết; biết, nhận biết; phân biệt được; biết, quen biết	/nəʊ/		66032	I don't know exactly when I will be back.	8796355	Tôi không rõ khi nào tôi sẽ quay trở lại.
+42	more	adjective	nhiều hơn, lớn hơn, đông hơn; hơn nữa, thêm nữa			17962	I am not any more foolish than you are.	837198	Tôi không ngu ngốc vì em nữa đâu.
+43	get	verb	được, có được, kiếm được, lấy được; nhận được, xin được, hỏi được			1400	The police will get you to find the bullets.	5709	Cảnh sát sẽ bắt bạn tìm ra mấy viên đạn.
+44	who					2056	Life begins when we realize who we really are.	14024994	Cuộc sống bắt đầu khi ta nhận ra ta thực sự là ai.
+45	like	adjective	giống, giống nhau, như nhau, tương tự, cùng loại	/ˈlɑɪk/		1372	Whenever I find something I like, it's too expensive.	5704	Hễ tôi kiếm được cái gì tôi thích thì nó lại đắt quá.
+46	when	adverb	khi nào, hồi nào, lúc nào, bao giờ			2056	Life begins when we realize who we really are.	14024994	Cuộc sống bắt đầu khi ta nhận ra ta thực sự là ai.
+47	think	verb	nghĩ, suy nghĩ, ngẫm nghĩ; nghĩ ra, thấy, hiểu	/ˈθɪŋk/		1357	I think it is best not to be impolite.	12534008	tôi nghĩ điều tốt nhất là không mất lịch sự
+48	make	noun	hình dáng, cấu tạo (của một vật); kiểu (quần áo); tầm vóc, dáng, tư thế (người)	/meɪk/		16509	You should make sure of the fact without hesitation.	5758940	Bạn nên khẳng định sự việc một cách không ngập ngừng.
+50	see	verb	thấy, trông thấy, nhìn thấy; xem, quan sát, xem xét; hiểu rõ, nhận ra	/ˈsiː/		1535	If you see a mistake, then please correct it.	12547702	Nếu bạn nhìn thấy 1 lỗi , vui lòng hãy sửa nó sau đó
+51	what	interjection	biết bao! Làm sao!			1513	"This is what I was looking for!" he exclaimed.	5753	"Đây đúng là thứ mà tôi đang tìm" anh ta kêu lên.
+52	up	adverb	Ở trên, lên trên, lên; dậy, đứng lên, đứng dậy			1704	How did you come up with this crazy idea?	12556799	Bạn đã phát triển với ý tưởng điên rồ đó như thế nào
+53	some	adjective	nào đó; một ít, một vài, dăm ba; khá nhiều, đáng kể	/sʌm/		1626	Do you need me to give you some money?	12554089	Bạn có cần tôi tặng 1 chút tiền không
+54	other	adjective	khác; kia	/ˈəðɜː/		29314	Mr Long and Mr Smith spoke to each other.	1573226	Ông Long và ông Smith đã nói chuyện với nhau.
+55	out	adverb	ngoài, ở ngoài, ra ngoài; ra; hẳn, hoàn toàn hết			1722	We're getting out of here. The cops are coming.	5820	Mau rời khỏi đây. Cảnh sát tới bây giờ.
+56	good	adjective	tốt, hay, tuyệt; tử tế, rộng lượng, thương người; có đức hạnh, ngoan	/ˈɡʊd/		1716	How are you? Did you have a good trip?	12556821	Bạn khỏe không ? Bạn có 1 chuyến đi tốt chứ ?
+57	people	noun	nhân dân, dân chúng, quần chúng; người; người ta, thiên hạ			1544	One million people lost their lives in the war.	5761	Một triệu người đã ngã xuống trong cuộc chiến đó.
+58	year	noun	năm; tuổi	/ˈjɪr/		49541	I saw the film in San Francisco last year.	9081587	Tôi đã có lần xem bộ phim đó ở San Francisco vào năm ngoái.
+60	no	adverb	không			17966	I will help him no matter what you say.	837199	Tôi sẽ giúp anh ta bất kể bạn nói gì.
+62	because	conjunction	vì, bởi vì; tại	/bɪkəz/		26430	You can't eat it just because it is nutritious.	1542105	Bạn khônf thể ăn nó vì nó rất bổ dưỡng.
+63	very	adjective	thực, thực sự; chính, ngay; chỉ			28631	It's very hard to get rid of bad habits.	9052605	Rất khó để từ bỏ những thói quen xấu.
+64	just	adjective	công bằng; xứng đáng, đích đáng, thích đáng	/ˈdʒəst/		2116	Are you just going to stand there all day?	5910	Cậu định đứng đó cả ngày hay sao?
+65	come	verb	đến, tới, đi đến, đi tới, đi lại; sắp đến, sắp tới; xảy ra, xảy đến			1704	How did you come up with this crazy idea?	12556799	Bạn đã phát triển với ý tưởng điên rồ đó như thế nào
+66	could	noun	bình, bi đông, ca (đựng nước); vỏ đồ hộp, hộp đồ hộp			26013	Could you give me a ride to the station?	6275701	Cậu chở mình tới trạm tàu nhé?
+68	use	noun	sự dùng; cách dùng; quyền dùng, quyền sử dụng; năng lực sử dụng			18821	What method did you use to give up smoking?	9251090	Bạn đã dùng cách nào để cai thuốc lá?
+69	than	conjunction	xuất hiện trong so sánh tiếng Anh, đi cùng với more, less, và fewer			17962	I am not any more foolish than you are.	837198	Tôi không ngu ngốc vì em nữa đâu.
+70	now	adverb	bây giờ, lúc này, giờ đây, hiện nay, ngày nay	/nɒ/		2193	If I don't do it now, I never will.	5937	Nếu tôi không làm bay giờ thì tôi sẽ không bao giờ làm hết.
+71	then	adverb	lúc đó, hồi ấy, khi ấy; rồi, rồi thì, sau đó	/ðɛn/		1535	If you see a mistake, then please correct it.	12547702	Nếu bạn nhìn thấy 1 lỗi , vui lòng hãy sửa nó sau đó
+72	also	adverb	cũng, cũng vầy, cũng thế; hơn nữa, ngoài ra	/ˈɔːlsəʊ/		13504137	Do you also prepare a day before the exam?	13508581	Bạn cũng chuẩn bị một ngày trước ngày thi à?
+73	into	noun	vào, vào trong; thành, thành ra; hoá ra			3123411	Currently I am putting effort into expanding my vocabulary.	6233017	Mình đang cố gắng mở rộng vốn từ.
+74	only	adjective	chỉ có một, duy nhất; tốt nhất, đáng xét nhất			33099	Mr White and I are not friends, only acquaintances.	9010703	Ông White và tôi không phải là bạn. Chúng tôi chỉ đơn giản là quen biết mà thôi.
+75	look	noun	cái nhìn, cái ngó, cái dòm; vẻ, vẻ mặt, nét mặt, vẻ ngoài			1513	"This is what I was looking for!" he exclaimed.	5753	"Đây đúng là thứ mà tôi đang tìm" anh ta kêu lên.
+76	want	noun	sự thiếu, sự không có, sự khuyết; sự cần, sự cần thiết	/ˈwɔnt/		36154	What do you want to talk to me about?	1550537	Bạn muốn nói chuyện với tôi về điều gì?
+77	give	verb	cho, biếu, tặng, ban; cho, sinh ra, đem lại	/ɡɪv/		1626	Do you need me to give you some money?	12554089	Bạn có cần tôi tặng 1 chút tiền không
+79	new					1721	My shoes are too small. I need new ones.	5819	Giày của tôi bé quá, tôi cần đôi mới.
+80	way	noun	đường, đường đi, lối đi; đoạn đường, quãng đường, khoảng cách	/ˈweɪ/		72126	Oh, is that the way you milk a cow?	9739113	Ồ, bạn vắt sữa bò như thế hả?
+81	find	noun	sự tìm thấy (chồn, cáo, mỏ, vàng... ); vật tìm thấy	/ˈfɑɪnd/		1372	Whenever I find something I like, it's too expensive.	5704	Hễ tôi kiếm được cái gì tôi thích thì nó lại đắt quá.
+82	over	noun	trên; ở trên; trên khắp, ở khắp; hơn, trên	/ˈəʊvə(ɹ)/		1861	It's over between us. Give me back my ring!	5849	Chuyện giữa chúng ta kết thúc rồi. Trả lại tôi chiếc nhẫn!
+83	any	adjective	một, một (người, vật) nào đó (trong câu hỏi)			17962	I am not any more foolish than you are.	837198	Tôi không ngu ngốc vì em nữa đâu.
+84	after	adverb	sau, đằng sau	/ˈɑːftə/		262526	Beth looked after our dog while we were away.	5150875	Beth đã chăm sóc con chó của chúng tôi khi chúng tôi đi xa.
+86	where	adverb	đâu, ở đâu, ở nơi nào, ở chỗ nào, ở phía nào, ở mặt nào, ở ni nào			52403	Susan found out where the puppy had come from.	1543739	Susan đã biết được mấy con chó con đến từ chỗ nào.
+87	thing	noun	cái, đồ, vật, thứ, thức, điều, sự, việc, món; đồ dùng, dụng cụ			387416	That kind of thing can't be found just anywhere.	506806	Thứ này không thể tìm ở bất cứ đâu.
+88	most	adjective	lớn nhất, nhiều nhất; hầu hết, phần lớn, đa số			1627	Paris is the most beautiful city in the world.	5792	Paris là một thành phố đẹp nhất thế giới.
+89	should			/ʃʊd/		16509	You should make sure of the fact without hesitation.	5758940	Bạn nên khẳng định sự việc một cách không ngập ngừng.
+91	much	adjective	nhiều, lắm			17840	I don't have as much money as you think.	1558382	Tôi không có nhiều tiền như bạn nghĩ.
+93	how	adverb	thế nào, như thế nào; sao, ra sao, làm sao; bao nhiêu; giá bao nhiêu			1704	How did you come up with this crazy idea?	12556799	Bạn đã phát triển với ý tưởng điên rồ đó như thế nào
+96	even	noun	chiều, chiều hôm	/ˈiːvən/		413025	Even with all his wealth and fame, he's unhappy.	9419030	Mặc dù sở hữu nhiều tài sản và danh tiếng đến thế, nhưng anh ấy lại không hạnh phúc.
+97	may	verb	có thể, có lẽ; có thể (được phép)			29128	The slightest mistake may lead to a fatal disaster.	9068775	Sai lầm nhỏ nhất có thể dẫn đến một thảm họa chí mạng.
+98	here	adverb	đây, ở đây, ở chỗ này			1722	We're getting out of here. The cops are coming.	5820	Mau rời khỏi đây. Cảnh sát tới bây giờ.
+99	many	adjective	nhiều, lắm			39508	You should memorize as many English words as possible.	9011232	Bạn cần phải học thuộc lòng nhiều từ tiếng Anh nhất có thể.
+100	such	adjective	như thế, như vậy, như loại đó; thật là, quả là; đến nỗi			51962	I'm sorry to put you to such great expense.	3109161	Tôi rất tiếc vì đã để bạn tốn nhiều tiền.
+101	last	noun	khuôn giày, cốt giày			49541	I saw the film in San Francisco last year.	9081587	Tôi đã có lần xem bộ phim đó ở San Francisco vào năm ngoái.
+103	tell	verb	nói, nói với, nói lên, nói ra; nói cho biết, bảo; chỉ cho, cho biết	/ˈtɛɫ/		24650	Why didn't you tell it to me in advance?	1510568	tại sao không chịu nói điều đó với tôi trước ?
+104	really	adverb	thực, thật, thực ra			2056	Life begins when we realize who we really are.	14024994	Cuộc sống bắt đầu khi ta nhận ra ta thực sự là ai.
+105	call	noun	tiếng kêu, tiếng la, tiếng gọi; kèn lệnh, trống lệnh, còi hiệu	/ˈkɔl/		30927	If it rains, the excursion will be called off.	4936124	Nếu trời mưa, chuyến đi sẽ bị hủy.
+106	before	adverb	trước, đằng trước; trước đây, ngày trước	/bɪˈfɔː/		321162	You should write it down before you forget it.	11418913	Bạn nên viết nó ra trước khi bạn quên nó.
+108	through	preposition	qua, xuyên qua, suốt; do, vì, nhờ, bởi, tại	/θɹuː/		309370	Her car struck against the gatepost through her carelessness.	3484778	Cô ta đã bất cẩn để xe tông vào cạnh cổng.
+109	down	adverb	xuống; xuống, bỏ xuống, lặn xuống, ngã xuống, nằm xuống; ở dưới			39945	Just run down to the post office, won't you?	1541986	Chạy đến bưu điện đi nhé?
+110	show	noun	sự bày tỏ; sự trưng bày; cuộc triển lãm; sự phô trương, sự khoe khoang			249715	Follow me and I will show you the way.	3304677	Đi theo tôi và tôi sẽ chỉ cho bạn đường đi.
+111	life	noun	sự sống; đời sống, sinh mệnh, tính mệnh; đời, người đời			2056	Life begins when we realize who we really are.	14024994	Cuộc sống bắt đầu khi ta nhận ra ta thực sự là ai.
+112	man	noun	người, con người; loài người; đàn ông, nam nhi; chồng			43361	Did the old man get lost in the forest?	13841744	Có phải ông già đã bị lạc trong rừng không?
+114	place	noun	nơi, chỗ, địa điểm, địa phương (thành phố, tỉnh, làng... )	/pleɪs/		1536	Place the deck of cards on the oaken table.	5759	Làm ơn để bộ bài trên bàn gỗ sồi.
+115	long	adjective	dài, xa (không gian), lâu (thời gian); kéo dài; cao; nhiều, đáng kể			2117	A rabbit has long ears and a short tail.	5911	Thỏ có tai dài và đuôi ngắn.
+117	feel	noun	sự sờ mó; xúc giác; cảm giác (khi sờ mó)	/fiːl/		6415517	Mary said she didn't feel like talking to Tom.	10257854	Mary bảo cô ấy không thích nói chuyện với Tom.
+118	too	adverb	quá; rất; cũng			1372	Whenever I find something I like, it's too expensive.	5704	Hễ tôi kiếm được cái gì tôi thích thì nó lại đắt quá.
+119	still	adjective	im, yên, tĩnh mịch; làm thinh, nín lặng; không sủi bọt (rượu, bia... )	/ˈstɪɫ/		2035	I have to do laundry while it's still sunny.	5886	Tôi phải giặt đồ trong khi trời còn nắng.
+120	problem					29392	Ms. Roland, what do you think about this problem?	5161357	Cô Roland, cô nghĩ gì về vấn đề này?
+121	write	verb	viết; viết thư, giao dịch thư từ; viết văn, viết sách			321162	You should write it down before you forget it.	11418913	Bạn nên viết nó ra trước khi bạn quên nó.
+122	same	adjective	cùng một; đều đều, đơn điệu			6527786	Tom and Mary are actually on the same team.	10658572	Thực sự Tom và Mary ở cùng một nhóm.
+123	lot	noun	thăm, việc rút thăm; sự chọn bằng cách rút thăm			242446	I have a lot of assignments to do today.	9011023	Hôm nay tôi có nhiều bài tập phải làm.
+125	try	noun	sự thử, sự làm thử	/tɹaɪ/		135791	I would like to try the blue striped skirt.	13870241	Tôi muốn thử chiếc váy sọc xanh dương này.
+127	number	noun	số; chữ số; đám, bọn, nhóm, toán	/ˈnʌmbər/		940950	Every even number is the sum of two primes.	13249673	Mọi số chẵn đều là tổng của hai số nguyên tố.
+128	both	adjective	cả hai			1192361	Both he and I are members of that club.	8950260	Anh ấy và tôi đều là thành viên của câu lạc bộ đó.
+129	own	adjective	của chính mình, của riêng mình	/əʊn/		328580	Everyone must learn on their own in the end.	5677	Rốt cuộc, ai cũng phải tự học thôi.
+130	part	noun	phần, bộ phận, tập (sách); bộ phận cơ thể; phần việc, nhiệm vụ	/ˈpɑːrt/		27236	A second is a sixtieth part of a minute.	13841739	Một giây là một phần sáu mươi của một phút.
+132	little	adjective	nhỏ bé, bé bỏng; ngắn, ngắn ngủi	/ˈlɪtl̩/		252147	I am beginning to like Ken little by little.	849462	Tôi bắt đầu giống như Ken từng chút một.
+133	help	noun	sự giúp đỡ, sự cứu giúp, sự giúp ích; phương cứu chữa, lối thoát	/hɛlp/		17966	I will help him no matter what you say.	837199	Tôi sẽ giúp anh ta bất kể bạn nói gì.
+134	ask	verb	hỏi; xin, yêu cầu, thỉnh cầu; mời	/ˈæsk/		1739	Don't ask what they think. Ask what they do.	12557706	Đừng hỏi họ nghĩ gì . Hãy hỏi họ làm gì
+135	meet	noun	cuộc gặp gỡ (của những người đi săn ở một nơi đã hẹn trước, của những nhà thể thao để thi đấu)			991683	It was awesome to meet you in real life!	4950216	Thật là tuyệt vời khi gặp được anh ở ngoài đời!
+137	talk	noun	lời nói; cuộc chuyện trò, cuộc mạn đàm; bài nói chuyện			36154	What do you want to talk to me about?	1550537	Bạn muốn nói chuyện với tôi về điều gì?
+138	something	noun	một điều gì đó, một việc gì đó; cái gì đó; điều này, việc này			1372	Whenever I find something I like, it's too expensive.	5704	Hễ tôi kiếm được cái gì tôi thích thì nó lại đắt quá.
+139	put	verb	để, đặt, bỏ, đút, cho vào (ở đâu, vào cái gì... ); đưa, đưa ra, đem ra	/ˈpʊt/		51962	I'm sorry to put you to such great expense.	3109161	Tôi rất tiếc vì đã để bạn tốn nhiều tiền.
+140	another	adjective	khác; nữa, thêm... nữa; giống hệt, y như, chẳng khác gì, đúng là	/əˈnəðɜː/		3135773	That won't happen for another three years or so.	11426590	Điều đó sẽ không xảy ra trong ba năm nữa hoặc lâu hơn.
+141	become	verb	trở nên, trở thành			303688	He was becoming forgetful, which bothered him a lot.	9004432	Anh ấy đã rất phiền muộn vì anh ấy đang trở nên hay quên.
+143	country	noun	nước, quốc gia; đất nước, tổ quốc, quê hương, xứ sở	/ˈkəntri/		29188	Computer science has made rapid progress in our country.	1573201	Ngành khoa học máy tính đã tạo được sự tiến bô nhanh chóng ở đất nước chúng tôi.
+145	each	adjective	mỗi	/iːt͡ʃ/		29314	Mr Long and Mr Smith spoke to each other.	1573226	Ông Long và ông Smith đã nói chuyện với nhau.
+146	school	noun	trường học, học đường; trường sở, phòng học			56493	This history book is written for high school students.	8956191	Cuốn sách lịch sử này được viết cho học sinh cấp ba.
+147	late	adjective	muộn, chậm, trễ; mới rồi, gần đây			29343	Robert has not yet been late for a meeting.	13841740	Robert chưa từng đến họp muộn bao giờ.
+148	high	adjective	cao; cao giá, đắt; lớn, trọng; tối cao, cao cấp; thượng, trên	/ˈhaɪ/		56493	This history book is written for high school students.	8956191	Cuốn sách lịch sử này được viết cho học sinh cấp ba.
+149	different	adjective	khác, khác biệt, khác nhau; tạp, nhiều	/ˈdɪfəɹ(ə)nt/		2362295	Try to slice the meat with a different knife.	9016719	Bạn hãy thử thái miếng thịt bằng một con dao khác đi.
+150	off					30927	If it rains, the excursion will be called off.	4936124	Nếu trời mưa, chuyến đi sẽ bị hủy.
+151	next	adjective	sát, gần, ngay bên, bên cạnh; sau, ngay sau, tiếp sau	/nɛkst/		40584	Possibly the factory will be closed down next week.	9843973	Có lẽ tuần sau công ty sẽ đóng cửa.
+154	why	adverb	tại sao, vì sao			1469	Why are you sorry for something you haven't done?	9559497	Tại sao bạn hối tiếc vì điều bạn chưa làm được?
+155	while	noun	lúc, chốc, lát			2035	I have to do laundry while it's still sunny.	5886	Tôi phải giặt đồ trong khi trời còn nắng.
+156	world	noun	thế giới, hoàn cầu, địa cầu; vũ trụ, vạn vật			1627	Paris is the most beautiful city in the world.	5792	Paris là một thành phố đẹp nhất thế giới.
+157	week	noun	tuần	/wiːk/		40584	Possibly the factory will be closed down next week.	9843973	Có lẽ tuần sau công ty sẽ đóng cửa.
+159	might	noun	sức mạnh, lực (thân thể hoặc tinh thần); khả năng, tài năng, năng lực			2711897	People might think you're stupid if you do that.	5147692	Mọi người sẽ nghĩ cậu bị điên nếu như cậu làm điều đó.
+160	must	verb	phải, cần phải, nên; chắc hẳn là, thế mà... cứ			257559	I must get this work finished by next Tuesday.	13842718	Tôi phải hoàn thành công việc trước thứ Ba tuần sau.
+161	home	noun	nhà, chỗ ở; nhà, gia đình, tổ ấm	/ˈhoʊm/		69093	What time do you leave home in the morning?	337945	Buổi sáng bạn rời khỏi nhà vào lúc mấy giờ?
+165	house	noun	nhà ở, căn nhà, tòa nhà; nhà, chuồng			24109	The fronts of the houses were hung with flags.	1510566	mặt tiền các ngôi nhà đều đã được treo cờ.
+167	group	noun	nhóm; nhóm, gốc	/ɡɹuːp/		13911302	Tom was in that group for some time.	13911534	Tom đã ở trong nhóm đó một thời gian.
+168	case	noun	trường hợp, cảnh ngộ, hoàn cảnh, tình thế; trường hợp, ca	/keɪs/		13868888	We hired the best lawyers to win the case.	13870227	Chúng tôi đã thuê những luật sư giỏi nhất để thắng vụ này.
+169	woman	noun	đàn bà, phụ nữ; giới đàn bà, nữ giới; kẻ nhu nhược (như đàn bà)			425906	Never trust a woman with a pistol in hand.	9028715	Đừng bao giờ tin một người phụ nữ có một khẩu súng trong tay.
+170	around	adverb	xung quanh; vòng quanh; đó đây, chỗ này, chỗ nọ, khắp nơi			8958471	The circular area around the nipple is called areola.	8958478	Vùng hình tròn xung quanh núm vú được gọi là quầng vú.
+173	seem	verb	có vẻ như, dường như, coi bộ	/siːm/		67883	They seem to be in love with each other.	9251088	Hai người họ có vẻ như đang yêu nhau.
+174	let	verb	để cho, cho phép; cho thuê	/lɛt/		36471	Why does the US government let people have guns?	3468091	Tại sao chính phủ Mỹ cho phép mọi người sở hữu súng?
+175	again	adverb	lại, lần nữa, nữa; trở lại; đáp lại, dội lại	/əˈɡɛn/		321994	I agree with you that we should try again.	5148663	Tôi đồng ý với cậu là chúng ta nên thử lại lần nữa.
+176	kind	noun	loài giống; loại, hạng, thứ; cái cùng loại, cái đúng như vậy			254207	I can not stand that kind of silly music.	1572695	Tôi không thể chịu được cái thứ âm nhạc ngớ ngẩn đó.
+177	keep	verb	giữ, giữ lại; giữ, tuân theo, y theo, thi hành, đúng	/kiːp/		324188	If you make a promise, you should keep it.	11451969	Nếu đã hứa thì nên giữ lấy lời.
+178	hear	verb	nghe; nghe theo, chấp nhận, đồng ý			63171	I heard that Carol and Will have split up.	9752151	Tôi nghe nói là Carol và Will chia tay rồi.
+180	every	adjective	mỗi, mọi	/ˈɛv(ə)ɹi/		261793	I walk my dog along the river every morning.	9741765	Tôi dắt chó đi dạo dọc bờ sông vào mỗi buổi sáng.
+182	during	preposition	trải qua, trong lúc, trong thời gian			13494777	Our teacher encourages us to use French during discussions.	13496484	Giáo viên của chúng tôi khuyến khích chúng tôi dùng tiếng Pháp khi thảo luận.
+185	set	noun	bộ; tập hợp; ván, xéc, xét (quần vợt, bóng chuyền...)	/sɛt/		245326	She had no idea how to set about her work.	3481602	Cô ta không biết bắt đầu công việc từ đâu.
+188	follow	noun	cú đánh theo (bi-a); nửa suất thêm (ở hàng ăn)	/ˈfɒləʊ/		15812	All you have to do is follow his advice.	488940	Mọi thứ bạn phải làm là thực hiện theo lời khuyên của anh ấy.
+189	begin	verb	bắt đầu, khởi đầu, mở đầu			2056	Life begins when we realize who we really are.	14024994	Cuộc sống bắt đầu khi ta nhận ra ta thực sự là ai.
+191	since	adverb	từ lâu; từ đó; trước đây	/sɪn(t)s/		35433	Since there was no bus, I had to walk.	12054390	Vì không có xe buýt nên tôi phải đi bộ.
+192	run	noun	sự chạy; chuyến đi; quãng đường đi (xe lửa, tàu thuỷ...)			39945	Just run down to the post office, won't you?	1541986	Chạy đến bưu điện đi nhé?
+195	few	adjective	ít vài; một vài, một ít			72336	Not a few people live to be over eighty.	8990800	Có không ít người sống trên 80 tuổi.
+197	early	adjective	sớm, ban đầu, đầu mùa; gần đây	/ˈɜːli/		251818	My mother always gets up early in the morning.	563188	Mẹ tôi luôn luôn dậy sớm buổi sáng.
+202	fact	noun	việc, sự việc; thông tin có thật, thông tin chính xác; sự thật	/fækt/		16509	You should make sure of the fact without hesitation.	5758940	Bạn nên khẳng định sự việc một cách không ngập ngừng.
+203	however	adverb	dù đến đâu, dù cách nào, dù cách gì	/hɑʊˈɛvə/		2179170	I can never remember names however hard I try.	3534141	Tôi không thể nhớ nổi tên người dù cố thế nào đi nữa.
+204	area	noun	diện tích, bề mặt; vùng, khu vực; khoảng đất trống	/ˈɛəɹiə/		8958471	The circular area around the nipple is called areola.	8958478	Vùng hình tròn xung quanh núm vú được gọi là quầng vú.
+206	name	noun	tên, danh; danh nghĩa; tiếng, tiếng tăm, danh tiếng	/neɪm/		182154	In the name of the moon, we'll punish you!	8975503	Nhân danh Mặt Trăng, bọn ta sẽ trừng trị ngươi!
+207	read	verb	đọc; học, nghiên cứu; ghi (số điện, nước tiêu thụ...)			55673	This is the most interesting book I've ever read.	1550540	Đây là quyển sách hay nhất mà tôi đã từng đọc.
+209	month	noun	tháng	/ˈməntθ/		259042	I went to Los Angeles on vacation last month.	1543744	Tháng rồi tôi vừa đi nghỉ ở Los Angeles.
+210	large	adjective	rộng, lớn, to; rộng rãi; rộng lượng, hào phóng	/lɑːd͡ʒ/		45007	The bird was half as large as an eagle.	9082295	Con chim đó to bằng nửa con đại bàng.
+211	business	noun	việc buôn bán, việc kinh doanh, việc thương mại; doanh nghiệp			1738574	He invested two hundred dollars in a promising business.	8998214	Anh ấy đã đầu tư 200 Đô-la vào một công ty có triển vọng.
+212	without	preposition	không, không có; ngoài; khỏi	/wɪθˈaʊt/		1606	I couldn't have done it without you. Thank you.	12550082	Tôi không thể hoàn thành nó mà không có bạn. Cảm ơn
+214	open	adjective	mở, ngỏ; mở rộng, không hạn chế; không cấm			39113	As soon as the door opened, they ran away.	11475598	Ngay khi cánh cửa mở ra, bọn họ chạy đi liền.
+224	against	preposition	chống lại, ngược lại, phản đối; tương phản với			309370	Her car struck against the gatepost through her carelessness.	3484778	Cô ta đã bất cẩn để xe tông vào cạnh cổng.
+225	believe	verb	tin, tin tưởng; cho rằng, nghĩ rằng	/bɪˈliːv/		1953	It depends what you mean by "believe" in God.	5871	Tùy theo bạn cách nghĩa sự "tin" Chúa là sao.
+227	though	conjunction	dù, dù cho, mặc dù, dẫu cho			3732422	Tom kept working even though he was very tired.	5162223	Tom vẫn cố làm cho dù cậu ấy rất mệt.
+228	yes	adverb	vâng, phải, dạ, được, ừ, có, có chứ	/jɛs/		837006	Yes, I was outside and it's raining cats and dogs.	837137	Phải, tôi đã ở bên ngoài và trời đang mưa như trút nước.
+229	love	noun	lòng yêu, tình thương; tình yêu, mối tình, ái tình			67883	They seem to be in love with each other.	9251088	Hai người họ có vẻ như đang yêu nhau.
+234	away	adverb	xa, xa cách, rời xa, xa ra, đi (xa); biến đi, mất đi, hết đi	/əˈweɪ/		20065	When the cat is away, the mice will play.	8994300	Vắng chủ nhà gà mọc đuôi tôm.
+235	example	noun	thí dụ, ví dụ; mẫu, gương mẫu, gương; cái để làm gương	/ɪɡˈzɑːmpəl/		3304688	How many examples per day can you add?	3304687	Mỗi ngày bạn thêm được bao nhiêu câu ví dụ?
+236	happen	verb	xảy đến, xảy ra; ngẫu nhiên xảy ra, tình cờ xảy ra	/ˈhæpən/		1230482	No matter what happens, I'm not changing my mind.	9415758	Cho dù chuyện gì có xảy ra đi chăng nữa thì tôi cũng sẽ không thay đổi suy nghĩ của mình.
+238	young	adjective	trẻ, trẻ tuổi, thiếu niên, thanh niên; non; non trẻ, trẻ tuổi			326460	The old are not always wiser than the young.	9096748	Không phải lúc nào người già cũng khôn ngoan hơn người trẻ.
+242	buy	verb	mua; trã bằng giá; đạt được, được (cái gì bằng một sự hy sinh nào đó)	/baɪ/		15975	It's time for you to buy a new car.	9004456	Đã đến lúc bạn cần mua một chiếc ô tô mới.
+243	understand	verb	hiểu, nắm được ý, biết; hiểu ngầm (một từ không phát biểu trong câu)	/(ˌ)ʌndəˈstænd/		272862	The teacher spoke too fast for us to understand.	12132345	Thầy giáo nói quá nhanh nên chúng tôi không hiểu.
+244	thank	verb	cám ơn, biết ơn; xin, yêu cầu			238445	Thank you very much for coming to see me.	9007649	Cảm ơn bạn rất nhiều vì đã đến đón tôi.
+245	far	adjective	xa, xa xôi, xa xăm	/fɑː/		471323	As far as I know, she hasn't departed yet.	3534101	Theo như tôi biết, cô ta chưa đi đâu.
+246	today	noun	hôm nay, ngày này, ngày hôm nay			26280	English is taught almost all over the world today.	1250154	Khắp nơi trên thế giới người ta đều dạy tiếng Anh.
+250	hope	noun	hy vọng; nguồn hy vọng			62622	We hoped we'd be able to win the game.	1542987	Chúng tôi hy vọng có thể thắng cuộc chơi.
+251	idea	noun	quan niệm, tư tưởng, ý tưởng, ý nghĩ, ý kiến			1704	How did you come up with this crazy idea?	12556799	Bạn đã phát triển với ý tưởng điên rồ đó như thế nào
+253	less	adjective	nhỏ hơn, bé hơn, ít hơn, kém			290931	He seems more or less familiar with the subject.	13841051	Anh ấy có vẻ không hiểu biết nhiều về chủ đề.
+254	room	noun	buồng, phòng; cả phòng (những người ngồi trong phòng)			27512	What on earth are you doing in my room?	12543122	Cậu đang làm cái quái gì trong phòng tôi thế?
+255	until	conjunction	cho đến khi, cho tới, tới tận			954446	Until that day, I had never eaten dog meat.	13400340	Cho đến hôm đó, tôi chưa từng ăn thịt chó.
+257	form	noun	hình, hình thể, hình dạng, hình dáng; hình thức, hình thái	/fɔːm/		1690442	Lungs, heart, veins, arteries and capillaries form the cardiovascular system.	8994070	Hệ tuần hoàn được cấu tạo từ phổi, tim, tĩnh mạch, động mạnh và mao mạch.
+258	spend	verb	tiêu, tiêu pha; dùng (thì giờ... ), tốn; qua, sống qua			909537	I wish that we could spend more time together.	4950223	Anh ước gì chúng ta có thể có nhiều thời gian bên nhau.
+262	level	noun	ống bọt nước, ống bọt thuỷ; mức, mực; mặt	/ˈlɛvəl/		2116714	My level of Japanese is weak, so I can't write well.	9007279	Vì tôi không giỏi tiếng Nhật cho nên tôi không thể viết tốt được.
+263	person	noun	con người, người; gã, anh chàng, thằng cha, mụ, ả..; bản thân			33629	Pass the ball quickly to a person behind you.	6171880	Nhanh chóng chuyền bóng về cho người phía sau.
+265	once	adverb	một lần; một khi; trước kia, xưa kia			3023995	The situation Tom described actually happened once in Boston.	11264995	Tình huống mà Tom đã mô tả thực sự đã xảy ra một lần ở Boston.
+266	member	noun	chân, tay, chi; bộ phận (của một toàn thể); thành viên, hội viên			62885	All the members of the club agreed with me.	10274140	Tất cả các thành viên của câu lạc bộ đã đồng ý với tôi.
+267	enough	adjective	đủ, đủ dùng	/ɪˈnʌf/		64562	All the money put together still won't be enough.	1543169	Gom hết tất cả tiền lại cũng không đủ.
+268	bad	adjective	xấu	/ˈbæd/		28631	It's very hard to get rid of bad habits.	9052605	Rất khó để từ bỏ những thói quen xấu.
+269	city	noun	thành phố, thành thị, đô thị; dân thành thị	/ˈsɪti/		1627	Paris is the most beautiful city in the world.	5792	Paris là một thành phố đẹp nhất thế giới.
+270	night	noun	đêm, tối, cảnh tối tăm			244769	She had a touch of a cold last night.	2639070	Tối qua cô ấy bị cảm nhẹ.
+273	whether	conjunction	có... không, có... chăng, không biết có... không			6261627	Tom doesn't care whether Mary does that or not.	11446735	Tom không quan tâm liệu Mary có làm điều đó hay không.
+274	line	noun	dây, dây thép; vạch đường, đường kẻ; đường, tuyến	/laɪn/		1001622	Linux experts are able to use the command line.	13594922	Các chuyên gia Linux có thể sử dụng dòng lệnh.
+276	side	noun	mặt, bên; bề, cạnh; triền núi; bìa rừng			401908	My hamster has a swollen testicle on one side.	8981775	Con chuột hamster của tôi bị sưng một bên tinh hoàn.
+278	although	conjunction	dẫu cho, mặc dù			2450017	I'll be there, although I may be late.	8981717	Tôi sẽ đến đó, mặc dù có lẽ là tôi sẽ đến muộn.
+279	sure	adjective	chắc, chắc chắn; chắc chắn, có thể tin cậy được; cẩn thận			16509	You should make sure of the fact without hesitation.	5758940	Bạn nên khẳng định sự việc một cách không ngập ngừng.
+281	least	adjective	tối thiểu, nhỏ nhất, ít nhất, kém nhất			433772	The least you could do is to answer me.	506800	Điều tối thiểu bạn nên làm là hãy trả lời tôi.
+283	low	adjective	thấp, bé, lùn; thấp, cạn; thấp bé, nhỏ	/ˈləʊ/		281338	In Japan the ceilings are quite low for foreigners.	337956	Đối với người nước ngoài thì ở Nhật trần nhà khá thấp.
+284	speak	verb	nói; nói với, nói chuyện, nói lên	/spiːk/		240332	Speaking of traffic accidents, I saw one last year.	9736740	Nếu nói về tai nạn giao thông thì năm ngoái tôi có thấy một vụ.
+285	within	preposition	Ở trong, phía trong, bên trong, trong; trong phạm vi			8729216	I am going to finish this work within a month.	13431829	Tôi sẽ hoàn thành công việc trong vòng một tháng.
+290	possible	adjective	có thể, có thể được, có thể làm được, có thể xảy ra			39508	You should memorize as many English words as possible.	9011232	Bạn cần phải học thuộc lòng nhiều từ tiếng Anh nhất có thể.
+292	rather	adverb	đúng hơn, Hơn là; thà... còn hơn, Thích... hơn; phần nào, hơi, khá			2474	I'd rather be a bird than a fish.	13870183	Tôi thà làm chim còn hơn làm cá.
+298	hard	adjective	cứng, rắn; rắn chắc, cứng cáp; cứng (nước)			16358	All you have to do is to work harder.	1563757	Những gì bạn phải làm là làm việc chăm chỉ hơn.
+302	already	adverb	đã, rồi; đã... rồi			3203768	I told Tom you already knew what to do.	8958620	Tôi nói với Tom là bạn đã biết mình cần phải làm gì.
+305	lose	verb	mất không còn nữa; mất, mất hút, không thấy nữa; lạc, thất lạc			1806726	She wants to know how she can lose weight.	12132365	Cô ấy muốn biết làm sao để giảm cân.
+306	story	noun	chuyện, câu chuyện; truyện	/ˈstɔːɹi/		2139	His story was too ridiculous for anyone to believe.	5920	Chuyện của nó tào lao đến nỗi chẳng ai tin được.
+307	almost	adverb	hầu (như), gần (như), suýt nữa, tí nữa			21024	Almost no students get full marks in Chinese classics.	9039849	Hầu như không có học sinh nào đạt điểm tối đa môn Văn học Cổ điển Trung Quốc.
+310	whole	adjective	bình an vô sự, không suy suyển, không hư hỏng; khỏe mạnh			248108	We have to learn the whole poem by heart.	9024306	Chúng tôi phải học thuộc lòng cả bài thơ đó.
+311	yet	adverb	còn, hãy còn, còn nữa; bây giờ, lúc này			1637	And yet, the contrary is always true as well.	5797	Nhưng, sự trái ngược cũng luôn luôn có lý.
+317	ever	adverb	bao giờ; từ trước đến giờ; hàng, từng; luôn luôn, mãi mãi; nhỉ	/ˈɛvə/		55673	This is the most interesting book I've ever read.	1550540	Đây là quyển sách hay nhất mà tôi đã từng đọc.
+318	anything	noun	vật gì, việc gì (trong câu phủ định và câu hỏi)			270025	One can't learn to do anything without making mistakes.	836928	Một người không thể học làm bất kỳ thứ gì mà không gây ra lỗi lầm cả.
+320	fall	noun	sự rơi, sự ngã; sự rụng xuống (lá); sự rũ xuống; sự hạ			25950	The yen is rising and the dollar is falling.	13840981	Đồng yên tăng lên và đồng đô la giảm xuống.
+323	send	verb	gửi, chuyển (đi) cái gì đó; thu xếp, xếp đặt, sắp đặt, sắp xếp cho cái gì đó đến, tới hoặc được mang, được đem, được dẫn, được đưa, được trao, được giao đến, tới một nơi nào khác, nhất là bằng đường bưu điện	/sɛnd/		1313	I told them to send me another ticket.	12528572	Tôi bảo họ gửi tôi thẻ khác
+324	allow	verb	cho phép, để cho; thừa nhận, công nhận, chấp nhận	/əˈlaʊ/		2514687	No delegation was allowed to visit the besieged region.	3460410	Không phái đoàn nào đã được phép đến vùng bị vây hãm.
+325	soon	adverb	chẳng bao lâu nữa, chẳng mấy chốc, một ngày gần đây; ngay; thà	/suːn/		18026	I didn't expect you to get here so soon.	9712956	Tôi không nghĩ bạn sẽ đến sớm thế này đâu.
+327	base	noun	cơ sở, nền, nền tảng, nền móng; đáy, chấn đế; căn cứ			13901069	The family is the fundamental base of society.	13901104	Gia đình là cơ sở nền tảng của xã hội.
+330	past	noun	((thường) the past) thời quá khứ	/pɑːst/		1327455	I haven't been busy for these past two days.	8993856	Hai ngày nay tôi không bận.
+331	power	noun	khả năng, tài năng, năng lực; sức, lực, sức mạnh			11477553	Three to the power of three is twenty-seven.	13472220	Ba mũ ba bằng hai mươi bảy.
+332	test	noun	vỏ (tôm, cua); mai (rùa); sự thử thách; sự thử, sự làm thử	/tɛst/		11352191	I got only one wrong answer on the test.	11352192	Tôi chỉ có một câu trả lời sai trong bài kiểm tra.
+334	center	noun	(như) centre			13930511	Why do they suddenly need so many data centers?	13931211	Sao bỗng dưng họ cần nhiều trung tâm dữ liệu vậy?
+336	nothing	noun	sự không có, sự không tồn tại; cái không có; con số không			293804	He did nothing but lie in bed all day.	10261202	Anh ấy chả làm gì khác ngoài nằm trên giường cả ngày.
+345	stay	noun	dây néo (cột buồm... )	/steɪ/		29306	Can you recommend a place to stay in London?	1573241	Bạn có thể giới thiệu tôi chỗ ở tại Luân đôn không?
+347	stop	noun	sự ngừng lại, sư dừng, sự đỗ lại; sự ở lại, sự lưu lại	/stɒp/		73370	Ten minutes' walk brought us to the bus stop.	1548728	Mười phút đi bộ các bạn sẽ tới trạm xe buýt.
+352	bit	noun	miếng (thức ăn...); mảnh mẫu; một chút, một tí			1151819	The Libyan government is ready to close "bit.ly".	1572643	Chính quyền Li băng đã sãn sàng đóng tên miền "bit.ly".
+355	answer	noun	sự trả lời; câu trả lời; thư trả lời; lời đối đáp	/ˈæntsɜː/		433772	The least you could do is to answer me.	506800	Điều tối thiểu bạn nên làm là hãy trả lời tôi.
+356	sit	verb	ngồi; đậu (chim); ấp (gà mái)	/sɪt/		2026568	I really don't want to sit in that room.	8969881	Tôi thực sự không muốn ngồi trong căn phòng đó.
+358	letter	noun	chữ cái, chữ; thư, thư tín; nghĩa chật hẹp, nghĩa mặt chữ	/ˈlɛtə/		1859	I was rereading the letters you sent to me.	12560354	Tôi đã đọc lại bức thư mà bạn đã gửi cho tôi
+359	decide	verb	giải quyết, phân xử; quyết định; lựa chọn, quyết định chọn	/dɪˈsaɪd/		324696	I reviewed the budget, and decided to cut costs.	3681134	Tôi duyệt lại ngân sách và quyết định cắt giảm các chi phí.
+361	subject	noun	chủ đề; vấn đề; dân, thần dân; chủ ngữ			290931	He seems more or less familiar with the subject.	13841051	Anh ấy có vẻ không hiểu biết nhiều về chủ đề.
+365	half	noun	nửa, phân chia đôi; nửa giờ, ba mươi phút	/ˈhæf/		45007	The bird was half as large as an eagle.	9082295	Con chim đó to bằng nửa con đại bàng.
+367	food	noun	đồ ăn, thức ăn, món ăn; dinh dưỡng			6527707	Tom said he doesn't like this kind of food.	9147571	Tom nói là anh ấy không thích những món ăn như thế này.
+371	either	adjective	mỗi (trong hai), một (trong hai); cả hai			11535487	The queen may either move horizontally, vertically or diagonally.	13860761	Quân hậu có thể đi ngang, dọc hoặc chéo.
+372	ago	adverb	trước đây, về trước	/əˈɡoʊ/		72547	Fifty years ago anyone could have bought the land.	8833050	50 năm trước, ai cũng có thể mua khu đất này.
+373	per	noun	mỗi; bởi, bằng, qua; do (ai làm, gửi... ), theo			3304688	How many examples per day can you add?	3304687	Mỗi ngày bạn thêm được bao nhiêu câu ví dụ?
+376	among	preposition	giữa, ở giữa; trong số	/əˈmʌŋ/		29265	London is among the largest cities in the world.	1573216	London nằm trong số những thành phố lớn nhất thế giới.
+377	win	noun	sự thắng cuộc			62622	We hoped we'd be able to win the game.	1542987	Chúng tôi hy vọng có thể thắng cuộc chơi.
+378	color	noun	(không đếm được) Màu sắc	/ˈkʌlə/		14045969	I don't see any difference between these two colors.	14046061	Tôi không thấy hai màu này khác nhau chỗ nào cả.
+380	reach	noun	sự chìa ra, sự trải ra; sự với (tay); tầm với			11067038	North Korean nuclear missiles could reach Guam and Alaska.	13441060	Tên lửa hạt nhân của Triều Tiên có thể bay đến Guam và Alaska.
+387	drive	noun	cuộc đi xe, cuộc đi chơi bằng xe	/dɹaɪv/		3258468	He is going to drive you to the airport.	3470155	Anh ta sẽ chở bạn ra sân bay.
+388	along	adverb	theo chiều dài, suốt theo; tiến lên, về phía trước			244330	The bat was stolen yesterday, along with the balls.	3460376	Cây gậy bị mất ngày hôm qua, cùng với những quả bóng.
+390	sound	noun	âm, âm thanh, tiếng, tiếng động; giọng	/ˈsɑʊnd/		35550	The sound of the violin is very sweet.	5763120	Tiếng đàn vi-ô-lông nghe thật êm ái.
+391	eye	noun	mắt: cơ quan thị giác của con người hoặc con vật; lỗ	/aɪ/		73773	"I love you," she murmured and closed her eyes.	8976352	Cô ấy thì thầm câu nói "Em yêu anh" rồi nhắm mắt lại.
+394	political	adjective	chính trị; việc quản lý nhà nước, (thuộc) chính quyền			244726	Last year saw a big political change in Japan.	1543005	Năm ngoái, tôi đã chứng kiến một cuộc thay đổi chính trị lớn ở Nhật Bản.
+395	free	adjective	tự do; không mất tiền, không phải trả tiền; được miễn	/ˈfri/		6702253	Tom spends a lot of his free time reading.	10274096	Tom dành nhiều thời gian rảnh để đọc.
+396	receive	verb	nhận, lĩnh, thu; tiếp, tiếp đón, tiếp đãi	/ɹɪˈsiːv/		11326783	He received a fine for driving too fast.	11326787	Anh ấy đã lĩnh một vé phạt vì lái xe quá nhanh.
+397	moment	noun	chốc, lúc, lát; tầm quan trọng, tính trọng yếu; , (vật lý) Mômen			13674028	That was exactly the moment Tom was waiting for.	13675751	Đấy chính là khoảnh khắc mà Tom đã luôn chờ đợi.
+400	further	adjective	xa hơn nữa, bên kia; thêm nữa, hơn nữa			4932026	Lawyers will urge the parents to take further legal action.	4932030	Các luật sư hối thúc những ông ba bà mẹ thực hiện mạnh mẽ hơn những hành động hợp pháp.
+401	body	noun	thân thể, thể xác; xác chết, thi thể; thân (máy, xe, tàu, cây... )			3170619	Tom has red spots all over his body.	3486708	Tom nổi những đốm đỏ khắp người.
+406	toward	adjective	dễ bảo, dễ dạy, ngoan			323757	The blind man felt his way toward the exit.	6535216	Người đàn ông mù lần mò về phía lối ra.
+407	team	noun	cỗ (ngựa, trâu, bò... ); đội, tổ	/tiːm/		6527786	Tom and Mary are actually on the same team.	10658572	Thực sự Tom và Mary ở cùng một nhóm.
+408	easy	adjective	thoải mái, thanh thản, không lo lắng; thanh thoát, ung dung	/ˈiːzɪ/		43623	It is easy for me to solve the problem.	1571569	Quá dễ để tôi giải bài toán.
+410	full	adjective	đầy, đầy đủ, nhiều, tràn trề, tràn ngập, chan chứa; no, no nê			21024	Almost no students get full marks in Chinese classics.	9039849	Hầu như không có học sinh nào đạt điểm tối đa môn Văn học Cổ điển Trung Quốc.
+413	perhaps	adverb	có lẽ, có thể			2197	Perhaps you are right, I have been selfish.	5939	Có lẽ bạn nói đúng, tôi đã quá ích kỷ.
+416	pass	verb	đi, đi lên; đi qua, đi ngang qua; trải qua	/pɑːs/		33629	Pass the ball quickly to a person behind you.	6171880	Nhanh chóng chuyền bóng về cho người phía sau.
+417	produce	noun	sản lượng; sản vật, sản phẩm; kết quả			13603029	When there isn't enough light, the solar doesn't produce electricity.	13603184	Khi không có đủ ánh sáng, pin mặt trời không tạo ra điện.
+418	sell	noun	sự làm thất vọng; vố chơi khăm; sự đánh lừa	/sɛl/		295274	I think he makes money by selling fish.	8987278	Tôi nghĩ anh ấy kiếm tiền từ việc buôn bán cá.
+421	law	noun	luật; quy luật, định luật; điều lệ, phép tắc; pháp luật, luật	/ˈlɔ/		13534743	Love is not a feeling. Love is a law.	13534971	Tình yêu không phải cảm xúc. Tình yêu là luật.
+422	everything	pronoun	mọi vật, tất cả, mọi cái, tất cả mọi thứ			1347	It would take forever for me to explain everything.	12534000	tôi sẽ mất mãi mãi để giải thích mọi thứ
+425	paper	noun	giấy; giấy tờ, giấy má (giấy chứng minh, hồ sơ... ); báo	/ˈpeɪpə/		242477	Today, paper is used in quantity every day.	3481655	Ngày nay, giấy được dùng nhiều mỗi ngày.
+427	near	adjective	gần, cận; thân; giống, sát	/nɪə̯/		3258756	I am looking for a job near my house.	5159096	Tôi đang tìm kiếm một công việc gần nhà.
+428	human	adjective	con người, (thuộc) loài người			1241120	Why do humans laugh? That's quite a difficult problem.	9016106	Tại sao con người lại cười? Đây là một câu hỏi vô cùng khó.
+435	war	noun	chiến tranh; đấu tranh			1544	One million people lost their lives in the war.	5761	Một triệu người đã ngã xuống trong cuộc chiến đó.
+437	shop	noun	cửa hàng, cửa hiệu; phân xưởng	/ʃɒp/		67062	That is the shop where I used to work.	9132098	Đó là cửa hàng nơi mà tôi đã từng làm việc.
+439	someone	pronoun	một người nào đó, có người ((cũng) somebody)			1435848	You can't shake someone's hand with a clenched fist.	1542045	Khi bắt tay ai không được nắm chặt quá.
+440	above	adverb	trên đầu, trên đỉnh đầu; Ở trên; trên thiên đường	/əˈbʌv/		262731	We live about three miles above this bridge.	11434921	Chúng tôi sống cách khoảng ba dặm phía trên cây cầu này.
+452	forward	adjective	Ở trước, phía trước, tiến lên, tiến về phía trước; tiến bộ, tiên tiến			2106	I look forward to hearing your thoughts on this matter.	12565628	Tôi muốn nghe suy nghĩ của bạn về vấn đề này
+453	main	noun	cuộc chọi gà	/meɪn/		31849	We are having fish for our main course.	1541822	Chúng ta/Chúng tôi có cá trong món chính.
+454	die	noun	con súc sắc; chân cột; khuôn rập (tiền, huy chương...)			11296804	She was in deep sadness because her dog died.	11296806	Cô ấy đã rất là buồn phiền vì con chó của mình chết.
+456	cut	noun	sự cắt, sự đốn, sự chặt, sự thái; nhát chém, nhát thái, vết đứt, vết xẻ, vết mổ	/kʌt/		324696	I reviewed the budget, and decided to cut costs.	3681134	Tôi duyệt lại ngân sách và quyết định cắt giảm các chi phí.
+457	describe	verb	tả, diễn tả, mô tả, miêu tả; vạch, vẽ			3023995	The situation Tom described actually happened once in Boston.	11264995	Tình huống mà Tom đã mô tả thực sự đã xảy ra một lần ở Boston.
+458	himself					6430544	Tom didn't want to spend Valentine's Day by himself.	10261095	Tom không muốn trải qua ngày Valentine một mình.
+462	rise	noun	sự lên, sự đưa lên, sự kéo lên, sự dâng; lên, sự tăng lên			25950	The yen is rising and the dollar is falling.	13840981	Đồng yên tăng lên và đồng đô la giảm xuống.
+463	girl	noun	con gái; cô gái giúp việc (trong gia đình)			6289512	Nancy Drew is one of the best-known girl detectives.	9837227	Nancy Drew là một trong những nữ thám tử nổi tiếng nhất.
+464	maybe	adverb	có thể, có lẽ			4113283	Maybe Tom was the one who stole Mary's necklace.	11432293	Có thể Tom là người đã lấy trộm chiếc vòng cổ của Mary.
+466	else	adjective	khác, nữa			3565056	Do you have anything else to say to me?	6275247	Cậu còn điều gì muốn nói nữa không?
+467	particular	adjective	đặc biệt, đặc thù; cá biệt, riêng biệt; tường tận, tỉ mỉ, chi tiết			33531	I want to emphasize this point in particular.	8993871	Tôi muốn đặc biệt nhấn mạnh điểm này.
+471	please	verb	làm vui lòng, làm hài lòng, làm vừa lòng, làm vừa ý; làm thích, làm vui	/pliːz/		1535	If you see a mistake, then please correct it.	12547702	Nếu bạn nhìn thấy 1 lỗi , vui lòng hãy sửa nó sau đó
+473	difference	noun	sự khác nhau, tình trạng khác nhau; tính khác nhau; sự chênh lệch			394879	What's the difference between a village and a town?	1598581	Ngôi làng và thị trấn khác nhau chỗ nào?
+476	eat			/iːt/		26430	You can't eat it just because it is nutritious.	1542105	Bạn khônf thể ăn nó vì nó rất bổ dưỡng.
+477	step	noun	bước, bước đi; bước khiêu vũ; cấp bậc; sự thăng cấp	/stɛp/		11273443	My foot hurts because I stepped on the glass.	11273444	Bàn chân tôi bị đau vì tôi đã giẫm phải kính.
+478	true	adjective	thật, thực, đúng, xác thực; chân chính; thành khẩn, chân thành	/tɹuː/		1637	And yet, the contrary is always true as well.	5797	Nhưng, sự trái ngược cũng luôn luôn có lý.
+479	phone	noun	điện thoại, máy điện thoại, dây nói, phôn; âm tỏ lời nói			10238330	Android is an operating system designed for mobile phones.	13594950	Android là một hệ điều hành được thiết kế cho thiết bị di động.
+480	themselves	noun	tự chúng, tự họ, tự; bản thân họ, chính họ			6507892	Tom and Mary are too weak to look after themselves.	10658594	Tom và Mary quá yếu để tự chăm sóc bản thân.
+483	date	noun	quả chà là; cây chà là			3222827	I will not date anyone who is not cute.	6275374	Tớ sẽ chỉ hẹn hò với người dễ thương thôi.
+488	front	noun	cái trán; cái mặt			24109	The fronts of the houses were hung with flags.	1510566	mặt tiền các ngôi nhà đều đã được treo cờ.
+489	explain	verb	giảng, giảng giải, giải nghĩa; giải thích, thanh minh	/ɪkˈspleɪn/		1347	It would take forever for me to explain everything.	12534000	tôi sẽ mất mãi mãi để giải thích mọi thứ
+491	outside	noun	bề ngoài, bên ngoài; thế giới bên ngoài; hành khách ngồi phía ngoài			11349146	It's raining outside so I came into the house.	11349147	Bên ngoài trời đang mưa nên tôi đã vào nhà.
+499	finally	adverb	cuối cùng, sau cùng; dứt khoát			243903	I finally came up with a great idea.	3469998	Cuối cùng tôi cũng tìm được một ý tưởng tuyệt vời.
+500	sign	noun	dấu, dấu hiệu, ký hiệu; mật hiệu; triệu chứng	/saɪn/		51671	All the signs are that she is getting better.	9006480	Mọi dấu hiệu đã cho thấy cô ấy đang hồi phục.
+505	death	noun	sự chết; cái chết; sự tiêu tan, sự tan vỡ, sự kết liễu, sự chấm dứt			286489	News of his death wasn't published for several weeks.	5146458	Tin về cái chết của cậu ta đã không được thông báo trong vài tuần.
+506	nice	adjective	thú vị, dễ chịu; tốt, hấp dẫn; xinh đẹp; ngoan; tốt, tử tế, chu đáo	/naɪs/		7189584	Sami took Layla to a really nice sushi restaurant.	13740714	Sami đưa Layla đến một nhà hàng sushi rất tốt.
+509	picture	noun	bức tranh, bức ảnh, bức vẽ; chân dung			2538314	Tom wanted to show Mary a picture of John.	9015802	Tom muốn cho Mary xem một bức ảnh của John.
+510	boy	noun	con trai, thiếu niên; con trai (con đẻ ra); học trò trai, học sinh nam	/bɔɪ/		46323	The boy grew up to be a famous musician.	8987176	Cậu bé đó khi lớn lên đã trở thành một nhạc sĩ nổi tiếng.
+512	organization	noun	sự tổ chức, sự cấu tạo; tổ chức, cơ quan			45640	Have you heard anything about the organization?	13841093	Bạn có biết gì về tổ chức này không?
+514	couple	noun	đôi, cặp; dây xích cặp (buộc liền một cặp chó săn)			1428414	The couple carved their initials in an oak tree.	1598570	Cặp đôi đã khắc chữ cái đầu tiên của tên mình vào thân cây sồi.
+515	act	noun	hành động, việc làm, cử chỉ, hành vi; đạo luật; chứng thư			10275140	She had to act as soon as possible.	10290254	Cô ấy phải hành động càng sớm càng tốt.
+521	road	noun	con đường; đường sắt; đường phố			280424	You must take care when you cross the road.	9004441	Bạn phải cẩn thận khi băng qua đường.
+522	accord	noun	sự đồng lòng, sự đồng ý, sự tán thành; hoà ước; sự phù hợp, sự hoà hợp			5401525	According to the weather forecast, it'll snow tomorrow.	5404971	Theo dự báo thời tiết, mai sẽ có tuyết.
+525	therefore	adverb	bởi vậy, cho nên, vì thế, vậy thì, thành thử, thành ra			50269	Therefore many people passed away.	496309	Vì vậy nhiều người đã qua đời.
+526	wear	noun	sự mang; sự dùng; sự mặc; quần áo; giầy dép			240898	The school rules require students to wear school uniforms.	11278041	Nội quy nhà trường bắt buộc các học sinh mặc đồng phục trường.
+529	kid	noun	con dê non; da dê non (làm găng tay, đóng giày... )	/kɪd/		6240304	I've been playing chess since I was a kid.	9737923	Tôi đã chơi cờ vua từ nhỏ.
+533	kill	verb	giết, giết chết, làm chết, diệt ((nghĩa đen) & (nghĩa bóng))	/kɪl/					
+535	likely	adjective	chắc đúng, có lẽ đúng, có lẽ thật; có thể; thích hợp, đúng với			310051	She is likely to live to one hundred.	9024335	Bà ấy có thể sẽ sống đến 100 tuổi.
+536	certainly	adverb	chắc, nhất định			11377253	They have certainly benefited from the changes in the law.	11377259	Họ chắc chắn đã được hưởng lợi từ những thay đổi trong bộ luật.
+538	itself	pronoun	tự bản thân nó			11377628	A solution immediately suggested itself to me.	11377631	Một giải pháp ngay lập tức đã chợt nảy đến với tôi.
+539	teach	verb	dạy, dạy học; dạy bảo, dạy dỗ	/tiːt͡ʃ/		7436559	Tom and Mary said that they'd never teach French.	8962222	Tom và Mary nói là họ chưa từng dạy tiếng Pháp bao giờ.
+546	news	noun	tin, tin tức			286489	News of his death wasn't published for several weeks.	5146458	Tin về cái chết của cậu ta đã không được thông báo trong vài tuần.
+548	vote	noun	sự bỏ phiếu; lá phiếu; số phiếu (của một đảng trong một cuộc bầu cử)			66491	When it was time to vote, he abstained.	3484851	Khi đến giờ bỏ phiếu, anh ta đã bỏ phiếu trắng.
+549	percent	noun	phần trăm			4282381	Sixty-nine percent of adult Americans are either overweight or obese.	9815464	Có 69% người lớn ở Mỹ bị thừa cân hoặc béo phì.
+554	realize	verb	thực hiện, thực hành (kế hoạch hy vọng... )			2056	Life begins when we realize who we really are.	14024994	Cuộc sống bắt đầu khi ta nhận ra ta thực sự là ai.
+555	usually	adverb	thường thường, thường lệ	/ˈjuːʒ(ʊə)li/		281223	In Japan wages are usually in proportion to seniority.	1542066	Ở Nhật Bản tiền công thường tuơng xứng với thâm niên trong nghề.
+557	single					2005	I cannot dance one single step of Salsa.	5878	Một bước Salsa tôi cũng không nhảy được.
+560	chance	noun	sự may rủi, sự tình cờ; sự có thể, sự có khả năng, khả năng có thể			3696584	Tom pleaded with Mary to give him another chance.	5148755	Tom cầu xin Mary cho anh ấy một cơ hội khác.
+569	total	adjective	tổng cộng, toàn bộ; hoàn toàn	/ˈtəʊtəl/		8001877	Mennad has turned out to be a total asshole.	13070636	Mennad thực sự là một thằng khốn nạn
+573	listen	verb	nghe, lắng nghe; nghe theo, tuân theo, vâng lời	/ˈlɪsən/		254933	I did speak, but no one listened to me.	9713057	Tôi nói rồi, nhưng chẳng ai nghe cả.
+574	due	noun	quyền được hưởng; cái được hưởng; thuế			19230	Due to the intense sunlight, his back was sunburnt.	5758782	Lưng anh ấy bị cháy nắng vì ánh nắng mặt trời gay gắt.
+575	wrong	adjective	xấu, không tốt, tồi; trái, ngược			1102938	Is it so wrong to enjoy life this much?	1547294	Hưởng thụ đời quá nhiều thì sai sao?
+576	foot	noun	chân, bàn chân (người, thú... ); bước chân, cách đi; bộ binh	/fʊt/		49882	The hotel is at the foot of a mountain.	1090081	Khách sạn đó nằm dưới chân núi.
+578	attention	noun	sự chú ý; sự chăm sóc; sự ân cần, sự chu đáo với ai	/əˈtɛnʃən/		402486	Don't pay any attention to what your father says.	13769771	Đừng để ý đến những gì bố bạn nói.
+579	upon	preposition	trên, ở trên; lúc, vào lúc, trong khoảng, trong lúc	/əˈpɒn/		1074109	Once upon a time, there was a cat whose name was Tango.	9415945	Ngày xửa ngày xưa, có một chú mèo tên là Tango.
+587	animal	noun	động vật, thú vật; người đầy tính thú; (Tôn giáo) súc sinh	/ˈænɪməl/		29329	Lobsters belong to a class of marine animals.	1573233	Tôm hùm thuộc lớp động vật biển.
+594	similar	adjective	giống nhau, như nhau, tương tự; đồng dạng			2355486	The embryos and fetuses of all mammals look quite similar.	13598292	Phôi và bào thai của các loài động vật có vú đều trông khá là giống nhau.
+595	fight	noun	sự đấu tranh, sự chiến đấu; trận đánh, cuộc chiến đấu	/faɪt/		526421	I had a fight with my older brother yesterday.	9015904	Hôm qua tôi đã cãi nhau với anh trai.
+596	leader	noun	lãnh tụ, người lãnh đạo, người chỉ huy, người hướng dẫn, người chỉ đạo	/ˈliːdə(ɹ)/		11271604	We want to put you up for team leader.	11271605	Chúng tôi muốn đưa bạn lên làm trưởng nhóm.
+598	street	noun	phố, đường phố; hàng phố (tất cả những người ở cùng một phố)			278350	There is a crowd of people on the street.	1541852	Có một đám đông trên đường
+599	former	adjective	cũ, trước, xưa, nguyên	/ˈfɔrmɜː/		2832053	The former minister of energy was elected president on Sunday.	5161444	Cựu bộ trưởng bộ năng lượng được bầu làm tổng thống hôm chủ nhật.
+601	particularly	adverb	đặc biệt, cá biệt, riêng biệt; tỉ mỉ, chi tiết			50328	The rest of the show was not particularly distinguished.		
+604	prepare	verb	sửa soạn sắm sửa, chuẩn bị, dự bị	/pɹɪˈpɛə/		2163105	The citizens immediately prepared everything to defend the city.	4608442	Dân chúng ngay lập tức chuẩn bị những gì có thể để bảo vệ thành phố.
+607	voice	noun	tiếng, tiếng nói, giọng nói ((nghĩa đen) & (nghĩa bóng)); âm kêu	/vɔɪs/		11645293	This isn't Leon's actual voice. It's artificial intelligence.	13581152	Đó không phải giọng thật của Leon. Nó là trí tuệ nhân tạo.
+608	piece	noun	mảnh, mẩu, miếng, viên, cục, khúc..; bộ phận, mảnh rời	/piːs/		71099	I'd like to give you a piece of advice.	1547272	Tôi muốn cho bạn một lời khuyên.
+609	finish	noun	sự kết thúc, sự kết liễu; phần cuối, phần kết thúc, đoạn kết thúc	/ˈfɪnɪʃ/		257559	I must get this work finished by next Tuesday.	13842718	Tôi phải hoàn thành công việc trước thứ Ba tuần sau.
+610	suppose	verb	giả sử, giả thiết, giả định; đòi hỏi, cần có (lý thuyết, kết quả... )			1961787	I thought you weren't supposed to talk to Tom.	5772442	Anh tưởng em không nói chuyện với Tom.
+612	president	noun	chủ tịch (buổi họp, hội nước... ); tổng thống			2832053	The former minister of energy was elected president on Sunday.	5161444	Cựu bộ trưởng bộ năng lượng được bầu làm tổng thống hôm chủ nhật.
+613	fire	noun	lửa, ánh lửa; sự cháy, hoả hoạn, sự cháy nhà; ánh sáng	/ˈfaɪə(r)/		2933692	Last night there was a fire in the neighborhood.	6275464	Có cháy ở bên hàng xóm nhà mình tối qua.
+615	court	noun	sân nhà; toà án; quan toà; phiên toà			60495	Do you have a tennis court in this hotel?		
+616	police	noun	cảnh sát, công an (lực lượng, tổ chức... )			1400	The police will get you to find the bullets.	5709	Cảnh sát sẽ bắt bạn tìm ra mấy viên đạn.
+618	poor	adjective	nghèo, bần cùng; xấu, tồi, kém, yếu; thô thiển			298476	He is not too poor to buy a bicycle.	4456396	Anh ấy không nghèo tới mức không mua nổi một chiếc xe đạp.
+626	simply	adverb	chỉ là; thường là; đơn giản; mộc mạc; hồn nhiên			1152218	Not being useful to anyone is simply being worthless.	1541926	Không có ích cho bất kỳ ai thì đơn giản là vô dụng.
+629	cell	noun	phòng nhỏ; xà lim; lỗ tổ ong			12896187	The mitochondria is the powerhouse of the cell.	13472504	Ty thể là nhà máy điện của tế bào.
+631	fast	adjective	chắc chắn; thân, thân thiết, keo sơn; bền, không phai	/fɑːst/		272862	The teacher spoke too fast for us to understand.	12132345	Thầy giáo nói quá nhanh nên chúng tôi không hiểu.
+632	attack	noun	sự tấn công, sự công kích; cơn (bệnh)			11535601	Checks can be resolved by capturing the attacking piece.	13860740	Nước chiếu có thể bị hoá giải bằng cách bắt quân tấn công.
+637	pretty	adjective	xinh, xinh xinh, xinh xắn, xinh đẹp; hay hay, thú vị, đẹp mắt			453068	I get on pretty well with my new classmates.	1543749	Tôi khá hòa hợp với những người bạn cùng lớp mới.
+638	recently	adverb	gần đây, mới đây			407540	Rich mineral deposits have been discovered recently in Afghanistan.	13173496	Các mỏ giàu khoáng sản đã được phát hiện gần đây ở Afghanistan.
+640	drop	noun	giọt (nước, máu, thuốc... ); kẹo viên, viên (bạc hà... )	/dɹɒp/		681658	The police ordered the suspect to drop his gun.	9010747	Cảnh sát đã ra lệnh cho nghi phạm bỏ súng xuống.
+641	recent	adjective	gần đây, xảy ra gần đây, mới đây, mới xảy ra; mới, tân thời	/ˈɹiːsənt/		18647	Chemistry has made notable progress in recent years.	8982185	Trong những năm gần đây, hóa học đã đạt được những thành tựu đáng kinh ngạc.
+648	private	adjective	tư, riêng, riêng tư, cá nhân; riêng, mật, kín	/ˈprɑɪvət/		2387753	I need to talk to Tom in private.	3484793	Tôi cần nói chuyện riêng với Tom.
+649	pause	noun	sự tạm nghỉ, sự tạm ngừng; sự ngập ngừng			241177	The speaker paused and then went on talking again.		
+650	everyone	noun	mọi người, tất cả mọi người, ai ai; mỗi người			328580	Everyone must learn on their own in the end.	5677	Rốt cuộc, ai cũng phải tự học thôi.
+652	page	noun	trang (sách... ); (nghĩa bóng) trang sử	/peɪd͡ʒ/		2890322	The notice was put on the front page.	11412649	Thông báo đã được đưa lên trang nhất.
+654	summer	noun	cái rầm ((cũng) summer-tree); mùa hạ, mùa hè; tuổi, xuân xanh	/ˈsʌmə(ɹ)/		3316833	This pond doesn't go dry even in the summer.	3316843	Ao này không bị cạn ngay cả trong mùa hè.
+655	drink	noun	đồ uống, thức uống; rượu mạnh ((cũng) strong drink)	/dɹɪŋk/		2595731	Why do you drink until you are that drunk?	9734075	Sao bạn lại uống say bí tỉ thế này cơ chứ!
+659	key	noun	chìa khoá; khoá (lên dây đàn, dây cót đồng hồ, vặn đinh ốc...)	/ki/		8855548	Antibodies are a key part of the immune system.	9081637	Các kháng thể là một phần quan trọng của hệ thống miễn dịch.
+660	inside	noun	mặt trong, phía trong, phần trong, bên trong; phần giữa; lòng, ruột			11441616	Ziri trapped Rima inside the car and drove off.	13858658	Ziri đã nhốt Rima trong xe rồi lái đi.
+663	contain	verb	chứa đựng, bao hàm, gồm có, bao gồm	/kənˈteɪn/		680579	This cake contains flour, milk, eggs and sugar.	13726717	Chiếc bánh này gồm có bột mì, sữa, trứng và đường.
+669	myself	pronoun	tự tôi; chính tôi			323712	I awoke to find myself lying on the floor.	6535180	Tôi ngủ dậy và thấy mình nằm trên sàn nhà.
+670	exactly	adverb	chính xác, đúng đắn			66032	I don't know exactly when I will be back.	8796355	Tôi không rõ khi nào tôi sẽ quay trở lại.
+672	paint	noun	sơn; thuốc màu; phấn (bôi má)	/ˈpeɪnt/		870933	The Mona Lisa was painted by Leonardo da Vinci.	13173348	Bức tranh Mona Lisa do Leonardo da Vinci vẽ.
+673	worker	noun	người lao động, người làm việc; thợ, công nhân			326346	The workers pushed for a raise in salary.	9734496	Những người lao động yêu cầu được tăng lương.
+675	whatever	determiner	nào; dù thế nào, dù gì			71532	I cannot believe you, whatever reasons you may give.	13493133	Tôi không thể tin bạn, dù cho bạn có đưa ra lí do gì đi nữa.
+677	region	noun	vùng, miền; tầng lớp (quyển khí... ); lĩnh vực			2514687	No delegation was allowed to visit the besieged region.	3460410	Không phái đoàn nào đã được phép đến vùng bị vây hãm.
+682	various	adjective	khác nhau; nhiều thứ khác nhau			11374544	The school organizes trips to various places of interest.	11374552	Nhà trường tổ chức các chuyến đi đến nhiều địa điểm yêu thích khác nhau.
+688	simple	adjective	đơn, đơn giản; giản dị, mộc mạc, xuềnh xoàng, bình dị, hồn nhiên			2890200	I have a simple plan for getting Tom to agree.	9000385	Tôi có một kế hoạch đơn giản để khiến Tom đồng ý.
+694	bed	noun	cái giường: cái đồ gỗ cho ngủ; nền; lòng (sông...)	/bɛd/		293804	He did nothing but lie in bed all day.	10261202	Anh ấy chả làm gì khác ngoài nằm trên giường cả ngày.
+698	final	adjective	cuối cùng; quyết định, dứt khoát, không thay đổi được nữa	/ˈfaɪnl̩/		13904023	I gave Tom my final warning.	13904146	Tôi cảnh cáo Tom lần cuối.
+701	guy	noun	dây, xích			3731721	So tell me, how did you guys meet?	8991276	Các bạn hãy nói tôi nghe các bạn đã gặp nhau như thế nào?
+709	station	noun	trạm, điểm, đồn, đài (phát thanh... ); nhà ga	/ˈsteɪʃən/		26013	Could you give me a ride to the station?	6275701	Cậu chở mình tới trạm tàu nhé?
+711	fail	noun	sự hỏng thi; người thi hỏng	/feɪl/		30615	If I should fail, what would my parents say?	1598589	Nếu tôi thất bại, ba mẹ của tôi sẽ nói gì.
+715	player	noun	cầu thủ, đấu thủ; nhạc sĩ (biểu diễn); diễn viên			4915874	The other team has some really good players.	11442318	Đội còn lại có một số cầu thủ rất giỏi.
+719	alone	adverb	một mình, trơ trọi, cô độc, đơn độc; riêng, chỉ có			73215	I don't have a cent, let alone a dollar.	8991828	Tôi còn không có một xu, nói gì đến một Đô-la.
+728	clearly	adverb	rõ ràng, sáng sủa, sáng tỏ; cố nhiên, hẳn đi rồi (trong câu trả lời)			1542510	I didn't hear you clearly. Would you please say it again?	1542508	Tôi nghe không rõ, làm ơn lặp lại.
+729	lack	noun	sự thiếu			31745	I'm sick and tired of his lack of taste.	1543001	Tôi phát bệnh và chán nản vì sự thiếu thẩm mỹ của hắn.
+731	depend	verb	phụ thuộc, tuỳ thuộc, tuỳ thuộc; dựa vào, ỷ vào, trông mong vào	/dɪˈpɛnd/		1953	It depends what you mean by "believe" in God.	5871	Tùy theo bạn cách nghĩa sự "tin" Chúa là sao.
+742	holiday	noun	ngày lễ, ngày nghỉ; kỳ nghỉ (hè, đông... )	/ˈhɒlədeɪ/		11325035	Lunar New Year is a big holiday in Vietnam.	11325036	Tết Nguyên Đán là một ngày lễ lớn ở Việt Nam.
+749	cent	noun	đồng xu (bằng 1/100 đô la)			73215	I don't have a cent, let alone a dollar.	8991828	Tôi còn không có một xu, nói gì đến một Đô-la.
+754	anyone	pronoun	người nào, ai; bất cứ người nào, bất cứ ai			2139	His story was too ridiculous for anyone to believe.	5920	Chuyện của nó tào lao đến nỗi chẳng ai tin được.
+757	election	noun	sự chọn; sự bầu cử; cuộc tuyển cử; sự chọn lên thiên đường			13891097	What do you think about the upcoming election?	13896379	Bạn nghĩ gì về cuộc bầu cử sắp tới?
+758	military	adjective	quân đội, (thuộc) quân sự			803226	He said military force would not be needed.	5150141	Anh ta nói lực lượng quân đội sẽ là không cần thiết.
+761	below	adverb	Ở hoặc tới một mức, vị trí hoặc nơi thấp hơn			11439134	Contact me at the address below.	11439135	Liên hệ với tôi theo địa chỉ bên dưới.
+762	movie	noun	phim xi-nê; rạp chiếu bóng; ngành phim ảnh; nghệ thuật phim xi-nê	/ˈmuːvi/		2019108	Do you want to go to a movie tonight?	11373415	Bạn có muốn đi xem phim tối nay không?
+765	sorry	adjective	lấy làm buồn, lấy làm tiếc, lấy làm phiền			1469	Why are you sorry for something you haven't done?	9559497	Tại sao bạn hối tiếc vì điều bạn chưa làm được?
+767	nation	noun	dân tộc; nước, quốc gia	/ˈneɪʃən/		11273447	The President will address the nation on Tuesday.	11273448	Tổng thống sẽ phát biểu trước toàn quốc vào thứ Ba.
+768	nearly	adverb	gần, sắp, suýt; mặt thiết, sát			73036	Because just one minute costs nearly four pounds.	8978348	Bởi vì chỉ một phút thôi cũng tốn gần 4 Bảng.
+771	despite	noun	sự ghen ghét; sự hiềm khích; sự thù oán; ác cảm			13603048	Despite his voluble nature, Tom rarely reveals anything personal.	13603175	Dù là người hay ba hoa, Tom hiếm khi để lộ những thứ về bản thân.
+774	ready	adjective	sẵn sàng; sẵn lòng; để sẵn	/ˈɹɛdi/		1151819	The Libyan government is ready to close "bit.ly".	1572643	Chính quyền Li băng đã sãn sàng đóng tên miền "bit.ly".
+775	marry	verb	cưới (vợ), lấy (chồng); kết hợp chặt chẽ			32345	Mariko's parents are strongly opposed to her marrying an American.	13858663	Bố mẹ của Mariko kịch liệt phản đối việc cô ấy kết hôn với một người Mỹ.
+780	unit	noun	một, một cái; đơn vị	/ˈjuːnɪt/		14111642	The war united the people.	14111754	Cuộc chiến khiến người ta đoàn kết lại.
+781	card	noun	cạc, các, thiếp, thiệp, thẻ, phiếu, bìa; quân bài, bài; sự chơi bài	/kɑːd/		1536	Place the deck of cards on the oaken table.	5759	Làm ơn để bộ bài trên bàn gỗ sồi.
+783	quickly	adverb	nhanh, nhanh chóng			33629	Pass the ball quickly to a person behind you.	6171880	Nhanh chóng chuyền bóng về cho người phía sau.
+792	beautiful	adjective	đẹp; hay; tốt, tốt đẹp	/ˈbjuːtɪfəl/		1627	Paris is the most beautiful city in the world.	5792	Paris là một thành phố đẹp nhất thế giới.
+799	pull	noun	sự lôi, sự kéo, sự giật; cái kéo, cái giật; sự kéo, sức đẩy, sự hút			20365	I pulled myself together and started my work.	5767699	Tôi xốc lại tinh thần và bắt đầu làm việc.
+803	movement	noun	sự chuyển động, sự vận động, sự cử động, sự hoạt động	/ˈmuːvmənt/		60322	The movements of this robot are awkward.	9704788	Con robot này chuyển động rất gượng.
+807	shall	verb	sẽ; thế nào cũng sẽ, nhất định sẽ phải; chắc sẽ, hẳn là sẽ			36780	Come what may, I shall never change my mind.	9415758	Cho dù chuyện gì có xảy ra đi chăng nữa thì tôi cũng sẽ không thay đổi suy nghĩ của mình.
+812	conference	noun	hội nghị; sự bàn bạc, sự hội ý			373246	A hundred and fifty diplomats came to that conference.	9056942	Đã có một trăm năm mươi nhà ngoại giao đã tới tham dự hội nghị đó.
+813	yourself					239675	There is no use trying to excuse yourself.	9713022	Có bào chữa thì cũng vô dụng thôi.
+823	score	noun	số điểm, số bàn thắng; vết rạch, đường vạch; dấu ghi nợ			35602	What was the score at halftime?	1543003	Vào giờ giải lao thì điểm số là bao nhiêu rồi?
+826	beyond	adverb	Ở xa, ở phía bên kia			48051	The scenery was beautiful beyond description.	1548752	Phong cảnh đẹp hơn cả sự mô tả.
+828	fish	noun	cá; cá, món cá; chòm sao Cá	/fɪʃ/		1256680	There are a lot of fish in the sea.	11303157	Có rất nhiều cá ở biển.
+832	trouble	noun	điều lo lắng, điều phiền muộn; sự chịu khó, sự cố gắng; sự khó nhọc			1396189	I'm sorry to have caused you so much trouble.	1574419	Tôi xin lỗi vì đã gây ra nhiều rắc rối cho bạn.
+834	touch	verb	chạm, đụng, sờ, mó; đạt tới, đến; gần, kề, sát bên, liền	/tʌt͡ʃ/		244769	She had a touch of a cold last night.	2639070	Tối qua cô ấy bị cảm nhẹ.
+836	middle	noun	giữa; nửa người, chỗ thắt lưng	/ˈmɪdəl/		931125	Take the top and you will have the middle.	1574534	Cứ lấy phần trên và bạn sẽ có phần giữa.
+840	deep	adjective	sâu; khó lường, khó hiểu, bí ẩn, thâm hiểm	/ˈdiːp/		801954	What you said left a deep impression on me.	1542032	Những gì bạn nói để lại một ấn tượng sâu sắc trong tôi.
+843	tend	verb	trông nom, săn sóc, chăm sóc, chăm nom, giữ gìn			2097723	He tends to ask a lot of questions.	6233007	Anh ấy hay hỏi nhiều lắm.
+845	fill	noun	cái làm đầy; cái đủ để nhồi đầy; sự no nê	/fɪl/		8538626	Choose the correct answer that fills the empty space.	8538625	Chọn đáp án đúng điền vào chỗ trống.
+849	operation	noun	sự hoạt động; quá trình hoạt động; thao tác; hiệu quả, tác dụng			12855479	The operation system is being updated.	13594934	Hệ điều hành đang được cập nhật.
+850	match	noun	diêm; ngòi (châm súng hoả mai... )	/mæt͡ʃ/		307057	They are a perfect match for each other.	523190	Họ hoàn toàn xứng đôi với nhau.
+853	throw	noun	sự ném, sự vứt, sự quăng, sự liệng; khoảng ném xa	/θɹəʊ/		1577	Those who live in glass houses should not throw stones.	12550048	Những người mà sống trong nhà kính không nên ném đá
+855	normal	adjective	thường, thông thường, bình thường; tiêu chuẩn; ((toán học)) chuẩn tác			3836043	I just want to be normal like everyone else.	3839352	Tôi chỉ muốn bình thường như mọi người.
+861	box	noun	hộp, thùng, tráp, bao; chỗ ngồi (của người đánh xe ngựa)	/bɒks/		3420056	Did you warn Tom not to open that box?	11445129	Bạn đã cảnh báo Tom không được mở chiếc hộp đó rồi chứ?
+862	huge	adjective	to lớn, đồ sộ, khổng lồ			1984	Tim is a huge fan of satirical comedy.	5876	Tim rất thích truyện cười mỉa mai.
+868	push	noun	sự xô, sự đẩy; cú đẩy; sự thúc đẩy, sự giúp sức (ai tiến lên)			325913	Push the green button, and the light goes on.	9752272	Hãy bấm nút màu xanh lá cây. Nếu bạn làm vậy, đèn sẽ được bật sáng.
+873	sing	verb	hát, ca hát; ca ngợi	/ˈsɪŋ/		6413949	Mary seldom sings, but I think she will tonight.	9765466	Mary ít khi hát, nhưng tôi nghĩ là tối nay cô ấy sẽ hát.
+874	doubt	noun	sự nghi ngờ, sự ngờ vực; sự không chắc, sự hồ nghi			1028986	Tom doubts if Mary will keep her promise.	5147973	Tom nghi ngờ liệu Mary sẽ giữ lời hứa.
+887	unclear	adjective	không trong, đục; không rõ, không sáng			41976	Their scope and shape is unclear.	496378	Phạm vi và hình dạng của chúng là không rõ ràng.
+890	separate	adjective	riêng rẽ, rời, không dính với nhau			1185804	Friendship and happiness cannot be separated.	13431835	Tình bạn và sự hạnh phúc là không thể tách rời.
+891	central	adjective	Ở giữa, ở trung tâm; trung ương; chính, chủ yếu, trung tâm			11584714	Matthew visited eastern and central Algeria.	11584717	Matthew đã ghé thăm miền đông và miền trung của nước Algeria.
+893	anyway	adverb	thế nào cũng được, cách nào cũng được	/ˈeniweɪ/		2892469	What are you going to do with it anyway?	3534133	Cuối cùng thì bạn muốn làm gì với nó?
+894	speech	noun	khả năng nói, năng lực nói; lời nói, lời; cách nói	/ˈspiːt͡ʃ/		1700	What if you gave a speech and nobody came?	5814	Nếu bạn phát biểu nhưng không ai tới thì sao?
+896	officer	noun	sĩ quan; nhân viên chính quyền, nhân viên, viên chức; cảnh sát			681553	Officers of the navy wear white uniforms.	5910934	Sĩ quan hải quân mặc quân phục màu trắng.
+897	throughout	preposition	từ đầu đến cuối, khắp, suốt			3496065	Wormholes allow spaceships to travel throughout the galaxy.	9016890	Những lỗ sâu cho phép các tàu vũ trụ có thể du hành khắp thiên hà.
+898	oil	noun	dầu; nhớt; tranh sơn dầu	/ˈɔɪəl/		8170595	I haven't eaten any seafood since the recent oil spill.	9022284	Từ khi sự cố tràn dầu mới đây xảy ra, tôi đã không ăn một chút hải sản nào.
+902	fun	adjective	thú vị, thích thú, vui; chói lọi, sặc sỡ, rực rỡ, lòe loẹt			2193088	Don't make fun of me when I'm talking seriously.	8977843	Lúc tôi nói chuyện nghiêm túc thì đừng có mà bỡn cợt.
+909	basis	noun	nền tảng, cơ sở; căn cứ (quân sự)			13874493	These things happen on a daily basis.	13874533	Những việc này xảy ra hằng ngày.
+913	hair	noun	tóc, lông (người, thú, cây... ); bộ lông (thú)	/ˈhɛr/		4663428	Tom dyed his hair gray so he'd look older.	8833025	Tom nhuộm tóc bạc để có thể trông già dặn hơn.
+914	male	adjective	trai, đực, trống; mạnh mẽ, trai tráng			46895	The experiment was made on a hundred unmarried males.		
+919	restaurant	noun	quán ăn, tiệm ăn	/ˈɹɛst(ə)ɹɒ̃/		67926	They serve a very good dinner at that restaurant.	1548750	Ở nhà hàng đó, họ phục vụ bữa tối rất tốt.
+923	dark	adjective	tối, tối tăm, tối mò; mù mịt, u ám; ngăm ngăm đen, đen huyền	/ˈdɑːrk/		34699	It was so dark that they could hardly see.	9012224	Vì quá tối nên hầu như họ đã không nhìn thấy được gì.
+925	okay	interjection	OK!; rồi!; có được không?			21136	As long as it doesn't get cold, it's okay.	489437	Miễn sao nó không bị cảm lạnh là được.
+933	everybody	noun	mọi người, tất cả mọi người, ai ai; mỗi người			6430201	Tom was aware that everybody was looking at him.	8961763	Tom biết là mọi người đang nhìn anh ta.
+934	weekend	noun	cuối tuần (thứ bảy và chủ nhật)	/ˈwikˌɛnd/		6237780	You hope to do that this weekend, don't you?	11429689	Bạn hy vọng sẽ làm được điều đó vào cuối tuần này, phải không?
+937	mine	noun	mỏ; bóng nguồn kho; mìn, địa lôi, thuỷ lôi	/maɪ̯n/		1126664	That is mine. I don't know where yours is.	8942189	Cái đó là của tôi. Tôi không biết cái của bạn ở đâu.
+947	dead	adjective	chết (người, vật, cây cối); tắt, tắt ngấm			252324	I cannot accept the fact that he is dead.	6275721	Tớ không thể tin là anh ấy mất rồi.
+952	direction	noun	sự điều khiển, sự chỉ huy, sự cai quản; phương hướng, chiều, phía, ngả			22988	We began to sail in the direction of the port.	3481589	Chúng tôi bắt đầu lái thuyền về hướng cảng.
+955	daily	adjective	hằng ngày	/ˈdeɪli/		269850	Progress is monitored daily and stored in a database.	13334137	Tiến trình được giám sát hằng ngày vào được lưu vào trong cơ sở dữ liệu.
+956	clothes	verb	động từ chia ở ngôi thứ ba số ít của clothe			11314604	Clothes and fashion are not so important to me.	11314605	Quần áo và thời trang không quá quan trọng đối với tôi.
+958	track	noun	dấu, vết; dấu chân, vết chân; đường, đường đi, đường hẻm	/tɹæk/		13915606	I can't go anywhere, he tracks my every move.	13917071	Tôi không thể đi đâu cả, anh ấy theo dõi nhất cử động của tôi.
+960	completely	adverb	hoàn toàn, đầy đủ, trọn vẹn			8783118	When the truck slides, it's completely out of control.	10658554	Khi xe tải bị trượt, nó hoàn toàn mất lái.
+961	female	adjective	cái, mái; đàn bà con gái, nữ; yếu, nhạt, mờ			10459894	What do we have to do with this female prisoner?	497698	Chúng ta phải làm gì với nữ phạm nhân này?
+963	original	adjective	gốc, (thuộc) nguồn gốc, (thuộc) căn nguyên, đầu tiên; nguyên bản chính	/əˈrɪdʒənᵊl/		1886963	I like the original better than the remix.	9741775	Tôi thích bản gốc hơn bản remix.
+966	dream	noun	giấc mơ, giấc mộng; sự mơ mộng, sự mơ màng, sự mộng tưởng			10148896	I dream of visiting Australia someday with my family.	11445082	Tôi mơ ước một ngày nào đó được đến thăm nước Úc cùng gia đình.
+967	nor	adverb	mà... cũng không, và... không			13579519	I'm not rich, nor do I want to be.	13581125	Tôi không giàu, và cũng không muốn giàu.
+969	easily	adverb	thoải mái, thanh thản, không lo lắng; thanh thoát, ung dung			694028	You don't give up too easily, do you?	2820324	Bạn đã không bỏ cuộc dễ dàng quá, đúng không?
+971	dollar	noun	đồng đô la (Mỹ); đồng 5 silinh, đồng curon			25950	The yen is rising and the dollar is falling.	13840981	Đồng yên tăng lên và đồng đô la giảm xuống.
+976	yeah	adverb	vâng, ừ			14081182	Yeah, sure. I'll participate.	14083177	Ừ, được. Tôi sẽ tham gia.
+983	somebody	pronoun	một người nào đó, có người ((cũng) someone); ông này ông nọ			1008009	Is there somebody sitting in this seat here?	4178272	Có ai ngồi ở chỗ này không?
+986	shape	noun	hình, hình dạng, hình thù; sự thể hiện cụ thể; loại, kiểu, hình thức	/ʃeɪp/		1159948	All of the cookies are in the shape of stars.	9555416	Tất cả bánh quy hình ngôi sao
+987	sea	noun	biển; sóng biển; biển (khoảng rộng như biển); nhiều (về số lượng)	/siː/		22252	Surrounded by the sea, Japan has a mild climate.	5147618	Bao quanh bở biển, Nhật Bản có khí hậu ôn hoà.
+989	welcome	adjective	được tiếp đi ân cần, được hoan nghênh; hay, dễ chịu, thú vị	/ˈwɛlkəm/		273768	The whole population turned out in welcome.	3470043	Toàn bộ tập thể đều có mặt để chào mừng.
+990	smile	noun	nụ cười; vẻ mặt tươi cười	/ˈsmaɪl/		1095953	Tom and Mary looked at each other and smiled.	9066095	Tom và Mary nhìn nhau và mỉm cười.
+996	herself					41360	The mother told her daughter to do it herself.	13842892	Người mẹ bảo đứa con gái tự làm lấy.
+997	suddenly	adverb	thình lình, đột nhiên, đột ngột, bỗng, chợt	/ˈsʌdənli/		13930511	Why do they suddenly need so many data centers?	13931211	Sao bỗng dưng họ cần nhiều trung tâm dữ liệu vậy?
+1000	favorite	adjective	được mến chuộng, được ưa thích			11357049	I like ballet but it's not my favorite art.	11357050	Tôi thích ba lê nhưng nó không phải là môn nghệ thuật yêu thích của tôi.
+1003	shoot	noun	cành non; chồi cây; cái măng; thác nước	/ʃuːt/		1341	I'm gonna shoot him.	5695	Tao sẽ bắn hạ nó.
+1005	unless	conjunction	trừ phi, trừ khi, nếu không			1477303	I won’t forgive you unless you apologise sincerely.	1542940	Tôi sẽ không tha thứ cho bạn trừ khi bạn thành thật xin lỗi.
+1010	stick	noun	cái gậy; que củi; cán (ô, gươm, chổi... )	/stɪk/		46879	You should stick those pictures in your album.	1572624	Bạn nên dán những bức hình đó vào album của bạn.
+1014	none	noun	không ai, chẳng một ai, không người nào; không vật gì			305116	None of them could understand what she was implying.	1543700	Không ai trong số họ hiểu cô ấy vừa ám chỉ điều gì.
+1017	famous	adjective	nổi tiếng, nổi danh, trứ danh; cừ, chiến	/ˈfeɪməs/		46323	The boy grew up to be a famous musician.	8987176	Cậu bé đó khi lớn lên đã trở thành một nhạc sĩ nổi tiếng.
+1018	blood	noun	máu, huyết; nhựa (cây); nước ngọt (hoa quả... )	/blʌd/		23552	Parents who beat their children really make my blood boil.	4580261	Cha mẹ mà đánh con cái làm tôi giận sôi máu.
+1022	count	noun	bá tước (không phải ở Anh) ((xem) earl); sự đếm; sự tính; tổng số			667948	When angry, count to four. When very angry, swear.	14024983	Khi tức giận, hãy đếm đến bốn. Khi rất tức, hãy chửi.
+1027	safe	noun	chạn (đựng đồ ăn); tủ sắt, két bạc	/seɪf/		284200	I was relieved to hear that he was safe.	9003273	Tôi đã yên tâm khi nghe tin anh ấy không sao.
+1028	invite	verb	mời; đem lại; lôi cuốn, hấp dẫn; gây hứng			68983	Are you going to invite her to the party?	9024452	Bạn có định mời cô ấy đến dự bữa tiệc không?
+1032	correct	adjective	đúng, chính xác; đúng đắn, được hợp, phải, phải lối	/kəˈɹɛkt/		1535	If you see a mistake, then please correct it.	12547702	Nếu bạn nhìn thấy 1 lỗi , vui lòng hãy sửa nó sau đó
+1033	medical	adjective	Y, y học; khoa nội			11291346	A medical team is on its way to your location.	11291347	Một đội y tế đang trên đường đến địa điểm của bạn.
+1037	copy	noun	bản sao, bản chép lại; bản, cuộn (sách); số (báo)	/ˈkɒpi/		1042289	I asked him to make four copies of the letter.	5767779	Tôi bảo anh ta phô tô lá thư ra thêm bốn bản.
+1039	aware	adjective	biết, nhận thấy, nhận thức thấy			6430201	Tom was aware that everybody was looking at him.	8961763	Tom biết là mọi người đang nhìn anh ta.
+1042	glass	noun	kính thuỷ tinh; đồ dùng bằng thuỷ tinh (nói chung); cái cốc; (một) cốc	/ˈɡlæs/		4889854	I would like to have a glass of tea.	5754815	Tôi sẽ dùng một tách trà.
+1045	radio	noun	radio, ra-đi-ô, truyền thanh, truyền thanh vô tuyến			31221	It's time to go to bed. Turn off the radio.	8991777	Đến giờ đi ngủ rồi. Tắt đài đi.
+1046	administration	noun	sự trông nom, sự quản lý; sự cai quản, sự cai trị			237962	We need someone who has some experience in administration.		
+1050	ride	noun	sự đi chơi, cuộc đi chơi (bằng ngựa, xe đạp, xe ô tô, xe buýt, xe lửa...)			26013	Could you give me a ride to the station?	6275701	Cậu chở mình tới trạm tàu nhé?
+1051	directly	adverb	thẳng, ngay, lập tức; thẳng, trực tiếp			277154	It is said that global warming is directly related to carbon dioxide emissions.	8993882	Sự nóng lên toàn cầu được cho là có quan hệ trực tiếp đến sự thải khí cacbon đioxit.
+1058	extra	adjective	thêm, phụ, ngoại; thượng hạng, đặc biệt			12528495	Did you get an extra ticket?	12528540	bạn đã có nhận được thêm 1 vé chưa ?
+1061	expensive	adjective	đắt tiền; xa hoa	/ɪkˈspɛnsɪv/		1372	Whenever I find something I like, it's too expensive.	5704	Hễ tôi kiếm được cái gì tôi thích thì nó lại đắt quá.
+1063	sex	noun	giới tính; giới đàn ông, giới phụ nữ; vấn đề sinh lý, vấn đề dục tính	/ˈsɛks/					
+1065	video	noun	một phương tiện điện tử được dùng để ghi lại, lưu trữ và chỉnh sửa các nội dung thị giác chuyển động; vi-đi-ô	/ˈvɪdiəʊ/		13879535	This video will guide you through creating your profile.	13881425	Video này sẽ hướng dẫn bạn cách tạo hồ sơ của mình.
+1067	primary	adjective	nguyên thuỷ, đầu, đầu tiên; gốc, nguyên, căn bản; sơ đẳng, sơ cấp			13723953	Do you know what the primary language of Palau is?	1581765	Biết ngôn ngữ chính ở Palau không?
+1068	weather	noun	thời tiết, tiết trời; bản thông báo thời tiết (đăng trên báo)	/ˈwɛðə/		323448	I wonder what the weather will be like tomorrow.	9003255	Không biết thời tiết ngày mai sẽ thế nào đây nhỉ?
+1074	highly	adverb	rất, lắm, hết sức, ở mức độ cao			2420824	The programming language Java is highly versatile.	13510681	Ngôn ngữ lập trình Java rất đa năng.
+1076	wonderful	adjective	kỳ lạ, phi thường; kỳ diệu, thần kỳ	/ˈwʌndəfl̩/		54650	You mustn't miss seeing this wonderful film.	1574531	Bạn phải không bỏ lỡ xem bộ phim tuyệt vời này.
+1081	additional	adjective	thêm vào, phụ vào, tăng thêm			2264424	This additional work will take about two hours more.		
+1082	responsible	adjective	chịu trách nhiệm			325526	The pilot of an airliner is responsible for the safety of passengers.	13841027	Phi công của máy bay dân dụng là người chịu trách nhiệm cho sự an toàn của hành khách.
+1085	hang	noun	sự cúi xuống, sự gục xuống; dốc, mặt dốc; cách treo (một vật gì)			13517177	The second mirror is hanging next to the door.	13517445	Chiếc gương thứ hai được treo bên cạnh cửa.
+1092	pair	noun	đôi, cặp; cặp vợ chồng; đôi đực cái, đôi trống mái (loài vật)			11276729	There's a pair of trousers on your bed.	11276730	Có một chiếc quần tây ở trên giường của bạn.
+1095	cheap	adjective	rẻ, rẻ tiền; đi tàu xe hạng ít tiền; ít giá trị, xấu	/ˈt͡ʃiːp/		8613144	What's the cheapest flight from Los Angeles to Moscow?	10257814	Chuyến bay nào từ Los Angeles đến Moscow là rẻ nhất?
+1099	sentence	noun	câu; sự tuyên án; án; (từ hiếm, nghĩa hiếm) lời phán quyết			57216	It took me two hours to memorize this sentence.	10257519	Tôi mất 2 tiếng để nhớ cái câu này đấy.
+1102	truth	noun	sự thật, lẽ phải, chân lý; sự đúng đắn, sự chính xác	/ˈtruːθ/		2858253	There is not a word of truth in it.	10270669	Không có từ nào là sự thật trong đó.
+1103	nobody	noun	không ai, không người nào			1700	What if you gave a speech and nobody came?	5814	Nếu bạn phát biểu nhưng không ai tới thì sao?
+1106	speed	noun	sự mau lẹ; tốc độ, tốc lực	/spiːd/		248268	We saw a patrol car running at full speed.	4272653	Chúng tôi trông thấy xe ô tô của đội tuần tra phóng nhanh hết tốc độ.
+1107	politics	noun	chính trị; hoạt động chính trị; chính kiến, quan điểm chính trị	/ˈpɒlɪtɪks/		13549905	Without politics and media, people would probably not hate each other.	13550913	Nếu không có chính trị và truyền thông, người dân sẽ không ghét nhau.
+1108	reply	noun	câu trả lời, lời đáp			11439129	When replying, quote the reference number above.	11439131	Khi hồi âm, hãy trích dẫn số tham chiếu bên trên.
+1111	perfect	adjective	hoàn hảo, hoàn toàn; thành thạo; hoàn thành	/ˈpɜːfɪkt/		307057	They are a perfect match for each other.	523190	Họ hoàn toàn xứng đôi với nhau.
+1112	slightly	adverb	mỏng mảnh, yếu ớt; qua, sơ, hơi			39132	The festive mood was slightly spoiled by terrorist bombs.		
+1117	dinner	noun	bữa cơm (trưa, chiều); tiệc, tiệc chiêu đãi	/ˈdɪnə/		67926	They serve a very good dinner at that restaurant.	1548750	Ở nhà hàng đó, họ phục vụ bữa tối rất tốt.
+1118	slow	adjective	chậm, chậm chạp; trì độn, không nhanh trí; buồn tẻ, kém vui	/sləʊ/		274508	Whether you drive fast or slow, drive carefully.	1570311	Không cần biết bạn chạy nhanh hay chậm, chỉ cần chạy cẩn thận.
+1121	apart	adverb	về một bên, qua một bên; riêng ra, xa ra; apart from ngoài... ra			45409	The boy took the radio apart.	3481601	Thắng bé tháo cái đài ra từng phần.
+1123	federal	adjective	liên bang			5868110	Tom was sentenced to three years in federal prison.		
+1124	reveal	verb	để lộ, tỏ ra, biểu lộ; bộc lộ, tiết lộ (điều bí mật)			13603048	Despite his voluble nature, Tom rarely reveals anything personal.	13603175	Dù là người hay ba hoa, Tom hiếm khi để lộ những thứ về bản thân.
+1132	warn	verb	báo cho biết; cảnh cáo, răn			3420056	Did you warn Tom not to open that box?	11445129	Bạn đã cảnh báo Tom không được mở chiếc hộp đó rồi chứ?
+1134	favor	noun	thiện ý; sự quý mến; sự đồng ý, sự thuận ý			272501	I want to ask you a big favor.	638946	Tôi muốn hỏi bạn một đặc ân lớn.
+1135	dry	adjective	khô, cạn, ráo; khô nứt; khô cổ, khát khô cả cổ	/dɹaɪ/		3316833	This pond doesn't go dry even in the summer.	3316843	Ao này không bị cạn ngay cả trong mùa hè.
+1143	reader	noun	người đọc, độc giả; người mê đọc sách; phó giáo sư (trường đại học)			14082859	This book promises to turn its readers into billionaires overnight.	14083108	Cuốn sách này hứa hẹn sẽ biến độc giả thành tỉ phú chỉ sau một đêm.
+1148	taxi	noun	xe tắc xi			11326908	The taxi driver drove me around the city.	11326910	Tài xế taxi đã chở tôi đi khắp thành phố.
+1150	pain	noun	sự đau đớn, sự đau khổ (thể chất, tinh thần); sự đau đẻ			274478	I have a pain in my little toe.	1541939	Tôi có một vết thương ở ngón chân út.
+1155	chief	noun	thủ lĩnh, lãnh tụ; người đứng đầu; trưởng; ông sếp, ông chủ	/t͡ʃiːf/		11254275	"What is to be done with the children?" That was the chief question now.	11254276	Câu hỏi quan trọng lúc này là: "Phải làm gì với lũ trẻ?"
+1156	cool	adjective	mát mẻ, mát; hơi lạnh, nguội; đúng mốt, sành điệu, ngầu			921793	He lost his cool and started throwing things.	1550443	Nó không kiềm chế được và bắt đầu ném đồ.
+1160	labor	noun	lao động; công việc, công việc nặng nhọc; tầng lớp lao động, nhân công			48834	The machine will save you much time and labor.		
+1164	edge	noun	cạnh, đường biên, bờ. Dùng Trong hình học, lý thuyết đồ thị (cạnh đồ thị), ..			25776	My pencil fell off the edge of my desk.		
+1169	email	noun	thư điện tử			478586	What are the first five letters of your email?	489509	Năm ký tự đầu tiên trong địa chỉ mail của bạn là gì ?
+1175	extent	noun	khoảng rộng; quy mô, phạm vi, chừng mực; sự đánh giá (đất rộng... )			42248	It was to a great extent his own fault.		
+1178	fully	adverb	đầy đủ, hoàn toàn			2178	To share one's passion is to live it fully.	5932	Chia sẻ đam mê của ai đó chính là sống thật trọn vẹn với nó.
+1180	roll	noun	cuốn, cuộn, súc, ổ; Ổ bánh mì nhỏ (để ăn sáng... ); văn kiện, hồ sơ			13954291	You have to roll up your sleeves.	13954886	Bạn phải cuốn tay áo lại.
+1181	reality	noun	sự thực, thực tế, thực tại; sự vật có thực	/ɹiːˈælɪti/		69161	You ought to face the stark reality.	9722132	Bạn cần phải nhìn thẳng vào sự thật trần trụi.
+1185	entire	adjective	toàn bộ, toàn thể, toàn vẹn, hoàn toàn; không thiến, không hoạn	/ɪnˈtaɪə/		14082116	I hate the neighbourhood. They gossip the entire day.	14083156	Tôi ghét hàng xóm láng giềng. Họ buôn chuyện cả ngày.
+1186	presence	noun	sự có mặt; vẻ, dáng, bộ dạng			44657	The shy boy was utterly embarrassed in her presence.		
+1187	crowd	noun	đám đông; quần chúng; bọn, lũ, nhóm, tụi, cánh			278350	There is a crowd of people on the street.	1541852	Có một đám đông trên đường
+1188	corner	noun	góc (tường, nhà, phố... ); nơi, phương			2992925	Why does a football field have four corners?	5767738	Tại sao sân bóng bầu dục lại có bốn góc?
+1191	net	noun	lưới, mạng (tóc, nhện... ); cạm, bẫy; vải màn; vải lưới			267981	The boy captured the bird with a net.	8839394	Cậu bé đã bắt con chim đó bằng một tấm lưới.
+1194	defense	noun	(như) defence			29161	Our combined fleet broke through the enemy's defense zone.		
+1195	quick	noun	thịt mềm (dưới móng tay, móng chân, trong vết thương)			4929473	You need to have quick reactions to play these computer games.	4929475	Bạn cần phải có những phản ứng nhanh mới có thể chơi những trò chơi máy tính này.
+1200	driver	noun	người lái xe ô tô, xe buýt hay các xe có động cơ			1241202	I'm not old enough to get a driver's license.	6275389	Tớ chưa đủ tuổi lấy bằng lái xe.
+1201	ball	noun	quả cầu, hình cầu; quả bóng, quả ban, quả banh; đạn	/bɔːl/		33629	Pass the ball quickly to a person behind you.	6171880	Nhanh chóng chuyền bóng về cho người phía sau.
+1202	cry	noun	tiếng kêu, tiêng la, tiếng hò hét, tiếng hò reo (vì đau đớn, sợ, mừng rỡ... )	/kɹaɪ/		884402	Mother always cries when she listens to sad songs.	13173403	Mẹ luôn khóc khi nghe những bài hát buồn.
+1203	introduction	noun	sự giới thiệu, lời giới thiệu; sự đưa vào (phong tục, cây lạ... )	/ˌɪntɹəˈdʌkʃn̩/		267339	In the introduction, the author is stating as follows.		
+1208	photo	verb	của photograph			11363184	I like to take photos with my new camera.	11363185	Tôi thích chụp ảnh bằng chiếc máy ảnh mới của mình.
+1216	neither	determiner	không; không... này mà cũng không... kia			11450826	He didn't remember her birthday and neither did I.	11450828	Anh ấy đã không nhớ ra sinh nhật của cô ấy và tôi cũng vậy.
+1219	flight	noun	sự bỏ chạy, sự rút chạy; sự bay; chuyến bay; sự truy đuổi, sự đuổi bắt			44350	The flight was cancelled because of the thick fog.	9712820	Chuyến bay đó đã bị hủy vì sương mù dày đặc.
+1230	smoke	noun	khói; hơi thuốc; điếu thuốc lá, điếu xì gà	/sməʊk/		18821	What method did you use to give up smoking?	9251090	Bạn đã dùng cách nào để cai thuốc lá?
+1235	brain	noun	óc, não; đầu óc, trí óc; trí tuệ; trí lực; sự thông minh	/bɹeɪn/		13904642	Learning languages is like a workout for the brain.	13904657	Học ngôn ngữ giống như việc rèn luyện bộ não vậy.
+1242	bottom	noun	phần dưới cùng; đáy; bụng tàu; tàu; mặt (ghế)	/ˈbɒtəm/		11296970	The farmer tilled the soil in the bottom field.	11296979	Người nông dân đã xới đất ở cánh đồng phía dưới.
+1247	hide	noun	da sống (chưa thuộc, mới chỉ cạo và rửa); da người	/haɪd/		2290842	There are times when we have to hide the truth.	9933040	Có những lúc chúng ta phải che giấu sự thật.
+1248	marriage	noun	sự cưới xin, sự kết hôn, hôn nhân; lễ cưới			238740	Marriage, in peace, is this world's paradise; in strife, this life's purgatory.	9739473	Nếu quan hệ vợ chồng mà tốt đẹp, thì cuộc sống hôn nhân sẽ là thiên đường. Nếu quan hệ vợ chồng mà tồi tệ, thì cuộc sống hôn nhân sẽ trở thành địa ngục trần gian.
+1252	bag	noun	bao, túi, bị, xắc, cặp; va li; cặp sách; cái ba lô đeo trên vai			1335215	No thank you, I don't need a plastic bag.	14029213	Không, cảm ơn. Tôi không cần túi bóng.
+1253	repeat	noun	sự nhắc lại, sự lặp lại; cái lặp lại			4943621	How many times do I need to repeat it?	4950204	Tôi cần phải lặp lại điều này bao nhiêu lần nữa?
+1256	plus	preposition	cộng: (về toán học) sự đọc của dấu +			11270463	Six plus two is eight.	13472212	Sáu cộng hai bằng tám.
+1257	extremely	adverb	vô cùng, tột bực, tột bậc, tột cùng, rất đỗi, hết sức, cực độ			9637869	Yanni had no idea that Skura was extremely upset.	10280420	Yanni không biết rằng Skura đang cực kỳ khó chịu.
+1258	owner	noun	người chủ, chủ nhân			282883	He is the owner of the liquor shop.	9752228	Ông ấy là chủ quán rượu đó.
+1261	lady	noun	vợ, phu nhân; nữ, đàn bà; người yêu			282586	The lady dressed in white is a famous actress.	9381341	Người phụ nữ mặc đồ trắng kia là một diễn viên nổi tiếng.
+1266	arrange	verb	sắp xếp, sắp đặt, sửa soạn; thu xếp; chuẩn bị			3258060	Have you arranged things for our departure?	3681101	Bạn đã sắp xếp mọi thứ để chúng ta xuất phát chưa?
+1270	brief	adjective	ngắn, vắn tắt, gọn			10187694	In brief, Tom was wrong.	11406858	Tóm lại, Tom đã sai.
+1275	chapter	noun	chương (sách); đề tài, vấn đề; chi hội	/ˈtʃæptɜː/		43944	You can omit the last chapter of the book.		
+1276	secret	adjective	kín đáo, thầm kín, bí mật; riêng tư; kín mồm kín miệng			28854	We found out a secret door behind the curtain.	1567123	Chúng tôi đã tìm thấy cánh cửa bí mật sau màn rèm.
+1277	apparently	adverb	(hiếm) Nhìn bên ngoài, hình như	/əˈpæɹəntli/		2366896	The point at which an embryo becomes a fetus has apparently been chosen arbitrarily.	13693172	Thời điểm một phôi trở thành bào thai có vẻ như được chọn tuỳ ý.
+1278	novel	adjective	mới, mới lạ, lạ thường	/ˈnɒvəl/		13857695	The story in this Japanese novel was fairly complicated.	13859180	Câu truyện trong tiểu thuyết Nhật này khá phức tạp.
+1279	union	noun	sự hợp nhất, sự kết hợp, sự liên kết; liên minh, liên hiệp	/ˈjuːnjən/		238720	Marriage is the union of a man and woman.		
+1280	burn	verb	đốt cháy, tạo ra phản ứng hóa học giữa vật thể và ôxy trong không khí (thường kèm theo việc sinh ra lửa)			1286921	The dip was so hot, it burned my tongue.	8990854	Nước sốt quá cay khiến đầu lưỡi tôi tê tê.
+1282	initial	adjective	ban đầu, đầu; Ở đầu			1428414	The couple carved their initials in an oak tree.	1598570	Cặp đôi đã khắc chữ cái đầu tiên của tên mình vào thân cây sồi.
+1284	suggestion	noun	sự gợi ý; ý kiến (lý thuyết... ) đề nghị			4728072	He's proposing a suggestion for altering the research method.	4717473	Nó đề xuất ý kiến cải cách phương pháp nghiên cứu.
+1287	mostly	adverb	hầu hết, phần lớn; thường là, chủ yếu là			5726615	Tom is a mostly self-taught guitarist.	14029112	Tom là một người chơi ghi-ta gần như tự học hết.
+1299	engage	verb	hẹn, hứa hẹn, ước hẹn, cam kết; đính ước, hứa hôn			23309	We will not tolerate anyone who engages in terrorism.		
+1300	powerful	adjective	hùng mạnh, hùng cường, mạnh mẽ			13484892	Music is a powerful form of communication that transcends barriers.	13485325	Âm nhạc là một dạng thức truyền thông vượt lên trên mọi rào cản.
+1308	twice	adverb	hai lần; gấp hai			251792	My room is twice as big as his.	11371125	Phòng của tôi rộng gấp đôi phòng của anh ấy.
+1309	fresh	adjective	tươi (hoa, trứng, sữa, cá, thịt... ); tươi tắn, mơn mởn			316849	She opened the window to let in fresh air.	3680937	Cô mở cửa sổ để không khí trong lành ùa vào.
+1314	insurance	noun	sự bảo hiểm; tiền đóng bảo hiểm; tiền bảo hiểm được hưởng			8842853	I have flood insurance.	13628501	Tôi có bảo hiểm lũ lụt.
+1317	length	noun	bề dài, chiều dài, độ dài	/lɛŋ(k)θ/		248093	We debated the matter at length.	11449654	Chúng tôi đã thảo luận vụ việc rất lâu.
+1320	somewhere	adverb	Ở một nơi nào đó; khoảng, chừng			11317068	That carriage vanished, so it must be somewhere.	11317069	Cỗ xe đó đã biến mất, vậy là nó hẳn phải ở đâu đó.
+1324	jump	noun	sự nhảy, bước nhảy; sự giật mình; cái giật mình; mê sảng rượu	/d͡ʒʌmp/		299662	He didn't jump high enough to win a prize.	11115048	Vì nhảy không đủ cao, anh ấy đã không thể giành được giải thưởng.
+1325	weapon	noun	vũ khí ((nghĩa đen) & (nghĩa bóng))			2329371	I gave Tom the weapons he wanted.	9419023	Tôi đã đưa cho Tom những vũ khí mà cậu ta muốn.
+1328	winter	noun	mùa đông; năm, tuổi; lúc tuổi già	/ˈwɪntə/		3316850	I used to often go skiing in the winter.	3316856	Tôi hay đi trượt tuyết vào mùa đông.
+1330	broad	adjective	rộng; bao la, mênh mông; rộng rãi, khoáng đạt, phóng khoáng			2503070	I dropped her a broad hint, but she didn't catch on.	8991771	Tôi đã cho cô ấy một gợi ý lớn, nhưng cô ấy không hiểu.
+1331	tire	noun	tyre			1092434	Tom was beaten to death with a tire iron.	5772430	Tom bị đánh đến chết bằng một cái cần tháo lốp xe.
+1332	spring	noun	sự nhảy; cái nhảy; mùa xuân (đen & bóng); suối	/spɹɪŋ/		329036	It was early spring, so there weren't many customers.	8981715	Vì mới bước sang đầu xuân năm mới nên không có nhiều khách lắm.
+1334	lunch	noun	bữa ăn trưa; bữa ăn nhẹ trước cơm trưa			11304630	I have lunch at one o'clock in the afternoon.	11304633	Tôi ăn trưa lúc một giờ chiều.
+1335	actual	adjective	thật sự, thật, thực tế, có thật; hiện tại, hiện thời; hiện nay			11645293	This isn't Leon's actual voice. It's artificial intelligence.	13581152	Đó không phải giọng thật của Leon. Nó là trí tuệ nhân tạo.
+1337	battle	noun	trận đánh; cuộc chiến đấu; chiến thuật	/ˈbætəl/		3746390	Fifty brave knights were ready for the great battle.	8962044	Năm mươi hiệp sĩ dũng cảm đã sẵn sàng cho trận đại chiến.
+1340	hardly	adverb	khắc nghiệt, nghiêm khắc, tàn tệ, cứng rắn; khó khăn, chật vật			34699	It was so dark that they could hardly see.	9012224	Vì quá tối nên hầu như họ đã không nhìn thấy được gì.
+1341	award	noun	phần thưởng, tặng thưởng (do quan toà, hội đồng trọng tài, hội đồng giám khảo... quyết định ban cho)	/əˈwɔːd/		23759	They awarded her first prize at the flower show.		
+1347	possibly	adverb	có lẽ, có thể			40584	Possibly the factory will be closed down next week.	9843973	Có lẽ tuần sau công ty sẽ đóng cửa.
+1350	impossible	adjective	không thể làm được; không thể có được, không thể xảy ra được			1597	It's impossible for me to explain it to you.	5784	Tôi không thế nào giải nghĩa cho bạn được.
+1352	enable	verb	làm cho có thể (làm gì), làm cho có khả năng (làm gì)			39230	Television enables us to know what is happening today.		
+1353	afraid	adjective	sợ, hãi, hoảng, hoảng sợ; e rằng, lấy làm tiếc; e là	/əˈfɹeɪd/		6648489	Tom said that he thought that Mary wasn't afraid.	8991783	Tom nói là anh ấy tưởng Mary không sợ.
+1359	vary	verb	làm cho khác nhau, thay đổi, biến đổi			18604	The price of gold varies from day to day.	9035068	Giá vàng thay đổi từng ngày.
+1363	blow	noun	cú đánh đòn; tai hoạ, điều gây xúc động mạnh, cú choáng người	/bləʊ/		319679	The wind is blowing east.	8987286	Gió đang thổi về hướng đông.
+1364	volume	noun	quyển, tập; khối; dung tích, thể tích			54910	Don't turn up the volume of TV anymore.	9741691	Đừng bật to tiếng ti vi thêm nữa.
+1368	wash	noun	sự tắm rửa, sự tắm gội, sự rửa ráy; sự rửa (vật gì)			33696	Paula is going to wash the car tomorrow.	9095389	Paula định sẽ rửa chiếc xe ô tô đó vào ngày mai.
+1370	glad	adjective	vui lòng, sung sướng, vui mừng, vui vẻ, hân hoan			30879	If you will help us, we will be very glad.	2507769	Nếu bạn giúp chúng tôi, chúng tôi sẽ rất vui.
+1371	tape	noun	dây, dải (để gói, buộc, viền); băng; băng ghi âm, băng điện tín			11260605	The whole tape was recorded in one session.	11260606	Toàn bộ cuộn băng đã được thu trong một lần.
+1374	stone	noun	đá; đá (mưa đá); đá quý, ngọc	/stəʊn/		1577	Those who live in glass houses should not throw stones.	12550048	Những người mà sống trong nhà kính không nên ném đá
+1375	sum	noun	tổng số; (toán) tổng; số tiền; nội dung tổng quát			72567	Five hundred dollars is a small sum for him.	8997857	500 Đô-la đối với anh ấy chỉ như muối bỏ bể thôi.
+1378	soldier	noun	lính, quân lính, binh sĩ, quân nhân			14024910	The soldiers were carried to the hospital.	14025619	Những người lính được đưa đến bệnh viện.
+1379	finance	noun	tài chính, sở quản lý tài chính; tài chính, tiền của			240730	More students are interested in finance than in industry.		
+1380	hate	noun	lòng căm thù; sự căm hờn, sự căm ghét	/heʔ/		14082116	I hate the neighbourhood. They gossip the entire day.	14083156	Tôi ghét hàng xóm láng giềng. Họ buôn chuyện cả ngày.
+1381	egg	noun	trứng; , lóng bom; mìn			1863232	Cows give us milk and chickens give us eggs.	11276032	Bò cho chúng ta sữa và gà cho chúng ta trứng.
+1383	shock	noun	sự đụng chạm, sự va chạm; sự đột xuất, sự đột biến, sự đột khởi			6064152	Tom was shocked when I told him what Mary had bought.	6275483	Tom cực kỳ ngạc nhiên khi tớ nói với anh ấy Mary mua cái gì.
+1385	usual	adjective	thường, thông thường, thường lệ, thường dùng, dùng quen			13724157	I woke up earlier than usual today.	13726642	Hôm nay tôi dậy sớm hơn so với thông thường.
+1386	carefully	adverb	cẩn thận, chu đáo			274508	Whether you drive fast or slow, drive carefully.	1570311	Không cần biết bạn chạy nhanh hay chậm, chỉ cần chạy cẩn thận.
+1390	camera	noun	máy ảnh, máy chụp hình, máy hình; máy quay phim	/ˈkæməɹə/		11363184	I like to take photos with my new camera.	11363185	Tôi thích chụp ảnh bằng chiếc máy ảnh mới của mình.
+1391	swim	noun	sự bơi lội; vực sâu nhiều cá (ở sông)	/swɪm/		4755829	Tom can swim faster than anyone else I know.	9016912	Tom có thể bơi nhanh hơn bất cứ người nào tôi biết.
+1396	totally	adverb	hoàn toàn			2863853	Without you, my life would have been totally empty.	5763215	Không có em, cuộc đời anh hoàn toàn trống rỗng.
+1401	dear	adjective	thân, thân yêu, thân mến, yêu quý; đáng yêu, đáng mến			13825279	What could be closer and dearer to us than our native tongue?	13825355	Có thứ gì có thể gần gũi và thân thuộc với chúng ta hơn tiếng mẹ đẻ không?
+1403	moreover	adverb	hơn nữa, ngoài ra, vả lại, vả chăng			24151	The house looked good; moreover, the price was right.		
+1404	onto	preposition	về phía trên, lên trên			13893213	He forced me onto the bed using physical strength.	13893542	Anh ấy ép tôi xuống gường bằng vũ lưc.
+1406	oppose	verb	đối kháng, đối lại, đối chọi, đối lập; chống đối, phản đối			30806	Were I in your position, I would oppose that plan.	1575846	Nếu tôi ở vị trí của bạn, tôi sẽ phản đối kế hoạch đó.
+1409	scientist	noun	nhà khoa học; người giỏi về khoa học tự nhiên			302212	He is one of the greatest scientists in Japan.	9075849	Anh ấy là một trong những nhà khoa học vĩ đại nhất ở Nhật Bản.
+1411	bind	verb	trói, buộc, bó lại; ký hợp đồng học nghề; ràng buộc			27134	Gravity binds the planets to the Sun.	2507770	Lực hấp dẫn giữ các hành tinh quanh mặt trời.
+1412	belong	verb	thuộc về, của, thuộc quyền sở hữu; thuộc vào (chỗ nào), ở (chỗ nào)			4457179	The house where I live belongs to my parents.	11402422	Ngôi nhà nơi tôi sống là của bố mẹ tôi.
+1414	tonight	adverb	đêm nay, tối nay			243203	I can't go to the restaurant with you tonight.	3109173	Tôi không thể đi nhà hàng với bạn tối nay.
+1415	fashion	noun	kiểu cách; hình dáng; mốt, thời trang			11314604	Clothes and fashion are not so important to me.	11314605	Quần áo và thời trang không quá quan trọng đối với tôi.
+1417	bomb	noun	quả bom			13048686	Nuclear bombs are made from uranium or plutonium.	13390964	Bom hạt nhân được tạo ra từ urani hoặc plutoni.
+1418	army	noun	quân đội; đoàn, đám đông, nhiều vô số	/ˈɑːmiː/		11296816	The army is trying to break the enemy's code.	11296819	Quân đội đang cố gắng phá mã của kẻ địch.
+1421	hurt	noun	vết thương, chỗ bị đau; điều hại, tai hại			7841081	You're not the one that was hurt, are you?	11446749	Bạn không phải là người bị thương, phải không?
+1424	normally	adverb	thông thường, như thường lệ			375912	This verb is normally used only in the third person.	13173457	Động từ này thường chỉ được dùng với ngôi thứ ba.
+1425	sight	noun	sự nhìn, thị lực; sự nhìn, sự trông; cách nhìn; tầm nhìn			3081462	It was love at first sight when you met her?	5763092	Lúc bạn gặp cô ấy, đó là tình yêu sét đánh phải không?
+1427	gift	noun	sự ban cho, sự cho, sự tặng; tài, thiên tài, năng khiếu	/ˈɡɪft/		404824	Don't look a gift horse in the mouth.	8990962	Đừng có mà được voi đòi tiên.
+1429	deny	verb	từ chối, phản đối, phủ nhận, phủ định; chối, không nhận			6724312	I denied that I was the one who did that.	11265068	Tôi đã phủ nhận rằng tôi là người đã làm điều đó.
+1430	guest	noun	khách; khách trọ (ở khách sạn)	/ɡɛst/		271037	There were some guests waiting in the drawing room.	1564050	Có vài người khách đang đợi trong phòng vẽ.
+1431	anybody	noun	một người nào đó			7240150	I don't want anybody to know that I'm rich.	8962229	Tôi không muốn bất cứ ai biết là tôi giàu.
+1434	climb	noun	sự leo trèo; vật trèo qua; vật phải trèo lên	/klaɪm/		1547688	The boys were climbing about on the rocks.	1547687	Bọn con trai đang leo lên khắp các tảng đá.
+1435	basically	adverb	cơ bản, về cơ bản			1094575	Tom does basically the same thing as Mary does.		
+1437	minister	noun	bộ trưởng			299272	He was forced to resign as prime minister.	491943	Ông ta bị buộc phải từ chức thủ tướng.
+1438	mainly	adverb	chính, chủ yếu; phần lớn			41175	Most college students use computers mainly for writing papers.		
+1439	mouth	noun	mồm, miệng, mõm; miệng ăn; cửa (hang, sông, lò...)	/maʊθ/		240537	It's not polite to speak with your mouth full.	8956624	Nói trong lúc mồm đầy thức ăn là một việc không lịch sự.
+1440	noise	noun	tiếng; tiếng ồn, tiếng om sòm, tiếng huyên náo			11333142	The loud noise from the TV hurts my ears.	11333145	Tiếng ồn lớn từ tivi làm đau tai tôi.
+1442	gun	noun	súng; phát đại bác; lóng súng lục	/ˈɡən/		36471	Why does the US government let people have guns?	3468091	Tại sao chính phủ Mỹ cho phép mọi người sở hữu súng?
+1448	affair	noun	việc; công việc, việc làm, sự vụ; chuyện tình, chuyện yêu đương			249798	I have lots of affairs to look after.	8943989	Tôi có nhiều việc phải làm.
+1449	civil	adjective	hộ (thuộc) dân sự (trái với hình); lễ phép, lễ độ, lịch sự; thường	/ˈsɪvəl/		266324	The state government deprived him of his civil rights.		
+1453	gold	noun	vàng; tiền vàng; số tiền lớn; sự giàu có	/ɡəʊld/		18604	The price of gold varies from day to day.	9035068	Giá vàng thay đổi từng ngày.
+1456	belief	noun	lòng tin, đức tin; sự tin tưởng; tin tưởng; niềm tin	/bɪˈliːf/		13887844	Everyone is free to choose their religion and beliefs.	13888022	Mọi người được tự do lựa chọn tôn giáo và tín ngưỡng cho mình.
+1457	troop	noun	đoàn, lũ, đàn, đám, bọn, toán; đội hướng đạo sinh			6152074	We can only hope the government decides to withdraw its troops.	577225	Chúng ta chỉ có thể hy vọng rằng chính phủ quyết định rút quân.
+1461	skin	noun	da, bì; vỏ; da thú	/skɪn/		329129	Is it true that men have oilier skin than women?	4929444	Có phải da của đàn ông có dầu nhiều hơn da của phụ nữ?
+1463	switch	noun	cành cây mềm; gậy mềm; mớ tóc độn, lọc tóc độn; cái ghi	/swɪt͡ʃ/		9966856	Why did you buy these light switches?	11534405	Mua mấy cái công tắc đèn này để làm gì?
+1466	fairly	adverb	công bằng, không thiên vị; chính đáng; ngay thẳng, thẳng thắn, không gian lận			13857695	The story in this Japanese novel was fairly complicated.	13859180	Câu truyện trong tiểu thuyết Nhật này khá phức tạp.
+1470	tear	noun	nước mắt, lệ; giọt (nhựa... )			34538	Why did Bill tear the letter into pieces?	836934	Sao Bill xé lá thư ra từng mảnh vậy?
+1473	border	noun	bờ, mép, vỉa, lề; biên giới			63632	Canada borders the northern part of the United States.		
+1476	shoe	noun	giày, hài; sắt bịt móng (ngựa... )	/ʃuː/		1140811	What do you think Tom's shoe size is?	6275357	Cậu nghĩ Tom đi giày cỡ bao nhiêu?
+1477	ought	verb	phải; nên			6519039	Tom and Mary know what they ought to do.	9010505	Tom và Mary biết là họ cần phải làm gì.
+1478	ad	noun	(tennis) Điểm lợi thế	/æd/		4267552	I skip ads on videos whenever I can.	5164688	Tôi bỏ qua quảng cáo trên video bất cứ khi nào có thể.
+1483	studio	noun	xưởng vẽ, xưởng điêu khắc..; xưởng phim; xtuđiô			7245688	Sami was in the studio, working on the project.		
+1487	component	adjective	hợp thành, cấu thành			1084423	Electronic components can be cleaned using pure isopropyl alcohol.		
+1490	suspect	adjective	đáng ngờ, khả nghi; bị tình nghi			681658	The police ordered the suspect to drop his gun.	9010747	Cảnh sát đã ra lệnh cho nghi phạm bỏ súng xuống.
+1491	cup	noun	tách, chén; cúp, giải; đài (hoa)			13855594	I always drink my coffee from the same cup.	13855642	Tôi luôn dùng cùng một chiếc cốc để uống cà phê.
+1495	complain	verb	kêu ca, kêu, phàn nàn, than phiền; oán trách; kêu nài, thưa thưa kiện			296267	He never opens his mouth without complaining about something.	9035714	Anh ta hễ mở mồm ra là y như rằng sẽ phàn nàn về điều gì đó.
+1498	arrest	noun	sự bắt giữ; sự ngừng lại, sự chặn lại, sự hãm lại; sự hoãn thi hành			238181	The man the police arrested has now been released.	13840953	Người đàn ông bị cảnh sát bắt giữ bây giờ đã được thả ra.
+1508	wake	noun	lằn tàu			11303225	My grandma always wakes up early in the morning.	11303228	Bà tôi luôn thức dậy sớm vào buổi sáng.
+1509	necessarily	adverb	tất yếu, nhất thiết			17736	You do not necessarily have to go there yourself.		
+1512	slowly	adverb	chậm, chầm chậm, từ từ	/ˈsləʊli/		319431	The defeated team slowly left the field.	4456395	Đội thua cuộc đang chậm chạp rời khỏi sân.
+1522	division	noun	sự chia; sự phân chia; phép chia			14026372	Division is one of the basic arithmetic operations.	14028360	Phép chia là một trong số các phép tính số học cơ bản.
+1524	amaze	verb	làm kinh ngạc, làm sửng sốt, làm hết sức ngạc nhiên			264569	I was amazed to learn I had won.	8997624	Tôi đã ngạc nhiên khi biết được là tôi đã thắng.
+1526	birth	noun	sự sinh đẻ; sự ra đời; ngày thành lập; dòng dõi			2745926	You've given birth to a healthy baby boy.	9418788	Bạn đã sinh ra được một bé trai khỏe mạnh đấy.
+1540	provision	noun	sự cung cấp; đồ cung cấp			934469	They took enough provisions for three years at sea.		
+1542	plenty	noun	sự sung túc, sự phong phú, sự dồi dào, sự có nhiều			6409362	Mary knows there are plenty of people who agree with her.	11534434	Mary biết là có rất người nhiều đồng ý với cô ấy.
+1545	strongly					2406805	I strongly advise you to let Tom handle this.	10276499	Tôi thực sự khuyên bạn để Tom xử lý điều này.
+1551	insist	verb	cứ nhất định; khăng khăng đòi, cố nài			1395515	Why do you insist? I already said no!	3470029	Tại sao bạn cứ nài nỉ? Tôi đã nói là không!
+1552	combination	noun	sự kết hợp, sự phối hợp; sự hoá hợp; hợp chất			792310	Here you can see beautiful colour combinations.	1818187	Bạn có thể thấy ở đây một số cách kết hợp màu sắc đẹp.
+1553	abuse	noun	sự lạm dụng, sự lộng hành; thói xấu, hủ tục			13530504	Education in any form is child abuse.	13530597	Giáo dục ở bất kì hình thức nào đều là lạm dụng trẻ em.
+1564	largely	adverb	Ở mức độ lớn; phong phú; hào phóng			11260603	His success was largely due to hard work.	11260604	Sự thành công của anh ấy phần lớn là do làm việc chăm chỉ.
+1565	wed	verb	kết hôn với, cưới, lấy làm chồng / vợ; gả chồng, cưới vợ cho, làm lễ cưới cho			238734	The wedding ceremony was performed in the morning.	10269105	Hôn lễ được tổ chức ở buổi sáng.
+1567	shot	verb	bắn			13921238	He was shot with arrows and died in the street.	13921315	Anh ấy bị trúng mũi tên và chết trên đường.
+1571	till	noun	ngăn kéo để tiền	/tɪl/		11296938	The shop assistant put the money in the till.	11296947	Người trợ lý cửa hàng đã bỏ tiền vào ngăn kéo để tiền.
+1573	judgment	noun	sự xét xử; quyết định của toà; phán quyết, án			11344744	His optimism clouded his judgment.	11344745	Sự lạc quan của anh ấy che mờ sự phán đoán của anh ấy.
+1574	odd	noun	(thể dục, thể thao) cú đánh thêm (chơi gôn)			5720755	An odd idea popped into my head.	5754809	Một ý tưởng kỳ lạ lóe lên trong đầu tôi.
+1577	definition	noun	sự định nghĩa, lời định nghĩa; sự rõ nét (hình ảnh); độ rõ (âm thanh)	/ˌdɛfɪˈnɪʃən/		2015	I find words with concise definitions to be the easiest to remember.	5881	Tôi thấy những từ mà giải thích ngắn gọn thì luôn dễ nhớ nhất.
+1580	farmer	noun	người tá điền; người nông dân; người chủ trại			1543165	The farmer scattered the wheat seeds in the field.	10043637	Người nông dân đã rải hạt giống lúa mì xuống ruộng.
+1584	rely	verb	tin, tin cậy, dựa vào			3196562	We can rely on Tom.	9034156	Chúng ta có thể dựa vào Tom.
+1586	succeed	verb	kế tiếp, tiếp theo			467315	Because of his advice, I was able to succeed.	8982124	Nhờ lời khuyên của anh ấy mà tôi đã thành công.
+1590	seriously	adverb	đứng đắn, nghiêm trang; nghiêm trọng, trầm trọng, nặng			2193088	Don't make fun of me when I'm talking seriously.	8977843	Lúc tôi nói chuyện nghiêm túc thì đừng có mà bỡn cợt.
+1592	empty	adjective	trống, rỗng, trống không, không	/ˈɛmpti/		2863853	Without you, my life would have been totally empty.	5763215	Không có em, cuộc đời anh hoàn toàn trống rỗng.
+1597	investor	noun	người đầu tư			21892	Foreign investors backed off because of regional political unrest.		
+1601	soft	adjective	mềm, dẻo, dễ uốn, dễ cắt; nhẵn, mịn, mượt; dịu, ôn hoà			29463	The candle's flame is flickering in the soft breeze.		
+1602	row	noun	hàng, dây; dãy nhà phố; hàng ghế (trong rạp hát... )			2128	Yes! I won twice in a row!	5914	Hay quá! Tôi thắng hai lần liền!
+1603	youth	noun	tuổi trẻ, tuổi xuân, tuổi thanh niên, tuổi niên thiếu			1662	Is there a youth hostel near here?	12554139	Có 1 nhà trọ thanh niên nào ở gần đây không ?
+1604	lock	noun	khóa, ổ khóa; chốt (để giữ bánh xe, ghi...); khóa nòng (súng)	/lɒk/		39094	Have you made sure the door is locked?	8987209	Bạn đã kiểm tra lại xem cửa đã khóa không chưa?
+1609	sexual	adjective	giới tính; sinh dục; dựa trên giới tính (cách phân loại)						
+1610	shoulder	noun	vai; vai núi, vai chai, vai áo..; miếng thịt vai (thịt lợn... )	/ˈʃəʊldə/		10308889	I fell off my bike, so my shoulder hurts.	11325138	Tôi đã bị ngã xe đạp, nên vai của tôi bị đau.
+1611	breath	noun	hơi thở, hơi; cơn gió nhẹ; làn hương thoảng; tiếng thì thào			259569	I breathed the smell of the flowers in the garden.	1543719	Tôi nghe mùi hoa thơm trong vườn.
+1612	increasingly					13868745	People are becoming increasingly inhumane.	13870243	Con người đang ngày càng trở nên vô nhân đạo.
+1614	bottle	noun	chai, lọ; bầu sữa (cho trẻ em bú) ((cũng) feeding)			1990337	Tom picked up the bottle, but had trouble opening it.	10460201	Tom nhặt cái chai lên, nhưng gặp khó khăn với việc mở nó.
+1615	ourselves					1893725	We should've done that ourselves.	5147337	Chúng ta nên tự mình làm việc đó.
+1625	honor	noun	(như) honour			1510797	You have to choose between honor and death.	1510799	Bạn phải lựa chọn danh dự và cái chết.
+1632	dad	noun	ba, cha, bố, thầy			1552238	Tom found out his dad wasn't his real dad.	1552365	Tom đã phát hiện ra rằng cha của anh ấy không phải là cha đẻ.
+1634	declare	verb	tuyên bố; công bố; bày tỏ, trình bày, biểu thị			3044552	There is a declared state of emergency.	3470059	Đã có tuyên bố tình trạng khẩn cấp.
+1636	tiny	adjective	nhỏ xíu, tí hon, bé tí	/ˈtaɪni/		3759362	The loaf of bread was adorned with ornate tiny squirrels.	5763077	Ổ bánh mì được trang trí bằng những con sóc nhỏ xíu được làm rất công phu.
+1638	suitable	adjective	hợp, phù hợp, thích hợp			3445323	That subject is not suitable for discussion.	5767716	Chủ đề đó không nên được đem ra bàn luận.
+1641	analyze	verb	phân tích; giải tích			273535	The result of the election will soon be analyzed.		
+1643	mail	noun	áo giáp	/ˈmeɪɫ/		4300625	I need your signature on the letter before I can mail it.	4302214	Tôi cần chữ ký của anh trên thư trước khi tôi có thể gởi nó đi.
+1645	researcher	noun	nhà nghiên cứu			13616838	Those researchers want to develop a translation machine.	13619358	Các nhà nghiên cứu muốn phát triển một hệ thống máy dịch.
+1646	ordinary	adjective	thường, thông thường, bình thường, tầm thường			13881298	This is a chemistry laboratory in an ordinary secondary school.	13881389	Đây là một phòng thí nghiệm hoá học trong một ngôi trường cấp hai bình thường.
+1648	anywhere	adverb	bất kỳ chỗ nào, bất cứ nơi đâu			387416	That kind of thing can't be found just anywhere.	506806	Thứ này không thể tìm ở bất cứ đâu.
+1653	specifically	adverb	chính xác, rõ rệt; đặc trưng, riêng biệt			6168055	That night, Mary was specifically looking for guro hentai.		
+1656	fellow	noun	bạn đồng chí; gã, thằng cha, anh chàng, ông bạn; nghiên cứu sinh			5272850	Tom is a very likable fellow.	8956637	Tom là một người dễ ưa.
+1664	ear	noun	tai; vật hình tai (quai, bình đựng nước... )			2117	A rabbit has long ears and a short tail.	5911	Thỏ có tai dài và đuôi ngắn.
+1669	significantly	adverb	theo một cách truyền đạt có ý nghĩa đặc biệt			14035026	The deathcare industry has evolved significantly with new eco-friendly burial options.	14035562	Nền công nghiệp hậu sự đã tiến hóa rất nhiều với những lựa chọn chôn cất mới mà thân thiện với môi trường.
+1673	intelligence	noun	sự hiểu biết; khả năng hiểu biết, trí thông minh; trí óc			5780399	Will these jobs be replaced by artificial intelligence?	13581146	Liệu những công việc này có thể bị trí tuệ nhân tạo thay thế không?
+1676	surely	adverb	chắc chắn; rõ ràng, không ngờ gì nữa			56093	This will surely add to you appetite.	1575795	Cái này chắc chắn sẽ làm cho bạn thèm ăn.
+1679	somewhat	adverb	hơi, gọi là, một chút			299598	He's somewhat hard of hearing, so please speak louder.		
+1680	kiss	noun	cái hôn; sự chạm nhẹ (của hai hòn bi-a đang lăn); kẹo bi đường	/kɪs/		314290	She kissed me on the cheek and said goodnight.	13841059	Cô ấy thơm vào má tôi và nói chúc ngủ ngon.
+1682	joint	noun	chỗ nối, mối nối, đầu nối; khớp (xương); mấu, đốt			34799	I'm afraid I have water in my knee joint.		
+1684	poll	noun	sự bầu cử; nơi bầu cử; số phiếu bầu, số người bỏ phiếu			273546	Voters are taking out their frustrations at the polls.		
+1686	faith	noun	sự tin tưởng, sự tin cậy; niềm tin; vật làm tin, vật bảo đảm			11392976	I didn’t have any faith in myself at the time.	11392977	Tôi đã không có chút niềm tin nào vào bản thân mình vào thời điểm đó.
+1690	bore					44059	The prisoner of war bore himself with great dignity.		
+1692	somehow	adverb	vì lý do này khác, không biết làm sao; bằng cách này cách khác			13887897	I try to react to all comments, but this one somehow escaped my gaze.	13888019	Tôi cố gắng phản ứng với tất cả bình luận, nhưng bình luận này lại thoát khỏi tầm mắt của tôi.
+1693	tone	noun	tiếng; (nhạc) âm; giọng; sức khoẻ; trương lực			10089419	How many tones are there in Vietnamese?	13340573	Có bao nhiêu thanh điệu trong tiếng Việt?
+1694	neighborhood	noun	vùng, vùng lân cận; (dân) hàng xóm			2933692	Last night there was a fire in the neighborhood.	6275464	Có cháy ở bên hàng xóm nhà mình tối qua.
+1698	thin	adjective	mỏng, mảnh; gầy gò, mảnh dẻ, mảnh khảnh; loãng			320350	One book is thin, and the other is thick.	3460402	Một quyển thì mỏng, và quyển kia thì dày.
+1699	rush	noun	cây bấc; vật vô giá trị	/ɹʌʃ/		72496	Five fire engines rushed to the scene of the fire.	9007308	Có năm xe cứu hỏa đã đến hiện trường vụ cháy.
+1701	religion	noun	tôn giáo, đạo; sự tín ngưỡng, sự tu hành			11318103	It doesn’t matter what religion you belong to.	11318104	Không quan trọng bạn thuộc tôn giáo nào.
+1704	latter	adjective	sau cùng, gần đây, mới đây; sau, thứ hai (đối lại với former)			280827	Out of the two designs, I prefer the former to the latter.	3481613	Trong hai thiết kế, tôi thích cái trước hơn cái sau.
+1707	steal	verb	ăn cắp, ăn trộm; sự cướp bóng	/stiːl/		279851	I would rather starve than steal.	611314	Tôi thà nhịn đói còn hơn ăn cắp.
+1717	impression	noun	ấn tượng; cảm giác; cảm tưởng; sự đóng, sự in (dấu, vết)			801954	What you said left a deep impression on me.	1542032	Những gì bạn nói để lại một ấn tượng sâu sắc trong tôi.
+1718	unable	adjective	không có năng lực, không có khả năng, bất tài; không có thẩm quyền			4736928	Many people are unable to comprehend the actions of hackers.	8957774	Nhiều người không thể hiểu nổi hành động của các hacker.
+1719	joke	noun	lời nói đùa, câu nói đùa; trò cười (cho thiên hạ)			8222843	Tom couldn't believe that nobody laughed at his jokes.	9018846	Tom đã không thể tin được là không một ai cười khi nghe những câu nói đùa của mình.
+1726	properly	adverb	đúng, chính xác; hoàn toàn đích đáng, ra trò, hết sức			13888123	In this video, I will tell you how to drink water properly.	13888121	Trong video này, mình sẽ hướng dẫn các bạn cách uống nước chuẩn nhất.
+1729	ill	adjective	đau yếu, ốm; xấu, tồi, kém; ác; không may, rủi			30629	If I were not ill, I would join you.	1591276	Nếu tôi không bệnh, tôi sẽ tham gia với bạn.
+1730	kick	noun	trôn chai (chỗ lõm ở đít chai)	/ˈkɪk/		6658216	I got kicked out of school three months ago.	11429671	Tôi đã bị đuổi học cách đây ba tháng.
+1731	closely	adverb	gần, gần gũi, thân mật; chặt chẽ, khít, sát, sít vào nhau			262780	We observed this plant closely for a few weeks.		
+1734	via	preposition	qua, theo đường			312173	She traveled from Boston to San Francisco via Chicago.		
+1735	legislation	noun	sự làm luật, sự lập pháp; pháp luật, pháp chế; sự ban hành pháp luật			1566195	Legislation clearly distinguishes between dangerous goods and hazardous materials.		
+1736	county	noun	hạt, tỉnh (đơn vị hành chính lớn nhất của Anh)			6691069	Sami went to the county jail to visit Layla.		
+1737	unlike	adjective	khác, không giống			237836	Unlike my brother, I cannot swim.	5767663	Không giống như anh trai mình, tôi không biết bơi.
+1738	mobile	adjective	chuyển động, di động; lưu động			10238330	Android is an operating system designed for mobile phones.	13594950	Android là một hệ điều hành được thiết kế cho thiết bị di động.
+1739	assistant	noun	người giúp đỡ, người phụ tá; trợ giáo; (pháp lý) viên phụ thẩm			11296938	The shop assistant put the money in the till.	11296947	Người trợ lý cửa hàng đã bỏ tiền vào ngăn kéo để tiền.
+1741	chart	noun	bản đồ đi biển, hải đồ; bản đồ; đồ thị, biểu đồ			58310	This chart illustrates the function of ozone layer.		
+1743	hell	noun	địa ngục, âm ti; nơi tối tăm khổ cực; sòng bạc	/hɛl/		13954341	This is heaven. That was hell.	13954897	Đây là thiên đường. Đó là địa ngục.
+1744	everywhere	adverb	Ở mọi nơi, khắp nơi, khắp chốn			11304515	In winter, there is snow and ice everywhere.	11304521	Vào mùa đông, có tuyết và băng ở khắp mọi nơi.
+1745	advise	verb	khuyên, khuyên bảo, răn bảo; báo cho biết			2406805	I strongly advise you to let Tom handle this.	10276499	Tôi thực sự khuyên bạn để Tom xử lý điều này.
+1748	reward	noun	sự thưởng, sự thưởng công; sự báo ơn, sự báo oán			2891453	Is there a reward?	5148062	Có phần thưởng hay không?
+1752	voter	noun	người bỏ phiếu, người bầu cử; người có quyền bỏ phiếu			246174	Voters cast their ballots for mayor every four years.		
+1755	accuse	verb	cáo buộc, buộc tội, kết tội; tố cáo			238360	The police accused him of theft.	1541937	Cảnh sát buộc tội anh ta ăn cướp.
+1760	remark	noun	sự lưu ý, sự chú ý; sự nhận xét; lời phê bình, lời bình luận			32002	Someone remarked that Mary was always late for meetings.		
+1764	intention	noun	Ý định, mục đích; cách liền sẹo; khái niệm			1040622	Tom had no intention of ever seeing Mary again.	1931848	Tom không có ý định gặp lại Mary nữa.
+1765	dozen	noun	tá (mười hai); nhiều; bộ 12 cái			310133	She bought two dozen eggs.	9002394	Cô ấy đã mua hai tá trứng.
+1767	gap	noun	lỗ hổng, kẽ hở; chỗ trống, chỗ gián đoạn, chỗ thiếu sót; đèo (núi)			35812	The cat went through a gap in the fence.		
+1768	widely	adverb	nhiều, xa; rộng rãi, khắp nơi; thưa, thưa thớt			56982	This book has become widely read in our country.		
+1770	northern	adjective	bắc			5069839	The old church is located in the northern part of the city.	5071827	Nhà thờ cổ toạ lạc ở phần phía bắc của thành phố.
+1771	estate	noun	tài sản, di sản; bất động sản ruộng đất; đẳng cấp			318661	I agree with the opinion that real estate is overpriced.	5149405	Tôi đồng ý với ý kiến rằng bất động sản bị định giá quá cao.
+1772	equally	adverb	bằng nhau, ngang nhau, như nhau; đều			13929896	Both forms are equally correct.	13931227	Cả hai dạng đều chính xác như nhau.
+1774	alive	adjective	sống, còn sống, đang sống; nhan nhản, nhung nhúc, lúc nhúc			6318273	Please let me know if you are still alive.	9833641	Xin hãy nói cho tôi biết là bạn còn sống hay không.
+1775	shut	verb	đóng, khép, đậy, nút, nhắm, gập, ngậm; kẹp, chẹt			47452	That child shut up a cat in the carton.	8992156	Đứa trẻ đó nhốt con mèo vào trong một cái thùng các tông.
+1776	victory	noun	sự chiến thắng, sự thắng cuộc; thắng lợi			267366	You must keep up your guard even after a victory.	8989684	Thắng không kiêu, bại không nản.
+1787	enemy	noun	kẻ thù, kẻ địch, địch thủ; quân địch, tàu địch; thì giờ	/ˈɛnəmi/		11296816	The army is trying to break the enemy's code.	11296819	Quân đội đang cố gắng phá mã của kẻ địch.
+1791	smell	noun	mùi (hương), mùi vị, hơi; đặc tính, tính chất mà con người và động vật nhận ra khi dùng hay sử dụng mũi hoặc khứu giác của mình			259569	I breathed the smell of the flowers in the garden.	1543719	Tôi nghe mùi hoa thơm trong vườn.
+1792	prior	noun	trưởng tu viện			5882789	It was so very different from his prior life.		
+1794	online	adjective	trực tuyến			328500	I'm not good at posting stuff online.	13841070	Tôi không thành thạo việc đăng bài lên mạng.
+1795	phrase	noun	câu nói; nhóm từ, cụm từ; thành ngữ			1542497	Could you teach me some Vietnamese phrases, please?	1542492	Bạn dạy tôi vài câu tiếng Việt được không?
+1798	merely	adverb	chỉ, đơn thuần			254420	I merely came to inform you of the fact.		
+1807	incident	adjective	vốn có, vốn gắn liền với, vốn liên quan với; tới			21613	This was third school shooting incident in six months.		
+1810	slip	noun	sự trượt chân; điều lầm lỗi; sự lỡ (lời... ), sự sơ suất			11311544	As he was climbing the ladder, his hammer slipped from his belt.	11311546	Khi anh ấy đang leo lên thang, chiếc búa của anh ấy đã tuột khỏi thắt lưng.
+1812	politician	noun	nhà chính trị, chính khách; con buôn chính trị			13711359	Politicians are supposed to be our servants, not our masters. They should behave accordingly.	13712830	Chính trị gia đáng ra phải là đầy tớ của chúng ta, chứ không phải chủ nhân. Họ nên hành xử cho phù hợp.
+1814	knock	noun	cú đánh, cú va chạm; tiếng gõ (cửa)			12874322	The aftershock from the earthquake knocked my bookshelf over.	13379480	Dư chấn sau trận động đất hất văng cái giá sách của tôi.
+1821	liberal	adjective	rộng rãi, hào phóng; không hẹp hòi, không thành kiến			6526910	Tom and Mary are both quite liberal, aren't they?		
+1823	qualify	verb	cho là, gọi là; định tính chất, định phẩm chất			36525	My sister has difficulty qualifying for a credit card.		
+1825	truly	adverb	thật, sự thật, đúng; thành thật, thành khẩn, chân thành; trung thành			252351	I truly loved her.	13472294	Tôi thực sự yêu cô ấy.
+1826	hi	interjection	này!, ê! (gọi, chào)			2139	His story was too ridiculous for anyone to believe.	5920	Chuyện của nó tào lao đến nỗi chẳng ai tin được.
+1830	core	noun	lõi, hạch (quả táo, quả lê... ); điểm trung tâm, nòng cốt, hạt nhân			752148	I don't eat apple cores.	9735848	Tôi không ăn lõi táo đâu.
+1832	aircraft	noun	máy bay, tàu bay; khí cầu			1820646	How many aircraft carriers does the US Navy have?		
+1833	self	adjective	đồng màu, cùng màu; một màu (hoa); cùng loại			1172513	Denial of self is not the same as self-denial.		
+1834	metal	noun	kim loại; đá lát đường, đá ba lát (đường xe lửa) ((cũng) toad metal)			998984	Is this made out of wood or metal?	9012112	Cái này là làm từ gỗ hay là làm từ sắt?
+1836	bone	noun	xương; chất xương; chất ngà; chất ngà răng; chất sừng cá voi	/bəʊn/		1625	I have a bone to pick with you.	12554086	Tôi có 1 khúc xương để chọn với bạn
+1837	panel	noun	một vùng hình chữ nhật, làm tường hay hàng rào			2995733	Nowadays, rooftop solar panels are popping up like weeds.		
+1840	emphasize	verb	nhấn mạnh; làm nổi bật (sự kiện... )			33531	I want to emphasize this point in particular.	8993871	Tôi muốn đặc biệt nhấn mạnh điểm này.
+1842	effectively	adverb	có kết quả; có hiệu lực, có hiệu quả, có ích; với ấn tượng sâu sắc			13494721	The course will teach you how to learn languages effectively.	13496486	Khoá học này sẽ dạy bạn cách học ngôn ngữ hiệu quả.
+1843	elsewhere	adverb	Ở một nơi nào khác	/ˌɛlsˈʍɛə/		3679768	The boss is never late, he is delayed elsewhere.		
+1849	gray	adjective	xám; hoa râm (tóc); xanh xao, nhợt nhạt, xanh mét (nước da)		grey	4663428	Tom dyed his hair gray so he'd look older.	8833025	Tom nhuộm tóc bạc để có thể trông già dặn hơn.
+1850	plastic	noun	chất dẻo, nhựa ((cũng) plastics)	/ˈplæstɪk/		1335215	No thank you, I don't need a plastic bag.	14029213	Không, cảm ơn. Tôi không cần túi bóng.
+1853	disappoint	verb	không làm thoả ước vọng, không làm thoả ý mong đợi (của ai); làm chán ngán, làm thất vọng			3922301	I wouldn't want to disappoint you.	11291155	Tôi đã không muốn làm bạn thất vọng.
+1856	freeze	noun	sự đông vì lạnh, sự giá lạnh; tình trạng đông vì lạnh; tiết đông giá			1398	It may freeze next week.	9555155	nó có thể đóng băng vào tuần tới
+1858	passage	noun	sự đi qua, sự trôi qua; lối đi; hành lang			16701	Can you get at the meaning of this passage?		
+1860	forth	adverb	về phía trước, ra phía trước, lộ ra			23867	The fire burned brightly, giving forth a comforting warmth.		
+1861	negotiation	noun	sự điều đình, sự đàm phán, sự thương lượng, sự dàn xếp			240284	I am not sanguine that the negotiations will succeed.		
+1862	mechanism	noun	máy móc, cơ cấu, cơ chế ((nghĩa đen) & (nghĩa bóng)); kỹ thuật, kỹ xảo			639688	Scientists are slowly piecing together the mechanism of aging.		
+1864	democracy	noun	nền dân chủ, chế độ dân chủ; nước (theo chế độ) dân chủ			261876	I am on the side of democracy.	1542009	Tôi đang ở bên phe dân chủ.
+1865	pocket	noun	túi (quần áo); bao (75 kg); tiền, túi tiền			2649614	Tom fished through his pockets for his keys.	3486803	Tom lục trong các túi để tìm chìa khóa.
+1866	lucky	adjective	đỏ, gặp may, may mắn, gặp vận may, hạnh phúc; may mà đúng, may mà được			13916613	Lucky you, you're going to Hawaii on vacation!	13916617	Sướng nhất bạn rồi, bạn sẽ được đi chơi ở Hawaii!
+1869	meat	noun	thịt; thức ăn (nói chung)	/miːt/		326085	Opening the refrigerator, I noticed the meat had spoiled.	9034193	Lúc mở tủ lạnh ra, tôi để ý thấy thịt trong tủ lạnh đã thiu rồi.
+1872	deserve	verb	đáng, xứng đáng			13548761	The antinatalists are right, humanity really deserves to die out.	13551006	Những người phản sinh đã đúng, loài người xứng đáng bị tuyệt diệt.
+1875	classic	adjective	kinh điển; viết bằng thể văn kinh điển			21024	Almost no students get full marks in Chinese classics.	9039849	Hầu như không có học sinh nào đạt điểm tối đa môn Văn học Cổ điển Trung Quốc.
+1876	king	noun	vua, quốc vương	/ˈkɪŋ/		1337	When I grow up, I want to be a king.	9554344	khi tôi lớn, tôi muốn trở thành một ông vua
+1880	borrow	verb	vay, mượn; theo, mượn	/ˈbɒɹəʊ/		283320	My pride prevented me from borrowing money from him.	733173	Vì sĩ diện tôi không thể vay tiền của anh ta.
+1887	presidential	adjective	chủ tịch; (từ Mỹ, nghĩa Mỹ) (thuộc) tổng thống			301334	He chose not to run for the presidential election.		
+1888	perfectly	adverb	hoàn toàn, hoàn hảo			13580101	This car is perfectly suited to my needs.	13581103	Chiếc ô tô này hoàn toàn phù hợp với nhu cầu của tôi.
+1890	proud	adjective	kiêu ngạo, kiêu căng, kiêu hãnh, tự đắc; tự trọng			2641345	Tom and I are both very proud of you.	5158848	Cả Tom và tôi đều rất tự hào về bạn.
+1899	personally	adverb	đích thân, với tư cách cá nhân (không đại diện bởi người khác)			3052512	Personally, I think that corporal punishment is a necessary evil.	8994237	Cá nhân tôi cho rằng hình phạt thân thể là một nghĩa vụ bắt buộc không thể tránh khỏi.
+1900	breast	noun	ngực; vú; lòng, tâm trạng, tình cảm	/bɹɛst/		3068268	Did he touch your breasts?	9024460	Có phải là anh ta đã sờ vú bạn không?
+1901	cope	noun	áo lễ; bầu, vòm; áo khoác, màn; nắp khuôn đúc			755265	She can't cope with stress.	5148099	Cô ấy không thể đương đầu với căng thẳng.
+1908	exception	noun	sự trừ ra, sự loại ra; cái trừ ra, cái loại ra; ngoại lệ; sự phản đối			242024	It's been hot this month, but today's an exception.		
+1910	chip	noun	vỏ bào, vỏ tiện, mạt giũa; chỗ sức, chỗ mẻ; mảnh vỡ			11303207	Did you put a chip in the dog?	11303211	Bạn đã đặt chip lên con chó à?
+1912	encounter	noun	sự gặp gỡ, sự bắt gặp; sự gặp phải; cuộc gặp gỡ			13675632	Each new challenge I encounter contributes to the person I am every day.	13675699	Mỗi thử thách tôi phải đối mặt góp phần làm nên con người tôi của mọi khi.
+1913	brown	adjective	nâu; rám nắng (da)	/bɹaʊn/		5852157	I have brown eyes.	13666128	Tôi có mắt nâu.
+1914	breathe	verb	hít, thở; thốt ra, nói lộ ra; thở ra			259569	I breathed the smell of the flowers in the garden.	1543719	Tôi nghe mùi hoa thơm trong vườn.
+1915	excuse	noun	lời xin lỗi; lý do để xin lỗi; lời bào chữa; lý do để bào chữa; cái cớ			1774726	Excuse me, what is the name of this place?	3468139	Xin lỗi, chỗ này tên là gì?
+1920	southern	noun	người ở miền Nam; dân các bang miền Nam (nước Mỹ)			10085396	Italy is in southern Europe.	10269473	Nước Ý nằm ở phía nam châu âu.
+1922	beauty	noun	vẻ đẹp, sắc đẹp, nhan sắc; cái đẹp, cái hay; người đẹp, vật đẹp			2151	Beauty lies in the eyes of the one who sees.	5924	Vẻ đẹp chỉ tồn tại trong mắt của những người hiểu được nó.
+1925	calculate	verb	tính, tính toán; tính trước, suy tính, dự tính	/ˈkælkjʊleɪt/		262137	I must calculate how much money I'll spend next week.	9007615	Tôi phải tính xem tuần sau tôi sẽ dùng bao nhiêu tiền.
+1926	mouse	noun	chuột; mắt sưng húp, mắt thâm tím; chuột, con chuột			14081076	Tom is a cat, and Jerry is a mouse.	14083181	Tom là mèo, và Jerry là chuột.
+1928	upper	adjective	trên, cao, thượng; muộn; mặc ngoài, khoác ngoài (áo)			61747	The people living here belong to the upper class.		
+1932	sufficient	adjective	đủ; có khả năng; có thẩm quyền			10284752	I haven't yet collected sufficient materials to write a book.	13599603	Tôi chưa thu thập đủ tư liệu để viết sách.
+1934	luck	noun	vận, sự may rủi; vận may, vận đỏ			895859	I don't believe that black cats cause bad luck.	1543771	Tôi không tin con mèo đen đó mang đến điều xui xẻo.
+1936	split	adjective	nứt, nẻ, chia ra, tách ra	/splɪt/		63171	I heard that Carol and Will have split up.	9752151	Tôi nghe nói là Carol và Will chia tay rồi.
+1938	illness	noun	sự đau yếu, sự ốm; bệnh			320601	Mother's illness kept her at home yesterday.	13840965	Mẹ cô ấy bị bệnh nên cô ấy phải ở nhà hôm qua.
+1939	journalist	noun	nhà báo			11413939	Journalists need to be careful not to misrepresent information.	11413955	Các nhà báo cần phải cẩn thận để không xuyên tạc thông tin.
+1940	sudden	adjective	thình lình, đột ngột			278931	There was a sudden change in the weather.	2529855	Thời tiết thay đổi đột xuất.
+1944	aside	adverb	về một bên, sang một bên; riêng ra			291816	He moved the table aside.	6285762	Anh ấy di chuyển cái bàn sang một bên.
+1946	secondly	adverb	hai là			6113914	Secondly, we must take steps to correct these errors.		
+1948	gene	noun	gen			1172816	As expected, expression of the gene was significantly reduced.		
+1953	criteria	noun	tiêu chuẩn, chỉ tiêu			1027631	Did Tom meet the criteria for passing this class?		
+1958	bet	noun	sự đánh cược; tiền đánh cược	/ˈbɛt/		3042337	I bet you're wondering why Tom left so early.	11365367	Tôi cá là bạn đang thắc mắc tại sao Tom lại rời đi sớm như vậy.
+1961	plain	noun	đồng bằng	/pleɪn/		17781	It's quite plain that you haven't been paying attention.		
+1967	silence	noun	sự lặng thinh, sự nín lặng; tính trầm lặng; sự im hơi lặng tiếng			13861277	He put a finger to her lips to silence her.	13861505	Anh ấy đặt ngón tay lên môi cô ấy để ngăn cô nói.
+1968	rapidly	adverb	nhanh, nhanh chóng, mau lẹ; đứng, rất dốc (về dốc)			275554	The river swelled rapidly because of the heavy rain.	13840980	Dòng sông dâng nhanh vì mưa lớn.
+1973	premise	noun	tiền đề; những cái kể trên; (pháp lý) tài sản kể trên			3592761	I don't agree with the premise of your argument.		
+1976	differ	verb	+ from) khác, không giống; không đồng ý, không tán thành, bất đồng			44848	In that respect, my opinion differs from yours.	12132298	Về vấn đề này, ý kiến của tôi khác các bạn.
+1977	grateful	adjective	biết ơn; dễ chịu, khoan khoái			1955011	I can't tell you how grateful I am.	5767731	Tôi biết ơn không sao kể hết.
+1979	bike	noun	(viết tắt) của bicycle tức là xe đạp	/baɪk/		10308889	I fell off my bike, so my shoulder hurts.	11325138	Tôi đã bị ngã xe đạp, nên vai của tôi bị đau.
+1988	origin	noun	gốc, nguồn gốc, căn nguyên, khởi nguyên; dòng dõi			27035	What is the origin of the universe?	10981190	Nguồn gốc của vũ trụ là gì?
+1990	gentleman	noun	người hào hoa phong nhã; người quý phái, người thượng lưu			5099670	Tom has always been a gentleman.	10273128	Tom luôn luôn là một quý ông.
+1994	toy	noun	đồ chơi (của trẻ con); đồ chơi, đồ vô giá trị; trò chơi, trò đùa			13505673	His younger brother has a lot of toys.	13508482	Em trai anh ấy có rất nhiều đồ chơi.
+2000	thick	adjective	dày; to, mập; đặc, sền sệt			44350	The flight was cancelled because of the thick fog.	9712820	Chuyến bay đó đã bị hủy vì sương mù dày đặc.
+2009	wing	noun	cánh (chim, sâu bọ; quả, hạt); sự bay, sự cất cánh; sự bay bổng	/wɪŋ/		13591470	That bird can fly very fast thanks to its huge wings.	13594893	Con chim đấy có thể bay rất nhanh nhờ có đôi cánh lớn.
+2012	deeply	adverb	sâu; sâu xa, sâu sắc; hết sức, vô cùng			299679	He breathed deeply before entering his boss's office.	1547276	Anh ta hít một hơi thật sâu trước khi bước vào phòng của sếp.
+2019	variation	noun	sự biến đổi, sự thay đổi; sự khác nhau, sự sai nhau			329318	Obviously there are many variations between these two extremes.		
+2026	tooth	noun	răng; răng (của các đồ vật)	/ˈtuːθ/		5927054	My tooth is chipped.	9031505	Răng tôi bị sứt.
+2029	dispute	noun	cuộc bàn cãi, cuộc tranh luận; cuộc tranh chấp (giữa hai người... )			20820	The countries concerned settled the dispute by peaceful means.		
+2031	emphasis	noun	sự nhấn mạnh; (ngôn ngữ học) sự nhấn giọng; tầm quan trọng			13859901	We place an emphasis on verbal practice from the very first classes.	13860707	Chúng tôi nhấn mạnh tầm quan trọng của việc thực hành nói từ những khối học đầu tiên.
+2032	edition	noun	loại sách in ra loại sách xuất bản; số bản in ra (báo, sách... )			13855446	This series is made up of thirty-one volumes and a number of special editions.	13855667	Bộ này gồm ba mươi mốt tập và một vài bản đặc biệt.
+2038	wire	noun	dây (kim loại); bức điện báo			310957	She wired she was coming soon.	1516040	cô ấy nhắn tin rằng cô ấy sẽ tới sớm
+2040	gay	adjective	vui vẻ, vui tươi; hớn hở; tươi, rực rỡ, sặc sỡ (màu sắc, quần áo... )	/ɡeɪ/		2107	So what if I am gay? Is it a crime?	5907	Bị gay thì sao? Cái đó cũng là tội à?
+2042	slight	adjective	mỏng mảnh, thon, gầy, mảnh khảnh, yếu ớt			29128	The slightest mistake may lead to a fatal disaster.	9068775	Sai lầm nhỏ nhất có thể dẫn đến một thảm họa chí mạng.
+2043	unknown	adjective	không biết, chưa từng ai biết, lạ; chưa có tiếng; vô danh			1549284	This is unknown country to me.	1549282	Đó là một vùng mà tôi chưa đi qua.
+2045	zone	noun	đới; khu vực, miền; vùng; , (thơ ca) dây nịt, dây dưng			13858408	How many time zones are there in the USA?	13859163	Có bao nhiêu múi giờ ở Mĩ?
+2046	restrict	verb	hạn chế, giới hạn, thu hẹp	/ɹɪˈstɹɪkt/		239026	Health advocates have pushed for laws restricting work-place smoking.		
+2049	equivalent	adjective	tương đương			48093	Do you know the French equivalent of the word?		
+2050	solid	adjective	rắn, đặc; vững chắc, rắn chắc, chắc nịch			3696764	Ice is water in solid form.	5148697	Đá là nước ở dạng cứng.
+2054	governor	noun	kẻ thống trị; thống sử, thủ hiến, thống đốc			277026	The governor is capable of handling his current difficulties.		
+2055	uniform	adjective	đồng dạng, cùng một kiểu, giống nhau	/ˈjunɪˌfɔɹm/		240898	The school rules require students to wear school uniforms.	11278041	Nội quy nhà trường bắt buộc các học sinh mặc đồng phục trường.
+2056	port	noun	cảng; nơi ẩn náu; nơi tỵ nạn			22988	We began to sail in the direction of the port.	3481589	Chúng tôi bắt đầu lái thuyền về hướng cảng.
+2057	pitch	noun	hắc ín			266076	He who touches pitch shall be defiled therewith.	8989690	Gần mực thì đen, gần đèn thì sáng.
+2060	gate	noun	cổng; số người mua vé vào xem (một trận đấu thể thao... )			43605	The gate is closed all the year round.	5145559	Cái cổng bị đóng cả năm trời nay.
+2068	crack	adjective	cừ, xuất sắc	/kɹæk/		23391	The ice will crack beneath our weight.	10712852	Băng sẽ nứt dưới sức nặng của chúng ta.
+2072	virtually	adverb	thực sự, thực tế; hầu như, gần như			5085016	Compared to our house, his is virtually a palace.		
+2076	cable	noun	dây cáp; cáp xuyên đại dương; cablegram			1093756	Tom has a drawer full of USB cables.	1543752	Tom có một ngăn tủ đầy cáp USB.
+2078	nervous	adjective	thần kinh; có dũng khí, có khí lực, mạnh mẽ			1027030	Tom becomes nervous whenever he has to speak in public.	1547587	Tom bối rối mỗi khi nó nói chuyện trước công chúng.
+2080	isolate	verb	cô lập; cách ly; cách			8555388	Tom needs to stop isolating himself from everyone else.		
+2084	wet	adjective	ẩm ướt, thấm nước, đẫm nước, đầm đìa; có mưa; chưa khô, còn ướt	/ˈwɛt/		7806094	Wet dogs smell worse than dry ones.	9007246	Những con chó ướt có mùi hôi hơn những con chó khô.
+2085	secondary	adjective	thứ hai, thứ nhì, thứ, phụ, không quan trọng; chuyển hoá; trung học			13881298	This is a chemistry laboratory in an ordinary secondary school.	13881389	Đây là một phòng thí nghiệm hoá học trong một ngôi trường cấp hai bình thường.
+2086	welfare	noun	hạnh phúc; phúc lợi; sự bảo vệ, sự chăm sóc			33919	Penicillin has contributed much to the welfare of mankind.		
+2089	string	noun	dây, băng, dải; thớ (thịt... ); xơ (đậu... ); dây đàn			14025651	Convert the string to uppercase.	14026294	Hãy chuyển xâu này thành viết hoa.
+2094	hence	adverb	sau đây, kể từ đây; do đó, vì thế, vì lý do đó			241599	What will become of the world thirty years hence?		
+2097	pupil	noun	học trò, học sinh; trẻ em được giám hộ; con ngươi, đồng tử (của mắt)			44655	The shy pupil murmured his answer.	337928	Em học sinh nhút nhát lẩm bẩm ra câu trả lời.
+2098	false	adjective	sai, nhầm; không thật, giả; dối trá, lừa dối, phản trắc; giả dối	/fɔːls/		13152628	She's the one who spread the false rumors.	13232138	Cô ta là người lan truyền tin đồn sai sự thật.
+2101	formula	noun	thể thức, cách thức; công thức			303071	He had complete mastery over the necessary mathematics formula.		
+2102	alter	verb	thay đổi, biến đổi, đổi			4728072	He's proposing a suggestion for altering the research method.	4717473	Nó đề xuất ý kiến cải cách phương pháp nghiên cứu.
+2103	perceive	verb	hiểu, nhận thức, lĩnh hội	/pəˈsiːv/		291108	He could not perceive any difference between the twins.		
+2107	anymore	adverb	nữa	/ˌɛniˈmɔː/		4764579	You're not a child anymore so cut it out!	6233012	Bỏ nó đi, bạn đâu còn là trẻ con nữa.
+2108	hero	noun	người anh hùng; nhân vật nam chính (trong một tác phẩm văn học)			14026124	The hero offered his life for his nation.	14026247	Vị anh hùng đã đánh đổi cuộc đời mình cho tổ quốc.
+2109	supporter	noun	vật chống đỡ; người ủng hộ; hình con vật đứng (ở mỗi bên huy hiệu)			16918	Your father's supporters are not limited to his friends.		
+2112	meter	noun	cái đo; cái đòng hồ đo; người đo ((thường) trong từ ghép); mét			13612916	In a meter, there are a hundred centimeters.	13615228	Một mét bằng một trăm xăng-ti-mét.
+2114	nose	noun	mũi (người); mõm (súc vật); khứu giác; sự đánh hơi; mùi, hương vị	/ˈnoʊz/		8636411	Do not touch your eyes, nose or mouth.	10268464	Không chạm vào mắt , mũi, miệng của bạn.
+2115	beside	preposition	bên, bên cạnh; so với; xa, ngoài, ở ngoài			53156	Who is the pretty girl sitting beside Jack?	3228478	Cô gái xinh đẹp ngồi cạnh Jack là ai?
+2116	sail	noun	buồm; tàu, thuyền; bản hứng gió (ở cánh cối xay gió)	/seɪl/		22988	We began to sail in the direction of the port.	3481589	Chúng tôi bắt đầu lái thuyền về hướng cảng.
+2118	pace	noun	bước chân, bước; bước đi; nhịp đi; tốc độ đi, tốc độ chạy			20273	Why don't we drive out to the country for a change of pace?	9016862	Sao chúng ta không lái xe đến vùng nông thôn để thay đổi không khí một chút nhỉ?
+2119	heavily	adverb	nặng, nặng nề ((nghĩa đen) & (nghĩa bóng))			11450772	It was raining heavily so we had to stay at home.	11450776	Trời lúc đó đang mưa to nên chúng tôi đã phải ở nhà.
+2120	devote	verb	hiến dâng, dành hết cho			312877	She devoted her life to the study of science.	13841112	Cô ấy đã cống hiến cả cuộc đời mình cho nghiên cứu khoa học.
+2122	justify	verb	bào chữa, biện hộ, chứng minh là đúng; sắp chữ cho đúng hàng đúng chỗ			26656	The end justifies the means.	8994353	Mục đích biện minh cho phương tiện.
+2124	fascinate	verb	thôi miên, làm mê; mê hoặc, quyến rũ			799980	It fascinates many that Prince William would marry a commoner.		
+2127	whenever	adverb	bất cứ lúc nào; lúc nào; mỗi lần, mỗi khi, hễ khi nào			1372	Whenever I find something I like, it's too expensive.	5704	Hễ tôi kiếm được cái gì tôi thích thì nó lại đắt quá.
+2130	underlie	verb	nằm dưới, ở dưới; làm cơ sở cho, làm nền tảng cho (một học thuyết... )			5887843	Hatred underlies most relationships between men and women in America.		
+2131	mom	noun	mẹ; từ xưng hô cho vợ của một người	/mɒm/		14026897	Go and help your mom. She's in the garden.	14029203	Hãy đi giúp mẹ của bạn. Bà ấy ở trong vườn.
+2132	distinction	noun	sự phân biệt; điều phân biệt, điều khác nhau			249707	I can make a distinction between good and bad.		
+2138	sir	noun	thưa ông, thưa ngài, thưa tiên sinh; (quân sự) thưa thủ trưởng			8069307	Could you please hurry up, sir?	11265059	Ông có thể vui lòng nhanh lên được không, thưa ông?
+2141	pub	noun	quán rượu, tiệm rượu; quán trọ, quán ăn			874940	One won’t hear much music in that pub.		
+2142	perception	noun	sự nhận thức; tri giác; sự thu (thuế... )			264457	The simple perception of natural forms is a delight.		
+2143	naturally	adverb	vốn, tự nhiên; đương nhiên, tất nhiên, cố nhiên			312345	She can naturally speak English.	13485414	Cô ấy có thể nói tiếng Anh một cách tự nhiên.
+2149	rarely	adverb	hiếm, hiếm có, ít có; đặc biệt, bất thường			13603048	Despite his voluble nature, Tom rarely reveals anything personal.	13603175	Dù là người hay ba hoa, Tom hiếm khi để lộ những thứ về bản thân.
+2151	apparent	adjective	rõ ràng, bày tỏ ra ngoài, thấy rõ ra ngoài; bề ngoài, có vẻ			22327	It was apparent that there was no way out.		
+2152	western	adjective	phía tây; của phương tây			5410760	Western standard of living in Hungary - but when?		
+2153	expansion	noun	sự mở rộng, sự bành trướng, sự phát triển, sự phồng ra; phần mở rộng			21195	Shareholders were concerned about the company's swift expansion overseas.		
+2156	scare	noun	sự sợ hãi, sự kinh hoàng, sự hoang mang lo sợ (chiến tranh xảy ra... )			2539179	I'm sorry, I didn't mean to scare you.	11268684	Tôi xin lỗi, tôi không có ý làm bạn sợ.
+2157	badly	adverb	xấu, tồi, dở, bậy; ác; nặng trầm trọng, nguy ngập			13858673	I think that this novel is very badly translated.	13859157	Tôi nghĩ rằng tiểu thuyết này được dịch rất tệ.
+2158	everyday	adjective	hằng ngày, dùng hàng ngày; tầm thường, tầm phào			11318312	Pizza is my favorite food so I can eat it everyday.	11318317	Pizza là món ăn yêu thích của tôi vì vậy tôi có thể ăn nó mỗi ngày.
+2161	essay	noun	sự làm thử; sự làm cố gắng; bài tiểu luận			13787240	The topic of my essay is environment protection.	13787594	Đề tài của bài văn của tôi là bảo vệ môi trường.
+2170	analyst	noun	người phân tích; nhà giải tích			5373487	He is a great analyst and a great parliamentarian.		
+2173	cake	noun	bánh ngọt, bánh ga tô, bánh kem; thức ăn đóng thành bánh; miếng bánh	/keɪk/		4663306	I'm going to bake a cake for Tom's birthday.	5148700	Tôi sẽ làm một chiếc bánh cho sinh nhật của Tom.
+2175	wound	noun	vết thương, thương tích, thương tật (trên cơ thể)			1470823	Words wound more easily than they heal.	5772435	Lời nói gây tổn thương dễ dàng hơn là hàn gắn.
+2176	restriction	noun	sự hạn chế, sự giới hạn, sự thu hẹp			318365	Critics are coming down hard on tightened economic restrictions.		
+2178	designer	noun	người phác hoạ, người vẽ kiểu, người phác thảo cách trình bày (một quyển sách... ), người trang trí (sân khấu... ), người thiết kế (vườn, công viên... )			8942995	He is a graphic designer for a video game company.	8943000	Anh ấy là một người thiết kế đồ họa cho một công ty game.
+2181	album	noun	tập ảnh, quyển album; album nhạc			315753	She gave me an album as a birthday present.	11344728	Cô ấy đã tặng tôi một cuốn album làm quà sinh nhật.
+2185	loose	adjective	lỏng, không chặt, chùng, không căng, không khít, rời ra, lung lay, long ra, lòng thòng			20951	Check all the loose knots and fasten them tight.		
+2186	extension	noun	sự duỗi thẳng ra; sự đưa ra; sự kéo dài ra, sự gia hạn; sự mở rộng			240275	This is the operator. Which extension would you like?		
+2189	tank	noun	thùng, két, bể (chứa nước, dầu... ); xe tăng			273252	Tanks and planes may defeat the troops but they cannot conquer the people.	1542057	Xe tăng và máy bay có thể đánh bại quân đội nhưng chúng không thề chinh phục được người dân.
+2193	grass	noun	cỏ; bãi cỏ, đồng cỏ; bãi cỏ, thảm cỏ (ở công viên)	/ɡɹɑːs/		1547701	People are sitting about on the grass.	1547692	Người ngồi la liệt trên bãi cỏ.
+2196	frighten	verb	làm hoảng sợ, làm sợ			307491	They were so frightened that they couldn't move an inch.	6231396	Bọn họ sợ tới nỗi không làm gì được.
+2197	bid	noun	sự đặt giá, sự trả giá (trong một cuộc bán đấu giá); sự bỏ thầu	/bɪd/		3446488	I bid you farewell.	5754286	Xin được nói lời tạm biệt với bạn.
+2199	extraordinary	adjective	lạ thường, khác thường; to lớn lạ thường; đặc biệt			2489160	Extraordinary things never happen in simple and ordinary ways.		
+2200	brilliant	adjective	sáng rực đến lóa mắt, sáng chói, rực rỡ; tài giỏi, lỗi lạc			271552	The stars were brilliant in the clear night sky.		
+2201	adviser	noun	người khuyên bảo, người chỉ bảo, cố vấn			4529834	Each student has an adviser.	5758769	Mỗi sinh viên sẽ có một người hướng dẫn.
+2204	mode	noun	cách, cách thức, lối, phương thức; kiểu, mốt, thời trang; lối, thức	/moʊd/		60560	This program cannot be run in DOS mode.	1564335	Chương trình này không thể chạy ở chế độ DOS.
+2210	nowadays	adverb	ngày nay, đời nay, thời buổi này, thời buổi tân tiến này	/ˈnaʊədeɪz/		242478	Nowadays more and more people prefer country life to city life.	8843228	Ngày nay, ngày càng có nhiều người trở nên thích cuộc sống ở nông thôn hơn là cuộc sống ở thành phố.
+2211	poem	noun	bài thơ; vật đẹp như bài thơ, cái nên thơ			248108	We have to learn the whole poem by heart.	9024306	Chúng tôi phải học thuộc lòng cả bài thơ đó.
+2217	van	noun	tiền đội, quân tiên phong			1617237	Is there place for this box in the van?		
+2220	curve	noun	đường cong, đường vòng, chỗ quanh co			63813	The curve extends from point A to point B.		
+2223	web	noun	vi dệt; tấm vi; súc giấy, cuộn giấy lớn; mạng			961601	She's studying French and web design.	1542919	Cô ấy học tiếng Pháp và thiết kế web.
+2228	god	noun	thần; những người xem hạng chuồng gà (trên gác thượng)			13887405	Some ancient peoples thought of the sun as their god.	13888035	Một vài người cổ đại coi mặt trời là thần thánh.
+2230	substance	noun	chất, vật chất; thực chất, căn bản, bản chất; nội dung, đại ý	/ˈsʌbstəns/		13521802	Proteins, fats, carbohydrates, vitamins, and nucleic acids are examples of organic substances.	13522216	Protein, chất béo, cacbohidrat, vitamin và nucleic acid là các ví dụ về hợp chất tự nhiên.
+2243	impress	noun	sự đóng dấu; dấu (đóng vào, in vào... ); dấu ấn	/ɪmˈpɹɛs/		254236	I was greatly impressed by the speech.	9755154	Tôi rất ấn tượng về bài thuyết trình đó.
+2245	vice	noun	thói xấu, nết xấu, thói hư tật xấu; sự truỵ lạc, sự đồi bại			20061	Hypocrisy is the homage that vice pays to virtue.		
+2246	radical	adjective	gốc, căn bản, triệt để; quá khích; cấp tiến			271453	The government watched the activities of radical groups carefully.		
+2247	similarly	adverb	cũng như thế, cũng như vậy, tương tự			3110243	All of the men were dressed similarly to Tom.		
+2248	behave	verb	ăn ở, đối xử, cư xử			41276	To behave like that, he must be out of his mind.	490785	Anh ta hẳn phải mất tự chủ mới cư xử như vậy.
+2249	loud	adjective	to, ầm ĩ, inh ỏi (tiếng); nhiệt liệt, kịch liệt			11333142	The loud noise from the TV hurts my ears.	11333145	Tiếng ồn lớn từ tivi làm đau tai tôi.
+2256	statistic	adjective	thống kê			4840734	If you think about, everyone is already a statistic.		
+2264	pure	adjective	trong, trong sạch, nguyên chất, tinh khiết			367530	Today's pure mathematics is tomorrow's applied mathematics.	13173454	Toán học thuần tuý của hôm nay là toán học ứng dụng của ngày mai.
+2265	bloody	adjective	vấy máu, đẫm máu, dính máu; chảy máu, có đổ máu; đỏ như máu			1258974	I didn't take your bloody car, for crying out loud!	9709807	Tao không lấy cái ô tô chết tiệt của mày, trời ạ!
+2266	ally	noun	hòn bi (bằng đá thạch cao)			931532	Germany was once an ally of Italy.	9007268	Đức từng là một quốc gia đồng minh của Ý.
+2270	briefly	adverb	ngắn gọn, vắn tắt, tóm tắt			265720	As a young man he flirted briefly with communism.		
+2277	cite	verb	viện lí do, nêu ra lí do; dẫn, trích dẫn; đòi ra toà	/saɪt/		2772536	He cited, during his speech, Kant and Heidegger among others.		
+2278	newly	adverb	mới			269248	The newly elected president is something of a poet.		
+2279	parallel	adjective	song song; tương đương, tương tự, giống với, ngang hàng			13515893	The news is from a parallel universe.	13517480	Tin tức đến từ một vũ trụ song song.
+2284	dealer	noun	người buôn bán; người chia bài; người đối xử, người ăn ở, người xử sự			5869174	Fadil gave Layla a ride to the dealer's place.		
+2289	occasionally	adverb	thỉnh thoảng, thảng hoặc; từng thời kỳ			66118	Let's occasionally change where we go to eat out.		
+2290	shareholder	noun	cổ đông, người có cổ phần	/ˈʃɛəˌhəʊldə(ɹ)/		21195	Shareholders were concerned about the company's swift expansion overseas.		
+2293	resistance	noun	sự chống cự, sự kháng cự, sự đề kháng; điện trở			7820877	We're faced with the choice between resistance and slavery.		
+2294	bath	noun	sự tắm; chậu tắm, bồn tắm, nhà tắm; nhà tắm có bể bơi			687568	Where can I buy a bathing suit?	3468083	Tôi có thể mua quần áo bơi ở đâu?
+2298	philosophy	noun	triết học, triết lý; tính bình thản trong mọi hoàn cảnh; triết lý sống			2921288	What's the difference between religion and philosophy?	5145664	Điểm khác biệt giữa tôn giáo và triết học là gì?
+2300	attribute	noun	thuộc tính; vật tượng trưng; thuộc ngữ			37341	Tom attributed his failure in the exam to illness.		
+2303	grab	noun	cái chộp; sự túm lấy, sự vồ lấy, sự tóm, sự cố tóm lấy	/ɡɹæb/		1025631	Tom grabbed a hold of the rope.	8978162	Tom đã giữ chặt sợi dây.
+2305	lend	verb	cho vay, cho mượn; thêm phần, thêm vào			63034	Lend me your comb for a minute, will you?	9016801	Cho tôi mượn cái lược của bạn một lát có được không?
+2318	summary	adjective	tóm tắt, sơ lược, giản lược			28380	The following is a summary of the President's speech.		
+2322	seal	noun	hải cẩu; sealskin			267144	Please be sure to sign and seal the form.		
+2323	tube	noun	ống			8170328	Before putting the cables in, I lubricate the tube.		
+2326	specify	verb	chỉ rõ, ghi rõ, định rõ, ghi chú vào phần chi tiết kỹ thuật			4761093	He arrived five minutes after the specified time.	4762175	Anh ấy đến sau thời điểm xác định năm phút
+2328	spin	noun	sự quay tròn, sự xoay tròn; sự vừa đâm xuống vừa quay tròn	/spɪn/		7120335	The room is starting to spin.	11475726	Căn phòng đang bắt đầu quay.
+2332	drag	noun	cái bừa lớn, cái bừa nặng; xe trượt (san đất, chở đồ nặng... )			11231609	Ziri heard a dragging sound in the hallway.	11534446	Ziri nghe tiếng lê lết ngoài hành lang.
+2333	mount	noun	núi ((thường) đặt trước danh từ riêng (viết tắt) Mt)			11352203	Mount Everest is tall and big.	11352204	Núi Everest cao và lớn.
+2336	dependent	noun	người phụ thuộc, người tuỳ thuộc (vào người khác)			3619760	Tom doesn't want to be dependent on his parents.		
+2337	specialize	verb	làm thành đặc trưng; thay đổi; hạn chế (ý kiến... ); chuyên hoá			259445	I specialize in medieval history.	3481634	Tôi chuyên về lịch sử thời Trung cổ.
+2341	virus	noun	virut; mối độc hại, mầm độc; ác ý; tính độc địa			1488733	A virus infected Tom's computer.	10222645	Máy tính của Tom đã bị nhiễm virus.
+2342	precisely	adverb	đúng, chính xác			1475899	He is precisely the one you are looking for.		
+2356	cigarette	noun	điếu thuốc lá			319077	My father smokes a pack of cigarettes a day.	9739359	Bố tôi mỗi ngày đều hút một bao thuốc lá.
+2359	consultant	noun	người hỏi ý kiến; thầy thuốc chỉ đạo chuyên môn; thầy thuốc tư vấn			11697553	I work as a web consultant on the side.		
+2363	stupid	adjective	ngu dại, ngu đần, đần độn, ngớ ngẩn; ngẩn người ra, ngây ra, mụ đi			1108792	I'm not as stupid as you think I am.	1541833	Tôi không có ngốc như bạn tưởng đâu.
+2364	keen	noun	bài hát tang (kèm theo tiếng than khóc ở Ai-len)	/kiːn/		253432	I am not keen on this kind of music.		
+2366	twin	adjective	sinh đôi; cặp đôi, ghép đôi			6871342	Tom pretended to be his twin brother.	10257790	Tom giả vờ là anh trai sinh đôi của anh ấy.
+2368	eastern	adjective	đông			11584714	Matthew visited eastern and central Algeria.	11584717	Matthew đã ghé thăm miền đông và miền trung của nước Algeria.
+2373	sand	noun	cát; bãi cát, lớp cát (ở dưới đáy); (từ Mỹ, nghĩa Mỹ) bờ biển	/sænd/		296681	He scooped up sand by the handful.	1570323	Anh ấy múc một tay đầy cát.
+2375	prompt	verb	xúi giục; thúc giục; thúc đẩy; nhắc, gợi ý	/pɹɒmpt/		322842	Conflicting reports prompted the director to reconsider her position.		
+2377	react	verb	tác động trở lại, ảnh hưởng trở lại, phản ứng lại			13887897	I try to react to all comments, but this one somehow escaped my gaze.	13888019	Tôi cố gắng phản ứng với tất cả bình luận, nhưng bình luận này lại thoát khỏi tầm mắt của tôi.
+2382	mess	noun	tình trạng hỗn độn, tình trạng lộn xộn, tình trạng bừa bộn; tình trạng bẩn thỉu			1542541	You're messing with the wrong guy, babe.	1542537	Chọc lộn người rồi cưng.
+2386	league	noun	dặm, lý (đơn vị chiều dài, quãng 4 km)			836985	Nancy will never go on a date with me. She's out of my league.	837163	Nancy sẽ không bao giờ hẹn hò với tôi. Cô ấy quá cao xa đối với tôi.
+2387	dialog	noun	hội thoại, đối thoại; hộp hội thoại, hộp đối thoại			8778235	We need to increase dialog between Muslims and non-Muslims.		
+2388	cream	noun	kem (lấy từ sữa); kem (que, cốc); kem (để bôi)	/kɹiːm/		4610620	I want to eat a black sesame ice cream.	9171843	Tôi muốn ăn kem vừng đen.
+2393	margin	noun	mép, bờ, lề; số dư, số dự trữ; giới hạn			23000	We left a margin for error in our estimates.		
+2396	resist	noun	chất cản màu (phết vào vải để cho thuốc nhuộm không ăn ở những chỗ không cần nhuộm màu)			13580192	I can't resist the temptation.	13581083	Tôi không thể chống lại cám dỗ.
+2398	absolute	adjective	tuyệt đối, hoàn toàn; thuần tuý, nguyên chất; chuyên chế, độc đoán			1812	That's the absolute truth.	12557902	Đó là sự thật tuyệt đối
+2399	correspond	verb	xứng, tương ứng, phù hợp; đúng với; tương đương, đối nhau			58192	This red hat corresponds well to her dress.	8996718	Chiếc mũ đỏ này rất hợp với chiếc váy của cô ấy.
+2401	dare	noun	sự dám làm; sự thách thức			5800825	How dare you say such things about Tom!	11380415	Sao bạn dám nói những điều như vậy về Tom!
+2403	rid	verb	giải thoát (cho ai khỏi... )	/ɹɪd/		28631	It's very hard to get rid of bad habits.	9052605	Rất khó để từ bỏ những thói quen xấu.
+2404	divorce	noun	sự ly dị; sự lìa ra, sự tách ra			1095977	Tom and Mary finally decided to get divorced.	13271021	Tom và Mary cuối cùng cũng quyết định li hôn.
+2405	ruin	noun	sự đổ nát, sự suy đồi; sự tiêu tan	/ˈɹuːɪn/		10459901	Everyone is working excitedly, you must not ruin that energy.	3709232	Mọi người làm việc đang hào hứng, cậu nhất định không được phá vỡ khí thế đó.
+2407	counsel	noun	sự hỏi ý kiến, sự bàn bạc; lời khuyên, lời chỉ bảo; Ý định, dự định			2878043	Before his departure, the saint counseled old man Mickal.		
+2408	tendency	noun	xu hướng, khuynh hướng			1123414	She seems to have a tendency to exaggerate things.		
+2410	motor	noun	động cơ mô tô; Ô tô; cơ vận động; dây thần kinh vận động			13870026	Her husband died in a tragic motor vehicle accident.	13870177	Chồng cô ấy chết trong một vụ tai nạn xe cơ giới thảm khốc.
+2413	possess	verb	có, chiếm hữu; ám ảnh (ma quỷ... )			270274	Man is the only animal that possesses language.	9629967	Con người là loài động vật duy nhất sở hữu ngôn ngữ.
+2417	mad	adjective	điên, cuồng, mất trí; bực dọc, bực bội; say mê, ham mê			741469	In a mad world only the mad are sane.	3484858	Trong một thế giới điên rồ, chỉ có những kẻ điên mới là người tỉnh táo.
+2418	greatly	adverb	rất lắm; cao thượng, cao cả			254566	I was greatly disappointed at hearing the news.	4456397	Tôi đã cực kỳ thất vọng khi nghe tin.
+2425	slave	noun	người nô lệ (đen & bóng); người bỉ ổi			14082786	The slaves did the dirtiest and hardest work.	14083112	Nô lệ phải làm công việc bẩn tưởi và vất vả nhất.
+2433	successfully	adverb	có kết quả, thành công, thắng lợi, thành đạt			13899016	Congratulations, you have successfully installed your new printer!	13899200	Chúc mừng, bạn đã lắp đặt thành công chiếc máy in mới!
+2434	depress	verb	làm chán nản, làm ngã lòng; làm buồn, làm sầu não, làm phiền muộn			10530309	That depresses me even more.	11449550	Điều đó thậm chí càng làm tôi chán nản hơn.
+2437	privilege	noun	đặc quyền, đặc ân			294603	He has the privileges of membership.	9163592	Anh ấy đang sở hữu ưu đãi dành cho hội viên.
+2438	buyer	noun	người mua; người mua hàng vào (cho một cửa hàng lớn)			68542	They still haven't found a buyer for that house.		
+2439	mutual	adjective	lẫn nhau, qua lại; chung			37377	Tom and Mike became acquainted through their mutual friends.		
+2440	rail	noun	tay vịn (cầu thang, lan can... ); bao lơn, lan can, thành (cầu tàu... ); lá chắn (xe bò... )	/ɹeɪl/		3060878	Tom tried to steady himself by grabbing the railing.		
+2447	fulfill	verb	thực hiện, hoàn thành, làm trọn (nhiệm vụ...); thi hành			287164	The desire he has had for years has been fulfilled.	1577537	Khát vọng nhiều năm của anh ấy đã được đáp ứng.
+2448	dust	noun	bụi; rác; phấn hoa	/dʌst/		2645908	Tom dusted himself off.	5758788	Tom rũ sạch bụi trên người.
+2450	roughly	adverb	ráp, xù xì, gồ ghề, không bằng phẳng, bờm xờm, lởm chởm			71855	Asia is roughly four times the size of Europe.		
+2453	march	noun	tháng ba; sự tiến triển, sự trôi đi			2140607	March is the third month of the year.	11295307	Tháng Ba là tháng thứ ba trong năm.
+2456	accomplish	verb	hoàn thành, làm xong, làm trọn; thực hiện, đạt tới (mục đích... )			1318740	No matter what the cost, I will accomplish that.	5760620	Bằng mọi giá tôi sẽ hoàn thành nó.
+2460	glance	noun	quặng bóng			11402414	She glanced at herself in the mirror.	11402415	Cô ấy đã liếc nhìn mình trong gương.
+2463	brush	noun	bàn chải; sự chải; bút lông (vẽ)			258765	I always brush my teeth before I go to bed.	535616	Tôi đánh răng trước khi đi ngủ.
+2464	embarrass	verb	làm lúng túng, làm ngượng nghịu; làm rắc rối, làm rối rắm			6230830	I doubt very seriously that that will embarrass Tom.		
+2466	genetic	adjective	căn nguyên, (thuộc) nguồn gốc; di truyền học; phát sinh			681069	Through genetic engineering, corn can produce its own pesticides.		
+2467	aggressive	adjective	xâm lược, xâm lăng; công kích			292098	He is so aggressive that others avoid him.	1542200	Hắn hung hăn đến nổi người ta né tránh hắn.
+2468	chest	noun	rương, hòm, tủ, két; tủ com mốt ((cũng) chest of drawers); ngực			13483446	Do you still have chest pain?	13485370	Bạn có còn bị đau ngực nữa không?
+2473	praise	noun	sự khen ngợi, sự ca ngợi, sự tán tụng, sự tán dương, sự ca tụng, lời khen ngợi, lời ca ngợi, lời ca tụng, lời tán tụng, lời tán dương			11318139	The coach praised the team for a good game.	11318140	Huấn luyện viên đã khen ngợi đội vì một trận đấu tốt.
+2474	silent	adjective	không nói, ít nói, làm thinh; câm, không nói			1549288	Her eyes held a look of silent appeal.	1549286	Đôi mắt cô ấy chất chứa một lời kêu cứu thầm lặng.
+2477	celebration	noun	sự kỷ niệm; lễ kỷ niệm; sự tán dương, sự ca tụng			873909	You are cordially invited to our fiftieth anniversary celebration.		
+2481	weigh	noun	đang đi, dọc đường			11363966	That anchor alone must weigh a ton!	11363978	Riêng cái mỏ neo đó hẳn phải nặng cả tấn!
+2482	versus					10893427	When would you use a graph database versus a relational database?	13334143	Khi nào thì bạn nên dùng một cơ sở dữ liệu đồ thị thay cho cơ sở dữ liệu quan hệ?
+2485	flash	noun	ánh sáng loé lên; tia; giây lát; sự phô trương	/ˈflæʃ/		14026095	The lights are flashing.	14026256	Ánh đèn đang nhấp nháy.
+2488	literally	adverb	theo nghĩa đen, theo từng chữ; thật vậy, đúng là			41568	Don't take it literally. He is inclined to exaggerate.		
+2489	equation	noun	sự làm cân bằng; lượng bù sai; phương trình			11648522	Find the solution to the following equation.	13472210	Tìm nghiệm của phương trình sau.
+2493	assign	noun	người được quyền thừa hưởng (tài sản, quyền lợi)			13715040	I won't assign you any difficult tasks.	13715056	Tôi sẽ không giao cho bạn công việc nào khó khăn đâu.
+2496	injure	verb	làm tổn thương, làm hại, làm bị thương; xúc phạm			11363896	All passengers were injured in the car accident.	11363897	Toàn bộ hành khách đều bị thương trong vụ tai nạn xe hơi.
+2500	twist	noun	sự xoắn, sự vặn, sự bện; vòng xoắn; sợi xe, thừng bện			5223286	He twisted his ankle.	13693169	Anh ấy vặn mắt cá chân của mình.
+2504	throat	noun	họng, cuống họng; lỗ hẹp; cổ (chai); cửa (lò cao)			13453567	If your throat hurts, you shouldn't drink iced water.	13340443	Nếu bị đau họng thì không được uống nước đá.
+2507	forever	adverb	mãi mãi, vĩnh viễn			1347	It would take forever for me to explain everything.	12534000	tôi sẽ mất mãi mãi để giải thích mọi thứ
+2511	pregnant	adjective	có thai, có mang thai, có chửa			1679998	This is the first time I've ever been pregnant.	3304646	Đây là lần đầu tiên tôi có bầu.
+2513	gear	noun	cơ cấu, thiết bị, dụng cụ; đồ gá lắp, phụ tùng; thiết bị tàu thuỷ			47855	The country was gearing up for war.	13840975	Đất nước khi đó đang chuẩn bị sẵn sàng cho chiến tranh.
+2515	poet	noun	nhà thơ, thi sĩ	/ˈpəʊɪt/		13901199	In my free time, I'm a poet.	13901241	Khi tôi rảnh rỗi, tôi là nhà thơ.
+2518	pile	noun	cọc, cừ; cột nhà sàn			13587244	He donated a large pile of items to the museum.	13587317	Anh ấy đã tặng một đống hiện vật cho bảo tàng.
+2524	dramatically	adverb	đột ngột			10132340	If Algeria's population grows, its economy will expand dramatically.		
+2525	stake	noun	cộc, cọc; cọc trói; để thiếu sống; sự bị thiêu sống			2210653	The stake that sticks out gets hammered down.	8989626	Ngu si hưởng thái bình.
+2532	fancy	noun	sự tưởng tượng; sự võ đoán; tính đồng bóng			38918	Somehow I have taken a fancy to that girl.		
+2534	chat	verb	bàn chuyện, tán gẫu, trò chuyện	/t͡ʃæt/		2114	I spent the whole afternoon chatting with friends.	5908	Tôi tốn hết buổi chiều tán chuyện với đám bạn.
+2535	clothing	noun	quần áo, y phục	/ˈkləʊðɪŋ/		11314564	Many women today prefer wearing modern clothing to traditional clothing.	11314571	Nhiều phụ nữ ngày nay thích mặc quần áo hiện đại hơn trang phục truyền thống.
+2537	sake	noun	mục đích, lợi ích	/ˈseɪk/		2790240	For Pete's sake turn that music down!	12132415	Làm ơn vặn nhỏ nhạc xuống.
+2538	shelf	noun	giá sách; ngăn sách; cái xích đông; đá ngầm; bãi cạn			11328429	The boy was too short to reach the shelf.	11328430	Cậu bé quá thấp để với tới cái kệ.
+2540	tail	noun	đuôi (thú vật, chim, cá... ); đuôi, đoạn cuối, đoạn chót	/teɪl/		2117	A rabbit has long ears and a short tail.	5911	Thỏ có tai dài và đuôi ngắn.
+2541	possession	noun	quyền sở hữu; sự chiếm hữu; vật sở hữu; tài sản, của cải; thuộc địa			20401	It's not easy to part with one's favorite possessions.		
+2542	abortion	noun	sự sẩy thai, sự phá thai; sự nạo thai			871297	I tell you that I am personally against abortion.		
+2544	wooden	adjective	bằng gỗ; cứng đờ; đờ đẫn; vụng, lúng túng			1127899	His wooden instruments were primitive even for his time.		
+2546	tale	noun	truyện, truyện ngắn; chuyện bịa đặt, chuyện nói xấu; số lượng			13563999	I like Czech fairy tales.	13565075	Tôi thích truyện cổ tích Séc.
+2547	democratic	adjective	dân chủ			239029	Two rival parties are essential to good democratic government.		
+2553	whilst	conjunction	while			10533911	I am a Lojbanist-Esperantist, whilst I am an Animist-Buddhist.		
+2556	bin	noun	thùng; túi vải bạt (để hái hoa bia); thùng đựng rượu, rượu thùng			11374634	He opened the letter and tossed the envelope into the paper bin.	11374635	Anh ấy đã mở bức thư và ném bì thư vào thùng rác đựng giấy.
+2558	potentially					3521931	Tom could see that a potentially dangerous situation could arise.		
+2560	pretend	verb	làm ra vẻ, giả vờ, giả đò, giả bộ, giả cách; lấy cớ			392151	I pretended not to understand what he was saying.	9415760	Tôi đã giả vờ không hiểu anh ấy đang nói gì.
+2562	allege	verb	cho là, khẳng định			10133515	The boss is alleged to have hit a worker.		
+2565	inquiry	noun	sự điều tra, sự thẩm tra; sự thẩm vấn, sự hỏi; câu hỏi			56708	This subject is outside the scope of our inquiry.		
+2570	shell	noun	vỏ: cấu trúc rỗng và cứng nói chung			7799976	She is peeling crab shells.	934837	Cô ấy đang bóc yếm cua.
+2571	damn	noun	lời nguyền rủa, lời chửi rủa; chút, tí, ít	/dæm/					
+2572	distinct	adjective	riêng, riêng biệt; khác biệt; dễ nhận, dễ thấy, rõ ràng			17172	Your way of thinking is quite distinct from mine.		
+2573	humor	noun	sự hài hước, sự hóm hỉnh; tính khí, tâm trạng			16344	You have a good sense of humor.	3331491	Bạn có tính hài hước tốt.
+2575	indication	noun	sự chỉ; số chỉ; sự biểu thị, sự biểu lộ; dấu hiệu			9397472	Is there any indication whether Tom wants to go?		
+2577	wise	adjective	khôn, khôn ngoan; có kinh nghiệm, từng tri, hiểu biết, lịch duyệt			66218	No man is wise at all times.	3468179	Không có người lúc nào cũng khôn ngoan.
+2582	mere	noun	ao; hồ			23592	The mere sight of a snake makes her sick.		
+2585	cheese	noun	phó mát, bánh phó mát; vật đóng bánh (như phó mát)	/t͡ʃiːz/		11399214	I like to eat sandwiches with ham and cheese.	11399215	Tôi thích ăn sandwich với giăm bông và phô mai.
+2587	pipe	noun	ống dẫn (nước, dầu...); ống quần			873913	Pipe fitters design and assemble pipe systems.	9006358	Thợ sửa ống nước thực hiện công việc thiết kế và lắp ráp hệ thống đường ống.
+2590	flag	noun	cây irit			24109	The fronts of the houses were hung with flags.	1510566	mặt tiền các ngôi nhà đều đã được treo cờ.
+2592	magic	noun	ma thuật, yêu thuật; ma lực; phép kỳ diệu, phép thần thông	/ˈmad͡ʒɪk/		13855478	The ancient grimoire contained forbidden black magic spells.	13855663	Cuốn sách phù thuỷ cũ chứa đựng cấm thuật đen.
+2595	whisper	noun	tiếng nói thầm, tiếng xì xào (của lá... ); tiếng vi vu xào xạc (của gió... )			13825264	The shy pupil whispered his answer.	13825357	Cậu học trò rụt rè khẽ nói thầm câu trả lời của cậu.
+2600	presumably	adverb	có thể đoán chừng; có thể được; có lẽ			4400839	Presumably, Mary watered the flowers while we were away.		
+2601	bless	verb	giáng phúc, ban phúc; làm cho may mắn, làm cho hạnh phúc; tôn sùng			239016	People do not know the blessing of good health until they lose it.	9738028	Chỉ sau khi một người mất đi sức khỏe, họ mới biết nó đáng giá đến mức nào.
+2602	airline	noun	công ty hàng không			2979580	This morning, my friend and I went to buy airline tickets.	2979581	Sáng nay, tôi cùng bạn tôi đi mua vé máy bay.
+2607	civilian	noun	người thường, thường dân			1813120	Generally, special forces don't have much contact with civilians.		
+2608	composition	noun	sự hợp thành, sự cấu thành; cấu tạo, thành phần			1299420	When I was a student, I was the worst at composition.	11584743	Hồi còn đi học, tớ viết văn kém lắm.
+2612	bunch	noun	búi, chùm, bó, cụm, buồng; đàn, bầy (thú); bọn, lũ	/bʌntʃ/		953069	A bunch of people were standing outside waiting.	1513743	Cả đống người đang đứng bên ngoài chờ.
+2613	racial	adjective	dòng giống, (thuộc) chủng tộc			22877	We shall continue our efforts to eradicate racial discrimination.		
+2614	greet	verb	chào, chào hỏi, đón chào; chào mừng, hoan hô			312836	She greeted Mr Kato with a smile.	9095391	Cô ấy đã mỉm cười chào thầy Kato.
+2615	hopefully	adverb	đầy hy vọng, phấn khởi			1272142	Hopefully they don't delay my flight like the others.		
+2616	sanction	noun	sự phê chuẩn, sự thừa nhận; sự đồng ý; luật pháp, sắc lệnh			273956	It is improper to impose sanctions upon the union.		
+2617	trick	noun	mưu mẹo, thủ đoạn đánh lừa; trò gian trá, trò bịp bợm			323753	I thought my eyes were playing tricks on me.	6535211	Tôi nghĩ đôi mắt đã đánh lừa tôi.
+2618	paragraph	noun	đoạn văn; dấu mở đầu một đoạn văn; dấu xuống dòng			51413	Memorize this paragraph until you can say it fluently.		
+2619	maker	noun	người làm, người sáng tạo, người tạo ra; ông tạo, con tạo			427023	It's not an easy thing to meet your maker.		
+2624	narrative	noun	chuyện kể, bài tường thuật; dẫn chuyện			258021	It was his narrative that bored me to death.		
+2625	tissue	noun	vải mỏng; mớ, tràng, dây (chuyện nói láo, chuyện vô lý... )			2027	I think I'm gonna sneeze. Give me a tissue.		
+2626	barely	adverb	công khai, rõ ràng; rỗng không, trơ trụi; nghèo nàn; vừa mới, vừa đủ			403606	I can barely stand his behavior.	1511618	tôi có thể chịu đựng được sự đối xử của nó.
+2629	pro	noun	của professional - đấu thủ nhà nghề; ưu điểm, lợi điểm, thuận lợi			13886551	This method has pros and cons.	13888090	Phương pháp này có ưu và nhược điểm.
+2630	stair	noun	bậc thang; cầu thang			2457330	I lost my balance and fell down the stairs.	3486797	Tôi bị mất thăng bằng và ngã xuống thang.
+2632	shine	noun	ánh sáng, ánh nắng; nước bóng	/ʃaɪn/		6227371	The moon doesn't shine on its own.	6227373	Mặt trăng tự nó không phát sáng.
+2634	romantic	adjective	tiểu thuyết, như tiểu thuyết; mơ mộng, xa thực tế, lãng mạng			13479905	For me, safety comes first in all romantic situations.	13480441	Đối với tôi, an toàn là ưu tiên hàng đầu trong các tình huống lãng mạn.
+2636	interior	adjective	Ở trong, ở phía trong; nằm xa trong đất liền, ở nội địa			65736	You've done a wonderful job on the interior decoration.		
+2637	stomach	noun	dạ dày; bụng; sự đói, sự thèm ăn			1554707	Don't get an upset stomach by eating too much.	1554923	Đừng để bị đau bụng vì ăn quá nhiều.
+2638	nowhere	adverb	không nơi nào, không ở đâu			292011	He appeared from nowhere.	9029254	Anh ấy bỗng dưng xuất hiện.
+2642	immigrant	adjective	nhập cư (dân... )			47917	That country has a lot of immigrants from Europe.		
+2643	excess	noun	sự vượt quá giới hạn, sự quá mức; sự vượt, sự hơn; sự thừa mứa			2264871	Tom has tempered the excesses of his financial risk-taking.		
+2644	complexity	noun	sự phức tạp, sự rắc rối; điều phức tạp			812923	The road to simplicity is paved with hellish complexities.		
+2646	surprisingly	adverb	làm ngạc nhiên, làm kinh ngạc; đáng sửng sốt			18916	Surprisingly enough, he turned out to be a thief.		
+2647	extract	noun	đoạn trích; phần chiết; cao			266241	Extract an essence from the bark of a tree.		
+2650	differently	adverb	khác, khác nhau, khác biệt			13886933	She behaves differently since she became famous.	13888068	Cô ấy hành xử khác đi từ khi cô trở nên nổi tiếng.
+2653	golden	adjective	bằng vàng; là gà; có vàng, nhiều vàng			502380	The world follows one golden rule: whoever has the gold makes the rules.	14024931	Thế giới tuân theo một nguyên tắc vàng: người có vàng là người đặt luật.
+2654	stamp	noun	tem; con dấu; dấu; nhãn hiệu, dấu bảo đảm			1825166	What does a stamp for a postcard to Germany cost?	8993835	Một cái tem để gửi bưu thiếp đến Đức có giá bao nhiêu tiền?
+2658	biological	adjective	sinh vật học			272000	How long adolescence continues is determined by biological factors.		
+2661	weekly	adjective	kéo dài một tuần; hằng tuần			8829524	I don't usually say anything at our weekly meetings.		
+2662	wherever	adverb	Ở nơi nào; đến nơi nào; bất cứ nơi nào			10502131	If you speak a lot of languages, you can develop yourself wherever you go.	10502132	Nếu nói được nhiều ngôn ngữ, bạn có thể phát triển bản thân ở bất cứ nơi đâu.
+2663	bite	noun	sự cắn, sự ngoạm; miếng cắn; vết cắn; miếng (thức ăn); thức ăn			39755	You must get rid of the habit of biting your nails.	14029152	Bạn phải bỏ thói quen cắn móng đi.
+2665	firstly	adverb	thứ nhất, đầu tiên là			6907369	The causes are firstly rooted in deep-seated resentment.		
+2668	fence	noun	hàng rào; thuật đánh kiếm; (nghĩa bóng) tài tranh luận; lá chắn			3170658	There's a white picket fence around Tom's house.	3468183	Có một hàng rào cọc trắng xung quanh nhà của Tom.
+2672	quietly	adverb	yên lặng, yên tĩnh, êm ả; yên ổn, thanh bình, thanh thản			2639741	Tom and Mary spoke quietly so they wouldn't wake the baby.	11475612	Tom và Mary nói chuyện nhỏ nhẹ để không làm em bé thức giấc.
+2674	veteran	noun	người kỳ cựu; cựu binh			251175	My uncle is a veteran of the Vietnam War.		
+2680	carpet	noun	tấm thảm; thảm (cỏ, hoa, rêu... )			61017	I still have to get rid of this carpet.	6275747	Tớ còn phải bỏ tấm thảm đi.
+2681	cluster	noun	đám, bó, cụm; đàn, bầy	/ˈklʌstə/		2355482	Grapes grow in thick clusters that are easy to pick.	13598293	Nho mọc thành chùm nên dễ hái.
+2683	hurry	noun	sự vội vàng, sự hấp tấp, sự hối hả, sự gấp rút			13505711	If you hurry, you can still make the train.	13508484	Nếu nhanh lên, bạn vẫn sẽ kịp chuyến tàu.
+2684	logic	noun	lôgic			287765	We could not resist the force of his logic.		
+2686	raw	adjective	sống (chưa nấu chín); thô, chưa tinh chế, còn nguyên chất, sống			16606	You shouldn't have eaten the fish raw.	1547264	Đáng lẽ bạn không nên ăn cá sống.
+2687	grammar	noun	văn phạm, ngữ pháp	/ˈɡɹæmə(ɹ)/		13494764	Tom is very good at explaining English grammar to his students.	13496485	Tom rất giỏi trong việc giải thích ngữ pháp tiếng Anh cho học sinh.
+2689	hint	noun	lời gợi ý; lời nói bóng gió, lời nói ám chỉ; chút xíu, tí ti, dấu vết			2503070	I dropped her a broad hint, but she didn't catch on.	8991771	Tôi đã cho cô ấy một gợi ý lớn, nhưng cô ấy không hiểu.
+2690	hook	noun	cái móc, cái mác; bản lề cửa; cái neo			1787433	Don't ever hook up with bad guys.	1564383	Đừng bao giờ dang díu vớ những gã xấu.
+2691	bell	noun	cái chuông; nhạc (ở cổ ngựa... ); tiếng chuông; tràng hoa			19091	All the church bells started ringing together.	1575815	Tất cả chiếc chuông nhà thờ đồng loạt bắt đầu vang lên.
+2695	rice	noun	lúa; gạo; cơm; cây lúa	/ɹaɪs/		4177615	The cooked rice is tainted, the fried rice is consumed.	4173136	Xôi hỏng bỏng không.
+2699	vessel	noun	bình, chậu, lọ, thùng; thuyền lớn, tàu thuỷ			47983	The port is filled with vessels of all kinds.		
+2700	verb	noun	động từ	/vɜːb/		375912	This verb is normally used only in the third person.	13173457	Động từ này thường chỉ được dùng với ngôi thứ ba.
+2701	reckon	verb	tính, đếm; tính vào, kể vào, liệt vào, tính đến, kể đến; coi			6330512	How much do you reckon this carriage would cost?		
+2702	silly	adjective	ngờ nghệch, ngớ ngẩn, khờ dại; choáng váng, mê mẩn			254207	I can not stand that kind of silly music.	1572695	Tôi không thể chịu được cái thứ âm nhạc ngớ ngẩn đó.
+2704	harbor					48325	We can see the whole harbor from the building.		
+2706	chase	noun	sự theo đuổi, sự đuổi theo, sự săn đuổi; the chase sự săn bắn			1095303	Tom chased the cats out of his house.	1542984	Tom đuổi bọn mèo ra khỏi nhà anh ta.
+2709	horrible	adjective	kinh khủng, kinh khiếp; kinh tởm, xấu xa	/ˈhɒɹɪbəl/		449137	This soup smells horrible. Do you think it's gone off?	9028093	Món súp này có mùi khó chịu quá. Bạn có nghĩ là nó đã thiu rồi không?
+2710	sheep	noun	con cừu; con chiên; da cừu	/ʃiːp/		11276040	I'll build a house, raise some cows, horses and sheep.	11276041	Tôi sẽ xây nhà, nuôi vài con bò, ngựa và cừu.
+2711	lover	noun	người yêu, người ham thích, người ham chuộng, người hâm mộ			1280967	She takes a new lover while he is in anguish.	1280964	Trong khi anh ta đang đau khổ thì cô ta có người yêu mới.
+2712	rat	noun	con chuột; kẻ phản bội; kẻ phản đảng; kẻ bỏ đảng trong lúc khó khăn			21981	The exchange rates for foreign currency change daily.	1564340	Tỷ giá hối đoái của ngoại tệ thay đổi mỗi ngày.
+2716	supplement	noun	phần bổ sung, phần phụ thêm; tờ phụ trương, bàn phụ lục; góc phụ			14056572	The list was supplemented with new data.	14057083	Danh sách được bổ sung thêm dữ liệu mới.
+2724	distant	adjective	xa, cách, xa cách			403295	A close neighbor is better than a distant relative.	8990229	Bán anh em xa mua láng giềng gần.
+2725	stranger	noun	người lạ mặt, người xa lạ; người nước ngoài			435798	A stranger spoke to me on the bus.	13769801	Một người lạ đã nói chuyện với tôi trên xe buýt.
+2726	shade	noun	bóng râm: bóng tối nơi ánh sáng, đặc biệt là ánh sáng Mặt Trời, bị che			305474	They sat in the shade of that big tree.	9752689	Họ ngồi dưới bóng râm của cái cây to kia.
+2728	situate	verb	đặt ở vị trí, đặt chỗ cho; đặt vào hoàn cảnh			7575735	Situate yourself near the door if you need to leave early.		
+2731	snap	noun	sự cắn (chó), sự táp, sự đớp; khoá (dây đồng hồ, vòng... )	/snæp/		2751697	Tom snapped his fingers and pointed to the door.		
+2732	probability	noun	sự có thể có, sự chắc hẳn, sự có khả năng xảy ra; sự có lẽ đúng, sự có lẽ thật			40593	In all probability, the money will not be paid.		
+2733	leather	noun	da thuộc; đồ da, vật làm bằng da thuộc; dây da	/ˈlɛðə/		6437663	Tom wants to buy a leather belt.	9028590	Tom muốn mua một chiếc thắt lưng da.
+2736	refugee	noun	người lánh nạn, người tị nạn			268654	Food and blankets were given out to the refugees.		
+2738	monthly	adjective	hàng tháng			11444667	The boss started off the meeting with the monthly sales report.	11444668	Sếp đã bắt đầu cuộc họp với bản báo cáo doanh thu hàng tháng.
+2740	stir	noun	nhà tù, trại giam; sự khuấy, sự quấy trộn; sự chuyển động			13875255	His statement stirred up a lot of controversy.	13875753	Phát biểu của anh ấy đã khuấy động nhiều tranh cãi.
+2741	excitement	noun	sự kích thích, sự kích động; tình trạng bị kích thích, tình trạng bị kích động			22481	There was an air of excitement at the meeting.		
+2742	sigh	noun	tiếng thở dài			21989	Once outside, I gave a deep sigh of relief.		
+2743	pregnancy	noun	sự có thai, sự có mang thai, sự có chửa			13739397	Teen pregnancy carries a high risk of maternal mortality.	13740752	Mang thai ở tuổi vị thành niên mang đến rủi ro tử vong cao ở người mẹ.
+2744	experimental	adjective	dựa trên thí nghiệm; để thí nghiệm; thực nghiệm			323015	The first point that requires clarification is that the design was purely experimental.	337906	Điểm đầu tiên cần làm rõ là bản thiết kế chỉ mang tính cách thí nghiệm.
+2745	institutional	adjective	cơ quan, có tính chất là cơ quan			12115465	Institutional change is essential to eradicate racism and dehumanization.		
+2748	empire	noun	đế quốc; đế chế; sự khống chế hoàn toàn, sự kiểm soát hoàn toàn	/ˈɛmpaɪ̯ə̯/		62341	This is how the great empire came into existence.		
+2750	gentle	adjective	hiền lành, dịu dàng, hoà nhã; nhẹ nhàng; thoai thoải			11296781	Today is a fine day with gentle winds.	11296785	Hôm nay là một ngày đẹp trời với những cơn gió nhẹ.
+2752	ownership	noun	quyền sở hữu			306334	They disputed the ownership of the land for years.		
+2754	suspend	verb	treo lơ lửng; đình chỉ, hoãn; treo giò (ai)			275897	The President suspended the constitution and imposed martial law.		
+2756	voluntary	adjective	tự ý, tự nguyện, tự giác; tự ý chọn (đề tài); tình nguyện			22371	The company appealed for people to take voluntary resignation.		
+2758	stain	noun	sự biến màu; vết bẩn; vết nhơ, vết đen			3045831	How did you stain your dress?	3486748	Thế nào mà mày đã làm ố cái áo?
+2761	tongue	noun	cái lưỡi; cách ăn nói, miệng lưỡi; tiếng, ngôn ngữ	/ˈtəŋ/		1286921	The dip was so hot, it burned my tongue.	8990854	Nước sốt quá cay khiến đầu lưỡi tôi tê tê.
+2763	structural	adjective	kết cấu, (thuộc) cấu trúc; xây dựng, để xây dựng			1540705	The structural integrity of the building is compromised.		
+2765	fool	noun	món hoa quả nấu (trộn với sữa kem... )			3722692	Tom is a fool, if you ask me.	5144927	Tom là một thằng hề, nếu bạn hỏi tôi.
+2766	alongside	adverb	sát cạnh, kế bên, dọc theo, dọc; sát mạn tàu, dọc theo mạn tàu			8222656	In Algeria, Berber is an official language alongside Arabic.		
+2768	gently	adverb	nhẹ nhàng, êm ái, dịu dàng; chầm chậm			5325232	Proceed strongly in the matter, but gently in the method!	6233004	Làm việc quyết liệt nhưng cũng tìm cách thức nhẹ nhàng
+2769	compute	verb	tính toán, ước tính			23972	Scientists can easily compute the distance between planets.		
+2770	wipe	noun	sự lau, sự chùi; khăn chùi; cái tát, cái quật			10191098	Tom wants to wipe near-duplicate sentences from the database.	13334139	Tom muốn xoá những câu gần giống nhau trong cơ sở dữ liệu.
+2771	weird	noun	số phận, số mệnh			8159832	They were looking at me weirdly.	9001548	Họ đã nhìn tôi một cách kỳ lạ.
+2772	gaze	noun	cái nhìn chằm chằm; cái nhìn chăm chú			13892314	I'm gazing at the sky.	13892341	Tôi nhìn chằm chằm lên trời.
+2773	fade	verb	héo đi, tàn đi (cây); nhạt đi, phai đi (màu)	/ˈfeɪd/		44342	The beautiful color of the sky soon faded away.		
+2776	royal	adjective	vua; như vua chúa; trọng thể, sang trọng, huy hoàng, lộng lẫy			47787	The writer was descended from the Greek royal family.		
+2777	theoretical	adjective	lý thuyết; có tính chất lý thuyết			1439896	Grammar is an empirical science, not a theoretical one.		
+2780	darkness	noun	bóng tối, cảnh tối tăm; màu sạm, màu đen sạm			13534781	He closed his eyes, he saw darkness.	13534968	Anh ấy nhắm mắt lại, anh thấy bóng tối.
+2781	aunt	noun	cô, dì, thím, mợ, bác gái			1225244	How long will you be at your aunt's house?	4580315	Cậu ở nhà dì tới khi nào thế?
+2784	fragment	noun	mảnh, mảnh vỡ; tác phẩm chưa hoàn thành			37798	The priceless china shattered into fragments.	490791	Món đồ sứ vô giá đã bị vỡ thành nhiều mảnh.
+2791	faithfully	adverb	trung thành, chung thuỷ; trung thực, chính xác			56555	Take this medicine faithfully, and you will feel better.		
+2792	autumn	noun	mùa thu; thời xế chiều (thời kỳ bắt đầu suy tàn)	/ˈɔːtəm/		11318278	I like to wear a sweater in autumn.	11318280	Tôi thích mặc áo len vào mùa thu.
+2793	cheek	noun	má; sự táo tợn, sự cả gan; thói trơ tráo, tính không biết xấu hổ	/t͡ʃiːk/		314290	She kissed me on the cheek and said goodnight.	13841059	Cô ấy thơm vào má tôi và nói chúc ngủ ngon.
+2794	attachment	noun	sự gắn, sự dán; sự buộc, sự cột (vật gì với vật khác)			311206	She had a great attachment to that old house.		
+2795	holder	noun	người giữ, người nắm giữ; người giữ một chức vụ; (thể dục, thể thao) người giữ kỷ lục			8495869	This is a list of our diplomatic passport holders.		
+2797	grin	noun	cái nhăn mặt nhe cả răng ra			13701276	Grind sesame seeds before eating.	13710202	Hãy xay hạt mè trước khi ăn.
+2799	noun	noun	danh từ			1112727	Every noun in Portuguese is either masculine or feminine.		
+2801	alright	adverb	dùng như all right			13480593	His smile reassured me everything would be alright.	13480599	Nụ cười của anh trấn an tôi rằng mọi chuyển rồi sẽ ổn.
+2802	lazy	adjective	lười biếng, biếng nhác	/ˈleɪzi/		13779700	She is lazy to walk because the sun is hot.	13780373	Cô ấy lười đi bộ vì mặt trời nóng.
+2803	hello	interjection	chào anh!, chào chị!; A lô (trên điện thoại); này, này			25691	Please say hello to your wife for me.	11445145	Cho phép gửi lời chào đến vợ bạn hộ tôi.
+2805	insure	verb	bảo hiểm (tài sản, tính mệnh); đảm bảo, làm cho chắc chắn)			55257	These fragile items must be insured against all risks.		
+2806	ashamed	adjective	xấu hổ, hổ thẹn, ngượng			308818	I am ashamed of having been rude to her.	9082289	Tôi cảm thấy xấu hổ vì đã cư xử thô lỗ với cô ấy.
+2808	blog	noun	nhật ký trên Internet			13740339	How do I monetize my blog?	13740735	Làm sao để kiếm tiền bằng blog của tôi?
+2809	thirst	noun	sự khát nước; sự thèm khát, sự khao khát			29186	Our people thirst for independence.	1573198	Người dân của chúng tôi đang khát khao sự độc lập.

@@ -206,35 +206,42 @@ Sinh bằng `node scripts/import/attribution.cjs` từ `content/sources.json`; k
 | Nguồn | Giấy phép | Ghi công | File |
 | --- | --- | --- | --- |
 | `cc-cedict` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | CC-CEDICT, MDBG (https://www.mdbg.net/chinese/dictionary?page=cc-cedict), CC BY-SA 4.0 | – |
-| `cvdict` | [CC-BY-SA-4.0](https://github.com/ph0ngp/CVDICT#license) | CVDICT, Phong Phan (https://github.com/ph0ngp/CVDICT), CC BY-SA 4.0; dịch từ CC-CEDICT (MDBG) | – |
-| `hsk30-ivankra` | [MIT](https://github.com/ivankra/hsk30/blob/master/LICENSE) | ivankra/hsk30 (c) Ivan Krasilnikov, Shawky, Pleco Inc., MIT | – |
-| `hsk30-haruki` | [MIT](https://github.com/harukicoder/hsk30/blob/main/LICENSE) | harukicoder/hsk30 (c) 2026 Alvaro Serrano, MIT | – |
+| `cvdict` | [CC-BY-SA-4.0](https://github.com/ph0ngp/CVDICT#license) | CVDICT, Phong Phan (https://github.com/ph0ngp/CVDICT), CC BY-SA 4.0; dịch từ CC-CEDICT (MDBG) | 1 |
+| `hsk30-ivankra` | [MIT](https://github.com/ivankra/hsk30/blob/master/LICENSE) | ivankra/hsk30 (c) Ivan Krasilnikov, Shawky, Pleco Inc., MIT | 2 |
+| `hsk30-haruki` | [MIT](https://github.com/harukicoder/hsk30/blob/main/LICENSE) | harukicoder/hsk30 (c) 2026 Alvaro Serrano, MIT | 2 |
 | `makemeahanzi` | [LGPL-3.0-or-later AND Arphic-1999](https://github.com/skishore/makemeahanzi/blob/master/COPYING) | Make Me a Hanzi, Shaunak Kishore: dictionary.txt LGPL-3.0+ (từ Unihan, CJKlib); graphics.txt Arphic Public License (từ font Arphic PL KaitiM GB, UKai) | 1 |
-| `tatoeba-cmn` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv | – |
-| `jmdict-e` | [CC-BY-SA-4.0](https://www.edrdg.org/edrdg/licence.html) | JMdict, Electronic Dictionary Research and Development Group (https://www.edrdg.org), CC BY-SA 4.0 | – |
-| `kanjidic2` | [CC-BY-SA-4.0](https://www.edrdg.org/edrdg/licence.html) | KANJIDIC2, Electronic Dictionary Research and Development Group (https://www.edrdg.org), CC BY-SA 4.0 | – |
+| `tatoeba-cmn` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv | 1 |
+| `jmdict-e` | [CC-BY-SA-4.0](https://www.edrdg.org/edrdg/licence.html) | JMdict, Electronic Dictionary Research and Development Group (https://www.edrdg.org), CC BY-SA 4.0 | 1 |
+| `kanjidic2` | [CC-BY-SA-4.0](https://www.edrdg.org/edrdg/licence.html) | KANJIDIC2, Electronic Dictionary Research and Development Group (https://www.edrdg.org), CC BY-SA 4.0 | 2 |
 | `kanjivg` | [CC-BY-SA-3.0](https://github.com/KanjiVG/kanjivg/blob/master/COPYING) | KanjiVG, Ulrich Apel và cộng tác viên (https://kanjivg.tagaini.net), CC BY-SA 3.0 | 2 |
-| `jlpt-tanos` | [CC-BY](https://www.tanos.co.uk/jlpt/) | Jonathan Waller, tanos.co.uk/jlpt (Creative Commons BY), bản chép Bluskyo/JLPT_Vocabulary commit 4358f93 (mã MIT) | – |
-| `tatoeba-jpn` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv | – |
+| `jlpt-tanos` | [CC-BY](https://www.tanos.co.uk/jlpt/) | Jonathan Waller, tanos.co.uk/jlpt (Creative Commons BY), bản chép Bluskyo/JLPT_Vocabulary commit 4358f93 (mã MIT) | 2 |
+| `tatoeba-jpn` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv | 1 |
 | `krdict` | [CC-BY-SA-2.0-KR](https://krdict.korean.go.kr/kor/kboardPolicy/copyRightTermsInfo) | 한국어기초사전, 국립국어원 (National Institute of Korean Language), CC BY-SA 2.0 KR; bản XML đầy đủ chép lại bởi spellcheck-ko/korean-dict-nikl commit 42c0d01 | 3 |
 | `libhangul-hanja` | [BSD-3-Clause](https://github.com/libhangul/libhangul/blob/main/data/hanja/hanja.txt) | libhangul hanja.txt, Copyright (c) 2005,2006 Choe Hwanjin, BSD-3-Clause | 1 |
 | `tatoeba-kor` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR | 2 |
-| `ngsl` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Browne, C., Culligan, B., & Phillips, J. The New General Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0 | – |
+| `ngsl` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Browne, C., Culligan, B., & Phillips, J. The New General Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0 | 1 |
 | `nawl` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Browne, C., Culligan, B., & Phillips, J. The New Academic Word List (https://www.newgeneralservicelist.com), CC BY-SA 4.0 | – |
-| `tsl` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Browne, C., & Culligan, B. The TOEIC Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0 | – |
-| `bsl` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Browne, C., & Culligan, B. The Business Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0 | – |
-| `tatoeba-eng` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv | – |
-| `unihan` | [Unicode-3.0](https://www.unicode.org/license.txt) | Unihan Database, (c) 1991-2026 Unicode, Inc., Unicode License v3 | 3 |
-| `tatoeba-vie` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR | 2 |
-| `kaikki-viwiktionary` | [CC-BY-SA-4.0 AND GFDL-1.3-or-later](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) | Wiktionary tiếng Việt (https://vi.wiktionary.org), CC BY-SA 4.0 / GFDL; trích xuất: Tatu Ylonen, Wiktextract (LREC 2022), kaikki.org | 2 |
+| `tsl` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Browne, C., & Culligan, B. The TOEIC Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0 | 1 |
+| `bsl` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Browne, C., & Culligan, B. The Business Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0 | 1 |
+| `tatoeba-eng` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv | 3 |
+| `unihan` | [Unicode-3.0](https://www.unicode.org/license.txt) | Unihan Database, (c) 1991-2026 Unicode, Inc., Unicode License v3 | 4 |
+| `tatoeba-vie` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR | 7 |
+| `kaikki-viwiktionary` | [CC-BY-SA-4.0 AND GFDL-1.3-or-later](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) | Wiktionary tiếng Việt (https://vi.wiktionary.org), CC BY-SA 4.0 / GFDL; trích xuất: Tatu Ylonen, Wiktextract (LREC 2022), kaikki.org | 6 |
 
 Các file sau chứa dữ liệu chia sẻ tương tự, được phát hành theo giấy phép ghi bên cạnh (đã chỉnh sửa so với bản gốc):
 
+- `content/ja/kanji/kanji_n3.json`: CC BY-SA 4.0 (kanjidic2)
 - `content/ja/strokes/kana.json`: CC BY-SA 3.0 (kanjivg)
 - `content/ja/strokes/kanji.json`: CC BY-SA 3.0 (kanjivg)
+- `content/ja/vocab/n3.json`: CC BY-SA 4.0 (jmdict-e, kaikki-viwiktionary)
 - `content/ko/hanja/hanja.json`: CC BY-SA 4.0 (kaikki-viwiktionary, krdict)
 - `content/ko/vocab/topik1.json`: CC BY-SA 4.0 (krdict)
 - `content/ko/vocab/topik2.json`: CC BY-SA 4.0 (kaikki-viwiktionary, krdict)
+- `content/wordlists/bsl.json`: CC BY-SA 4.0 (bsl, kaikki-viwiktionary)
+- `content/wordlists/ngsl.json`: CC BY-SA 4.0 (kaikki-viwiktionary, ngsl)
+- `content/wordlists/tsl.json`: CC BY-SA 4.0 (kaikki-viwiktionary, tsl)
+- `content/zh/hanzi/chars_hsk4.json`: CC BY-SA 4.0 (kanjidic2)
+- `content/zh/vocab/hsk4.json`: CC BY-SA 4.0 (cvdict)
 <!-- attribution:end -->
 
 ## Nguồn dữ liệu tiếng Hàn

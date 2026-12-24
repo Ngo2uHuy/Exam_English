@@ -126,9 +126,10 @@ test('bảng chữ: đủ chữ của HSK1-3, nét, bộ, Hán Việt',()=>{
     assert.ok(c.radical>=1&&c.radical<=214&&c.radical_vi,c.char);
     assert.ok(c.readings.length>0&&c.readings.every(r=>r.pinyin&&r.hanviet&&!/\s/.test(r.hanviet)),c.char);
     assert.ok(['draft','reviewed'].includes(c.status),c.char);
-    // Mọi chữ phải có thanh gốc 1-4, trừ trợ từ chỉ có thanh nhẹ.
-    const toned=c.readings.some(r=>/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(r.pinyin.normalize('NFC')));
-    assert.equal(toned,!'么们吗吧呢啊的'.includes(c.char),`thanh gốc: ${c.char}`);
+    // Mọi chữ phải có thanh gốc 1-4, trừ trợ từ: cách đọc đầu (của HSK1-3) là thanh nhẹ, thanh gốc chỉ đến từ cấp nhập.
+    const isToned=p=>/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(p.normalize('NFC'));
+    if('么们吗吧呢啊的'.includes(c.char))assert.ok(!isToned(c.readings[0].pinyin),`thanh gốc: ${c.char}`);
+    else assert.ok(c.readings.some(r=>isToned(r.pinyin)),`thanh gốc: ${c.char}`);
   }
   const need=new Set(words.flatMap(w=>[...w.term].filter(isHan)));
   for(const ch of need)assert.ok(chars.has(ch),`thiếu chữ ${ch}`);
@@ -232,4 +233,28 @@ test('pinyin hsk1-3/extensive/tasks/sample: số âm tiết, âm tiết hợp l�
   if(unknown.size)console.log('Chữ không có trong bảng readings (bỏ qua):',[...unknown].join(''));
   const all=Object.entries(errs).flatMap(([k,v])=>v.map(x=>`[${k}] ${x}`));
   assert.ok(all.length===0,`${all.length} lỗi pinyin:\n`+all.slice(0,60).map(x=>x.replace(/\|.*$/,'').slice(0,160)).join('\n'));
+});
+
+test('HSK4 nhập từ nguồn: trường, src, draft, chữ mới ở file riêng; import --check',()=>{
+  const r=spawnSync(process.execPath,['scripts/zh/import_level.cjs','--level','4','--check'],{cwd:root,encoding:'utf8'});
+  assert.equal(r.status,0,r.stderr+r.stdout);
+  const v=json('content/zh/vocab/hsk4.json'),ch=json('content/zh/hanzi/chars_hsk4.json');
+  assert.ok(/CC BY-SA/.test(v.source)&&/CC BY-SA/.test(ch.source));
+  assert.deepEqual(v.courses.map(c=>[c.id,c.lang]),[['hsk4','zh']]);
+  const base=new Set(json('content/zh/hanzi/chars.json').zh_chars.map(c=>c.char));
+  const have=new Set([...base,...ch.zh_chars.map(c=>c.char)]);
+  const ids=new Set(words.map(w=>w.id));
+  assert.equal(v.course_words.length,1000);
+  for(const w of v.course_words){
+    assert.ok(!ids.has(w.id),`trùng ${w.id}`);ids.add(w.id);
+    assert.equal(w.zh.hsk,4);assert.equal(w.zh.status,'draft');
+    assert.ok(w.meaning_vi&&w.src.meaning_vi&&w.src.term&&w.src['zh.pinyin'],w.id);
+    assert.ok(w.zh.pos.every(p=>POS.has(p)),w.id);
+    for(const x of w.zh.examples||[])assert.ok(x.zh.includes(w.term)&&x.vi&&/^tatoeba-cmn:\d+$/.test(x.src)&&x.vi_src,w.id);
+    for(const c of w.term)if(isHan(c))assert.ok(have.has(c),`thiếu chữ ${c}`);
+  }
+  for(const c of ch.zh_chars){
+    assert.ok(!base.has(c.char),c.char);assert.equal(c.status,'draft');
+    assert.ok(c.src.strokes&&c.src.radical&&c.readings.length&&c.readings.every(x=>x.pinyin&&x.hanviet&&!/\s/.test(x.hanviet)),c.char);
+  }
 });

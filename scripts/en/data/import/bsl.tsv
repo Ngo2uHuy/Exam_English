@@ -1,0 +1,826 @@
+# BSL: từ chưa có trong kho app (đã trừ từ của danh sách trước), theo hạng. Sinh bằng scripts/en/import_level.cjs.
+# Nguồn: lemma, rank = bsl; pos, meaning, ipa = kaikki-viwiktionary (CC BY-SA 4.0; via = lấy từ mục của cách viết khác); ex = tatoeba-eng, ex_vi = tatoeba-vie (CC BY 2.0 FR).
+# rank	lemma	pos	meaning	ipa	via	ex_id	ex_en	ex_vi_id	ex_vi
+9	non					2027658	Non sequitur is the last resort of the inane.		
+29	variance	noun	sự khác nhau, sự không đi đôi, sự không ăn khớp, sự mâu thuẫn			6865779	I need to calculate the mean and the variance.		
+30	depreciation	noun	sự sụt giá, sự giảm giá			25953	Does depreciation of the yen give rise to inflation?		
+32	anti	adjective	chống lại			3899430	Which anti depressant would you recommend for someone who can not take hormones?		
+40	commodity	noun	hàng hoá; loại hàng, mặt hàng; tiện nghi			263086	We are concerned about the shortage of the commodities.		
+42	aggregate	adjective	tập hợp lại, kết hợp lại; gộp chung, tính toàn thể, tính tổng số			4729029	Strawberries and raspberries are both examples of an aggregate fruit.		
+43	valuation	noun	sự định giá, sự đánh giá; giá; giá trị			273162	Experts put a high valuation on the painting.		
+46	default	noun	sự thiếu, sự không có, sự không đủ; sự vắng mặt (không ra hầu toà)			2573712	The default color of the desktop's background is blue.		
+50	mid	adjective	giữa			8221260	Nassim scored a goal from a mid range shot.		
+51	allocation	noun	sự chỉ định; sự dùng (một số tiền vào việc gì); sự cấp cho			8563906	Algeria's state budget gives big allocations to education and healthcare.		
+53	volatility	noun	chuyên môn. Sự bất ổn về giá. Thường xem xét trong thị trường chứng khoán			2136357	Continuing volatility is a safe bet in today's market.		
+55	deviation	noun	sự trệch, sự lệch, sự trệch hướng; (nghĩa bóng) sự sai đường, sự lạc đường, sự lạc lối, sự xa rời			9589185	Without deviation from the norm, progress is not possible.		
+56	receivable	adjective	có thể nhận được; đáng nhận; báo thu						
+57	equilibrium	noun	sự thăng bằng, sự cân bằng; tính vô tư (trong nhận xét... )			1015872	Do all systems naturally evolve towards an equilibrium state?		
+58	pre								
+59	creditor	noun	người chủ nợ, người cho vay; bên có			2563219	The poor man's door has a creditor's latch.		
+61	sub	noun	người cấp dưới; tàu ngầm; sự mua báo dài hạn			1671651	I want a sub rosa investigation of the bodies.		
+64	annuity	noun	niên kim			43996	The law enables us to receive an annuity.		
+65	disclosure	noun	sự mở ra; sự vạch trần ra, sự để lộ ra			9916050	There will be a big disclosure.		
+66	regime	noun	chế độ, chính thể			282763	All political dissidents were purged under the former regime.		
+68	leverage	noun	tác dụng của đòn bẩy; lực của đòn bẩy	/ˈlɛv(ə)ɹɪd͡ʒ/		13155176	Many conspiracy theorists leverage unverifiable statements and claim them as facts.	13232135	Nhiều người theo thuyết âm mưu lợi dụng các phát ngôn không kiểm chứng được và coi đó là sự thật.
+73	coalition	noun	sự liên kết, sự liên hiệp, sự liên minh			932563	The coalition is trying to paper over the cracks.		
+75	beta	noun	bêta (chữ cái Hy lạp)			8921477	You feel busy, as your brain produces beta waves.		
+76	lender	noun	người cho vay, người cho mượn			67975	That man borrows money from many lenders.		
+77	gross	noun	mười hai tá, gốt			10473069	Cleaning fish can gross out a lot of people.		
+78	liquidity	noun	trạng thái lỏng			7071533	The market doesn't have a lot of liquidity.		
+83	regulator	noun	người điều chỉnh; máy điều chỉnh			277171	There was a flare-up between local residents and state regulators.		
+84	par	adjective	trung bình; bình thường			259407	I'm on a par with him in mental faculties.		
+88	regression	noun	sự thoái bộ, sự thoái lui; sự đi giật lùi, sự đi ngược trở lại			3126555	It is not progress but regression.		
+92	trader	noun	nhà buôn, thương gia; tàu buôn			6451334	Sami began a lucrative career as a diamond trader.		
+95	stockmarket								
+96	ex	noun	từ, bán từ, bán tại (hàng hoá)			3342398	Tom never talks about his exes.	6275402	Tom không bao giờ nói về người cũ.
+103	issuer	noun	người đưa ra, người phát hành, người in ra (sách báo, tiền... )						
+104	borrower	noun	người vay, bên vay; người mượn, bên mượn			18424	Banks are cutting lending to industrial borrowers.		
+105	insurer	noun	người nhận bảo hiểm (vật gì cho người khác); công ty bảo hiểm			2032355	The insurer will indemnify the policyholder against loss of or damage to the motor car.		
+107	profitability	noun	sự có lợi, sự có ích; sự thuận lợi			11743837	The company's investors were impressed by its growth and profitability.		
+110	scenario	noun	trường hợp; truyện phim, cốt kịch, kịch bản			6907429	He plans to integrate real-world scenarios into his lessons.		
+113	regulatory					12272805	The committee recommends devolution of regulatory power to the provinces.		
+115	coefficient	noun	, (vật lý) hệ số			10014210	How do you solve for the coefficient of a fraction?		
+119	optimal	adjective	tốt nhất			11889109	Clean the VCR's head periodically for optimal playback quality.		
+120	nominal	adjective	chỉ có tên; danh nghĩa; hư; nhỏ bé không đáng kể			11822276	The group is nominally banned, but tolerated by the government.		
+128	conversion	noun	đổi, chuyển hoán/đổi, biến đổi			2366861	Do you know the conversion rate between dollars and euros?	13598291	Bạn có biết tỉ giá hối đoái giữa đô la và euro không?
+132	taxpayer	noun	người đóng thuế			6128568	They want to steal our hard-earned taxpayer money.		
+133	alliance	noun	sự liên minh, khối liên minh khối đồng minh; sự thông gia			1009193	There is an important alliance between these two countries.		
+136	debtor	noun	người mắc nợ, con nợ; người chưa thực hiện được (nhiệm vụ, nghĩa vụ... )			802685	Debtors are people who cannot re-pay money they owe.		
+139	parameter	noun	thông số, tham số, tham biến			2349858	The results that you get depend on the values of the parameters that you set.	13598295	Kết quả mà bạn nhận được phụ thuộc vào các giá trị tham số mà bạn đặt.
+141	scandal	noun	sự tai tiếng; sự gièm pha, sự nói xấu, sự nói sau lưng			52297	When the scandal broke, the Congressman's constituents were seething.		
+142	interval	noun	khoảng (thời gian, không gian), khoảng cách; khoảng cách, cự ly			43800	The trees are planted at intervals of thirty meters.		
+146	payoff					5271409	You have time for payoff until the end of the month.		
+147	ethical	adjective	đạo đức, (thuộc) luân thường đạo lý, thuộc luân lý			5226036	Without "ethical culture," there is no salvation for humanity.		
+148	publicly	adverb	công khai			6223682	Tom hasn't said anything publicly yet.	11432357	Tom chưa nói gì công khai cả.
+150	governance	noun	sự cai trị, sự thống trị; sự cai quản; nhiệm vụ cai quản			11758231	Algerian citizens should be given a voice in local governance.		
+152	marketer					6145647	He made his fortune as a Cohiba marketer.		
+155	statute	noun	đạo luật; quy chế, chế độ; luật thánh			1416384	He got off because of the statute of limitations.		
+156	restructure	verb	cơ cấu lại; tổ chức lại; sắp xếp lại			282730	Thanks to a fundamental restructuring, our surplus has swelled three-fold.		
+157	residual	adjective	còn dư, còn lại; ; (vật lý) thặng dư, (còn) dư			5282380	Now clean up any residual dust.		
+158	bubble	noun	bong bóng, bọt, tăm; điều hão huyền, ảo tưởng			9337187	Tom doesn't like the boba pearls in bubble tea.		
+159	arbitrage	noun	kiếm lời từ chênh lệch giá; sáo lợi, cơ lợi			13562117	The boardroom grew restive when the CEO discussed complex arbitrage strategies no one fully understood.		
+162	execute	verb	thực hiện, thi hành, thừa hành, chấp hành			2540360	Tom was executed three months ago.	9010157	3 năm trước đây Tom đã bị tử hình.
+166	deem	verb	tưởng rằng, nghĩ rằng, cho rằng, thấy rằng			45416	The boy deemed that he cheated in the examination.		
+168	defendant	noun	người bị kiện, người bị cáo; bị kiện, bị cáo			317888	The defendant was sentenced to death.	4605254	Bị can đã bị tuyên án tử hình.
+169	statistical	adjective	thống kê			58603	This kind of case is amenable to statistical treatment.		
+170	matrix	noun	tử cung, dạ con; khuôn cối, khuôn dưới; ma trận			966204	It makes things easier if your matrix is sparse.		
+180	warrant	noun	sự cho phép; giấy phép; sự bảo đảm (cho việc gì)			1355400	An arrest warrant was issued for the company's accountant.		
+182	telecom					1512519	When would you be able to have a telecom?		
+189	referendum	noun	cuộc trưng cầu dân ý			2874376	Will a referendum soon give Corsica back its independence?		
+191	treaty	noun	hiệp ước; sự thoả thuận; sự điều đình, sự thương lượng			46175	The treaty is now a dead letter.	5772355	Hiệp ước giờ đã không còn hiệu lực.
+193	sophisticate	verb	dùng phép nguỵ biện (vào một vấn đề)						
+194	multi								
+205	plaintiff	noun	nguyên đơn, người đứng kiện			806661	Who is the plaintiff in this trial?		
+211	shrink	verb	co lại, rút lại, ngắn lại; co vào, rút vào			8582871	In the Sahel region, Lake Chad continues to shrink.		
+213	foreigner	noun	người nước ngoài; tàu nước ngoài			281338	In Japan the ceilings are quite low for foreigners.	337956	Đối với người nước ngoài thì ở Nhật trần nhà khá thấp.
+217	consolidate	verb	làm (cho) chắc, củng cố; hợp nhất, thống nhất			12938015	Dreams help to consolidate knowledge gained during the day.		
+218	taxable	adjective	có thể đánh thuế được; có thể quy cho là, có thể chê; chịu phí tổn			2932644	All economic problems would be solved, if they made complacency taxable.		
+223	subordinate	adjective	phụ, phụ thuộc, lệ thuộc; Ở dưới quyền, cấp dưới			274659	All the other issues are subordinate to this one.		
+225	inflow	noun	sự chảy vào trong; dòng vào			8904664	Foreign direct investment inflows have slowed in recent years.		
+226	pledge	noun	của đợ, của tin, của thế nợ, vật cầm cố; sự cầm cố, tình trạng bị cầm cố	/plɛd͡ʒ/		40665	I give my pledge that I will quit smoking.		
+229	collateral	adjective	Ở bên; phụ thêm; có thân thuộc ngành bên, có họ nhưng khác chi			1223631	We'll use the house as collateral so we can borrow some money.		
+230	modest	adjective	khiêm tốn, nhún nhường, nhũn nhặn; thuỳ mị, nhu mì, e lệ			9696623	Being modest never hurt anybody.	11371307	Khiêm tốn không bao giờ làm tổn thương đến ai.
+231	convertible	adjective	có thể đổi, có thể cải, có thể hoán cải được			8115540	Tom has a white convertible with a black top.		
+232	thereby	adverb	bằng cách ấy, theo cách ấy, do đó			12084167	Tom overslept, thereby missing the bus he usually catches.		
+233	ledger	noun	sổ; phiến đá phẳng (để xây bệ thờ, xây mộ... )			57873	There are many questionable points in this ledger.		
+234	linear	adjective	nét kẻ, thuộc đường kẻ, (thuộc) đường vạch; tuyến tính			2928547	This system of linear equations has infinitely many solutions.		
+235	summit	noun	đỉnh, chỏm, chóp			47725	The summit of the mountain is covered with snow.		
+238	ministry	noun	bộ; chính phủ nội các; chức bộ trưởng; nhiệm kỳ bộ trưởng			8414653	He was working with the ministry of religious affairs.		
+248	presidency	noun	chức chủ tịch; (từ Mỹ, nghĩa Mỹ) chức tổng thống			293831	He made his way to presidency step by step.		
+249	rational	adjective	có lý trí, dựa trên lý trí; có lý, phải lẽ; vừa phải, có chừng mực			28737	Parents aren't rational because love isn't rational.	3460401	Cha mẹ không có lý vì tình yêu không dựa trên lý trí.
+250	con	verb	lừa gạt, lừa bịp; điều khiển, lái (con tàu)			13886551	This method has pros and cons.	13888090	Phương pháp này có ưu và nhược điểm.
+252	undermine	verb	đào dưới chân; xói mòn chân			237961	Confidence in management practices was undermined by the crash.		
+256	identical	noun	công hàm tư tưởng (do nhiều nước cùng gửi cho một nước)	/ɪˈdɛntɪkl̩/		2767302	Women are interchangeable instruments for a constantly identical pleasure.		
+260	surge	noun	sóng, sóng cồn; sự dấy lên, sự dâng lên, sự trào lên			422353	Demand for occupational therapy has surged in recent years.		
+265	predecessor	noun	người đi trước, người đảm nhiệm trước, người phụ trách trước (công tác gì... )			248986	We like the present headmaster better than his predecessor.		
+267	deputy	noun	người được uỷ quyền, người thay quyền; người thay mặt, đại biểu, đại diện			247059	He will be my deputy while I am away.		
+271	outsource	verb	thuê ngoài			11576911	Is Algeria a good candidate for outsourcing process centers?		
+273	chancellor	noun	đại pháp quan; quan chưởng ấn; thủ tướng (Áo, Đức)	/ˈtʃɑːnsələ/		3970777	The chancellor comes after the president of the parliament.		
+274	lawsuit	noun	việc kiện cáo, việc tố tụng; vụ kiện			244213	The lawsuit is likely to end in our defeat.		
+275	notably	adverb	đáng kể, đáng chú ý; đặc biệt, nhất là			2582569	She had many awards, notably a Nobel Prize.		
+276	fluctuation	noun	sự dao động, sự lên xuống, sự thay đổi bất thường			7772931	The fluctuation in prices caused a financial crisis.		
+281	goodwill	noun	thiện ý, thiện chí; lòng tốt; đặc quyền kế nghiệp			6062111	Our future depends on the goodwill of a small elite.		
+283	likelihood	noun	sự có thể đúng, sự có thể thật			274995	In all likelihood, they'll be away for a week.		
+287	metric	adjective	như metrical; mêtric; (Thuộc) mét, (thuộc) hệ mét			10305490	Most countries around the world use the metric system.		
+288	insider	noun	người ở trong; người trong cuộc			271376	The politician tried to cover up the insider trading.		
+290	minus	noun	trừ; thiếu, mất, không còn			13628056	Four minus two is two.	13628425	Bốn trừ hai bằng hai.
+291	constitutional	adjective	hợp hiến, hợp với hiến pháp, theo hiến pháp, đúng với hiến pháp			13060080	Morocco is a constitutional, democratic, parliamentary and social monarchy.		
+292	privatization	noun	sự tư nhân hoá, sự tư hữu hoá			10139115	Algeria is making large efforts to move towards privatization.		
+294	missile	adjective	có thể phóng ra			11067038	North Korean nuclear missiles could reach Guam and Alaska.	13441060	Tên lửa hạt nhân của Triều Tiên có thể bay đến Guam và Alaska.
+299	parliamentary	adjective	nghị trường; của nghị viện; nghị viện Anh; do nghị viện Anh ban bố			10114739	Where were the first parliamentary elections held in Algeria?		
+304	activist	noun	nhà hoạt động xã hội, nhà hoạt động chính trị			1067750	Cyber activists want to meet with the Supreme Leader.		
+305	node	noun	mấu, đốt, mắt; cục u, bướu cứng; ; (vật lý) giao điểm; nút			6457871	You have a cold and your lymph nodes are swollen.		
+306	consultancy	noun	sự giúp đỡ ý kiến; sự cố vấn; sự tư vấn; địa vị của người tư vấn			8953377	Mary works at a prestigious consultancy firm.		
+311	upward	adjective	đi lên, hướng lên, lên			50035	The party tickets go for ten dollars and upward.		
+318	lessee	noun	người thuê theo hợp đồng (nhà, đất)						
+320	communist	noun	người cộng sản			8165272	She's no longer a supporter of the communist regime.		
+321	bust	noun	tượng nửa người; ngực (của phụ nữ); đường vòng ngực (của phụ nữ)			2488248	I hate to remember the day I was busted.		
+323	execution	noun	sự thực hiện, sự thi hành, sự thừa hành, sự chấp hành			6121169	Before their execution, they were tortured savagely for months.		
+326	sensitivity	noun	tính dễ cảm xúc; tính nhạy cảm; tính nhạy; độ nhạy			8293177	IgE usually comes up in discussions about fleabite sensitivity.		
+327	rally	noun	sự tập hợp lại; sự lấy lại sức			10501942	This message definitely feels like something to rally around.		
+329	successor	noun	người nối nghiệp; người nối ngôi; người thừa tự			286184	The matter of his successor is still under debate.		
+330	exempt	adjective	được miễn (thuế... )			2939360	My refusal to explain exempts me from the poll.		
+331	globalization					7088600	The result of globalization is the triumph of unique thought.		
+333	elasticity	noun	tính nhún nhẩy; tính bồng bột, tính bốc đồng	/ɪlæsˈtɪsɪti/		13728632	The elasticity of this polymer isn't the best suited to our ends.		
+335	accrue	verb	đổ dồn về (ai... ); sinh ra (từ... ), do... mà ra			8657785	Interest will begin to accrue after the first year.		
+340	interim	adjective	quá độ; tạm quyền, lâm thời, tạm thời			6150336	In the interim, please send all communications to Tom.		
+341	payout					6575138	Sami received an insurance payout of sixteen thousand dollars.		
+342	suppress	verb	chặn (bệnh); triệt (tiếng ồn); đàn áp; bỏ, cấm, cấm hoạt động			11032051	What fun can life be if friendships are suppressed?		
+344	electoral	adjective	sự bầu cử; (thuộc) cử tri			3272280	There's no chance of him financing his electoral campaign.		
+345	jurisdiction	noun	quyền lực pháp lý, quyền xử xét, quyền tài phán			8110015	Different jurisdictions often have distinct definitions of justifiable homicide.		
+347	systematic	adjective	có hệ thống; có phương pháp			3725909	We'll begin a systematic search of the town.		
+348	outsider	noun	người ngoài cuộc; người không thể cho nhập bọn			3727794	Outsiders make Tom nervous.	6275269	Người lạ khiến Tom bối rối
+349	prevail	verb	+ against, over) thắng thế, chiếm ưu thế; khiến, thuyết phục			23045	We must prevail against our rivals by all means.		
+353	observer	noun	người theo dõi, người quan sát; người tuân theo, người tôn trọng			58967	The fact is apparent to the most casual observer.		
+364	collective	adjective	tập thể; chung; tập họp			5984715	Role-Language includes male and female collective nouns in Japanese.		
+367	repayment	noun	sự trả lại; sự báo đáp, sự đền đáp			12080752	Student loan repayment begins next month.		
+369	marketplace	noun	nơi họp chợ			10910371	There's a fountain in the middle of the marketplace.		
+374	proxy	noun	sự uỷ nhiệm, sự uỷ quyền; giấy uỷ nhiệm bầu thay; sự bầu thay			8657122	Are you authorized to act as her proxy?		
+375	politically	adverb	về mặt chính trị; láu, mưu mô, xảo quyệt, lắm đòn phép			5598645	Tom claims he's not racist but just politically incorrect.		
+377	municipal	adjective	thành phố, (thuộc) đô thị, (thuộc) thị xã			456341	Many offices of the municipal government are in the town hall.	5754238	Nhiều văn phòng của chính quyền thành phố nằm trong tòa thị chính.
+379	tonne	noun	[[|]] tn tấn (1000 kg)			12398017	Every month, tonnes of rubbish end up in landfill.		
+383	barrel	noun	thùng tròn, thùng rượu; thùng (lượng chứa trong thùng)			11363949	I hope you didn't hurt your back while lifting this barrel.	11363955	Tôi hy vọng bạn đã không bị đau lưng trong lúc nâng cái thùng này.
+389	mandate	noun	lệnh, trát; sự uỷ nhiệm, sự uỷ thác; sự uỷ mị			7567952	Company regulations mandate that workers use protective eyewear.		
+394	donor	noun	người cho, người tặng, người biếu; người quyên cúng			1521337	Take blood from the donor.	1566063	Nhận máu từ người hiến.
+395	gamble	noun	cuộc đánh bạc, cuộc may rủi			1547677	So you lost all your money? That'll teach you to gamble.	1547676	Anh thua hết tiền rồi phải không? Điều đó sẽ dạy cho anh đừng có đánh bạc.
+399	tighten	verb	chặt, căng, khít lại; căng ra, căng thẳng ra; mím chặt (môi)			318365	Critics are coming down hard on tightened economic restrictions.		
+400	amend	verb	sửa cho tốt hơn, làm cho tốt hơn; cải thiện; bồi bổ, cải tạo (đất)			241395	The Diet is likely to amend this unpopular law.		
+401	squeeze	noun	sự ép, sự vắt, sự siết, sự véo; sự ôm chặt; đám đông; sự chen chúc			1728259	Have you ever squeezed an orange?	9917681	Bạn đã bao giờ vắt cam chưa?
+407	neutral	adjective	trung lập; trung tính; , (động vật học) vô tính			1324143	A neutral work is the work of a coward.		
+408	axis	noun	trục; tia xuyên; trục Béc-lin, Rô-ma, Tô-ki-ô (khối liên minh)			10795291	Is there a possibility of the earth's axis shifting?		
+413	scrap	noun	mảnh nhỏ, mảnh rời; đầu thừa đuôi thẹo, mấu thừa			24198	She scraped her shoes clean before she entered the house.	9015820	Trước khi vào nhà, cô ấy đã cọ giày của mình cho sạch.
+415	uncertain	adjective	không chắc, còn ngờ; hay thay đổi, không kiên định; không đáng tin cậy			298777	He is uncertain about his future.	9769232	Anh ấy không chắc chắn về tương lai của mình.
+417	pipeline	noun	ống dẫn dầu; đường lấy tin riêng			50745	The single pipeline serves all the house with water.		
+419	suicide	noun	sự tự sát, sự tự tử, sự tự vẫn; hành động tự sát; người tự tử						
+420	terror	noun	sự kinh hãi, sự khiếp sợ; sự khủng bố			66869	Anne lived in terror of being captured by Nazis.		
+421	quota	noun	phần (phải đóng góp hoặc được chia); chỉ tiêu			73737	We will begin by considering the concept of "quota".		
+424	trustee	noun	người được uỷ thác trông nom			7130354	Tom served as a trustee for three years.		
+426	domain	noun	đất đai, tài sản, dinh cơ, ruộng nương nhà cửa (của địa chủ...)			2953151	It's time for you to renew your domain name.		
+427	frontier	noun	biên giới; giới hạn (của văn minh); Ở biên giới			320103	The soldiers proceeded to the frontier with caution.		
+428	seize	verb	chiếm đoạt, cướp lấy, nắm lấy; tóm bắt (ai); nắm vững, hiểu thấu	/siːz/		8357936	I was seized with fear.	9815461	Tôi đã bị trói chặt bởi sự sợ hãi.
+429	beneficiary	noun	người hưởng lợi, người thụ hưởng, người thụ ích; người nhận (tiền)			6479768	Sami was the beneficiary of a life insurance policy.		
+431	capitalism	noun	chủ nghĩa tư bản			433656	Capitalism is the exploitation of man by man. Communism is the exact opposite.	9056983	Chủ nghĩa tư bản là sự bóc lột loài người do loài người gây ra. Chủ nghĩa cộng sản thì hoàn toàn trái ngược với điều đó.
+433	readily	adverb	sẵn sàng; vui lòng, sẵn lòng; dễ dàng, không khó khăn gì			7904020	In Russia, canned salmon is readily available in stores.		
+434	fraction	noun	phân số; phần nhỏ, miếng nhỏ; sự chia bánh thánh			9951068	Any whole number can be written as a fraction.		
+437	solely	adverb	duy nhất, độc nhất			619936	Are you from a planet solely populated by women?		
+438	capitalization	noun	sự viết bằng chữ hoa, sự in bằng chữ hoa						
+441	diplomat	noun	nhà ngoại giao; người khéo giao thiệp; người có tài ngoại giao			373246	A hundred and fifty diplomats came to that conference.	9056942	Đã có một trăm năm mươi nhà ngoại giao đã tới tham dự hội nghị đó.
+449	lessor	noun	chủ cho thuê theo hợp đồng (nhà, đất)						
+453	statutory	adjective	luật; do luật pháp quy định; theo đúng luật			2514700	Statutory law is written and passed by a legislature.		
+463	slump	noun	sự hạ giá nhanh, sự sụt giá bất thình lình; sự khủng hoảng kinh tế			1969277	The Taiwanese dollar appreciated, causing Taiwanese exports to slump.		
+464	lag	noun	người tù khổ sai; án tù khổ sai	/læɡ/		9279947	The jet lag is really starting to hit Tom.		
+465	volatile	adjective	dễ bay hơi; không kiên định, hay thay đổi; nhẹ dạ; vui vẻ, hoạt bát			4512609	She had a very volatile relationship with her sister.		
+467	sack	noun	bao tải; áo sắc (một loại áo choàng của đàn bà); (từ lóng) cái giường			28142	It is hard for an empty sack to stand straight.	8990275	Phú quý sinh lễ nghĩa.
+473	render	verb	trả, trả lại, hoàn lại; dâng, nộp, trao; đưa ra, nêu ra			281802	Japanese food terms are difficult to render into other languages.		
+474	coup	noun	việc làm táo bạo; hành động phi thường			63055	The coup attempt was foiled at the last moment.		
+475	bundle	noun	bó; bọc, gói	/ˈbʌnd(ə)l/		288058	He set up a bundle of firewood.	8900879	Anh ấy buộc một bó củi.
+478	issuance	noun	sự phát; sự phát hành; sự cho ra						
+479	capitalist	noun	nhà tư bản			279680	Edward, the venture capitalist, hit the jackpot in the oil business.	12007237	Edward - một nhà đầu tư mạo hiểm, đã kiếm được bộn tiền từ ngành dầu mỏ.
+480	capitalize	verb	tư bản hoá, chuyển thành tư bản; dùng làm vốn; lợi dụng			320023	The first word of every sentence should be capitalized.		
+482	differential	adjective	khác nhau, phân biệt, chênh lệch; vi phân; vi sai			9198564	Tom taught himself differential calculus.	11204785	Tom tự học toán vi phân.
+483	amortization	noun	sự truyền lại, sự để lại (tài sản); sự trả dần, sự trừ dần (món nợ)						
+484	unfair	adjective	bất công, không công bằng, thiên vị (người); không ngay thẳng, không đúng đắn; gian tà, gian lận			3453787	I think this is a very unfair debate.	10703676	Tôi nghĩ đây là một cuộc tranh luận rất không công bằng.
+487	inter	verb	chôn, chôn cất, mai táng			6684380	Tom was interred in a small cemetery.		
+489	elite	adjective	ưu tú, xuất sắc			4282868	Fight back against the oppression of the ruling elite.		
+491	nationalist	noun	người theo chủ nghĩa dân tộc			8608546	"India for the Hindus" is a Hindu nationalist slogan.		
+494	simultaneously	adverb	đồng thời, xảy ra cùng một lúc, làm cùng một lúc			11353366	Ziri got sick with a number of things simultaneously.		
+495	broadly	adverb	rộng, rộng rãi; chung, đại khái, đại thể			11759226	The temperatures we had all week were broadly similar.		
+499	conglomerate	noun	khối kết; cuội kết			396755	Drop by drop, the water can conglomerate into a lake.		
+505	simulation	noun	sự giả vờ, sự giả cách; sự đóng vai, sự thủ vai			268276	The numerical values shown above derive from Hobson's simulation.		
+506	senator	noun	thượng nghị sĩ			268291	The senator charged that I had distorted the data.		
+507	adoption	noun	sự nhận làm con nuôi; sự nhận làm bố mẹ nuôi			754826	The puppy's single good eye begs me for adoption.		
+509	standardize	verb	tiêu chuẩn hoá			275004	It's difficult to standardize language for a multi-ethnic nation.		
+511	consolidation	noun	sự làm vững chắc, sự làm củng cố; sự hợp nhất, sự thống nhất			6218111	The consolidation of the industry continues with today's acquisition.		
+513	sensible	adjective	có thể cảm giác được, có thể cảm thấy được; dễ nhận thấy			71312	It was sensible of you to follow her advice.		
+516	deploy	noun	sự dàn quân, sự dàn trận, sự triển khai			9964886	When Tom crashed his car, the airbags deployed instantly.		
+517	macroeconomic					8904708	High unemployment remains the most serious macroeconomic problem.		
+518	concession	noun	sự nhượng, sự nhượng bộ; sự nhường (đất đai...)			59462	We would appreciate it if you grant us this concession.		
+520	contingent	adjective	ngẫu nhiên, tình cờ, bất ngờ; còn tuỳ thuộc vào, còn tuỳ theo			23495	Our departure tomorrow is contingent on fair weather.		
+523	privately	adverb	riêng, tư, cá nhân; tư nhân; riêng, mật, kín (về vấn đề, cuộc họp )			292273	He contrived a means of speaking to Nancy privately.		
+524	guerrilla	noun	du kích, quân du kích; chiến tranh du kích ((cũng) guerilla war)			5257491	Tom headed a guerrilla insurgency against French colonial rule.		
+528	repurchase	verb	mua lại						
+529	denote	verb	biểu hiện, biểu thị, chứng tỏ, chỉ rõ; có nghĩa là; bao hàm (nghĩa)			483703	The tilde is used in math to denote equivalence.		
+531	plunge	noun	sự lao mình xuống (nước); cái nhảy đâm đầu xuống (nước... )			45210	Many people were plunged into distress by the news.		
+532	intensive	adjective	mạnh, có cường độ lớn; làm mạnh mẽ, làm sâu sắc; tập trung sâu			6760299	I studied French intensively for three weeks last winter.		
+533	nonetheless	adverb	tuy nhiên, dù sao			10191198	They won the game, but have been eliminated nonetheless.		
+538	legally	adverb	về phương diện pháp lý; hợp pháp, đúng pháp luật			281193	In Japan, people become legally of age at twenty.		
+540	empirical	adjective	theo lối kinh nghiệm, kinh nghiệm chủ nghĩa			1439896	Grammar is an empirical science, not a theoretical one.		
+541	revive	verb	làm sống lại, làm tỉnh lại; đem diễn lại			42551	That will help revive a fashion of the past.		
+544	array	noun	sự dàn trận, sự bày binh bố trận; lực lượng quân đội			8405738	She dated an endless array of bad boys.		
+545	ballot	noun	lá phiếu; sự bỏ phiếu kín; tổng số phiếu (bỏ vào thùng)			246174	Voters cast their ballots for mayor every four years.		
+546	treasury	noun	kho bạc, ngân khố; ngân quỹ, quỹ; bộ tài chính (Anh); kho			1594669	It is an ancient midden, presently an archaeological treasury.		
+547	intermediary	adjective	Ở giữa; trung gian, đóng vai trò hoà giải			10134571	Until that day we had spoken only through intermediaries.		
+549	boast	noun	lời nói khoác; sự khoe khoang; niềm tự kiêu, niềm kiêu hãnh			42794	It's not a thing one can well boast of.		
+550	militant	adjective	chiến đấu			7366089	Ali Ideflawen is a Kabyle militant singer.		
+551	discourage	verb	làm mất hết can đảm, làm chán nản, làm ngã lòng, làm nản lòng			56032	Don't let this discourage you from trying it again.		
+552	hierarchy	noun	hệ thống cấp bậc; thứ bậc, tôn ti (trong giới tu hành công giáo, trong chính quyền, trong các tổ chức... )			241131	There's a very rigid hierarchy in the Civil Service.		
+554	fate	noun	thiên mệnh, định mệnh, số mệnh, số phận; thần mệnh			2148868	There is no escape from fate.	6275258	Thật khó mà thoát khỏi số phận.
+555	widen	verb	làm cho rộng ra, nới rộng ra, mở rộng; làm lan rộng, khuếch trưng			8777605	They're trying to widen the road to the village.		
+561	gang	noun	đoàn, tốp, toán, kíp; bọn, lũ; băng đảng; bộ (đồ nghề...)			1092978	Tom seems to be a member of a gang.		
+567	robust	adjective	khoẻ mạnh, tráng kiện, cường tráng; làm mạnh khoẻ; đòi hỏi sức mạnh			295305	So far from being robust, he was extremely weak.		
+568	brokerage	noun	sự môi giới; nghề môi giới			12033011	Tom works next door to an insurance brokerage.		
+575	incremental	adjective	sự lớn lên; tiền lãi, (thuộc) tiền lời			7745005	I enjoy the slow buildup of progress in incremental games.		
+576	fighter	noun	chiến sĩ, chiến binh, người đấu tranh, người chiến đấu			3889351	This fighter jet is one of Russia's fastest weapons.		
+578	grip	noun	rãnh nhỏ, mương nhỏ; sự thu hút (sự chú ý)			307584	They got into the grip of ignorance and poverty.		
+579	mathematical	adjective	toán, toán học; đúng, chính xác (bằng chứng... )			291075	He is involved in working out the mathematical problem.		
+581	underwrite	verb	ký ở dưới; bảo hiểm (tàu thuỷ, hàng hoá); bao tiêu, bảo lãnh			7051053	The investor class underwrites a lot of unprofitable startups.		
+583	correlate	noun	thể tương liên, yếu tố tương liên			7267391	Sami doesn't think that these things are correlated.		
+588	multiplier	noun	số nhân; máy nhân, điện kế nhân; người làm cho bội (tăng) lên						
+590	adverse	adjective	đối địch, thù địch, nghịch lại, chống đối; bất lợi, có hại; ngược			4184611	Our plane was cancelled because of adverse weather conditions.		
+591	suspicion	noun	sự ngờ, sự nghi ngờ, sự ngờ vực; tí, chút			260038	I had a suspicion that he would leave me.		
+592	virtue	noun	đức, đức hạnh; đức tính, tính tốt; trinh tiết, tiết nghĩa			20061	Hypocrisy is the homage that vice pays to virtue.		
+593	flee	verb	chạy trốn, bỏ chạy; lẩn trốn; biến mất; qua đi, trôi qua	/ˈfliː/		36718	Flee ever so fast, you cannot flee your fortune.		
+594	bureaucracy	noun	quan lại, công chức (nói chung); bọn quan liêu; thói quan liêu			7856722	Algeria needs to reduce bureaucracy to attract foreign investments.		
+598	legitimate	adjective	hợp pháp; chính đáng; chính thống; có lý, hợp lôgic			32498	The Mafia uses legitimate business operations as a front.		
+600	behavioral					11969319	Cognitive behavioral therapy doesn't work for everything or everyone.		
+601	tangible	adjective	có thể sờ mó được, hữu hình			12989775	Everything tangible relating to a computer can be called 'hardware'.		
+607	explicit	adjective	rõ ràng, dứt khoát; nói thẳng (người); hiện			252750	I gave you explicit instructions not to touch anything.		
+608	breakdown	noun	sự hỏng máy (ô tô, xe lửa); sự sút sức, sự suy nhược			1525655	He drives a breakdown lorry.	1566054	Anh ấy lái một chiếc xe tải tàn tạ.
+610	bail	noun	tiền bảo lãnh; người bảo lãnh			553687	He bailed on us just when we needed him.		
+611	incumbent	noun	người đương nhiệm, người giữ một chức vụ; người giữ một thánh chức			1153929	His speeches resemble the straight-to-the-point style of his incumbent.		
+614	outflow	noun	sự chảy mạnh ra (của nước); sự đi ra, sự thoát ra, sự chảy ra			13639246	The sudden outflow of capital from the country worried international investors.		
+615	albeit	conjunction	mặc dù, dù, dẫu			11822119	Igor looked like his normal self, albeit traumatized a bit.		
+616	tricky	adjective	xảo quyệt, lắm thủ đoạn, mưu mẹo, xỏ lá, láu cá, mánh lới			9131473	Everything is tricky; man can't explain things with talk.		
+617	spokesman	noun	người phát ngôn			6013127	He is a paid spokesman for the oil industry.		
+619	contingency	noun	sự ngẫu nhiên, sự tình cờ; việc bất ngờ; món chi tiêu bất ngờ			4902731	Do you have a contingency plan in place?		
+624	judicial	adjective	do toà án xét xử, do toà quyết định; bị Chúa trừng phạt			9199600	Some people say that the judicial system is rigged.		
+625	certainty	noun	điều chắc chắn; vật đã nắm trong tay; sự tin chắc, sự chắc chắn			4106543	I can say with certainty that he hates me.		
+629	rebuild	verb	(ngoại động từ, nội động từ) Xây dựng lại hoặc làm mới	/ɹiːˈbɪld/		3902346	We need to rebuild the population of the town.		
+630	corrupt	adjective	bị đút lót, bị mua chuộc, ăn hối lộ; đồi bại, thối nát, mục nát			28494	Easy living corrupted the warrior spirit.	1564367	Cuộc sống dễ dãi băng hoại tinh thần binh sĩ.
+632	proposition	noun	lời đề nghị, kế hoạch, đề xuất, dự kiến đề ra			6866408	My friend came to me with a business proposition.		
+633	litigation	noun	sự kiện tụng, sự tranh chấp			11541536	J.K. Rowling uses aggressive litigation to silence her critics.		
+634	amid	preposition	giữa, ở giữa ((nghĩa đen) & (nghĩa bóng)); trong quá trình			315068	She was standing amid the ruins of the castle.		
+640	handful	noun	nhúm, (một) nắm; (một) ít (người... ); người khó chịu, việc khó chịu			296681	He scooped up sand by the handful.	1570323	Anh ấy múc một tay đầy cát.
+643	unchanged	adjective	không thay đổi, như cũ, y nguyên			5160610	I left Tom's sentence alone despite the unchanged spelling mistake.		
+644	queue	noun	đuôi sam			1985518	The queue is too long at the ticket office.	8996753	Hàng chờ trước phòng vé quá dài.
+645	bidder	noun	người trả giá; người mời; người xướng bài (bài brit)			6783652	The contract was awarded to the lowest bidder.		
+647	deliverable					8658033	You will notice a list of deliverables near the beginning of the document.		
+650	odds	noun	sự chênh lệch; sự so le; sự khác nhau; sự xung đột, sự bất hoà			27149	The drawer is stuffed full of odds and ends.		
+653	allegation	noun	sự viện lý, sự viện lẽ			5992327	Do you have any evidence to support your allegations?		
+654	redemption	noun	sự mua lại, sự chuộc lại (vật cầm thế); sự trả hết (nợ)			3148811	Redemption is a big problem in the American culture.		
+655	downward	adjective	xuống, đi xuống, trở xuống; xuôi (dòng)			11260597	She laid the picture face downwards on the table.	11260598	Cô ấy đã đặt úp bức tranh lên bàn.
+659	depreciate	verb	làm sụt giá, làm giảm giá			10114570	Does the Algerian dinar have to be depreciated again?		
+671	info	noun	thông tin không chính xác (viết tắt) của informal information			6617121	Recently I'm gathering up info on our upcoming vacation.		
+673	secular	adjective	trăm năm một lần; trường kỳ, muôn thuở; già, cổ			14108609	America was founded as a secular nation.	14109361	Hoa Kì được khai sinh là quốc gia thế tục.
+674	cease	verb	dừng, ngừng, ngớt, thôi, hết, tạnh	/siːs/		7445700	To live without hope is to cease to live.		
+675	distress	noun	nỗi đau buồn, nỗi đau khổ, nỗi đau đớn			45210	Many people were plunged into distress by the news.		
+677	sterling	adjective	thật, đúng tuổi (tiền, kim loại quý); có chân giá trị			554925	His supervisor gave him a sterling recommendation.		
+678	legacy	noun	tài sản kế thừa, gia tài, di sản			13627794	Make sure the API is backward compatible so that legacy clients can also use it.	13628426	Hãy đảm bảo API này tương thích ngược để các máy khách cũ cũng dùng được.
+680	autonomy	noun	sự tự trị; quyền tự trị; nước tự trị, khu tự trị			10987449	Mali granted more autonomy to its Tuareg region.		
+681	commander	noun	người điều khiển, người cầm đầu người chỉ huy, sĩ quan chỉ huy			802701	They were beginning to lose faith in their commander.		
+684	incorporation	noun	sự sáp nhập, sự hợp nhất; sự hợp thành tổ chức, sự hợp thành đoàn thể			329426	The articles of incorporation have finally been completed for our Digital Groove Club.		
+686	batch	noun	mẻ (bánh); đợt, chuyển; khoá (học)			8308499	FTIR screening tests should be performed on this batch.		
+691	invasion	noun	sự xâm lược, sự xâm chiếm, sự xâm lấn; sự lan tràn, sự tràn ngập			56997	This book deals with the invasion of the Romans.		
+692	bondholder	noun	người giữ phiếu nợ của công ty, người giữ phiếu quốc trái						
+694	intrinsic	adjective	bản chất, thực chất; bên trong; Ở bên trong			9694653	Tom lacks intrinsic motivation to study French.		
+697	computation	noun	sự tính toán, sự ước tính			7071528	Machine learning demands a lot of computation.	13426487	Học máy yêu cầu rất nhiều sức mạnh tính toán.
+698	diplomatic	adjective	ngoại giao; có tài ngoại giao; có tính chất ngoại giao			5861556	The two nations have had no diplomatic relations for nearly three decades.	8960959	Hai quốc gia không có quan hệ ngoại giao với nhau trong gần ba thập kỷ.
+706	optimization	noun	sự tối ưu hoá			11891736	Have you worked on process optimization projects before?		
+709	spectrum	noun	hình ảnh; phổ, quang phổ			12483993	Carbon arc lamps emit a spectrum similar to sunlight.		
+710	tuple	noun	một dãy hữu hạn các số hạng, một danh sách hữu hạn, một tập hợp hữu hạn có thứ tự			13752695	Tuples are immutable in Python.		
+711	magnitude	noun	tầm lớn, độ lớn, lượng; tầm quan trọng, tính chất trọng đại; cấp sao			2662636	You need to understand the magnitude of the problem.		
+718	intervene	verb	xen vào, can thiệp; Ở giữa, xảy ra ở giữa			1754520	Maybe the village elders will intervene to reconcile them.		
+719	repertoire	noun	vốn tiết mục biểu diễn (của một nghệ sĩ, một đội văn công) ((cũng) repertory)			9192641	I want to keep bulking up my repertoire.		
+720	halt	noun	sự tạm nghỉ, sự tạm dừng lại (trong lúc đang đi... ); ga xép			271982	The blue sports car came to a screeching halt.		
+722	shed	noun	lán, túp lều (đề hàng hoá, dụng cụ); chuồng (trâu, bò, ngựa)			66912	I cannot shed a tear for that horrible man.		
+724	whereby	adverb	do cái gì, bằng cách gì; nhờ đó, bởi đó			7848816	But he said: Lord God, whereby may I know that I shall possess it?		
+726	wholly	adverb	toàn bộ, hoàn toàn			49114	The company is wholly owned by the local government.		
+727	supposedly	adverb	cho là, giả sử là; nói như là, làm như là			7126959	Supposedly, Tom will get out of prison on Monday.		
+728	crude	adjective	nguyên, sống, thô, chưa luyện; chưa chín, còn xanh (quả cây)			1202192	Tom said something crude about the way Mary was dressed.	4789651	Tom nói điều gì đó thô thiển về cách ăn mặc của Mary.
+729	commissioner	noun	người được uỷ quyền; uỷ viên hội đồng			1552	It wasn't me, commissioner!	5763	Sếp à, không phải tôi đâu!
+731	protocol	noun	nghi thức ngoại giao, lễ tân; vụ lễ tân (của bộ ngoại giao)			8495935	According to diplomatic protocol, this information cannot be disclosed.		
+732	constrain	verb	bắt ép, ép buộc, cưỡng ép, thúc ép; dằn xuống, nén, chế ngự, ghìm lại			22985	We are constrained to and restrained from an action.		
+735	blank	adjective	để trống, để trắng (tờ giấy...); không nạp chì; giả	/blæŋk/		11311525	My brother really doesn't know what to do with these blank CDs.	11311528	Anh trai tôi thực sự không biết phải làm gì với những đĩa CD trắng này.
+737	legislature	noun	cơ quan lập pháp			2514700	Statutory law is written and passed by a legislature.		
+742	liquidation	noun	sự thanh toán (nợ... )			5279180	They're holding a liquidation sale.		
+757	accrual	noun	sự dồn lại, sự tích lại; số lượng dồn lại, số lượng tích lại						
+761	conditional	verb	ước định, quy định; tuỳ thuộc vào, quyết định bởi			14042385	There are four main types of conditional clauses.	14042801	Có bốn kiểu câu điều kiện chính.
+766	exile	noun	sự đày ải, sự đi đày hay sự lưu đày; người bị đày ải, người đi đày			303625	He was exiled from his country.	9015873	Anh ta đã bị trục xuất ra khỏi đất nước của mình.
+769	explicitly	adverb	rõ ràng, dứt khoát			1126671	The government explicitly declared its intention to lower taxes.		
+770	clever	adjective	lanh lợi, thông minh, khôn khéo, khôn ngoan			53806	Jane is as clever as any girl in her class.	1574525	Jane thông minh như những đứa bé gái khác trong lớp của nó.
+772	payback	noun	lợi tức thu được từ một cuộc đầu tư			8676868	It's payback for wrongdoing in a previous life.		
+774	semi	noun	nhà chung tường			11681427	Semis are allowed to drive in Algiers with proper permits.		
+777	continuously	adverb	liên tục, liên tiếp			1123060	The sale of beer in Germany is decreasing continuously.		
+780	tier	noun	tầng, lớp; bậc (của một hội trường, một giảng đường)			2426934	John is obsessed about getting into a top tier university.		
+782	inadequate	adjective	không tương xứng, không xứng, không thích đáng, không thoả đáng			4409858	What percentage of illnesses are associated with inadequate diets?		
+783	acre	noun	mẫu Anh (khoảng 0, 4 hecta); cánh đồng, đồng cỏ			6244631	Tom bought an acre of land near the lake.		
+784	levy	noun	sự thu (thuế); tiền thuế thu được; sự tuyển quân; số quân tuyển được			1126558	The airport improvement levy seems higher than last year.		
+785	freely	adverb	tự do, tuỳ thích, không gò bó, thoải mái; rộng rãi, hào phóng			318843	Now that Father is gone, we can talk freely.		
+786	reliance	noun	sự tin cậy, sự tín nhiệm; nơi nương tựa			11603042	We need to reduce our reliance on foreign oil.		
+787	covenant	noun	hiệp ước, hiệp định, thoả ước; điều khoản (của bản hiệp ước... )						
+789	prosecute	verb	theo đuổi, tiếp tục (việc nghiên cứu... ), tiến hành (cuộc điều tra... ); hành (nghề... )			317871	The public servant leaked the secret and he was prosecuted for revealing a state secret.	13870257	Người công chức đã rò rỉ bí mật và đã bị khởi tố vì tiết lộ bí mật quốc gia.
+790	materially	adverb	vật chất, hữu hình; cụ thể						
+792	procurement	noun	sự kiếm được, sự thu được, sự mua được			64664	We are trying to clarify your future procurement requirements.		
+793	clash	noun	tiếng chan chát, tiếng loảng xoảng; sự không điều hợp (màu sắc)	/klaʃ/		5145568	Every now and then they clash over their differences.		
+795	prosecution	noun	sự theo đuổi, sự tiếp tục (công việc nghiên cứu... ); sự tiến hành (việc điều tra... )			239087	The prosecution condemned the defendant for kidnapping a child.		
+796	nasty	adjective	bẩn thỉu; dơ dáy; kinh tởm, làm buồn nôn; xấu, khó chịu, làm bực mình			697833	He gave me a nasty punch to the face.		
+799	operative	adjective	có tác dụng, có hiệu lực; thực hành, thực tế; (thuộc) mổ xẻ			2622587	There was also a general paucity of trained operatives.		
+800	privatize	verb	tư hữu hoá, tư nhân hoá			7863184	Algeria needs an ambitious program to privatize public utilities.		
+802	doctrine	noun	học thuyết, chủ nghĩa; nguyên tắc			46784	That doctrine will no doubt lead to dismal consequences.		
+803	distort	verb	vặn vẹo, bóp méo, làm méo mó; bóp méo, xuyên tạc (sự việc... )			1569414	Get the facts first. You can distort them later.		
+804	triple	adjective	có ba cái, gồm ba phần; ba lần, gấp ba			1989454	I think I'm going to make a triple camomile.		
+807	manipulate	verb	vận dụng bằng tay, thao tác; lôi kéo, vận động (bằng mánh khoé)			5695942	A puppet doesn't know that it is being manipulated.		
+809	alpha	noun	chữ anfa	/ˈælfə/		6741754	Alpha is the first letter of the Greek alphabet.		
+813	antitrust	adjective	chống lại các tơ-rớt (trust), chống độc quyền						
+814	practitioner	noun	thầy thuốc đang hành nghề; luật sư đang hành nghề			6583538	She was arrested for being an unlicensed medical practitioner.		
+815	prosperity	noun	sự thịnh vượng, sự phát đạt, sự phồn vinh, sự thành công			241370	The prosperity of a country depends upon its citizens.		
+816	riot	noun	sự náo động, sự náo loạn, sự tụ tập phá rối (trật tự công cộng... )			43976	The riot was soon put down by the police.		
+821	reinvest					7127719	How much money have they reinvested in the community?		
+823	provincial	adjective	tỉnh; có tính chất tỉnh lẻ, có tác phong tỉnh lẻ (đối với thủ đô)			13953767	Hangzhou is the provincial capital of Zhejiang Province.	13954908	Hàng Châu là tỉnh lị của tỉnh Chiết Giang.
+826	concede	verb	nhận, thừa nhận; cho, nhường cho; thua			9182434	They concede most of their goals from set pieces.		
+833	veto	noun	quyền phủ quyết; sự phủ quyết, sự bác bỏ; sự nghiêm cấm			682316	The President vetoed the law after Congress passed it.		
+834	instant	noun	lúc, chốc lát; , (thông tục) đồ ăn uống dùng ngay được			2616330	He was hit by a falling rock and died instantly.	11584705	Một tảng đá rơi xuống khiến anh ta tử vong tại chỗ.
+835	ceasefire	noun	như cease-fire			13409382	We don't need a ceasefire to end the war.		
+836	handset	noun	máy thu phát cầm tay. Ống nghe			3238057	Tom has a cordless phone with two handsets.		
+837	sentiment	noun	tình, tình cảm, cảm xúc; cảm nghĩ, ý kiến			2785910	I didn't even know that these sentiments still existed.		
+838	vest	noun	áo lót; áo gi lê			34010	You need to reverse your vest, it's back to front.		
+842	parity	noun	sự ngang hàng, sự ngang bậc; sự tương đương sự tương tự, sự giống nhau			8078043	I hope that there will be parity amongst people someday.		
+844	centralize	verb	tập trung; quy về trung ương			8328522	Algeria needs to get rid of its centralized bureaucracy.		
+845	sovereign	adjective	tối cao; có chủ quyền; hiệu nghiệm, thần hiệu			13064194	Canada is a sovereign nation.	13351010	Canada là một quốc gia có chủ quyền.
+846	estimation	noun	sự đánh giá; sự ước lượng; sự kính mến, sự quý trọng			250780	In my estimation, he is an honest man.		
+849	lucrative	adjective	có lợi, sinh lợi, hái ra tiền			6451334	Sami began a lucrative career as a diamond trader.		
+850	stabilize	verb	làm cho vững vàng; bình ổn, làm ổn định			10077857	Algeria needs to stabilize and reinforce its home front.		
+852	molecule	noun	phân tử			681504	Each molecule in our body has a unique shape.		
+853	variability	noun	tính hay thay đổi; tính hay biến đổi; tính biến thiên			8904642	Agriculture is vulnerable to weather and climate variability.		
+857	bribe	noun	của đút lót, vật đút lót, vật hối lộ			2628467	The police officer accepted a bribe.	3140266	Sĩ quan cảnh sát đồng ý nhận hối lộ.
+861	militia	noun	dân quân			681469	The Mahdi Army is a private militia in Iraq.		
+864	controller	noun	người kiểm tra, người kiểm soát			241029	Air traffic controller is an extremely high pressure job.		
+866	shield	noun	cái mộc, cái khiên; tấm chắn, lưới chắn (ở máy)			3680433	He bought a shield and a sword.	8993960	Anh ấy đã mua một cái kiếm và một cái khiên.
+867	pact	noun	hiệp ước, công ước			10114742	Do Algeria and Tunisia need a mutual defense pact?		
+868	discretion	noun	sự tự do làm theo ý mình; sự thận trọng; sự suy xét khôn ngoan			657067	I hope I can count on your discretion.		
+870	supervision	noun	sự trông nom, sự giám sát			5363267	Under supervision, he looks after his clients much better.		
+872	dictate	noun	mệnh lệnh, tiếng gọi; sự bức chế			268334	My boss dictated a letter for his secretary to type.		
+873	purely	adverb	hoàn toàn, chỉ là; trong, trong sạch; trong trắng			323015	The first point that requires clarification is that the design was purely experimental.	337906	Điểm đầu tiên cần làm rõ là bản thiết kế chỉ mang tính cách thí nghiệm.
+876	minimal	adjective	rất nhỏ li ti; tối thiểu			7136381	I think that the economic impact will be minimal.		
+879	vector	noun	một phần tử trong không gian véctơ; vật mang các bệnh			3504170	What is the difference between raster and vector graphics?		
+881	endowment	noun	sự cúng vốn cho (một tổ chức... ); vốn cúng cho (một tổ chức... )			1534333	The university's endowment has decreased steadily over the last ten years.		
+889	slash	noun	vết chém, vết rạch, vết cắt; đường rạch, đường cắt (ở áo phụ nữ... )			11631429	Gunter used a huge knife to slash Amelia's tires.		
+891	logistics	noun	logictic; ngành hậu cần, ngành tiếp vận			7861351	He wants to start a logistics company in Algeria.		
+892	scarce	adjective	khan hiếm, ít có, thiếu, khó tìm			24203	Scarcely had I reached home before the telephone rang.		
+895	follower	noun	người theo, người theo dõi; người theo (đảng, phái... )	/ˈfɑːləwɜː/		7237467	Sami loves to read what his YouTube followers think.		
+896	torture	noun	sự tra tấn, sự tra khảo; cách tra tấn; nỗi giày vò, nỗi thống khổ			1559502	The government tortured the citizen to make him confess.		
+897	crunch	noun	sự nhai gặm; sự nghiền; tiếng nghiến, tiếng răng rắc, tiếng lạo xạo			237952	The recession has put the crunch on wage laborers.		
+899	receiver	noun	người nhận, người lĩnh; người chứa chấp đồ trộm cắp			7061783	Mary shifted the phone receiver to her other ear.		
+904	encyclopedia	noun	bộ sách bách khoa; sách giáo khoa về kiến thức chung	/ɪnˌsaɪkləˈpiːdiə/		3573946	An encyclopedia is a repository of knowledge and wisdom.		
+905	lump	noun	cục, tảng, miếng; vón cục; cái bướu, chỗ sưng u lên, chỗ u lồi lên			21664	Please put a lump of sugar in my coffee.		
+906	momentum	noun	động lượng, xung lượng; đà			281041	As the days passed, our campaign grew in momentum.		
+907	probe	noun	cái thông, cái que thăm (để dò vết thương... ); máy dò, cái dò, cực dò			8132952	We have already sent rockets and probes to Mars.		
+908	aversion	noun	sự ghét; ác cảm; sự không thích, sự không muốn; cái mình ghét	/əˈvɜːʒən/		4383791	I developed an aversion toward the word "awesome".		
+912	yuan	noun	nhà Nguyên (1271 - 1368); đơn vị tiền tệ của Đài Loan			13898026	Can you lend me ten thousand yuan?	13898193	Bạn có thể cho tôi vay mười nghìn tệ được không?
+914	liberty	noun	tự do, quyền tự do; sự tự tiện, sự mạn phép; đặc quyền			245231	I'm afraid I'm not at liberty to do that.		
+919	tobacco	noun	thuốc lá; cây thuốc lá ((cũng) tobacco-plant)			2820729	You'll have a hard time getting pipe tobacco here.		
+920	unpopular	adjective	không có tính chất quần chúng			291938	He is unpopular for some reason.	6618616	Không hiểu sao, mọi người không ưa hắn.
+921	confine	verb	giam giữ, giam hãm, giam cầm, nhốt giữ lại; hạn chế			25623	The prince was confined in the castle for three years.	9735723	Hoàng tử đã bị nhốt trong tòa lâu đài đó 3 năm.
+923	quantify	verb	xác định số lượng			8161148	It's difficult to quantify how bright her personality is.		
+926	persist	verb	kiên gan, bền bỉ; khăng khăng, cố chấp; vẫn còn, cứ dai dẳng			26215	You should persist in your efforts to learn English.		
+927	gauge	noun	máy đo (sức gió, chiều cao của thuỷ triều, lượng nước mưa... )			2253663	Gauges are used to measure the thickness of wire.		
+929	corn	noun	chai (chân)	/kɔːn/		38398	Corn is an important crop in the United States.	1575372	Bắp là hạt giống quan trọng trong nước mỹ.
+930	skeptical	adjective	hoài nghi, đa nghi, hay ngờ vực			6259515	Tom told Mary that he thought John was skeptical.		
+931	legislative	adjective	làm luật, lập pháp			7856556	In Algeria, we have legislative elections every five years.		
+932	independently	adverb	độc lập; không lệ thuộc, không phụ thuộc, không tuỳ thuộc			9090325	Algerian students need to be encouraged to think independently.		
+934	negligence	noun	tính cẩu thả, tính lơ đễnh; việc cẩu thả; điều sơ suất			58812	This failure was brought about by your own negligence.		
+936	determinant	adjective	xác định, định rõ; định lượng; quyết định			11576957	International trade is a key determinant of prosperity.		
+937	redeem	verb	mua lại, chuộc lại (vật cầm thế); trả hết (nợ); chuộc lỗi; bù lại			411797	The only thing that will redeem mankind is co-operation.		
+938	tribunal	noun	toà án; rent tribunal			7920462	The next day, the tribunal sentenced him to death.		
+940	chunk	noun	khúc (gỗ), khoanh (bánh, phó mát... )			19394	I was hit by a huge chunk of meat.		
+941	proprietary	adjective	thuộc chủ, người có quyền sở hữu; có tài sản, có của			6766378	I've come here today to talk about the dangers of proprietary software.	9735728	Hôm nay tôi đến đây để nói về những rủi ro đến từ các phần mềm sở hữu độc quyền.
+943	intermediate	adjective	Ở giữa			8666616	Gray is a color intermediate between black and white.		
+946	acid	noun	axit; chất chua	/ˈæsɪd/		4922024	When acid touches metal, a chemical reaction happens.	4929476	Khi axít tiếp xúc với kim loại, một phản ứng hóa học sẽ xảy ra.
+948	loom	noun	khung cửi (dệt vải); bóng lờ mờ; bóng to lù lù			13470096	His expectations loomed over me like a heavy cloud.		
+949	uranium	noun	urani			13048686	Nuclear bombs are made from uranium or plutonium.	13390964	Bom hạt nhân được tạo ra từ urani hoặc plutoni.
+950	deductible	adjective	có thể trừ đi, có thể khấu trừ			1050516	The furnishing of his work room was tax deductible.		
+953	assault	noun	cuộc tấn công, cuộc đột kích; sự công kích thậm tệ; sự hành hung			3101231	The bouncer was accused of assaulting a drunken patron.		
+954	optimism	noun	sự lạc quan; tính lạc quan; chủ nghĩa lạc quan			13647621	Driving my clunker requires a lot of patience and optimism.	13647632	Để lái chiếc xe cũ của tôi, cần phải có rất nhiều sự kiên nhẫn và lạc quan.
+955	painful	adjective	đau đớn, đau khổ; làm đau đớn, làm đau khổ			27590	That might be the most painful experience in my life.	5161366	Đó có thể là trải nghiệm đau đớn nhất trong cuộc đời của tôi.
+957	faction	noun	bè phái, bè cánh; óc bè phái, tư tưởng bè phái			10336996	I wonder how the different political factions can co-exist.		
+958	null	adjective	vô hiệu, không có hiệu lực; vô dụng, vô giá trị	/nʌl/		1081052	There are people to whom null is a positive number.		
+961	rig	noun	cách sắp đặt, các thiết bị (như buồm, cột buồm, dây thừng trên tàu thuyền)			9199600	Some people say that the judicial system is rigged.		
+962	accountable	adjective	chịu trách nhiệm, có trách nhiệm phải giải thích			250883	I am not accountable to you for my actions.		
+963	super	adjective	thượng hảo hạng; cừ, chiến			1750145	I want champagne, and make sure its super bubbly.		
+965	predetermine	verb	định trước, quyết định trước; thúc ép (ai... làm gì) trước			6316128	That which is predetermined will always find its way.		
+972	congressional	adjective	đại hội, (thuộc) hội nghị			640841	The senator was censured by the congressional ethics committee.		
+973	spy	noun	gián điệp; người do thám, người trinh sát			13944606	Everyone was a spy.	13945162	Ai cũng là điệp viên.
+975	fiber	noun	sợi, thớ; sợi phíp; cấu tạo có thớ, kết cấu có thớ			1339897	I hate him with every fiber of my being.		
+976	stall	noun	chuồng (ngựa, trâu bò); ngăn chuồng; ngăn (hầm mỏ than)			289393	He pushed the stalled car with all his might.		
+979	lure	verb	gọi chim ưng về bằng cách tung chim giả tung lên			13612181	The criminal had lured him into a trap from which he could no longer escape.	13615235	Tên tội phạm đã lừa anh vào cái bẫy mà anh không thể chạy thoát.
+981	populist	noun	người theo phái dân tuý (Nga); người theo phái dân kiểm (Mỹ)			7866533	Algerians are tired of the populist tone of the Islamists.		
+984	contemplate	verb	ngắm, thưởng ngoạn; lặng ngắm			317419	She is contemplating a trip.	8943135	Cô ấy đang tính đi du lịch đâu đó.
+985	socially	adverb	chung cho xã hội; với tính chất xã hội			867812	It is not socially acceptable to point at people.		
+987	raid	noun	cuộc tấn công bất ngờ; cuộc đột kích; cuộc cướp bóc			306400	They shot down two enemy planes during the raid.		
+988	diplomacy	noun	thuật ngoại giao; ngành ngoại giao; khoa ngoại giao	/dɪˈpləʊməsi/		13916306	Diplomacy is not only about to speak with friendly countries.	13916460	Ngoại giao không chỉ là ăn nói với những quốc gia thân thiện.
+989	liquidate	verb	thanh lý, thanh toán			5279187	The store has been liquidated. It's closed for good.		
+992	debenture	noun	giấy nợ			13565825	Shareholders expressed concern about the growing number of outstanding debentures.		
+993	collar	noun	cổ áo; vòng cổ (chó, ngựa); vòng đai; vòng đệm			1408561	Who will put a bell on the cat's collar?		
+994	outperform	verb	làm tốt hơn			10965691	Both players were constantly trying to outperform each other.		
+999	broadband	noun	dải sóng rộng			8618478	Not every college student has broadband at home.		
+1000	reactor	noun	lò phản ứng			12568755	The atomic reactor generates enormous amounts of thermal energy.		
+1003	entail	noun	chế độ kế thừa theo thứ tự; tài sản kế thừa theo thứ tự			48532	The project will entail great expense upon the company.		
+1007	attributable	adjective	có thể quy cho			11535837	That quote is attributable to Winston Churchill.		
+1008	revolutionary	adjective	cách mạng			8165279	When he went to Russia, his revolutionary fervor emerged.		
+1009	carmaker								
+1010	discretionary	noun	xa xỉ phẩm						
+1011	reconciliation	noun	sự hoà giải, sự giảng hoà			3475342	Reconciliation among religions is the foundation of world peace.		
+1012	directive	adjective	chỉ huy, chi phối; chỉ dẫn, hướng dẫn			11088868	Do you have an advance directive or living will?		
+1013	mutually	adverb	lẫn nhau, qua lại			11703012	The various dialects of Northern Berber are mutually intelligible.		
+1015	subprime								
+1016	refusal	noun	sự từ chối, sự khước từ, sự cự tuyệt; quyền ưu tiên (chọn trước nhất)			301431	He was so adamant in his refusal.	10269095	Anh ấy rất kiên quyết từ chối.
+1019	geographic	adjective	địa lý			10622833	Luxembourg is separated into two geographic regions.		
+1020	consortium	noun	liên doanh; (sinh học) Nhóm vi khuẩn cộng sinh	/kənˈsɔː(ɹ)ʃəm/		5379462	This consortium has thirteen members.		
+1021	speculative	adjective	nghiên cứu; (thuộc) lý thuyết; đầu cơ tích trữ			10090188	This caused a huge speculative bubble in Algeria.		
+1023	historically	adverb	về mặt lịch sử, về phương diện lịch sử			14025047	Historically, it was inevitable.	14025368	Về mặt lịch sử, việc này không thể tránh khỏi.
+1025	amortize	verb	truyền lại, để lại (tài sản); trả dần, hoàn dần; trừ dần (món nợ)						
+1027	deliberately					9849416	Tom soon realized that Mary was deliberately avoiding him.		
+1028	mill	noun	min (bằng 1 qoành 000 đô la)			24491	Thousands of people were milling around in the square.		
+1029	loser	noun	người mất; người thua (cuộc, bạc); ngựa... (thua cuộc đua... )			2547977	You're a loser, too.	3468153	Bạn cũng thua rồi.
+1031	builder	noun	người xây dựng; chủ thầu			10721936	There isn't much employment for builders in my town.		
+1032	mainland	noun	lục địa, đất liền			44730	The island is cut off far from the mainland.		
+1035	importantly	adverb	quan trọng, trội yếu			749276	She's beautiful, smart, and - most importantly - has a good heart.	5160044	Cô ấy xinh đẹp, thông minh và trên hết là có một trái tim nhân hậu.
+1036	backward	adjective	về phía sau, giật lùi; chậm tiến, lạc hậu; muộn, chậm trễ			6951866	You have your hat on backwards.	8961962	Bạn đội mũ ngược rồi kìa.
+1037	counterparty					9099454	We can't leave the counterparty any loopholes.		
+1039	overwhelm	verb	chôn vùi, tràn, làm ngập; áp đảo, lấn át			10101266	France couldn't overwhelm Algerian independence fighters with its firepower.		
+1042	declaration	noun	sự tuyên bố; lời tuyên bố; bản tuyên ngôn; sự công bố			812116	Declarations of variables are extremely important in C and C++.	9010905	Khai báo biến trong C/C++ vô cùng quan trọng.
+1047	covariance	noun	hiệp phương sai						
+1052	exclusion	noun	sự không cho vào (một nơi nào... ), sự không cho hưởng (quyền... )			3634881	Some demonstrators ignored the exclusion zone and were arrested.		
+1053	bomber	noun	máy bay ném bom; người phụ trách cắt bom			2717834	American bombers attacked Japan's largest cities with napalm.		
+1057	spur	noun	đinh thúc ngựa; cựa (gà); cựa sắt (móc và cựa gà khi chọi)			46207	He says things on the spur of the moment.		
+1062	prospectus	noun	giấy cáo bạch; giấy quảng cáo, giấy rao hàng			696002	Prospectuses must be signed by two sponsor representatives.		
+1063	conscious	adjective	biết rõ, thấy rõ, tỉnh, tỉnh táo, có ý thức			3135389	People are more conscious nowadays and choose healthy food.		
+1068	buffer	noun	vật đệm, tăng đệm; cái giảm xóc			814501	During the Great Game, Afghanistan was a buffer state.		
+1070	infect	verb	nhiễm, làm nhiễm độc, làm nhiễm trùng; tiêm nhiễm, đầu độc			1488733	A virus infected Tom's computer.	10222645	Máy tính của Tom đã bị nhiễm virus.
+1071	formulate	verb	làm thành công thức; đưa vào một công thức			4630329	Tom formulated a plan to steal Mary's safe.		
+1072	socialist	adjective	xã hội chủ nghĩa			1494221	Tom is a socialist.	1563979	Tom là một người chủ nghĩa xã hội.
+1074	cyclical	adjective	tuần hoàn, theo chu kỳ			8566157	Everybody in Algeria knows that oil prices are cyclical.		
+1075	exaggerate	verb	thổi phồng, phóng đại, cường điệu; làm tăng quá mức			19126	It is impossible to exaggerate the importance of education.		
+1077	cartel	noun	cacten ((cũng) kartell)			9019472	Tom got into trouble with the cartel in Mexico.		
+1078	triumph	noun	chiến thắng lớn, thắng lợi lớn; thành công lớn			273231	The battle ended in a triumph for the Romans.		
+1079	rationale	noun	lý do căn bản, nhân tố căn bản, cơ sở hợp lý (của một sự vật)			6866405	He had a sound rationale for his suggestion.		
+1080	processor	noun	máy chế biến, máy xử lý; bộ xử lý trong máy tính			378624	Most computers made today are equipped with multi-core processors.	13173463	Phần lớn máy tính ngày nay được trang bị các bộ xử lý đa nhân.
+1081	divert	verb	làm chệch đi, làm chệch hướng; làm giải trí, làm tiêu khiển, làm vui			307069	They diverted the river to supply water somewhere else.		
+1082	delegation	noun	phái đoàn, đoàn đại biểu; sự cử đại biểu; sự uỷ quyền, sự uỷ thác			2514687	No delegation was allowed to visit the besieged region.	3460410	Không phái đoàn nào đã được phép đến vùng bị vây hãm.
+1083	arguably	adverb	người ta có thể cho rằng			1216283	This place is arguably the best restaurant in London.		
+1084	ordinate	noun	điều thông thường, điều bình thường; cơm bữa (ở quán ăn)						
+1085	casualty	noun	tai hoạ, tai biến; tai nạn			3616260	The first casualty of every war is the truth.		
+1086	verdict	noun	lời tuyên án, lời phán quyết; sự quyết định, sự nhận định; dư luận			282537	The jury's guilty verdict gave rise to widespread debate.		
+1087	dot	noun	của hồi môn	/dɒt/		73361	Be at the station at eleven on the dot.		
+1089	inflationary	adjective	lạm phát; gây lạm phát						
+1091	tort	noun	điều lầm lỗi; việc làm có hại			9676886	You're not a baker if you can't bake torts.		
+1092	positively	adverb	xác thực, rõ ràng; quả quyết, khẳng định, chắc chắn; tích cực			10596348	When we think positively, we find solutions everywhere.		
+1095	constituency	noun	các cử tri, những người đi bỏ phiếu (của một khu vực bầu cử)			5887829	The strong sentiments the candidate voiced only served to polarize his constituency.		
+1098	liberalization	noun	sự mở rộng tự do; sự làm cho có tự do			10134304	Algeria needs to deepen the liberalization of its economy.		
+1099	buyout					1701589	Auctions are annoying, so I bought it instantly with a buyout.		
+1104	remarkably	adverb	đáng chú ý, đáng để ý; khác thường, xuất sắc; đặc biệt, ngoại lệ			545777	Remarkably it disappeared within the blink of an eye.		
+1106	spark	noun	tia lửa, tia sáng; tàn lửa; tia loé, ánh loé, chấm sáng loé (ở đá quý)			250426	My comment sparked off an argument in the group.		
+1114	competitiveness	noun	tính cạnh tranh, tính đua tranh			63548	Japan's competitiveness in camera making is unchallenged.	1543736	Tính cạnh tranh của Nhật Bản trong việc sàn xuất máy ảnh là không thể nghi ngờ.
+1116	copper	noun	cảnh sát, mật thám, cớm; đồng (đỏ); đồng xu đồng	/ˈkɑːpɜː/		13597431	Copper is found in abundance there.	13598297	Đồng được tìm thấy với trữ lượng lớn ở đó.
+1118	justification	noun	lý lẽ bào chữa; sự bào chữa, sự biện hộ, sự chứng minh là đúng			10066950	You have no justification to say something like that.		
+1119	outright	adjective	hoàn toàn, toàn bộ; thẳng, công khai; toạc móng heo			326812	I had expected an outright refusal, but to my surprise she agreed.	8835031	Tôi tưởng tôi sẽ bị từ chối một cách thẳng thừng, nhưng cô ấy đã chấp nhận.
+1121	fringe	noun	tua (khăn quàng cổ, thảm); tóc cắt ngang trán (đàn bà)			1030605	The job comes with a lot of fringe benefits.		
+1123	wheat	noun	cây lúa mì; lúa mì			1543165	The farmer scattered the wheat seeds in the field.	10043637	Người nông dân đã rải hạt giống lúa mì xuống ruộng.
+1124	hostility	noun	sự thù địch; thái độ thù địch; hành vi thù địch			3389744	Currently in this area there are no active hostilities.		
+1125	enlargement	noun	sự mở rộng, sự tăng lên, sự khuếch trương; phần mở rộng, phần thêm vào			2326866	Local politicians opposed the enlargement of the European Union.		
+1126	hub	noun	trục bánh xe, moayơ; trung tâm			638684	Zürich is considered to be a major financial hub.		
+1127	trim	noun	sự ngăn nắp, sự gọn gàng; trạng thái sẵn sàng; Y phục, cách ăn mặc			1961282	I thought I told you to trim your beard.		
+1128	lesser	adjective	nhỏ hơn, bé hơn, ít hơn			631008	We chose the lesser of the two evils.		
+1129	republic	noun	nước cộng hoà; nền cộng hoà; giới			480232	Republic Day is celebrated on the twenty-sixth of January.		
+1130	forthcoming	adjective	sắp đến, sắp rời; sắp xuất bản (sách); sãn sàng (khi cần)			263817	The pupils are looking forward to the forthcoming excursion.		
+1133	denounce	verb	tố cáo, tố giác, vạch mặt; lên án; phản đối kịch liệt; lăng mạ			802448	They threatened and denounced each other.	5150231	Họ uy hiếp và sỉ nhục lẫn nhau.
+1135	trait	noun	nét, điểm			5696506	Generosity is an important trait in today's selfish society.		
+1137	protester	noun	người biểu tình; người phản đối, người phản kháng, người kháng nghị			2720224	The police threw many tear-gas grenades at the protesters.		
+1141	financially	adverb	về phương diện tài chính, về mặt tài chính			6088803	There is an whole industry based entirely on preying upon financially vulnerable individuals.	9714596	Có cả một ngành công nghiệp được nuôi dưỡng chủ yếu bằng việc lừa đảo những người đang gặp khó khăn về tài chính.
+1142	maximization	noun	sự làm tăng lên đến tột độ						
+1145	competency					879201	I'm casting aspersions on his competency as a statistician.		
+1148	dissolution	noun	sự rã ra, sự tan rã, sự phân huỷ			3001565	Tom and Mary announced the dissolution of their marriage.		
+1149	distortion	noun	sự vặn vẹo, sự bóp méo, sự làm méo mó			8349121	This is a complete distortion of the facts.		
+1155	slack	adjective	uể oải, chậm chạp; chùng, lỏng			327609	He got the sack for slacking off at work.		
+1157	drift	noun	sự trôi giạt (tàu bè... ); tình trạng bị lôi cuốn đi ((nghĩa đen) & (nghĩa bóng))			13664986	In the peace of the bathroom, he let his thoughts drift away.	13666099	Chìm trong sự yên bình của phòng tắm, anh ấy để cho những suy tư lạc trôi đi.
+1160	particle	noun	chút, tí chút; trợ từ; hạt	/ˈpɑːtɪk(ə)l/		908500	The Higgs boson has been called the God particle.		
+1162	emergence	noun	sự nổi lên, sự hiện ra, sự lòi ra; sự thoát khỏi (sự đau khổ)			1166075	The emergence of stereotypes and TV are closely related.		
+1164	indifference	noun	sự lãnh đạm, sự thờ ơ, sự hờ hững, sự dửng dưng; sự không thiết, sự không quan tâm, sự không để ý, sự bàng quan			55054	These problems have arisen as a result of indifference.		
+1165	geographical	adjective	địa lý			9412989	The geographical south pole is the Earth's southernmost point.		
+1167	encompass	verb	vây quanh, bao quanh; bao gồm chứa đựng; hoàn thiện, hoàn thành			13821835	The law of life encompasses the law of death.		
+1168	proportional	adjective	cân xứng, cân đối; tỷ lệ			11101445	Vaccines are distributed proportionally to the population of each region.		
+1170	uncover	verb	để hở, mở (vung, nắp); cởi (áo); bỏ (mũ); mở ra để tấn công			6285318	Who knows what new discoveries these observatories will uncover?		
+1171	petty	adjective	nhỏ mọn, lặt vặt, tầm thường; nhỏ nhen, vụn vặt, đê tiện (tính tình)			2188781	For such petty selfish motives, I shall never pray.		
+1172	convergence	noun	sự hội tụ; độ hội tụ; đới hội tụ						
+1175	reorganization	noun	sự tổ chức lại, sự cải tổ lại			29063	All hope of my promotion went up in smoke after my reorganization plan fell through.		
+1178	blend	noun	thứ (thuốc lá, chè... ) pha trộn			61139	This coffee is a blend of Java and Brazil.		
+1181	static	adjective	tĩnh, (thuộc) tĩnh học			266469	House prices have remained static for several months.		
+1182	deregulation	noun	sự bãi bỏ quy định			18462	It is difficult to peg the direction of interest deregulation.		
+1183	computerize	verb	trang bị máy điện toán			5939890	Companies are rapidly trying to computerize their systems.		
+1184	succession	noun	sự kế tiếp; sự liên tiếp; sự nối ngôi, sự kế vị; quyền kế vị			305433	They won the Japan Cup three years in succession.		
+1185	royalty	noun	địa vị nhà vua; quyền hành nhà vua; hoàng gia; hoàng tộc; hoàng thân			65734	Intel gets a huge royalty from the invention.		
+1188	macro	adjective	vĩ mô			6583911	Use macros to plan your daily nutritional needs.		
+1190	insurgent	adjective	nổi dậy, khởi nghĩa, nổi loạn; cuồn cuộn xông vào bờ (biển... )			10544683	These insurgents only want to ruin our country.		
+1193	complement	noun	phần bù, phần bổ sung; quân số đầy đủ; bổ ngữ			328554	A complete intransitive verb takes neither complement nor object.		
+1195	setup	noun	các thiết kế cho một mục đích nào đó; một hành động lừa đảo			9453007	I ran setup and then the whole thing crashed.		
+1197	tranche					5586445	The Chinese government disbursed the second tranche of the money.		
+1198	numerical	adjective	bằng số; (thuộc) Số			268276	The numerical values shown above derive from Hobson's simulation.		
+1199	policymaker	noun	người hoạch định chính sách			1592682	On Earth, policymakers decried the "all-in-one-basket" doctrine of the Earth Is Our Home Society.		
+1203	utilization	noun	sự dùng, sự sử dụng			13539753	Credit utilization constitutes a significant portion of a credit score.		
+1204	tumble	noun	cái ngã bất thình lình; sự sụp đổ, sự đổ nhào; sự nhào lộn			240920	The flood waters tumbled my house into the river.		
+1209	instability	noun	tính không ổn định, tính không kiên định, tính không vững			7861428	Political instability could make Algeria lose its economic momentum.		
+1210	obituary	noun	lời cáo phó; sơ lược tiểu sử người chết			7158884	Tom Jackson's obituary said he was born in Australia.		
+1213	denominate	verb	cho tên là, đặt tên là, gọi tên là			1214131	Pineapples contain an enzyme denominated bromelain that decomposes some proteins.		
+1218	bureaucratic	adjective	quan lại, (thuộc) công chức; quan liêu			8530567	Algeria needs to get rid of its bureaucratic managers.		
+1221	stochastic	noun	tính ngẫu nhiên thống kê						
+1222	kidnap	verb	bắt cóc (thường để tống tiền)	/ˈkɪdnæp/		681294	The journalist was kidnapped by terrorists.	5159503	Nhà báo bị bắt cóc bởi khủng bố.
+1224	redundancy	noun	sự thừa, sự thừa dư; sự rườm rà (văn); sự giảm biên chế			3511253	Tom's involuntary redundancy will force him to make some lifestyle changes.		
+1225	dictator	noun	kẻ độc tài; người có quyền hành tuyệt đối (ở một lĩnh vực nào)			44661	The dictator abused his privileges to his heart's content.		
+1226	dual	adjective	hai, lưỡng, kép, đôi; hai mặt; gấp đôi; tay đôi; đôi; đối ngẫu			302160	He has a dual personality.	8995732	Anh ấy có hai nhân cách.
+1228	internally	adverb	bên trong, nội tại			8560299	Algeria's economy needs to develop internally and expand externally.		
+1231	refinance					11051070	Ziri refinanced his house just to get his son the treatment he needed.		
+1232	tribal	adjective	bộ lạc; thành bộ lạc			3268025	Are you still able to speak your tribal language?		
+1233	empower	verb	cho quyền, trao quyền, cho phép; làm cho có thể, làm cho có khả năng			1586607	Empowered, informed citizens are the scourge of any tyrant.		
+1234	oversight	noun	sự quên sót; điều lầm lỗi; sự bỏ đi; sự giám sát, sự giám thị			13482187	Lightheartedness about important suggestions can lead to serious oversights.		
+1235	transparent	adjective	trong suốt; trong trẻo, trong sạch; trong sáng			57644	This transparent liquid contains poison.	9126218	Thứ chất lỏng trong suốt này có độc.
+1236	predictor	noun	người nói trước; người đoán trước, nhà tiên tri			3492882	The greatest predictor of future behaviour is past behaviour.		
+1239	segmentation	noun	sự chia ra từng đoạn, sự chia ra từng khúc; sự phân đoạn, sự phân khúc			708101	Numerous violent and sudden casualties among C++ developers are caused by segmentation faults every year.		
+1240	hugely	adverb	rất đỗi, hết sức			10553640	The production of perfectly clean water is hugely difficult.		
+1241	arbitrary	adjective	chuyên quyền, độc đoán; tuỳ ý, tự ý; không bị bó buộc			2366896	The point at which an embryo becomes a fetus has apparently been chosen arbitrarily.	13693172	Thời điểm một phôi trở thành bào thai có vẻ như được chọn tuỳ ý.
+1242	seemingly	adverb	có vẻ, ra vẻ, tưởng chừng như			4603034	The world is a place of seemingly infinite complexity.		
+1246	bilateral	adjective	hai bên; tay đôi			3922811	The delegation of the United States would like to propose a bilateral solution.	9736518	Đoàn đại biểu Hoa Kỳ muốn đề xuất một giải pháp song phương.
+1249	cotton	noun	bông; cây bông; chỉ, sợi			23174	We will crop the field with cotton this year.		
+1250	intensity	noun	độ mạnh, cường độ; sức mạnh; tính mãnh liệt, tính dữ dội			302758	He was overwhelmed by the intensity of her love.		
+1251	routinely	adverb	thông thường; thường lệ; thường làm đều đặn			6361451	Sami routinely spoke with Layla on the phone.		
+1252	displace	verb	đổi chỗ, dời chỗ, chuyển chỗ; thải ra, cách chức (một công chức... )			6620423	Dozens of thousands of people are displaced by war.		
+1254	obscure	adjective	tối, tối tăm, mờ, mờ mịt; không rõ nghĩa, tối nghĩa			2840091	The sky is obscure, I can see no star.		
+1257	precedent	noun	tiền lệ, lệ trước			12001955	We cannot allow that. It would set a precedent.		
+1259	reprint	noun	sự in lại, sự tái bản; sách được tái bản			7127561	How do I get permission to reprint an article?		
+1260	bull	noun	bò đực; con đực (voi, cá voi... )			57564	You've got to take the bull by the horns!		
+1263	clone	noun	dòng vô tính, hệ vô tính			744534	I wonder if a human will ever be cloned.		
+1264	extremist	noun	người cực đoan; người quá khích			11062658	The Babri Mosque was torn down by Hindu extremists.		
+1265	peg	noun	cái chốt, cái ngạc; cái móc, cái mắc (áo, mũ); cái cọc (căng dây lều)			282873	I had him pegged for a one-rounder at most.		
+1266	idle	adjective	ngồi rồi, không làm việc gì; không có công ăn việc làm, thất nghiệp			288234	He is ashamed of being idle.	849468	Ông là xấu hổ vì ở không (không làm gì cả).
+1269	allegedly					751542	Most airplane accidents allegedly occur at landing or takeoff stages.		
+1271	annualize								
+1272	turmoil	noun	sự náo động, sự rối loạn			3346662	Tom's outward appearance belies the inner turmoil he's going through.		
+1273	reinforcement	noun	sự tăng cường, sự củng cố; sự tăng viện; (quân sự) quân tiếp viện			11887047	Avoid yelling or shouting at your puppy; use positive reinforcement.		
+1274	wary	adjective	thận trọng, cẩn thận, cảnh giác			12041848	Vine snakes cast a wary eye in your direction.		
+1277	woe	noun	sự đau buồn; điều phiền muộn, nỗi đau khổ, nỗi thống khổ			5094935	I have long been sorrowing lamenting for your woes.		
+1278	capita	noun	per capita; theo đầu người			10138657	Algeria has a bigger GDP per capita than Mali.		
+1279	underestimate	verb	đánh giá thấp			1864722	Do not underestimate my power.	3680913	Đừng đánh giá thấp quyền hạn của tôi.
+1290	replicate	verb	tái tạo; là một bản sao của, làm một bản sao của (cái gì)			7123812	The lab assistant was able to replicate the results.		
+1291	crush	noun	sự ép, sự vắt; sự nghiến, sự đè nát; buổi hội họp đông đúc	/kɹʌʃ/		465186	I wish people would stop saying things in ways that crush young dreams.	1577510	Tôi mong sao mọi người ngưng nói ra ý kiến theo kiểu chà đạp những ước mơ trẻ.
+1293	thereafter	adverb	sau đó, về sau			794764	Thereafter, he was gradually promoted until he became company president.		
+1296	rhetoric	noun	tu từ học; thuật hùng biện; sách tu từ học; sách dạy thuật hùng biện			12115467	Condemning dehumanizing and racist rhetoric is a moral imperative.		
+1297	delta	noun	đenta (chữ cái Hy-lạp); đenta; châu thổ	/ˈdɛltə/		8764037	Delta Scuti stars pulsate in interesting ways.		
+1299	marketable	adjective	có thể bán được, thích hợp để bán ở chợ, có thể tiêu thụ được			243013	Fluency in English is a very marketable skill today.		
+1304	overhaul	noun	sự kiểm tra kỹ lưỡng, sự xem xét toàn bộ; sự đại tu			1425872	The Prime Minister tried to convince his coalition partners to overhaul pensions.		
+1307	ideological	adjective	tư tưởng			6051569	Such rhetoric serves to announce his ideological affiliations.		
+1308	tribe	noun	bộ lạc; lũ, bọn, tụi; tông	/tɹaɪb/		25646	The king subjected all the tribes to his rule.		
+1309	grasp	noun	sự túm lấy, sự níu lấy, sự ôm ghì; quyền lực			23195	We fail to grasp the meaning of the word.		
+1311	injection	noun	sự tiêm; chất tiêm, thuốc tiêm; mũi tiêm, phát tiêm			1395385	I prefer taking medicine rather than getting an injection.		
+1312	bracket	noun	côngxon, rầm chìa; dấu ngoặc đơn; dấu móc; dấu ngoặc ôm			8657125	Her income puts her into the highest tax bracket.		
+1314	outrage	noun	sự xúc phạm, sự làm phương hại, sự làm tổn thương (quyền lợi, tình cảm... )			3900376	I was outraged at the way she was treated.		
+1318	commentator	noun	nhà bình luận; người viết chú thích, người viết dẫn giải			3153301	"That was a terrible miss!" cried the commentators.		
+1319	premier	noun	thủ tướng			266148	The premier paid a formal visit to the White House.		
+1320	insurgency	noun	tình trạng nổi dậy, tình trạng nổi loạn; sự nổi dậy, sự nổi loạn			5257491	Tom headed a guerrilla insurgency against French colonial rule.		
+1321	incline	noun	mặt nghiêng; chỗ dốc, con đường dốc			310574	She inclined her head in greeting.	1575783	Cô ấy cuối đầu chào.
+1322	averse	adjective	chống lại, ghét; không thích, không muốn			14062670	Some of my friends are strongly averse to AI.		
+1325	enlarge	verb	mở rộng, tăng lên, khuếch trương; phóng; thả, phóng thích			13917181	He has difficulty ejaculating due to an enlarged prostate.	13918402	Anh ấy khó xuất tinh do phì đại tuyến tiền liệt.
+1326	ethanol	noun	êtanol, rượu êtylic, rượu ngũ cốc, cồn; xăng êtanol			1284219	Ethanol is an alcohol.	8999089	Ethanol là một loại chất cồn.
+1329	dependency	noun	vật phụ thuộc; phần phụ thuộc; nước phụ thuộc			1209050	Be careful! Affective dependency is not synonym for love!		
+1330	prepayment	noun	sự trả trước						
+1331	externality	noun	tính chất bên ngoài, trạng thái bên ngoài; những cái bên ngoài						
+1338	ration	noun	khẩu phần; lương thực, thực phẩm			27716	We have used our ration of coal for the week.		
+1341	inability	noun	sự không có khả năng, sự bất lực, sự bất tài			283569	I am impatient with his inability to make decisions.		
+1344	analytic	adjective	phân tích; giải tích			5903884	This is an analytic language.		
+1346	proliferation	noun	sự nảy nở; sự tăng nhanh			11799086	Nuclear proliferation is the spread of nuclear weapons.		
+1347	autonomous	adjective	tự trị			6974706	Welcome to the next generation of autonomous vehicles.		
+1348	prone	adjective	úp, sấp; nằm sóng soài; ngả về, thiên về, có thiên hướng về			13247816	Taiwan is prone to earthquakes.	13379381	Đài Loan thường có nguy cơ xảy ra động đất.
+1351	inefficiency	noun	sự thiếu khả năng, sự không có khả năng, sự bất tài (người); điều chứng tỏ thiếu khả năng; điều chứng tỏ không có khả năng			7859558	Algeria is known for its bureaucracy and inefficiency.		
+1353	downgrade	verb	giáng chức, giáng cấp			6218830	He downgraded back to an older version.		
+1356	plead	verb	bào chữa, biện hộ, cãi; cầu xin, nài xin			3696584	Tom pleaded with Mary to give him another chance.	5148755	Tom cầu xin Mary cho anh ấy một cơ hội khác.
+1357	openly	adverb	công khai; thẳng thắn			13647316	She shares her experiences openly.	13647671	Cô ấy chia sẻ kinh nghiệm một cách cởi mở.
+1358	elastic	adjective	co giãn ((nghĩa đen) & (nghĩa bóng)), đàn hồi; mềm dẻo			11882075	Have you tried a belt with an elastic band?		
+1359	oust	verb	đuổi, trục xuất; hất cẳng; tước, buộc từ nhiệm, buộc từ chức			11639047	Karl was ousted by his partner four years ago.		
+1363	entrant	noun	người vào (phòng... ); người mới vào (nghề... )			11112174	Each entrant was given a detailed course description manual and map.		
+1364	underwriter	noun	người bảo hiểm						
+1368	prolong	verb	kéo dài; nối dài; gia hạn; phát âm kéo dài (một âm tiết... )			12851534	Prolonged stress can have dire effects on the body.		
+1369	salvage	noun	tiền trả cứu tàu (cho hãng bảo hiểm)			9932136	Perhaps we can salvage some parts off this plane.		
+1370	pursuant	adjective	theo, y theo, thực hiện theo, đeo đuổi			8658012	I have acted pursuant to your wishes.		
+1371	appropriately	adverb	thích hợp, thích đáng			3574574	You must appropriately review the outcome of your bargain.		
+1373	accusation	noun	sự kết tội, sự buộc tội; sự bị kết tội; sự tố cáo; cáo trạng			546942	She's not here to defend herself against these accusations.		
+1374	entrepreneurial	adjective	nghề thầu khoán			8402360	Dependability is part of our entrepreneurial culture.		
+1375	devaluation	noun	sự làm mất giá, sự phá giá; sự mất giá (tiền tệ)			8551081	The Algerian dinar is in danger of a further devaluation.		
+1376	outlay	noun	tiền chi tiêu, tiền phí tổn			10789791	The initial outlay is quite high, but it's sure to pay off.		
+1380	regain	verb	lấy lại, thu đi, gỡ lại, chiếm lại, chuộc lại; trở lại (nơi nào)			13893837	After almost a month in a coma, Tom at last regained consciousness.	13893842	Sau gần một tháng hôn mê, Tom cuối cùng cũng tỉnh lại.
+1381	differentiation	noun	sự phân biệt; phép lấy vi phân			2459183	The math teacher explained the concept of partial differentiation.	13249684	Giảng viên toán giải thích về khái niệm đạo hàm riêng.
+1382	restrictive	adjective	hạn chế, giới hạn, thu hẹp			3451653	I find the concept of Globish restrictive and unreal.		
+1383	deed	noun	việc làm, hành động, hành vi; kỳ công, chiến công, thành tích lớn	/diːd/		11352212	Great deeds can't die.	11352213	Những việc làm vĩ đại không thể mất đi được.
+1385	horror	noun	sự khiếp, sự ghê rợn; điều kinh khủng; cảnh khủng khiếp			1306018	We stayed around the bonfire telling jokes and horror stories.	5772432	Chúng tôi ngồi thành vòng quanh đống lửa kể cho nhau nghe truyện tếu và truyện ma.
+1388	occasional	adjective	thỉnh thoảng, từng thời kỳ; phụ động			408566	Even superheroes need an occasional break.	13173500	Đến cả siêu anh hùng thỉnh thoảng cũng cần nghỉ ngơi.
+1392	sovereignty	noun	chủ quyền; (chủ yếu là không đếm được) Quyền tối cao	/ˈsɒvɹənti/		930865	Sovereignty unconditionally belongs to the nation.	13351037	Chủ quyền thuộc về một quốc gia một cách vô điều kiện.
+1393	asylum	noun	viện cứu tế; nhà thương điên, bệnh viện tinh thần kinh			3826504	I'm requesting political asylum.	10703656	Tôi đang yêu cầu tị nạn chính trị.
+1396	overstate	verb	nói quá, cường điệu, phóng đại			6990675	I think his argument overstates the importance of inflation.		
+1397	partition	noun	sự chia ra; ngăn phần; liếp ngăn, bức vách ngăn			13015166	Can a body, hand, or finger enter the safety partition?		
+1399	deprive	verb	lấy đi, cướp đi, tước đoạt, cướp đoạt; cách chức (mục sư... )	/dɪˈpɹaɪv/		6154017	The whole city was deprived of water.	13841637	Toàn thành phố bị thiếu nước.
+1401	investigator	noun	người điều tra nghiên cứu			3023330	Tom used to be a private investigator in Boston.		
+1402	explosive	adjective	nổ; gây nổ, dễ nổ, dễ bùng nổ ((nghĩa đen) & (nghĩa bóng)); bốc hơi			7963589	It's an explosive mixture.	10274113	Đó là một hỗn hợp nổ.
+1403	tactical	adjective	chiến thuật; khôn khéo, tài tình, nhiều mưu lược			3706149	A tactical retreat is sometimes interpreted as cowardice.		
+1405	reap	verb	gặt (lúa... ); thu về, thu hoạch, hưởng			23002	We will reap rich rewards later on in life.		
+1407	arbitration	noun	sự phân xử, sự làm trọng tài phân xử			465219	With arbitration, judgement is usually passed in six months' time.		
+1411	gloomy	adjective	tối tăm, u ám, ảm đạm; buồn rầu, u sầu			4621420	The smoggy air of Beijing makes me feel gloomy.		
+1412	unpredictable	adjective	không thể nói trước, không thể đoán trước được			47142	The accident was caused chiefly by the unpredictable weather.		
+1415	accumulation	noun	sự chất đống, sự chồng chất, sự tích luỹ, sự tích lại, sự tích tụ, sự góp nhặt			12482240	Aluminum accumulation in the bone marrow results in osteomalacia.		
+1417	dissident	adjective	bất đồng, bất đồng quan điểm, bất đồng ý kiến; không tán thành quan điểm của đa số, không tán thành quan điểm chính thức; chống đối, phản đối			282763	All political dissidents were purged under the former regime.		
+1420	defensive	adjective	có tính chất bảo vệ, có tính chất phòng thủ, có tính chất chống giữ; để che chở, để bảo vệ, để phòng thủ			3154100	It's unusual for defensive players to score many goals.		
+1422	communism	noun	chủ nghĩa cộng sản			1532	Communism will never be reached in my lifetime.	5758	Cộng sản sẽ chẳng bao giờ tồn tại đến đời của tôi.
+1425	frustration	noun	sự làm thất bại, sự làm hỏng; sự làm mất tác dụng			273546	Voters are taking out their frustrations at the polls.		
+1427	fret	noun	phím đàn			11451088	She spent the entire day fretting about the issue.		
+1429	undervalue	verb	đánh giá thấp; coi rẻ, coi thường, khinh thường			8286018	Workers' compensation due to strain injuries was undervalued.		
+1430	diligence	noun	sự siêng năng, sự chuyên cần, sự cần cù			9571808	If you want to learn a new language, diligence is the most important factor.	8423108	Nếu bạn muốn học một ngoại ngữ mới , siêng năng là yếu tố quan trọng nhất (If you want to learn a new language , diligence is the most important factor)
+1435	undoubtedly	adverb	rõ ràng, chắc chắn, không thể tranh cãi được, không bị hoài nghi, không bị thắc mắc			11371449	Undoubtedly, cycling is healthier than driving.	11371450	Chắc chắn, việc đạp xe có lợi cho sức khỏe hơn là lái xe.
+1436	composite	adjective	hợp lại; ghép, ghép lại; tổng hợp; theo kiểu hỗn hợp			11700913	Composite materials represent a sea change in the aerospace industry.		
+1439	micro	noun	vi, tiểu, nhỏ (micro film: vi phim)			6363107	Tom lives in a micro apartment.		
+1442	amongst	preposition	giữa, ở giữa; trong số			270337	Angels watch from above as men fight amongst themselves.		
+1443	congressman	noun	nghị sĩ (Mỹ, Phi-líp-pin, Châu mỹ la-tinh trừ Cu-ba)			803221	He had served as a congressman and senator.		
+1446	ratify	verb	thông qua, phê chuẩn			5263657	If Congress ever ratifies that law, we are all doomed.		
+1448	eventual	adjective	ngộ xảy ra, có thể xảy ra; sẽ được dẫn tới, là kết quả của; cuối cùng			9470925	His mistakes led to his eventual dismissal.		
+1450	correspondent	noun	thông tín viên, phóng viên (báo chí)			303076	He is a good correspondent.	510188	Anh ta là một phóng viên giỏi.
+1451	doom	noun	số mệnh, số phận (thường không may, bất hạnh); sự phán quyết cuối cùng			59523	The plan was doomed to failure from the start.		
+1454	synthetic	adjective	giả tạo, nhân tạo; tổng hợp, hoá hợp			5663858	Are those synthetic or cultured pearls?	9000672	Những cái kia là ngọc trai tổng hợp hay là ngọc trai nuôi cấy?
+1456	outbreak	noun	sự phun lửa (núi lửa); cơn; sự bộc phát			8606849	Wuhan, China, is the origin of the coronavirus outbreak.		
+1457	separatist	noun	người theo chủ nghĩa phân lập, người chủ trương phân lập			867814	The separatist movement is creating conflict within the country.		
+1458	deficiency	noun	sự thiếu hụt, sự không đầy đủ; số tiền thiếu hụt; lượng thiếu hụt			50675	In addition, there were two other deficiencies in that system.		
+1459	imbalance	noun	sự không cân bằng; sự thiếu cân bằng			72881	The trade imbalance between two nations should be improved.		
+1460	bolster	noun	gối ống (ở đầu giường); tấm lót, ống lót			10750502	You need some evidence to bolster your claim.		
+1461	constructive	adjective	có tính cách xây dựng; suy diễn, hiểu ngầm			2210607	Why don't you do something constructive for a change?		
+1462	laser	noun	(Kỹ thuật). Thiết bị laser nêu trên (còn được viết phiên âm là laze hay la-de)			3347089	The Russian goalkeeper was struck by a laser pointer.		
+1463	smuggle	verb	buôn lậu; mang lén, đưa lén; cất lén			6566282	Tom smuggled the stolen diamonds out of the country.		
+1464	loop	noun	thòng lọng; cái khâu, cái móc, khuyết áo; cuộn; mạch	/luːp/		13965528	It is an infinite loop.	13965548	Đó là một vòng lặp vô tận.
+1465	proclaim	verb	công bố, tuyên bố; để lộ ra, chỉ ra; tuyên bố cấm			1219637	Mozi proclaims: to have music is wrong.		
+1467	audio	noun	thuộc âm thanh	/ˈɔːdiəʊ/		1552510	I have many Vietnamese learning books and audio files for Vietnamese pronunciation.	1552507	Tôi đang có nhiều sách học và tập tin âm thanh phát âm tiếng Việt.
+1470	commence	verb	bắt đầu, mở đầu, khởi đầu; trúng tuyển, đỗ			35941	Direct flights between New York and Tokyo commenced recently.		
+1471	skeptic	noun	người hay hoài nghi, người theo chủ nghĩa hoài nghi			11229472	I'm a born skeptic.	11260644	Tôi là một người hoài nghi bẩm sinh.
+1472	bounce	noun	sự nảy lên, sự bật lên; sự khoe khoang khoác lác			11299684	It will bounce off the ship. I need someone to take it.	11299685	Nó sẽ văng ra khỏi tàu. Tôi cần ai đó lấy nó.
+1474	reformer	noun	nhà cải cách, cải tổ			22273	The reformers were subject to every attack from the Establishment.		
+1475	endorsement	noun	sự chứng thực đằng sau (séc... ); lời viết đằng sau, lời ghi đằng sau (một văn kiện)			330441	We didn't start with much money or many endorsements.		
+1476	unwilling	adjective	không bằng lòng, không vui lòng; không có thiện ý			1028468	Tom is unwilling to help Mary with her homework.		
+1477	cheaply	adverb	rẻ, rẻ tiền			750655	They can make the same product much more cheaply.		
+1480	depositor	noun	người gửi đồ vật; người gửi tiền (ở ngân hàng); máy làn lắng						
+1482	clout	noun	mảnh vải (để vá); khăn lau, giẻ lau; cái tát			709120	My father has a lot of clout at city hall.		
+1483	thumb	noun	ngón tay cái; ngón tay cái của găng tay			258915	I'm all thumbs in the kitchen.	9635995	Tôi không biết gì chuyện bếp núc.
+1487	decree	verb	ra sắc lệnh, ra chiếu chỉ			244239	The court decreed that she should pay the fine.		
+1488	collectively	adverb	chung, tập thể			5951579	Snowflakes are individually weak but collectively dangerous.		
+1489	conspiracy	noun	âm mưu			13155176	Many conspiracy theorists leverage unverifiable statements and claim them as facts.	13232135	Nhiều người theo thuyết âm mưu lợi dụng các phát ngôn không kiểm chứng được và coi đó là sự thật.
+1490	dioxide	noun	đioxyt			13515959	There is no life without carbon dioxide.	13517487	Sự sống không thể tồn tại nếu thiếu cacbon điôxit.
+1491	enhancement	noun	sự làm tăng, sự nâng cao, sự đề cao, sự làm nổi bật; sự tăng			5254476	Are you requesting an enhancement or reporting an error?		
+1492	decentralize	verb	phân quyền (về địa phương)			8606189	A blockchain is a decentralized digital ledger.		
+1493	explode	verb	làm nổ; đập tan, làm tiêu tan (lý tưởng, ảo tưởng... )			282614	When the bomb exploded, I happened to be there.		
+1494	pensioner	noun	người được hưởng lương hưu; người được hưởng trợ cấp			2196639	As a pensioner, I'm my own boss now, finally.		
+1495	unauthorize								
+1496	pin	noun	ghim, đinh ghim; cặp, kẹp; chốt, ngõng			27757	He who steals a pin will steal an ox.		
+1497	aluminum	noun	chính tả tiêu chuẩn ở Mỹ và Canada của aluminium			10317760	Aluminum doesn't conduct electricity as well as copper does.		
+1498	presume	verb	cho là, coi như là, cầm bằng là; đoán chừng			289478	I presume that he has paid the money back.		
+1499	prudent	adjective	thận trọng, cẩn thận; khôn ngoan			6025490	You become old too soon, and prudent too late.		
+1502	census	noun	sự điều tra số dân			9039699	In Japan, a census is taken every five years.		
+1504	ineffective	adjective	không có hiệu quả; vô tích sự, không làm được trò trống gì (người)			840112	Luckily, the treatment was only ineffective instead of harmful.		
+1505	adequately	adverb	tương xứng, thích đáng, thoả đáng			2570990	Never attribute to malice that which is adequately explained by stupidity.		
+1506	prosper	verb	thịnh vượng, phồn vinh, thành công			8895510	Here's to our joint venture, and may it prosper!		
+1508	testimony	noun	sự chứng nhận, sự nhận thực; lời chứng, lời khai; bằng chứng, chứng cớ			53663	But still you people do not accept our testimony.		
+1509	manipulation	noun	sự vận dụng bằng tay, sự thao tác			3948617	Aliens prevented a major war on Earth by hidden manipulation.		
+1512	rigid	adjective	cứng; cứng rắn, cứng nhắc			239692	It goes without saying military discipline is literally rigid.		
+1513	tenure	noun	đất cho làm rẽ, đất phát canh			4497447	My professor didn't have tenure and was fired.		
+1515	optimum	noun	điều kiện tốt nhất, điều kiện thuận lợi nhất (cho sự sinh trưởng của cây... )			9980903	Tom writes in Esperanto for optimum expressiveness.		
+1516	subsection	noun	mục con; tiểu khu						
+1521	exert	verb	dùng, sử dụng (sức mạnh, ảnh hưởng... )	/ɪɡˈzɝt/		17339	Your sense of humor is beginning to exert itself.		
+1522	expectancy	noun	tình trạng mong chờ, tình trạng ngóng chờ, tình trạng trông mong			9805494	What is the life expectancy for someone with HIV?		
+1523	syndicate	noun	xanhđica, công đoàn, nghiệp đoàn			11799263	Boris was the leader of a local mafia syndicate.		
+1525	unfavorable					242774	The weather is unfavorable for our athletic meet today.		
+1526	proprietorship	noun	quyền sở hữu						
+1527	franc	noun	đồng frăng (tiền Pháp, Bỉ, Thuỵ sĩ)			10849280	The CFA franc is controlled by the French treasury.		
+1528	policyholder					2032355	The insurer will indemnify the policyholder against loss of or damage to the motor car.		
+1530	supervisory	adjective	giám sát			13362892	The police major is the highest rank in the supervisory and enforcement corps.		
+1532	sheer	adjective	chỉ là; đúng là; hoàn toàn, tuyệt đối; dốc đứng, thẳng đứng			13483728	I’ve watched you overcome challenges with sheer determination.	13485360	Tôi đã thấy bạn vượt qua thử thách bằng quyết tâm cao độ.
+1533	electorate	noun	toàn bộ cử tri; khu bầu cử; , Đức địa vị tuyến hầu			2399363	The electorate is largely uninterested in the lackluster candidates.		
+1534	realization	noun	sự thực hiện, sự thực hành; sự thấy rõ, sự hiểu rõ, sự nhận thức rõ			55232	None of these plans ever come anywhere near realization.		
+1535	neo	noun	tiền tố; mới; hiện đại; ở dạng mới hơn; tân			10601680	Neo liked sitting in the sauna in the bathhouse.		
+1536	reinvestment	noun	sự đầu tư lại						
+1538	scratch	adjective	hỗn tạp, linh tinh, không chọn lựa			1996927	She scratched her head.	9015874	Cô ấy gãi đầu.
+1539	dissent	noun	sự bất đồng quan điểm, sự bất đồng ý kiến			12204204	A real dictator would suppress any notion of dissent.		
+1540	pit	noun	hồ; hầm khai thác, nơi khai thác; hầm bẫy, hố bẫy (thú rừng...)			1725470	It's the first time I've swallowed a peach pit!		
+1541	intrigue	noun	mưu đồ; sự vận động ngầm; thói hay vận động ngầm			9120089	Tom was intrigued by what Mary said.	11409758	Tom bị thu hút bởi những điều Mary đã nói.
+1544	pending	adjective	chưa quyết định, chưa giải quyết, còn để treo đó; (pháp lý) chưa xử			22803	We postponed our picnic pending a change in the weather.		
+1546	annum								
+1547	mar	verb	làm hư, làm hỏng, làm hại			44945	That sum of money won't make or mar us.		
+1548	restrain	verb	ngăn trở; cản trở, ngăn giữ; kiềm chế, nén, dằn lại; hạn chế			22985	We are constrained to and restrained from an action.		
+1550	reportedly	adverb	theo như đưa tin, tường trình			12035935	Kalman visited plenty of reportedly haunted places in Algeria.		
+1553	negotiator	noun	người điều đình, người đàm phán; người giao dịch			3927471	Dan, an FBI negotiator, tried to talk to Linda.		
+1556	embody	verb	là hiện thân của; biểu hiện; gồm, kể cả			2004993	For Karim, she embodies the values of Bangladeshi women.		
+1558	detection	noun	sự dò ra, sự tìm ra, sự khám phá ra, sự phát hiện ra; sự tách sóng			3289035	I'm testing whether the language detection works again.		
+1559	bullet	noun	đạn (súng trường, súng lục); (quân sự), (từ lóng) hạt đậu			1400	The police will get you to find the bullets.	5709	Cảnh sát sẽ bắt bạn tìm ra mấy viên đạn.
+1561	intelligent	adjective	thông minh, sáng dạ; nhanh trí; biết	/ɪnˈtɛlɪd͡ʒənt/		329016	Is there intelligent life on other planets?	9014793	Trên hành tinh khác có sinh vật có trí tuệ không?
+1563	slim	adjective	mảnh khảnh, mảnh dẻ, thon; ít ỏi, sơ sài, nghèo nàn, mỏng manh			455979	If you want to be slim, follow this diet.		
+1564	synergy	noun	tính hiệp trợ, hiệp lực; tính điều phối, đồng vận			12776110	They believe in the power of synergy.		
+1566	beam	noun	xà, rầm; đòn cân bằng; con lắc			6030415	She wobbled as she walked across the balance beam.		
+1567	disguise	noun	sự trá hình, sự cải trang; quần áo cải trang			1316537	He entered the bank disguised as a guard.	9733960	Anh ta cải trang thành bảo vệ vào ngân hàng.
+1569	selective	adjective	có lựa chọn, có chọn lọc, có tuyển lựa			11073129	Be selective as to who you make friends with.		
+1570	assertion	noun	sự đòi (quyền lợi... )			322789	Nobody will believe his assertion that he is innocent.		
+1571	dictatorship	noun	chế độ độc tài; nền chuyên chính			13918378	Dictatorship is the tyranny of a minority.	13918387	Độc tài là sự chuyên chế của số ít.
+1572	fraudulent	adjective	mắc tội gian lận; mắc tội lừa lọc; có ý gian lận, có ý lừa lọc			3925043	Tom has been fraudulently collecting insurance money for years.		
+1573	constituent	adjective	cấu tạo, hợp thành, lập thành; có quyền bầu cử; lập hiến			52297	When the scandal broke, the Congressman's constituents were seething.		
+1575	fiduciary	adjective	uỷ thác (di sản); tín dụng (tiền tệ)						
+1579	citizenship	noun	tư cách công dân; quyền công dân; bổn phận công dân			1848932	I can't believe he renounced his U.S. citizenship.		
+1580	rebound					9539615	She went out with her on the rebound.		
+1582	scorecard								
+1583	ounce					5684856	It's clear Tom doesn't have an ounce of humanity.		
+1587	plague	noun	bệnh dịch; tai hoạ			41210	More often than not, famine is accompanied by plague.		
+1588	killer	noun	người giết, kẻ giết người; dụng cụ giết thịt (súc vật)						
+1589	grave	noun	mồ, mả, phần mộ; nơi chôn vùi; sự chết, âm ty, thế giới bên kia			13921516	Why didn't you come visit the grave?	13921827	Tại sao bạn không đi thăm mộ?
+1592	contributor	noun	người đóng góp, người góp phần; người cộng tác (với một tờ báo)			119751	Sentences past this ID are sentences added by contributors of Tatoeba Project.	13870237	Những câu từ ID này trở đi là những câu do những người đóng góp dự án Tatoeba thêm vào.
+1594	negotiable	adjective	có thể thương lượng được			8778879	Almonds are four thousand dinars a kilo and it's not negotiable.		
+1595	reconstruction	noun	sự xây dựng lại, sự kiến thiết lại; sự đóng lại (tàu... ); sự diễn lại			12115580	Support for post-genocidal war reconciliation and reconstruction is vital.		
+1596	restate	verb	tuyên bố lại cho rõ ràng, nói lại với những lời lẽ đanh thép hơn			9859599	I don't want to just restate what Tom said.		
+1597	rightly	adverb	phải, đúng, đúng đắn; có lý; công bằng			287991	He is, quite rightly, very grateful to them.		
+1598	converge	verb	; (vật lý) hội tụ (tia sáng); đồng quy			566120	Why do physicists converge? Because they're monotonous and narrow.		
+1599	sadly	adverb	buồn bã, buồn rầu, âu sầu			1972282	Sadly, he isn't as skilled as he is enthusiastic.		
+1600	paramilitary	adjective	nửa quân sự			10821832	The Ukrainian army uses paramilitary groups like the Azov Battalion.		
+1601	incorrect	adjective	không đúng, không chỉnh, sai; còn đầy lỗi (sách đưa in... )			60883	This data is incorrect.	13840948	Dữ liệu này thiếu chính xác.
+1603	dismantle	verb	gỡ hết vật che đậy, dỡ hết vật che đậy, lột bỏ vật phủ ngoài			2733156	The dismantling of the British Empire was relatively peaceful.		
+1606	duly	adverb	đúng dắn, thích đáng, chính đáng; đủ; đúng giờ, đúng lúc			11470887	Candidates must be duly nominated by the electoral commission.		
+1608	reformist	noun	người theo chủ nghĩa cải lương			7363239	Sami is a reformist Muslim.		
+1611	sympathy	noun	sự thông cảm; sự đồng tình; sự thương cảm; mối thương cảm; sự đồng ý			249291	We felt sympathy for her.	8944158	Chúng tôi đồng cảm với cô ấy.
+1612	forecaster	noun	người dự báo thời tiết			10624856	The weather forecasters are promising Muscovites a hot summer.		
+1614	conceal	verb	giấu giếm, giấu, che đậy			315048	Her laugh was a lie that concealed her sorrow.	1542176	Nụ cười của cô ấy là một lời nói dối nhằm che đậy nỗi buồn của cô ta.
+1616	unrelated	adjective	không kể lại, không thuật lại; không có liên quan			9418161	Most of my sentences are unrelated to anything here.		
+1617	clarity	noun	sự trong (nước... ); sự rõ ràng, sự sáng sủa			1112791	I was astonished by the clarity of the picture.		
+1618	rigorous	adjective	nghiêm khắc, khắt khe, chặt chẽ, nghiêm ngặt; khắc khổ (đời sống)			713036	The argument is rigorous and coherent but ultimately unconvincing.		
+1620	flotation	noun	sự nổi; sự trôi; sự tách đãi			11535931	A life jacket is one type of flotation device.		
+1621	atom	noun	nguyên tử; mảnh đất nhỏ, vật nhỏ, tý, chút xíu; (thuộc) nguyên tử			14056687	In the universe, everything spins, everything is in motion: light, atoms, planets, stars, galaxies...	14057035	Trong vũ trụ, vạn vật đều quay, mọi thứ đều vận động: ánh sáng, nguyên tử, hành tinh, vì sao, ngân hà, v.v..
+1622	hitherto	adverb	cho đến nay			272127	The history of all hitherto existing societies is the history of class struggles.		
+1624	maneuver	noun	như manoeuvre			5782928	Tom saved Mary's life by performing the Heimlich maneuver.		
+1626	launder	verb	giặt là			12153314	Bitcoin destroys the planet so billionaires can launder money.	13496528	Bitcoin phá huỷ hành tinh để cho các nhà tỷ phú có thể rửa tiền.
+1627	statistically	adverb	thống kê; được trình bày bằng thống kê			14039017	Delivery jobs are statistically more dangerous than being a police officer.	14039306	Nghề giao hàng nguy hiểm hơn sĩ quan cảnh sát về mặt thống kê.
+1630	specialization	noun	sự chuyên môn hoá, sự chuyên khoa; sự chuyên hoá			327093	A high degree of specialization is required in that company.		
+1631	globally	adverb	toàn bộ, tổng thể			749781	The number of people with diabetes is rising globally.		
+1633	cleric	noun	giáo sĩ, tu sĩ, mục sư (nhà thờ Anh)			10028401	The clerics met to discuss ministry to young people.		
+1639	dash	noun	sự va chạm, sự đụng mạnh; tiếng nước vỗ bờ, tiếng nước vỗ			531194	Her hopes were dashed when she heard the verdict.		
+1641	rein	noun	dây cương; sự kiểm soát, sự bó buộc, sự kiềm chế			313800	She kept a tight rein on the purse strings.		
+1642	dismissal	noun	sự giải tán; sự cho đi			13719935	Too many lesson cancellations resulted in the teacher's dismissal.		
+1643	empowerment					8657786	Empowerment of girls is a major theme in movies today.		
+1644	revival	noun	sự phục hưng, sự phục hồi (công nghiệp... ); sự đem thi hành lại (đạo luật); sự làm sống lại, sự hồi sinh (của một vật)			8148938	The Berber language is undergoing a strong revival movement.		
+1645	nationalize	verb	quốc gia hoá; quốc hữu hoá; cho nhập quốc tịch			10080053	Algeria nationalized its oil industry.		
+1646	swiftly	adverb	nhanh; nhanh chóng; ngay lập tức			39805	A swallow flies very swiftly.	9013907	Chim nhạn bay rất nhanh.
+1648	nationalism	noun	chủ nghĩa dân tộc			8310277	As Magyarization grew stricter, Slovak nationalism continued to blossom.		
+1649	void	adjective	trống, bỏ không, trống rỗng, khuyết; không có			6719057	Sami would never fill the void that Farid left.		
+1652	enforceable	adjective	có thể đem thi hành						
+1654	dub	noun	vũng sâu (ở những dòng suối); vũng lầy; ao			2098862	Do you prefer to watch subbed or dubbed TV?		
+1655	deliberate	adjective	có suy nghĩ cân nhắc; thận trọng; có tính toán, cố ý, chủ tâm			296360	He is deliberate in his action.	849467	Ông ta cố ý trong hành động của mình.
+1656	approximation	noun	sự gần; sự xấp xỉ, sự gần đúng			9096806	It's not the exact value, but rather an approximation.		
+1657	unsecured	adjective	không chắc chắn; không đóng chặt (cửa); không bo hiểm, không bo đm			3018199	Strong winds can blow away unsecured items.		
+1661	mold	noun	(như) mould			5304365	He did everything in adherence to the same mold.		
+1662	blast	noun	luồng gió; luồng hơi (bễ lò), hơi (bom... ); tiếng kèn; sự nổ (mìn)	/blɑːst/		27177	A series of blasts reduced the laboratory to ruins.		
+1665	alas	interjection	chao ôi!, than ôi!, trời ơi!, ôi!			6815362	But who, alas! can love and then be wise?		
+1668	testify	verb	chứng tỏ, tỏ ra, biểu lộ, chứng thực; chứng nhận, xác nhận			1092953	Tom seems to be unwilling to testify against Mary.		
+1669	prod	noun	vật nhọn, gậy nhọn đầu, cái thúc; cú chọc, cú đấm, cú thúc			10709445	A few prods and he'll start talking, just watch.		
+1670	liberalize	verb	mở rộng tự do; làm cho có tự do			7974034	They liberalized the marijuana laws in some states.		
+1671	bully	noun	(như) bully_beef			1398212	Tom is being bullied by Mary.	13270998	Tom đang bị Mary bắt nạt.
+1675	revaluation	noun	sự đánh giá lại, sự ước lượng lại						
+1676	swell	adjective	đặc sắc, cử, trội; sang, quần là áo lượt, bảnh bao, diêm dúa			275554	The river swelled rapidly because of the heavy rain.	13840980	Dòng sông dâng nhanh vì mưa lớn.
+1678	worthy	adjective	xứng đáng, có phẩm giá đáng kính, đáng trọng (người); đáng			25866	Even the worthy Homer sometimes nods.	8989657	Nhân vô thập toàn.
+1679	resale	noun	sự bán lại			6143152	A resale store always has good deals.		
+1680	progressive	adjective	cấp tiến; tiến lên, tiến tới; tiến bộ	/pɹəˈɡɹɛsɪv/		329515	The grammatical form employed here is the present progressive.		
+1681	corrective	adjective	để sửa chữa, để hiệu chỉnh; để trừng phạt, để trừng trị			11469110	Almost all patients require corrective eyewear after cataract surgery.		
+1683	genocide	noun	tội diệt chủng	/ˈd͡ʒɛnəsaɪd/		4080623	France, Belgium, USA, Germany and Australia had committed genocides.		
+1684	legitimacy	noun	tính hợp pháp; tính chính đáng; tính chính thống			12115598	Fair trials ensure the legitimacy of holding war criminals accountable.		
+1685	speculator	noun	người hay suy đoán; người đầu cơ tích trữ			10713038	There are no winners in wars, except the speculators.		
+1686	inconsistent	adjective	mâu thuẫn nhau, trái nhau; không trước sau như một; mất cân đối			1228335	That news report is inconsistent with the facts.		
+1688	plainly	adverb	rõ ràng; giản dị, đơn giản, mộc mạc, chất phác			5096199	He was plainly not envious of the openly wealthy.		
+1689	equate	verb	làm cân bằng, san bằng; coi ngang, đặt ngang hàng (hoặc đánh đồng)			264851	Freedom is usually equated with doing whatever you like.		
+1691	unexpectedly	adverb	bất ngờ, thình lình, đột xuất; gây ngạc nhiên			10458701	I unexpectedly met my teacher at the restaurant last night.	538467	Tôi tình cờ gặp thầy giáo của tôi tại nhà hàng đêm qua.
+1693	credential	noun	giấy chứng nhận, giấy uỷ nhiệm, thư uỷ nhiệm, quốc thư; định danh			11590226	I can give you Matthew's credentials, if you want.		
+1696	colonial	adjective	thuộc địa; thực dân			13964255	Britain ran concentration camps in the colonial Kenya.	13965557	Anh Quốc đã mở các trại tập trung ở thuộc địa Kenya.
+1697	underpin	verb	trụ, chống bằng trụ; làm nền, làm cốt			5672484	Tom needs to underpin his house as it's subsiding.		
+1698	diary	noun	sổ nhật ký; lịch ghi nhớ			9701181	I thought diaries were just for girls.	11371385	Tôi tưởng nhật ký chỉ dành cho con gái.
+1699	heir	noun	người thừa kế, người thừa tự			37965	Which prince is the legitimate heir to the throne?		
+1700	genuinely	adverb	thành thật, chân thật			12069221	I think Tom was genuinely concerned.	13841616	Tôi nghĩ Tom thực sự lo lắng.
+1702	severely	adverb	nghiêm khắc; nghiêm nghị; ác liệt, nghiêm trọng			27011	I found a bird whose wing was severely damaged.		
+1703	grim	adjective	dữ tợn, tàn nhẫn, nhẫn tâm, ác nghiệt; không lay chuyển được			10999974	The situation is evidently pretty grim.	11371365	Tình hình rõ ràng khá là khốc liệt.
+1704	relational	adjective	liên quan; liên hệ; thân thuộc; hôn nhân			7071573	I find the relational database works better than the NoSQL one.	13334144	Tôi thấy cơ sở dữ liệu quan hệ hoạt động tốt hơn loại NoSQL.
+1705	brutal	adjective	đầy thú tính; cục xúc; hung ác, tàn bạo			28508	An overwhelming majority voted to abolish the brutal punishment.		
+1706	quasi	adjective	giống như, hầu như, tuồng như, y như			14049968	Putin's passport was found on the quasi drone attack scene.		
+1707	monopolist	noun	người độc quyền; người tán thành chế độ tư bản độc quyền						
+1708	physically	adverb	về thân thể; theo luật tự nhiên			3777881	I want to become both physically and mentally stronger.		
+1709	disposition	noun	sự sắp xếp, sự sắp đặt, cách sắp xếp, cách bố trí			11526941	My disposition is similar to that of my father.		
+1710	histogram	noun	biểu đồ tần số, biểu đồ tần suất						
+1715	worksheet	noun	giấy chấm công			7035069	The teacher sent Sami another worksheet to do.		
+1718	intercept	noun	phần (mặt phẳng, đường thẳng) bị chắn			3928073	Fyodor's truck was intercepted by a group of rebels.		
+1719	dent	noun	hình rập nổi, vết lõm (do bị rập mạnh); vết mẻ (ở lưỡi dao)			12946655	Don't sit on the car hood, you'll dent it.		
+1720	absorption	noun	sự hút, sự hút thu, sự hấp thụ, sự hấp thu	/əbˈzɔːpʃn̩/		10856490	Let's explain the difference between absorption and adsorption.		
+1721	importer	noun	người nhập hàng, người nhập khẩu; hãng nhập hàng, hãng nhập khẩu			281477	Japan is the largest importer of U.S. farm products.	1543734	Nhật Bản là đầu mối nhập khẩu lớn nhất của sản phẩm nông nghiệp của Hoa Kỳ.
+1723	peacekeeping	noun	sự gìn giữ/duy trì hoà bình; sự bảo vệ hoà bình			10894945	The UN needs to send a peacekeeping force to Western Sahara.		
+1724	continuity	noun	sự liên tục, sự liên tiếp; tính liên tục; kịch bản điện ảnh			10154231	Continuity errors can ruin a show's immersive experience.		
+1728	generalize	verb	tổng quát hoá; khái quát hoá; phổ biến; nói chung, nói chung chung			4616509	Your people feel a sense of generalized hatred.		
+1729	confrontation	noun	sự chạm trán, sự đương đầu; sự đối chất; sự đối chiếu			5872057	There was an eye-to-eye confrontation between Fadil and Rami.		
+1731	reversal	noun	sự đảo ngược (hình ảnh, câu... ); sự huỷ bỏ, sự thủ thiêu (một bản án)			5250619	The recent data has caused a reversal of expectations.		
+1733	saver	noun	cái để tiết kiệm; mẹo để tiết kiệm			13016995	Are you a saver or a spender?		
+1734	tick	noun	tiếng tích tắc (của đồng hồ); chút, lát, khoảnh khắc, giây lát			9476488	Tick-tock, tick-tock, tick-tock – the old cuckoo clock was ticking on the wall.	13485401	Tích tắc, tích tắc, tích tắc – cái đồng hồ cúc cu đang kêu trên tường.
+1736	intensify	verb	làm tăng cao lên, tăng cường; làm mãnh liệt, làm dữ dội			5781636	The argument between Tom and Mary began to intensify.		
+1737	reluctance	noun	sự miễn cưỡng, sự bất đắc dĩ, sự không thích, sự không sẵn lòng (làm việc gì)			282914	I don't understand his reluctance to go.	1581204	Tôi không hiểu sự miễn cưỡng đi của anh ta.
+1738	aviation	noun	hàng không; thuật hàng không			3631486	The history of the development of aviation is fascinating.		
+1739	defy	verb	thách, thách thức, thách đố; bất chấp, coi thường, không tuân theo			13656524	Tom didn't dare to defy.	13657138	Tom không dám thách thức.
+1740	confer	verb	cấp, phong			47268	I must confer with my colleagues on the matter.		
+1742	surveillance	noun	sự giám sát			6027185	Layla's home was placed under surveillance by the police.		
+1743	decimal	adjective	thập phân			530795	Anna knows the first thousand decimal places of π by heart.		
+1744	realizable	adjective	có thể thực hiện được; có thể hiểu được, có thể nhận thức được			12832932	This plan isn't realizable.		
