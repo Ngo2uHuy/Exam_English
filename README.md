@@ -104,6 +104,8 @@ node scripts/collect/collect.cjs --check           # kiểm sha256 offline
 
 Tải từ điển, danh sách từ theo cấp, câu ví dụ và dữ liệu nét chữ có giấy phép mở (danh mục, giấy phép, ghi công ở `scripts/collect/catalog.json`) về `local/sources/<lang>/<id>/` (gitignore, kèm `extracted/` và `local/sources/manifest.json`). Đây chỉ là bản thô, chưa nhập vào `content/`. Phần lớn nguồn là CC BY-SA (CC-CEDICT, CVDICT, JMdict, KanjiVG, krdict, NGSL, Wiktionary): nội dung dẫn xuất phải ghi công và giữ cùng giấy phép. Nguồn `manual` chỉ in hướng dẫn tải tay.
 
+`node scripts/collect/collect.cjs --index [--lang zh] [--only site1,site2] [--max-pages N] [--refresh]` lập chỉ mục **chỉ metadata** (`url`, `title`, `level`, `topic`/`tags`, `type`, `lang`, `site`, `fetched_at`) các site luyện thi HSK/JLPT/TOPIK/TOEIC/IELTS khai ở `scripts/collect/sites.json`, ghi `local/sources/index/<lang>/<site>.json` và tóm tắt vào `manifest.json`; app chỉ dẫn link ra bài học, không sao chép nội dung. Tuân thủ robots.txt và Crawl-delay, tối thiểu 2 s giữa các request của mỗi site, mặc định tối đa 2000 trang/site, chạy lại thì bỏ qua URL đã có. Site có điều khoản cấm thu thập tự động hoặc cần đăng nhập được đặt `"crawl": false` (chỉ liên kết, kèm lý do).
+
 ## Đã sử dụng được
 
 - **Game ngữ pháp**: 14 chủ điểm/126 câu tự soạn, gồm chọn dạng đúng, xếp câu, sửa lỗi, lượt trộn và ôn lỗi/câu đến hạn. Giải thích tương phản bằng tiếng Việt, sai quay lại cuối lượt tối đa hai lần; tỷ lệ đúng chỉ đếm lần thử đầu. Lịch ôn 1–3–7–14–30 ngày tăng tối đa một nấc/ngày, không tạo điểm thi; lượt chơi và tiến độ riêng theo tài khoản.

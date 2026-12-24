@@ -1,0 +1,1543 @@
+{
+  "note": "Danh sách site học ngoại ngữ cho chế độ --index của collect.cjs. Chỉ lưu metadata (url, tiêu đề, cấp, loại), không sao chép nội dung. crawl=false là chỉ liên kết, không bao giờ crawl. Trường: include/exclude là regex trên pathname; level_rules/type_rules/topic_rules khớp đầu tiên thắng; html_hints là regex lấy gợi ý category từ HTML để dò cấp rồi bỏ.",
+  "sites": [
+    {
+      "crawl": true,
+      "max_pages": 2000,
+      "exclude": [
+        "^/chinese/grammar/(Main_Page|About|Acknowledgments|Grammar_points_by_level|Special|Recent|Random|Contact|Disclaimers?)",
+        "grammar_points",
+        "^/chinese/grammar/(A|B|C)[12]$",
+        "^/chinese/grammar/HSK_\\d(_grammar_points)?$",
+        "^/chinese/grammar/[^/]*(?:%E2%80%A6|\\.php)"
+      ],
+      "type_rules": [
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "url"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "url"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "url"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "url"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "url"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "title"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "title"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "title"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "title"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "title"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "title"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "title"
+        }
+      ],
+      "topic_rules": [
+        {
+          "re": "grammar|문법|文法",
+          "topic": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word|kanji|hanzi|character|단어",
+          "topic": "vocabulary",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|podcast",
+          "topic": "listening",
+          "on": "url"
+        },
+        {
+          "re": "reading|stor(y|ies)",
+          "topic": "reading",
+          "on": "url"
+        },
+        {
+          "re": "writing",
+          "topic": "writing",
+          "on": "url"
+        },
+        {
+          "re": "pronunciation|hangul|hangeul|pinyin|tone",
+          "topic": "pronunciation",
+          "on": "url"
+        },
+        {
+          "re": "conjugat",
+          "topic": "conjugation",
+          "on": "url"
+        },
+        {
+          "re": "particle",
+          "topic": "particles",
+          "on": "url"
+        },
+        {
+          "re": "hanja",
+          "topic": "hanja",
+          "on": "url"
+        },
+        {
+          "re": "jlpt|hsk|topik|toeic|ielts",
+          "topic": "exam-prep",
+          "on": "url"
+        }
+      ],
+      "id": "allset-grammar-wiki",
+      "lang": "zh",
+      "homepage": "https://resources.allsetlearning.com/chinese/grammar/",
+      "seeds": [
+        "https://resources.allsetlearning.com/chinese/grammar/A1_grammar_points",
+        "https://resources.allsetlearning.com/chinese/grammar/A2_grammar_points",
+        "https://resources.allsetlearning.com/chinese/grammar/B1_grammar_points",
+        "https://resources.allsetlearning.com/chinese/grammar/B2_grammar_points",
+        "https://resources.allsetlearning.com/chinese/grammar/C1_grammar_points"
+      ],
+      "max_depth": 1,
+      "include": [
+        "^/chinese/grammar/[^:/]+$"
+      ],
+      "require_level": true,
+      "html_hints": [
+        "Category:[ABC][12][ _]grammar[ _]points",
+        "Category:HSK[ _]\\d[ _]grammar[ _]points"
+      ],
+      "level_rules": [
+        {
+          "re": "Category:HSK[ _](\\d)",
+          "level": "HSK$1"
+        },
+        {
+          "re": "Category:([ABC][12])[ _]grammar",
+          "level": "CEFR $1"
+        }
+      ],
+      "tos_url": "https://resources.allsetlearning.com/chinese/grammar/Chinese_Grammar_Wiki:Copyrights",
+      "tos_checked": "2026-12-23",
+      "reason": "CC BY-NC-SA 3.0 wiki; robots.txt allows * (only AI-training bots blocked); the terms page has no rule against automated access. Metadata only, attribution kept in the link-out."
+    },
+    {
+      "crawl": true,
+      "max_pages": 2000,
+      "exclude": [
+        "^/(cart|checkout|my-account|shop|product|product-category|category|tag|author|wp-|login|register|lost-password)",
+        "^/?$"
+      ],
+      "type_rules": [
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "url"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "url"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "url"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "url"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "url"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "title"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "title"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "title"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "title"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "title"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "title"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "title"
+        }
+      ],
+      "topic_rules": [
+        {
+          "re": "grammar|문법|文法",
+          "topic": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word|kanji|hanzi|character|단어",
+          "topic": "vocabulary",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|podcast",
+          "topic": "listening",
+          "on": "url"
+        },
+        {
+          "re": "reading|stor(y|ies)",
+          "topic": "reading",
+          "on": "url"
+        },
+        {
+          "re": "writing",
+          "topic": "writing",
+          "on": "url"
+        },
+        {
+          "re": "pronunciation|hangul|hangeul|pinyin|tone",
+          "topic": "pronunciation",
+          "on": "url"
+        },
+        {
+          "re": "conjugat",
+          "topic": "conjugation",
+          "on": "url"
+        },
+        {
+          "re": "particle",
+          "topic": "particles",
+          "on": "url"
+        },
+        {
+          "re": "hanja",
+          "topic": "hanja",
+          "on": "url"
+        },
+        {
+          "re": "jlpt|hsk|topik|toeic|ielts",
+          "topic": "exam-prep",
+          "on": "url"
+        }
+      ],
+      "id": "mandarin-bean",
+      "lang": "zh",
+      "homepage": "https://mandarinbean.com/",
+      "sitemaps": [
+        "https://mandarinbean.com/sitemap_index.xml"
+      ],
+      "level_rules": [
+        {
+          "re": "hsk[-_ ]?(\\d)[-_ –]+(\\d)(?!\\d)",
+          "level": "HSK$1-$2"
+        },
+        {
+          "re": "hsk[-_ ]?([1-9])(?!\\d)",
+          "level": "HSK$1"
+        },
+        {
+          "re": "/h([1-6])\\d{4}-",
+          "level": "HSK$1",
+          "on": "url"
+        }
+      ],
+      "tos_url": "https://mandarinbean.com/terms-of-use/",
+      "tos_checked": "2026-12-23",
+      "reason": "Terms limit copying/redistribution of materials but say nothing against automated access; robots.txt only blocks /wp-admin and search. Titles/URLs only, no copying."
+    },
+    {
+      "crawl": true,
+      "max_pages": 2000,
+      "exclude": [],
+      "type_rules": [
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "url"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "url"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "url"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "url"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "url"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "title"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "title"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "title"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "title"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "title"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "title"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "title"
+        }
+      ],
+      "topic_rules": [
+        {
+          "re": "grammar|문법|文法",
+          "topic": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word|kanji|hanzi|character|단어",
+          "topic": "vocabulary",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|podcast",
+          "topic": "listening",
+          "on": "url"
+        },
+        {
+          "re": "reading|stor(y|ies)",
+          "topic": "reading",
+          "on": "url"
+        },
+        {
+          "re": "writing",
+          "topic": "writing",
+          "on": "url"
+        },
+        {
+          "re": "pronunciation|hangul|hangeul|pinyin|tone",
+          "topic": "pronunciation",
+          "on": "url"
+        },
+        {
+          "re": "conjugat",
+          "topic": "conjugation",
+          "on": "url"
+        },
+        {
+          "re": "particle",
+          "topic": "particles",
+          "on": "url"
+        },
+        {
+          "re": "hanja",
+          "topic": "hanja",
+          "on": "url"
+        },
+        {
+          "re": "jlpt|hsk|topik|toeic|ielts",
+          "topic": "exam-prep",
+          "on": "url"
+        }
+      ],
+      "id": "hsk-academy",
+      "lang": "zh",
+      "homepage": "https://hsk.academy/",
+      "seeds": [
+        "https://hsk.academy/en/",
+        "https://hsk.academy/en/hsk-1-vocabulary-list",
+        "https://hsk.academy/en/hsk-2-vocabulary-list",
+        "https://hsk.academy/en/hsk-3-vocabulary-list",
+        "https://hsk.academy/en/hsk-4-vocabulary-list",
+        "https://hsk.academy/en/hsk-5-vocabulary-list",
+        "https://hsk.academy/en/hsk-6-vocabulary-list"
+      ],
+      "max_depth": 1,
+      "include": [
+        "^/en/(hsk-\\d|blog/)"
+      ],
+      "level_rules": [
+        {
+          "re": "hsk[-_ ]?([1-9])(?!\\d)",
+          "level": "HSK$1"
+        }
+      ],
+      "tos_url": "https://hsk.academy/en/privacy_policy",
+      "tos_checked": "2026-12-23",
+      "reason": "No terms-of-use page exists (only privacy policy; /en/terms is 404). robots.txt allows crawling and sets no content signal against it."
+    },
+    {
+      "id": "chinesepod",
+      "lang": "zh",
+      "homepage": "https://www.chinesepod.com/",
+      "tos_url": "https://www.chinesepod.com/terms",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Lessons are subscription-gated and robots.txt blocks lesson APIs; link-only."
+    },
+    {
+      "id": "yoyo-chinese",
+      "lang": "zh",
+      "homepage": "https://yoyochinese.com/",
+      "tos_url": "https://yoyochinese.com/",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Paid course platform with login-gated lessons; no crawl, link-only."
+    },
+    {
+      "id": "chinesetest-hsk",
+      "lang": "zh",
+      "homepage": "https://www.chinesetest.cn/",
+      "tos_url": "https://www.chinesetest.cn/",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Official HSK registration site, not reviewed for automation; link-only."
+    },
+    {
+      "crawl": true,
+      "max_pages": 2000,
+      "exclude": [],
+      "type_rules": [
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "url"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "url"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "url"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "url"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "url"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "title"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "title"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "title"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "title"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "title"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "title"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "title"
+        }
+      ],
+      "topic_rules": [
+        {
+          "re": "grammar|문법|文法",
+          "topic": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word|kanji|hanzi|character|단어",
+          "topic": "vocabulary",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|podcast",
+          "topic": "listening",
+          "on": "url"
+        },
+        {
+          "re": "reading|stor(y|ies)",
+          "topic": "reading",
+          "on": "url"
+        },
+        {
+          "re": "writing",
+          "topic": "writing",
+          "on": "url"
+        },
+        {
+          "re": "pronunciation|hangul|hangeul|pinyin|tone",
+          "topic": "pronunciation",
+          "on": "url"
+        },
+        {
+          "re": "conjugat",
+          "topic": "conjugation",
+          "on": "url"
+        },
+        {
+          "re": "particle",
+          "topic": "particles",
+          "on": "url"
+        },
+        {
+          "re": "hanja",
+          "topic": "hanja",
+          "on": "url"
+        },
+        {
+          "re": "jlpt|hsk|topik|toeic|ielts",
+          "topic": "exam-prep",
+          "on": "url"
+        }
+      ],
+      "id": "tofugu",
+      "lang": "ja",
+      "homepage": "https://www.tofugu.com/",
+      "sitemaps": [
+        "https://www.tofugu.com/sitemap.xml"
+      ],
+      "include": [
+        "^/(japanese|japanese-grammar|japanese-learning-resources)/[^/]+/?$"
+      ],
+      "level_rules": [
+        {
+          "re": "jlpt[-_ ]?n([1-5])",
+          "level": "N$1"
+        },
+        {
+          "re": "\\bn([1-5])\\b",
+          "level": "N$1",
+          "on": "title"
+        }
+      ],
+      "tos_url": "https://www.tofugu.com/about/",
+      "tos_checked": "2026-12-23",
+      "reason": "No terms-of-use page exists (only a copyright notice); robots.txt has no Disallow for *."
+    },
+    {
+      "crawl": true,
+      "max_pages": 2000,
+      "exclude": [
+        "/(feed|author|comments)(/|$)"
+      ],
+      "type_rules": [
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "url"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "url"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "url"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "url"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "url"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "title"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "title"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "title"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "title"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "title"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "title"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "title"
+        }
+      ],
+      "topic_rules": [
+        {
+          "re": "grammar|문법|文法",
+          "topic": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word|kanji|hanzi|character|단어",
+          "topic": "vocabulary",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|podcast",
+          "topic": "listening",
+          "on": "url"
+        },
+        {
+          "re": "reading|stor(y|ies)",
+          "topic": "reading",
+          "on": "url"
+        },
+        {
+          "re": "writing",
+          "topic": "writing",
+          "on": "url"
+        },
+        {
+          "re": "pronunciation|hangul|hangeul|pinyin|tone",
+          "topic": "pronunciation",
+          "on": "url"
+        },
+        {
+          "re": "conjugat",
+          "topic": "conjugation",
+          "on": "url"
+        },
+        {
+          "re": "particle",
+          "topic": "particles",
+          "on": "url"
+        },
+        {
+          "re": "hanja",
+          "topic": "hanja",
+          "on": "url"
+        },
+        {
+          "re": "jlpt|hsk|topik|toeic|ielts",
+          "topic": "exam-prep",
+          "on": "url"
+        }
+      ],
+      "id": "tae-kim-guide",
+      "lang": "ja",
+      "homepage": "https://guidetojapanese.org/learn/",
+      "seeds": [
+        "https://guidetojapanese.org/learn/complete/",
+        "https://guidetojapanese.org/learn/grammar"
+      ],
+      "max_depth": 2,
+      "include": [
+        "^/learn/(complete|grammar|category/grammar-guide)"
+      ],
+      "level_rules": [],
+      "tos_url": "https://guidetojapanese.org/learn/",
+      "tos_checked": "2026-12-23",
+      "reason": "Tae Kim guide, CC licensed (footer link to creativecommons.org); robots.txt blocks only /learn/boost_stats.php; no restriction on automated access found."
+    },
+    {
+      "crawl": true,
+      "max_pages": 2000,
+      "exclude": [
+        "^/(contact|about|terms|privacy|shop|cart|checkout|my-account|wp-)",
+        "^/?$",
+        "^/category/"
+      ],
+      "type_rules": [
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "url"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "url"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "url"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "url"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "url"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "title"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "title"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "title"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "title"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "title"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "title"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "title"
+        }
+      ],
+      "topic_rules": [
+        {
+          "re": "grammar|문법|文法",
+          "topic": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word|kanji|hanzi|character|단어",
+          "topic": "vocabulary",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|podcast",
+          "topic": "listening",
+          "on": "url"
+        },
+        {
+          "re": "reading|stor(y|ies)",
+          "topic": "reading",
+          "on": "url"
+        },
+        {
+          "re": "writing",
+          "topic": "writing",
+          "on": "url"
+        },
+        {
+          "re": "pronunciation|hangul|hangeul|pinyin|tone",
+          "topic": "pronunciation",
+          "on": "url"
+        },
+        {
+          "re": "conjugat",
+          "topic": "conjugation",
+          "on": "url"
+        },
+        {
+          "re": "particle",
+          "topic": "particles",
+          "on": "url"
+        },
+        {
+          "re": "hanja",
+          "topic": "hanja",
+          "on": "url"
+        },
+        {
+          "re": "jlpt|hsk|topik|toeic|ielts",
+          "topic": "exam-prep",
+          "on": "url"
+        }
+      ],
+      "id": "imabi",
+      "lang": "ja",
+      "homepage": "https://imabi.org/",
+      "sitemaps": [
+        "https://imabi.org/sitemap.xml"
+      ],
+      "level_rules": [
+        {
+          "re": "jlpt[-_ ]?n([1-5])",
+          "level": "N$1"
+        }
+      ],
+      "tos_url": "https://imabi.org/terms-of-use/",
+      "tos_checked": "2026-12-23",
+      "reason": "No terms page found (/terms-of-use is 404); robots.txt allows * and lists sitemaps."
+    },
+    {
+      "id": "jlptsensei",
+      "lang": "ja",
+      "homepage": "https://jlptsensei.com/",
+      "tos_url": "https://jlptsensei.com/terms-and-conditions/",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Serves a captcha challenge (sgcaptcha) to automated clients, so it is link-only."
+    },
+    {
+      "id": "nhk-easy",
+      "lang": "ja",
+      "homepage": "https://news.web.nhk/news/easy/",
+      "tos_url": "https://news.web.nhk/robots.txt",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "robots.txt has Disallow: / for all agents; link-only."
+    },
+    {
+      "id": "bunpro",
+      "lang": "ja",
+      "homepage": "https://bunpro.jp/",
+      "tos_url": "https://bunpro.jp/",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Paid, login-gated SRS lessons; link-only."
+    },
+    {
+      "crawl": true,
+      "max_pages": 2000,
+      "exclude": [
+        "/(russian|dutch|spanish|german|french|portuguese|italian|polish|turkish|arabic|vietnamese|chinese|japanese|indonesian|swedish|thai|hindi|czech|hungarian|romanian|ukrainian|bulgarian|hebrew|greek|finnish|norwegian|danish|malay|tagalog|farsi|persian|serbian|croatian)/?$",
+        "^/?$"
+      ],
+      "type_rules": [
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "url"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "url"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "url"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "url"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "url"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "title"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "title"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "title"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "title"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "title"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "title"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "title"
+        }
+      ],
+      "topic_rules": [
+        {
+          "re": "grammar|문법|文法",
+          "topic": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word|kanji|hanzi|character|단어",
+          "topic": "vocabulary",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|podcast",
+          "topic": "listening",
+          "on": "url"
+        },
+        {
+          "re": "reading|stor(y|ies)",
+          "topic": "reading",
+          "on": "url"
+        },
+        {
+          "re": "writing",
+          "topic": "writing",
+          "on": "url"
+        },
+        {
+          "re": "pronunciation|hangul|hangeul|pinyin|tone",
+          "topic": "pronunciation",
+          "on": "url"
+        },
+        {
+          "re": "conjugat",
+          "topic": "conjugation",
+          "on": "url"
+        },
+        {
+          "re": "particle",
+          "topic": "particles",
+          "on": "url"
+        },
+        {
+          "re": "hanja",
+          "topic": "hanja",
+          "on": "url"
+        },
+        {
+          "re": "jlpt|hsk|topik|toeic|ielts",
+          "topic": "exam-prep",
+          "on": "url"
+        }
+      ],
+      "id": "how-to-study-korean",
+      "lang": "ko",
+      "homepage": "https://www.howtostudykorean.com/",
+      "sitemaps": [
+        "https://www.howtostudykorean.com/wp-sitemap-posts-page-1.xml",
+        "https://www.howtostudykorean.com/wp-sitemap-posts-conjugations-1.xml"
+      ],
+      "level_rules": [
+        {
+          "re": "upper-intermediate",
+          "level": "HTSK Unit 5-6",
+          "on": "url"
+        },
+        {
+          "re": "unit-?([0-8])(?!\\d)",
+          "level": "HTSK Unit $1",
+          "on": "url"
+        }
+      ],
+      "tos_url": "https://www.howtostudykorean.com/privacy-policy/",
+      "tos_checked": "2026-12-23",
+      "reason": "No terms-of-use page found (only a privacy policy); robots.txt allows * and lists sitemaps. Translated duplicates are excluded."
+    },
+    {
+      "crawl": true,
+      "max_pages": 2000,
+      "exclude": [
+        "^/wiki/(Main_Page|Contributing|Editing_help|FAQ)$"
+      ],
+      "type_rules": [
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "url"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "url"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "url"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "url"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "url"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "title"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "title"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "title"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "title"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "title"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "title"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "title"
+        }
+      ],
+      "topic_rules": [
+        {
+          "re": "grammar|문법|文法",
+          "topic": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word|kanji|hanzi|character|단어",
+          "topic": "vocabulary",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|podcast",
+          "topic": "listening",
+          "on": "url"
+        },
+        {
+          "re": "reading|stor(y|ies)",
+          "topic": "reading",
+          "on": "url"
+        },
+        {
+          "re": "writing",
+          "topic": "writing",
+          "on": "url"
+        },
+        {
+          "re": "pronunciation|hangul|hangeul|pinyin|tone",
+          "topic": "pronunciation",
+          "on": "url"
+        },
+        {
+          "re": "conjugat",
+          "topic": "conjugation",
+          "on": "url"
+        },
+        {
+          "re": "particle",
+          "topic": "particles",
+          "on": "url"
+        },
+        {
+          "re": "hanja",
+          "topic": "hanja",
+          "on": "url"
+        },
+        {
+          "re": "jlpt|hsk|topik|toeic|ielts",
+          "topic": "exam-prep",
+          "on": "url"
+        }
+      ],
+      "id": "korean-wiki-project",
+      "lang": "ko",
+      "homepage": "https://www.koreanwikiproject.com/",
+      "sitemaps": [
+        "https://www.koreanwikiproject.com/sitemap/sitemap-index-kwp-wiki_.xml"
+      ],
+      "include": [
+        "^/wiki/[^:]+$"
+      ],
+      "level_rules": [
+        {
+          "re": "topik[ _-]?([1-6])(?!\\d)",
+          "level": "TOPIK$1"
+        }
+      ],
+      "tos_url": "https://www.koreanwikiproject.com/wiki/Korean_Wiki_Project:About",
+      "tos_checked": "2026-12-23",
+      "reason": "CC BY-NC-SA 3.0 wiki; robots.txt only blocks /w/index.php? and publishes sitemaps; no rule against automated access found."
+    },
+    {
+      "id": "ttmik",
+      "lang": "ko",
+      "homepage": "https://talktomeinkorean.com/",
+      "tos_url": "https://courses.talktomeinkorean.com/terms-and-conditions",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Lessons live on an enrolment/login course platform and art. 25 bars unauthorised reproduction of programme material; link-only."
+    },
+    {
+      "id": "koreanclass101",
+      "lang": "ko",
+      "homepage": "https://www.koreanclass101.com/",
+      "tos_url": "https://www.koreanclass101.com/terms-of-service",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Premium lessons behind subscription and robots.txt blocks several agents; link-only."
+    },
+    {
+      "id": "topikguide",
+      "lang": "ko",
+      "homepage": "https://www.topikguide.com/",
+      "tos_url": "https://www.topikguide.com/",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Returns HTTP 403 to automated clients (bot protection); link-only."
+    },
+    {
+      "id": "topik-official",
+      "lang": "ko",
+      "homepage": "https://www.topik.go.kr/",
+      "tos_url": "https://www.topik.go.kr/",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Official exam site, not reviewed for automation; link-only."
+    },
+    {
+      "crawl": true,
+      "max_pages": 2000,
+      "exclude": [],
+      "type_rules": [
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "url"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "url"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "url"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "url"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "url"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|dialogue|conversation|podcast",
+          "type": "listening",
+          "on": "title"
+        },
+        {
+          "re": "grammar|bunpo|문법|particle|conjugat|pattern|unit-?\\d|lesson",
+          "type": "grammar",
+          "on": "title"
+        },
+        {
+          "re": "vocab|word-?list|words?/|kanji|hanzi|character|flashcard",
+          "type": "vocab",
+          "on": "title"
+        },
+        {
+          "re": "test|exam|quiz|exercise|practice",
+          "type": "test",
+          "on": "title"
+        },
+        {
+          "re": "writing|essay",
+          "type": "writing",
+          "on": "title"
+        },
+        {
+          "re": "speaking|pronunciation|speech",
+          "type": "speaking",
+          "on": "title"
+        },
+        {
+          "re": "reading|story|stories|passage",
+          "type": "reading",
+          "on": "title"
+        }
+      ],
+      "topic_rules": [
+        {
+          "re": "grammar|문법|文法",
+          "topic": "grammar",
+          "on": "url"
+        },
+        {
+          "re": "vocab|word|kanji|hanzi|character|단어",
+          "topic": "vocabulary",
+          "on": "url"
+        },
+        {
+          "re": "listening|audio|podcast",
+          "topic": "listening",
+          "on": "url"
+        },
+        {
+          "re": "reading|stor(y|ies)",
+          "topic": "reading",
+          "on": "url"
+        },
+        {
+          "re": "writing",
+          "topic": "writing",
+          "on": "url"
+        },
+        {
+          "re": "pronunciation|hangul|hangeul|pinyin|tone",
+          "topic": "pronunciation",
+          "on": "url"
+        },
+        {
+          "re": "conjugat",
+          "topic": "conjugation",
+          "on": "url"
+        },
+        {
+          "re": "particle",
+          "topic": "particles",
+          "on": "url"
+        },
+        {
+          "re": "hanja",
+          "topic": "hanja",
+          "on": "url"
+        },
+        {
+          "re": "jlpt|hsk|topik|toeic|ielts",
+          "topic": "exam-prep",
+          "on": "url"
+        }
+      ],
+      "id": "voa-learning-english",
+      "lang": "en",
+      "homepage": "https://learningenglish.voanews.com/",
+      "sitemaps": [
+        "https://learningenglish.voanews.com/sitemap_428_sections.xml.gz"
+      ],
+      "include": [
+        "^/(p|z)/\\d+\\.?(html)?$"
+      ],
+      "require_level": true,
+      "level_rules": [
+        {
+          "re": "beginning level",
+          "level": "VOA Beginning",
+          "on": "title"
+        },
+        {
+          "re": "intermediate level",
+          "level": "VOA Intermediate",
+          "on": "title"
+        },
+        {
+          "re": "advanced level",
+          "level": "VOA Advanced",
+          "on": "title"
+        }
+      ],
+      "tos_url": "https://www.voanews.com/p/5338.html",
+      "tos_checked": "2026-12-23",
+      "reason": "VOA-produced material is public domain per its terms page; robots.txt permits the section pages; only section index pages are indexed."
+    },
+    {
+      "id": "british-council-learnenglish",
+      "lang": "en",
+      "homepage": "https://learnenglish.britishcouncil.org/",
+      "tos_url": "https://www.britishcouncil.org/terms-of-use",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Edge CDN returns HTTP 403 to automated clients; link-only."
+    },
+    {
+      "id": "bbc-learning-english",
+      "lang": "en",
+      "homepage": "https://www.bbc.co.uk/learningenglish/",
+      "tos_url": "https://www.bbc.co.uk/usingthebbc/terms/",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Not reachable by an automated client and terms not retrievable; link-only."
+    },
+    {
+      "id": "esl-lab",
+      "lang": "en",
+      "homepage": "https://www.esl-lab.com/",
+      "tos_url": "https://esl-lab.com/copyright_terms/",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Terms forbid copying, mirroring and saving site files without written permission; link-only."
+    },
+    {
+      "id": "ielts-liz",
+      "lang": "en",
+      "homepage": "https://ielts-liz.com/",
+      "tos_url": "https://ielts-liz.com/",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Sitemap lists only one page and no terms page was found to confirm permission; link-only."
+    },
+    {
+      "id": "ielts-advantage",
+      "lang": "en",
+      "homepage": "https://www.ieltsadvantage.com/",
+      "tos_url": "https://www.ieltsadvantage.com/terms-and-conditions/",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Terms clause 6.1(d) forbids automated data collection incl. scraping; link-only."
+    },
+    {
+      "id": "test-english",
+      "lang": "en",
+      "homepage": "https://test-english.com/",
+      "tos_url": "https://test-english.com/terms-of-use/",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Terms forbid copying/downloading any material; link-only."
+    },
+    {
+      "id": "ets-toeic",
+      "lang": "en",
+      "homepage": "https://www.ets.org/toeic.html",
+      "tos_url": "https://www.ets.org/legal/terms.html",
+      "tos_checked": "2026-12-23",
+      "crawl": false,
+      "reason": "Official test maker, terms assert all content rights and no permission for automated collection; link-only."
+    }
+  ]
+}
