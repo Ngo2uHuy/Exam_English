@@ -10,6 +10,7 @@ use rusqlite::{Connection, OptionalExtension, params};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
+use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -24,6 +25,10 @@ pub fn routes() -> Router<AppState> {
 }
 
 pub(crate) const MAIN_SKILLS: [&str; 4] = ["listening", "reading", "writing", "speaking"];
+/// Heuristic band of a submission, spelled exactly as in idx_submissions_exam_skill (migration 020)
+/// so SQLite reads it from the index instead of the submission row.
+pub(crate) const BAND_SQL: &str =
+    "CASE WHEN json_valid(heuristic_json) THEN json_extract(heuristic_json,'$.point_estimate') END";
 const ALL_SKILLS: [&str; 7] = [
     "listening",
     "reading",
@@ -319,7 +324,7 @@ fn lang_minutes(c: &Connection, u: i64, from: NaiveDate, to: NaiveDate) -> rusql
     // en/zh rows are always listed (their shape predates Japanese); ja/ko only once used.
     let used = |lang: &str, exam: Exam| -> rusqlite::Result<bool> {
         Ok(seconds.contains_key(lang)
-            || c.query_row(
+            || c.query_row_cached(
                 "SELECT EXISTS(SELECT 1 FROM exam_profiles WHERE user_id=?1 AND exam=?2)",
                 params![u, exam.as_str()],
                 |r| r.get::<_, bool>(0),
@@ -554,7 +559,7 @@ pub(crate) fn period(
     let parse = |d: String| NaiveDate::parse_from_str(&d, "%Y-%m-%d").ok();
     {
         // Mock tests mix skills in one attempt; the item decides which skill an answer belongs to.
-        let mut st = c.prepare_cached("SELECT attempt_id,item_id,MIN(created_at),COUNT(*),SUM(correct) FROM answers WHERE user_id=?1 AND created_at>=?2 AND created_at<?3 AND exam IN (?4,?5) GROUP BY attempt_id,item_id")?;
+        let mut st = c.prepare_cached("SELECT attempt_id,item_id,MIN(created_at),SUM(n),SUM(correct) FROM answer_groups WHERE user_id=?1 AND created_at>=?2 AND created_at<?3 AND exam IN (?4,?5) GROUP BY attempt_id,item_id")?;
         let mut seen = HashSet::new();
         let rows = st.query_map(
             params![u, f_utc, t_utc, exam.as_str(), exam.foundation_code()],
@@ -594,25 +599,28 @@ pub(crate) fn period(
         }
     }
     {
-        let mut st = c.prepare_cached("SELECT skill,created_at,json_extract(heuristic_json,'$.point_estimate') FROM submissions WHERE user_id=?1 AND exam=?2 AND created_at>=?3 AND created_at<?4")?;
+        // Grouped per second from idx_submissions_exam_skill: the essay rows are never read.
+        let mut st = c.prepare_cached(&format!("SELECT skill,created_at,COUNT(*),TOTAL({BAND_SQL}),COUNT({BAND_SQL}) FROM submissions WHERE user_id=?1 AND exam=?2 AND skill IN ('writing','speaking') AND created_at>=?3 AND created_at<?4 GROUP BY skill,created_at"))?;
         let rows = st.query_map(params![u, exam.as_str(), f_utc, t_utc], |r| {
             Ok((
                 r.get::<_, String>(0)?,
                 r.get::<_, String>(1)?,
-                r.get::<_, Option<f64>>(2)?,
+                r.get::<_, i64>(2)?,
+                r.get::<_, f64>(3)?,
+                r.get::<_, i64>(4)?,
             ))
         })?;
         for row in rows {
-            let (skill, at, band) = row?;
+            let (skill, at, n, band_sum, band_n) = row?;
             let skill = match skill.as_str() {
                 "writing" => "writing",
                 "speaking" => "speaking",
                 _ => continue,
             };
             let a = Agg {
-                exercises: 1,
-                band_sum: band.unwrap_or(0.0),
-                band_n: i64::from(band.is_some()),
+                exercises: n,
+                band_sum,
+                band_n,
                 ..Agg::default()
             };
             p.add(skill, local_date(&at), a);
@@ -1120,7 +1128,7 @@ fn weaknesses(
     let mut types = Vec::new();
     let mut source = "range";
     {
-        let mut st = c.prepare_cached("SELECT section,skill_tag,COUNT(*),SUM(correct) FROM answers WHERE user_id=?1 AND exam=?2 AND created_at>=?3 AND created_at<?4 GROUP BY section,skill_tag HAVING COUNT(*)>=3 AND SUM(correct)<COUNT(*) ORDER BY (COUNT(*)-SUM(correct))*1.0/COUNT(*) DESC,COUNT(*)-SUM(correct) DESC LIMIT 5")?;
+        let mut st = c.prepare_cached("SELECT section,skill_tag,SUM(n),SUM(correct) FROM answer_groups WHERE user_id=?1 AND exam=?2 AND created_at>=?3 AND created_at<?4 GROUP BY section,skill_tag HAVING SUM(n)>=3 AND SUM(correct)<SUM(n) ORDER BY (SUM(n)-SUM(correct))*1.0/SUM(n) DESC,SUM(n)-SUM(correct) DESC LIMIT 5")?;
         let rows = st.query_map(
             params![
                 u,
@@ -1211,7 +1219,7 @@ fn weaknesses(
     words.truncate(10);
     // +exam keeps SQLite probing idx_answers_user(user_id,item_id) per mistake instead of reading
     // every answer of the exam (tests/perf.bench.cjs, long history).
-    let errors_due: i64 = c.query_row(
+    let errors_due: i64 = c.query_row_cached(
         "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?3,?4))",
         params![u, today().to_string(), exam.as_str(), exam.foundation_code()],
         |r| r.get(0),
@@ -1318,7 +1326,7 @@ pub(crate) fn summary_json(
     let from = match span {
         Some(n) => today - Duration::days(n - 1),
         None => {
-            let first_attempt: Option<String> = c.query_row(
+            let first_attempt: Option<String> = c.query_row_cached(
                 "SELECT MIN(started_at) FROM attempts WHERE user_id=?1",
                 [u],
                 |r| r.get(0),
@@ -1645,7 +1653,7 @@ pub(crate) mod tests {
     }
 
     pub fn user(c: &Connection, name: &str, exam: &str, target: f64) -> i64 {
-        c.execute(
+        c.execute_cached(
             "INSERT INTO users(username,display_name,password_hash) VALUES(?1,?1,'x')",
             [name],
         )
@@ -1692,10 +1700,10 @@ pub(crate) mod tests {
 
     fn practice(c: &Connection, u: i64, days_ago: i64, correct: i64, total: i64) {
         let at = format!("-{days_ago} days");
-        c.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,started_at,finished_at,total,correct) VALUES(?1,'practice','toeic','reading','part5',datetime('now',?2),datetime('now',?2),?3,?4)",params![u,at,total,correct]).unwrap();
+        c.execute_cached("INSERT INTO attempts(user_id,kind,exam,skill,section,started_at,finished_at,total,correct) VALUES(?1,'practice','toeic','reading','part5',datetime('now',?2),datetime('now',?2),?3,?4)",params![u,at,total,correct]).unwrap();
         let attempt = c.last_insert_rowid();
         for i in 0..total {
-            c.execute("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct,created_at) VALUES(?1,?2,'test-reading-1',?3,'toeic','part5','word_form',2,'A',?4,datetime('now',?5))",params![attempt,u,format!("q{i}"),i<correct,at]).unwrap();
+            c.execute_cached("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct,created_at) VALUES(?1,?2,'test-reading-1',?3,'toeic','part5','word_form',2,'A',?4,datetime('now',?5))",params![attempt,u,format!("q{i}"),i<correct,at]).unwrap();
         }
     }
 
@@ -1709,13 +1717,13 @@ pub(crate) mod tests {
         let today = today();
         for (ago, secs) in [(0, 1800), (1, 600), (2, 2400), (10, 1200)] {
             let day = (today - Duration::days(ago)).to_string();
-            c.execute(
+            c.execute_cached(
                 "INSERT INTO study_time(user_id,day,seconds) VALUES(?1,?2,?3)",
                 params![a, day, secs],
             )
             .unwrap();
             // Activity overlaps the same study; the larger source wins instead of being added.
-            c.execute(
+            c.execute_cached(
                 "INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3)",
                 params![a, day, secs / 2],
             )
@@ -1824,12 +1832,12 @@ pub(crate) mod tests {
         // Yesterday English only, today Chinese only: one pooled streak of 2 days.
         for (ago, lang, secs) in [(1, "en", 1200), (0, "zh", 600)] {
             let day = (today - Duration::days(ago)).to_string();
-            c.execute(
+            c.execute_cached(
                 "INSERT INTO study_time(user_id,day,seconds) VALUES(?1,?2,?3)",
                 params![a, day, secs],
             )
             .unwrap();
-            c.execute(
+            c.execute_cached(
                 "INSERT INTO study_time_lang(user_id,day,lang,seconds) VALUES(?1,?2,?3,?4)",
                 params![a, day, lang, secs],
             )
@@ -1877,24 +1885,24 @@ pub(crate) mod tests {
         let tx = c.transaction().unwrap();
         for i in 0..3000 {
             let at = format!("-{} hours", i * 3);
-            tx.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,started_at,finished_at,total,correct) VALUES(?1,'practice','toeic','reading','part5',datetime('now',?2),datetime('now',?2),10,7)",params![u,at]).unwrap();
+            tx.execute_cached("INSERT INTO attempts(user_id,kind,exam,skill,section,started_at,finished_at,total,correct) VALUES(?1,'practice','toeic','reading','part5',datetime('now',?2),datetime('now',?2),10,7)",params![u,at]).unwrap();
             let attempt = tx.last_insert_rowid();
             for q in 0..10 {
-                tx.execute("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct,created_at) VALUES(?1,?2,'test-reading-1',?3,'toeic','part5',?4,2,'A',?5,datetime('now',?6))",params![attempt,u,format!("q{q}"),format!("tag{}",q%4),q%3!=0,at]).unwrap();
+                tx.execute_cached("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct,created_at) VALUES(?1,?2,'test-reading-1',?3,'toeic','part5',?4,2,'A',?5,datetime('now',?6))",params![attempt,u,format!("q{q}"),format!("tag{}",q%4),q%3!=0,at]).unwrap();
             }
         }
         for _ in 0..500 {
-            tx.execute(
+            tx.execute_cached(
                 "INSERT INTO course_sessions(user_id,state_json,created_at) VALUES(?1,'{}',0)",
                 [u],
             )
             .unwrap();
         }
         for i in 0..10000 {
-            tx.execute("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at) VALUES(?1,?2,?3,3,1000,unixepoch('now')-?4)",params![u,format!("w{i}"),i/20+1,i*30]).unwrap();
+            tx.execute_cached("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at) VALUES(?1,?2,?3,3,1000,unixepoch('now')-?4)",params![u,format!("w{i}"),i/20+1,i*30]).unwrap();
         }
         for i in 0..365 {
-            tx.execute(
+            tx.execute_cached(
                 "INSERT INTO study_time(user_id,day,seconds) VALUES(?1,date('now',?2),1800)",
                 params![u, format!("-{i} days")],
             )

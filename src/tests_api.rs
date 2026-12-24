@@ -1,3 +1,4 @@
+use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -38,8 +39,8 @@ async fn history(
     Query(q): Query<HistoryQuery>,
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
-    let total: i64 = c.query_row("SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND exam=?2 AND kind IN ('mock_full','mock_mini','diagnostic')",params![u,q.exam.as_str()],|r|r.get(0))?;
-    let mut stmt=c.prepare("SELECT id,kind,skill,started_at,finished_at,total,correct,deadline FROM attempts WHERE user_id=?1 AND exam=?2 AND kind IN ('mock_full','mock_mini','diagnostic') ORDER BY id DESC LIMIT 20 OFFSET ?3")?;
+    let total: i64 = c.query_row_cached("SELECT COUNT(*) FROM attempts WHERE user_id=?1 AND exam=?2 AND kind IN ('mock_full','mock_mini','diagnostic')",params![u,q.exam.as_str()],|r|r.get(0))?;
+    let mut stmt=c.prepare_cached("SELECT id,kind,skill,started_at,finished_at,total,correct,deadline FROM attempts WHERE user_id=?1 AND exam=?2 AND kind IN ('mock_full','mock_mini','diagnostic') ORDER BY id DESC LIMIT 20 OFFSET ?3")?;
     let rows=stmt.query_map(params![u,q.exam.as_str(),q.offset],|r|Ok(json!({"id":r.get::<_,i64>(0)?,"kind":r.get::<_,String>(1)?,"skill":r.get::<_,Option<String>>(2)?,"started_at":r.get::<_,String>(3)?,"finished_at":r.get::<_,Option<String>>(4)?,"total":r.get::<_,i64>(5)?,"correct":r.get::<_,i64>(6)?,"deadline":r.get::<_,Option<i64>>(7)?})))?.collect::<Result<Vec<_>,_>>()?;
     Ok(Json(
         json!({"attempts":rows,"total":total,"offset":q.offset,"limit":20}),
@@ -282,7 +283,7 @@ async fn start(
     };
     let id = {
         let c = s.db.conn();
-        c.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,items_json,duration_sec,deadline,tasks_json,paper_json) VALUES(?1,?2,?3,?4,'mixed',?5,?6,?7,?8,?9)",params![u,kind,i.exam.as_str(),i.skill.as_str(),json!(ids).to_string(),built.duration,deadline,json!(built.tasks).to_string(),built.paper.map(|p|p.to_string())])?;
+        c.execute_cached("INSERT INTO attempts(user_id,kind,exam,skill,section,items_json,duration_sec,deadline,tasks_json,paper_json) VALUES(?1,?2,?3,?4,'mixed',?5,?6,?7,?8,?9)",params![u,kind,i.exam.as_str(),i.skill.as_str(),json!(ids).to_string(),built.duration,deadline,json!(built.tasks).to_string(),built.paper.map(|p|p.to_string())])?;
         c.last_insert_rowid()
     };
     view(&s, u, id)
@@ -457,7 +458,7 @@ fn part_json(part: &Part, ids: &[String], substituted: bool) -> Value {
 fn build_hsk<'a>(s: &'a AppState, u: i64, i: &Start, target: u8) -> Result<Built<'a>, ApiError> {
     let seen: std::collections::HashSet<String> = {
         let c = s.db.conn();
-        let mut st = c.prepare("SELECT task_id FROM model_views WHERE user_id=?1")?;
+        let mut st = c.prepare_cached("SELECT task_id FROM model_views WHERE user_id=?1")?;
         st.query_map([u], |r| r.get::<_, String>(0))?
             .collect::<Result<_, _>>()?
     };
@@ -824,7 +825,7 @@ pub fn locked_items(
     u: i64,
 ) -> Result<std::collections::HashSet<String>, ApiError> {
     // Essay/speaking tasks of a running HSK mock are locked too: their samples stay hidden.
-    let mut stmt = c.prepare("SELECT items_json,tasks_json FROM attempts WHERE user_id=?1 AND kind IN ('mock_mini','mock_full','diagnostic') AND score_json IS NULL AND deadline>unixepoch('now')")?;
+    let mut stmt = c.prepare_cached("SELECT items_json,tasks_json FROM attempts WHERE user_id=?1 AND kind IN ('mock_mini','mock_full','diagnostic') AND score_json IS NULL AND deadline>unixepoch('now')")?;
     let mut locked = std::collections::HashSet::new();
     for row in stmt.query_map([u], |r| {
         Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
@@ -859,7 +860,7 @@ pub fn task_slot(
             crate::reports::skill_vi(skill.as_str())
         )));
     }
-    if c.query_row(
+    if c.query_row_cached(
         "SELECT 1 FROM submissions WHERE attempt_id=?1 AND task_id=?2 AND user_id=?3",
         params![attempt_id, task_id, u],
         |_| Ok(()),
@@ -1019,7 +1020,7 @@ fn record(c: &rusqlite::Connection, u: i64, id: i64) -> Result<Record, ApiError>
         String,
         Option<String>,
     );
-    let row:Option<AttemptRecord>=c.query_row("SELECT items_json,score_json,deadline,draft_json,exam,skill,kind,duration_sec,tasks_json,paper_json FROM attempts WHERE id=?1 AND user_id=?2 AND kind IN ('mock_mini','mock_full','diagnostic')",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?,r.get(8)?,r.get(9)?))).optional()?;
+    let row:Option<AttemptRecord>=c.query_row_cached("SELECT items_json,score_json,deadline,draft_json,exam,skill,kind,duration_sec,tasks_json,paper_json FROM attempts WHERE id=?1 AND user_id=?2 AND kind IN ('mock_mini','mock_full','diagnostic')",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?,r.get(8)?,r.get(9)?))).optional()?;
     let (ids, score, deadline, draft, exam, skill, kind, duration, tasks, paper) =
         row.ok_or_else(ApiError::not_found)?;
     Ok(Record {
@@ -1059,7 +1060,7 @@ fn view(s: &AppState, u: i64, id: i64) -> Result<Json<Value>, ApiError> {
         r.score = Some(result)
     }
     let claimed = {
-        let mut st = tx.prepare("SELECT item_id FROM audio_claims WHERE attempt_id=?1")?;
+        let mut st = tx.prepare_cached("SELECT item_id FROM audio_claims WHERE attempt_id=?1")?;
         st.query_map([id], |r| r.get::<_, String>(0))?
             .collect::<Result<Vec<_>, _>>()?
     };
@@ -1108,8 +1109,9 @@ fn view(s: &AppState, u: i64, id: i64) -> Result<Json<Value>, ApiError> {
     let mut result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"deadline":r.deadline,"server_now":chrono::Utc::now().timestamp(),"duration_sec":r.duration,"section_windows":windows,"answers":r.draft,"audio_claimed":claimed,"items":r.ids.iter().filter_map(|id|s.library.item(id)).map(|it|public_item(it,r.score.is_some())).collect::<Vec<_>>(),"result":r.score});
     if r.exam == Exam::Hsk {
         let submitted: HashMap<String, i64> = {
-            let mut st = tx
-                .prepare("SELECT task_id,id FROM submissions WHERE attempt_id=?1 AND user_id=?2")?;
+            let mut st = tx.prepare_cached(
+                "SELECT task_id,id FROM submissions WHERE attempt_id=?1 AND user_id=?2",
+            )?;
             st.query_map(params![id, u], |r| Ok((r.get(0)?, r.get(1)?)))?
                 .collect::<Result<_, _>>()?
         };
@@ -1166,7 +1168,7 @@ async fn draft(
         ));
     }
     let answers = active_answers(&s, &r, &i.answers, chrono::Utc::now().timestamp())?;
-    tx.execute(
+    tx.execute_cached(
         "UPDATE attempts SET draft_json=?1 WHERE id=?2 AND user_id=?3",
         params![json!(answers).to_string(), id, u],
     )?;
@@ -1206,7 +1208,7 @@ async fn audio(
             "Phần Nghe đang khóa hoặc đã hết giờ".into(),
         ));
     }
-    if tx.execute(
+    if tx.execute_cached(
         "INSERT OR IGNORE INTO audio_claims(attempt_id,item_id) VALUES(?1,?2)",
         params![id, i.item_id],
     )? == 0
@@ -1257,6 +1259,9 @@ fn finish(
     let mut raw: HashMap<Skill, (usize, usize)> = HashMap::new();
     let mut per_item: HashMap<&str, usize> = HashMap::new();
     let mut feedback = vec![];
+    // Elo replayed in memory: one read and one write per tag instead of two statements per
+    // question; the sequence of updates, and so the stored values, are unchanged.
+    let mut mastery: Vec<(Exam, &str, String, f64, i64, i64)> = Vec::new();
     for item_id in &r.ids {
         let it = s.library.item(item_id).ok_or_else(ApiError::not_found)?;
         // HSK Elo is kept per level (`tag@hN`, CHINESE_PLAN.md §1.2 Đợt 2B); answers keep the plain tag.
@@ -1274,16 +1279,31 @@ fn finish(
             counts.0 += usize::from(ok);
             counts.1 += 1;
             *per_item.entry(it.id.as_str()).or_default() += usize::from(ok);
-            c.execute("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",params![id,u,it.id,q.id,it.exam.as_str(),it.section,q.skill_tag,it.level,response,ok])?;
+            c.prepare_cached("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)")?.execute(params![id,u,it.id,q.id,it.exam.as_str(),it.section,q.skill_tag,it.level,response,ok])?;
             if !ok {
-                c.execute("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,?5) ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,due_at=excluded.due_at,stage=0,resolved=0,wrong_count=wrong_count+1",params![u,it.id,q.id,response,db::after_days(1)])?;
+                c.prepare_cached("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,?5) ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,due_at=excluded.due_at,stage=0,resolved=0,wrong_count=wrong_count+1")?.execute(params![u,it.id,q.id,response,db::after_days(1)])?;
             }
-            let rating:f64=c.query_row("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4",params![u,it.exam.as_str(),it.section,tag],|r|r.get(0)).optional()?.unwrap_or(2.5);
-            let expected = 1.0 / (1.0 + (f64::from(it.level) - rating).exp());
-            let next = (rating + 0.4 * (f64::from(ok) - expected)).clamp(0.0, 5.0);
-            c.execute("INSERT INTO mastery(user_id,exam,section,skill_tag,rating,n,correct) VALUES(?1,?2,?3,?4,?5,1,?6) ON CONFLICT(user_id,exam,section,skill_tag) DO UPDATE SET rating=excluded.rating,n=n+1,correct=mastery.correct+excluded.correct",params![u,it.exam.as_str(),it.section,tag,next,ok])?;
+            let slot = match mastery
+                .iter()
+                .position(|m| m.0 == it.exam && m.1 == it.section && m.2 == tag)
+            {
+                Some(i) => i,
+                None => {
+                    let rating:f64=c.prepare_cached("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4")?.query_row(params![u,it.exam.as_str(),it.section,tag],|r|r.get(0)).optional()?.unwrap_or(2.5);
+                    mastery.push((it.exam, it.section.as_str(), tag, rating, 0, 0));
+                    mastery.len() - 1
+                }
+            };
+            let m = &mut mastery[slot];
+            let expected = 1.0 / (1.0 + (f64::from(it.level) - m.3).exp());
+            m.3 = (m.3 + 0.4 * (f64::from(ok) - expected)).clamp(0.0, 5.0);
+            m.4 += 1;
+            m.5 += i64::from(ok);
             feedback.push(json!({"item_id":it.id,"id":q.id,"response":response,"correct":ok,"answer":q.answer_display(),"evidence":q.evidence,"explanation_vi":q.explanation_vi,"trap_vi":q.trap_vi,"skill_tag":q.skill_tag}));
         }
+    }
+    for (exam, section, tag, rating, n, ok) in &mastery {
+        c.prepare_cached("INSERT INTO mastery(user_id,exam,section,skill_tag,rating,n,correct) VALUES(?1,?2,?3,?4,?5,?6,?7) ON CONFLICT(user_id,exam,section,skill_tag) DO UPDATE SET rating=excluded.rating,n=n+excluded.n,correct=mastery.correct+excluded.correct")?.execute(params![u,exam.as_str(),section,tag,rating,n,ok])?;
     }
     if r.exam == Exam::Hsk {
         return finish_hsk(s, c, u, id, r, answers, expired, raw, per_item, feedback);
@@ -1312,7 +1332,7 @@ fn finish(
     };
     let elapsed = elapsed_sec(r);
     let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"correct":correct,"total":total,"score":score,"scores":scores,"feedback":feedback,"expired":expired,"elapsed_sec":elapsed,"note_vi":"Điểm ước tính từ bộ tự biên soạn; không phải điểm thi chính thức."});
-    c.execute("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3,draft_json=?4 WHERE id=?5 AND user_id=?6",params![total as i64,correct as i64,result.to_string(),json!(answers).to_string(),id,u])?;
+    c.execute_cached("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3,draft_json=?4 WHERE id=?5 AND user_id=?6",params![total as i64,correct as i64,result.to_string(),json!(answers).to_string(),id,u])?;
     if r.kind == "diagnostic" {
         for (skill, (correct, total)) in raw {
             let value = scoring::estimate(r.exam, skill, correct, total).value;
@@ -1320,7 +1340,7 @@ fn finish(
         }
         crate::production::update_diagnostic(c, u)?;
     }
-    c.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),elapsed])?;
+    c.execute_cached("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),elapsed])?;
     Ok(result)
 }
 fn elapsed_sec(r: &Record) -> i64 {
@@ -1342,7 +1362,7 @@ fn set_estimate(
         Skill::Speaking => "UPDATE exam_profiles SET est_speaking=?1 WHERE user_id=?2 AND exam=?3",
         Skill::General => return Ok(()),
     };
-    c.execute(sql, params![value, u, exam.as_str()])?;
+    c.execute_cached(sql, params![value, u, exam.as_str()])?;
     Ok(())
 }
 /// JLPT scoring (JAPANESE_PLAN.md §3.5): each 得点区分 = its max × share correct, the total
@@ -1457,7 +1477,7 @@ fn finish_jlpt(
     let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"jlpt_level":level,"correct":correct,"total":total,"score":score,"scores":scores,
         "reference":reference,"parts":layout,"feedback":feedback,"expired":expired,"elapsed_sec":elapsed,"unreviewed_items":drafts,
         "note_vi":if drafts > 0 {"Điểm ước tính từ bộ tự biên soạn; đề có câu do AI soạn chưa được người rà (draft) nên có thể còn lỗi. Không phải điểm thi chính thức."} else {"Điểm ước tính từ bộ tự biên soạn; không phải điểm thi chính thức."}});
-    c.execute("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3,draft_json=?4 WHERE id=?5 AND user_id=?6",params![total as i64,correct as i64,result.to_string(),json!(answers).to_string(),id,u])?;
+    c.execute_cached("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3,draft_json=?4 WHERE id=?5 AND user_id=?6",params![total as i64,correct as i64,result.to_string(),json!(answers).to_string(),id,u])?;
     if r.kind == "diagnostic" {
         for (skill, (correct, total)) in &raw {
             let value = scoring::estimate(r.exam, *skill, *correct, *total).value;
@@ -1465,7 +1485,7 @@ fn finish_jlpt(
         }
         crate::production::update_diagnostic(c, u)?;
     }
-    c.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),elapsed])?;
+    c.execute_cached("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),elapsed])?;
     Ok(result)
 }
 /// HSK scoring: every part is 0..100 (objective questions plus essay/speaking tasks, a task
@@ -1487,7 +1507,7 @@ fn finish_hsk(
     let level = r.hsk_level();
     let (mut estimates, mut ids) = (HashMap::new(), HashMap::new());
     {
-        let mut st = c.prepare("SELECT task_id,COALESCE(json_extract(heuristic_json,'$.point_estimate'),0),id FROM submissions WHERE attempt_id=?1 AND user_id=?2")?;
+        let mut st = c.prepare_cached("SELECT task_id,COALESCE(json_extract(heuristic_json,'$.point_estimate'),0),id FROM submissions WHERE attempt_id=?1 AND user_id=?2")?;
         let rows = st.query_map(params![id, u], |r| {
             Ok((
                 r.get::<_, String>(0)?,
@@ -1520,7 +1540,7 @@ fn finish_hsk(
         e.2 += pe / 100.0;
         task_rows.push(json!({"task_id":t.id,"section":t.section,"skill":t.skill,"submission_id":ids.get(task_id),"point_estimate":estimates.get(task_id),"submitted":ids.contains_key(task_id)}));
         // Results reveal samples; later diagnostics must not count this task as blind.
-        c.execute(
+        c.execute_cached(
             "INSERT OR IGNORE INTO model_views(user_id,task_id) VALUES(?1,?2)",
             params![u, t.id],
         )?;
@@ -1591,14 +1611,14 @@ fn finish_hsk(
     let result = json!({"attempt_id":id,"exam":r.exam,"skill":r.skill,"mode":r.kind,"hsk_level":level,"correct":correct,"total":total,"score":score,"scores":scores,"parts":layout,"tasks":task_rows,"feedback":feedback,"expired":expired,"elapsed_sec":elapsed,
         "note_vi":if substituted {"Điểm ước tính từ bộ tự biên soạn; một số phần dùng dạng câu gần nhất vì chưa có đúng dạng đề mẫu. Không phải điểm thi chính thức."} else {"Điểm ước tính từ bộ tự biên soạn; không phải điểm thi chính thức."}});
     // `correct` counts objective answers plus task points rounded, out of questions + tasks.
-    c.execute("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3,draft_json=?4 WHERE id=?5 AND user_id=?6",params![total as i64,points.round() as i64,result.to_string(),json!(answers).to_string(),id,u])?;
+    c.execute_cached("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3,draft_json=?4 WHERE id=?5 AND user_id=?6",params![total as i64,points.round() as i64,result.to_string(),json!(answers).to_string(),id,u])?;
     if r.kind == "diagnostic" {
         for (skill, value) in &part_value {
             set_estimate(c, u, r.exam, *skill, *value)?;
         }
         crate::production::update_diagnostic(c, u)?;
     }
-    c.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),elapsed])?;
+    c.execute_cached("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),elapsed])?;
     Ok(result)
 }
 
@@ -1610,13 +1630,13 @@ mod tests {
     fn only_unsubmitted_running_tests_lock_items() {
         let db = crate::db::Db::open_in_memory().unwrap();
         let c = db.conn();
-        c.execute(
+        c.execute_cached(
             "INSERT INTO users(username,display_name,password_hash) VALUES('u','u','x')",
             [],
         )
         .unwrap();
         let add = |items: &str, deadline: &str, score: Option<&str>| {
-            c.execute(&format!("INSERT INTO attempts(user_id,kind,exam,skill,items_json,deadline,score_json) VALUES(1,'mock_mini','toeic','listening',?1,{deadline},?2)"),params![items,score]).unwrap();
+            c.execute_cached(&format!("INSERT INTO attempts(user_id,kind,exam,skill,items_json,deadline,score_json) VALUES(1,'mock_mini','toeic','listening',?1,{deadline},?2)"),params![items,score]).unwrap();
         };
         add(r#"["running"]"#, "unixepoch('now')+600", None);
         add(r#"["submitted"]"#, "unixepoch('now')+600", Some("{}"));
@@ -1976,12 +1996,12 @@ mod tests {
     fn hsk_tasks_and_items_of_a_running_mock_are_locked() {
         let db = crate::db::Db::open_in_memory().unwrap();
         let c = db.conn();
-        c.execute(
+        c.execute_cached(
             "INSERT INTO users(username,display_name,password_hash) VALUES('u','u','x')",
             [],
         )
         .unwrap();
-        c.execute("INSERT INTO attempts(user_id,kind,exam,skill,items_json,tasks_json,paper_json,duration_sec,deadline) VALUES(1,'mock_full','hsk','general','[\"i1\"]','[\"t1\"]','{\"hsk_level\":3}',4680,unixepoch('now')+600)",[]).unwrap();
+        c.execute_cached("INSERT INTO attempts(user_id,kind,exam,skill,items_json,tasks_json,paper_json,duration_sec,deadline) VALUES(1,'mock_full','hsk','general','[\"i1\"]','[\"t1\"]','{\"hsk_level\":3}',4680,unixepoch('now')+600)",[]).unwrap();
         let locked = locked_items(&c, 1).unwrap();
         assert!(locked.contains("i1") && locked.contains("t1"));
         // 600 s left of 78': writing (last 20') is open, listening is over.
@@ -1992,7 +2012,7 @@ mod tests {
             task_slot(&c, 2, 1, "t1", Skill::Writing).is_err(),
             "other users see nothing"
         );
-        c.execute("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,attempt_id) VALUES(1,'t1','hsk','writing','w_sentence','我',1)",[]).unwrap();
+        c.execute_cached("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,attempt_id) VALUES(1,'t1','hsk','writing','w_sentence','我',1)",[]).unwrap();
         assert!(
             task_slot(&c, 1, 1, "t1", Skill::Writing).is_err(),
             "one answer per task"

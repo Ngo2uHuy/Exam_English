@@ -244,14 +244,18 @@ struct Progress {
 fn progress(s: &AppState, u: i64) -> Result<Progress, ApiError> {
     let c = s.db.conn();
     let items = c
-        .prepare("SELECT item_id,MAX(attempt_id) FROM answers WHERE user_id=?1 GROUP BY item_id")?
+        .prepare_cached(
+            "SELECT item_id,MAX(attempt_id) FROM answer_groups WHERE user_id=?1 GROUP BY item_id",
+        )?
         .query_map([u], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?;
     let tasks = c
-        .prepare("SELECT task_id,MAX(id) FROM submissions WHERE user_id=?1 GROUP BY task_id")?
+        .prepare_cached(
+            "SELECT task_id,MAX(id) FROM submissions WHERE user_id=?1 GROUP BY task_id",
+        )?
         .query_map([u], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?;
-    let words=c.prepare("SELECT DISTINCT LOWER(word) FROM review_cards WHERE user_id=?1 AND (reps>0 OR lapses>0)")?.query_map([u],|r|r.get(0))?.collect::<Result<_,_>>()?;
+    let words=c.prepare_cached("SELECT DISTINCT LOWER(word) FROM review_cards WHERE user_id=?1 AND (reps>0 OR lapses>0)")?.query_map([u],|r|r.get(0))?.collect::<Result<_,_>>()?;
     let course_words = crate::courses::learning_progress(&c, u)?;
     Ok(Progress {
         items,

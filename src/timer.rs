@@ -9,6 +9,7 @@ use rusqlite::{OptionalExtension, params};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
+use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -38,7 +39,7 @@ fn accepted(claimed: u64, since_last: Option<Duration>) -> u64 {
 }
 
 fn today_seconds(c: &rusqlite::Connection, u: i64, day: &str) -> Result<i64, rusqlite::Error> {
-    Ok(c.query_row(
+    Ok(c.query_row_cached(
         "SELECT seconds FROM study_time WHERE user_id=?1 AND day=?2",
         params![u, day],
         |r| r.get(0),
@@ -62,12 +63,12 @@ async fn heartbeat(
     let day = db::today();
     let c = s.db.conn();
     if add > 0 {
-        c.execute(
+        c.execute_cached(
             "INSERT INTO study_time(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+?3",
             params![u, day, add as i64],
         )?;
         let lang = crate::api::active_exam(&c, u)?.map_or("en", |e| e.lang());
-        c.execute(
+        c.execute_cached(
             "INSERT INTO study_time_lang(user_id,day,lang,seconds) VALUES(?1,?2,?3,?4) ON CONFLICT(user_id,day,lang) DO UPDATE SET seconds=seconds+?4",
             params![u, day, lang, add as i64],
         )?;
@@ -113,20 +114,21 @@ mod tests {
         let db = db::Db::open_in_memory().unwrap();
         let c = db.conn();
         for n in ["a", "b"] {
-            c.execute(
+            c.execute_cached(
                 "INSERT INTO users(username,display_name,password_hash) VALUES(?1,?1,'x')",
                 [n],
             )
             .unwrap();
         }
-        c.execute(
+        c.execute_cached(
             "INSERT INTO study_time(user_id,day,seconds) VALUES(1,'2026-01-01',30)",
             [],
         )
         .unwrap();
         assert_eq!(today_seconds(&c, 1, "2026-01-01").unwrap(), 30);
         assert_eq!(today_seconds(&c, 2, "2026-01-01").unwrap(), 0);
-        c.execute("DELETE FROM users WHERE id=1", []).unwrap();
+        c.execute_cached("DELETE FROM users WHERE id=1", [])
+            .unwrap();
         assert_eq!(today_seconds(&c, 1, "2026-01-01").unwrap(), 0);
     }
 }

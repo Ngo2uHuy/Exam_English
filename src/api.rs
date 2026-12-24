@@ -18,6 +18,7 @@ use rusqlite::{OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
+use crate::db::CachedExt;
 use crate::{
     auth::{self, CurrentUser},
     config::Config,
@@ -484,7 +485,7 @@ async fn me(
     State(state): State<AppState>,
     CurrentUser(id): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
-    let user = state.db.conn().query_row("SELECT username,display_name FROM users WHERE id=?1", [id], |r| Ok(json!({"id":id,"username":r.get::<_,String>(0)?,"display_name":r.get::<_,String>(1)?})))?;
+    let user = state.db.conn().query_row_cached("SELECT username,display_name FROM users WHERE id=?1", [id], |r| Ok(json!({"id":id,"username":r.get::<_,String>(0)?,"display_name":r.get::<_,String>(1)?})))?;
     Ok(Json(user))
 }
 
@@ -499,7 +500,7 @@ pub struct Profile {
 /// Exam of the active profile; it decides the language of everything the learner sees.
 pub fn active_exam(c: &rusqlite::Connection, user: i64) -> rusqlite::Result<Option<Exam>> {
     Ok(
-        c.query_row("SELECT exam FROM profiles WHERE user_id=?1", [user], |r| {
+        c.query_row_cached("SELECT exam FROM profiles WHERE user_id=?1", [user], |r| {
             r.get::<_, String>(0)
         })
         .optional()?
@@ -556,7 +557,7 @@ async fn profiles_list(
     CurrentUser(id): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
     let c = state.db.conn();
-    let mut st = c.prepare("SELECT exam,target,exam_date,daily_minutes,diagnostic_done FROM exam_profiles WHERE user_id=?1 ORDER BY exam")?;
+    let mut st = c.prepare_cached("SELECT exam,target,exam_date,daily_minutes,diagnostic_done FROM exam_profiles WHERE user_id=?1 ORDER BY exam")?;
     let mut profiles = st
         .query_map([id], |r| {
             Ok((
@@ -597,7 +598,7 @@ async fn profile_active(
     CurrentUser(id): CurrentUser,
     Json(input): Json<ActiveInput>,
 ) -> Result<Json<Value>, ApiError> {
-    let changed = state.db.conn().execute(
+    let changed = state.db.conn().execute_cached(
         "UPDATE users SET active_exam=?2 WHERE id=?1 AND EXISTS(SELECT 1 FROM exam_profiles WHERE user_id=?1 AND exam=?2)",
         params![id, input.exam.as_str()],
     )?;
@@ -650,7 +651,7 @@ async fn profile_put(
     let level_bound = matches!(input.exam, Exam::Hsk | Exam::Jlpt | Exam::Topik);
     let mut conn = state.db.conn();
     let tx = conn.transaction()?;
-    tx.execute(
+    tx.execute_cached(
         "INSERT INTO exam_profiles(user_id,exam,target,exam_date,daily_minutes) VALUES(?1,?2,?3,?4,?5)
          ON CONFLICT(user_id,exam) DO UPDATE SET target=excluded.target,exam_date=excluded.exam_date,daily_minutes=excluded.daily_minutes,
          est_listening=CASE WHEN ?6 AND exam_profiles.target<>excluded.target THEN NULL ELSE exam_profiles.est_listening END,
@@ -661,7 +662,7 @@ async fn profile_put(
          diagnostic_done=CASE WHEN ?6 AND exam_profiles.target<>excluded.target THEN 0 ELSE exam_profiles.diagnostic_done END,updated_at=datetime('now')",
         params![id,input.exam.as_str(),input.target,input.exam_date,input.daily_minutes,level_bound],
     )?;
-    tx.execute(
+    tx.execute_cached(
         "UPDATE users SET active_exam=?2 WHERE id=?1",
         params![id, input.exam.as_str()],
     )?;
@@ -844,13 +845,20 @@ async fn practice_start(
         candidates.retain(|it| it.questions.iter().any(|q| q.kind == kind));
     }
     candidates.shuffle(&mut rand::rng());
+    // One index probe per candidate instead of grouping the learner's whole answer history.
     let mut statement =
-        conn.prepare("SELECT item_id,MAX(id) FROM answers WHERE user_id=?1 GROUP BY item_id")?;
-    let seen: HashMap<String, i64> = statement
-        .query_map([user_id], |r| Ok((r.get(0)?, r.get(1)?)))?
-        .collect::<Result<_, _>>()?;
-    let mut mastery_stmt =
-        conn.prepare("SELECT section,skill_tag,rating FROM mastery WHERE user_id=?1 AND exam=?2")?;
+        conn.prepare_cached("SELECT MAX(id) FROM answers WHERE user_id=?1 AND item_id=?2")?;
+    let mut seen: HashMap<String, i64> = HashMap::with_capacity(candidates.len());
+    for item in &candidates {
+        if let Some(id) =
+            statement.query_row(params![user_id, item.id], |r| r.get::<_, Option<i64>>(0))?
+        {
+            seen.insert(item.id.clone(), id);
+        }
+    }
+    let mut mastery_stmt = conn.prepare_cached(
+        "SELECT section,skill_tag,rating FROM mastery WHERE user_id=?1 AND exam=?2",
+    )?;
     let mastery: HashMap<(String, String), f64> = mastery_stmt
         .query_map(params![user_id, input.exam.as_str()], |r| {
             Ok(((r.get(0)?, r.get(1)?), r.get(2)?))
@@ -892,7 +900,7 @@ async fn practice_start(
             * 10000.) as i64
     };
     if input.mode.as_deref() == Some("mixed") {
-        let mut statement = conn.prepare("SELECT section,MAX(id) FROM attempts WHERE user_id=?1 AND exam=?2 AND skill=?3 AND kind='practice' GROUP BY section")?;
+        let mut statement = conn.prepare_cached("SELECT section,MAX(id) FROM attempts WHERE user_id=?1 AND exam=?2 AND skill=?3 AND kind='practice' GROUP BY section")?;
         let sections_seen: HashMap<String, i64> = statement
             .query_map(
                 params![user_id, input.exam.as_str(), input.skill.as_str()],
@@ -914,7 +922,7 @@ async fn practice_start(
     let item = candidates
         .first()
         .ok_or_else(|| ApiError(StatusCode::CONFLICT, "Section này chưa có nội dung".into()))?;
-    conn.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,items_json) VALUES(?1,'practice',?2,?3,?4,?5)",
+    conn.execute_cached("INSERT INTO attempts(user_id,kind,exam,skill,section,items_json) VALUES(?1,'practice',?2,?3,?4,?5)",
         params![user_id,if item.foundation {item.exam.foundation_code()} else {input.exam.as_str()},input.skill.as_str(),item.section,serde_json::to_string(&[&item.id])?])?;
     Ok(Json(
         json!({"attempt_id":conn.last_insert_rowid(),"item":content::item_public(item)}),
@@ -926,7 +934,7 @@ async fn practice_get(
     CurrentUser(user_id): CurrentUser,
     Path(id): Path<i64>,
 ) -> Result<Json<Value>, ApiError> {
-    let record: Option<(String, Option<String>)> = state.db.conn().query_row(
+    let record: Option<(String, Option<String>)> = state.db.conn().query_row_cached(
         "SELECT items_json,score_json FROM attempts WHERE id=?1 AND user_id=?2 AND kind='practice'",params![id,user_id],|r| Ok((r.get(0)?,r.get(1)?)),
     ).optional()?;
     let (items, score) = record.ok_or_else(ApiError::not_found)?;
@@ -957,7 +965,7 @@ async fn practice_submit(
 ) -> Result<Json<Value>, ApiError> {
     let mut conn = state.db.conn();
     let tx = conn.transaction()?;
-    let record: Option<(String,Option<String>,i64)> = tx.query_row(
+    let record: Option<(String,Option<String>,i64)> = tx.query_row_cached(
         "SELECT items_json,score_json,MAX(0,unixepoch('now')-unixepoch(started_at)) FROM attempts WHERE id=?1 AND user_id=?2 AND kind='practice'",
         params![id,user_id],|r| Ok((r.get(0)?,r.get(1)?,r.get(2)?)),
     ).optional()?;
@@ -1023,20 +1031,20 @@ async fn practice_submit(
             .unwrap_or("");
         let ok = question.is_correct(response);
         correct += usize::from(ok);
-        tx.execute("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
+        tx.execute_cached("INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
             params![id,user_id,item.id,question.id,if item.foundation {item.exam.foundation_code()} else {item.exam.as_str()},item.section,question.skill_tag,item.level,response,ok])?;
         if !ok {
-            tx.execute("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,?5)
+            tx.execute_cached("INSERT INTO error_log(user_id,item_id,question_id,last_response,due_at) VALUES(?1,?2,?3,?4,?5)
                 ON CONFLICT(user_id,item_id,question_id) DO UPDATE SET last_response=excluded.last_response,stage=0,resolved=0,wrong_count=wrong_count+1,due_at=excluded.due_at,updated_at=datetime('now')",
                 params![user_id,item.id,question.id,response,db::after_days(1)])?;
         }
         if !item.foundation {
             let tag = content::mastery_tag(item, &question.skill_tag);
-            let rating: f64 = tx.query_row("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4",
+            let rating: f64 = tx.query_row_cached("SELECT rating FROM mastery WHERE user_id=?1 AND exam=?2 AND section=?3 AND skill_tag=?4",
             params![user_id,item.exam.as_str(),item.section,tag],|r| r.get(0)).optional()?.unwrap_or(2.5);
             let expected = 1.0 / (1.0 + (f64::from(item.level) - rating).exp());
             let next_rating = (rating + 0.4 * (f64::from(ok) - expected)).clamp(0.0, 5.0);
-            tx.execute("INSERT INTO mastery(user_id,exam,section,skill_tag,rating,n,correct) VALUES(?1,?2,?3,?4,?5,1,?6)
+            tx.execute_cached("INSERT INTO mastery(user_id,exam,section,skill_tag,rating,n,correct) VALUES(?1,?2,?3,?4,?5,1,?6)
             ON CONFLICT(user_id,exam,section,skill_tag) DO UPDATE SET n=n+1,correct=mastery.correct+excluded.correct,rating=excluded.rating",
             params![user_id,item.exam.as_str(),item.section,tag,next_rating,ok])?;
         }
@@ -1094,8 +1102,8 @@ async fn practice_submit(
         ))?
     };
     let result = json!({"attempt_id":id,"correct":correct,"total":item.questions.len(),"score":score,"feedback":feedback,"reading_wpm":reading_wpm,"reading_unit":if item.exam.lang()!="en" {"char"} else {"word"}});
-    tx.execute("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3 WHERE id=?4 AND user_id=?5", params![item.questions.len() as i64,correct as i64,serde_json::to_string(&result)?,id,user_id])?;
-    tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![user_id,db::today(),seconds.min(3600)])?;
+    tx.execute_cached("UPDATE attempts SET finished_at=datetime('now'),total=?1,correct=?2,score_json=?3 WHERE id=?4 AND user_id=?5", params![item.questions.len() as i64,correct as i64,serde_json::to_string(&result)?,id,user_id])?;
+    tx.execute_cached("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![user_id,db::today(),seconds.min(3600)])?;
     tx.commit()?;
     Ok(Json(result))
 }
@@ -1108,8 +1116,8 @@ async fn progress(
     // Scoped like the rest of this ?exam= endpoint: other languages' attempts must not crowd the
     // active language out of the 20 most recent.
     let [exam, foundation] = exam_codes(&conn, user_id)?;
-    let (attempts,total,correct): (i64,i64,i64) = conn.query_row("SELECT COUNT(*),COALESCE(SUM(total),0),COALESCE(SUM(correct),0) FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL AND exam IN (?2,?3)",params![user_id,exam,foundation],|r| Ok((r.get(0)?,r.get(1)?,r.get(2)?)))?;
-    let mut stmt = conn.prepare("SELECT id,exam,skill,section,total,correct,finished_at FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL AND exam IN (?2,?3) ORDER BY id DESC LIMIT 20")?;
+    let (attempts,total,correct): (i64,i64,i64) = conn.query_row_cached("SELECT COUNT(*),COALESCE(SUM(total),0),COALESCE(SUM(correct),0) FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL AND exam IN (?2,?3)",params![user_id,exam,foundation],|r| Ok((r.get(0)?,r.get(1)?,r.get(2)?)))?;
+    let mut stmt = conn.prepare_cached("SELECT id,exam,skill,section,total,correct,finished_at FROM attempts WHERE user_id=?1 AND finished_at IS NOT NULL AND exam IN (?2,?3) ORDER BY id DESC LIMIT 20")?;
     let mut history = stmt.query_map(params![user_id,exam,foundation],|r| Ok(json!({"id":r.get::<_,i64>(0)?,"exam":r.get::<_,String>(1)?,"skill":r.get::<_,String>(2)?,"section":r.get::<_,String>(3)?,"total":r.get::<_,i64>(4)?,"correct":r.get::<_,i64>(5)?,"finished_at":r.get::<_,String>(6)?})))?.collect::<Result<Vec<_>,_>>()?;
     // Vietnamese section name: the active exam's first, else another exam of its language
     // (foundation practice); unknown codes get none and the page shows the code.
@@ -1535,14 +1543,14 @@ mod tests {
             .0,
             StatusCode::TOO_MANY_REQUESTS
         );
-        db.conn().execute("INSERT INTO users(username,display_name,password_hash) VALUES('expired','Expired','unused')",[]).unwrap();
+        db.conn().execute_cached("INSERT INTO users(username,display_name,password_hash) VALUES('expired','Expired','unused')",[]).unwrap();
         let token = "a".repeat(64);
         use sha2::{Digest, Sha256};
         let hash: String = Sha256::digest(token.as_bytes())
             .iter()
             .map(|b| format!("{b:02x}"))
             .collect();
-        db.conn().execute("INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?1,1,'2000-01-01 00:00:00')",[hash]).unwrap();
+        db.conn().execute_cached("INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?1,1,'2000-01-01 00:00:00')",[hash]).unwrap();
         assert_eq!(
             request(
                 &app,

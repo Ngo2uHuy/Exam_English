@@ -987,7 +987,7 @@ function renderAttempt(attempt) {
       const feedback = result.feedback.find(f => f.id === question.id);
       if (feedback) {
         const box = el('div',undefined,`feedback${feedback.correct ? ' correct' : ''}`);
-        box.append(el('strong',`${feedback.correct ? '✓ Đúng' : 'Cần xem lại'} · Đáp án: ${feedback.answer}${feedback.answer_text ? ` · ${feedback.answer_text}` : ''}`),el('p',feedback.explanation_vi));
+        box.append(el('strong',`${feedback.correct ? 'Đúng' : 'Cần xem lại'} · Đáp án: ${feedback.answer}${feedback.answer_text ? ` · ${feedback.answer_text}` : ''}`),el('p',feedback.explanation_vi));
         if (feedback.answer_pinyin) box.append(zhPy(feedback.answer_pinyin));
         if (feedback.zh) box.append(zhFeedback(feedback.zh));
         const order = jaOn && feedback.star_order ? jaStarOrder(question,feedback.star_order) : null; if (order) box.append(order);
@@ -1301,10 +1301,13 @@ async function renderCards() {
     box.replaceChildren();
     if (index >= data.cards.length) { box.append(el('h2','Đã ôn hết lượt này'),button('Kiểm tra thẻ đến hạn',renderCards)); return; }
     const card = data.cards[index], word = card.entry;
-    box.append(el('p',`Thẻ ${index + 1}/${data.cards.length} · ${card.direction === 'en_vi' ? 'Anh → Việt' : 'Việt → Anh'}`,'eyebrow'),el('h2',card.direction === 'en_vi' ? word.word : word.meaning_vi));
-    const answer = el('div'); answer.hidden = true;
-    answer.append(el('p',card.direction === 'en_vi' ? word.meaning_vi : word.word),el('p',word.ipa),el('p',card.context),el('p',word.example_vi || ''));
-    answer.append(button('Nghe cụm từ',() => speak([{text:word.collocations?.[0] || word.word}]),true));
+    box.append(el('p',`Thẻ ${index + 1}/${data.cards.length} · ${card.direction === 'en_vi' ? 'Anh → Việt' : 'Việt → Anh'}`,'eyebrow'),el('h2',card.direction === 'en_vi' ? word.word : word.meaning_vi,'word'));
+    const answer = el('div',undefined,'flash-back'), body = el('div',undefined,'flash-body'); answer.hidden = true;
+    body.append(el('p',card.direction === 'en_vi' ? word.meaning_vi : word.word,'flash-meaning'));
+    if (word.ipa) body.append(el('p',word.ipa,'muted'));
+    if (card.context || word.example_vi) { const ex = el('div',undefined,'flash-example'); if (card.context) ex.append(el('p',card.context)); if (word.example_vi) ex.append(el('p',word.example_vi,'muted')); body.append(ex); }
+    const listen = button('🔊 Nghe cụm từ',() => speak([{text:word.collocations?.[0] || word.word}]),true); listen.classList.add('small'); body.append(listen);
+    answer.append(body);
     const grades = el('div',undefined,'actions');
     for (const [quality,label] of [[0,'Quên'],[2,'Cần gợi ý'],[3,'Khó'],[4,'Nhớ'],[5,'Rất dễ']]) grades.append(button(label,async () => {
       const buttons = [...grades.querySelectorAll('button')]; buttons.forEach(node => { node.disabled = true; });
@@ -1316,7 +1319,9 @@ async function renderCards() {
       finally { buttons.forEach(node => { node.disabled = false; }); }
     },quality < 3));
     answer.append(grades);
-    box.append(button('Lật thẻ',() => { answer.hidden = false; experience?.animate(box,'flip'); }),answer);
+    const flip = button('Lật thẻ',() => { answer.hidden = false; flip.hidden = true; experience?.animate(box,'flip'); });
+    const row = el('div',undefined,'flash-actions'); row.append(flip);
+    box.append(answer,row);
   }
   next();
 }
@@ -1716,6 +1721,7 @@ async function renderTasks(skill, diagnostic = false) {
     card.append(el('small',task.shared ? 'Phát âm tiếng Anh chung · không dùng chẩn đoán' : task.section),el('h3',task.title),el('p',task.topic || '', 'muted'),button('Mở đề',() => { if (fluencyPlan) fluencyPlan = {...fluencyPlan,taskId:task.id,round:0}; renderTaskEditor(task,null,task.shared ? false : mode.checked); })); grid.append(card);
   }
   view.append(grid,el('h2','Bài đã nộp','section-header'));
+  if (!history.submissions.some(s => s.exam === profile.exam && s.skill === skill)) view.append(el('p','Chưa có bài nộp nào. Mở một đề ở trên để bắt đầu.','empty'));
   for (const submission of history.submissions.filter(s => s.exam === profile.exam && s.skill === skill)) {
     const row = el('div',undefined,'row');
     row.append(el('span',`${submission.section} · ${submission.created_at}${submission.parent_id ? ' · Bản sửa' : ''}`),button(`Xem bài #${submission.id}`,() => openSubmission(submission.id),true)); view.append(row);
@@ -2280,16 +2286,28 @@ async function startCourseSession(mode,lessonId,topicId) {
   function preview() {
     box.replaceChildren();
     if (index >= data.preview.length) { box.append(el('p','Đã xem hết thẻ. Thử nhớ lại mà không nhìn nghĩa.'),button('Bắt đầu kiểm tra',() => runCourseQuiz(data.id,view,box,mode,lessonId,topicId))); return; }
-    const w = data.preview[index], card = el('section',undefined,'card flashcard stack');
+    const w = data.preview[index], card = el('section',undefined,'card flashcard learn-card');
     courseReadingAids(card,w);
-    card.append(el('p',`Thẻ ${index+1}/${data.preview.length}`,'eyebrow'),...(w.zh ? [zhHead(w)] : w.ja ? [jaWordHead(w)] : [el('h2',w.term),el('p',`${w.ipa} · ${w.part_of_speech}`)]));
-    const back = el('div',undefined,'stack'); back.hidden = true;
-    if (w.zh) back.append(zhDetails(w)); else if (w.ja) back.append(w.ja.kind === 'kanji' ? jaKanjiEntry(w) : jaDetails(w)); else back.append(el('p',w.meaning_vi),el('p',w.example_en),el('p',w.example_vi));
-    const image = courseImage(w.image_url,w.term);if (image) back.append(image);
-    back.append(button('Thẻ tiếp',() => {index++;preview();}));
-    card.append(zhToolbarIf(),kbPlayButton('Nghe từ',() => speak([jaTermLine(w)])),button('Lật thẻ',() => {back.hidden=false;experience?.animate(card,'flip');}),button('Mình đã thuộc từ này',async () => {
+    const head = el('div',undefined,'flash-head'), term = el('div',undefined,'flash-term');
+    if (w.zh) term.append(zhHead(w)); else if (w.ja) term.append(jaWordHead(w)); else term.append(el('h2',w.term,'word'),el('p',[w.ipa,w.part_of_speech].filter(Boolean).join(' · '),'muted'));
+    const listen = kbPlayButton('🔊',() => speak([jaTermLine(w)])); listen.classList.add('icon-btn'); listen.setAttribute('aria-label','Nghe từ'); listen.title = 'Nghe từ';
+    head.append(term,listen);
+    const back = el('div',undefined,'flash-back'), body = el('div',undefined,'flash-body'); back.hidden = true;
+    if (w.zh) body.append(zhDetails(w)); else if (w.ja) body.append(w.ja.kind === 'kanji' ? jaKanjiEntry(w) : jaDetails(w));
+    else {
+      body.append(el('p',w.meaning_vi,'flash-meaning'));
+      if (w.example_en) { const ex = el('div',undefined,'flash-example'); ex.append(el('p',w.example_en),...(w.example_vi ? [el('p',w.example_vi,'muted')] : [])); body.append(ex); }
+    }
+    const image = courseImage(w.image_url,w.term); if (image) { back.classList.add('has-image'); back.append(image); }
+    back.append(body);
+    // Lật thẻ and Thẻ tiếp share the primary slot: only one of them is ever visible, so Space/Enter stay unambiguous.
+    const next = button('Thẻ tiếp',() => {index++;preview();}); next.hidden = true;
+    const flip = button('Lật thẻ',() => {back.hidden=false;flip.hidden=true;next.hidden=false;experience?.animate(card,'flip');});
+    const row = el('div',undefined,'flash-actions');
+    row.append(button('Mình đã thuộc từ này',async () => {
       await api(`/course-sessions/${data.id}/known`,'POST',{word_id:w.id});index++;preview();
-    },true),back);box.append(card);
+    },true),flip,next);
+    card.append(el('p',`Thẻ ${index+1}/${data.preview.length}`,'eyebrow'),zhToolbarIf(),head,back,row);box.append(card);
   }
   preview();
 }

@@ -197,6 +197,56 @@ Từ vựng JLPT N5-N4 (1.317 từ) và kanji (725 chữ) nằm ở `content/ja/
 - [KanjiVG](https://kanjivg.tagaini.net) (© 2009-2013 Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)), bản r20260714: thứ tự nét kana và kanji cho phần Tập viết, `content/ja/strokes/{kana,kanji}.json`. Đã đổi đường tâm sang hộp 1024 và tô dày thành viền nét; hai file này là bản phái sinh nên **giữ giấy phép CC BY-SA 3.0**. Sinh bằng `node scripts/ja/build_strokes.cjs` (nguồn ghim sha256 trong `scripts/ja/strokes_sources.json`, `--fetch --pin` để tải, `--check` để kiểm); bộ kanji lấy từ bảng kanji và từ vựng trong `content/ja/`.
 - Nghĩa Việt, Hán Việt, từ loại, câu ví dụ có furigana, tên bộ thủ và cách chia bài do dự án tự soạn. Không đóng gói JMdict, KANJIDIC2; dữ liệu CC BY-SA chỉ có ở `content/ja/strokes/` (KanjiVG). N5 và kanji là `reviewed` sau khi tự đọc lại; N4 còn `draft`; furigana chưa có người Nhật bản ngữ rà.
 
+<!-- attribution:start -->
+## Ghi công nguồn dữ liệu
+
+Sinh bằng `node scripts/import/attribution.cjs` từ `content/sources.json`; không sửa tay. Cột cuối là số file trong `content/` đang dùng nguồn (`–`: chưa khai báo qua trường `src`).
+
+| Nguồn | Giấy phép | Ghi công | File |
+| --- | --- | --- | --- |
+| `cc-cedict` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | CC-CEDICT, MDBG (https://www.mdbg.net/chinese/dictionary?page=cc-cedict), CC BY-SA 4.0 | – |
+| `cvdict` | [CC-BY-SA-4.0](https://github.com/ph0ngp/CVDICT#license) | CVDICT, Phong Phan (https://github.com/ph0ngp/CVDICT), CC BY-SA 4.0; dịch từ CC-CEDICT (MDBG) | – |
+| `hsk30-ivankra` | [MIT](https://github.com/ivankra/hsk30/blob/master/LICENSE) | ivankra/hsk30 (c) Ivan Krasilnikov, Shawky, Pleco Inc., MIT | – |
+| `hsk30-haruki` | [MIT](https://github.com/harukicoder/hsk30/blob/main/LICENSE) | harukicoder/hsk30 (c) 2026 Alvaro Serrano, MIT | – |
+| `makemeahanzi` | [LGPL-3.0-or-later AND Arphic-1999](https://github.com/skishore/makemeahanzi/blob/master/COPYING) | Make Me a Hanzi, Shaunak Kishore: dictionary.txt LGPL-3.0+ (từ Unihan, CJKlib); graphics.txt Arphic Public License (từ font Arphic PL KaitiM GB, UKai) | 1 |
+| `tatoeba-cmn` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv | – |
+| `jmdict-e` | [CC-BY-SA-4.0](https://www.edrdg.org/edrdg/licence.html) | JMdict, Electronic Dictionary Research and Development Group (https://www.edrdg.org), CC BY-SA 4.0 | – |
+| `kanjidic2` | [CC-BY-SA-4.0](https://www.edrdg.org/edrdg/licence.html) | KANJIDIC2, Electronic Dictionary Research and Development Group (https://www.edrdg.org), CC BY-SA 4.0 | – |
+| `kanjivg` | [CC-BY-SA-3.0](https://github.com/KanjiVG/kanjivg/blob/master/COPYING) | KanjiVG, Ulrich Apel và cộng tác viên (https://kanjivg.tagaini.net), CC BY-SA 3.0 | 2 |
+| `jlpt-tanos` | [CC-BY](https://www.tanos.co.uk/jlpt/) | Jonathan Waller, tanos.co.uk/jlpt (Creative Commons BY), bản chép Bluskyo/JLPT_Vocabulary commit 4358f93 (mã MIT) | – |
+| `tatoeba-jpn` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv | – |
+| `krdict` | [CC-BY-SA-2.0-KR](https://krdict.korean.go.kr/kor/kboardPolicy/copyRightTermsInfo) | 한국어기초사전, 국립국어원 (National Institute of Korean Language), CC BY-SA 2.0 KR; bản XML đầy đủ chép lại bởi spellcheck-ko/korean-dict-nikl commit 42c0d01 | 3 |
+| `libhangul-hanja` | [BSD-3-Clause](https://github.com/libhangul/libhangul/blob/main/data/hanja/hanja.txt) | libhangul hanja.txt, Copyright (c) 2005,2006 Choe Hwanjin, BSD-3-Clause | 1 |
+| `tatoeba-kor` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR | 2 |
+| `ngsl` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Browne, C., Culligan, B., & Phillips, J. The New General Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0 | – |
+| `nawl` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Browne, C., Culligan, B., & Phillips, J. The New Academic Word List (https://www.newgeneralservicelist.com), CC BY-SA 4.0 | – |
+| `tsl` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Browne, C., & Culligan, B. The TOEIC Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0 | – |
+| `bsl` | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Browne, C., & Culligan, B. The Business Service List (https://www.newgeneralservicelist.com), CC BY-SA 4.0 | – |
+| `tatoeba-eng` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR; audio theo giấy phép từng file trong *_sentences_with_audio.tsv | – |
+| `unihan` | [Unicode-3.0](https://www.unicode.org/license.txt) | Unihan Database, (c) 1991-2026 Unicode, Inc., Unicode License v3 | 3 |
+| `tatoeba-vie` | [CC-BY-2.0-FR](https://tatoeba.org/en/terms_of_use) | Tatoeba (https://tatoeba.org), CC BY 2.0 FR | 2 |
+| `kaikki-viwiktionary` | [CC-BY-SA-4.0 AND GFDL-1.3-or-later](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) | Wiktionary tiếng Việt (https://vi.wiktionary.org), CC BY-SA 4.0 / GFDL; trích xuất: Tatu Ylonen, Wiktextract (LREC 2022), kaikki.org | 2 |
+
+Các file sau chứa dữ liệu chia sẻ tương tự, được phát hành theo giấy phép ghi bên cạnh (đã chỉnh sửa so với bản gốc):
+
+- `content/ja/strokes/kana.json`: CC BY-SA 3.0 (kanjivg)
+- `content/ja/strokes/kanji.json`: CC BY-SA 3.0 (kanjivg)
+- `content/ko/hanja/hanja.json`: CC BY-SA 4.0 (kaikki-viwiktionary, krdict)
+- `content/ko/vocab/topik1.json`: CC BY-SA 4.0 (krdict)
+- `content/ko/vocab/topik2.json`: CC BY-SA 4.0 (kaikki-viwiktionary, krdict)
+<!-- attribution:end -->
+
+## Nguồn dữ liệu tiếng Hàn
+
+Từ vựng TOPIK cấp 1-2 (2.501 từ) và chữ Hán nằm ở `content/ko/vocab` và `content/ko/hanja`. Pipeline: `scripts/ko/extract_sources.cjs` (đọc `local/sources/` do `scripts/collect` tải, kiểm sha256 trong `local/sources/manifest.json`, không tự tải), rồi `build_lexicon.cjs`, `build_hanja.cjs`, `coverage.cjs`; thêm `--check` để kiểm sinh lại khớp byte, chạy offline khi đã có `local/sources`. Ghi công và độ phủ theo trường: `content/ko/attribution.json`, `content/ko/coverage.json`.
+
+- [한국어기초사전 (krdict)](https://krdict.korean.go.kr/), 국립국어원, [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/), bản XML chép bởi spellcheck-ko/korean-dict-nikl commit 42c0d01: từ, 품사, phát âm, chữ Hán, nghĩa Việt, câu ví dụ, phân loại nghĩa. `content/ko/vocab` và `content/ko/hanja` là bản phái sinh nên **giữ giấy phép CC BY-SA 2.0 KR**.
+- [libhangul](https://github.com/libhangul/libhangul) `hanja.txt` (BSD-3-Clause, Copyright (c) 2005,2006 Choe Hwanjin): âm Hàn và 훈 của chữ Hán.
+- [Unihan](https://www.unicode.org/charts/unihan.html) (Unicode License v3, © 1991-2026 Unicode, Inc.): âm Hàn, âm Việt, biến thể.
+- [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR): một số câu ví dụ có bản dịch Việt.
+- [Wiktionary tiếng Việt](https://vi.wiktionary.org) qua kaikki.org (CC BY-SA 4.0 / GFDL): một số âm Hán Việt.
+- Cấp 1/2 là tạm tính (krdict chỉ ghi 초급; cấp 1 = 735 từ gặp nhiều nhất trong câu ví dụ), chưa đối chiếu danh sách NIKL 2017. Một phần Hán Việt do AI soạn (`src: "ai"`). Mọi từ đang `status: draft` vì chưa có người rà (`scripts/ko/authoring/review.tsv`).
+
 ## Hợp đồng API hiện tại
 
 Các endpoint `/api/*` trừ đăng ký/đăng nhập cần cookie session. Mọi request ghi dữ liệu cần `Content-Type: application/json` và `X-Exam-Request: 1`; server không cấp CORS. Body tối đa 64 KiB.

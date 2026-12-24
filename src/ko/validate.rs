@@ -45,6 +45,12 @@ const SRC_KEYS: [&str; 14] = [
     "krdict_id",
 ];
 const AI: [&str; 2] = ["ai", "ai-norm"];
+/// Characters coined in Korea: they have no Hán Việt reading to ask for.
+const KOKUJA: [char; 3] = ['媤', '欌', '頉'];
+
+fn coined(s: &str) -> bool {
+    s.chars().any(|c| KOKUJA.contains(&c))
+}
 
 pub fn is_syllable(c: char) -> bool {
     ('\u{AC00}'..='\u{D7A3}').contains(&c)
@@ -236,7 +242,9 @@ fn word(w: &crate::courses::CourseWord, k: &KoWord, e: &mut Vec<String>, warn: &
         ));
     }
     match &k.hanviet {
-        None if han > 0 => warn.push(format!("{id}: thiếu Hán Việt")),
+        None if han > 0 && !k.hanja.as_deref().is_some_and(coined) => {
+            warn.push(format!("{id}: thiếu Hán Việt"))
+        }
         Some(hv) if hv.split_whitespace().count() != han => {
             warn.push(format!("{id}: số âm Hán Việt khác số chữ Hán"))
         }
@@ -259,7 +267,8 @@ fn word(w: &crate::courses::CourseWord, k: &KoWord, e: &mut Vec<String>, warn: &
         e.push(format!("{id}: thiếu ko.src"));
     }
     // A conjugated form keeps the stem, so 가다 is found in 가요 through 가.
-    let stem = w.term.strip_suffix('다').unwrap_or(&w.term);
+    let bare = w.term.replace('-', ""); // affixes are listed as -하다, 남-
+    let stem = bare.strip_suffix('다').unwrap_or(&bare);
     let mut missing_word = false;
     for x in &k.examples {
         for (key, v) in &x.src {
@@ -321,6 +330,48 @@ pub fn vocab(lib: &Library, errors: &mut Vec<String>, warnings: &mut Vec<String>
             errors.push(format!("{}: trùng id", w.id));
         }
         word(w, k, errors, warnings);
+    }
+}
+
+pub fn hanja(
+    file: &str,
+    rows: &[serde_json::Value],
+    errors: &mut Vec<String>,
+    warnings: &mut Vec<String>,
+) {
+    let mut seen = HashSet::new();
+    for r in rows {
+        let ch = r["ch"].as_str().unwrap_or_default();
+        let id = format!("{file}: {ch}");
+        let mut chars = ch.chars();
+        if !(chars.next().is_some_and(is_han) && chars.next().is_none()) || !seen.insert(ch) {
+            errors.push(format!("{id}: ch phải là một chữ Hán, không trùng"));
+        }
+        let readings_ok = r["readings"].as_array().is_some_and(|a| {
+            !a.is_empty()
+                && a.iter().all(|x| {
+                    x.as_str()
+                        .is_some_and(|s| s.chars().count() == 1 && s.chars().all(is_syllable))
+                })
+        });
+        if !readings_ok {
+            errors.push(format!("{id}: readings phải là âm tiết Hangul"));
+        }
+        if !matches!(r["level"].as_u64(), Some(1..=6)) {
+            errors.push(format!("{id}: level phải 1..6"));
+        }
+        if r["words"].as_array().is_none_or(Vec::is_empty) {
+            errors.push(format!("{id}: thiếu words"));
+        }
+        if !r["src"]
+            .as_object()
+            .is_some_and(|m| m.values().all(|v| v.as_str().is_some_and(source_ok)))
+        {
+            errors.push(format!("{id}: src thiếu hoặc có giá trị lạ"));
+        }
+        if !coined(ch) && r["hanviet"].as_array().is_none_or(Vec::is_empty) {
+            warnings.push(format!("{id}: thiếu Hán Việt"));
+        }
     }
 }
 

@@ -5,6 +5,8 @@ pub struct Config {
     pub port: u16,
     pub db_path: PathBuf,
     pub content_dir: PathBuf,
+    /// Disk cache of proxied news and book-cover images, shared by all users.
+    pub image_dir: PathBuf,
     /// Model used for optional AI grading.
     pub ai_model: String,
     /// Max AI gradings per user per day (cost control).
@@ -56,6 +58,7 @@ impl Config {
             port: env_or("PORT", "8080").parse().unwrap_or(8080),
             db_path: env_or("DB_PATH", "exam_english.db").into(),
             content_dir: env_or("CONTENT_DIR", "content").into(),
+            image_dir: env_or("READING_IMAGE_DIR", "local/reading-images").into(),
             ai_model: env_or("AI_MODEL", "claude-opus-5-5"),
             ai_daily_limit: env_or("AI_DAILY_LIMIT", "20").parse().unwrap_or(20),
             cookie_secure: env_or("COOKIE_SECURE", "0") == "1",

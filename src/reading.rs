@@ -12,6 +12,7 @@ use axum::{
     http::StatusCode,
     routing::{get, post},
 };
+use reading_image::Picture;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -203,9 +204,13 @@ const SHELF: [(u32, &str, &str, &str, &str); 20] = [
 /// Từ chức năng và từ rất thông dụng, luôn tính là quen thuộc khi ước lượng cấp độ.
 const COMMON: &str = "the and for are but not you all any can had her was one our out day get has him his how man new now old see two way who boy did its let put say she too use that with have this will your from they know want been good much some time very when come here just like long make many more only over such take than them well were what then there their would about which could other into after first never these think where being those still every might shall while again before should because through another between nothing something someone always often really people little great world house water mother father friend again said asked looked went came thought saw told made found gave took felt began seemed heard turned knew left away back down room door night morning home head hand eyes face girl woman child children city country street table going doing coming looking walking talking having feeling asking trying making taking";
 
+#[path = "reading_image.rs"]
+mod reading_image;
+
 pub fn routes() -> Router<AppState> {
     Router::new()
         .route("/api/reading/news", get(news))
+        .route("/api/reading/image", get(reading_image::image))
         .route("/api/reading/books/shelf", get(shelf))
         .route("/api/reading/books/search", get(search))
         .route("/api/reading/docs", get(docs))
@@ -354,6 +359,7 @@ struct FeedItem {
     summary: String,
     published: String,
     url: String,
+    image: Option<String>,
 }
 
 fn tag_text(block: &str, name: &str) -> Option<String> {
@@ -413,6 +419,7 @@ fn parse_rss(xml: &str) -> Vec<FeedItem> {
             ),
             published: tag_text(block, "pubDate").unwrap_or_default(),
             url: format!("{VOA_PUBLIC}/a/{source_id}.html"),
+            image: reading_image::rss_image(block),
             source_id,
         });
     }
@@ -424,6 +431,9 @@ struct Article {
     title: String,
     paragraphs: Vec<String>,
     audio_url: Option<String>,
+    /// (number of paragraphs before it, picture)
+    figures: Vec<(usize, Picture)>,
+    og_image: Option<String>,
 }
 
 #[derive(Debug, PartialEq)]
@@ -473,7 +483,7 @@ fn is_wire_credit(text: &str) -> bool {
         .any(|k| lower.contains(k))
 }
 
-/// Only the article's own paragraphs: images, captions, scripts, quizzes and glossary are left out.
+/// Only the article's own paragraphs and figures: scripts, quizzes and glossary are left out.
 fn parse_voa_article(html: &str) -> Result<Article, Reject> {
     let start = html.find("id=\"article-content\"").ok_or(Reject::NoBody)?;
     let end = html[start..]
@@ -487,16 +497,11 @@ fn parse_voa_article(html: &str) -> Result<Article, Reject> {
         audio_ok(&unescape(src))
     });
     let mut body = region.to_string();
-    for tag in [
-        "script",
-        "style",
-        "figure",
-        "figcaption",
-        "aside",
-        "noscript",
-        "audio",
-        "video",
-    ] {
+    for tag in ["script", "style", "aside", "noscript", "audio", "video"] {
+        body = remove_blocks(&body, tag);
+    }
+    let (mut body, pictures) = reading_image::mark_figures(&body);
+    for tag in ["figure", "figcaption"] {
         body = remove_blocks(&body, tag);
     }
     if let Some(i) = body.find("Words in This Story") {
@@ -507,6 +512,7 @@ fn parse_voa_article(html: &str) -> Result<Article, Reject> {
         .replace("<br/>", " ")
         .replace("<br />", " ");
     let mut paragraphs = vec![];
+    let mut figures = vec![];
     let mut pos = 0;
     while let Some(i) = body[pos..].find("<p") {
         let tag_at = pos + i;
@@ -522,6 +528,13 @@ fn parse_voa_article(html: &str) -> Result<Article, Reject> {
         let attrs = &body[tag_at..open_end];
         let inner = &body[pos..close];
         pos = close;
+        if let Some(n) = attrs.split("data-figure=\"").nth(1) {
+            let n = n.split('"').next().and_then(|n| n.parse::<usize>().ok());
+            if let Some(picture) = n.and_then(|n| pictures.get(n)) {
+                figures.push((paragraphs.len(), picture.clone()));
+            }
+            continue;
+        }
         if attrs.contains("caption") || attrs.contains("ta-c") {
             continue;
         }
@@ -556,6 +569,8 @@ fn parse_voa_article(html: &str) -> Result<Article, Reject> {
         title,
         paragraphs,
         audio_url,
+        figures,
+        og_image: reading_image::og_image(html),
     })
 }
 
@@ -1602,6 +1617,7 @@ struct BookHit {
     author: String,
     downloads: i64,
     text_url: String,
+    cover: Option<String>,
 }
 
 /// "Doyle, Arthur Conan" -> "Arthur Conan Doyle".
@@ -1641,6 +1657,10 @@ fn parse_book(b: &Value) -> Option<BookHit> {
         ),
         downloads: b["download_count"].as_i64().unwrap_or(0),
         text_url,
+        cover: formats
+            .get("image/jpeg")
+            .and_then(Value::as_str)
+            .map(str::to_string),
     })
 }
 
@@ -1709,6 +1729,7 @@ fn parse_opds_search(xml: &str, text_base: &str) -> Vec<BookHit> {
                     100,
                 ),
                 downloads: 0,
+                cover: None,
             })
         })
         .take(MAX_RESULTS)
@@ -1789,6 +1810,8 @@ struct NewDoc<'a> {
     url: &'a str,
     audio_url: Option<&'a str>,
     source_note: &'a str,
+    /// Replaces the stored body of a news article's chapter: paragraphs, figures, lead.
+    body: Option<&'a [Value]>,
 }
 
 /// Returns (doc id, created). A concurrent import of the same source keeps the first copy.
@@ -1815,9 +1838,17 @@ fn store_doc(
     }
     let id = tx.last_insert_rowid();
     for (i, ch) in chapters.iter().enumerate() {
+        let (count, body) = match d.body {
+            // The lead picture is not a reading position.
+            Some(body) => (
+                body.iter().filter(|v| v["type"] != "lead").count(),
+                serde_json::to_string(body)?,
+            ),
+            None => (ch.paras.len(), serde_json::to_string(&ch.paras)?),
+        };
         tx.execute(
             "INSERT INTO reading_chapters(doc_id,idx,title,words,paragraphs,body_json) VALUES(?1,?2,?3,?4,?5,?6)",
-            params![id, i as i64, ch.title, word_count(&ch.paras) as i64, ch.paras.len() as i64, serde_json::to_string(&ch.paras)?],
+            params![id, i as i64, ch.title, word_count(&ch.paras) as i64, count as i64, body],
         )?;
     }
     if let Some(raw) = raw {
@@ -1943,7 +1974,13 @@ async fn news(
         .map(|b| parse_rss(&String::from_utf8_lossy(&b)))
         .unwrap_or_default()
         .into_iter()
-        .map(|i| json!({"source_id":i.source_id,"title":i.title,"summary":i.summary,"published":i.published,"url":i.url}))
+        .map(|i| {
+            let image = i
+                .image
+                .filter(|u| reading_image::proxyable(&s.config, u))
+                .map(|u| json!({"url":u,"alt":i.title}));
+            json!({"source_id":i.source_id,"title":i.title,"summary":i.summary,"published":i.published,"url":i.url,"image":image})
+        })
         .collect();
     if !items.is_empty() {
         cache_put("news", key.to_string(), items.clone());
@@ -1956,9 +1993,11 @@ async fn news(
     // Offline: offer whatever was saved earlier.
     let saved: Vec<Value> = {
         let c = s.db.conn();
-        let mut st = c.prepare("SELECT source_id,title,url,fetched_at FROM reading_docs WHERE kind='news' ORDER BY id DESC LIMIT 50")?;
+        let mut st = c.prepare("SELECT source_id,title,url,fetched_at,(SELECT json_extract(body_json,'$[#-1].url') FROM reading_chapters WHERE doc_id=reading_docs.id AND idx=0 AND json_extract(body_json,'$[#-1].type')='lead') FROM reading_docs WHERE kind='news' ORDER BY id DESC LIMIT 50")?;
         st.query_map([], |r| {
-            Ok(json!({"source_id":r.get::<_,String>(0)?,"title":r.get::<_,String>(1)?,"summary":"","published":r.get::<_,String>(3)?,"url":r.get::<_,String>(2)?}))
+            let title = r.get::<_, String>(1)?;
+            let image = r.get::<_, Option<String>>(4)?.map(|u| json!({"url":u,"alt":title}));
+            Ok(json!({"source_id":r.get::<_,String>(0)?,"title":title,"summary":"","published":r.get::<_,String>(3)?,"url":r.get::<_,String>(2)?,"image":image}))
         })?
         .collect::<Result<_, _>>()?
     };
@@ -1979,7 +2018,8 @@ async fn shelf(
         .iter()
         .map(|(id, title, author, level, genre)| {
             let doc = ids.get(&id.to_string());
-            json!({"source_id":id.to_string(),"title":title,"author":author,"level":level,"genre":genre,"saved":doc.is_some(),"doc_id":doc})
+            let image = json!({"url":reading_image::cover_url(&s.config, &id.to_string()),"alt":format!("Bìa sách {title}")});
+            json!({"source_id":id.to_string(),"title":title,"author":author,"level":level,"genre":genre,"saved":doc.is_some(),"doc_id":doc,"image":image})
         })
         .collect();
     Ok(Json(
@@ -2074,7 +2114,14 @@ async fn search(
         };
         let list: Vec<Value> = hits
             .into_iter()
-            .map(|h| json!({"source_id":h.source_id,"title":h.title,"author":h.author,"downloads":h.downloads,"via":via}))
+            .map(|h| {
+                let cover = h
+                    .cover
+                    .filter(|u| reading_image::proxyable(&s.config, u))
+                    .unwrap_or_else(|| reading_image::cover_url(&s.config, &h.source_id));
+                let image = json!({"url":cover,"alt":format!("Bìa sách {}", h.title)});
+                json!({"source_id":h.source_id,"title":h.title,"author":h.author,"downloads":h.downloads,"via":via,"image":image})
+            })
             .collect();
         cache_put("search", key, list.clone());
         results = Some(list);
@@ -2167,6 +2214,7 @@ async fn import_news(s: &AppState, id: &str) -> Result<(i64, String), ApiError> 
         article.title.clone()
     };
     let est = estimate_level(&article.paragraphs, &familiar_words(&s.library));
+    let body = news_body(s, id, &title, &article);
     let chapters = vec![Chapter {
         title: title.clone(),
         paras: article.paragraphs,
@@ -2185,12 +2233,49 @@ async fn import_news(s: &AppState, id: &str) -> Result<(i64, String), ApiError> 
             url: &url,
             audio_url: article.audio_url.as_deref(),
             source_note: NEWS_NOTE,
+            body: Some(&body),
         },
         &chapters,
         est,
         None,
     )?;
     Ok((doc_id, title))
+}
+
+/// The lead comes from the feed, else the page's og:image, else the first figure (which then leaves the body).
+fn news_body(s: &AppState, id: &str, title: &str, article: &Article) -> Vec<Value> {
+    let ok = |url: &str| reading_image::proxyable(&s.config, url);
+    let mut figures: Vec<&(usize, Picture)> =
+        article.figures.iter().filter(|(_, p)| ok(&p.url)).collect();
+    let from_feed = cache("news")
+        .values()
+        .flat_map(|(_, items)| items.iter())
+        .find(|i| i["source_id"] == id)
+        .and_then(|i| i["image"]["url"].as_str().map(str::to_string));
+    let url = from_feed
+        .or_else(|| article.og_image.clone().filter(|u| ok(u)))
+        .or_else(|| figures.first().map(|(_, p)| p.url.clone()));
+    let lead = url.map(
+        |url| match figures.iter().position(|(_, p)| p.same_photo(&url)) {
+            Some(i) => figures.remove(i).1.clone(),
+            None => Picture {
+                url,
+                alt: title.to_string(),
+                caption: String::new(),
+            },
+        },
+    );
+    let mut body = vec![];
+    let mut next = figures.into_iter().peekable();
+    for (i, text) in article.paragraphs.iter().enumerate() {
+        while let Some((_, p)) = next.next_if(|(at, _)| *at <= i) {
+            body.push(p.json("image"));
+        }
+        body.push(json!(text));
+    }
+    body.extend(next.map(|(_, p)| p.json("image")));
+    body.extend(lead.map(|p| p.json("lead")));
+    body
 }
 
 async fn gutendex_book(s: &AppState, id: &str, short: bool) -> Result<BookHit, ApiError> {
@@ -2244,6 +2329,7 @@ async fn opds_book(s: &AppState, id: &str) -> Result<BookHit, ApiError> {
         author: clip(&book.author, 100),
         downloads: 0,
         text_url: format!("{}/cache/epub/{id}/pg{id}.txt", s.config.gutenberg_base),
+        cover: None,
     })
 }
 
@@ -2328,6 +2414,7 @@ async fn import_book(s: &AppState, id: &str) -> Result<(i64, String), ApiError> 
             url: &page,
             audio_url: None,
             source_note: &note,
+            body: None,
         },
         &chapters,
         est,
@@ -2638,6 +2725,22 @@ async fn detail(
         })?
         .collect::<Result<Vec<_>, _>>()?;
     doc["chapters"] = json!(chapters);
+    if doc["kind"] == "book" {
+        let cover = reading_image::cover_url(&s.config, doc["source_id"].as_str().unwrap_or(""));
+        let alt = format!("Bìa sách {}", doc["title"].as_str().unwrap_or(""));
+        doc["image"] = json!({"url":cover,"alt":alt});
+    } else {
+        let body: Option<String> = c
+            .query_row(
+                "SELECT body_json FROM reading_chapters WHERE doc_id=?1 AND idx=0",
+                [id],
+                |r| r.get(0),
+            )
+            .optional()?;
+        if let Some(body) = body {
+            doc["image"] = take_lead(&mut serde_json::from_str::<Vec<Value>>(&body)?);
+        }
+    }
     doc["progress"] = json!(progress_of(&c, u, id)?);
     if approx.contains(&u) {
         doc["resplit"] = json!({"approximate":true});
@@ -2659,9 +2762,16 @@ async fn chapter(
         )
         .optional()?;
     let (title, words, body, count) = row.ok_or_else(ApiError::not_found)?;
+    let mut paragraphs: Vec<Value> = serde_json::from_str(&body)?;
+    let image = take_lead(&mut paragraphs);
     Ok(Json(
-        json!({"doc_id":id,"index":n,"title":title,"words":words,"paragraphs":serde_json::from_str::<Value>(&body)?,"has_prev":n > 0,"has_next":n + 1 < count}),
+        json!({"doc_id":id,"index":n,"title":title,"words":words,"paragraphs":paragraphs,"image":image,"has_prev":n > 0,"has_next":n + 1 < count}),
     ))
+}
+
+/// Removes the lead picture stored after the last paragraph and returns it, or null.
+fn take_lead(body: &mut Vec<Value>) -> Value {
+    body.pop_if(|v| v["type"] == "lead").unwrap_or_default()
 }
 
 // ---------------------------------------------------------------- progress
@@ -3119,6 +3229,18 @@ mod tests {
     }
 
     #[test]
+    fn voa_article_keeps_figures_at_their_position() {
+        let a = parse_voa_article(&page(
+            r#"<figure><img src="https://gdb.voanews.com/f.jpg" alt="Plane"/><figcaption>First flight</figcaption></figure>"#,
+        ))
+        .unwrap();
+        assert_eq!(a.paragraphs.len(), 8);
+        assert_eq!(a.figures.len(), 1);
+        assert_eq!(a.figures[0].0, 8);
+        assert_eq!(a.figures[0].1.caption, "First flight");
+    }
+
+    #[test]
     fn voa_article_with_wire_credit_is_rejected() {
         let ap =
             page("<p>WASHINGTON (AP) — Officials said on Monday that the plan would go ahead.</p>");
@@ -3394,6 +3516,7 @@ mod tests {
             url: "",
             audio_url: None,
             source_note: "",
+            body: None,
         };
         let (id, _) = store_doc(&mut s.db.conn(), &d, &old, ("B1", 5.0, 0.1), None).unwrap();
         let mut c = s.db.conn();
@@ -3581,6 +3704,7 @@ mod tests {
             url: "",
             audio_url: None,
             source_note: "n",
+            body: None,
         };
         let (id, created) =
             store_doc(&mut s.db.conn(), &d, &chapters, ("B1", 5.0, 0.1), None).unwrap();

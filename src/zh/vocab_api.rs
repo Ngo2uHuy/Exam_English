@@ -31,35 +31,77 @@ pub struct WordsQuery {
     limit: Option<usize>,
 }
 
+/// Search forms of one word, built once per library (`Library::zh_keys`).
+pub(crate) struct WordKeys {
+    py: String,
+    py_folded: String,
+    numbered: String,
+    hanviet: Option<String>,
+    meaning: String,
+}
+
+fn word_keys(w: &CourseWord) -> Option<WordKeys> {
+    let z = w.zh.as_ref()?;
+    let py = z.pinyin.to_lowercase().replace([' ', '\''], "");
+    Some(WordKeys {
+        py_folded: fold_search(&py),
+        py,
+        numbered: super::pinyin::split_syllables(&z.pinyin)
+            .unwrap_or_default()
+            .iter()
+            .map(|s| format!("{}{}", s.base, if s.tone == 0 { 5 } else { s.tone }))
+            .collect(),
+        hanviet: z.hanviet.as_deref().map(fold_search),
+        meaning: fold_search(&w.meaning_vi),
+    })
+}
+
+/// The query in every form `matches` compares, computed once per request.
+struct Needle {
+    compact: String,
+    folded: String,
+    folded_u: String,
+    numbered: Option<String>,
+    text: String,
+}
+
+impl Needle {
+    fn new(q: &str) -> Needle {
+        let compact: String = q
+            .to_lowercase()
+            .chars()
+            .filter(|c| !c.is_whitespace() && !matches!(c, '\'' | '-'))
+            .collect();
+        Needle {
+            folded: fold_search(&compact),
+            // ü typed as v or u: ("lv", "nu:") folds to u like the stored lǜ/nǚ.
+            folded_u: fold_search(&compact.replace("u:", "u").replace('v', "u")),
+            numbered: compact
+                .chars()
+                .any(|c| c.is_ascii_digit())
+                .then(|| compact.replace("u:", "v")),
+            text: fold_search(q.trim()),
+            compact,
+        }
+    }
+}
+
 /// Does `w` match the query by hanzi, pinyin (marked, numbered or toneless), Hán Việt or meaning?
-fn matches(w: &CourseWord, q: &str) -> bool {
-    let Some(z) = &w.zh else { return false };
-    let compact: String = q
-        .to_lowercase()
-        .chars()
-        .filter(|c| !c.is_whitespace() && !matches!(c, '\'' | '-'))
-        .collect();
-    if compact.is_empty() {
+fn matches(w: &CourseWord, keys: Option<&WordKeys>, n: &Needle) -> bool {
+    let (Some(z), Some(k)) = (&w.zh, keys) else {
+        return false;
+    };
+    if n.compact.is_empty() {
         return true;
     }
-    let py = z.pinyin.to_lowercase().replace([' ', '\''], "");
-    let numbered: String = super::pinyin::split_syllables(&z.pinyin)
-        .unwrap_or_default()
-        .iter()
-        .map(|s| format!("{}{}", s.base, if s.tone == 0 { 5 } else { s.tone }))
-        .collect();
-    w.term.contains(&compact)
-        || z.trad.as_ref().is_some_and(|t| t.contains(&compact))
-        || py.contains(&compact)
-        || fold_search(&py).contains(&fold_search(&compact))
-        // ü typed as v or u: ("lv", "nu:") folds to u like the stored lǜ/nǚ.
-        || fold_search(&py).contains(&fold_search(&compact.replace("u:", "u").replace('v', "u")))
-        || (compact.chars().any(|c| c.is_ascii_digit())
-            && numbered.contains(&compact.replace("u:", "v")))
-        || z.hanviet
-            .as_ref()
-            .is_some_and(|h| fold_search(h).contains(&fold_search(q.trim())))
-        || fold_search(&w.meaning_vi).contains(&fold_search(q.trim()))
+    w.term.contains(&n.compact)
+        || z.trad.as_ref().is_some_and(|t| t.contains(&n.compact))
+        || k.py.contains(&n.compact)
+        || k.py_folded.contains(&n.folded)
+        || k.py_folded.contains(&n.folded_u)
+        || n.numbered.as_ref().is_some_and(|q| k.numbered.contains(q))
+        || k.hanviet.as_ref().is_some_and(|h| h.contains(&n.text))
+        || k.meaning.contains(&n.text)
 }
 
 /// `GET /api/zh/words?level=&q=&offset=&limit=`: HSK words with the learner's progress.
@@ -75,17 +117,22 @@ pub async fn words(
         return Err(ApiError::bad_request("Từ khóa quá dài"));
     }
     let progress = crate::courses::learning_progress(&s.db.conn(), u)?;
-    let found: Vec<_> = s
+    let keys = s
         .library
-        .course_words
+        .zh_keys
+        .get_or_init(|| s.library.course_words.iter().map(word_keys).collect());
+    let needle = Needle::new(&q.q);
+    let found: Vec<_> = crate::courses::course_index(&s.library)
+        .lang_word_ids("zh")
         .iter()
-        .filter(|w| {
-            s.library.course_word_lang(w) == "zh"
-                && !w.is_handwriting()
+        .map(|&i| (&s.library.course_words[i], keys[i].as_ref()))
+        .filter(|(w, k)| {
+            !w.is_handwriting()
                 && q.level
                     .is_none_or(|l| w.zh.as_ref().is_some_and(|z| z.hsk == l))
-                && matches(w, &q.q)
+                && matches(w, *k, &needle)
         })
+        .map(|(w, _)| w)
         .collect();
     let rows: Vec<_> = found
         .iter()

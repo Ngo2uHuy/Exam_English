@@ -1,5 +1,6 @@
 //! Retrieval, contrastive feedback and spaced review; first answers are tracked
 //! separately from within-session retries. This is practice, not an exam score.
+use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -288,7 +289,7 @@ async fn hub(
     let c = s.db.conn();
     let lang = effective_lang(&s, &c, u, q.lang.as_deref());
     let today = db::today();
-    let mut query=c.prepare("SELECT exercise_id,attempts,correct,streak,last_correct,due_at FROM grammar_progress WHERE user_id=?1")?;
+    let mut query=c.prepare_cached("SELECT exercise_id,attempts,correct,streak,last_correct,due_at FROM grammar_progress WHERE user_id=?1")?;
     let records: HashMap<String, (i64, i64, i64, bool, String)> = query
         .query_map([u], |r| {
             Ok((
@@ -309,7 +310,7 @@ async fn hub(
         .filter(|(id, _)| mine.contains(id.as_str()))
         .collect();
     let topics:Vec<_>=s.library.grammar_topics.iter().filter(|t|t.lang==lang).map(|t|{let ids:Vec<_>=s.library.grammar_exercises.iter().filter(|e|e.topic_id==t.id).map(|e|&e.id).collect();let p:Vec<_>=ids.iter().filter_map(|id|records.get(id.as_str())).collect();json!({"topic":t,"total":ids.len(),"practised":p.len(),"attempts":p.iter().map(|r|r.0).sum::<i64>(),"correct":p.iter().map(|r|r.1).sum::<i64>(),"mistakes":p.iter().filter(|r|!r.3).count(),"due":p.iter().filter(|r|r.4<=today).count()})}).collect();
-    let resume:Option<i64>=c.query_row("SELECT id FROM grammar_sessions WHERE user_id=?1 AND finished_at IS NULL AND started_at>=?2 ORDER BY id DESC LIMIT 1",params![u,chrono::Utc::now().timestamp()-86400],|r|r.get(0)).optional()?;
+    let resume:Option<i64>=c.query_row_cached("SELECT id FROM grammar_sessions WHERE user_id=?1 AND finished_at IS NULL AND started_at>=?2 ORDER BY id DESC LIMIT 1",params![u,chrono::Utc::now().timestamp()-86400],|r|r.get(0)).optional()?;
     Ok(Json(
         json!({"topics":topics,"lang":lang,"total":mine.len(),"due":records.values().filter(|r|r.4<=today).count(),"mistakes":records.values().filter(|r|!r.3).count(),"resume_id":resume}),
     ))
@@ -345,8 +346,9 @@ async fn start(
         .as_deref()
         .map(|id| topic_lang(&s.library.grammar_topics, id));
     let lang = effective_lang(&s, &c, u, named.or(input.lang.as_deref()));
-    let mut query =
-        c.prepare("SELECT exercise_id,last_correct,due_at FROM grammar_progress WHERE user_id=?1")?;
+    let mut query = c.prepare_cached(
+        "SELECT exercise_id,last_correct,due_at FROM grammar_progress WHERE user_id=?1",
+    )?;
     let progress: HashMap<String, (bool, String)> = query
         .query_map([u], |r| Ok((r.get(0)?, (r.get(1)?, r.get(2)?))))?
         .collect::<Result<_, _>>()?;
@@ -407,7 +409,7 @@ async fn start(
         mode: input.mode,
     };
     prepare(&mut state, &s)?;
-    c.execute(
+    c.execute_cached(
         "INSERT INTO grammar_sessions(user_id,state_json,started_at) VALUES(?1,?2,?3)",
         params![
             u,
@@ -501,7 +503,7 @@ async fn answer(
     let first = state.seen.insert(e.id.clone());
     if first {
         state.first_correct += usize::from(correct);
-        let old:Option<(i64,String,String)>=tx.query_row("SELECT streak,last_review_day,due_at FROM grammar_progress WHERE user_id=?1 AND exercise_id=?2",params![u,e.id],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?))).optional()?;
+        let old:Option<(i64,String,String)>=tx.query_row_cached("SELECT streak,last_review_day,due_at FROM grammar_progress WHERE user_id=?1 AND exercise_id=?2",params![u,e.id],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?))).optional()?;
         let today = db::today();
         let old_streak = old.as_ref().map_or(0, |r| r.0);
         let streak = if correct {
@@ -518,7 +520,7 @@ async fn answer(
         } else {
             db::after_days([1, 1, 3, 7, 14, 30][streak as usize])
         };
-        tx.execute("INSERT INTO grammar_progress(user_id,exercise_id,attempts,correct,streak,last_correct,last_review_day,due_at) VALUES(?1,?2,1,?3,?4,?3,?5,?6) ON CONFLICT(user_id,exercise_id) DO UPDATE SET attempts=attempts+1,correct=grammar_progress.correct+excluded.correct,streak=excluded.streak,last_correct=excluded.last_correct,last_review_day=excluded.last_review_day,due_at=excluded.due_at",params![u,e.id,correct,streak,today,due])?;
+        tx.execute_cached("INSERT INTO grammar_progress(user_id,exercise_id,attempts,correct,streak,last_correct,last_review_day,due_at) VALUES(?1,?2,1,?3,?4,?3,?5,?6) ON CONFLICT(user_id,exercise_id) DO UPDATE SET attempts=attempts+1,correct=grammar_progress.correct+excluded.correct,streak=excluded.streak,last_correct=excluded.last_correct,last_review_day=excluded.last_review_day,due_at=excluded.due_at",params![u,e.id,correct,streak,today,due])?;
     }
     state.queue.remove(0);
     let retries = state.retries.entry(e.id.clone()).or_default();
@@ -529,10 +531,10 @@ async fn answer(
     }
     state.turn += 1;
     prepare(&mut state, &s)?;
-    tx.execute("UPDATE grammar_sessions SET state_json=?1,finished_at=CASE WHEN ?2 THEN ?3 ELSE finished_at END WHERE id=?4 AND user_id=?5",params![serde_json::to_string(&state)?,state.queue.is_empty(),chrono::Utc::now().timestamp(),id,u])?;
+    tx.execute_cached("UPDATE grammar_sessions SET state_json=?1,finished_at=CASE WHEN ?2 THEN ?3 ELSE finished_at END WHERE id=?4 AND user_id=?5",params![serde_json::to_string(&state)?,state.queue.is_empty(),chrono::Utc::now().timestamp(),id,u])?;
     if state.queue.is_empty() {
         let seconds = (chrono::Utc::now().timestamp() - started).clamp(0, 3600);
-        tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),seconds])?;
+        tx.execute_cached("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),seconds])?;
     }
     tx.commit()?;
     Ok(Json(

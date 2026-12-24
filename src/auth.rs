@@ -20,6 +20,7 @@ use serde_json::json;
 use sha2::{Digest, Sha256};
 
 use crate::api::{ApiError, AppState};
+use crate::db::CachedExt;
 
 const SESSION_SECONDS: i64 = 7 * 24 * 60 * 60;
 
@@ -153,7 +154,7 @@ pub async fn register(
     .map_err(ApiError::internal)??;
     let user_id = {
         let conn = state.db.conn();
-        let inserted = conn.execute(
+        let inserted = conn.execute_cached(
             "INSERT INTO users(username,display_name,password_hash) VALUES(?1,?2,?3)",
             params![username, display_name, hash],
         );
@@ -227,8 +228,8 @@ fn new_session(state: &AppState, user_id: i64) -> Result<Response, ApiError> {
         .to_string();
     {
         let conn = state.db.conn();
-        conn.execute("DELETE FROM sessions WHERE expires_at<=datetime('now')", [])?;
-        conn.execute(
+        conn.execute_cached("DELETE FROM sessions WHERE expires_at<=datetime('now')", [])?;
+        conn.execute_cached(
             "INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?1,?2,?3)",
             params![token_hash(&token), user_id, expiry],
         )?;
@@ -255,7 +256,7 @@ pub async fn logout(
     headers: HeaderMap,
 ) -> Result<Response, ApiError> {
     if let Some(token) = session_token(&headers) {
-        state.db.conn().execute(
+        state.db.conn().execute_cached(
             "DELETE FROM sessions WHERE token_hash=?1",
             [token_hash(token)],
         )?;

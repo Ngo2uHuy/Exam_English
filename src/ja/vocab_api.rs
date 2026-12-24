@@ -35,38 +35,68 @@ pub struct WordsQuery {
     limit: Option<usize>,
 }
 
+/// Search forms of one word, built once per library (`Library::ja_keys`).
+pub(crate) struct WordKeys {
+    hay: String,
+    hay_long: String,
+    hanviet: Option<String>,
+    meaning: String,
+}
+
+fn word_keys(w: &CourseWord) -> Option<WordKeys> {
+    let j = w.ja.as_ref().filter(|j| !j.is_kanji())?;
+    let hay = kana::to_hiragana(&j.kana);
+    Some(WordKeys {
+        hay_long: kana::expand_choon(&hay),
+        hay,
+        hanviet: j.hanviet.as_deref().map(fold_search),
+        meaning: fold_search(&w.meaning_vi),
+    })
+}
+
+/// The query in every form `matches` compares, computed once per request.
+struct Needle {
+    normalized: String,
+    kana: Vec<String>,
+    folded: String,
+}
+
+impl Needle {
+    fn new(q: &str) -> Needle {
+        let normalized = normalize_ja(q);
+        let kana = if kana::all_kana(&normalized) {
+            vec![kana::to_hiragana(&normalized)]
+        } else {
+            kana::romaji_to_kana_all(&normalize_romaji(q))
+                .into_iter()
+                .filter(|k| kana::all_kana(k))
+                .collect()
+        };
+        Needle {
+            normalized,
+            kana,
+            folded: fold_search(q.trim()),
+        }
+    }
+}
+
 /// Does `w` match the query by kanji, kana (either script), romaji (Hepburn/kunrei/wāpuro,
 /// macrons optional), Hán Việt or Vietnamese meaning?
-fn matches(w: &CourseWord, q: &str) -> bool {
-    let Some(j) = &w.ja else { return false };
-    if j.is_kanji() {
+fn matches(w: &CourseWord, keys: Option<&WordKeys>, n: &Needle) -> bool {
+    let (Some(j), Some(k)) = (&w.ja, keys) else {
         return false;
-    }
-    let nq = normalize_ja(q);
-    if nq.is_empty() {
-        return true;
-    }
-    if w.term.contains(&nq) || j.alt.iter().any(|a| a.contains(&nq)) {
-        return true;
-    }
-    let needles: Vec<String> = if kana::all_kana(&nq) {
-        vec![kana::to_hiragana(&nq)]
-    } else {
-        kana::romaji_to_kana_all(&normalize_romaji(q))
-            .into_iter()
-            .filter(|k| kana::all_kana(k))
-            .collect()
     };
-    let hay = kana::to_hiragana(&j.kana);
-    let hay_long = kana::expand_choon(&hay);
-    let folded = fold_search(q.trim());
-    needles
+    if n.normalized.is_empty() {
+        return true;
+    }
+    if w.term.contains(&n.normalized) || j.alt.iter().any(|a| a.contains(&n.normalized)) {
+        return true;
+    }
+    n.kana
         .iter()
-        .any(|n| hay.contains(n) || hay_long.contains(n))
-        || j.hanviet
-            .as_ref()
-            .is_some_and(|h| fold_search(h).contains(&folded))
-        || fold_search(&w.meaning_vi).contains(&folded)
+        .any(|q| k.hay.contains(q) || k.hay_long.contains(q))
+        || k.hanviet.as_ref().is_some_and(|h| h.contains(&n.folded))
+        || k.meaning.contains(&n.folded)
 }
 
 /// `GET /api/ja/words?level=&q=&offset=&limit=`: JLPT words with the learner's progress.
@@ -86,16 +116,21 @@ pub async fn words(
         return Ok(Json(json!({"lang":"ja","total":0,"words":[]})));
     }
     let progress = crate::courses::learning_progress(&s.db.conn(), u)?;
-    let found: Vec<_> = s
+    let keys = s
         .library
-        .course_words
+        .ja_keys
+        .get_or_init(|| s.library.course_words.iter().map(word_keys).collect());
+    let needle = Needle::new(&q.q);
+    let found: Vec<_> = crate::courses::course_index(&s.library)
+        .lang_word_ids("ja")
         .iter()
-        .filter(|w| {
-            s.library.course_word_lang(w) == "ja"
-                && q.level
-                    .is_none_or(|l| w.ja.as_ref().is_some_and(|j| j.jlpt == l))
-                && matches(w, &q.q)
+        .map(|&i| (&s.library.course_words[i], keys[i].as_ref()))
+        .filter(|(w, k)| {
+            q.level
+                .is_none_or(|l| w.ja.as_ref().is_some_and(|j| j.jlpt == l))
+                && matches(w, *k, &needle)
         })
+        .map(|(w, _)| w)
         .collect();
     let rows: Vec<_> = found
         .iter()

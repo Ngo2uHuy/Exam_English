@@ -4,3 +4,5 @@
 *.jpg binary
 *.webp binary
 *.wav binary
+# Byte-exact archive verified by sha256 (scripts/verify_englishmomo.cjs); never convert line endings.
+legacy/englishmomo/source/** -text

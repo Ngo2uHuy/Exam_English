@@ -1,3 +1,4 @@
+use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -54,7 +55,7 @@ async fn model(
 ) -> Result<Json<Value>, ApiError> {
     let task = s.library.task(&id).ok_or_else(ApiError::not_found)?;
     crate::tests_api::ensure_unlocked(&s.db.conn(), u, &task.id)?;
-    s.db.conn().execute(
+    s.db.conn().execute_cached(
         "INSERT OR IGNORE INTO model_views(user_id,task_id) VALUES(?1,?2)",
         params![u, task.id],
     )?;
@@ -570,7 +571,7 @@ async fn submit(
         task.exam.as_str()
     };
     let parent = if let Some(id) = i.parent_id {
-        Some(tx.query_row("SELECT metrics_json,heuristic_json FROM submissions WHERE id=?1 AND user_id=?2 AND task_id=?3",params![id,u,i.task_id],|r|Ok((r.get::<_,String>(0)?,r.get::<_,String>(1)?))).optional()?.ok_or_else(ApiError::not_found)?)
+        Some(tx.query_row_cached("SELECT metrics_json,heuristic_json FROM submissions WHERE id=?1 AND user_id=?2 AND task_id=?3",params![id,u,i.task_id],|r|Ok((r.get::<_,String>(0)?,r.get::<_,String>(1)?))).optional()?.ok_or_else(ApiError::not_found)?)
     } else {
         None
     };
@@ -579,10 +580,10 @@ async fn submit(
         .cloned()
         .unwrap_or_default();
     for e in &all_errors {
-        tx.execute("INSERT INTO error_profile(user_id,category,count) VALUES(?1,?2,?3) ON CONFLICT(user_id,category) DO UPDATE SET count=count+excluded.count",params![u,e["category"].as_str().unwrap_or("other"),e["count"].as_i64().unwrap_or(1)])?;
+        tx.execute_cached("INSERT INTO error_profile(user_id,category,count) VALUES(?1,?2,?3) ON CONFLICT(user_id,category) DO UPDATE SET count=count+excluded.count",params![u,e["category"].as_str().unwrap_or("other"),e["count"].as_i64().unwrap_or(1)])?;
     }
     let profile_errors = {
-        let mut st = tx.prepare(
+        let mut st = tx.prepare_cached(
             "SELECT category,count FROM error_profile WHERE user_id=?1 ORDER BY count DESC LIMIT 3",
         )?;
         st.query_map([u], |r| {
@@ -612,7 +613,7 @@ async fn submit(
         }).collect::<Vec<_>>());
     }
     result["error_profile"] = json!(profile_errors);
-    tx.execute("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,duration_sec,metrics_json,heuristic_json,parent_id,diagnostic,client_id,attempt_id) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)",params![u,task.id,submission_exam,task.skill.as_str(),task.section,i.text,i.duration_sec,result["metrics"].to_string(),result["heuristic"].to_string(),i.parent_id,i.diagnostic,i.client_id,i.attempt_id])?;
+    tx.execute_cached("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,duration_sec,metrics_json,heuristic_json,parent_id,diagnostic,client_id,attempt_id) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)",params![u,task.id,submission_exam,task.skill.as_str(),task.section,i.text,i.duration_sec,result["metrics"].to_string(),result["heuristic"].to_string(),i.parent_id,i.diagnostic,i.client_id,i.attempt_id])?;
     let id = tx.last_insert_rowid();
     if i.diagnostic {
         let low = result["heuristic"]["band_range"]["low"]
@@ -636,14 +637,14 @@ async fn submit(
         } else {
             "UPDATE exam_profiles SET est_speaking=?1 WHERE user_id=?2 AND exam=?3"
         };
-        tx.execute(sql, params![value, u, task.exam.as_str()])?;
+        tx.execute_cached(sql, params![value, u, task.exam.as_str()])?;
         update_diagnostic(&tx, u)?;
     }
     // Mock answers: the attempt logs its own elapsed time and reveals samples only once submitted.
     if i.attempt_id.is_none() {
-        tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),i.duration_sec.unwrap_or(60).min(7200)])?;
+        tx.execute_cached("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),i.duration_sec.unwrap_or(60).min(7200)])?;
         // The response below shows the samples, so later diagnostics on this task are no longer blind.
-        tx.execute(
+        tx.execute_cached(
             "INSERT OR IGNORE INTO model_views(user_id,task_id) VALUES(?1,?2)",
             params![u, task.id],
         )?;
@@ -714,7 +715,7 @@ pub fn update_diagnostic(c: &rusqlite::Connection, u: i64) -> Result<(), rusqlit
             "UPDATE exam_profiles SET diagnostic_done=(est_listening IS NOT NULL AND est_reading IS NOT NULL AND est_writing IS NOT NULL AND est_speaking IS NOT NULL) WHERE user_id=?1 AND exam=?2"
         }
     };
-    c.execute(sql, params![u, exam])?;
+    c.execute_cached(sql, params![u, exam])?;
     Ok(())
 }
 pub fn submission(s: &AppState, u: i64, id: i64) -> Result<Value, ApiError> {
@@ -732,7 +733,7 @@ pub fn submission(s: &AppState, u: i64, id: i64) -> Result<Value, ApiError> {
         bool,
     );
     // `running`: the answer belongs to a mock still being sat, so its samples stay hidden.
-    let record:Option<SubmissionRecord>=c.query_row("SELECT task_id,text,metrics_json,heuristic_json,ai_json,parent_id,created_at,exam,attempt_id,COALESCE((SELECT a.score_json IS NULL FROM attempts a WHERE a.id=submissions.attempt_id AND a.user_id=?2),0) FROM submissions WHERE id=?1 AND user_id=?2",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?,r.get(8)?,r.get(9)?))).optional()?;
+    let record:Option<SubmissionRecord>=c.query_row_cached("SELECT task_id,text,metrics_json,heuristic_json,ai_json,parent_id,created_at,exam,attempt_id,COALESCE((SELECT a.score_json IS NULL FROM attempts a WHERE a.id=submissions.attempt_id AND a.user_id=?2),0) FROM submissions WHERE id=?1 AND user_id=?2",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?,r.get(8)?,r.get(9)?))).optional()?;
     let (t, text, metrics, heuristic, ai, parent, created, exam, attempt, running) =
         record.ok_or_else(ApiError::not_found)?;
     let task = s.library.task(&t).ok_or_else(ApiError::not_found)?;
@@ -763,7 +764,7 @@ async fn history(
     // Only the active language: English and Chinese submissions never share one list.
     let lang = crate::api::active_exam(&c, u)?.map_or("en", Exam::lang);
     let codes = serde_json::to_string(&Exam::codes_for_lang(lang))?;
-    let mut st=c.prepare("SELECT id,task_id,exam,skill,section,parent_id,created_at,metrics_json,heuristic_json FROM submissions WHERE user_id=?1 AND exam IN (SELECT value FROM json_each(?2)) ORDER BY id DESC LIMIT 100")?;
+    let mut st=c.prepare_cached("SELECT id,task_id,exam,skill,section,parent_id,created_at,metrics_json,heuristic_json FROM submissions WHERE user_id=?1 AND exam IN (SELECT value FROM json_each(?2)) ORDER BY id DESC LIMIT 100")?;
     let rows=st.query_map(params![u,codes],|r|Ok(json!({"id":r.get::<_,i64>(0)?,"task_id":r.get::<_,String>(1)?,"exam":r.get::<_,String>(2)?,"skill":r.get::<_,String>(3)?,"section":r.get::<_,String>(4)?,"parent_id":r.get::<_,Option<i64>>(5)?,"created_at":r.get::<_,String>(6)?,"metrics":serde_json::from_str::<Value>(&r.get::<_,String>(7)?).unwrap_or(Value::Null),"heuristic":serde_json::from_str::<Value>(&r.get::<_,String>(8)?).unwrap_or(Value::Null)})))?.collect::<Result<Vec<_>,_>>()?;
     Ok(Json(json!({"submissions":rows})))
 }
@@ -914,14 +915,14 @@ mod tests {
         let db = crate::db::Db::open_in_memory().unwrap();
         let c = db.conn();
         for name in ["a", "b"] {
-            c.execute(
+            c.execute_cached(
                 "INSERT INTO users(username,display_name,password_hash) VALUES(?1,?1,'x')",
                 [name],
             )
             .unwrap();
         }
         let add = |u: i64, cid: Option<&str>| {
-            c.execute("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,metrics_json,heuristic_json,client_id) VALUES(?1,'t','toeic','writing','w','x','{}','{}',?2)", params![u, cid])
+            c.execute_cached("INSERT INTO submissions(user_id,task_id,exam,skill,section,text,metrics_json,heuristic_json,client_id) VALUES(?1,'t','toeic','writing','w','x','{}','{}',?2)", params![u, cid])
         };
         add(1, Some("abcd-1234")).unwrap();
         assert!(add(1, Some("abcd-1234")).is_err());

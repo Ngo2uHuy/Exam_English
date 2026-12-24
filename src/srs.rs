@@ -18,6 +18,7 @@ use rusqlite::{Connection, OptionalExtension, params};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
+use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -273,7 +274,7 @@ pub fn train(items: Vec<FSRSItem>) -> Option<Vec<f32>> {
 }
 
 fn review_count(c: &Connection, u: i64, lang: &str) -> rusqlite::Result<i64> {
-    c.query_row(
+    c.query_row_cached(
         "SELECT COUNT(*) FROM course_reviews WHERE user_id=?1 AND lang=?2",
         params![u, lang],
         |r| r.get(0),
@@ -319,7 +320,7 @@ fn is_running(u: i64, lang: &str) -> bool {
 fn run_training(db: &Db, u: i64, lang: &str) -> rusqlite::Result<bool> {
     let (rows, count) = {
         let c = db.conn();
-        let mut st = c.prepare(
+        let mut st = c.prepare_cached(
             "SELECT word_id,rating,reviewed_at FROM course_reviews WHERE user_id=?1 AND lang=?2 ORDER BY word_id,reviewed_at,id",
         )?;
         let rows: Vec<(String, u32, i64)> = st
@@ -332,7 +333,7 @@ fn run_training(db: &Db, u: i64, lang: &str) -> rusqlite::Result<bool> {
     let json = trained
         .as_ref()
         .map(|p| serde_json::to_string(p).unwrap_or_default());
-    db.conn().execute(
+    db.conn().execute_cached(
         "INSERT INTO srs_params(user_id,lang,params_json,review_count,trained_at) VALUES(?1,?2,?3,?4,?5)
          ON CONFLICT(user_id,lang) DO UPDATE SET params_json=excluded.params_json,review_count=excluded.review_count,trained_at=excluded.trained_at",
         params![u, lang, json, count, Utc::now().timestamp()],
@@ -480,7 +481,7 @@ async fn reset_leech(
     Path(card): Path<String>,
 ) -> Result<Json<Value>, ApiError> {
     // Back into review right away; the lapse counter is kept for reports.
-    let changed = s.db.conn().execute(
+    let changed = s.db.conn().execute_cached(
         "UPDATE course_cards SET leech_base=lapses,due_at=MIN(due_at,?3) WHERE user_id=?1 AND word_id=?2 AND lapses-leech_base>=?4",
         params![u, card, Utc::now().timestamp(), method::LEECH_LAPSES],
     )?;
@@ -594,7 +595,7 @@ mod tests {
         )
         .unwrap();
         crate::db::set_profile(&c, 1, "hsk", 3.0, 30);
-        c.execute(
+        c.execute_cached(
             "UPDATE exam_profiles SET exam_date=?1 WHERE user_id=1",
             [crate::db::after_days(7)],
         )
@@ -605,14 +606,14 @@ mod tests {
         // Another language and another user keep the base retention.
         assert_eq!(scheduling(&c, 1, "en").unwrap().retention, 0.90);
         assert_eq!(scheduling(&c, 2, "zh").unwrap().retention, 0.90);
-        c.execute(
+        c.execute_cached(
             "INSERT INTO srs_params(user_id,lang,params_json,review_count,trained_at) VALUES(1,'zh','[1,2,3]',500,0)",
             [],
         )
         .unwrap();
         assert!(scheduling(&c, 1, "zh").unwrap().params.is_none());
         let good = serde_json::to_string(&FSRS6_DEFAULT_PARAMETERS.to_vec()).unwrap();
-        c.execute(
+        c.execute_cached(
             "UPDATE srs_params SET params_json=?1 WHERE user_id=1",
             [&good],
         )

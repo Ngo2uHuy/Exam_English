@@ -12,6 +12,7 @@ use super::{
     kana::{self, BASIC, DAKUTEN, YOON},
     reading::{NearKind, ReadingGrade, grade_reading},
 };
+use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -125,7 +126,7 @@ fn last_answers(
     user: i64,
     n: u32,
 ) -> rusqlite::Result<Vec<(String, bool)>> {
-    c.prepare("SELECT item,correct FROM ja_drill_log WHERE user_id=?1 AND kind='kana' ORDER BY id DESC LIMIT ?2")?
+    c.prepare_cached("SELECT item,correct FROM ja_drill_log WHERE user_id=?1 AND kind='kana' ORDER BY id DESC LIMIT ?2")?
         .query_map(params![user, n], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect()
 }
@@ -180,12 +181,12 @@ fn item_weight(
 }
 
 fn stats(c: &rusqlite::Connection, user: i64) -> Result<Value, ApiError> {
-    let (total, correct): (i64, i64) = c.query_row(
+    let (total, correct): (i64, i64) = c.query_row_cached(
         "SELECT COUNT(*),COALESCE(SUM(correct),0) FROM ja_drill_log WHERE user_id=?1 AND kind='kana'",
         params![user],
         |r| Ok((r.get(0)?, r.get(1)?)),
     )?;
-    let mut st = c.prepare("SELECT item,answered,COUNT(*) FROM ja_drill_log WHERE user_id=?1 AND kind='kana' AND correct=0 GROUP BY item,answered ORDER BY COUNT(*) DESC,item,answered LIMIT 10")?;
+    let mut st = c.prepare_cached("SELECT item,answered,COUNT(*) FROM ja_drill_log WHERE user_id=?1 AND kind='kana' AND correct=0 GROUP BY item,answered ORDER BY COUNT(*) DESC,item,answered LIMIT 10")?;
     let confusions = st
         .query_map(params![user], |r| {
             Ok(json!({"item":r.get::<_,String>(0)?,"answered":r.get::<_,String>(1)?,"count":r.get::<_,i64>(2)?}))
@@ -195,7 +196,7 @@ fn stats(c: &rusqlite::Connection, user: i64) -> Result<Value, ApiError> {
     for f in ["basic", "dakuten", "yoon", "sokuon", "choon"] {
         by_type.insert(f.into(), json!({"total":0,"correct":0}));
     }
-    let mut st = c.prepare("SELECT item,COUNT(*),COALESCE(SUM(correct),0) FROM ja_drill_log WHERE user_id=?1 AND kind='kana' GROUP BY item")?;
+    let mut st = c.prepare_cached("SELECT item,COUNT(*),COALESCE(SUM(correct),0) FROM ja_drill_log WHERE user_id=?1 AND kind='kana' GROUP BY item")?;
     for r in st.query_map(params![user], |r| {
         Ok((
             r.get::<_, String>(0)?,
@@ -357,7 +358,7 @@ pub async fn answer(
     };
     let correct = g.is_correct();
     let c = s.db.conn();
-    c.execute(
+    c.execute_cached(
         "INSERT INTO ja_drill_log(user_id,kind,item,mode,expected,answered,correct) VALUES(?1,'kana',?2,?3,?4,?5,?6)",
         params![u, item, input.mode, item, given, correct],
     )?;

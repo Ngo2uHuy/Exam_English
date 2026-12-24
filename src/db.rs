@@ -23,6 +23,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/017_srs_params.sql"),
     include_str!("../migrations/018_perf_indexes.sql"),
     include_str!("../migrations/019_ko_drill.sql"),
+    include_str!("../migrations/020_read_paths.sql"),
 ];
 
 /// One SQLite connection behind a mutex: the workload is small per request and SQLite serialises writes anyway.
@@ -42,7 +43,12 @@ impl Db {
 
     fn init(conn: Connection) -> anyhow::Result<Db> {
         conn.execute_batch(
-            "PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;",
+            // synchronous=NORMAL: WAL stays consistent on any crash and only a power loss can drop
+            // the last commits, while each commit no longer waits for an fsync (~1 ms on Windows).
+            // The one connection gets a 64 MB page cache, memory-mapped reads and in-memory sort trees.
+            "PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;
+             PRAGMA synchronous = NORMAL; PRAGMA cache_size = -65536; PRAGMA mmap_size = 268435456;
+             PRAGMA temp_store = MEMORY;",
         )?;
         let version: i64 = conn.query_row("PRAGMA user_version", [], |r| r.get(0))?;
         anyhow::ensure!(
@@ -61,6 +67,8 @@ impl Db {
             "UPDATE youtube_attempts SET ai_pending=0 WHERE ai_pending=1",
             [],
         )?;
+        // Every hot statement is prepared once; the default 16 slots would evict them per request.
+        conn.set_prepared_statement_cache_capacity(512);
         Ok(Db(Arc::new(Mutex::new(conn))))
     }
 
@@ -85,6 +93,29 @@ pub fn set_profile(c: &Connection, user: i64, exam: &str, target: f64, daily_min
         rusqlite::params![user, exam],
     )
     .unwrap();
+}
+
+/// `execute`/`query_row` through the statement cache: rusqlite's plain versions parse the SQL
+/// again on every call, which costs more than the query itself on the hot paths.
+pub trait CachedExt {
+    fn execute_cached<P: rusqlite::Params>(&self, sql: &str, p: P) -> rusqlite::Result<usize>;
+    fn query_row_cached<T, P, F>(&self, sql: &str, p: P, f: F) -> rusqlite::Result<T>
+    where
+        P: rusqlite::Params,
+        F: FnOnce(&rusqlite::Row<'_>) -> rusqlite::Result<T>;
+}
+
+impl CachedExt for Connection {
+    fn execute_cached<P: rusqlite::Params>(&self, sql: &str, p: P) -> rusqlite::Result<usize> {
+        self.prepare_cached(sql)?.execute(p)
+    }
+    fn query_row_cached<T, P, F>(&self, sql: &str, p: P, f: F) -> rusqlite::Result<T>
+    where
+        P: rusqlite::Params,
+        F: FnOnce(&rusqlite::Row<'_>) -> rusqlite::Result<T>,
+    {
+        self.prepare_cached(sql)?.query_row(p, f)
+    }
 }
 
 pub fn today() -> String {
@@ -425,7 +456,7 @@ mod tests {
         let version: i64 = c
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(version, 19);
+        assert_eq!(version, MIGRATIONS.len() as i64);
         let kept: i64 = c
             .query_row(
                 "SELECT (SELECT COUNT(*) FROM exam_profiles) + (SELECT COUNT(*) FROM ja_drill_log)",
@@ -453,6 +484,111 @@ mod tests {
             .collect::<Result<_, _>>()
             .unwrap();
         assert_eq!(left, [1]);
+    }
+
+    /// The aggregate tables must always equal a fresh aggregation of their source rows.
+    fn assert_aggregates_exact(c: &Connection) {
+        let rows = |sql: &str| -> Vec<String> {
+            c.prepare(sql)
+                .unwrap()
+                .query_map([], |r| {
+                    Ok((0..r.as_ref().column_count())
+                        .map(|i| format!("{:?}", r.get_ref(i).unwrap()))
+                        .collect::<Vec<_>>()
+                        .join("|"))
+                })
+                .unwrap()
+                .collect::<Result<_, _>>()
+                .unwrap()
+        };
+        assert_eq!(
+            rows("SELECT * FROM answer_groups ORDER BY 1,2,3,4,5,6,7"),
+            rows(
+                "SELECT user_id,created_at,exam,attempt_id,item_id,section,skill_tag,COUNT(*),SUM(correct) FROM answers GROUP BY 1,2,3,4,5,6,7 ORDER BY 1,2,3,4,5,6,7"
+            )
+        );
+        assert_eq!(
+            rows("SELECT * FROM dictation_categories ORDER BY 1,2,3"),
+            rows(
+                "SELECT d.user_id,d.lang,json_extract(j.value,'$.category'),COUNT(*) FROM dictation_logs d,json_each(d.result_json,'$.diff') j WHERE json_extract(j.value,'$.category') NOT IN ('correct','ok') GROUP BY 1,2,3 ORDER BY 1,2,3"
+            )
+        );
+    }
+
+    #[test]
+    fn upgrade_from_19_builds_report_aggregates_and_keeps_them_exact_on_every_write() {
+        let conn = Connection::open_in_memory().unwrap();
+        for sql in &MIGRATIONS[..19] {
+            conn.execute_batch(sql).unwrap();
+        }
+        conn.execute_batch(
+            r#"PRAGMA user_version=19;
+             INSERT INTO users(id,username,display_name,password_hash) VALUES(1,'a','A','x'),(2,'b','B','x');
+             INSERT INTO attempts(id,user_id,kind,exam,skill) VALUES(1,1,'practice','toeic','reading'),(2,1,'mock_mini','toeic','general'),(3,2,'practice','hsk','reading');
+             INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct,created_at) VALUES
+               (1,1,'i1','q1','toeic','part5','grammar',1,'A',1,'2026-12-01 10:00:00'),
+               (1,1,'i1','q2','toeic','part5','grammar',1,'B',0,'2026-12-01 10:00:00'),
+               (1,1,'i1','q3','toeic','part5','vocab',1,'C',1,'2026-12-01 10:00:00'),
+               (2,1,'i2','q1','toeic','part1','photo',1,'A',1,'2026-12-02 09:00:00'),
+               (3,2,'z1','q1','hsk','r1','word',1,'A',0,'2026-12-03 08:00:00');
+             INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json,lang) VALUES
+               (1,'i1',0,'x','{"diff":[{"category":"spelling"},{"category":"ok"},{"category":"spelling"},{"category":"missing"}]}','en'),
+               (2,'z1',0,'x','{"diff":[{"category":"tone"}]}','zh'),
+               (1,'i1',1,'x','{}','en');"#,
+        )
+        .unwrap();
+        let db = Db::init(conn).unwrap();
+        let c = db.conn();
+        let version: i64 = c
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(version, MIGRATIONS.len() as i64);
+        let groups: i64 = c
+            .query_row("SELECT COUNT(*) FROM answer_groups", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(groups, 4);
+        assert_aggregates_exact(&c);
+        // Insert into an existing group and a new one, change and delete answers, cascade from an
+        // attempt and from a user: the aggregates follow every write.
+        c.execute_batch(
+            r#"INSERT INTO answers(attempt_id,user_id,item_id,question_id,exam,section,skill_tag,level,response,correct,created_at) VALUES
+               (1,1,'i1','q4','toeic','part5','grammar',1,'A',1,'2026-12-01 10:00:00'),
+               (1,1,'i3','q1','toeic','part6','grammar',1,'A',0,'2026-12-04 10:00:00');
+             UPDATE answers SET correct=1 WHERE question_id='q2' AND item_id='i1';
+             UPDATE answers SET skill_tag='vocab' WHERE question_id='q1' AND item_id='i1';
+             DELETE FROM answers WHERE question_id='q3' AND item_id='i1';
+             DELETE FROM attempts WHERE id=2;
+             INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json,lang) VALUES
+               (1,'i2',0,'x','{"diff":[{"category":"missing"},{"category":"correct"}]}','en');
+             UPDATE dictation_logs SET result_json='{"diff":[{"category":"extra"}]}' WHERE item_id='i1' AND line_index=0;"#,
+        )
+        .unwrap();
+        assert_aggregates_exact(&c);
+        c.execute("DELETE FROM users WHERE id=2", []).unwrap();
+        c.execute("DELETE FROM dictation_logs WHERE item_id='i2'", [])
+            .unwrap();
+        assert_aggregates_exact(&c);
+        let left: i64 = c
+            .query_row(
+                "SELECT (SELECT COUNT(*) FROM answer_groups WHERE user_id=2)+(SELECT COUNT(*) FROM dictation_categories WHERE user_id=2)",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(left, 0);
+        let plan = |sql: &str| -> String {
+            c.prepare(&format!("EXPLAIN QUERY PLAN {sql}"))
+                .unwrap()
+                .query_map([], |r| r.get::<_, String>(3))
+                .unwrap()
+                .collect::<Result<Vec<_>, _>>()
+                .unwrap()
+                .join(" | ")
+        };
+        // Open-mock checks keep their partial index next to the new covering one.
+        assert!(plan("SELECT items_json,tasks_json FROM attempts WHERE user_id=1 AND kind IN ('mock_mini','mock_full','diagnostic') AND score_json IS NULL AND deadline>unixepoch('now')").contains("idx_attempts_open_mock"));
+        assert!(plan("SELECT id FROM attempts WHERE user_id=1 AND exam='toeic' AND kind IN ('diagnostic','mock_mini','mock_full') AND finished_at IS NOT NULL ORDER BY finished_at DESC,id DESC LIMIT 30").contains("idx_attempts_mock_done"));
+        assert!(plan(&format!("SELECT skill,created_at,COUNT(*),TOTAL({0}),COUNT({0}) FROM submissions WHERE user_id=1 AND exam='toeic' AND skill IN ('writing','speaking') AND created_at>='a' AND created_at<'b' GROUP BY skill,created_at", crate::reports::BAND_SQL)).contains("COVERING INDEX idx_submissions_exam_skill"));
     }
 
     #[test]

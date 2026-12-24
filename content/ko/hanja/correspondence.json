@@ -1,0 +1,21 @@
+{
+  "source": "Chữ Hán của từ: 한국어기초사전 (krdict), 국립국어원, CC BY-SA 2.0 KR; file phái sinh, giữ CC BY-SA 2.0 KR. Âm Hàn và 훈: libhangul hanja.txt, Copyright (c) 2005,2006 Choe Hwanjin, BSD-3-Clause; Unihan (c) 1991-2026 Unicode, Inc., Unicode License v3. Hán Việt: bảng của dự án, Unihan và Wiktionary tiếng Việt qua kaikki.org (CC BY-SA 4.0 / GFDL).",
+  "ko_correspondence": [
+    {"ko_final":"","vi_final":"","n":272,"examples":["下","世","主","九","乳"]},
+    {"ko_final":"","vi_final":"c","n":1,"examples":["六"]},
+    {"ko_final":"","vi_final":"ch","n":1,"examples":["只"]},
+    {"ko_final":"","vi_final":"p","n":1,"examples":["十"]},
+    {"ko_final":"","vi_final":"t","n":1,"examples":["不"]},
+    {"ko_final":"ㄱ","vi_final":"c","n":56,"examples":["亦","作","億","六","刻"]},
+    {"ko_final":"ㄱ","vi_final":"ch","n":20,"examples":["冊","劃","劇","夕","宅"]},
+    {"ko_final":"ㄴ","vi_final":"n","n":111,"examples":["人","件","便","信","健"]},
+    {"ko_final":"ㄴ","vi_final":"m","n":1,"examples":["丹"]},
+    {"ko_final":"ㄹ","vi_final":"t","n":40,"examples":["一","七","不","八","出"]},
+    {"ko_final":"ㄹ","vi_final":"c","n":1,"examples":["實"]},
+    {"ko_final":"ㅁ","vi_final":"m","n":23,"examples":["三","今","南","品","寢"]},
+    {"ko_final":"ㅂ","vi_final":"p","n":13,"examples":["入","匣","十","帖","急"]},
+    {"ko_final":"ㅅ","vi_final":"","n":5,"examples":["徙","手","拜","數","齒"]},
+    {"ko_final":"ㅇ","vi_final":"ng","n":83,"examples":["上","中","傷","充","光"]},
+    {"ko_final":"ㅇ","vi_final":"nh","n":37,"examples":["停","兄","冷","名","命"]}
+  ]
+}

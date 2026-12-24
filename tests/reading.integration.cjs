@@ -37,8 +37,10 @@ test('a news article is fetched once, shared by users, and stripped to body text
   assert.match(doc.source_note,/VOA Learning English \(phạm vi công cộng\)/);assert.match(doc.url,/learningenglish\.voanews\.com\/a\/1001\.html/);
   assert.equal(doc.chapters.length,1);assert.equal(doc.level_estimated,true);assert.ok(doc.estimate.avg_sentence>0);
   const ch=await b.request(`/reading/docs/${first.id}/chapters/0`);
-  assert.equal(ch.paragraphs.length,8);assert.equal(ch.has_next,false);assert.equal(ch.has_prev,false);
-  const text=JSON.stringify(ch);for(const bad of ['script text','caption','glossary','footer','No media'])assert.equal(text.includes(bad),false,bad);
+  assert.equal(ch.paragraphs.length,9);assert.equal(ch.has_next,false);assert.equal(ch.has_prev,false);
+  assert.deepEqual(ch.paragraphs[8],{type:'image',url:stub.base+'/img/fig.png',alt:'Glider',caption:'The first glider'});
+  assert.equal(ch.image.url,stub.base+'/img/lead.png');assert.equal(doc.image.url,ch.image.url);
+  const text=JSON.stringify(ch.paragraphs.slice(0,8));for(const bad of ['script text','caption','glossary','footer','No media'])assert.equal(text.includes(bad),false,bad);
   await b.request(`/reading/docs/${first.id}/chapters/1`,'GET',undefined,404);
   await b.request('/reading/docs/99999','GET',undefined,404);
   const news=await a.request('/reading/news');assert.equal(news.items[0].saved,true);assert.equal(news.items[0].doc_id,first.id);
@@ -193,4 +195,24 @@ test('source outages return 502 while saved documents stay readable',async()=>{
     const doc=await a.request('/reading/docs/'+shelfDoc);assert.equal(doc.chapters.length,3);
     assert.ok((await a.request(`/reading/docs/${shelfDoc}/chapters/0`)).paragraphs.length>0);
   }finally{stub.state.fail=false;}
+});
+test('image proxy serves and caches allowed images and refuses everything else',async()=>{
+  const get=(url,cookie=a.cookie)=>fetch(server.base+'/api/reading/image?u='+encodeURIComponent(url),{headers:{Cookie:cookie}});
+  assert.equal((await get(stub.base+'/img/lead.png','')).status,401);
+  const news=await a.request('/reading/news');
+  assert.equal(news.items[0].image.url,stub.base+'/img/lead.png');assert.equal(news.items[1].image,null);
+  const before=stub.hits.image;
+  for(let i=0;i<2;i++){
+    const res=await get(news.items[0].image.url);
+    assert.equal(res.status,200);assert.equal(res.headers.get('content-type'),'image/png');
+    assert.equal(res.headers.get('cache-control'),'private, max-age=604800');assert.equal(res.headers.get('x-content-type-options'),'nosniff');
+    assert.ok((await res.arrayBuffer()).byteLength>0);
+  }
+  assert.equal(stub.hits.image,before+1);
+  const cover=(await a.request('/reading/books/shelf')).books[0].image.url;
+  assert.equal((await get(cover)).status,200);
+  const evil=stub.hits.evil;
+  for(const bad of ['https://evil.example/a.png','http://127.0.0.1:1/a.png','file:///etc/passwd'])assert.equal((await get(bad)).status,400,bad);
+  for(const bad of ['away','fake','huge'])assert.equal((await get(stub.base+'/img/'+bad+'.png')).status,502,bad);
+  assert.equal(stub.hits.evil,evil);
 });

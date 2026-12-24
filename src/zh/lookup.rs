@@ -28,44 +28,65 @@ pub struct LookupQuery {
     at: Option<usize>,
 }
 
-struct Dict<'a> {
-    by_text: HashMap<&'a str, Vec<&'a CourseWord>>,
+/// Built once per library (`Library::zh_dict`); word lists hold indexes into `course_words`.
+pub(crate) struct DictIndex {
+    by_text: HashMap<String, Vec<usize>>,
     max_len: usize,
     seg: Lexicon,
 }
 
-fn lexicon(lib: &crate::content::Library) -> Dict<'_> {
-    let mut by_text: HashMap<&str, Vec<&CourseWord>> = HashMap::new();
-    for w in lib
-        .course_words
-        .iter()
-        .filter(|w| w.zh.is_some() && !w.is_handwriting())
-    {
-        by_text.entry(w.term.as_str()).or_default().push(w);
-        if let Some(t) = w.zh.as_ref().and_then(|z| z.trad.as_deref()) {
-            by_text.entry(t).or_default().push(w);
-        }
+struct Dict<'a> {
+    words: &'a [CourseWord],
+    idx: &'a DictIndex,
+}
+
+impl<'a> Dict<'a> {
+    fn get(&self, text: &str) -> Option<Vec<&'a CourseWord>> {
+        let words = self.words;
+        self.idx
+            .by_text
+            .get(text)
+            .map(|e| e.iter().map(|&i| &words[i]).collect())
     }
-    let max_len = by_text.keys().map(|k| k.chars().count()).max().unwrap_or(1);
-    let seg = Lexicon::new(by_text.keys());
+}
+
+fn lexicon(lib: &crate::content::Library) -> Dict<'_> {
+    let idx = lib.zh_dict.get_or_init(|| {
+        let mut by_text: HashMap<String, Vec<usize>> = HashMap::new();
+        for (i, w) in lib.course_words.iter().enumerate() {
+            if w.zh.is_none() || w.is_handwriting() {
+                continue;
+            }
+            by_text.entry(w.term.clone()).or_default().push(i);
+            if let Some(t) = w.zh.as_ref().and_then(|z| z.trad.as_deref()) {
+                by_text.entry(t.to_owned()).or_default().push(i);
+            }
+        }
+        let max_len = by_text.keys().map(|k| k.chars().count()).max().unwrap_or(1);
+        let seg = Lexicon::new(by_text.keys());
+        DictIndex {
+            by_text,
+            max_len,
+            seg,
+        }
+    });
     Dict {
-        by_text,
-        max_len,
-        seg,
+        words: &lib.course_words,
+        idx,
     }
 }
 
 /// Matches starting at `from`, longest first.
-fn matches_at<'b, 'a>(
-    lex: &'b Dict<'a>,
+fn matches_at<'a>(
+    lex: &Dict<'a>,
     chars: &[char],
     from: usize,
-) -> Vec<(String, &'b Vec<&'a CourseWord>)> {
-    (1..=lex.max_len.min(chars.len() - from))
+) -> Vec<(String, Vec<&'a CourseWord>)> {
+    (1..=lex.idx.max_len.min(chars.len() - from))
         .rev()
         .filter_map(|n| {
             let key: String = chars[from..from + n].iter().collect();
-            lex.by_text.get(key.as_str()).map(|e| (key, e))
+            lex.get(&key).map(|e| (key, e))
         })
         .collect()
 }
@@ -91,21 +112,18 @@ pub async fn lookup(
         }
         let found: Vec<_> = matches_at(&lex, &chars, at)
             .into_iter()
-            .map(|(text, e)| json!({"text":text,"entries":entries(e)}))
+            .map(|(text, e)| json!({"text":text,"entries":entries(&e)}))
             .collect();
         return Ok(Json(json!({"at":at,"matches":found})));
     }
     // Lexicon::segment drops whitespace; re-insert it so the segments always join back to `q`.
     let (mut segments, mut i) = (Vec::new(), 0);
-    for tok in lex.seg.segment(&q.q) {
+    for tok in lex.idx.seg.segment(&q.q) {
         while chars[i].is_whitespace() {
             segments.push(json!({"text":chars[i].to_string(),"start":i,"entries":[]}));
             i += 1;
         }
-        let found = lex
-            .by_text
-            .get(tok.as_str())
-            .map_or_else(Vec::new, |e| entries(e));
+        let found = lex.get(&tok).map_or_else(Vec::new, |e| entries(&e));
         segments.push(json!({"text":tok,"start":i,"entries":found}));
         i += tok.chars().count();
     }

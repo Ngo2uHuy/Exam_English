@@ -1,0 +1,10 @@
+{
+  "ko_attribution": [
+    {"id":"kaikki-viwiktionary","title":"Wiktionary tiếng Việt trích bởi wiktextract (kaikki.org): nghĩa Việt cho từ Trung/Nhật/Hàn/Anh","licence":"CC-BY-SA-4.0 AND GFDL-1.3-or-later","licence_url":"https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use","attribution":"Wiktionary tiếng Việt (https://vi.wiktionary.org), CC BY-SA 4.0 / GFDL; trích xuất: Tatu Ylonen, Wiktextract (LREC 2022), kaikki.org","entries":6},
+    {"id":"krdict","title":"한국어기초사전 (Basic Korean Dictionary, NIKL): nghĩa Việt + 10 ngôn ngữ, cấp 초급/중급/고급","licence":"CC-BY-SA-2.0-KR","licence_url":"https://krdict.korean.go.kr/kor/kboardPolicy/copyRightTermsInfo","attribution":"한국어기초사전, 국립국어원 (National Institute of Korean Language), CC BY-SA 2.0 KR; bản XML đầy đủ chép lại bởi spellcheck-ko/korean-dict-nikl commit 42c0d01","entries":3162},
+    {"id":"libhangul-hanja","title":"Bảng Hangul-Hanja của libhangul (âm Hàn của chữ Hán + từ Hán-Hàn)","licence":"BSD-3-Clause","licence_url":"https://github.com/libhangul/libhangul/blob/main/data/hanja/hanja.txt","attribution":"libhangul hanja.txt, Copyright (c) 2005,2006 Choe Hwanjin, BSD-3-Clause","entries":661},
+    {"id":"tatoeba-kor","title":"Tatoeba: câu tiếng Hàn, liên kết sang Việt/Anh","licence":"CC-BY-2.0-FR","licence_url":"https://tatoeba.org/en/terms_of_use","attribution":"Tatoeba (https://tatoeba.org), CC BY 2.0 FR","entries":67},
+    {"id":"tatoeba-vie","title":"Tatoeba: câu tiếng Việt (đích của mọi liên kết *-vie)","licence":"CC-BY-2.0-FR","licence_url":"https://tatoeba.org/en/terms_of_use","attribution":"Tatoeba (https://tatoeba.org), CC BY 2.0 FR","entries":67},
+    {"id":"unihan","title":"Unihan (kVietnamese, kHanyuPinyin, kMandarin, kHangul, kJapaneseOn/Kun, số nét, bộ thủ)","licence":"Unicode-3.0","licence_url":"https://www.unicode.org/license.txt","attribution":"Unihan Database, (c) 1991-2026 Unicode, Inc., Unicode License v3","entries":323}
+  ]
+}

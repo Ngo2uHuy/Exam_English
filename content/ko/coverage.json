@@ -1,0 +1,11 @@
+{
+  "unit": "% số mục áp dụng; source gồm id catalog và self",
+  "ko_coverage": [
+    {"level":1,"n":735,"reviewed":0,"fields":{"term":{"n":735,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"topik":{"n":735,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"pos":{"n":735,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"meaning_vi":{"n":735,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"pron":{"n":735,"source":98,"rule":2,"template":0,"ai_norm":0,"ai":0,"missing":0},"examples.ko":{"n":735,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"examples.vi":{"n":735,"source":6.5,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":93.5},"hanja":{"n":293,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"hanviet":{"n":293,"source":89.1,"rule":0,"template":0,"ai_norm":0,"ai":10.9,"missing":0}}},
+    {"level":2,"n":1766,"reviewed":0,"fields":{"term":{"n":1766,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"topik":{"n":1766,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"pos":{"n":1766,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"meaning_vi":{"n":1766,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"pron":{"n":1766,"source":89.1,"rule":10.9,"template":0,"ai_norm":0,"ai":0,"missing":0},"examples.ko":{"n":1766,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"examples.vi":{"n":1766,"source":1.1,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":98.9},"hanja":{"n":855,"source":100,"rule":0,"template":0,"ai_norm":0,"ai":0,"missing":0},"hanviet":{"n":855,"source":86.2,"rule":0,"template":0,"ai_norm":0,"ai":13.1,"missing":0.7}}},
+    {"level":3,"n":0,"reviewed":0,"fields":{}},
+    {"level":4,"n":0,"reviewed":0,"fields":{}},
+    {"level":5,"n":0,"reviewed":0,"fields":{}},
+    {"level":6,"n":0,"reviewed":0,"fields":{}}
+  ]
+}

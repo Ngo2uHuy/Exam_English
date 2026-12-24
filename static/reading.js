@@ -17,6 +17,27 @@ const rdWords = text => (text.match(/\S+/g) || []).length;
 function rdSafeUrl(url, hosts) { try { const u = new URL(url); return u.protocol === 'https:' && hosts.includes(u.hostname) ? u.href : null; } catch { return null; } }
 function rdNote(text, kind = 'warn') { const node = el('p',text,`banner ${kind}`); node.setAttribute('role','status'); return node; }
 
+// Images are only ever loaded through our own proxy (CSP img-src 'self').
+function rdImage(image, width, height, onFail) {
+  const img = el('img');
+  img.loading = 'lazy'; img.decoding = 'async'; img.width = width; img.height = height; img.alt = image.alt || '';
+  img.addEventListener('error',() => { img.remove(); onFail?.(); });
+  img.src = `/api/reading/image?u=${encodeURIComponent(image.url)}`;
+  return img;
+}
+function rdFigure(image, className) {
+  const figure = el('figure',undefined,className);
+  figure.append(rdImage(image,650,366,() => figure.remove()));
+  if (image.caption) figure.append(el('figcaption',image.caption));
+  return figure;
+}
+function rdCover(node, image) {
+  if (!image) return;
+  node.classList.add('has-img');
+  // The CSS tile underneath already names the book, so the cover itself is decorative here.
+  node.append(rdImage({url:image.url},200,300,() => node.classList.remove('has-img')));
+}
+
 function rdImportMessage(error) {
   const text = error.message || '';
   if (error.status === 422) {
@@ -81,6 +102,7 @@ async function rdNews(body, refresh = false) {
   const list = el('div',undefined,'news-list');
   for (const item of data.items) {
     const card = el('article',undefined,'card news-card'), head = el('div',undefined,'news-head');
+    if (item.image) { const thumb = rdImage(item.image,400,225,() => thumb.remove()); thumb.className = 'news-thumb'; card.append(thumb); }
     head.append(el('h3',item.title));
     if (item.saved) head.append(el('span','Đã lưu','badge'));
     const read = el('button',item.saved ? 'Mở bài đã lưu' : 'Đọc bài','btn secondary'); read.type = 'button';
@@ -132,7 +154,8 @@ async function rdBooks(body) {
         if (book.saved) info.append(el('span','Đã lưu','badge'));
         const open = el('button',book.saved ? 'Mở sách' : 'Đọc sách','btn secondary'); open.type = 'button'; open.setAttribute('aria-label',`${book.saved ? 'Mở sách' : 'Đọc sách'}: ${book.title}`);
         open.addEventListener('click',() => { void rdOpen('book',book,status,open,book.saved ? 'Mở sách' : 'Đọc sách'); });
-        actions.append(open); row.append(info,actions); return row;
+        const thumb = el('span',undefined,'rd-thumb'); rdCover(thumb,book.image);
+        actions.append(open); row.append(thumb,info,actions); return row;
       });
       results.replaceChildren(...rows);
     } catch (error) {
@@ -150,6 +173,7 @@ async function rdBooks(body) {
       cover.setAttribute('aria-label',`${book.title} — ${book.author}, cấp ${level}${book.saved ? ', đã lưu' : ''}`);
       cover.append(el('span',book.genre,'cover-genre'),el('span',book.title,'cover-title'),el('span',book.author,'cover-author'));
       if (book.saved) cover.append(el('span','✓ Đã lưu','cover-saved'));
+      rdCover(cover,book.image);
       cover.addEventListener('click',() => { void rdOpen('book',book,status,cover); });
       grid.append(cover);
     }
@@ -325,7 +349,7 @@ async function openReadingDoc(id, chapterParam, paragraphParam) {
   function stepWord(p, delta) {
     const count = wordsOf(p).length, at = s.browse?.p === p ? s.browse.i : (delta > 0 ? -1 : count);
     if (at + delta >= 0 && at + delta < count) return browseTo(p,at + delta);
-    const block = p.closest('.reader-block'), next = (delta > 0 ? block?.nextElementSibling : block?.previousElementSibling)?.querySelector('.reader-p');
+    const all = [...article.querySelectorAll('.reader-p')], next = all[all.indexOf(p) + delta];
     if (!next) return false;
     next.focus({preventScroll:true});
     return browseTo(next,delta > 0 ? 0 : wordsOf(next).length - 1);
@@ -412,6 +436,8 @@ async function openReadingDoc(id, chapterParam, paragraphParam) {
   // ---- marks
   const markLabel = {highlight:'Highlight',note:'Ghi chú',bookmark:'Đánh dấu'};
   function paragraphNode(text, index) {
+    // Figures keep their position in the list but carry no .reader-p, so they are never a reading position.
+    if (typeof text !== 'string') return rdFigure(text,'reader-figure');
     const wrap = el('div',undefined,'reader-block'), p = el('p',undefined,'reader-p'); p.dataset.p = String(index); p.tabIndex = index === s.para ? 0 : -1;
     const here = s.marks.filter(m => m.chapter === s.chapter && m.paragraph === index);
     if (here.some(m => m.kind === 'bookmark')) { p.classList.add('has-bookmark'); }
@@ -458,7 +484,8 @@ async function openReadingDoc(id, chapterParam, paragraphParam) {
   // ---- chapter rendering, progress and reading sessions
   function drawChapter() {
     const title = el('h2',s.data.title || `Chương ${s.chapter + 1}`,'reader-chapter'); title.tabIndex = -1;
-    article.replaceChildren(title,...s.data.paragraphs.map(paragraphNode));
+    const lead = s.chapter === 0 && doc.image ? [rdFigure(doc.image,doc.kind === 'book' ? 'reader-cover' : 'reader-figure')] : [];
+    article.replaceChildren(title,...lead,...s.data.paragraphs.map(paragraphNode));
     prevButton.disabled = !s.data.has_prev; nextButton.disabled = !s.data.has_next;
     for (const item of tocList.children) { if (Number(item.dataset.index) === s.chapter) item.setAttribute('aria-current','true'); else item.removeAttribute('aria-current'); }
     drawMeter(); observe();
@@ -501,7 +528,7 @@ async function openReadingDoc(id, chapterParam, paragraphParam) {
   async function finishSession(keepalive = false) {
     const session = s.session; s.session = null;
     if (!session || session.seconds < 5) return;
-    const words = Math.min(Math.round([...s.seen].reduce((sum,index) => sum + rdWords(s.data.paragraphs[index] || ''),0)),session.seconds * 20,doc.words);
+    const words = Math.min(Math.round([...s.seen].reduce((sum,index) => sum + rdWords(String(s.data.paragraphs[index] || '')),0)),session.seconds * 20,doc.words);
     const body = {seconds:session.seconds,words};
     try {
       if (keepalive) { await fetch(`/api/reading/sessions/${session.id}/finish`,{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json','X-Exam-Request':'1'},body:JSON.stringify(body)}); return; }

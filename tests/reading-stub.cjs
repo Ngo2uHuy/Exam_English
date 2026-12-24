@@ -4,6 +4,8 @@ const PARA=n=>`Paragraph ${n} explains how two brothers built a small flying mac
 const body=(n,extra='')=>Array.from({length:8},(_,i)=>`<p>${PARA(i+1)}</p>`).join('')+extra;
 const article=(title,extra='')=>`<html><head><title>${title} - VOA</title></head><body><h1 class="title pg-title">${title}</h1><div id="article-content"><div class="wsw"><div class="wsw__embed"><audio class="video-js"><source src="https://voa-audio.voanews.eu/vle/2025/a.mp3" type="audio/mp3" label="64 kbps" /></audio><p class="ta-c">No media source currently available</p></div><script>var x="<p>script text must not appear</p>";</script><figure><figcaption><p>Photo caption must not appear</p></figcaption></figure>${body(0,extra)}<p>______________________________</p><h2>Words in This Story</h2><p><strong>glider</strong> glossary entry must not appear</p></div><div class="footer-toolbar"><p>Share footer must not appear here</p></div></div></body></html>`;
 const item=(id,title)=>`<item><title>${title}</title><description>Summary of ${title}</description><link>https://learningenglish.voanews.com/a/${id}.html</link><guid>https://learningenglish.voanews.com/a/${id}.html</guid><pubDate>Mon, 17 Mar 2025 22:05:00 +0000</pubDate></item>`;
+// 1x1 PNG, enough for the proxy's magic-byte check and for the browser to decode.
+const PNG=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==','base64');
 const rss=items=>`<?xml version="1.0"?><rss version="2.0"><channel><title>Stub</title>${items.join('')}</channel></rss>`;
 const chapterText=(name,n)=>Array.from({length:n},(_,i)=>`${name} sentence ${i} is short. The old man had a good day and walked home.`).join(' ');
 const book=(title,chapters=3)=>`The Project Gutenberg eBook of ${title}\r\n\r\nThis eBook is for the use of anyone anywhere.\r\n\r\n*** START OF THE PROJECT GUTENBERG EBOOK ${title.toUpperCase()} ***\r\n\r\nProduced by Volunteers\r\n\r\nCONTENTS\r\n\r\nCHAPTER I. One\r\nCHAPTER II. Two\r\nCHAPTER III. Three\r\n\r\n`+Array.from({length:chapters},(_,i)=>`CHAPTER ${['I','II','III','IV'][i]}.\r\n\r\nTitle ${i+1}\r\n\r\n${chapterText('Alice',12)}\r\n\r\nSee the Project Gutenberg license online.\r\n\r\n${chapterText('Bob',12)}\r\n\r\n`).join('')+`*** END OF THE PROJECT GUTENBERG EBOOK ${title.toUpperCase()} ***\r\n\r\nSection 1. Project Gutenberg-tm electronic works\r\n`;
@@ -14,7 +16,7 @@ const opdsSearch=q=>'<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://w
   +(q==='nothing'?'':[[9101,'Stub OPDS 9101','Arthur Conan Doyle'],[9102,'Copyrighted Watson','Someone Modern'],[9103,'Le Watson (French)','Auteur'],[9101,'Stub OPDS 9101','Arthur Conan Doyle']].map(([id,t,a])=>'<entry><id>https://www.gutenberg.org/ebooks/'+id+'.opds</id><title>'+t+'</title><content type="text">'+a+'</content></entry>').join(''))+'</feed>';
 const opdsBook=id=>'<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Stub OPDS '+id+' by Arthur Conan Doyle</title><entry><title>Stub OPDS '+id+'</title><content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Author: Doyle, Arthur Conan, 1859-1930</p><p>EBook No.: '+id+'</p><p>Language: '+OPDS_BOOKS[id].lang+'</p><p>Category: Text</p><p>Rights: '+OPDS_BOOKS[id].rights+'</p></div></content><id>urn:gutenberg:'+id+':2</id></entry></feed>';
 async function startStub(){
-  const hits={rss:0,article:0,search:0,single:0,text:0,evil:0,opds:0,opdsBook:0},state={fail:false,gutendexDown:false};
+  const hits={image:0,rss:0,article:0,search:0,single:0,text:0,evil:0,opds:0,opdsBook:0},state={fail:false,gutendexDown:false};
   const evil=http.createServer((req,res)=>{hits.evil++;res.end('evil');});
   await new Promise(r=>evil.listen(0,'127.0.0.1',r));
   const server=http.createServer((req,res)=>{
@@ -22,12 +24,19 @@ async function startStub(){
     const send=(code,type,text)=>{res.statusCode=code;res.setHeader('content-type',type);res.end(text);};
     if(state.fail)return send(503,'text/plain','down');
     const p=url.pathname;
-    if(p==='/api/zmg_pl-vomx-tpeymtm'){hits.rss++;return send(200,'application/rss+xml',rss([item(1001,'Brothers &amp; Planes'),item(1002,'Wire story'),item(1005,'Redirected story'),item(1006,'Evil redirect')]));}
+    if(p.startsWith('/img/')||p.endsWith('.cover.medium.jpg')){
+      hits.image++;
+      if(p==='/img/away.png'){res.statusCode=302;res.setHeader('location','http://127.0.0.1:'+evil.address().port+'/a.png');return res.end();}
+      if(p==='/img/fake.png')return send(200,'image/png','<html>not an image</html>');
+      if(p==='/img/huge.png')return send(200,'image/png',Buffer.concat([PNG,Buffer.alloc(2*1024*1024)]));
+      return send(200,'image/png',PNG);
+    }
+    if(p==='/api/zmg_pl-vomx-tpeymtm'){hits.rss++;return send(200,'application/rss+xml',rss([item(1001,'Brothers &amp; Planes').replace('</item>','<enclosure url="'+host+'/img/lead.png" type="image/png"/></item>'),item(1002,'Wire story'),item(1005,'Redirected story'),item(1006,'Evil redirect')]));}
     if(p==='/api/zmmpql-vomx-tpey-_q'){hits.rss++;return send(200,'application/rss+xml','<rss><channel></channel></rss>');}
     var m=p.match(/^\/a\/(\d+)\.html$/);
     if(m){
       hits.article++;
-      if(m[1]==='1001')return send(200,'text/html',article('Brothers & Planes'));
+      if(m[1]==='1001')return send(200,'text/html',article('Brothers & Planes','<figure><img src="'+host+'/img/fig.png" alt="Glider"/><figcaption>The first glider</figcaption></figure>'));
       if(m[1]==='1002')return send(200,'text/html',article('Wire story','<p>WASHINGTON (AP) — Officials said the plan would go ahead on Monday.</p>'));
       if(m[1]==='1005'){res.statusCode=302;res.setHeader('location','/a/slug/1005.html');return res.end();}
       if(m[1]==='1006'){res.statusCode=302;res.setHeader('location','http://127.0.0.1:'+evil.address().port+'/a/1006.html');return res.end();}

@@ -15,6 +15,7 @@ use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
+use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -1113,7 +1114,10 @@ fn goal_progress(
         }
         "production" => count(
             c,
-            "SELECT COUNT(*) FROM submissions WHERE user_id=?1 AND exam=?2 AND skill=?3 AND created_at>=?4 AND created_at<?5 AND COALESCE(json_extract(heuristic_json,'$.point_estimate'),0)>=?6",
+            &format!(
+                "SELECT COUNT(*) FROM submissions WHERE user_id=?1 AND exam=?2 AND skill=?3 AND created_at>=?4 AND created_at<?5 AND COALESCE({},0)>=?6",
+                reports::BAND_SQL
+            ),
             params![
                 u,
                 e,
@@ -1368,7 +1372,7 @@ fn diagnostic_settled(c: &Connection, lib: &Library, u: i64, p: &Prof) -> rusqli
         Exam::Topik => true,
         Exam::Jlpt => {
             let level = p.target.round().clamp(1.0, 5.0) as u8;
-            let cards: i64 = c.query_row(
+            let cards: i64 = c.query_row_cached(
                 "SELECT COUNT(*) FROM course_cards WHERE user_id=?1 AND lang='ja'",
                 [u],
                 |r| r.get(0),
@@ -1377,7 +1381,7 @@ fn diagnostic_settled(c: &Connection, lib: &Library, u: i64, p: &Prof) -> rusqli
         }
         Exam::Hsk => {
             let level = hsk_level(p.target);
-            let cards: i64 = c.query_row(
+            let cards: i64 = c.query_row_cached(
                 "SELECT COUNT(*) FROM course_cards WHERE user_id=?1 AND lang='zh'",
                 [u],
                 |r| r.get(0),
@@ -1640,7 +1644,7 @@ fn refresh_goals(c: &Connection, plan: &Plan, rm_id: i64, from: NaiveDate) -> Re
             Phase::parse(&phase).unwrap_or(Phase::Skills),
             rows.iter().map(|(s, a, m)| (s.as_str(), a.as_str(), *m)),
         );
-        let new_words: i64 = c.query_row(
+        let new_words: i64 = c.query_row_cached(
             "SELECT COALESCE(SUM(json_extract(payload_json,'$.new_words')),0) FROM roadmap_sessions WHERE week_id=?1 AND status NOT IN ('missed','skipped')",
             [week],
             |r| r.get(0),
@@ -1650,7 +1654,7 @@ fn refresh_goals(c: &Connection, plan: &Plan, rm_id: i64, from: NaiveDate) -> Re
             goals.push(json!({"kind":"new_words","skill":"vocabulary","count":new_words,"id":"new_words::vocabulary",
                 "label_vi":format!("Học {new_words} từ mới{exam_vi}")}));
         }
-        let (kanji, chars): (i64, i64) = c.query_row(
+        let (kanji, chars): (i64, i64) = c.query_row_cached(
             "SELECT COALESCE(SUM(json_extract(payload_json,'$.new_kanji')),0),COALESCE(SUM(json_extract(payload_json,'$.new_chars')),0) FROM roadmap_sessions WHERE week_id=?1 AND status NOT IN ('missed','skipped')",
             [week],
             |r| Ok((r.get(0)?, r.get(1)?)),
@@ -1665,7 +1669,7 @@ fn refresh_goals(c: &Connection, plan: &Plan, rm_id: i64, from: NaiveDate) -> Re
                 "label_vi":format!("Viết tay {chars} chữ Hán mới")}),
             );
         }
-        c.execute(
+        c.execute_cached(
             "UPDATE roadmap_weeks SET goals_json=?1 WHERE id=?2",
             params![Value::from(goals).to_string(), week],
         )?;
@@ -1820,18 +1824,18 @@ pub(crate) fn create_roadmap(
             |r| r.get(0),
         )
         .optional()?;
-    c.execute(
+    c.execute_cached(
         "DELETE FROM roadmaps WHERE user_id=?1 AND exam=?2",
         params![u, p.exam.as_str()],
     )?;
-    c.execute("INSERT INTO roadmaps(user_id,exam,start_date,exam_date,target,availability_json,weights_json,version) VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
+    c.execute_cached("INSERT INTO roadmaps(user_id,exam,start_date,exam_date,target,availability_json,weights_json,version) VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
         params![u,p.exam.as_str(),today.to_string(),exam_date.to_string(),p.target,serde_json::to_string(&avail)?,serde_json::to_string(&weights)?,old.map_or(1,|v| v+1)])?;
     let id = c.last_insert_rowid();
     let phases = phase_plan(weeks as u32, diagnostic_settled(c, lib, u, p)?);
     for (w, phase) in phases.iter().enumerate() {
         let start = today + Duration::days(7 * w as i64);
         let end = (start + Duration::days(6)).min(exam_date - Duration::days(1));
-        c.execute("INSERT INTO roadmap_weeks(roadmap_id,user_id,week_index,start_date,end_date,phase,status) VALUES(?1,?2,?3,?4,?5,?6,?7)",
+        c.execute_cached("INSERT INTO roadmap_weeks(roadmap_id,user_id,week_index,start_date,end_date,phase,status) VALUES(?1,?2,?3,?4,?5,?6,?7)",
             params![id,u,w as i64,start.to_string(),end.to_string(),phase.key(),if w==0 {"active"} else {"upcoming"}])?;
     }
     let rm = load(c, u, p.exam)?.ok_or_else(|| ApiError::internal("roadmap vanished"))?;
@@ -2007,7 +2011,7 @@ fn auto_complete(
         };
         let available = evidence(c, u, rm.exam, day(&d)?, class, skill)? - already;
         for id in pending.into_iter().take(available.max(0) as usize) {
-            done += c.execute("UPDATE roadmap_sessions SET status='done',done_source='auto',done_at=datetime('now') WHERE id=?1 AND user_id=?2", params![id, u])?;
+            done += c.execute_cached("UPDATE roadmap_sessions SET status='done',done_source='auto',done_at=datetime('now') WHERE id=?1 AND user_id=?2", params![id, u])?;
         }
     }
     Ok(done)
@@ -2145,10 +2149,10 @@ fn move_missed(
         let week = weeks
             .get(&rm.week_of(*d))
             .ok_or_else(|| ApiError::internal("missing roadmap week"))?;
-        c.execute("UPDATE roadmap_sessions SET status='moved',original_day=COALESCE(original_day,day),day=?1,week_id=?2 WHERE id=?3 AND user_id=?4", params![d.to_string(), week, id, u])?;
+        c.execute_cached("UPDATE roadmap_sessions SET status='moved',original_day=COALESCE(original_day,day),day=?1,week_id=?2 WHERE id=?3 AND user_id=?4", params![d.to_string(), week, id, u])?;
     }
     for id in outcome.dropped.iter().chain(&outcome.bumped) {
-        c.execute(
+        c.execute_cached(
             "UPDATE roadmap_sessions SET status='missed' WHERE id=?1 AND user_id=?2",
             params![id, u],
         )?;
@@ -2180,7 +2184,7 @@ fn review_weeks(c: &Connection, u: i64, rm: &Roadmap, today: NaiveDate) -> Resul
             day(&start)?,
             day(&end)?,
         )?;
-        let (total, done, minutes): (i64, i64, i64) = c.query_row(
+        let (total, done, minutes): (i64, i64, i64) = c.query_row_cached(
             "SELECT COUNT(*),COALESCE(SUM(status='done'),0),COALESCE(SUM(CASE WHEN status='done' THEN minutes ELSE 0 END),0) FROM roadmap_sessions WHERE week_id=?1",
             [id],
             |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
@@ -2216,7 +2220,7 @@ fn review_weeks(c: &Connection, u: i64, rm: &Roadmap, today: NaiveDate) -> Resul
             "needs_more": behind,
             "note_vi": if behind.is_empty() { "Đạt các chỉ tiêu kỹ năng; giữ nhịp tuần sau.".to_string() } else { format!("Chưa đạt chỉ tiêu {}; tuần sau tăng tỉ trọng các kỹ năng này.", behind.iter().map(|s| skill_vi(s)).collect::<Vec<_>>().join(", ")) },
         });
-        c.execute(
+        c.execute_cached(
             "UPDATE roadmap_weeks SET status='done',review_json=?1 WHERE id=?2",
             params![review.to_string(), id],
         )?;
@@ -2225,7 +2229,7 @@ fn review_weeks(c: &Connection, u: i64, rm: &Roadmap, today: NaiveDate) -> Resul
         weights: rm.weights.weights.clone(),
         adjust,
     };
-    c.execute(
+    c.execute_cached(
         "UPDATE roadmaps SET weights_json=?1,updated_at=datetime('now') WHERE id=?2",
         params![serde_json::to_string(&weights)?, rm.id],
     )?;
@@ -2249,7 +2253,7 @@ fn regenerate(
         weights: compute_weights(rm.exam, rm.target, &status, &rm.weights.adjust),
         adjust: rm.weights.adjust.clone(),
     };
-    c.execute("DELETE FROM roadmap_sessions WHERE roadmap_id=?1 AND user_id=?2 AND day>=?3 AND status='planned' AND original_day IS NULL", params![rm.id, u, from.to_string()])?;
+    c.execute_cached("DELETE FROM roadmap_sessions WHERE roadmap_id=?1 AND user_id=?2 AND day>=?3 AND status='planned' AND original_day IS NULL", params![rm.id, u, from.to_string()])?;
     let skip: HashSet<usize> = c
         .prepare_cached("SELECT DISTINCT w.week_index FROM roadmap_sessions s JOIN roadmap_weeks w ON w.id=s.week_id WHERE s.roadmap_id=?1 AND (s.activity='mock_full' OR (s.activity='mock_mini' AND s.skill='general')) AND s.status IN ('planned','moved','done')")?
         .query_map([rm.id], |r| r.get::<_, i64>(0))?
@@ -2259,7 +2263,7 @@ fn regenerate(
     plan.weights = weights.weights.clone();
     insert_gens(c, u, rm.id, &generate(&plan, from, &skip))?;
     refresh_goals(c, &plan, rm.id, from)?;
-    c.execute("UPDATE roadmaps SET weights_json=?1,version=version+1,updated_at=datetime('now') WHERE id=?2", params![serde_json::to_string(&weights)?, rm.id])?;
+    c.execute_cached("UPDATE roadmaps SET weights_json=?1,version=version+1,updated_at=datetime('now') WHERE id=?2", params![serde_json::to_string(&weights)?, rm.id])?;
     Ok(())
 }
 
@@ -2280,7 +2284,7 @@ pub(crate) fn sync(
         regenerate(c, lib, u, p, &fresh, today + Duration::days(1))?;
     }
     let (moved, dropped) = move_missed(c, u, rm, today)?;
-    c.execute("UPDATE roadmap_weeks SET status='active' WHERE roadmap_id=?1 AND status='upcoming' AND start_date<=?2", params![rm.id, today.to_string()])?;
+    c.execute_cached("UPDATE roadmap_weeks SET status='active' WHERE roadmap_id=?1 AND status='upcoming' AND start_date<=?2", params![rm.id, today.to_string()])?;
     Ok(
         json!({"auto_done":auto_done,"weeks_reviewed":rolled,"regenerated":rolled || force,"moved":moved,"dropped":dropped}),
     )
@@ -2288,32 +2292,75 @@ pub(crate) fn sync(
 
 const SESSION_SQL: &str = "SELECT s.id,s.day,s.original_day,s.skill,s.activity,s.title,s.minutes,s.priority,s.status,s.done_source,s.done_at,s.payload_json,w.week_index,w.phase FROM roadmap_sessions s JOIN roadmap_weeks w ON w.id=s.week_id";
 
-fn session_row(r: &rusqlite::Row) -> rusqlite::Result<Value> {
+/// One roadmap session as the API returns it. Typed so a long calendar serialises straight to
+/// the response; fields stay in the alphabetical key order the JSON maps had.
+#[derive(Serialize)]
+pub(crate) struct Session {
+    action: Value,
+    activity: String,
+    activity_vi: &'static str,
+    day: String,
+    diagnostic: bool,
+    done_at: Option<String>,
+    done_source: Option<String>,
+    id: i64,
+    minutes: i64,
+    original_day: Option<String>,
+    phase: String,
+    phase_vi: Option<&'static str>,
+    priority: i64,
+    skill: String,
+    skill_vi: &'static str,
+    status: String,
+    timed: bool,
+    title: String,
+    week_index: i64,
+}
+
+fn session_of(r: &rusqlite::Row) -> rusqlite::Result<Session> {
     let skill: String = r.get(3)?;
     let activity: String = r.get(4)?;
-    let payload: Value = serde_json::from_str(&r.get::<_, String>(11)?).unwrap_or(Value::Null);
+    let mut payload: Value = serde_json::from_str(r.get_ref(11)?.as_str()?).unwrap_or(Value::Null);
     let phase: String = r.get(13)?;
-    Ok(json!({
-        "id": r.get::<_, i64>(0)?,
-        "day": r.get::<_, String>(1)?,
-        "original_day": r.get::<_, Option<String>>(2)?,
-        "skill": skill,
-        "skill_vi": skill_vi(&skill),
-        "activity": activity,
-        "activity_vi": activity_vi(&activity),
-        "title": r.get::<_, String>(5)?,
-        "minutes": r.get::<_, i64>(6)?,
-        "priority": r.get::<_, i64>(7)?,
-        "status": r.get::<_, String>(8)?,
-        "done_source": r.get::<_, Option<String>>(9)?,
-        "done_at": r.get::<_, Option<String>>(10)?,
-        "action": payload["action"],
-        "timed": payload["timed"].as_bool().unwrap_or(false),
-        "diagnostic": payload["diagnostic"].as_bool().unwrap_or(false),
-        "week_index": r.get::<_, i64>(12)? + 1,
-        "phase": phase,
-        "phase_vi": Phase::parse(&phase).map(Phase::name_vi),
-    }))
+    Ok(Session {
+        action: payload.get_mut("action").map_or(Value::Null, Value::take),
+        activity_vi: activity_vi(&activity),
+        activity,
+        day: r.get(1)?,
+        diagnostic: payload["diagnostic"].as_bool().unwrap_or(false),
+        done_at: r.get(10)?,
+        done_source: r.get(9)?,
+        id: r.get(0)?,
+        minutes: r.get(6)?,
+        original_day: r.get(2)?,
+        phase_vi: Phase::parse(&phase).map(Phase::name_vi),
+        phase,
+        priority: r.get(7)?,
+        skill_vi: skill_vi(&skill),
+        skill,
+        status: r.get(8)?,
+        timed: payload["timed"].as_bool().unwrap_or(false),
+        title: r.get(5)?,
+        week_index: r.get::<_, i64>(12)? + 1,
+    })
+}
+
+fn session_row(r: &rusqlite::Row) -> rusqlite::Result<Value> {
+    serde_json::to_value(session_of(r)?)
+        .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))
+}
+
+fn session_list<T>(
+    c: &Connection,
+    filter: &str,
+    p: impl rusqlite::Params,
+    f: fn(&rusqlite::Row) -> rusqlite::Result<T>,
+) -> Result<Vec<T>, ApiError> {
+    Ok(c.prepare_cached(&format!(
+        "{SESSION_SQL} WHERE {filter} ORDER BY s.day,s.priority DESC,s.id"
+    ))?
+    .query_map(p, f)?
+    .collect::<Result<_, _>>()?)
 }
 
 fn sessions(
@@ -2321,44 +2368,57 @@ fn sessions(
     filter: &str,
     p: impl rusqlite::Params,
 ) -> Result<Vec<Value>, ApiError> {
-    Ok(c.prepare_cached(&format!(
-        "{SESSION_SQL} WHERE {filter} ORDER BY s.day,s.priority DESC,s.id"
-    ))?
-    .query_map(p, session_row)?
-    .collect::<Result<_, _>>()?)
+    session_list(c, filter, p, session_row)
 }
 
 /// Writing/Speaking sessions open one concrete task: never done by this user first, otherwise the one done longest ago.
-fn attach_tasks(c: &Connection, lib: &Library, u: i64, list: &mut [Value]) -> Result<(), ApiError> {
-    if !list
-        .iter()
-        .any(|s| matches!(s["action"]["page"].as_str(), Some("writing" | "speaking")))
-    {
+fn attach_tasks<'a>(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    actions: impl IntoIterator<Item = &'a mut Value>,
+) -> Result<(), ApiError> {
+    let actions: Vec<&mut Value> = actions
+        .into_iter()
+        .filter(|a| matches!(a["page"].as_str(), Some("writing" | "speaking")))
+        .collect();
+    if actions.is_empty() {
         return Ok(());
     }
-    let last: HashMap<String, String> = c
-        .prepare_cached(
-            "SELECT task_id,MAX(created_at) FROM submissions WHERE user_id=?1 GROUP BY task_id",
-        )?
-        .query_map([u], |r| Ok((r.get(0)?, r.get(1)?)))?
-        .collect::<Result<_, _>>()?;
+    // Probed per pooled task (idx_submissions_task) instead of grouping every submission.
+    let mut last_st = c.prepare_cached(
+        "SELECT COALESCE(MAX(created_at),'') FROM submissions WHERE user_id=?1 AND task_id=?2",
+    )?;
+    let mut last: HashMap<String, String> = HashMap::new();
+    let mut picks: HashMap<(Exam, bool, Option<String>, bool), Option<String>> = HashMap::new();
     let viewed: HashSet<String> = c
         .prepare_cached("SELECT task_id FROM model_views WHERE user_id=?1")?
         .query_map([u], |r| r.get(0))?
         .collect::<Result<_, _>>()?;
-    for s in list {
+    for a in actions {
         let (Some(page), Some(exam)) = (
-            s["action"]["page"]
+            a["page"]
                 .as_str()
                 .filter(|p| matches!(*p, "writing" | "speaking")),
-            s["action"]["params"]["exam"].as_str().and_then(Exam::parse),
+            a["params"]["exam"].as_str().and_then(Exam::parse),
         ) else {
             continue;
         };
-        let section = s["action"]["params"]["section"].as_str();
-        let diagnostic = s["action"]["params"]["diagnostic"]
-            .as_bool()
-            .unwrap_or(false);
+        let section = a["params"]["section"].as_str();
+        let diagnostic = a["params"]["diagnostic"].as_bool().unwrap_or(false);
+        // Sessions with the same action share one pick; a long calendar repeats a few actions.
+        let key = (
+            exam,
+            page == "writing",
+            section.map(str::to_owned),
+            diagnostic,
+        );
+        if let Some(pick) = picks.get(&key) {
+            if let Some(id) = pick {
+                a["params"]["task_id"] = json!(id);
+            }
+            continue;
+        }
         let mut pool: Vec<&content::Task> = lib
             .tasks
             .iter()
@@ -2375,6 +2435,12 @@ fn attach_tasks(c: &Connection, lib: &Library, u: i64, list: &mut [Value]) -> Re
         {
             pool.retain(|t| t.section == code);
         }
+        for t in &pool {
+            if !last.contains_key(&t.id) {
+                let at: String = last_st.query_row(params![u, t.id], |r| r.get(0))?;
+                last.insert(t.id.clone(), at);
+            }
+        }
         let pick = pool.into_iter().min_by_key(|t| {
             (
                 last.get(&t.id).map(String::as_str).unwrap_or(""),
@@ -2382,8 +2448,9 @@ fn attach_tasks(c: &Connection, lib: &Library, u: i64, list: &mut [Value]) -> Re
                 t.id.clone(),
             )
         });
+        picks.insert(key, pick.map(|t| t.id.clone()));
         if let Some(t) = pick {
-            s["action"]["params"]["task_id"] = json!(t.id);
+            a["params"]["task_id"] = json!(t.id);
         }
     }
     Ok(())
@@ -2543,7 +2610,7 @@ fn combined_load(
     if others.is_empty() {
         return Ok(Value::Null);
     }
-    let budget: i64 = c.query_row(
+    let budget: i64 = c.query_row_cached(
         "SELECT COALESCE(MAX(daily_minutes),0) FROM exam_profiles WHERE user_id=?1",
         [u],
         |r| r.get(0),
@@ -2675,7 +2742,7 @@ pub(crate) fn overview(
         "s.roadmap_id=?1 AND s.day=?2",
         params![rm.id, today.to_string()],
     )?;
-    attach_tasks(c, lib, u, &mut today_list)?;
+    attach_tasks(c, lib, u, today_list.iter_mut().map(|s| &mut s["action"]))?;
     Ok(json!({
         "roadmap": {
             "id": rm.id, "exam": rm.exam.as_str(), "start_date": rm.start.to_string(), "exam_date": rm.exam_date.to_string(),
@@ -2755,6 +2822,33 @@ struct RangeQuery {
     to: Option<String>,
 }
 
+#[derive(Serialize)]
+pub(crate) struct CalendarDay {
+    available_minutes: u32,
+    date: String,
+    is_exam_day: bool,
+    other_minutes: i64,
+    phase: Option<String>,
+    phase_vi: Option<&'static str>,
+    planned_minutes: i64,
+    rest: bool,
+    sessions: Vec<Session>,
+    week_index: Option<i64>,
+    weekday: u32,
+}
+
+/// Typed so the response is written straight from the rows; keys in the old alphabetical order.
+#[derive(Serialize)]
+pub(crate) struct Calendar {
+    budget_minutes: Option<i64>,
+    days: Vec<CalendarDay>,
+    exam_date: String,
+    from: String,
+    start_date: String,
+    to: String,
+}
+
+#[cfg(test)]
 pub(crate) fn calendar_json(
     c: &Connection,
     lib: &Library,
@@ -2764,6 +2858,20 @@ pub(crate) fn calendar_json(
     to: Option<&str>,
     today: NaiveDate,
 ) -> Result<Value, ApiError> {
+    Ok(serde_json::to_value(calendar_data(
+        c, lib, u, p, from, to, today,
+    )?)?)
+}
+
+pub(crate) fn calendar_data(
+    c: &Connection,
+    lib: &Library,
+    u: i64,
+    p: &Prof,
+    from: Option<&str>,
+    to: Option<&str>,
+    today: NaiveDate,
+) -> Result<Calendar, ApiError> {
     let from = from.map(parse_input_day).transpose()?.unwrap_or(today);
     let to = to
         .map(parse_input_day)
@@ -2791,65 +2899,68 @@ pub(crate) fn calendar_json(
     let budget: Option<i64> = if other.is_empty() {
         None
     } else {
-        c.query_row(
+        c.query_row_cached(
             "SELECT MAX(daily_minutes) FROM exam_profiles WHERE user_id=?1",
             [u],
             |r| r.get(0),
         )?
     };
-    let mut by_day: BTreeMap<String, Vec<Value>> = BTreeMap::new();
-    let mut listed = sessions(
+    let mut by_day: BTreeMap<String, Vec<Session>> = BTreeMap::new();
+    let mut listed = session_list(
         c,
         "s.roadmap_id=?1 AND s.day>=?2 AND s.day<=?3",
         params![rm.id, from.to_string(), to.to_string()],
+        session_of,
     )?;
-    attach_tasks(c, lib, u, &mut listed)?;
+    attach_tasks(c, lib, u, listed.iter_mut().map(|s| &mut s.action))?;
     for s in listed {
-        by_day
-            .entry(s["day"].as_str().unwrap_or("").to_string())
-            .or_default()
-            .push(s);
+        by_day.entry(s.day.clone()).or_default().push(s);
     }
-    let out: Vec<Value> = days(from, to)
+    let out: Vec<CalendarDay> = days(from, to)
         .map(|d| {
             let list = by_day.remove(&d.to_string()).unwrap_or_default();
             let planned: i64 = list
                 .iter()
-                .filter(|s| !matches!(s["status"].as_str(), Some("missed" | "skipped")))
-                .map(|s| s["minutes"].as_i64().unwrap_or(0))
+                .filter(|s| !matches!(s.status.as_str(), "missed" | "skipped"))
+                .map(|s| s.minutes)
                 .sum();
             let week = rm.week_of(d);
             let in_plan = d >= rm.start && d < rm.exam_date;
             let phase = phases.get(&week).filter(|_| in_plan);
-            json!({
-                "date": d.to_string(),
-                "weekday": d.weekday().number_from_monday(),
-                "available_minutes": rm.cap(d),
-                "rest": rm.rest.contains(&d),
-                "is_exam_day": d == rm.exam_date,
-                "other_minutes": other.get(&d.to_string()).copied().unwrap_or(0),
-                "planned_minutes": planned,
-                "week_index": in_plan.then_some(week + 1),
-                "phase": phase,
-                "phase_vi": phase.and_then(|p| Phase::parse(p)).map(Phase::name_vi),
-                "sessions": list,
-            })
+            CalendarDay {
+                date: d.to_string(),
+                weekday: d.weekday().number_from_monday(),
+                available_minutes: rm.cap(d),
+                rest: rm.rest.contains(&d),
+                is_exam_day: d == rm.exam_date,
+                other_minutes: other.get(&d.to_string()).copied().unwrap_or(0),
+                planned_minutes: planned,
+                week_index: in_plan.then_some(week + 1),
+                phase: phase.cloned(),
+                phase_vi: phase.and_then(|p| Phase::parse(p)).map(Phase::name_vi),
+                sessions: list,
+            }
         })
         .collect();
-    Ok(
-        json!({"from":from.to_string(),"to":to.to_string(),"start_date":rm.start.to_string(),"exam_date":rm.exam_date.to_string(),"budget_minutes":budget,"days":out}),
-    )
+    Ok(Calendar {
+        from: from.to_string(),
+        to: to.to_string(),
+        start_date: rm.start.to_string(),
+        exam_date: rm.exam_date.to_string(),
+        budget_minutes: budget,
+        days: out,
+    })
 }
 
 async fn calendar(
     State(s): State<AppState>,
     CurrentUser(u): CurrentUser,
     Query(q): Query<RangeQuery>,
-) -> Result<Json<Value>, ApiError> {
+) -> Result<Json<Calendar>, ApiError> {
     let mut c = s.db.conn();
     let tx = c.transaction()?;
     let p = reports::require_profile(&tx, u)?;
-    let out = calendar_json(
+    let out = calendar_data(
         &tx,
         &s.library,
         u,
@@ -2889,7 +3000,7 @@ pub(crate) fn patch_db(
     let mut warning = None;
     match i.action.as_str() {
         "done" => {
-            c.execute("UPDATE roadmap_sessions SET status='done',done_source='manual',done_at=datetime('now') WHERE id=?1 AND user_id=?2 AND status!='done'", params![id, u])?;
+            c.execute_cached("UPDATE roadmap_sessions SET status='done',done_source='manual',done_at=datetime('now') WHERE id=?1 AND user_id=?2 AND status!='done'", params![id, u])?;
         }
         "skip" | "move" if status == "done" => {
             return Err(ApiError::bad_request(
@@ -2897,10 +3008,10 @@ pub(crate) fn patch_db(
             ));
         }
         "skip" => {
-            c.execute("UPDATE roadmap_sessions SET status='skipped',done_source=NULL,done_at=NULL WHERE id=?1 AND user_id=?2", params![id, u])?;
+            c.execute_cached("UPDATE roadmap_sessions SET status='skipped',done_source=NULL,done_at=NULL WHERE id=?1 AND user_id=?2", params![id, u])?;
         }
         "undo" => {
-            c.execute("UPDATE roadmap_sessions SET status=CASE WHEN original_day IS NULL THEN 'planned' ELSE 'moved' END,done_source=NULL,done_at=NULL WHERE id=?1 AND user_id=?2", params![id, u])?;
+            c.execute_cached("UPDATE roadmap_sessions SET status=CASE WHEN original_day IS NULL THEN 'planned' ELSE 'moved' END,done_source=NULL,done_at=NULL WHERE id=?1 AND user_id=?2", params![id, u])?;
         }
         "move" => {
             let d = parse_input_day(
@@ -2921,7 +3032,7 @@ pub(crate) fn patch_db(
                 )
                 .optional()?
                 .ok_or_else(|| ApiError::bad_request("Ngày nằm ngoài lộ trình"))?;
-            let used: i64 = c.query_row("SELECT COALESCE(SUM(minutes),0) FROM roadmap_sessions WHERE roadmap_id=?1 AND day=?2 AND id!=?3 AND status IN ('planned','moved','done')", params![rm.id, d.to_string(), id], |r| r.get(0))?;
+            let used: i64 = c.query_row_cached("SELECT COALESCE(SUM(minutes),0) FROM roadmap_sessions WHERE roadmap_id=?1 AND day=?2 AND id!=?3 AND status IN ('planned','moved','done')", params![rm.id, d.to_string(), id], |r| r.get(0))?;
             let limit = i64::from(rm.cap(d) * OVERLOAD_PCT / 100);
             if used + minutes > limit {
                 warning = Some(format!(
@@ -2931,7 +3042,7 @@ pub(crate) fn patch_db(
                     rm.cap(d)
                 ));
             }
-            c.execute("UPDATE roadmap_sessions SET status='moved',original_day=COALESCE(original_day,day),day=?1,week_id=?2,done_source=NULL,done_at=NULL WHERE id=?3 AND user_id=?4", params![d.to_string(), week, id, u])?;
+            c.execute_cached("UPDATE roadmap_sessions SET status='moved',original_day=COALESCE(original_day,day),day=?1,week_id=?2,done_source=NULL,done_at=NULL WHERE id=?3 AND user_id=?4", params![d.to_string(), week, id, u])?;
         }
         _ => {
             return Err(ApiError::bad_request(
@@ -2939,7 +3050,7 @@ pub(crate) fn patch_db(
             ));
         }
     }
-    c.execute("UPDATE roadmaps SET version=version+1,updated_at=datetime('now') WHERE id=?1 AND user_id=?2", params![rm.id, u])?;
+    c.execute_cached("UPDATE roadmaps SET version=version+1,updated_at=datetime('now') WHERE id=?1 AND user_id=?2", params![rm.id, u])?;
     let session = sessions(c, "s.id=?1 AND s.user_id=?2", params![id, u])?
         .pop()
         .ok_or_else(ApiError::not_found)?;
@@ -2959,7 +3070,7 @@ async fn patch_session(
         &tx,
         &s.library,
         u,
-        std::slice::from_mut(&mut out["session"]),
+        std::iter::once(&mut out["session"]["action"]),
     )?;
     tx.commit()?;
     Ok(Json(out))
@@ -3203,7 +3314,7 @@ pub(crate) fn weekly_context(
         };
         this.push(json!({"index":index + 1,"start_date":start,"end_date":end,"phase":phase,"phase_vi":Phase::parse(&phase).map(Phase::name_vi),"goals":goals}));
     }
-    let (total, done): (i64, i64) = c.query_row(
+    let (total, done): (i64, i64) = c.query_row_cached(
         "SELECT COUNT(*),COALESCE(SUM(status='done'),0) FROM roadmap_sessions WHERE roadmap_id=?1 AND day>=?2 AND day<=?3 AND status!='skipped'",
         params![rm.id, monday.to_string(), sunday.to_string()],
         |r| Ok((r.get(0)?, r.get(1)?)),
@@ -3473,7 +3584,7 @@ mod tests {
         let c = conn.transaction().unwrap();
         let a = user(&c, "a", "toeic", 800.0);
         let b = user(&c, "b", "toeic", 800.0);
-        c.execute(
+        c.execute_cached(
             "UPDATE exam_profiles SET diagnostic_done=1 WHERE user_id=?1",
             [a],
         )
@@ -3536,7 +3647,7 @@ mod tests {
         assert_eq!(main["skill"], "listening");
         assert_eq!(main["activity"], "adaptive");
         assert_eq!(main["status"], "planned");
-        c.execute("INSERT INTO attempts(user_id,kind,exam,skill,section,started_at,finished_at,total,correct) VALUES(?1,'practice','toeic','listening','part2',datetime('now'),datetime('now'),5,4)", [a]).unwrap();
+        c.execute_cached("INSERT INTO attempts(user_id,kind,exam,skill,section,started_at,finished_at,total,correct) VALUES(?1,'practice','toeic','listening','part2',datetime('now'),datetime('now'),5,4)", [a]).unwrap();
         let cal = calendar_json(&c, &lib, a, &p, None, None, today).unwrap();
         let s = cal["days"][0]["sessions"]
             .as_array()
@@ -3639,14 +3750,15 @@ mod tests {
         )
         .unwrap();
         assert_eq!(
-            c.query_row("SELECT COUNT(*) FROM roadmaps WHERE user_id=?1", [a], |r| r
+            c.query_row_cached("SELECT COUNT(*) FROM roadmaps WHERE user_id=?1", [a], |r| r
                 .get::<_, i64>(0))
                 .unwrap(),
             1
         );
-        c.execute("DELETE FROM users WHERE id=?1", [a]).unwrap();
+        c.execute_cached("DELETE FROM users WHERE id=?1", [a])
+            .unwrap();
         assert_eq!(
-            c.query_row("SELECT COUNT(*) FROM roadmap_sessions", [], |r| r
+            c.query_row_cached("SELECT COUNT(*) FROM roadmap_sessions", [], |r| r
                 .get::<_, i64>(0))
                 .unwrap(),
             0
@@ -3685,7 +3797,7 @@ mod tests {
             )
             .unwrap();
         assert!(review.contains("needs_more"));
-        let stale: i64 = c.query_row("SELECT COUNT(*) FROM roadmap_sessions WHERE roadmap_id=?1 AND status IN ('planned','moved') AND day<?2", params![rm.id, today().to_string()], |r| r.get(0)).unwrap();
+        let stale: i64 = c.query_row_cached("SELECT COUNT(*) FROM roadmap_sessions WHERE roadmap_id=?1 AND status IN ('planned','moved') AND day<?2", params![rm.id, today().to_string()], |r| r.get(0)).unwrap();
         assert_eq!(stale, 0);
         let moved: i64 = c
             .query_row(
@@ -3695,7 +3807,7 @@ mod tests {
             )
             .unwrap();
         assert!(moved > 0);
-        let over: i64 = c.query_row("SELECT COUNT(*) FROM (SELECT day,SUM(minutes) m FROM roadmap_sessions WHERE roadmap_id=?1 AND status IN ('planned','moved') GROUP BY day HAVING m>?2)", params![rm.id, p.daily_minutes * 13 / 10], |r| r.get(0)).unwrap();
+        let over: i64 = c.query_row_cached("SELECT COUNT(*) FROM (SELECT day,SUM(minutes) m FROM roadmap_sessions WHERE roadmap_id=?1 AND status IN ('planned','moved') GROUP BY day HAVING m>?2)", params![rm.id, p.daily_minutes * 13 / 10], |r| r.get(0)).unwrap();
         assert_eq!(over, 0);
     }
 
@@ -3756,7 +3868,7 @@ mod tests {
                 .avail
                 .include_speaking_writing
         );
-        let n: i64 = c.query_row("SELECT COUNT(*) FROM roadmap_sessions WHERE user_id=?1 AND activity IN ('writing_task','speaking_task')", [a], |r| r.get(0)).unwrap();
+        let n: i64 = c.query_row_cached("SELECT COUNT(*) FROM roadmap_sessions WHERE user_id=?1 AND activity IN ('writing_task','speaking_task')", [a], |r| r.get(0)).unwrap();
         assert!(n > 0);
         let pb = reports::require_profile(&c, b).unwrap();
         create_roadmap(&c, &lib, b, &pb, &input, today()).unwrap();
@@ -4210,7 +4322,7 @@ mod tests {
         let c = db.conn();
         let u = user(&c, "both", "toeic", 700.0);
         crate::db::set_profile(&c, u, "hsk", 3.0, 30);
-        c.execute(
+        c.execute_cached(
             "INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json,lang) VALUES(?1,'zh-hsk1-l-001',0,'你好','{}','zh')",
             [u],
         )
@@ -4233,7 +4345,7 @@ mod tests {
             goal_progress(&c, u, Exam::Toeic, &goal, today, today).unwrap(),
             0
         );
-        c.execute(
+        c.execute_cached(
             "INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json) VALUES(?1,'toeic-l-001',0,'hello','{}')",
             [u],
         )

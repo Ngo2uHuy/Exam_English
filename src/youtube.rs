@@ -1,3 +1,4 @@
+use crate::db::CachedExt;
 use crate::{
     ai,
     api::{ApiError, AppState},
@@ -398,7 +399,7 @@ async fn create(
 }
 
 fn check_capacity(c: &rusqlite::Connection, u: i64) -> Result<(), ApiError> {
-    let owned: i64 = c.query_row(
+    let owned: i64 = c.query_row_cached(
         "SELECT COUNT(*) FROM youtube_videos WHERE user_id=?1",
         [u],
         |r| r.get(0),
@@ -419,7 +420,7 @@ fn insert_video(
     lines: &[Line],
 ) -> Result<i64, ApiError> {
     check_capacity(c, u)?;
-    c.execute(
+    c.execute_cached(
         "INSERT INTO youtube_videos(user_id,video_id,title,lines_json,line_count) VALUES(?1,?2,?3,?4,?5)",
         params![u, video_id, title, serde_json::to_string(lines)?, lines.len() as i64],
     )?;
@@ -431,7 +432,7 @@ async fn list(
     CurrentUser(u): CurrentUser,
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
-    let mut st = c.prepare(
+    let mut st = c.prepare_cached(
         "SELECT v.id,v.video_id,v.title,v.line_count,v.created_at,
             COALESCE(SUM(a.mode='listen'),0),COALESCE(SUM(a.mode='speak'),0),
             COALESCE(SUM(a.mode='translate'),0),COALESCE(SUM(a.mode='read'),0),COALESCE(SUM(a.mode='write'),0)
@@ -483,7 +484,7 @@ async fn remove(
     CurrentUser(u): CurrentUser,
     Path(id): Path<i64>,
 ) -> Result<Json<Value>, ApiError> {
-    let deleted = s.db.conn().execute(
+    let deleted = s.db.conn().execute_cached(
         "DELETE FROM youtube_videos WHERE id=?1 AND user_id=?2",
         params![id, u],
     )?;
@@ -607,12 +608,12 @@ async fn check(
     };
     let mut c = s.db.conn();
     let tx = c.transaction()?;
-    tx.execute(
+    tx.execute_cached(
         "INSERT INTO youtube_attempts(user_id,video_ref,line_index,mode,input,result_json) VALUES(?1,?2,?3,?4,?5,?6)",
         params![u, id, index as i64, i.mode, i.input, result.to_string()],
     )?;
     let attempt = tx.last_insert_rowid();
-    tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,20) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+20",params![u,db::today()])?;
+    tx.execute_cached("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,20) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+20",params![u,db::today()])?;
     tx.commit()?;
     Ok(Json(
         json!({"attempt_id":attempt,"mode":i.mode,"line_index":index,"result":result}),
@@ -1368,7 +1369,7 @@ fn existing_video(
     u: i64,
     video_id: &str,
 ) -> Result<Option<Value>, ApiError> {
-    Ok(c.query_row(
+    Ok(c.query_row_cached(
         "SELECT id,title,line_count FROM youtube_videos WHERE user_id=?1 AND video_id=?2 ORDER BY id DESC LIMIT 1",
         params![u, video_id],
         |r| Ok(json!({"id":r.get::<_,i64>(0)?,"video_id":video_id,"title":r.get::<_,String>(1)?,"line_count":r.get::<_,i64>(2)?,"existing":true})),
@@ -1516,7 +1517,7 @@ fn reserve(s: &AppState, u: i64, id: i64) -> Result<Option<Value>, ApiError> {
         ));
     }
     ai::take_quota(&tx, s, u)?;
-    tx.execute(
+    tx.execute_cached(
         "UPDATE youtube_attempts SET ai_pending=1 WHERE id=?1 AND user_id=?2",
         params![id, u],
     )?;
@@ -1531,7 +1532,7 @@ struct Pending {
 }
 impl Drop for Pending {
     fn drop(&mut self) {
-        let _ = self.db.conn().execute(
+        let _ = self.db.conn().execute_cached(
             "UPDATE youtube_attempts SET ai_pending=0 WHERE id=?1 AND user_id=?2",
             params![self.id, self.u],
         );
@@ -1606,7 +1607,7 @@ async fn grade_attempt(
         validate_grade(&grade)?;
         json!({"model":s.config.ai_model,"grade":grade})
     };
-    s.db.conn().execute(
+    s.db.conn().execute_cached(
         "UPDATE youtube_attempts SET ai_json=?1,ai_pending=0 WHERE id=?2 AND user_id=?3",
         params![value.to_string(), id, u],
     )?;

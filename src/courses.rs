@@ -13,6 +13,7 @@ use rusqlite::{OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
+use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -276,7 +277,7 @@ fn cards(
     user: i64,
     lang: Option<&str>,
 ) -> Result<HashMap<String, Card>, ApiError> {
-    let mut stmt = db.prepare("SELECT word_id,stability,difficulty,state,learning_step,reps,lapses,correct_count,wrong_count,last_review,due_at,version FROM course_cards WHERE user_id=?1 AND (?2 IS NULL OR lang=?2)")?;
+    let mut stmt = db.prepare_cached("SELECT word_id,stability,difficulty,state,learning_step,reps,lapses,correct_count,wrong_count,last_review,due_at,version FROM course_cards WHERE user_id=?1 AND (?2 IS NULL OR lang=?2)")?;
     Ok(stmt
         .query_map(params![user, lang], |r| {
             Ok((
@@ -393,7 +394,7 @@ fn save_card(
     lang: &str,
     card: &Card,
 ) -> Result<(), ApiError> {
-    c.execute("INSERT INTO course_cards(user_id,word_id,stability,difficulty,state,learning_step,reps,lapses,correct_count,wrong_count,last_review,due_at,version,lang) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14) ON CONFLICT(user_id,word_id) DO UPDATE SET stability=excluded.stability,difficulty=excluded.difficulty,state=excluded.state,learning_step=excluded.learning_step,reps=excluded.reps,lapses=excluded.lapses,correct_count=excluded.correct_count,wrong_count=excluded.wrong_count,last_review=excluded.last_review,due_at=excluded.due_at,version=excluded.version",params![u,word_id,card.stability,card.difficulty,card.state,card.learning_step,card.reps,card.lapses,card.correct_count,card.wrong_count,card.last_review,card.due_at,card.version,lang])?;
+    c.execute_cached("INSERT INTO course_cards(user_id,word_id,stability,difficulty,state,learning_step,reps,lapses,correct_count,wrong_count,last_review,due_at,version,lang) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14) ON CONFLICT(user_id,word_id) DO UPDATE SET stability=excluded.stability,difficulty=excluded.difficulty,state=excluded.state,learning_step=excluded.learning_step,reps=excluded.reps,lapses=excluded.lapses,correct_count=excluded.correct_count,wrong_count=excluded.wrong_count,last_review=excluded.last_review,due_at=excluded.due_at,version=excluded.version",params![u,word_id,card.stability,card.difficulty,card.state,card.learning_step,card.reps,card.lapses,card.correct_count,card.wrong_count,card.last_review,card.due_at,card.version,lang])?;
     Ok(())
 }
 #[derive(Deserialize)]
@@ -423,6 +424,75 @@ pub(crate) fn scope_lang(
     }
     Ok(crate::api::active_exam(c, u)?.map_or("en", Exam::lang))
 }
+/// Words per lesson and per course, built once per library: the course pages counted them by
+/// scanning every word of every language for each course or lesson.
+pub(crate) struct CourseIndex {
+    /// Word indexes (content order) per lesson id.
+    words_by_lesson: HashMap<String, Vec<usize>>,
+    /// Distinct lesson count and word indexes (content order) per course id.
+    by_course: HashMap<String, (usize, Vec<usize>)>,
+    /// Word indexes (content order) per `Library::course_word_lang`.
+    by_lang: HashMap<String, Vec<usize>>,
+}
+
+pub(crate) fn course_index(lib: &crate::content::Library) -> &CourseIndex {
+    lib.course_index.get_or_init(|| {
+        let mut words_by_lesson: HashMap<String, Vec<usize>> = HashMap::new();
+        let mut by_lang: HashMap<String, Vec<usize>> = HashMap::new();
+        for (i, w) in lib.course_words.iter().enumerate() {
+            words_by_lesson
+                .entry(w.lesson_id.clone())
+                .or_default()
+                .push(i);
+            by_lang
+                .entry(lib.course_word_lang(w).to_owned())
+                .or_default()
+                .push(i);
+        }
+        let mut by_course = HashMap::new();
+        for c in &lib.courses {
+            let lessons: HashSet<&String> = lib
+                .course_lessons
+                .iter()
+                .filter(|l| l.course_id == c.id)
+                .map(|l| &l.id)
+                .collect();
+            let words = (0..lib.course_words.len())
+                .filter(|&i| lessons.contains(&lib.course_words[i].lesson_id))
+                .collect();
+            by_course.insert(c.id.clone(), (lessons.len(), words));
+        }
+        CourseIndex {
+            words_by_lesson,
+            by_course,
+            by_lang,
+        }
+    })
+}
+
+impl CourseIndex {
+    /// Indexes of the words whose `course_word_lang` is `lang`, in content order.
+    pub(crate) fn lang_word_ids(&self, lang: &str) -> &[usize] {
+        self.by_lang.get(lang).map_or(&[], Vec::as_slice)
+    }
+    pub(crate) fn lesson_word_ids(&self, lesson_id: &str) -> &[usize] {
+        self.words_by_lesson
+            .get(lesson_id)
+            .map_or(&[], Vec::as_slice)
+    }
+    pub(crate) fn lesson_words<'a>(
+        &'a self,
+        lib: &'a crate::content::Library,
+        lesson_id: &str,
+    ) -> impl Iterator<Item = &'a CourseWord> + 'a {
+        self.words_by_lesson
+            .get(lesson_id)
+            .into_iter()
+            .flatten()
+            .map(|&i| &lib.course_words[i])
+    }
+}
+
 async fn courses(
     State(s): State<AppState>,
     CurrentUser(u): CurrentUser,
@@ -440,10 +510,10 @@ async fn courses(
     let now = Utc::now().timestamp();
     // Leeches wait for a reset (srs.rs), so they are not counted as due.
     let due = |id: &String, c: &Card| c.due_at <= now && !leeches.contains(id);
+    let index = course_index(&s.library);
     let rows:Vec<_>=s.library.courses.iter().filter(|c| c.lang == lang).map(|c| {
-        let lessons:HashSet<_>=s.library.course_lessons.iter().filter(|l|l.course_id==c.id).map(|l|&l.id).collect();
-        let words:Vec<_>=s.library.course_words.iter().filter(|w|lessons.contains(&w.lesson_id)).collect();
-        let mut row = json!({"course":c,"lessons":lessons.len(),"words":words.len(),"learned":words.iter().filter(|w|cards.contains_key(&w.id)).count(),"due":words.iter().filter(|w|cards.get(&w.id).is_some_and(|c|due(&w.id,c))).count()});
+        let (lessons, words) = index.by_course.get(&c.id).map_or((0, Vec::new()), |(n, w)| (*n, w.iter().map(|&i| &s.library.course_words[i]).collect()));
+        let mut row = json!({"course":c,"lessons":lessons,"words":words.len(),"learned":words.iter().filter(|w|cards.contains_key(&w.id)).count(),"due":words.iter().filter(|w|cards.get(&w.id).is_some_and(|c|due(&w.id,c))).count()});
         // Japanese has word and kanji courses; en/zh rows keep their shape.
         if c.lang == "ja" {
             let kanji = words.iter().any(|w| w.ja.as_ref().is_some_and(JaWord::is_kanji));
@@ -467,8 +537,9 @@ async fn course(
         .find(|c| c.id == id)
         .ok_or_else(ApiError::not_found)?;
     let cards = cards(&s.db.conn(), u, Some(&c.lang))?;
+    let index = course_index(&s.library);
     let rows:Vec<_>=s.library.course_lessons.iter().filter(|l|l.course_id==id).map(|l| {
-        let words:Vec<_>=s.library.course_words.iter().filter(|w|w.lesson_id==l.id).collect();
+        let words:Vec<_>=index.lesson_words(&s.library, &l.id).collect();
         json!({"lesson":l,"words":words.len(),"learned":words.iter().filter(|w|cards.contains_key(&w.id)).count()})
     }).collect();
     Ok(Json(json!({"course":c,"lessons":rows})))
@@ -491,11 +562,8 @@ async fn lesson(
         .find(|c| c.id == l.course_id)
         .map_or("en", |c| c.lang.as_str());
     let cards = cards(&s.db.conn(), u, Some(lang))?;
-    let words: Vec<_> = s
-        .library
-        .course_words
-        .iter()
-        .filter(|w| w.lesson_id == id)
+    let words: Vec<_> = course_index(&s.library)
+        .lesson_words(&s.library, &id)
         .map(|w| word_view(w, cards.get(&w.id)))
         .collect();
     Ok(Json(json!({"lesson":l,"words":words})))
@@ -683,11 +751,10 @@ async fn start(
             "Chủ đề chưa có từ được biên tập để học/ôn",
         ));
     }
-    let mut words: Vec<_> = s
-        .library
-        .course_words
+    let mut words: Vec<_> = course_index(&s.library)
+        .lang_word_ids(lang)
         .iter()
-        .filter(|w| s.library.course_word_lang(w) == lang)
+        .map(|&i| &s.library.course_words[i])
         .filter(|w| {
             if input.mode == "learn" {
                 topic_words.as_ref().map_or_else(
@@ -737,7 +804,7 @@ async fn start(
         learner,
     };
     make_question(&mut state, &s.library, &cards)?;
-    c.execute(
+    c.execute_cached(
         "INSERT INTO course_sessions(user_id,state_json,created_at) VALUES(?1,?2,?3)",
         params![u, serde_json::to_string(&state)?, now],
     )?;
@@ -755,7 +822,7 @@ async fn start(
 }
 /// Kanji learned since `since` (first review of a `jak:` card).
 fn kanji_learned_since(c: &rusqlite::Connection, u: i64, since: i64) -> Result<u32, ApiError> {
-    Ok(c.query_row(
+    Ok(c.query_row_cached(
         "SELECT COUNT(*) FROM (SELECT MIN(reviewed_at) f FROM course_reviews WHERE user_id=?1 AND lang='ja' AND word_id LIKE 'jak:%' GROUP BY word_id) WHERE f>=?2",
         params![u, since],
         |r| r.get(0),
@@ -808,11 +875,7 @@ fn make_question(
         state.question = None;
         return Ok(());
     };
-    let w = lib
-        .course_words
-        .iter()
-        .find(|w| &w.id == id)
-        .ok_or_else(ApiError::not_found)?;
+    let w = lib.course_word(id).ok_or_else(ApiError::not_found)?;
     let lesson = lib
         .course_lessons
         .iter()
@@ -873,14 +936,20 @@ fn make_question(
         kind = "en2vi";
     }
     let by_meaning = matches!(kind, "en2vi" | "zh2vi" | "ja2vi" | "kanji2vi");
-    let mut candidates: Vec<_> = lib
-        .course_words
+    // Words of the course's lessons in content order, without scanning every word.
+    let index = course_index(lib);
+    let mut pool: Vec<usize> = lessons
         .iter()
+        .flat_map(|l| index.lesson_word_ids(l))
+        .copied()
+        .collect();
+    pool.sort_unstable();
+    let (term, meaning) = (w.term.to_lowercase(), w.meaning_vi.to_lowercase());
+    let mut candidates: Vec<_> = pool
+        .into_iter()
+        .map(|i| &lib.course_words[i])
         .filter(|p| {
-            lessons.contains(&p.lesson_id)
-                && p.id != w.id
-                && p.term.to_lowercase() != w.term.to_lowercase()
-                && p.meaning_vi.to_lowercase() != w.meaning_vi.to_lowercase()
+            p.id != w.id && p.term.to_lowercase() != term && p.meaning_vi.to_lowercase() != meaning
         })
         .collect();
     if kind == "hyoki" {
@@ -958,7 +1027,7 @@ async fn session(
         && q.shown_at == 0
     {
         q.shown_at = Utc::now().timestamp_millis();
-        tx.execute(
+        tx.execute_cached(
             "UPDATE course_sessions SET state_json=?1 WHERE id=?2 AND user_id=?3",
             params![serde_json::to_string(&state)?, id, u],
         )?;
@@ -966,9 +1035,7 @@ async fn session(
     tx.commit()?;
     let question = state.question.as_ref().and_then(|q| {
         s.library
-            .course_words
-            .iter()
-            .find(|w| w.id == q.word_id)
+            .course_word(&q.word_id)
             .map(|w| question_view(&s.library, q, w, &state.learner))
     });
     Ok(Json(
@@ -1170,9 +1237,7 @@ async fn answer(
     }
     let word = s
         .library
-        .course_words
-        .iter()
-        .find(|w| w.id == q.word_id)
+        .course_word(&q.word_id)
         .ok_or_else(ApiError::not_found)?;
     if q.kind == "write" && !matches!(input.answer.trim(), "again" | "good") {
         return Err(ApiError::bad_request(
@@ -1214,14 +1279,14 @@ async fn answer(
         let srs = crate::srs::scheduling(&tx, u, lang)?;
         let card = schedule_with(old, rating, now, &srs)?;
         save_card(&tx, u, &word.id, lang, &card)?;
-        tx.execute("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at,lang) VALUES(?1,?2,?3,?4,?5,?6,?7)",params![u,word.id,id,rating,elapsed,now,lang])?;
+        tx.execute_cached("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at,lang) VALUES(?1,?2,?3,?4,?5,?6,?7)",params![u,word.id,id,rating,elapsed,now,lang])?;
         // Only a lapse can make a leech; it leaves review rotation from the next session.
         leech = card.lapses > old.map_or(0, |c| c.lapses)
             && crate::srs::leech_ids(&tx, u, lang)?.contains(&word.id);
         cards.insert(word.id.clone(), card);
     }
     if first {
-        tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,crate::db::today(),((elapsed+999)/1000).clamp(1,600)])?;
+        tx.execute_cached("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,crate::db::today(),((elapsed+999)/1000).clamp(1,600)])?;
     }
     state.queue.remove(0);
     if correct {
@@ -1231,7 +1296,7 @@ async fn answer(
     }
     state.turn += 1;
     make_question(&mut state, &s.library, &cards)?;
-    tx.execute(
+    tx.execute_cached(
         "UPDATE course_sessions SET state_json=?1,finished_at=?2 WHERE id=?3 AND user_id=?4",
         params![
             serde_json::to_string(&state)?,
@@ -1426,16 +1491,16 @@ async fn known(
         let now = Utc::now().timestamp();
         let card = schedule_with(None, 4, now, &crate::srs::scheduling(&tx, u, lang)?)?;
         save_card(&tx, u, &input.word_id, lang, &card)?;
-        tx.execute("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at,lang) VALUES(?1,?2,?3,4,0,?4,?5)",params![u,input.word_id,id,now,lang])?;
+        tx.execute_cached("INSERT INTO course_reviews(user_id,word_id,session_id,rating,elapsed_ms,reviewed_at,lang) VALUES(?1,?2,?3,4,0,?4,?5)",params![u,input.word_id,id,now,lang])?;
         cards.insert(input.word_id.clone(), card);
-        tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,1) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+1",params![u,crate::db::today()])?;
+        tx.execute_cached("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,1) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+1",params![u,crate::db::today()])?;
     }
     state.queue.retain(|w| w != &input.word_id);
     state.seen.insert(input.word_id);
     state.completed += 1;
     state.turn += 1;
     make_question(&mut state, &s.library, &cards)?;
-    tx.execute(
+    tx.execute_cached(
         "UPDATE course_sessions SET state_json=?1,finished_at=?2 WHERE id=?3 AND user_id=?4",
         params![
             serde_json::to_string(&state)?,
@@ -1461,7 +1526,7 @@ async fn ranking(
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
     let lang = scope_lang(&c, u, q.lang.as_deref(), q.exam)?;
-    let mut st=c.prepare("SELECT u.id,u.display_name,COUNT(*) FROM course_cards c JOIN users u ON u.id=c.user_id WHERE c.lang=?1 GROUP BY u.id ORDER BY COUNT(*) DESC,u.id LIMIT 20")?;
+    let mut st=c.prepare_cached("SELECT u.id,u.display_name,COUNT(*) FROM course_cards c JOIN users u ON u.id=c.user_id WHERE c.lang=?1 GROUP BY u.id ORDER BY COUNT(*) DESC,u.id LIMIT 20")?;
     let rows=st.query_map([lang],|r|Ok(json!({"mine":r.get::<_,i64>(0)?==u,"display_name":r.get::<_,String>(1)?,"learned":r.get::<_,i64>(2)?})))?.collect::<Result<Vec<_>,_>>()?;
     Ok(Json(json!({"lang":lang,"ranking":rows})))
 }

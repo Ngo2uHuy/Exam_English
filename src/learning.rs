@@ -1,3 +1,4 @@
+use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -55,7 +56,7 @@ async fn cards(
     Query(q): Query<ExamQuery>,
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
-    let mut st=c.prepare("SELECT word,direction,context,due_at,version,ef,interval_days,reps,entry_json,exam FROM review_cards WHERE user_id=?1 AND due_at<=?2 ORDER BY due_at,word,direction")?;
+    let mut st=c.prepare_cached("SELECT word,direction,context,due_at,version,ef,interval_days,reps,entry_json,exam FROM review_cards WHERE user_id=?1 AND due_at<=?2 ORDER BY due_at,word,direction")?;
     let rows=st.query_map(params![u,db::today()],|r|Ok(json!({"word":r.get::<_,String>(0)?,"direction":r.get::<_,String>(1)?,"context":r.get::<_,String>(2)?,"due_at":r.get::<_,String>(3)?,"version":r.get::<_,i64>(4)?,"ef":r.get::<_,f64>(5)?,"interval_days":r.get::<_,i64>(6)?,"reps":r.get::<_,i64>(7)?,"custom_entry":r.get::<_,Option<String>>(8)?,"exam":r.get::<_,Option<String>>(9)?})))?.collect::<Result<Vec<_>,_>>()?;
     let cards: Vec<_> = rows
         .into_iter()
@@ -147,7 +148,7 @@ pub fn save_cards(
 ) -> Result<(), rusqlite::Error> {
     let tx = c.transaction()?;
     for direction in ["en_vi", "vi_en"] {
-        tx.execute("INSERT INTO review_cards(user_id,word,direction,context,source_item,due_at,entry_json,exam) VALUES(?1,?2,?3,?4,?5,?6,?7,?8) ON CONFLICT(user_id,word,direction) DO UPDATE SET context=excluded.context,source_item=excluded.source_item,entry_json=excluded.entry_json,exam=excluded.exam",params![u,word,direction,context,source_item,db::today(),custom,exam.map(|e|e.as_str())])?;
+        tx.execute_cached("INSERT INTO review_cards(user_id,word,direction,context,source_item,due_at,entry_json,exam) VALUES(?1,?2,?3,?4,?5,?6,?7,?8) ON CONFLICT(user_id,word,direction) DO UPDATE SET context=excluded.context,source_item=excluded.source_item,entry_json=excluded.entry_json,exam=excluded.exam",params![u,word,direction,context,source_item,db::today(),custom,exam.map(|e|e.as_str())])?;
     }
     tx.commit()
 }
@@ -169,7 +170,7 @@ async fn review_card(
     }
     let mut c = s.db.conn();
     let tx = c.transaction()?;
-    let row:Option<(f64,i64,i64,i64,String)>=tx.query_row("SELECT ef,interval_days,reps,version,due_at FROM review_cards WHERE user_id=?1 AND word=?2 AND direction=?3",params![u,i.word,i.direction],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
+    let row:Option<(f64,i64,i64,i64,String)>=tx.query_row_cached("SELECT ef,interval_days,reps,version,due_at FROM review_cards WHERE user_id=?1 AND word=?2 AND direction=?3",params![u,i.word,i.direction],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
     let (ef, interval, reps, version, due) = row.ok_or_else(ApiError::not_found)?;
     // A newer version means this review (or a later one) already landed: an offline replay
     // whose first response was lost can then be dropped quietly.
@@ -188,8 +189,8 @@ async fn review_card(
     }
     let (ef, interval, reps) = sm2(ef, interval, reps, i.quality);
     let due = db::after_days(interval);
-    tx.execute("UPDATE review_cards SET ef=?1,interval_days=?2,reps=?3,lapses=lapses+?4,due_at=?5,version=version+1 WHERE user_id=?6 AND word=?7 AND direction=?8",params![ef,interval,reps,i.quality<3,due,u,i.word,i.direction])?;
-    tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,30) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+30",params![u,db::today()])?;
+    tx.execute_cached("UPDATE review_cards SET ef=?1,interval_days=?2,reps=?3,lapses=lapses+?4,due_at=?5,version=version+1 WHERE user_id=?6 AND word=?7 AND direction=?8",params![ef,interval,reps,i.quality<3,due,u,i.word,i.direction])?;
+    tx.execute_cached("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,30) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+30",params![u,db::today()])?;
     tx.commit()?;
     let body =
         json!({"ef":ef,"interval_days":interval,"reps":reps,"due_at":due,"version":version+1});
@@ -202,7 +203,7 @@ pub fn errors_due(c: &rusqlite::Connection, u: i64) -> Result<i64, ApiError> {
     let locked = json!(crate::tests_api::locked_items(c, u)?).to_string();
     // +exam keeps SQLite probing idx_answers_user(user_id,item_id) per mistake instead of reading
     // every answer of the exam (tests/perf.bench.cjs, long history).
-    Ok(c.query_row(
+    Ok(c.query_row_cached(
         "SELECT COUNT(*) FROM error_log WHERE user_id=?1 AND resolved=0 AND due_at<=?2 AND item_id NOT IN (SELECT value FROM json_each(?5)) AND EXISTS(SELECT 1 FROM answers a WHERE a.user_id=?1 AND a.item_id=error_log.item_id AND +a.exam IN (?3,?4))",
         params![u, db::today(), exam, foundation, locked],
         |r| r.get(0),
@@ -214,7 +215,7 @@ async fn errors(
 ) -> Result<Json<Value>, ApiError> {
     let c = s.db.conn();
     let [exam, foundation] = crate::api::exam_codes(&c, u)?;
-    let mut st=c.prepare("SELECT item_id,question_id,stage,due_at,wrong_count FROM error_log WHERE user_id=?1 AND resolved=0 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?2,?3)) ORDER BY due_at LIMIT 100")?;
+    let mut st=c.prepare_cached("SELECT item_id,question_id,stage,due_at,wrong_count FROM error_log WHERE user_id=?1 AND resolved=0 AND item_id IN (SELECT item_id FROM answers WHERE user_id=?1 AND exam IN (?2,?3)) ORDER BY due_at LIMIT 100")?;
     let mut rows=st.query_map(params![u,exam,foundation],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"question_id":r.get::<_,String>(1)?,"stage":r.get::<_,i64>(2)?,"due_at":r.get::<_,String>(3)?,"wrong_count":r.get::<_,i64>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
     let locked = crate::tests_api::locked_items(&c, u)?;
     rows.retain(|v| !locked.contains(v["item_id"].as_str().unwrap_or("")));
@@ -246,7 +247,7 @@ async fn review_error(
     let mut c = s.db.conn();
     crate::tests_api::ensure_unlocked(&c, u, &item.id)?;
     let tx = c.transaction()?;
-    let stage:Option<i64>=tx.query_row("SELECT stage FROM error_log WHERE user_id=?1 AND item_id=?2 AND question_id=?3 AND resolved=0 AND due_at<=?4",params![u,i.item_id,i.question_id,db::today()],|r|r.get(0)).optional()?;
+    let stage:Option<i64>=tx.query_row_cached("SELECT stage FROM error_log WHERE user_id=?1 AND item_id=?2 AND question_id=?3 AND resolved=0 AND due_at<=?4",params![u,i.item_id,i.question_id,db::today()],|r|r.get(0)).optional()?;
     let stage =
         stage.ok_or_else(|| ApiError::bad_request("Câu sai chưa đến hạn hoặc đã hoàn thành"))?;
     if stage != i.stage {
@@ -260,7 +261,7 @@ async fn review_error(
         1
     };
     let due = db::after_days(days);
-    tx.execute("UPDATE error_log SET stage=?1,due_at=?2,resolved=?3,last_response=?4,wrong_count=wrong_count+?5,updated_at=datetime('now') WHERE user_id=?6 AND item_id=?7 AND question_id=?8",params![next,due,next>=3,i.response,!correct,u,i.item_id,i.question_id])?;
+    tx.execute_cached("UPDATE error_log SET stage=?1,due_at=?2,resolved=?3,last_response=?4,wrong_count=wrong_count+?5,updated_at=datetime('now') WHERE user_id=?6 AND item_id=?7 AND question_id=?8",params![next,due,next>=3,i.response,!correct,u,i.item_id,i.question_id])?;
     tx.commit()?;
     Ok(Json(
         json!({"correct":correct,"answer":q.answer_display(),"explanation_vi":q.explanation_vi,"evidence":q.evidence,"stage":next,"due_at":due,"resolved":next>=3,"star_order":q.star_order}),
@@ -378,7 +379,7 @@ async fn dictation(
     } else {
         word_diff(&line.text, &i.text)
     };
-    c.execute("INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json,lang) VALUES(?1,?2,?3,?4,?5,?6)",params![u,i.item_id,i.line_index as i64,i.text,result.to_string(),item.exam.lang()])?;
+    c.execute_cached("INSERT INTO dictation_logs(user_id,item_id,line_index,text,result_json,lang) VALUES(?1,?2,?3,?4,?5,?6)",params![u,i.item_id,i.line_index as i64,i.text,result.to_string(),item.exam.lang()])?;
     Ok(Json(result))
 }
 #[derive(Deserialize)]
@@ -412,9 +413,9 @@ async fn reflect(
     }
     let c = s.db.conn();
     let owned: bool = if let Some(id) = i.attempt_id {
-        c.query_row("SELECT EXISTS(SELECT 1 FROM attempts WHERE id=?1 AND user_id=?2 AND finished_at IS NOT NULL)",params![id,u],|r|r.get(0))?
+        c.query_row_cached("SELECT EXISTS(SELECT 1 FROM attempts WHERE id=?1 AND user_id=?2 AND finished_at IS NOT NULL)",params![id,u],|r|r.get(0))?
     } else {
-        c.query_row(
+        c.query_row_cached(
             "SELECT EXISTS(SELECT 1 FROM submissions WHERE id=?1 AND user_id=?2)",
             params![i.submission_id, u],
             |r| r.get(0),
@@ -423,7 +424,7 @@ async fn reflect(
     if !owned {
         return Err(ApiError::not_found());
     }
-    c.execute("INSERT INTO reflections(user_id,attempt_id,submission_id,reason,note) VALUES(?1,?2,?3,?4,?5)",params![u,i.attempt_id,i.submission_id,i.reason,i.note])?;
+    c.execute_cached("INSERT INTO reflections(user_id,attempt_id,submission_id,reason,note) VALUES(?1,?2,?3,?4,?5)",params![u,i.attempt_id,i.submission_id,i.reason,i.note])?;
     Ok(Json(json!({"ok":true})))
 }
 
@@ -442,7 +443,7 @@ fn make_plan(s: &AppState, u: i64, generate: bool) -> Result<Value, ApiError> {
         Option<f64>,
         Option<f64>,
     );
-    let profile:Option<PlanProfile>=tx.query_row("SELECT exam,target,exam_date,daily_minutes,est_listening,est_reading,est_writing,est_speaking FROM profiles WHERE user_id=?1",[u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?))).optional()?;
+    let profile:Option<PlanProfile>=tx.query_row_cached("SELECT exam,target,exam_date,daily_minutes,est_listening,est_reading,est_writing,est_speaking FROM profiles WHERE user_id=?1",[u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?))).optional()?;
     let Some((exam, target, date, minutes, l, r, w, sp)) = profile else {
         return Ok(json!({"tasks":[],"phase":"onboarding"}));
     };
@@ -478,7 +479,7 @@ fn make_plan(s: &AppState, u: i64, generate: bool) -> Result<Value, ApiError> {
     let day = chrono::Local::now().date_naive();
     use chrono::Datelike;
     let rotation = ["listening", "reading", "writing", "speaking"][(day.ordinal0() % 4) as usize];
-    let existing_skill: Option<String> = tx.query_row("SELECT json_extract(payload_json,'$.skill') FROM plan_tasks WHERE user_id=?1 AND day=?2 AND json_extract(payload_json,'$.exam')=?3 LIMIT 1",params![u,day.to_string(),exam],|r|r.get(0)).optional()?;
+    let existing_skill: Option<String> = tx.query_row_cached("SELECT json_extract(payload_json,'$.skill') FROM plan_tasks WHERE user_id=?1 AND day=?2 AND json_extract(payload_json,'$.exam')=?3 LIMIT 1",params![u,day.to_string(),exam],|r|r.get(0)).optional()?;
     let weakest = [
         ("listening", l.map(|v| if toeic { v / 55.0 } else { v })),
         ("reading", r.map(|v| if toeic { v / 55.0 } else { v })),
@@ -525,10 +526,10 @@ fn make_plan(s: &AppState, u: i64, generate: bool) -> Result<Value, ApiError> {
     ];
     for (kind, title, m) in allocations.into_iter().filter(|_| generate) {
         let title = format!("{} · {}", exam.to_uppercase(), title);
-        tx.execute("INSERT INTO plan_tasks(user_id,day,kind,title,payload_json,minutes) VALUES(?1,?2,?3,?4,?5,?6) ON CONFLICT(user_id,day,kind,title) DO UPDATE SET minutes=CASE WHEN plan_tasks.done=0 THEN excluded.minutes ELSE plan_tasks.minutes END,payload_json=excluded.payload_json",params![u,day.to_string(),kind,title,json!({"exam":exam,"skill":skill,"mode":if phase=="Luyện đề" && matches!(skill,"listening"|"reading") {"mock"} else if phase=="Nền tảng" {"foundation"} else {"adaptive"}}).to_string(),m])?;
+        tx.execute_cached("INSERT INTO plan_tasks(user_id,day,kind,title,payload_json,minutes) VALUES(?1,?2,?3,?4,?5,?6) ON CONFLICT(user_id,day,kind,title) DO UPDATE SET minutes=CASE WHEN plan_tasks.done=0 THEN excluded.minutes ELSE plan_tasks.minutes END,payload_json=excluded.payload_json",params![u,day.to_string(),kind,title,json!({"exam":exam,"skill":skill,"mode":if phase=="Luyện đề" && matches!(skill,"listening"|"reading") {"mock"} else if phase=="Nền tảng" {"foundation"} else {"adaptive"}}).to_string(),m])?;
     }
     let tasks = {
-        let mut st=tx.prepare("SELECT id,kind,title,minutes,done,payload_json FROM plan_tasks WHERE user_id=?1 AND day=?2 AND json_extract(payload_json,'$.exam')=?3 ORDER BY id")?;
+        let mut st=tx.prepare_cached("SELECT id,kind,title,minutes,done,payload_json FROM plan_tasks WHERE user_id=?1 AND day=?2 AND json_extract(payload_json,'$.exam')=?3 ORDER BY id")?;
         st.query_map(params![u,day.to_string(),exam],|r|Ok(json!({"id":r.get::<_,i64>(0)?,"kind":r.get::<_,String>(1)?,"title":r.get::<_,String>(2)?,"minutes":r.get::<_,i64>(3)?,"done":r.get::<_,bool>(4)?,"payload":serde_json::from_str::<Value>(&r.get::<_,String>(5)?).unwrap_or(Value::Null)})))?.collect::<Result<Vec<_>,_>>()?
     };
     tx.commit()?;
@@ -562,7 +563,7 @@ async fn plan_done(
     CurrentUser(u): CurrentUser,
     Path(id): Path<i64>,
 ) -> Result<Json<Value>, ApiError> {
-    if s.db.conn().execute(
+    if s.db.conn().execute_cached(
         "UPDATE plan_tasks SET done=1 WHERE id=?1 AND user_id=?2",
         params![id, u],
     )? == 0
@@ -577,9 +578,10 @@ async fn dashboard(
 ) -> Result<Json<Value>, ApiError> {
     let plan = make_plan(&s, u, false)?;
     let c = s.db.conn();
-    let profile=c.query_row("SELECT exam,target,est_listening,est_reading,est_writing,est_speaking,diagnostic_done,daily_minutes FROM profiles WHERE user_id=?1",[u],|r|Ok(json!({"exam":r.get::<_,String>(0)?,"target":r.get::<_,f64>(1)?,"listening":r.get::<_,Option<f64>>(2)?,"reading":r.get::<_,Option<f64>>(3)?,"writing":r.get::<_,Option<f64>>(4)?,"speaking":r.get::<_,Option<f64>>(5)?,"diagnostic_done":r.get::<_,bool>(6)?,"daily_minutes":r.get::<_,i64>(7)?}))).optional()?;
-    let mut st =
-        c.prepare("SELECT day,seconds FROM activity WHERE user_id=?1 ORDER BY day DESC LIMIT 120")?;
+    let profile=c.query_row_cached("SELECT exam,target,est_listening,est_reading,est_writing,est_speaking,diagnostic_done,daily_minutes FROM profiles WHERE user_id=?1",[u],|r|Ok(json!({"exam":r.get::<_,String>(0)?,"target":r.get::<_,f64>(1)?,"listening":r.get::<_,Option<f64>>(2)?,"reading":r.get::<_,Option<f64>>(3)?,"writing":r.get::<_,Option<f64>>(4)?,"speaking":r.get::<_,Option<f64>>(5)?,"diagnostic_done":r.get::<_,bool>(6)?,"daily_minutes":r.get::<_,i64>(7)?}))).optional()?;
+    let mut st = c.prepare_cached(
+        "SELECT day,seconds FROM activity WHERE user_id=?1 ORDER BY day DESC LIMIT 120",
+    )?;
     let activity = st
         .query_map([u], |r| {
             Ok(json!({"day":r.get::<_,String>(0)?,"seconds":r.get::<_,i64>(1)?}))
@@ -601,14 +603,15 @@ async fn dashboard(
             break;
         }
     }
-    let mut st=c.prepare("SELECT skill_tag,section,rating,n,correct FROM mastery WHERE user_id=?1 AND exam=(SELECT exam FROM profiles WHERE user_id=?1) ORDER BY rating LIMIT 8")?;
+    let mut st=c.prepare_cached("SELECT skill_tag,section,rating,n,correct FROM mastery WHERE user_id=?1 AND exam=(SELECT exam FROM profiles WHERE user_id=?1) ORDER BY rating LIMIT 8")?;
     let weak=st.query_map([u],|r|Ok(json!({"skill_tag":r.get::<_,String>(0)?,"section":r.get::<_,String>(1)?,"rating":r.get::<_,f64>(2)?,"n":r.get::<_,i64>(3)?,"correct":r.get::<_,i64>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
     let current_exam = profile
         .as_ref()
         .and_then(|p| p["exam"].as_str())
         .and_then(Exam::parse);
-    let mut cards =
-        c.prepare("SELECT word,entry_json,exam FROM review_cards WHERE user_id=?1 AND due_at<=?2")?;
+    let mut cards = c.prepare_cached(
+        "SELECT word,entry_json,exam FROM review_cards WHERE user_id=?1 AND due_at<=?2",
+    )?;
     let srs = cards
         .query_map(params![u, db::today()], |r| {
             Ok((
@@ -632,7 +635,7 @@ async fn dashboard(
         })
         .count();
     let errors = errors_due(&c, u)?;
-    let mut st=c.prepare("SELECT reason,COUNT(*) FROM reflections WHERE user_id=?1 GROUP BY reason ORDER BY COUNT(*) DESC")?;
+    let mut st=c.prepare_cached("SELECT reason,COUNT(*) FROM reflections WHERE user_id=?1 GROUP BY reason ORDER BY COUNT(*) DESC")?;
     let reflections = st
         .query_map([u], |r| {
             Ok(json!({"reason":r.get::<_,String>(0)?,"count":r.get::<_,i64>(1)?}))
@@ -649,14 +652,16 @@ async fn dashboard(
             p["speaking"].as_f64()?,
         ]))
     });
-    let mut st = c.prepare("SELECT json_extract(j.value,'$.category'),COUNT(*) FROM dictation_logs d,json_each(d.result_json,'$.diff') j WHERE d.user_id=?1 AND d.lang=?2 AND json_extract(j.value,'$.category') NOT IN ('correct','ok') GROUP BY json_extract(j.value,'$.category') ORDER BY COUNT(*) DESC")?;
+    let mut st = c.prepare_cached(
+        "SELECT category,n FROM dictation_categories WHERE user_id=?1 AND lang=?2 ORDER BY n DESC",
+    )?;
     let lang = current_exam.map_or("en", Exam::lang);
     let dictation_errors = st
         .query_map(params![u, lang], |r| {
             Ok(json!({"category":r.get::<_,String>(0)?,"count":r.get::<_,i64>(1)?}))
         })?
         .collect::<Result<Vec<_>, _>>()?;
-    let mut st = c.prepare(
+    let mut st = c.prepare_cached(
         "SELECT category,count FROM error_profile WHERE user_id=?1 ORDER BY count DESC LIMIT 8",
     )?;
     let error_profile = st
@@ -664,12 +669,12 @@ async fn dashboard(
             Ok(json!({"category":r.get::<_,String>(0)?,"count":r.get::<_,i64>(1)?}))
         })?
         .collect::<Result<Vec<_>, _>>()?;
-    let mut st = c.prepare("SELECT item_id,mode,seconds,words,finished_at FROM study_sessions WHERE user_id=?1 AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 20")?;
+    let mut st = c.prepare_cached("SELECT item_id,mode,seconds,words,finished_at FROM study_sessions WHERE user_id=?1 AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 20")?;
     let study = st.query_map([u],|r|Ok(json!({"item_id":r.get::<_,String>(0)?,"mode":r.get::<_,String>(1)?,"seconds":r.get::<_,i64>(2)?,"words":r.get::<_,i64>(3)?,"finished_at":r.get::<_,String>(4)?})))?.collect::<Result<Vec<_>,_>>()?;
     // Leeches sit outside review rotation, so they are not "due" (as in /api/courses).
     let leeches = crate::srs::leech_ids(&c, u, lang)?;
     let mut st =
-        c.prepare("SELECT word_id,due_at FROM course_cards WHERE user_id=?1 AND lang=?2")?;
+        c.prepare_cached("SELECT word_id,due_at FROM course_cards WHERE user_id=?1 AND lang=?2")?;
     let (mut learned, mut due) = (0, 0);
     let now = chrono::Utc::now().timestamp();
     for row in st.query_map(params![u, lang], |r| {
@@ -684,7 +689,7 @@ async fn dashboard(
     let sm2 = if lang == "en" { srs as i64 } else { 0 };
     let due_all = json!({"fsrs":due,"sm2":sm2,"total":due + sm2});
     let has_roadmap = match current_exam {
-        Some(e) => c.query_row(
+        Some(e) => c.query_row_cached(
             "SELECT EXISTS(SELECT 1 FROM roadmaps WHERE user_id=?1 AND exam=?2)",
             params![u, e.as_str()],
             |r| r.get::<_, bool>(0),
@@ -784,7 +789,7 @@ async fn start_study(
     let c = s.db.conn();
     crate::tests_api::ensure_unlocked(&c, u, &item.id)?;
     let now = chrono::Utc::now().timestamp();
-    c.execute(
+    c.execute_cached(
         "INSERT INTO study_sessions(user_id,item_id,mode,started_at) VALUES(?1,?2,?3,?4)",
         params![u, item.id, i.mode, now],
     )?;
@@ -802,7 +807,7 @@ async fn finish_study(
 ) -> Result<Json<Value>, ApiError> {
     let mut c = s.db.conn();
     let tx = c.transaction()?;
-    let row: Option<(String,i64,Option<i64>,Option<i64>)> = tx.query_row("SELECT item_id,started_at,seconds,words FROM study_sessions WHERE id=?1 AND user_id=?2",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?))).optional()?;
+    let row: Option<(String,i64,Option<i64>,Option<i64>)> = tx.query_row_cached("SELECT item_id,started_at,seconds,words FROM study_sessions WHERE id=?1 AND user_id=?2",params![id,u],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?))).optional()?;
     let (item_id, started, old_seconds, old_words) = row.ok_or_else(ApiError::not_found)?;
     let item = s.library.item(&item_id).ok_or_else(ApiError::not_found)?;
     // Japanese counts 文字 (kana + kanji); units() would see a kana run as one word.
@@ -829,11 +834,11 @@ async fn finish_study(
         if seconds == 0 {
             return Err(ApiError::bad_request("Phiên học cần ít nhất một giây"));
         }
-        tx.execute(
+        tx.execute_cached(
             "UPDATE study_sessions SET seconds=?1,words=?2,finished_at=datetime('now') WHERE id=?3",
             params![seconds, words, id],
         )?;
-        tx.execute("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),seconds])?;
+        tx.execute_cached("INSERT INTO activity(user_id,day,seconds) VALUES(?1,?2,?3) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds",params![u,db::today(),seconds])?;
     }
     tx.commit()?;
     Ok(Json(

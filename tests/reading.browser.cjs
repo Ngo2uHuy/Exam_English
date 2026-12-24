@@ -54,7 +54,11 @@ test('news: friendly errors, import, audio host, lookup, save card, highlight, b
     await page.goto(server.base + '/#/reading');
     await page.getByRole('heading',{name:'Tin tức & sách',level:1}).waitFor();
     await page.getByRole('heading',{name:'Brothers & Planes'}).waitFor();
+    await page.waitForFunction(() => document.querySelector('.news-card img.news-thumb')?.naturalWidth > 0);
     await shot(page,'reading-news-1280');
+    await page.getByRole('tab',{name:/Sách/}).click();
+    await page.waitForFunction(() => document.querySelector('.book-cover img')?.naturalWidth > 0);
+    await page.getByRole('tab',{name:/Tin/}).click();
     await page.getByRole('button',{name:'Đọc bài: Wire story'}).click();
     await page.getByText(/AP\/Reuters nên không thuộc phạm vi công cộng/).waitFor();
     await page.getByRole('button',{name:'Đọc bài: Evil redirect'}).click();

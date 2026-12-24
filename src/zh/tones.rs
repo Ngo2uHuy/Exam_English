@@ -10,6 +10,7 @@ use rusqlite::params;
 use serde::Deserialize;
 use serde_json::{Value, json};
 
+use crate::db::CachedExt;
 use crate::{
     api::{ApiError, AppState},
     auth::CurrentUser,
@@ -46,27 +47,47 @@ pub(crate) fn feedback(g: &PinyinGrade) -> &'static str {
 /// A two-syllable word usable for drills.
 struct Cand<'a> {
     word: &'a CourseWord,
+    combo: &'a str,
+    base: &'a str,
+}
+
+/// Drill words found once per library (`Library::zh_tone_words`): pinyin is split for every
+/// Chinese word, too slow to repeat per request.
+pub(crate) struct ToneWord {
+    word: usize,
     combo: String,
     base: String,
 }
 
 fn candidates(lib: &crate::content::Library) -> Vec<Cand<'_>> {
-    lib.course_words
+    lib.zh_tone_words
+        .get_or_init(|| {
+            lib.course_words
+                .iter()
+                .enumerate()
+                .filter(|(_, w)| lib.course_word_lang(w) == "zh")
+                .filter_map(|(i, w)| {
+                    let z = w.zh.as_ref()?;
+                    let han =
+                        w.term.chars().count() == 2 && crate::zh::text::count_han(&w.term) == 2;
+                    let syl = split_syllables(&z.pinyin).unwrap_or_default();
+                    (han && syl.len() == 2 && syl.iter().all(|s| s.tone <= 4)).then(|| ToneWord {
+                        word: i,
+                        combo: syl.iter().map(|s| digit(s.tone)).collect(),
+                        base: syl
+                            .iter()
+                            .map(|s| s.base.as_str())
+                            .collect::<Vec<_>>()
+                            .join(" "),
+                    })
+                })
+                .collect()
+        })
         .iter()
-        .filter(|w| lib.course_word_lang(w) == "zh")
-        .filter_map(|w| {
-            let z = w.zh.as_ref()?;
-            let han = w.term.chars().count() == 2 && crate::zh::text::count_han(&w.term) == 2;
-            let syl = split_syllables(&z.pinyin).unwrap_or_default();
-            (han && syl.len() == 2 && syl.iter().all(|s| s.tone <= 4)).then(|| Cand {
-                word: w,
-                combo: syl.iter().map(|s| digit(s.tone)).collect(),
-                base: syl
-                    .iter()
-                    .map(|s| s.base.as_str())
-                    .collect::<Vec<_>>()
-                    .join(" "),
-            })
+        .map(|t| Cand {
+            word: &lib.course_words[t.word],
+            combo: &t.combo,
+            base: &t.base,
         })
         .collect()
 }
@@ -81,7 +102,7 @@ fn all_combos() -> Vec<String> {
 /// attempts/correct per expected combo, and the most frequent mistakes.
 fn stats(c: &rusqlite::Connection, user: i64) -> Result<Value, ApiError> {
     let mut by: HashMap<String, (i64, i64)> = HashMap::new();
-    let mut st = c.prepare("SELECT expected,COUNT(*),COALESCE(SUM(correct),0) FROM zh_tone_log WHERE user_id=?1 GROUP BY expected")?;
+    let mut st = c.prepare_cached("SELECT expected,COUNT(*),COALESCE(SUM(correct),0) FROM zh_tone_log WHERE user_id=?1 GROUP BY expected")?;
     for r in st.query_map(params![user], |r| {
         Ok((
             r.get::<_, String>(0)?,
@@ -92,7 +113,7 @@ fn stats(c: &rusqlite::Connection, user: i64) -> Result<Value, ApiError> {
         let (k, a, ok) = r?;
         by.insert(k, (a, ok));
     }
-    let mut st = c.prepare("SELECT expected,answered,COUNT(*) FROM zh_tone_log WHERE user_id=?1 AND correct=0 GROUP BY expected,answered ORDER BY COUNT(*) DESC,expected,answered LIMIT 10")?;
+    let mut st = c.prepare_cached("SELECT expected,answered,COUNT(*) FROM zh_tone_log WHERE user_id=?1 AND correct=0 GROUP BY expected,answered ORDER BY COUNT(*) DESC,expected,answered LIMIT 10")?;
     let confusions = st
         .query_map(params![user], |r| {
             Ok(json!({"expected":r.get::<_,String>(0)?,"answered":r.get::<_,String>(1)?,"count":r.get::<_,i64>(2)?}))
@@ -118,7 +139,7 @@ fn recent(
     mode: &str,
     window: u32,
 ) -> rusqlite::Result<(i64, i64)> {
-    c.query_row(
+    c.query_row_cached(
         "SELECT COUNT(*),COALESCE(SUM(correct),0) FROM (SELECT correct FROM zh_tone_log WHERE user_id=?1 AND mode=?2 ORDER BY id DESC LIMIT ?3)",
         params![user, mode, window],
         |r| Ok((r.get(0)?, r.get(1)?)),
@@ -171,7 +192,7 @@ fn recent_by_combo(
     c: &rusqlite::Connection,
     user: i64,
 ) -> rusqlite::Result<HashMap<String, (i64, i64)>> {
-    let mut st = c.prepare("SELECT expected,COUNT(*),COALESCE(SUM(correct),0) FROM (SELECT expected,correct,ROW_NUMBER() OVER (PARTITION BY expected ORDER BY id DESC) rn FROM zh_tone_log WHERE user_id=?1) WHERE rn<=?2 GROUP BY expected")?;
+    let mut st = c.prepare_cached("SELECT expected,COUNT(*),COALESCE(SUM(correct),0) FROM (SELECT expected,correct,ROW_NUMBER() OVER (PARTITION BY expected ORDER BY id DESC) rn FROM zh_tone_log WHERE user_id=?1) WHERE rn<=?2 GROUP BY expected")?;
     st.query_map(params![user, RECENT_PER_COMBO], |r| {
         Ok((r.get(0)?, (r.get(1)?, r.get(2)?)))
     })?
@@ -252,10 +273,10 @@ pub async fn drill(
         let p = pairs[rng.random_range(0..pairs.len())];
         json!({"word":word_json(p.word),"combo":p.combo})
     });
-    let mut options = vec![pick.combo.clone()];
+    let mut options = vec![pick.combo.to_owned()];
     for p in &pairs {
-        if !options.contains(&p.combo) && options.len() < 4 {
-            options.push(p.combo.clone());
+        if !options.iter().any(|o| o == p.combo) && options.len() < 4 {
+            options.push(p.combo.to_owned());
         }
     }
     let mut fill = combos.clone();
@@ -314,7 +335,7 @@ pub async fn answer(
         .find(|c| c.word.id == input.word_id)
         .ok_or_else(ApiError::not_found)?;
     let z = target.word.zh.as_ref().ok_or_else(ApiError::not_found)?;
-    let spoken = spoken_combo(&target.word.term, &target.combo);
+    let spoken = spoken_combo(&target.word.term, target.combo);
     let (correct, answered, feedback) = if input.mode == "listen" {
         let digits: String = input
             .answer
@@ -339,10 +360,10 @@ pub async fn answer(
         let heard = cands
             .iter()
             .find(|c| c.word.term == norm)
-            .map_or_else(|| "?".to_string(), |c| c.combo.clone());
+            .map_or_else(|| "?".to_string(), |c| c.combo.to_owned());
         (
             ok,
-            if ok { target.combo.clone() } else { heard },
+            if ok { target.combo.to_owned() } else { heard },
             if ok { "ok" } else { "wrong" },
         )
     } else {
@@ -357,7 +378,7 @@ pub async fn answer(
         (g == PinyinGrade::Correct, answered, feedback(&g))
     };
     let c = s.db.conn();
-    c.execute(
+    c.execute_cached(
         "INSERT INTO zh_tone_log(user_id,word_id,expected,answered,mode,correct) VALUES(?1,?2,?3,?4,?5,?6)",
         params![u, target.word.id, target.combo, answered, input.mode, correct],
     )?;
