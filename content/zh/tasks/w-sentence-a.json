@@ -1,0 +1,170 @@
+{
+  "tasks": [
+    {
+      "id": "zh-w-sentence-01",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đặt câu: 照片",
+      "topic": "daily_life",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một cô gái cầm ảnh gia đình cho bạn xem.",
+      "keywords": [
+        "照片"
+      ],
+      "min_chars": 6,
+      "time_minutes": 3,
+      "tips_vi": "Dùng 照片 làm tân ngữ hoặc chủ ngữ; nhớ lượng từ 张: 这张照片. Viết đúng một câu, kết thúc bằng 。",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "这张照片很漂亮。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "我喜欢看旧照片。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-w-sentence-02",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đặt câu: 图书馆",
+      "topic": "school",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một nam sinh đang đọc sách trong thư viện.",
+      "keywords": [
+        "图书馆"
+      ],
+      "min_chars": 6,
+      "time_minutes": 3,
+      "tips_vi": "Thường đi với giới từ 在/去: 在图书馆…, 去图书馆…. Đừng quên động từ chính.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "我常常去图书馆看书。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "他在图书馆学习。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 3",
+          "text": "图书馆在学校的后面。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-w-sentence-03",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đặt câu: 每天 + 运动",
+      "topic": "health",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một người đàn ông chạy bộ vào buổi sáng.",
+      "keywords": [
+        "每天",
+        "运动"
+      ],
+      "min_chars": 6,
+      "time_minutes": 3,
+      "tips_vi": "Có hai từ cho sẵn, phải dùng cả hai. 每天 đứng trước động từ: 每天都运动.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "我每天早上都运动。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "他每天运动一个小时。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-w-sentence-04",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đặt câu: 生病",
+      "topic": "health",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một cậu bé nằm trên giường, mẹ đang đo nhiệt độ.",
+      "keywords": [
+        "生病"
+      ],
+      "min_chars": 6,
+      "time_minutes": 3,
+      "tips_vi": "生病 là động từ nhưng không có tân ngữ; có thể thêm 了 ở cuối: 他生病了.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "我昨天生病了，没有去上班。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "他生病了，所以去医院看病。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-w-sentence-05",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đặt câu: 礼物",
+      "topic": "daily_life",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một cô gái nhận hộp quà sinh nhật từ bạn.",
+      "keywords": [
+        "礼物"
+      ],
+      "min_chars": 6,
+      "time_minutes": 3,
+      "tips_vi": "Lượng từ của 礼物 là 个: 一个礼物. Có thể dùng 送 (tặng) làm động từ.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "朋友送我一个礼物。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "我想给妈妈买一个礼物。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 3",
+          "text": "今天是我的生日，朋友送了我一个礼物。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    }
+  ]
+}

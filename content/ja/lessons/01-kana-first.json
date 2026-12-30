@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-ja-kana-first",
+      "exam": "jlpt",
+      "skill": "general",
+      "section": null,
+      "title": "Học kana trước: lộ trình 14 ngày và cổng qua bài",
+      "level_min": 1,
+      "order": 1,
+      "body_md": "## Mục tiêu\nĐọc được hiragana và katakana trước khi học từ vựng và ngữ pháp. JLPT N5 yêu cầu đọc được hiragana, katakana và kanji cơ bản, nên kana là nền của mọi thứ sau đó. Hãy dành tối đa 14 ngày cho giai đoạn này, rồi chuyển sang từ vựng.\n\n## Lộ trình gợi ý\n- **Tuần 1: hiragana.** 46 âm cơ bản (あ, か, さ, た, な, は, ま, や, ら, わ, ん), rồi âm đục và bán đục (が, ざ, だ, ば, ぱ), rồi âm ghép (きゃ, しゅ, ちょ).\n- **Tuần 2: katakana.** Học cùng cấu trúc, rồi thêm các âm đặc biệt: trường âm (ー), っ nhỏ, và các âm mở rộng như ティ, ファ, ヴ.\n- Mỗi ngày: 10 đến 15 chữ mới, và ôn lại các chữ cũ trước khi học chữ mới.\n\n## Cách nhớ: móc nhớ hình và âm\nGắn mỗi chữ với một hình ảnh có âm gần giống. Ví dụ: **さ (sa)** giống cái rìu chẻ ra, **る (ru)** giống con rùa cuộn đuôi, **ぬ (nu)** và **め (me)** là hai chữ dễ nhầm, nên đặt cạnh nhau để so sánh. Tự bịa hình ảnh của mình nhớ lâu hơn hình ảnh người khác đưa.\n\n## Romaji chỉ là trợ giúp tạm thời\nTrong giai đoạn này, bạn có thể bật romaji để kiểm tra đáp án. Sau cổng, hãy tắt để đọc thẳng từ kana. Đọc nhiều bằng kana từ sớm giúp bạn không phụ thuộc vào cách viết romaji.\n\n## Cổng qua bài (mục tiêu)\n- Đạt từ 90% đúng trong 100 lượt kana gần nhất (đọc và nghe).\n- Đạt từ 85% đúng ở các cặp âm đặc biệt (trường âm, っ, âm đục, âm ghép).\nĐạt cổng thì chuyển sang từ vựng. Chưa đạt thì ôn thêm vài ngày, không cần học từ vựng chồng chéo.\n\n## Sau cổng\nVẫn luyện 5 phút, vài buổi mỗi tuần cho các cặp dễ nhầm và âm đặc biệt, cho đến khi lỗi dưới 10%. Âm đặc biệt là điểm yếu dai dẳng của người Việt, bỏ luyện sớm thì lỗi quay lại."
+    }
+  ]
+}

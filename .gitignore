@@ -1,0 +1,22 @@
+/target
+/exam_english.db*
+/legacy/englishmomo/private/
+/local/
+/content/tooich-private/
+/content/assets/tooich-*
+/data/tooich/
+/data/content/
+/data/online/
+/data/exams/
+
+# Tool/editor state and logs — machine-specific, not source
+*.log
+.claude/
+.serena/
+.vscode/
+.idea/
+node_modules/
+.env
+.env.*
+Thumbs.db
+.DS_Store

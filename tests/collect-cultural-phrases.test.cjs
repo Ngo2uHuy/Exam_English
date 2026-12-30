@@ -1,0 +1,2 @@
+const{test}=require('node:test'),assert=require('node:assert/strict');const{stripWiki,parseProverbs}=require('../scripts/collect/collect-cultural-phrases.cjs');
+test('parse only top-level proverb bullets and remove citation markup',()=>{const rows=parseProverbs('* Actions speak louder than words.\n** {{cite book|title=source}}\n* [[A stitch in time]] saves nine.\n* Actions speak louder than words.');assert.deepEqual(rows.map(r=>r.text),['Actions speak louder than words.','A stitch in time saves nine.']);assert.equal(stripWiki("''break the ice''"),'break the ice');});

@@ -1,0 +1,238 @@
+# Lô 012 N2 · AI (Claude) · 2026-12-25 · đầu vào: scripts/ja/data/import/n2.tsv.
+# Nghĩa Việt AI dịch cho kanji N2 chưa có trong bảng (draft, chờ rà); hanviet chọn âm thông dụng.
+kanji:乱|meaning_vi|loạn lạc; rối loạn|kanjidic2~ai
+kanji:了|meaning_vi|hoàn tất|kanjidic2~ai
+kanji:仏|meaning_vi|Phật; nước Pháp|kanjidic2~ai
+kanji:令|meaning_vi|mệnh lệnh|kanjidic2~ai
+kanji:仲|meaning_vi|quan hệ giữa người; trung gian|kanjidic2~ai
+kanji:伸|meaning_vi|duỗi ra; kéo dài|kanjidic2~ai
+kanji:伺|meaning_vi|thăm hỏi; hỏi (khiêm nhường)|kanjidic2~ai
+kanji:依|meaning_vi|dựa vào|kanjidic2~ai
+kanji:個|meaning_vi|cá thể; cái (đơn vị đếm)|kanjidic2~ai
+kanji:停|meaning_vi|dừng lại|kanjidic2~ai
+kanji:傾|meaning_vi|nghiêng|kanjidic2~ai
+kanji:像|meaning_vi|tượng; hình ảnh|kanjidic2~ai
+kanji:兆|meaning_vi|điềm báo; nghìn tỷ|kanjidic2~ai
+kanji:児|meaning_vi|trẻ nhỏ|kanjidic2~ai
+kanji:党|meaning_vi|đảng phái|kanjidic2~ai
+kanji:兵|meaning_vi|lính|kanjidic2~ai
+kanji:冊|meaning_vi|quyển (đếm sách)|kanjidic2~ai
+kanji:再|meaning_vi|lại lần nữa|kanjidic2~ai
+kanji:凍|meaning_vi|đóng băng|kanjidic2~ai
+kanji:刊|meaning_vi|xuất bản|kanjidic2~ai
+kanji:刷|meaning_vi|in ấn|kanjidic2~ai
+kanji:券|meaning_vi|vé, phiếu|kanjidic2~ai
+kanji:刺|meaning_vi|đâm; cái gai|kanjidic2~ai
+kanji:副|meaning_vi|phó, phụ|kanjidic2~ai
+kanji:劇|meaning_vi|kịch|kanjidic2~ai
+kanji:効|meaning_vi|hiệu quả|kanjidic2~ai
+kanji:勇|meaning_vi|dũng cảm|kanjidic2~ai
+kanji:募|meaning_vi|chiêu mộ|kanjidic2~ai
+kanji:匹|meaning_vi|con (đếm con vật); ngang bằng|kanjidic2~ai
+kanji:区|meaning_vi|khu vực; quận|kanjidic2~ai
+kanji:協|meaning_vi|hợp tác|kanjidic2~ai
+kanji:占|meaning_vi|chiếm; bói toán|kanjidic2~ai
+kanji:印|meaning_vi|con dấu; dấu hiệu|kanjidic2~ai
+kanji:双|meaning_vi|đôi, cặp|kanjidic2~ai
+kanji:叫|meaning_vi|kêu, hét|kanjidic2~ai
+kanji:各|meaning_vi|mỗi, các|kanjidic2~ai
+kanji:含|meaning_vi|bao gồm; ngậm|kanjidic2~ai
+kanji:営|meaning_vi|kinh doanh|kanjidic2~ai
+kanji:囲|meaning_vi|bao vây|kanjidic2~ai
+kanji:圧|meaning_vi|áp lực|kanjidic2~ai
+kanji:均|meaning_vi|đồng đều|kanjidic2~ai
+kanji:型|meaning_vi|khuôn; kiểu|kanjidic2~ai
+kanji:埋|meaning_vi|chôn, lấp|kanjidic2~ai
+kanji:城|meaning_vi|thành lũy|kanjidic2~ai
+kanji:域|meaning_vi|khu vực, phạm vi|kanjidic2~ai
+kanji:塔|meaning_vi|tháp|kanjidic2~ai
+kanji:境|meaning_vi|ranh giới|kanjidic2~ai
+kanji:央|meaning_vi|trung ương, giữa|kanjidic2~ai
+kanji:姓|meaning_vi|họ (tên họ)|kanjidic2~ai
+kanji:委|meaning_vi|ủy thác; ủy ban|kanjidic2~ai
+kanji:孫|meaning_vi|cháu (của ông bà)|kanjidic2~ai
+kanji:宇|meaning_vi|vũ trụ; mái hiên|kanjidic2~ai
+kanji:宝|meaning_vi|báu vật|kanjidic2~ai
+kanji:専|meaning_vi|chuyên môn; riêng|kanjidic2~ai
+kanji:尊|meaning_vi|tôn kính|kanjidic2~ai
+kanji:導|meaning_vi|dẫn dắt|kanjidic2~ai
+kanji:層|meaning_vi|tầng lớp|kanjidic2~ai
+kanji:岩|meaning_vi|đá tảng|kanjidic2~ai
+kanji:州|meaning_vi|bang; châu|kanjidic2~ai
+kanji:巨|meaning_vi|to lớn|kanjidic2~ai
+kanji:巻|meaning_vi|cuộn; quyển|kanjidic2~ai
+kanji:希|meaning_vi|hy vọng; hiếm|kanjidic2~ai
+kanji:帯|meaning_vi|dây đai; dải|kanjidic2~ai
+kanji:幅|meaning_vi|bề rộng|kanjidic2~ai
+kanji:干|meaning_vi|phơi khô|kanjidic2~ai
+kanji:幼|meaning_vi|thơ ấu|kanjidic2~ai
+kanji:庁|meaning_vi|cơ quan nhà nước|kanjidic2~ai
+kanji:床|meaning_vi|sàn, giường|kanjidic2~ai
+kanji:底|meaning_vi|đáy|kanjidic2~ai
+kanji:府|meaning_vi|phủ (đơn vị hành chính)|kanjidic2~ai
+kanji:延|meaning_vi|kéo dài, hoãn|kanjidic2~ai
+kanji:快|meaning_vi|dễ chịu|kanjidic2~ai
+kanji:恋|meaning_vi|tình yêu|kanjidic2~ai
+kanji:患|meaning_vi|mắc bệnh|kanjidic2~ai
+kanji:悩|meaning_vi|phiền não|kanjidic2~ai
+kanji:憎|meaning_vi|căm ghét|kanjidic2~ai
+kanji:担|meaning_vi|gánh vác|kanjidic2~ai
+kanji:挟|meaning_vi|kẹp vào|kanjidic2~ai
+kanji:捜|meaning_vi|lục tìm|kanjidic2~ai
+kanji:掘|meaning_vi|đào|kanjidic2~ai
+kanji:採|meaning_vi|hái; tuyển chọn|kanjidic2~ai
+kanji:接|meaning_vi|tiếp xúc|kanjidic2~ai
+kanji:損|meaning_vi|tổn hại|kanjidic2~ai
+kanji:改|meaning_vi|sửa đổi|kanjidic2~ai
+kanji:敬|meaning_vi|kính trọng|kanjidic2~ai
+kanji:旧|meaning_vi|cũ|kanjidic2~ai
+kanji:昇|meaning_vi|thăng lên|kanjidic2~ai
+kanji:暴|meaning_vi|bạo lực|kanjidic2~ai
+kanji:札|meaning_vi|thẻ, tờ tiền|kanjidic2~ai
+kanji:材|meaning_vi|vật liệu; gỗ|kanjidic2~ai
+kanji:板|meaning_vi|tấm ván|kanjidic2~ai
+kanji:枚|meaning_vi|tờ, tấm (đơn vị đếm)|kanjidic2~ai
+kanji:枯|meaning_vi|héo khô|kanjidic2~ai
+kanji:柱|meaning_vi|cột trụ|kanjidic2~ai
+kanji:査|meaning_vi|điều tra, kiểm tra|kanjidic2~ai
+kanji:栄|meaning_vi|phồn vinh|kanjidic2~ai
+kanji:根|meaning_vi|rễ|kanjidic2~ai
+kanji:械|meaning_vi|máy móc|kanjidic2~ai
+kanji:極|meaning_vi|cực điểm|kanjidic2~ai
+kanji:欧|meaning_vi|châu Âu|kanjidic2~ai
+kanji:武|meaning_vi|võ|kanjidic2~ai
+kanji:殿|meaning_vi|cung điện; ngài|kanjidic2~ai
+kanji:毒|meaning_vi|chất độc|kanjidic2~ai
+kanji:氷|meaning_vi|nước đá|kanjidic2~ai
+kanji:永|meaning_vi|vĩnh viễn|kanjidic2~ai
+kanji:汗|meaning_vi|mồ hôi|kanjidic2~ai
+kanji:沈|meaning_vi|chìm|kanjidic2~ai
+kanji:河|meaning_vi|sông lớn|kanjidic2~ai
+kanji:油|meaning_vi|dầu|kanjidic2~ai
+kanji:況|meaning_vi|tình hình|kanjidic2~ai
+kanji:泉|meaning_vi|suối|kanjidic2~ai
+kanji:波|meaning_vi|sóng|kanjidic2~ai
+kanji:浴|meaning_vi|tắm|kanjidic2~ai
+kanji:涙|meaning_vi|nước mắt|kanjidic2~ai
+kanji:液|meaning_vi|chất lỏng|kanjidic2~ai
+kanji:混|meaning_vi|trộn lẫn|kanjidic2~ai
+kanji:清|meaning_vi|trong sạch|kanjidic2~ai
+kanji:減|meaning_vi|giảm|kanjidic2~ai
+kanji:測|meaning_vi|đo lường|kanjidic2~ai
+kanji:湾|meaning_vi|vịnh|kanjidic2~ai
+kanji:湿|meaning_vi|ẩm ướt|kanjidic2~ai
+kanji:溶|meaning_vi|tan chảy|kanjidic2~ai
+kanji:滴|meaning_vi|giọt|kanjidic2~ai
+kanji:漁|meaning_vi|đánh cá|kanjidic2~ai
+kanji:濃|meaning_vi|đậm đặc|kanjidic2~ai
+kanji:炭|meaning_vi|than|kanjidic2~ai
+kanji:照|meaning_vi|chiếu sáng|kanjidic2~ai
+kanji:燃|meaning_vi|cháy|kanjidic2~ai
+kanji:燥|meaning_vi|khô ráo|kanjidic2~ai
+kanji:爆|meaning_vi|nổ|kanjidic2~ai
+kanji:版|meaning_vi|bản in; phiên bản|kanjidic2~ai
+kanji:玉|meaning_vi|ngọc; viên tròn|kanjidic2~ai
+kanji:畜|meaning_vi|gia súc|kanjidic2~ai
+kanji:略|meaning_vi|lược bỏ|kanjidic2~ai
+kanji:療|meaning_vi|chữa trị|kanjidic2~ai
+kanji:皮|meaning_vi|da, vỏ|kanjidic2~ai
+kanji:省|meaning_vi|bộ (cơ quan); lược bớt|kanjidic2~ai
+kanji:県|meaning_vi|tỉnh|kanjidic2~ai
+kanji:硬|meaning_vi|cứng|kanjidic2~ai
+kanji:禁|meaning_vi|cấm|kanjidic2~ai
+kanji:秒|meaning_vi|giây|kanjidic2~ai
+kanji:税|meaning_vi|thuế|kanjidic2~ai
+kanji:童|meaning_vi|trẻ em|kanjidic2~ai
+kanji:竹|meaning_vi|cây tre|kanjidic2~ai
+kanji:算|meaning_vi|tính toán|kanjidic2~ai
+kanji:管|meaning_vi|ống; quản lý|kanjidic2~ai
+kanji:築|meaning_vi|xây dựng|kanjidic2~ai
+kanji:籍|meaning_vi|hộ tịch|kanjidic2~ai
+kanji:粉|meaning_vi|bột|kanjidic2~ai
+kanji:粒|meaning_vi|hạt|kanjidic2~ai
+kanji:純|meaning_vi|thuần khiết|kanjidic2~ai
+kanji:総|meaning_vi|tổng thể|kanjidic2~ai
+kanji:編|meaning_vi|biên soạn; đan|kanjidic2~ai
+kanji:績|meaning_vi|thành tích|kanjidic2~ai
+kanji:缶|meaning_vi|lon, hộp thiếc|kanjidic2~ai
+kanji:署|meaning_vi|sở; ký tên|kanjidic2~ai
+kanji:群|meaning_vi|bầy, nhóm|kanjidic2~ai
+kanji:羽|meaning_vi|lông vũ; cánh|kanjidic2~ai
+kanji:翌|meaning_vi|kế tiếp, sau|kanjidic2~ai
+kanji:耕|meaning_vi|cày cấy|kanjidic2~ai
+kanji:肌|meaning_vi|làn da|kanjidic2~ai
+kanji:肩|meaning_vi|vai|kanjidic2~ai
+kanji:肯|meaning_vi|khẳng định|kanjidic2~ai
+kanji:胃|meaning_vi|dạ dày|kanjidic2~ai
+kanji:胸|meaning_vi|ngực|kanjidic2~ai
+kanji:脂|meaning_vi|mỡ|kanjidic2~ai
+kanji:脳|meaning_vi|não|kanjidic2~ai
+kanji:腰|meaning_vi|eo, hông|kanjidic2~ai
+kanji:膚|meaning_vi|da|kanjidic2~ai
+kanji:臓|meaning_vi|nội tạng|kanjidic2~ai
+kanji:臣|meaning_vi|bề tôi|kanjidic2~ai
+kanji:航|meaning_vi|đi biển, hàng không|kanjidic2~ai
+kanji:般|meaning_vi|chung; loại|kanjidic2~ai
+kanji:芸|meaning_vi|nghệ thuật|kanjidic2~ai
+kanji:荒|meaning_vi|hoang dã; dữ dội|kanjidic2~ai
+kanji:著|meaning_vi|trứ tác; nổi bật|kanjidic2~ai
+kanji:蒸|meaning_vi|hấp; bốc hơi|kanjidic2~ai
+kanji:衣|meaning_vi|y phục|kanjidic2~ai
+kanji:被|meaning_vi|bị; che phủ|kanjidic2~ai
+kanji:装|meaning_vi|trang phục; giả trang|kanjidic2~ai
+kanji:補|meaning_vi|bổ sung|kanjidic2~ai
+kanji:訓|meaning_vi|răn dạy; âm kun|kanjidic2~ai
+kanji:設|meaning_vi|thiết lập|kanjidic2~ai
+kanji:詞|meaning_vi|từ ngữ|kanjidic2~ai
+kanji:詰|meaning_vi|nhồi chặt; dồn hỏi|kanjidic2~ai
+kanji:諸|meaning_vi|các, nhiều|kanjidic2~ai
+kanji:谷|meaning_vi|thung lũng|kanjidic2~ai
+kanji:豊|meaning_vi|phong phú|kanjidic2~ai
+kanji:象|meaning_vi|con voi; hình tượng|kanjidic2~ai
+kanji:貝|meaning_vi|sò, ốc|kanjidic2~ai
+kanji:貨|meaning_vi|hàng hóa; tiền tệ|kanjidic2~ai
+kanji:販|meaning_vi|buôn bán|kanjidic2~ai
+kanji:貯|meaning_vi|tích trữ|kanjidic2~ai
+kanji:賞|meaning_vi|giải thưởng|kanjidic2~ai
+kanji:賢|meaning_vi|thông minh|kanjidic2~ai
+kanji:超|meaning_vi|vượt qua; siêu|kanjidic2~ai
+kanji:跡|meaning_vi|dấu vết|kanjidic2~ai
+kanji:軍|meaning_vi|quân đội|kanjidic2~ai
+kanji:軒|meaning_vi|mái hiên; nóc nhà (đơn vị đếm)|kanjidic2~ai
+kanji:軟|meaning_vi|mềm|kanjidic2~ai
+kanji:農|meaning_vi|nông nghiệp|kanjidic2~ai
+kanji:述|meaning_vi|trình bày|kanjidic2~ai
+kanji:逆|meaning_vi|ngược|kanjidic2~ai
+kanji:造|meaning_vi|chế tạo|kanjidic2~ai
+kanji:量|meaning_vi|số lượng|kanjidic2~ai
+kanji:針|meaning_vi|cái kim|kanjidic2~ai
+kanji:鈍|meaning_vi|cùn; chậm|kanjidic2~ai
+kanji:鉱|meaning_vi|khoáng sản|kanjidic2~ai
+kanji:銅|meaning_vi|đồng (kim loại)|kanjidic2~ai
+kanji:鋭|meaning_vi|sắc bén|kanjidic2~ai
+kanji:録|meaning_vi|ghi chép|kanjidic2~ai
+kanji:防|meaning_vi|phòng ngừa|kanjidic2~ai
+kanji:陸|meaning_vi|đất liền|kanjidic2~ai
+kanji:隻|meaning_vi|chiếc (đếm tàu thuyền)|kanjidic2~ai
+kanji:雇|meaning_vi|thuê người|kanjidic2~ai
+kanji:革|meaning_vi|da thuộc; cải cách|kanjidic2~ai
+kanji:順|meaning_vi|thứ tự; thuận theo|kanjidic2~ai
+kanji:預|meaning_vi|gửi giữ|kanjidic2~ai
+kanji:領|meaning_vi|lãnh thổ; thống lĩnh|kanjidic2~ai
+kanji:額|meaning_vi|trán; số tiền; khung tranh|kanjidic2~ai
+kanji:香|meaning_vi|hương thơm|kanjidic2~ai
+kanji:骨|meaning_vi|xương|kanjidic2~ai
+kanji:麦|meaning_vi|lúa mạch|kanjidic2~ai
+kanji:齢|meaning_vi|tuổi|kanjidic2~ai
+kanji:占|hanviet|chiếm|kanjidic2
+kanji:営|hanviet|doanh|kanjidic2
+kanji:帯|hanviet|đới|kanjidic2
+kanji:採|hanviet|thái|kanjidic2
+kanji:刊|hanviet|san|kanjidic2
+kanji:刺|hanviet|thích|kanjidic2
+kanji:伺|hanviet|tứ|kanjidic2
+kanji:幅|hanviet|bức|kanjidic2
+kanji:豊|hanviet|phong|kanjidic2
+kanji:芸|hanviet|nghệ|manual
+kanji:県|hanviet|huyện|manual
+kanji:延|hanviet|diên|manual

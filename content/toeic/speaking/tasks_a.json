@@ -1,0 +1,580 @@
+{
+  "tasks": [
+    {
+      "id": "toeic-s-ra-001",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 2,
+      "title": "In-flight announcement",
+      "topic": "travel",
+      "prompt": "Read the text aloud.\n\nGood morning, passengers, and welcome aboard Flight 482 to Vancouver. Our flight time today will be approximately three hours and twenty minutes. Please fasten your seat belts, put your carry-on bags under the seat in front of you, and turn off all electronic devices. Our crew will be serving drinks, snacks, and a light meal shortly after takeoff.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Trong 45 giây chuẩn bị: đọc thầm, gạch chân từ khó (approximately, electronic), đánh dấu chỗ ngắt hơi. Với danh sách 3 mục (belts, bags, devices; drinks, snacks, meal): hai mục đầu lên giọng nhẹ, mục cuối xuống giọng. Phát âm rõ âm cuối /s/, /t/, /d/: seat belts, flight, minutes, devices - người Việt hay bỏ âm này. Giữ tốc độ đều, không đọc nhanh.",
+      "outline_vi": "Nhóm ngắt hơi (/ = ngắt ngắn, // = ngắt dài; CHỮ HOA = nhấn): Good MORning, PASsengers, / and WELcome aboard / FLIGHT four-eight-TWO / to VanCOUver. // Our FLIGHT time toDAY / will be aPPROXimately / three HOURS / and TWENty MINutes. // Please FASten your seat BELTS ↗, / put your CARry-on BAGS ↗ / under the SEAT in FRONT of you, ↗ / and turn OFF all electRONic deVICes ↘. ...  Danh sách drinks ↗, SNACKS ↗, and a light MEAL ↘.",
+      "useful_language": [
+        "approximately /əˈprɒksɪmətli/ - nhấn âm 2",
+        "electronic /ɪˌlekˈtrɒnɪk/ - nhấn âm 3",
+        "passengers /ˈpæsɪndʒəz/ - đọc rõ /z/ cuối",
+        "carry-on bags",
+        "takeoff /ˈteɪkɒf/",
+        "light meal",
+        "seat belts - đọc rõ /s/ và /t/",
+        "devices /dɪˈvaɪsɪz/ - nhấn âm 2"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "Good MORning, PASsengers, / and WELcome aboard / FLIGHT four-eight-TWO / to VanCOUver. // Our FLIGHT time toDAY / will be aPPROXimately / three HOURS / and TWENty MINutes. // Please FASten your seat BELTS, / put your CARry-on BAGS / under the SEAT / in FRONT of you, / and turn OFF all electRONic deVICes. // Our CREW will be SERVing DRINKS, / SNACKS, / and a light MEAL / SHORTly after TAKEoff.",
+          "comment_vi": "Bản đọc mẫu có dấu nhấn và ngắt hơi. Ngắt theo cụm ý nghĩa, danh sách lên-lên-xuống, âm cuối được phát âm đầy đủ, tốc độ đều nên đạt điểm tối đa về phát âm và ngữ điệu."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "toeic-s-ra-002",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 1,
+      "title": "Furniture store advertisement",
+      "topic": "shopping",
+      "prompt": "Read the text aloud.\n\nLooking for a fresh start? Visit Greenway Furniture this weekend and save up to fifty percent on sofas, tables, bookshelves, and lamps. Our friendly staff is ready to help you find the perfect pieces for your home. The sale begins on Friday, March third, and ends Sunday at six P.M. Do not miss it!",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Quảng cáo cần giọng tự nhiên, nhiệt tình hơn: câu hỏi mở đầu 'Looking for a fresh start?' lên giọng ở cuối. Danh sách 4 mục (sofas, tables, bookshelves, lamps): lên - lên - lên - xuống. Cẩn thận /θ/ trong 'third', âm cuối /s/ ở sofas, tables, lamps, bookshelves.",
+      "outline_vi": "LOOKing for a fresh START? ↗ // VISit GREENway FURniture this WEEKend / and SAVE up to FIFty perCENT / on SOfas ↗, TAbles ↗, BOOKshelves ↗, and LAMPS ↘. // Our FRIENDly STAFF / is READy to HELP you / FIND the PERfect PIEces / for your HOME. // The SALE beGINS / on FRIday, / MARCH THIRD, / and ENDS SUNday / at SIX P.M. // Do NOT MISS it!",
+      "useful_language": [
+        "furniture /ˈfɜːnɪtʃə/ - không đọc 'fur-ni-ture' ba âm tiết rõ",
+        "percent /pəˈsent/ - nhấn âm 2",
+        "bookshelves /ˈbʊkʃelvz/",
+        "perfect /ˈpɜːfɪkt/ - đọc rõ /kt/",
+        "third /θɜːd/ - đặt lưỡi giữa răng",
+        "staff /stɑːf/",
+        "pieces /ˈpiːsɪz/",
+        "sale begins /seɪl bɪˈɡɪnz/"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "LOOKing for a fresh START? // VISit GREENway FURniture this WEEKend / and SAVE up to FIFty perCENT / on SOfas, / TAbles, / BOOKshelves, / and LAMPS. // Our FRIENDly STAFF / is READy to HELP you / FIND the PERfect PIEces / for your HOME. // The SALE beGINS on FRIday, / MARCH THIRD, / and ENDS on SUNday / at SIX P.M. // Do NOT MISS it!",
+          "comment_vi": "Giọng điệu quảng cáo tự nhiên; câu hỏi lên giọng, danh sách có nhịp rõ, ngày tháng đọc chậm hơn. Phát âm âm cuối đầy đủ."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "toeic-s-ra-003",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 3,
+      "title": "Introducing a guest speaker",
+      "topic": "events",
+      "prompt": "Read the text aloud.\n\nLadies and gentlemen, it is my great pleasure to introduce today's guest speaker, Doctor Elena Martinez. Doctor Martinez has worked in public health for twenty years, in Brazil, Canada, and Singapore. She is the author of three books, including Healthy Cities. Please join me in welcoming her to the stage.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Giọng trang trọng, chậm rãi hơn. Tên riêng: Elena Martinez /ˈmɑːtɪnez/, Brazil, Canada, Singapore - nhấn đúng âm tiết (braZIL, SINGapore). Danh sách quốc gia: lên, lên, xuống. Tránh bỏ âm /t/ cuối trong 'worked'.",
+      "outline_vi": "LAdies and GENtlemen, // it is my GREAT PLEAsure / to introDUCE / toDAY'S GUEST SPEAKer, / DOCtor eLEna marTInez. // DOCtor marTInez / has WORKED in PUBlic HEALTH / for TWENty YEARS, / in braZIL ↗, CANada ↗, and SINGaPORE ↘. // She is the AUthor / of THREE BOOKS, / inCLUding HEALthy CITies. // Please JOIN me / in WELcoming her / to the STAGE.",
+      "useful_language": [
+        "Martinez /mɑːˈtiːnez/ hoặc /ˈmɑːtɪnez/",
+        "Brazil /brəˈzɪl/ - nhấn âm 2",
+        "Canada /ˈkænədə/ - nhấn âm 1",
+        "Singapore /ˈsɪŋəpɔː/",
+        "author /ˈɔːθə/",
+        "including /ɪnˈkluːdɪŋ/",
+        "pleasure /ˈpleʒə/",
+        "worked /wɜːkt/ - âm cuối /t/"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "LAdies and GENtlemen, // it is my GREAT PLEAsure / to introDUCE / toDAY'S GUEST SPEAKer, / DOCtor eLEna marTInez. // DOCtor marTInez / has WORKED in PUBlic HEALTH / for TWENty YEARS, / in braZIL, / CANada, / and SINGaPORE. // She is the AUthor / of THREE BOOKS, / inCLUding HEALthy CITies. // Please JOIN me / in WELcoming her / to the STAGE.",
+          "comment_vi": "Tốc độ vừa phải, ngắt sau lời chào, tên riêng và danh sách quốc gia nhịp rõ; âm cuối /t/ ở 'worked', /s/ ở 'books' được phát âm."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "toeic-s-ra-004",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 2,
+      "title": "Dental clinic voicemail",
+      "topic": "health",
+      "prompt": "Read the text aloud.\n\nThank you for calling Riverside Dental Clinic. Our office hours are Monday through Friday, from eight thirty A.M. to five thirty P.M. If this is an emergency, please press one. To schedule, cancel, or change an appointment, press two. For billing questions, press three. Otherwise, please stay on the line.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "time_minutes": 0,
+      "min_words": 0,
+      "tips_vi": "Thông báo tự động: đọc đều, rõ ràng, tách từng lựa chọn bằng chỗ ngắt. 'schedule, cancel, or change' là danh sách: lên - lên - xuống. Đọc rõ các số: eight thirty (không nuốt âm /t/), five thirty. Cẩn thận 'appointment' /əˈpɔɪntmənt/ có /nt/ giữa.",
+      "outline_vi": "THANK you for CALLing / RIVerside DENtal CLINic. // Our OFfice HOURS / are MONday THROUGH FRIday, / from EIGHT THIRty A.M. / to FIVE THIRty P.M. // If this is an eMERgency, / please PRESS ONE. // To SCHEDule ↗, CANcel ↗, or CHANGE ↘ an apPOINTment, / PRESS TWO. // For BILLing QUESTions, / PRESS THREE. // OTHerwise, / please STAY on the LINE.",
+      "useful_language": [
+        "clinic /ˈklɪnɪk/",
+        "emergency /ɪˈmɜːdʒənsi/ - nhấn âm 2",
+        "schedule /ˈʃedjuːl/ (Anh) hoặc /ˈskedʒuːl/ (Mỹ)",
+        "appointment /əˈpɔɪntmənt/",
+        "billing /ˈbɪlɪŋ/",
+        "otherwise /ˈʌðəwaɪz/",
+        "cancel /ˈkænsl/",
+        "through /θruː/"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "THANK you for CALLing / RIVerside DENtal CLINic. // Our OFfice HOURS / are MONday THROUGH FRIday, / from EIGHT THIRty A.M. / to FIVE THIRty P.M. // If this is an eMERgency, / please PRESS ONE. // To SCHEDule, / CANcel, / or CHANGE an apPOINTment, / PRESS TWO. // For BILLing QUESTions, / PRESS THREE. // OTHerwise, / please STAY on the LINE.",
+          "comment_vi": "Nhịp đều, mỗi lựa chọn là một cụm riêng; số đọc rõ, danh sách có ngữ điệu lên-xuống; phát âm âm cuối đầy đủ."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "toeic-s-ra-005",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 4,
+      "title": "Radio traffic report",
+      "topic": "news",
+      "prompt": "Read the text aloud.\n\nThis is your traffic update from Radio 94. Heavy congestion is reported on Highway 7 between Marlow Bridge and Hartford Avenue because of road construction. Drivers are advised to use Elm Street, Cedar Road, or the Westside Tunnel. The delays are expected to continue until about ten o'clock this evening.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Giọng phát thanh: nhanh vừa, rõ ràng, năng lượng cao. Danh sách tên đường 'Elm Street, Cedar Road, or the Westside Tunnel' lên - lên - xuống. Khó: congestion /kənˈdʒestʃən/, construction /kənˈstrʌkʃən/, advised /ədˈvaɪzd/ (âm /d/ cuối), expected /ɪkˈspektɪd/. Hartford /ˈhɑːtfəd/.",
+      "outline_vi": "This is your TRAFfic UPdate / from RAdio NINEty-FOUR. // HEAvy conGESTion / is rePORTed / on HIGHway SEVen / beTWEEN MARlow BRIDGE / and HARTford AVenue / beCAUSE of ROAD conSTRUCtion. // DRIVers are adVISED / to USE ELM STREET ↗, CEdar ROAD ↗, or the WESTside TUNnel ↘. // The deLAYS are exPECted / to conTINue / unTIL aBOUT TEN o'CLOCK / this EVEning.",
+      "useful_language": [
+        "congestion /kənˈdʒestʃən/",
+        "construction /kənˈstrʌkʃən/",
+        "advised /ədˈvaɪzd/",
+        "expected /ɪkˈspektɪd/",
+        "continue /kənˈtɪnjuː/",
+        "tunnel /ˈtʌnl/",
+        "Hartford /ˈhɑːtfəd/",
+        "o'clock /əˈklɒk/"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "This is your TRAFfic UPdate / from RAdio NINEty-FOUR. // HEAvy conGESTion / is rePORTed / on HIGHway SEVen / beTWEEN MARlow BRIDGE / and HARTford AVenue / beCAUSE of ROAD conSTRUCtion. // DRIVers are adVISED / to USE ELM STREET, / CEdar ROAD, / or the WESTside TUNnel. // The deLAYS are exPECted / to conTINue / unTIL aBOUT TEN o'CLOCK / this EVEning.",
+          "comment_vi": "Tên riêng và địa danh đọc rõ, ngắt hơi hợp lý, danh sách có nhịp; phát âm /d/ ở advised, /t/ ở reported, expected đầy đủ."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "toeic-s-ra-006",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 3,
+      "title": "Museum tour introduction",
+      "topic": "tourism",
+      "prompt": "Read the text aloud.\n\nWelcome to the Harbor Maritime Museum. Today's tour begins in the Navigation Gallery, where you will see antique maps, compasses, and ship models. After that, we will visit the Fishing Village exhibit and the Lighthouse Theater. Please keep your tickets with you, and remember that photography is not permitted in the theater.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Giọng hướng dẫn viên thân thiện. Danh từ riêng viết hoa (Harbor Maritime Museum, Navigation Gallery) thường nhấn mạnh từ cuối cụm. Cẩn thận 'maritime' /ˈmærɪtaɪm/, 'photography' /fəˈtɒɡrəfi/ (nhấn âm 2), 'permitted' /pəˈmɪtɪd/.",
+      "outline_vi": "WELcome to the HARbor MAritime MUseum. // toDAY'S TOUR beGINS / in the navigATion GALlery, / where you will SEE / anTIQUE MAPS ↗, COMpasses ↗, and SHIP MODels ↘. // AFter THAT, / we will VISit / the FISHing VILlage exHIBit / and the LIGHThouse THEater. // Please KEEP your TICKets with you, / and reMEMber / that phoTOGraphy / is NOT perMITted / in the THEater.",
+      "useful_language": [
+        "maritime /ˈmærɪtaɪm/",
+        "navigation /ˌnævɪˈɡeɪʃn/",
+        "antique /ænˈtiːk/",
+        "compasses /ˈkʌmpəsɪz/",
+        "exhibit /ɪɡˈzɪbɪt/",
+        "lighthouse /ˈlaɪthaʊs/",
+        "photography /fəˈtɒɡrəfi/",
+        "permitted /pəˈmɪtɪd/"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "WELcome to the HARbor MAritime MUseum. // toDAY'S TOUR beGINS / in the navigATion GALlery, / where you will SEE / anTIQUE MAPS, / COMpasses, / and SHIP MODels. // AFter THAT, / we will VISit / the FISHing VILlage exHIBit / and the LIGHThouse THEater. // Please KEEP your TICKets with you, / and reMEMber / that phoTOGraphy / is NOT perMITted / in the THEater.",
+          "comment_vi": "Nhịp tự nhiên, danh sách rõ, các từ nhiều âm tiết nhấn đúng; giọng thân thiện phù hợp hướng dẫn viên."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "toeic-s-ra-007",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 2,
+      "title": "Store closing announcement",
+      "topic": "shopping",
+      "prompt": "Read the text aloud.\n\nAttention, shoppers. Dunmore Department Store will close in fifteen minutes. Please bring your final purchases to the registers on the first floor. Tonight only, customers who spend more than one hundred dollars will receive a free gift card. Thank you for shopping with us, and we hope to see you again tomorrow.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Chú ý phân biệt 'fifteen' (nhấn âm 2) và 'fifty' (nhấn âm 1). Âm cuối: purchases /ˈpɜːtʃɪsɪz/, registers, dollars. Câu cuối dài: ngắt sau 'us' và đọc xuống giọng ở 'tomorrow'.",
+      "outline_vi": "atTENtion, SHOPpers. // DUNmore deparTMENT STORE / will CLOSE / in fifTEEN MINutes. // Please BRING your FInal PURchases / to the REGisters / on the FIRST FLOOR. // toNIGHT ONly, / CUSTomers who SPEND / more than ONE HUNdred DOLlars / will reCEIVE a FREE GIFT CARD. // THANK you for SHOPping with US, / and we HOPE to SEE you aGAIN / toMORrow.",
+      "useful_language": [
+        "attention /əˈtenʃn/",
+        "department /dɪˈpɑːtmənt/",
+        "fifteen /ˌfɪfˈtiːn/",
+        "purchases /ˈpɜːtʃɪsɪz/",
+        "registers /ˈredʒɪstəz/",
+        "receive /rɪˈsiːv/",
+        "customers /ˈkʌstəməz/",
+        "tomorrow /təˈmɒrəʊ/"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "atTENtion, SHOPpers. // DUNmore deparTMENT STORE / will CLOSE / in fifTEEN MINutes. // Please BRING your FInal PURchases / to the REGisters / on the FIRST FLOOR. // toNIGHT ONly, / CUSTomers who SPEND / more than ONE HUNdred DOLlars / will reCEIVE / a FREE GIFT CARD. // THANK you for SHOPping with US, / and we HOPE to SEE you aGAIN / toMORrow.",
+          "comment_vi": "Phân biệt fifteen/fifty chuẩn; ngắt hơi hợp lý ở câu dài; hạ giọng rõ ở câu kết."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "toeic-s-ra-008",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 5,
+      "title": "Safety training notice",
+      "topic": "office",
+      "prompt": "Read the text aloud.\n\nAttention, employees. The annual safety training will take place next Tuesday, September ninth, in the Conference Hall on the third floor. Sessions begin at nine A.M. and one P.M. Participants should bring their identification badges, a notebook, and a pen. Refreshments, including coffee, tea, and sandwiches, will be provided. Questions? Please contact Ms. Jenkins.",
+      "data": null,
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 45,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Văn bản có hai danh sách và một câu hỏi ngắn - dễ bị đọc phẳng. Danh sách 1 (badges, notebook, pen), danh sách 2 (coffee, tea, sandwiches): lên - lên - xuống. 'Questions?' lên giọng. Từ khó: annual /ˈænjuəl/, identification /aɪˌdentɪfɪˈkeɪʃn/ (nhấn âm 4), participants /pɑːˈtɪsɪpənts/, refreshments /rɪˈfreʃmənts/ (nhiều phụ âm cuối).",
+      "outline_vi": "atTENtion, emPLOYees. // The ANnual SAFEty TRAINing / will TAKE PLACE / next TUESday, / sepTEMber NINTH, / in the CONference HALL / on the THIRD FLOOR. // SESsions beGIN / at NINE A.M. / and ONE P.M. // parTICipants should BRING / their identifiCAtion BADGes ↗, a NOTEbook ↗, and a PEN ↘. // reFRESHments, / inCLUding COFfee ↗, TEA ↗, and SANDwiches ↘, / will be proVIDed. // QUEStions? ↗ // Please CONtact MIZ JENkins.",
+      "useful_language": [
+        "annual /ˈænjuəl/",
+        "identification /aɪˌdentɪfɪˈkeɪʃn/",
+        "participants /pɑːˈtɪsɪpənts/",
+        "refreshments /rɪˈfreʃmənts/",
+        "conference /ˈkɒnfərəns/",
+        "sessions /ˈseʃnz/",
+        "ninth /naɪnθ/",
+        "Ms. /mɪz/"
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "atTENtion, emPLOYees. // The ANnual SAFEty TRAINing / will TAKE PLACE / next TUESday, / sepTEMber NINTH, / in the CONference HALL / on the THIRD FLOOR. // SESsions beGIN / at NINE A.M. / and ONE P.M. // parTICipants should BRING / their identifiCAtion BADGes, / a NOTEbook, / and a PEN. // reFRESHments, / inCLUding COFfee, / TEA, / and SANDwiches, / will be proVIDed. // QUEStions? // Please CONtact MIZ JENkins.",
+          "comment_vi": "Hai danh sách được phân nhịp rõ; câu hỏi lên giọng; từ dài nhiều âm tiết nhấn chính xác; phụ âm cuối đầy đủ."
+        }
+      ],
+      "related": null
+    },
+    {
+      "id": "toeic-s-dp-001",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_describe_picture",
+      "level": 1,
+      "title": "Choosing fruit at a market",
+      "topic": "picture_description",
+      "prompt": "Describe the picture in as much detail as you can. You have 45 seconds to prepare and 30 seconds to speak.",
+      "data": "Fruit is displayed in wooden crates beneath a red-and-white striped awning. A vendor is arranging the fruit while a customer in front of the stall examines an apple.",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 30,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Mở bằng bối cảnh, miêu tả người/hành động chính rồi thêm hai chi tiết và vị trí. Dùng seems/appears cho suy đoán; không khẳng định điều không nhìn thấy.",
+      "outline_vi": "Bối cảnh → chủ thể/hành động chính → chi tiết/vị trí → nhận xét có điều kiện.",
+      "useful_language": [
+        "This picture was taken in / at ...",
+        "In the foreground, ...",
+        "In the background, ...",
+        "is / are wearing ...",
+        "It appears that ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "This picture was taken at a fruit market. A vendor is standing behind wooden crates filled with fruit. In front of him, a customer is looking closely at an apple. A red-and-white awning covers the stall. I can see apples, oranges and pears arranged in separate groups. The two people seem to be discussing the fruit, and the stall looks well stocked.",
+          "comment_vi": "Bài mẫu bám các chi tiết có trong ảnh, dùng vị trí và hiện tại tiếp diễn; phần suy đoán được diễn đạt có điều kiện. Điều chỉnh tốc độ để vừa thời gian trả lời."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-market.png"
+    },
+    {
+      "id": "toeic-s-dp-002",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_describe_picture",
+      "level": 2,
+      "title": "Examining a building plan",
+      "topic": "picture_description",
+      "prompt": "Describe the picture in as much detail as you can. You have 45 seconds to prepare and 30 seconds to speak.",
+      "data": "Two construction workers wearing hard hats and reflective vests are examining a large plan. They are holding the sheet open in front of an unfinished building. One worker wears a white helmet and the other wears a yellow helmet.",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 30,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Mở bằng bối cảnh, miêu tả người/hành động chính rồi thêm hai chi tiết và vị trí. Dùng seems/appears cho suy đoán; không khẳng định điều không nhìn thấy.",
+      "outline_vi": "Bối cảnh → chủ thể/hành động chính → chi tiết/vị trí → nhận xét có điều kiện.",
+      "useful_language": [
+        "This picture was taken in / at ...",
+        "In the foreground, ...",
+        "In the background, ...",
+        "is / are wearing ...",
+        "It appears that ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "This is a picture of two workers at a construction site. They are wearing hard hats and reflective vests. The worker on the left has a white helmet, while the other has a yellow one. They are holding a large sheet of plans between them and looking at it together. Behind them, there is an unfinished building with exposed structural parts. They appear to be checking the plans before continuing their work.",
+          "comment_vi": "Bài mẫu bám các chi tiết có trong ảnh, dùng vị trí và hiện tại tiếp diễn; phần suy đoán được diễn đạt có điều kiện. Điều chỉnh tốc độ để vừa thời gian trả lời."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-blueprints.png"
+    },
+    {
+      "id": "toeic-s-dp-003",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_describe_picture",
+      "level": 3,
+      "title": "Waiting for luggage",
+      "topic": "picture_description",
+      "prompt": "Describe the picture in as much detail as you can. You have 45 seconds to prepare and 30 seconds to speak.",
+      "data": "Passengers are standing around an airport baggage carousel. A man in a grey coat is reaching for a black suitcase on the belt while other passengers wait with luggage. An arrivals sign is overhead.",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 30,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Mở bằng bối cảnh, miêu tả người/hành động chính rồi thêm hai chi tiết và vị trí. Dùng seems/appears cho suy đoán; không khẳng định điều không nhìn thấy.",
+      "outline_vi": "Bối cảnh → chủ thể/hành động chính → chi tiết/vị trí → nhận xét có điều kiện.",
+      "useful_language": [
+        "This picture was taken in / at ...",
+        "In the foreground, ...",
+        "In the background, ...",
+        "is / are wearing ...",
+        "It appears that ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "This picture shows a baggage claim area at an airport. Several passengers are standing beside a moving luggage carousel. In the foreground, a man in a grey coat is reaching for a black suitcase. Other people are waiting nearby with their bags. An arrivals sign hangs above the area, and the room is brightly lit. Everyone seems to be watching the belt so that they can collect their luggage.",
+          "comment_vi": "Bài mẫu bám các chi tiết có trong ảnh, dùng vị trí và hiện tại tiếp diễn; phần suy đoán được diễn đạt có điều kiện. Điều chỉnh tốc độ để vừa thời gian trả lời."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-baggage.png"
+    },
+    {
+      "id": "toeic-s-dp-004",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_describe_picture",
+      "level": 2,
+      "title": "Working in a cafe",
+      "topic": "picture_description",
+      "prompt": "Describe the picture in as much detail as you can. You have 45 seconds to prepare and 30 seconds to speak.",
+      "data": "A man is typing on a laptop at a wooden cafe table. A cup of coffee and a wooden tray are on the table. Large windows and green plants are behind him.",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 30,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Mở bằng bối cảnh, miêu tả người/hành động chính rồi thêm hai chi tiết và vị trí. Dùng seems/appears cho suy đoán; không khẳng định điều không nhìn thấy.",
+      "outline_vi": "Bối cảnh → chủ thể/hành động chính → chi tiết/vị trí → nhận xét có điều kiện.",
+      "useful_language": [
+        "This picture was taken in / at ...",
+        "In the foreground, ...",
+        "In the background, ...",
+        "is / are wearing ...",
+        "It appears that ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "The picture shows a man working in a cafe. He is sitting at a wooden table and typing on a laptop. A cup of coffee is near the computer, and there is a wooden tray on the table as well. Large windows let daylight into the room, and I can see some green plants. The man appears focused on the screen. It looks like a quiet place to work or study.",
+          "comment_vi": "Bài mẫu bám các chi tiết có trong ảnh, dùng vị trí và hiện tại tiếp diễn; phần suy đoán được diễn đạt có điều kiện. Điều chỉnh tốc độ để vừa thời gian trả lời."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-cafe.png"
+    },
+    {
+      "id": "toeic-s-dp-005",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_describe_picture",
+      "level": 4,
+      "title": "Preparing a restaurant table",
+      "topic": "picture_description",
+      "prompt": "Describe the picture in as much detail as you can. You have 45 seconds to prepare and 30 seconds to speak.",
+      "data": "A server wearing a black apron is pouring water from a glass pitcher into a glass. Several glasses and folded napkins are on a table covered with a white cloth. No diners are seated at the table.",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 30,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Mở bằng bối cảnh, miêu tả người/hành động chính rồi thêm hai chi tiết và vị trí. Dùng seems/appears cho suy đoán; không khẳng định điều không nhìn thấy.",
+      "outline_vi": "Bối cảnh → chủ thể/hành động chính → chi tiết/vị trí → nhận xét có điều kiện.",
+      "useful_language": [
+        "This picture was taken in / at ...",
+        "In the foreground, ...",
+        "In the background, ...",
+        "is / are wearing ...",
+        "It appears that ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "This picture was taken in a restaurant before customers have sat down. A server in a black apron is leaning towards a table and pouring water from a glass pitcher. Several glasses and folded napkins have already been placed on the white tablecloth. There are other tables and some plants in the background. The server appears to be preparing everything for the next guests, and the dining area looks tidy and comfortable.",
+          "comment_vi": "Bài mẫu bám các chi tiết có trong ảnh, dùng vị trí và hiện tại tiếp diễn; phần suy đoán được diễn đạt có điều kiện. Điều chỉnh tốc độ để vừa thời gian trả lời."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-water.png"
+    },
+    {
+      "id": "toeic-s-dp-006",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_describe_picture",
+      "level": 3,
+      "title": "Loading a delivery van",
+      "topic": "picture_description",
+      "prompt": "Describe the picture in as much detail as you can. You have 45 seconds to prepare and 30 seconds to speak.",
+      "data": "Two workers wearing reflective vests are beside the open back doors of a delivery van. One worker is loading a cardboard box while the other holds a clipboard. More boxes are on the pavement.",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 30,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Mở bằng bối cảnh, miêu tả người/hành động chính rồi thêm hai chi tiết và vị trí. Dùng seems/appears cho suy đoán; không khẳng định điều không nhìn thấy.",
+      "outline_vi": "Bối cảnh → chủ thể/hành động chính → chi tiết/vị trí → nhận xét có điều kiện.",
+      "useful_language": [
+        "This picture was taken in / at ...",
+        "In the foreground, ...",
+        "In the background, ...",
+        "is / are wearing ...",
+        "It appears that ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "This picture shows two delivery workers at the back of a van. Both are wearing reflective vests. One worker is lifting a cardboard box through the open doors, while the other stands nearby holding a clipboard. More boxes are stacked on the pavement beside the vehicle. It looks as though they are checking the delivery while loading the goods. The scene is outdoors beside a building, and the van is parked close to the boxes.",
+          "comment_vi": "Bài mẫu bám các chi tiết có trong ảnh, dùng vị trí và hiện tại tiếp diễn; phần suy đoán được diễn đạt có điều kiện. Điều chỉnh tốc độ để vừa thời gian trả lời."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-delivery.png"
+    },
+    {
+      "id": "toeic-s-dp-007",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_describe_picture",
+      "level": 1,
+      "title": "Using the copy machine",
+      "topic": "picture_description",
+      "prompt": "Describe the picture in as much detail as you can. You have 45 seconds to prepare and 30 seconds to speak.",
+      "data": "A woman wearing a blue blouse is pressing a button on a copy machine while pages come out of the machine. Another woman is sitting at a nearby desk and reading a document.",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 30,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Mở bằng bối cảnh, miêu tả người/hành động chính rồi thêm hai chi tiết và vị trí. Dùng seems/appears cho suy đoán; không khẳng định điều không nhìn thấy.",
+      "outline_vi": "Bối cảnh → chủ thể/hành động chính → chi tiết/vị trí → nhận xét có điều kiện.",
+      "useful_language": [
+        "This picture was taken in / at ...",
+        "In the foreground, ...",
+        "In the background, ...",
+        "is / are wearing ...",
+        "It appears that ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "This is an office scene with two women. The woman in the foreground is standing at a copy machine and pressing a button. She is wearing a blue blouse, and some pages are coming out of the machine. Another woman is sitting at a desk behind her and reading a document. There are plants and large windows in the office. Both women seem busy with different tasks in a bright, quiet workspace.",
+          "comment_vi": "Bài mẫu bám các chi tiết có trong ảnh, dùng vị trí và hiện tại tiếp diễn; phần suy đoán được diễn đạt có điều kiện. Điều chỉnh tốc độ để vừa thời gian trả lời."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-copier.png"
+    },
+    {
+      "id": "toeic-s-dp-008",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_describe_picture",
+      "level": 5,
+      "title": "An empty meeting room",
+      "topic": "picture_description",
+      "prompt": "Describe the picture in as much detail as you can. You have 45 seconds to prepare and 30 seconds to speak.",
+      "data": "An empty meeting room contains a long table with chairs arranged around it. A whiteboard and a raised projection screen are on the wall. Bottles stand on the table, and daylight enters through the windows.",
+      "keywords": null,
+      "questions": null,
+      "prep_seconds": 45,
+      "response_seconds": 30,
+      "time_minutes": null,
+      "min_words": 0,
+      "tips_vi": "Mở bằng bối cảnh, miêu tả người/hành động chính rồi thêm hai chi tiết và vị trí. Dùng seems/appears cho suy đoán; không khẳng định điều không nhìn thấy.",
+      "outline_vi": "Bối cảnh → chủ thể/hành động chính → chi tiết/vị trí → nhận xét có điều kiện.",
+      "useful_language": [
+        "This picture was taken in / at ...",
+        "In the foreground, ...",
+        "In the background, ...",
+        "is / are wearing ...",
+        "It appears that ..."
+      ],
+      "samples": [
+        {
+          "score": "Score 3",
+          "text": "This photograph shows an empty meeting room. A long rectangular table occupies the centre, with chairs arranged around it. Bottles are standing on the tabletop. A whiteboard is attached to the wall, and a projection screen is rolled up above it. Large windows along one side allow natural light into the room. The furniture has been neatly arranged, so the room appears ready for a discussion or presentation, although no participants are there yet.",
+          "comment_vi": "Bài mẫu bám các chi tiết có trong ảnh, dùng vị trí và hiện tại tiếp diễn; phần suy đoán được diễn đạt có điều kiện. Điều chỉnh tốc độ để vừa thời gian trả lời."
+        }
+      ],
+      "related": null,
+      "image": "toeic-p1-meeting-room.png"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "items": [{
+    "id": "test-reading-1",
+    "exam": "toeic",
+    "skill": "reading",
+    "section": "part5",
+    "level": 2,
+    "title": "Office grammar",
+    "questions": [{
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "The report is ____.",
+      "options": ["ready", "readily", "readiness", "read"],
+      "answer": "A",
+      "explanation_vi": "Sau be dùng tính từ ready.",
+      "evidence": "",
+      "skill_tag": "word_form",
+      "trap_vi": "Readily là trạng từ."
+    }]
+  }]
+}

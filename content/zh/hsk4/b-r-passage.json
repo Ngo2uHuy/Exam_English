@@ -1,0 +1,482 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk4-b-r-passage-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 地铁",
+      "topic": "transport",
+      "passages": [
+        {
+          "text": "这座城市的地铁从早上五点半开到晚上十一点。为了方便晚上下班的人，从下个月开始，每周五和周六的运营时间将延长到凌晨一点。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "关于这座城市的地铁，可以知道什么？",
+          "options": [
+            "周末会延长运营时间",
+            "每天开到凌晨一点",
+            "早上六点开始运营",
+            "下个月票价要涨"
+          ],
+          "answer": "A",
+          "explanation_vi": "Thứ Sáu và thứ Bảy kéo dài giờ chạy đến 1 giờ sáng; ngày thường chỉ đến 11 giờ tối.",
+          "evidence": "每周五和周六的运营时间将延长到凌晨一点",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-passage-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 道歉",
+      "topic": "society",
+      "passages": [
+        {
+          "text": "做错了事情，及时道歉是很重要的。但是道歉不仅仅是说一句“对不起”，更重要的是让对方看到你改正错误的行动。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "作者认为道歉时更重要的是什么？",
+          "options": [
+            "大声说对不起",
+            "送对方礼物",
+            "用行动改正错误",
+            "请朋友帮忙"
+          ],
+          "answer": "C",
+          "explanation_vi": "Quan trọng hơn câu \"xin lỗi\" là hành động sửa sai.",
+          "evidence": "更重要的是让对方看到你改正错误的行动",
+          "skill_tag": "writer_view"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-passage-3",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 早餐",
+      "topic": "health",
+      "passages": [
+        {
+          "text": "很多上班族为了多睡一会儿，经常不吃早餐。专家提醒，长时间不吃早餐，不但上午工作时容易累，而且会影响身体健康。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "长时间不吃早餐会怎么样？",
+          "options": [
+            "上午容易累",
+            "能多睡一会儿",
+            "变得更瘦",
+            "工作更认真"
+          ],
+          "answer": "A",
+          "explanation_vi": "Bỏ bữa sáng lâu ngày khiến buổi sáng dễ mệt và ảnh hưởng sức khỏe.",
+          "evidence": "上午工作时容易累",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-passage-4",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 招聘",
+      "topic": "work",
+      "passages": [
+        {
+          "text": "本公司招聘汉语翻译两名。要求：大学本科以上学历，有两年以上翻译经验，会使用电脑。有意者请将个人材料发到公司邮箱，三月十五日前有效。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "这个工作有什么要求？",
+          "options": [
+            "会开车",
+            "必须是硕士",
+            "只招女性",
+            "有翻译经验"
+          ],
+          "answer": "D",
+          "explanation_vi": "Yêu cầu: đại học trở lên, trên 2 năm kinh nghiệm dịch, biết dùng máy tính.",
+          "evidence": "有两年以上翻译经验",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-passage-5",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 长城",
+      "topic": "culture",
+      "passages": [
+        {
+          "text": "长城是世界上最长的建筑之一，已经有两千多年的历史了。现在，每年有上千万的游客来这里参观。人们常说：“不到长城非好汉。”"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "关于长城，下面哪个是对的？",
+          "options": [
+            "每年游客很多",
+            "历史不到一千年",
+            "是最近修的",
+            "很少有人去"
+          ],
+          "answer": "A",
+          "explanation_vi": "Mỗi năm có hàng chục triệu du khách đến tham quan.",
+          "evidence": "每年有上千万的游客来这里参观",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-passage-6",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 时间管理",
+      "topic": "work",
+      "passages": [
+        {
+          "text": "有的人每天都很忙，但是总觉得什么都没做完。其实，问题不在于事情多，而在于没有分清哪些事情重要，哪些事情不重要。先做重要的事，效率就会提高很多。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "作者认为人们事情做不完的原因是什么？",
+          "options": [
+            "事情太多了",
+            "睡觉时间太少",
+            "没分清事情是否重要",
+            "同事不帮忙"
+          ],
+          "answer": "C",
+          "explanation_vi": "Vấn đề không nằm ở nhiều việc mà ở việc không phân biệt việc nào quan trọng.",
+          "evidence": "而在于没有分清哪些事情重要",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-passage-7",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 动物园",
+      "topic": "nature",
+      "passages": [
+        {
+          "text": "为了让动物生活得更舒服，这家动物园把很多笼子改成了大院子，里面种了树和草。游客虽然不能离动物太近，但是能看到它们更自然的样子。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "动物园为什么做了改变？",
+          "options": [
+            "笼子坏了",
+            "为了吸引更多游客",
+            "为了节约钱",
+            "为了让动物更舒服"
+          ],
+          "answer": "D",
+          "explanation_vi": "Câu đầu nêu mục đích: để động vật sống thoải mái hơn.",
+          "evidence": "为了让动物生活得更舒服",
+          "skill_tag": "purpose"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-passage-8",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 节日",
+      "topic": "culture",
+      "passages": [
+        {
+          "text": "春节是中国最重要的节日。春节前，在外地工作的人都会想办法回家，和家人一起吃年夜饭。所以每年春节前后，火车票和飞机票都特别难买。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "春节前后为什么火车票难买？",
+          "options": [
+            "火车太少",
+            "票价太贵",
+            "很多人要回家",
+            "天气不好"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người làm ăn xa đều tìm cách về nhà đón Tết nên vé tàu rất khó mua.",
+          "evidence": "在外地工作的人都会想办法回家",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-passage-9",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 邻居的狗",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "text": "我家邻居养了一只大狗，名字叫“豆豆”。刚搬来的时候，我很怕它，每次看见它都绕着走。后来我发现，豆豆其实很聪明，也很懂礼貌，见到人从来不乱叫。现在，我下班回家时，它总是在门口等着跟我打招呼，我们已经成了好朋友。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "作者刚搬来时对豆豆是什么感觉？",
+          "options": [
+            "很喜欢",
+            "不认识它",
+            "觉得它很吵",
+            "很怕它"
+          ],
+          "answer": "D",
+          "explanation_vi": "Mới chuyển đến tác giả rất sợ con chó, gặp là đi vòng tránh.",
+          "evidence": "我很怕它",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "关于豆豆，可以知道什么？",
+          "options": [
+            "经常乱叫",
+            "很聪明有礼貌",
+            "是作者的狗",
+            "刚出生不久"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đậu Đậu thông minh, lễ phép, gặp người không sủa bừa; chó là của hàng xóm.",
+          "evidence": "豆豆其实很聪明，也很懂礼貌",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-passage-10",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 二手市场",
+      "topic": "shopping",
+      "passages": [
+        {
+          "text": "最近，二手商品越来越受年轻人欢迎。有的人把不用的衣服、书和电器放到网上卖，既能赚点儿钱，又不浪费。也有人专门买二手东西，因为价格便宜，有些东西几乎是新的。不过专家提醒，买二手电器时一定要检查清楚，最好当面试用。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "人们为什么卖不用的东西？",
+          "options": [
+            "家里没地方",
+            "东西太旧了",
+            "可以赚钱又不浪费",
+            "朋友让他们卖"
+          ],
+          "answer": "C",
+          "explanation_vi": "Bán đồ không dùng vừa kiếm được ít tiền vừa không lãng phí.",
+          "evidence": "既能赚点儿钱，又不浪费",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "买二手电器时专家建议怎么做？",
+          "options": [
+            "只在网上买",
+            "买最便宜的",
+            "当面试用",
+            "找朋友一起买"
+          ],
+          "answer": "C",
+          "explanation_vi": "Chuyên gia khuyên kiểm tra kỹ, tốt nhất thử trực tiếp.",
+          "evidence": "最好当面试用",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-passage-11",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 我的第一份工作",
+      "topic": "work",
+      "passages": [
+        {
+          "text": "我的第一份工作是在一家小饭馆当服务员。那时候我刚满十八岁，每天要工作十个小时，非常辛苦。可是老板对我很好，经常教我怎么跟顾客交流，怎么解决问题。两年后，我离开了饭馆，自己开了一家小店。现在我的店已经有十几个员工了，我也像当年的老板一样，耐心地教每一个新来的年轻人。我常常想，如果没有那段经历，就不会有今天的我。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "作者的第一份工作是什么？",
+          "options": [
+            "服务员",
+            "老板",
+            "厨师",
+            "司机"
+          ],
+          "answer": "A",
+          "explanation_vi": "Công việc đầu tiên là phục vụ ở một quán ăn nhỏ.",
+          "evidence": "在一家小饭馆当服务员",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "关于以前的老板，可以知道什么？",
+          "options": [
+            "对作者很严格",
+            "只有十八岁",
+            "后来关了饭馆",
+            "经常教作者"
+          ],
+          "answer": "D",
+          "explanation_vi": "Ông chủ đối xử tốt, thường dạy cách giao tiếp với khách, cách giải quyết vấn đề.",
+          "evidence": "经常教我怎么跟顾客交流",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "这段话主要讲的是什么？",
+          "options": [
+            "开饭馆很难",
+            "年轻人应该多赚钱",
+            "怎样当好服务员",
+            "一段经历对作者的影响"
+          ],
+          "answer": "D",
+          "explanation_vi": "Câu kết: nếu không có trải nghiệm đó thì không có tác giả hôm nay → ảnh hưởng của trải nghiệm.",
+          "evidence": "如果没有那段经历，就不会有今天的我",
+          "skill_tag": "main_idea"
+        }
+      ]
+    }
+  ]
+}

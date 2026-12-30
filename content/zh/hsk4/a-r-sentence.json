@@ -1,0 +1,145 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk4-a-r-sentence-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_sentence",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Chọn câu điền trống: 旧书市场",
+      "topic": "leisure",
+      "passages": [
+        {
+          "text": "在我们学校附近，有一个旧书市场。（1）____，一本只要几块钱，（2）____。来这里的不只是学生，还有很多老人。大家一边找书，一边聊天，（3）____。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（1）",
+          "options": [
+            "所以每到周末这里都特别热闹",
+            "有的人还会在这里交到新朋友",
+            "这里的书比书店便宜很多"
+          ],
+          "answer": "C",
+          "explanation_vi": "Sau \"có một chợ sách cũ\" là câu nêu đặc điểm giá: sách rẻ hơn hiệu sách nhiều, nối với \"一本只要几块钱\".",
+          "skill_tag": "sentence_insertion"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "（2）",
+          "options": [
+            "所以每到周末这里都特别热闹",
+            "有的人还会在这里交到新朋友",
+            "这里的书比书店便宜很多"
+          ],
+          "answer": "A",
+          "explanation_vi": "\"所以\" nêu hệ quả của việc sách rẻ: cuối tuần ở đây rất đông vui.",
+          "skill_tag": "sentence_insertion"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "（3）",
+          "options": [
+            "所以每到周末这里都特别热闹",
+            "有的人还会在这里交到新朋友",
+            "这里的书比书店便宜很多"
+          ],
+          "answer": "B",
+          "explanation_vi": "Vừa tìm sách vừa trò chuyện → có người còn kết bạn mới ở đây.",
+          "skill_tag": "sentence_insertion"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-sentence-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_sentence",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Chọn câu điền trống: 学做菜",
+      "topic": "food",
+      "passages": [
+        {
+          "text": "来到北京以后，我发现外面的饭菜又贵又油，（1）____。（2）____，我差点儿就放弃了。后来，每次做菜遇到问题，（3）____。经过半年的练习，（4）____，朋友们都说比饭店做的还好吃。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（1）",
+          "options": [
+            "可是第一次做的菜又咸又难吃",
+            "我决定自己学做菜",
+            "现在我已经能做十几个菜了",
+            "妈妈就在电话里一步一步地教我"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đồ ăn ngoài vừa đắt vừa nhiều dầu → nên quyết định tự học nấu ăn.",
+          "skill_tag": "sentence_insertion"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "（2）",
+          "options": [
+            "可是第一次做的菜又咸又难吃",
+            "我决定自己学做菜",
+            "现在我已经能做十几个菜了",
+            "妈妈就在电话里一步一步地教我"
+          ],
+          "answer": "A",
+          "explanation_vi": "\"可是\" đối lập với quyết định trên; câu sau \"我差点儿就放弃了\" giải thích vì món đầu tiên vừa mặn vừa dở.",
+          "skill_tag": "sentence_insertion"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "（3）",
+          "options": [
+            "可是第一次做的菜又咸又难吃",
+            "我决定自己学做菜",
+            "现在我已经能做十几个菜了",
+            "妈妈就在电话里一步一步地教我"
+          ],
+          "answer": "D",
+          "explanation_vi": "\"后来，每次……遇到问题\" cần vế người giúp: mẹ hướng dẫn qua điện thoại từng bước.",
+          "skill_tag": "sentence_insertion"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "（4）",
+          "options": [
+            "可是第一次做的菜又咸又难吃",
+            "我决定自己学做菜",
+            "现在我已经能做十几个菜了",
+            "妈妈就在电话里一步一步地教我"
+          ],
+          "answer": "C",
+          "explanation_vi": "Sau nửa năm luyện tập → kết quả: đã nấu được hơn chục món.",
+          "skill_tag": "sentence_insertion"
+        }
+      ]
+    }
+  ]
+}

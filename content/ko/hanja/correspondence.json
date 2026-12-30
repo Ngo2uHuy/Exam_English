@@ -1,0 +1,21 @@
+{
+  "source": "Chữ Hán của từ: 한국어기초사전 (krdict), 국립국어원, CC BY-SA 2.0 KR; file phái sinh, giữ CC BY-SA 2.0 KR. Âm Hàn và 훈: libhangul hanja.txt, Copyright (c) 2005,2006 Choe Hwanjin, BSD-3-Clause; Unihan (c) 1991-2026 Unicode, Inc., Unicode License v3. Hán Việt: bảng của dự án, Unihan và Wiktionary tiếng Việt qua kaikki.org (CC BY-SA 4.0 / GFDL), KANJIDIC2 (EDRDG, CC BY-SA 4.0).",
+  "ko_correspondence": [
+    {"ko_final":"","vi_final":"","n":550,"examples":["下","世","主","九","乳"]},
+    {"ko_final":"","vi_final":"c","n":3,"examples":["六","著","識"]},
+    {"ko_final":"","vi_final":"t","n":3,"examples":["不","刷","揭"]},
+    {"ko_final":"","vi_final":"ch","n":2,"examples":["刺","只"]},
+    {"ko_final":"","vi_final":"p","n":1,"examples":["十"]},
+    {"ko_final":"ㄱ","vi_final":"c","n":106,"examples":["亦","作","側","億","克"]},
+    {"ko_final":"ㄱ","vi_final":"ch","n":46,"examples":["冊","劃","劇","壁","夕"]},
+    {"ko_final":"ㄱ","vi_final":"","n":2,"examples":["易","暴"]},
+    {"ko_final":"ㄴ","vi_final":"n","n":224,"examples":["丹","乾","亂","人","件"]},
+    {"ko_final":"ㄹ","vi_final":"t","n":67,"examples":["一","七","不","佛","八"]},
+    {"ko_final":"ㄹ","vi_final":"c","n":1,"examples":["實"]},
+    {"ko_final":"ㅁ","vi_final":"m","n":54,"examples":["三","今","任","凡","南"]},
+    {"ko_final":"ㅂ","vi_final":"p","n":29,"examples":["入","匣","十","協","及"]},
+    {"ko_final":"ㅅ","vi_final":"","n":6,"examples":["徙","手","拜","數","者"]},
+    {"ko_final":"ㅇ","vi_final":"ng","n":164,"examples":["丈","上","中","乘","亡"]},
+    {"ko_final":"ㅇ","vi_final":"nh","n":68,"examples":["令","停","傾","兄","冷"]}
+  ]
+}

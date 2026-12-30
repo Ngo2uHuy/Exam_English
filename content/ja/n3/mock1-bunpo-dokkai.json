@@ -1,0 +1,972 @@
+{
+  "items": [
+    {
+      "id": "jlpt-n3-mock1-g-keishiki",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_keishiki",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "questions": "ai"
+      },
+      "title": "文法形式の判断 – N3 Đề 1",
+      "topic": "Chọn mẫu ngữ pháp",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "天気予報によると、明日は雨が降る（　　　）。",
+          "options": [
+            "そうだ",
+            "ばかりだ",
+            "ところだ",
+            "はずがない"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "〜によると、〜そうだ: truyền đạt thông tin nghe được (nghe nói).",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "日本に来た（　　　）のころは、日本語が全然わからなかった。",
+          "options": [
+            "まで",
+            "だけ",
+            "ほど",
+            "ばかり"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "V-た + ばかり = vừa mới. 来たばかりのころ = hồi mới đến.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "彼は忙しい（　　　）、いつも手伝ってくれる。",
+          "options": [
+            "ので",
+            "のに",
+            "から",
+            "ために"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "〜のに = vậy mà (trái kỳ vọng): bận vậy mà vẫn giúp.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "子どもの（　　　）、よくこの公園で遊んだ。",
+          "options": [
+            "ころ",
+            "うち",
+            "あいだに",
+            "まえ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "子どものころ = hồi còn nhỏ.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "先生に（　　　）、日本の大学に留学することにした。",
+          "options": [
+            "すすめさせて",
+            "すすめて",
+            "すすめられて",
+            "すすめさせられて"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Bị động: 先生にすすめられる = được thầy khuyên.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "この漢字は難しくて、何度練習しても覚え（　　　）。",
+          "options": [
+            "させられない",
+            "させない",
+            "られない",
+            "れない"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Thể khả năng của 覚える (nhóm 2) là 覚えられる → 覚えられない.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "母は私に部屋を掃除（　　　）。",
+          "options": [
+            "させた",
+            "された",
+            "させられた",
+            "くれた"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Sai khiến: AはBに〜させる = A bắt B làm.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q8",
+          "type": "mcq",
+          "prompt": "明日までにこの仕事を終わらせ（　　　）ならない。",
+          "options": [
+            "なかったら",
+            "なくても",
+            "ないで",
+            "なければ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "〜なければならない = phải.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q9",
+          "type": "mcq",
+          "prompt": "道が込んでいた（　　　）、約束の時間に間に合わなかった。",
+          "options": [
+            "わりに",
+            "おかげで",
+            "くせに",
+            "せいで"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "〜せいで = tại vì (kết quả xấu). おかげで dùng cho kết quả tốt.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q10",
+          "type": "mcq",
+          "prompt": "社長はもうお帰りに（　　　）。",
+          "options": [
+            "なりました",
+            "しました",
+            "いたしました",
+            "まいりました"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Tôn kính ngữ: お + V(masu) + になる. お帰りになりました.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q11",
+          "type": "mcq",
+          "prompt": "毎日練習した（　　　）、上手に話せるようになった。",
+          "options": [
+            "おかげで",
+            "せいで",
+            "くせに",
+            "のに"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "〜おかげで = nhờ (kết quả tốt).",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q12",
+          "type": "mcq",
+          "prompt": "来週の会議の資料は、私が（　　　）。",
+          "options": [
+            "用意しておきます",
+            "用意されます",
+            "用意してくれます",
+            "用意させます"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "V-ておく = làm sẵn từ trước; chủ ngữ 私が tự làm.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q13",
+          "type": "mcq",
+          "prompt": "宿題をやっている（　　　）、友達が遊びに来た。",
+          "options": [
+            "わけで",
+            "ばかりで",
+            "ことに",
+            "ところへ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "V-ている + ところへ = đúng lúc đang làm thì (có người đến).",
+          "skill_tag": "ja_grammar_form"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-g-kumitate",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_kumitate",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "questions": "ai"
+      },
+      "title": "文の組み立て – N3 Đề 1",
+      "topic": "Sắp xếp câu ★",
+      "context": "Sắp xếp bốn mảnh vào bốn chỗ trống; chọn mảnh nằm ở ô ★.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "この本は＿＿　＿＿　＿★＿　＿＿書かれている。",
+          "options": [
+            "ように",
+            "やさしい日本語で",
+            "子どもでも",
+            "読める"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Câu đúng: この本は子どもでも読めるようにやさしい日本語で書かれている。",
+          "skill_tag": "ja_sentence_order",
+          "star_order": "3412"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "駅に＿＿　＿＿　＿★＿　＿＿降り出した。",
+          "options": [
+            "雨が",
+            "着いた",
+            "急に",
+            "とたん"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Câu đúng: 駅に着いたとたん急に雨が降り出した。 (V-たとたん = vừa… thì).",
+          "skill_tag": "ja_sentence_order",
+          "star_order": "2431"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "今日中に＿＿　＿★＿　＿＿　＿＿ならない。",
+          "options": [
+            "この",
+            "終わらなければ",
+            "レポートを",
+            "書き"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Câu đúng: 今日中にこのレポートを書き終わらなければならない。",
+          "skill_tag": "ja_sentence_order",
+          "star_order": "1342"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "先生が＿＿　＿＿　＿★＿　＿＿ノートにメモした。",
+          "options": [
+            "忘れない",
+            "おっしゃった",
+            "ように",
+            "ことを"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Câu đúng: 先生がおっしゃったことを忘れないようにノートにメモした。",
+          "skill_tag": "ja_sentence_order",
+          "star_order": "2413"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "日本の＿＿　＿＿　＿＿　＿★＿ぐらいかかった。",
+          "options": [
+            "慣れる",
+            "半年",
+            "生活に",
+            "までに"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Câu đúng: 日本の生活に慣れるまでに半年ぐらいかかった。",
+          "skill_tag": "ja_sentence_order",
+          "star_order": "3142"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-g-bunsho",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_bunsho",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "文章の文法 – N3 Đề 1",
+      "topic": "Ngữ pháp đoạn văn",
+      "passages": [
+        {
+          "text": "私の町には、古い商店街があります。昔はたくさんの人が買い物に来ていましたが、駅の近くに大きなスーパーができてから、客が少なくなりました。（1）、去年から商店街の人たちが新しいことを始めました。毎月第一日曜日に「朝市」を開いているのです。\n朝市では、近くの農家の人が育てた野菜や果物を安く買うことが（2）。また、子ども向けのゲームや音楽の演奏もあります。最初は客が少なかったのですが、だんだん（3）、今では町の外からも人が来るようになりました。\n私も毎月家族と一緒に行っています。この朝市が（4）、商店街がまた元気になってほしいと思います。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（1）",
+          "options": [
+            "しかし",
+            "そこで",
+            "たとえば",
+            "つまり"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Khách giảm → vì thế (そこで) bắt đầu làm điều mới; quan hệ vấn đề – giải pháp.",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "（2）",
+          "options": [
+            "あります",
+            "します",
+            "なります",
+            "できます"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "〜ことができる = có thể (mua rau quả giá rẻ).",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "（3）",
+          "options": [
+            "知られてしまい",
+            "知らせるようになり",
+            "知っておき",
+            "知られるようになり"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "Chợ dần được biết đến (bị động 知られる + ようになる) nên người ngoài thị trấn cũng đến.",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "（4）",
+          "options": [
+            "きっかけになって",
+            "きっかけにして",
+            "原因になって",
+            "理由にして"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Chủ ngữ là 朝市 → 朝市がきっかけになって = chợ sáng trở thành cơ hội. 原因 mang sắc thái tiêu cực.",
+          "skill_tag": "ja_text_grammar"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-r-tanbun",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_tanbun",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "内容理解（短文） – N3 Đề 1",
+      "topic": "Đọc hiểu đoạn ngắn",
+      "passages": [
+        {
+          "label": "（1）",
+          "text": "山田さん\n明日の打ち合わせですが、会議室が使えなくなったので、三階の小会議室に変更します。時間は変わりません。資料は人数分コピーして、十分前までに部屋に置いておいてください。\n鈴木"
+        },
+        {
+          "label": "（2）",
+          "text": "最近、スマートフォンで本を読む人が増えている。たしかに便利だが、私は紙の本のほうが好きだ。ページをめくる音や紙のにおいを感じながら読むと、内容がよく頭に入るような気がするからだ。"
+        },
+        {
+          "label": "（3）",
+          "text": "図書館からのお知らせ\n来月一日から十日まで、館内の工事のため、二階の自習室は使用できません。本の貸し出しと返却は一階のカウンターで通常どおり行います。ご迷惑をおかけしますが、よろしくお願いいたします。"
+        },
+        {
+          "label": "（4）",
+          "text": "子どものころ、私は野菜が大嫌いだった。ところが、小学生のときに祖父の畑で野菜作りを手伝ってから、自分で育てたトマトだけは食べられるようになった。自分で苦労して作ったものは、特別においしく感じるのだろう。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "山田さんは明日何をしなければなりませんか。",
+          "options": [
+            "会議室を予約する",
+            "打ち合わせの時間を変更する",
+            "資料をコピーして小会議室に置いておく",
+            "資料を鈴木さんに渡す"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "資料は人数分コピーして",
+          "explanation_vi": "Tin nhắn yêu cầu photo tài liệu đủ số người và đặt trong phòng trước 10 phút. Giờ họp không đổi.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "筆者が紙の本を好きな理由は何か。",
+          "options": [
+            "目が疲れないから",
+            "値段が安いから",
+            "内容が頭に入りやすい気がするから",
+            "持ち運びが便利だから"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "内容がよく頭に入るような気がするからだ",
+          "explanation_vi": "Lý do nằm ở câu cuối 〜からだ: đọc sách giấy cảm thấy nội dung dễ vào đầu.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "来月一日から十日まで、図書館でできないことは何か。",
+          "options": [
+            "本を返すこと",
+            "本を借りること",
+            "自習室で勉強すること",
+            "一階のカウンターを使うこと"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "二階の自習室は使用できません",
+          "explanation_vi": "Chỉ phòng tự học tầng 2 không dùng được; mượn/trả sách vẫn bình thường.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "筆者がトマトを食べられるようになったのはなぜか。",
+          "options": [
+            "野菜が全部好きになったから",
+            "祖父にしかられたから",
+            "自分で育てたトマトだったから",
+            "学校の給食で出たから"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "自分で育てたトマトだけは食べられるようになった",
+          "explanation_vi": "Tác giả chỉ ăn được cà chua do chính mình trồng; thứ tự tay vất vả làm ra thấy ngon đặc biệt.",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-r-chubun-1",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "内容理解（中文） 1 – N3 Đề 1",
+      "topic": "Đọc hiểu đoạn vừa",
+      "passages": [
+        {
+          "text": "私は毎朝、電車で一時間かけて会社に通っている。以前はその時間、スマートフォンでゲームをしたり、動画を見たりしていたが、ある日、それがもったいないと思うようになった。一年で計算すると、通勤に使う時間は約五百時間にもなるからだ。\nそこで、半年前から通勤時間に英語の勉強を始めた。最初は電車の中で集中できるか心配だったが、短い単語の音声を聞くだけなら、混んでいる電車の中でもできる。毎日続けているうちに、少しずつ英語のニュースが聞き取れるようになってきた。\nもちろん、疲れている日は何もしないで目を閉じていることもある。無理をしないことが、長く続けるためには大切だと思う。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "筆者がもったいないと思ったのはなぜか。",
+          "options": [
+            "電車が混んでいて座れないから",
+            "ゲームにお金を使いすぎたから",
+            "通勤時間が一年で五百時間ほどにもなるから",
+            "会社まで一時間もかかるから"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "通勤に使う時間は約五百時間にもなるからだ",
+          "explanation_vi": "Tính ra cả năm thời gian đi làm lên tới khoảng 500 giờ.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "筆者は電車の中でどのように英語を勉強しているか。",
+          "options": [
+            "英語のゲームをしている",
+            "英語の本を読んでいる",
+            "友達と英語で話している",
+            "短い単語の音声を聞いている"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "短い単語の音声を聞くだけなら",
+          "explanation_vi": "Tác giả nghe audio từ vựng ngắn, làm được cả trên tàu đông.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "筆者が長く続けるために大切だと思っていることは何か。",
+          "options": [
+            "毎日必ず勉強すること",
+            "無理をしないこと",
+            "朝早く起きること",
+            "座れる電車に乗ること"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "evidence": "無理をしないことが",
+          "explanation_vi": "Câu cuối: không gắng quá sức là quan trọng để duy trì lâu dài.",
+          "skill_tag": "writer_view"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-r-chubun-2",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "内容理解（中文） 2 – N3 Đề 1",
+      "topic": "Đọc hiểu đoạn vừa",
+      "passages": [
+        {
+          "text": "先日、近所の小学校で「昔の遊び」を教えるボランティアをした。こま回しやけん玉など、私が子どものころによく遊んだものだ。今の子どもたちはゲーム機での遊びに慣れているから、こういう遊びには興味を持たないだろうと思っていた。\nところが、実際にやってみると、子どもたちはとても楽しそうだった。最初はうまくできなくても、何度も練習して、できるようになると大きな声で喜んでいた。中には、休み時間になると私のところに来て、「もう一回教えて」と言う子もいた。\n遊びの道具は変わっても、できなかったことができるようになったときのうれしさは、昔も今も同じなのだと感じた。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "筆者はボランティアの前、どう思っていたか。",
+          "options": [
+            "子どもたちは昔の遊びに興味を持たないだろう",
+            "子どもたちは昔の遊びが上手だろう",
+            "ゲーム機で遊ぶのはよくない",
+            "教えるのは簡単だろう"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "evidence": "こういう遊びには興味を持たないだろうと思っていた",
+          "explanation_vi": "Trước đó tác giả nghĩ trẻ quen máy chơi game nên sẽ không hứng thú.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "子どもたちの様子について、正しいものはどれか。",
+          "options": [
+            "休み時間はゲームをしていた",
+            "最初からうまくできた",
+            "すぐにあきてしまった",
+            "できるようになると大きな声で喜んでいた"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "できるようになると大きな声で喜んでいた",
+          "explanation_vi": "Lúc đầu chưa làm được, luyện nhiều lần, làm được thì reo vui.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "筆者が一番言いたいことは何か。",
+          "options": [
+            "昔の遊びのほうがおもしろい",
+            "子どもはゲーム機で遊ぶべきではない",
+            "できるようになったときのうれしさは昔も今も変わらない",
+            "ボランティアは大変だ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "昔も今も同じなのだと感じた",
+          "explanation_vi": "Ý chính ở câu cuối: niềm vui khi làm được điều trước đó không làm được thì xưa nay vẫn vậy.",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-r-chobun",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chobun",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "内容理解（長文） – N3 Đề 1",
+      "topic": "Đọc hiểu đoạn dài",
+      "passages": [
+        {
+          "text": "私が会社に入って三年目の春、大きな失敗をした。お客様に送る見積書の金額を一けた間違えて送ってしまったのだ。気づいたのは次の日の朝で、お客様からの電話だった。\nすぐに上司に報告すると、上司は私をしからずに、「まず、お客様のところへ一緒に行こう」と言った。二人でお客様の会社を訪ね、事情を説明して謝った。お客様は最初とても怒っていたが、上司が丁寧に説明してくれたおかげで、最後には「次から気をつけてくださいね」と言って許してくれた。\n会社に戻ってから、上司は私に、どうして間違えたのかを一緒に考えようと言った。調べてみると、私は書類を作ったあと、一度も見直さずに送っていたことがわかった。忙しくて、確認する時間がもったいないと思っていたのだ。\n上司は「失敗はだれにでもある。大切なのは、同じ失敗をくり返さないための方法を考えることだ」と言った。それから私は、書類を送る前に必ず声に出して数字を読むことにした。たった一分のことだが、それ以来、同じ間違いは一度もしていない。\n今、私には後輩がいる。後輩が失敗したとき、私はあの日の上司のように、まずいっしょに解決する方法を考えたいと思っている。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "筆者はどんな失敗をしたか。",
+          "options": [
+            "上司への報告を忘れた",
+            "お客様との約束の時間に遅れた",
+            "見積書の金額を間違えて送った",
+            "書類をなくしてしまった"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "見積書の金額を一けた間違えて送ってしまった",
+          "explanation_vi": "Tác giả gửi bảng báo giá sai một chữ số.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "上司は失敗を知ったとき、まず何をしたか。",
+          "options": [
+            "筆者一人でお客様に謝りに行かせた",
+            "筆者を強くしかった",
+            "筆者と一緒にお客様に謝りに行った",
+            "お客様に電話をかけた"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "まず、お客様のところへ一緒に行こう",
+          "explanation_vi": "Cấp trên không mắng mà cùng đến gặp khách để xin lỗi.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "筆者が間違えた原因は何だったか。",
+          "options": [
+            "上司の指示がわかりにくかったこと",
+            "数字の読み方を知らなかったこと",
+            "書類を見直さずに送っていたこと",
+            "仕事の量が少なすぎたこと"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "一度も見直さずに送っていた",
+          "explanation_vi": "Nguyên nhân: làm xong không kiểm tra lại lần nào đã gửi.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "筆者は後輩が失敗したとき、どうしたいと考えているか。",
+          "options": [
+            "すぐに上司に報告したい",
+            "厳しく注意したい",
+            "一緒に解決する方法を考えたい",
+            "自分で全部直したい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "いっしょに解決する方法を考えたい",
+          "explanation_vi": "Tác giả muốn như cấp trên năm xưa: trước hết cùng tìm cách giải quyết.",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-r-joho",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_joho",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "情報検索 – N3 Đề 1",
+      "topic": "Tìm thông tin",
+      "passages": [
+        {
+          "label": "案内",
+          "text": "みどり市民センター　春の教室案内\n①料理教室　毎週土曜日　10:00〜12:00　材料費1回800円　定員12名\n②英会話教室　毎週水曜日　19:00〜20:30　月謝4,000円　定員10名\n③ヨガ教室　毎週日曜日　9:00〜10:00　月謝3,000円　定員15名\n④書道教室　第2・第4土曜日　14:00〜16:00　月謝2,000円　定員8名\n※申し込みは3月20日までに、センターの受付か電話でお願いします。\n※市内に住んでいる人、または市内で働いている人が参加できます。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "会社員のリンさんは、平日は夜8時まで働いている。週末は土曜日の午後しか時間がない。リンさんが参加できる教室はどれか。",
+          "options": [
+            "③ヨガ教室",
+            "①料理教室",
+            "②英会話教室",
+            "④書道教室"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "書道教室",
+          "explanation_vi": "Chỉ rảnh chiều thứ Bảy → lớp thư pháp (thứ Bảy 14:00–16:00). Lớp nấu ăn là buổi sáng, tiếng Anh tối thứ Tư 19:00.",
+          "skill_tag": "ja_info_search"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "教室に申し込みたい人は、どうしなければならないか。",
+          "options": [
+            "メールで申し込む",
+            "3月20日にセンターへ行く",
+            "材料費を先に払う",
+            "3月20日までに受付か電話で申し込む"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "申し込みは3月20日までに",
+          "explanation_vi": "Đăng ký trước ngày 20/3 tại quầy hoặc qua điện thoại.",
+          "skill_tag": "ja_info_search"
+        }
+      ]
+    }
+  ]
+}

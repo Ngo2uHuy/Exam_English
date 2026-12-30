@@ -1,0 +1,254 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk4-a-r-gap-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Chọn từ điền chỗ trống (1)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "你去超市的话，____帮我买瓶牛奶吧。"
+        },
+        {
+          "label": "2",
+          "text": "医生说这种药一定要____吃，不能想起来才吃。"
+        },
+        {
+          "label": "3",
+          "text": "听到自己考上了大学，他____得一晚上都没睡着。"
+        },
+        {
+          "label": "4",
+          "text": "现在路上很堵，我____还要半个小时才能到。"
+        },
+        {
+          "label": "5",
+          "text": "这里是博物馆，不____拍照。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "按时",
+            "温度",
+            "激动",
+            "顺便",
+            "允许",
+            "估计"
+          ],
+          "answer": "D",
+          "explanation_vi": "“顺便” = tiện thể, làm thêm việc khác nhân lúc làm việc chính. Đáp án: 顺便",
+          "evidence": "你去超市的话，____帮我买瓶牛奶吧。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "按时",
+            "温度",
+            "激动",
+            "顺便",
+            "允许",
+            "估计"
+          ],
+          "answer": "A",
+          "explanation_vi": "“按时” = đúng giờ, hợp với việc uống thuốc đều đặn. Đáp án: 按时",
+          "evidence": "医生说这种药一定要____吃，不能想起来才吃。",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "按时",
+            "温度",
+            "激动",
+            "顺便",
+            "允许",
+            "估计"
+          ],
+          "answer": "C",
+          "explanation_vi": "“激动得……” = xúc động đến mức…, mẫu 得 bổ ngữ trạng thái. Đáp án: 激动",
+          "evidence": "听到自己考上了大学，他____得一晚上都没睡着。",
+          "skill_tag": "zh_complement"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "按时",
+            "温度",
+            "激动",
+            "顺便",
+            "允许",
+            "估计"
+          ],
+          "answer": "F",
+          "explanation_vi": "“估计” = ước chừng, đoán; theo sau là phán đoán về thời gian. Đáp án: 估计",
+          "evidence": "现在路上很堵，我____还要半个小时才能到。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "按时",
+            "温度",
+            "激动",
+            "顺便",
+            "允许",
+            "估计"
+          ],
+          "answer": "E",
+          "explanation_vi": "“不允许拍照” = không cho phép chụp ảnh. Đáp án: 允许",
+          "evidence": "这里是博物馆，不____拍照。",
+          "skill_tag": "collocation"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-gap-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Chọn từ điền chỗ trống (2)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "A：你怎么生气了？B：你____了，我不是那个意思。"
+        },
+        {
+          "label": "2",
+          "text": "A：从这儿到机场要多久？B：____要一个小时，你早点儿出发吧。"
+        },
+        {
+          "label": "3",
+          "text": "A：北方的冬天怎么样？B：又冷又____，最好多喝水。"
+        },
+        {
+          "label": "4",
+          "text": "A：明天别忘了带护照。B：谢谢你____我，我差点儿忘了。"
+        },
+        {
+          "label": "5",
+          "text": "A：你喜欢吃水果吗？B：很喜欢，____是西瓜，每天都吃。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "尤其",
+            "至少",
+            "干燥",
+            "提醒",
+            "误会",
+            "正好"
+          ],
+          "answer": "E",
+          "explanation_vi": "“你误会了” = bạn hiểu lầm rồi, đi với vế “我不是那个意思”. Đáp án: 误会",
+          "evidence": "A：你怎么生气了？B：你____了，我不是那个意思。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "尤其",
+            "至少",
+            "干燥",
+            "提醒",
+            "误会",
+            "正好"
+          ],
+          "answer": "B",
+          "explanation_vi": "“至少” = ít nhất, phù hợp lời khuyên đi sớm. Đáp án: 至少",
+          "evidence": "A：从这儿到机场要多久？B：____要一个小时，你早点儿出发吧。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "尤其",
+            "至少",
+            "干燥",
+            "提醒",
+            "误会",
+            "正好"
+          ],
+          "answer": "C",
+          "explanation_vi": "“干燥” = khô hanh, lý do của lời khuyên uống nhiều nước. Đáp án: 干燥",
+          "evidence": "A：北方的冬天怎么样？B：又冷又____，最好多喝水。",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "尤其",
+            "至少",
+            "干燥",
+            "提醒",
+            "误会",
+            "正好"
+          ],
+          "answer": "D",
+          "explanation_vi": "“谢谢你提醒我” = cảm ơn đã nhắc tôi. Đáp án: 提醒",
+          "evidence": "A：明天别忘了带护照。B：谢谢你____我，我差点儿忘了。",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "尤其",
+            "至少",
+            "干燥",
+            "提醒",
+            "误会",
+            "正好"
+          ],
+          "answer": "A",
+          "explanation_vi": "“尤其是……” = đặc biệt là…, nhấn mạnh một thứ trong nhóm. Đáp án: 尤其",
+          "evidence": "A：你喜欢吃水果吗？B：很喜欢，____是西瓜，每天都吃。",
+          "skill_tag": "zh_word_order"
+        }
+      ]
+    }
+  ]
+}

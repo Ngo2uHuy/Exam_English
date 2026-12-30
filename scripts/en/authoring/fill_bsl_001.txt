@@ -1,0 +1,66 @@
+# Lô 001 BSL · agent L1 (Opus) · 2026-12-24 · đầu vào: scripts/en/data/import/bsl.tsv.
+# Nghĩa Việt (và từ loại) AI soạn cho từ không có mục kaikki-viwiktionary (draft, chờ rà).
+en:non|meaning_vi|không; phi (tiền tố)|ai
+en:non|part_of_speech|prefix|ai
+en:pre|meaning_vi|trước; tiền (tiền tố)|ai
+en:pre|part_of_speech|prefix|ai
+en:stockmarket|meaning_vi|thị trường chứng khoán|ai
+en:stockmarket|part_of_speech|noun|ai
+en:regulatory|meaning_vi|thuộc quản lý; điều tiết|ai
+en:regulatory|part_of_speech|adjective|ai
+en:payoff|meaning_vi|khoản trả; thành quả|ai
+en:payoff|part_of_speech|noun|ai
+en:marketer|meaning_vi|người làm tiếp thị|ai
+en:marketer|part_of_speech|noun|ai
+en:telecom|meaning_vi|viễn thông|ai
+en:telecom|part_of_speech|noun|ai
+en:multi|meaning_vi|đa; nhiều (tiền tố)|ai
+en:multi|part_of_speech|prefix|ai
+en:globalization|meaning_vi|toàn cầu hoá|ai
+en:globalization|part_of_speech|noun|ai
+en:payout|meaning_vi|khoản chi trả|ai
+en:payout|part_of_speech|noun|ai
+en:macroeconomic|meaning_vi|thuộc kinh tế vĩ mô|ai
+en:macroeconomic|part_of_speech|adjective|ai
+en:behavioral|meaning_vi|thuộc hành vi|ai
+en:behavioral|part_of_speech|adjective|ai
+en:deliverable|meaning_vi|sản phẩm bàn giao; kết quả đầu ra|ai
+en:deliverable|part_of_speech|noun|ai
+en:reinvest|meaning_vi|tái đầu tư|ai
+en:reinvest|part_of_speech|verb|ai
+en:carmaker|meaning_vi|hãng sản xuất ô tô|ai
+en:carmaker|part_of_speech|noun|ai
+en:subprime|meaning_vi|dưới chuẩn (tín dụng rủi ro cao)|ai
+en:subprime|part_of_speech|adjective|ai
+en:deliberately|meaning_vi|cố ý; thận trọng|ai
+en:deliberately|part_of_speech|adverb|ai
+en:counterparty|meaning_vi|bên đối tác (trong giao dịch)|ai
+en:counterparty|part_of_speech|noun|ai
+en:buyout|meaning_vi|việc mua lại (công ty)|ai
+en:buyout|part_of_speech|noun|ai
+en:competency|meaning_vi|năng lực|ai
+en:competency|part_of_speech|noun|ai
+en:tranche|meaning_vi|đợt; phần (khoản tiền, chứng khoán)|ai
+en:tranche|part_of_speech|noun|ai
+en:refinance|meaning_vi|tái cấp vốn|ai
+en:refinance|part_of_speech|verb|ai
+en:allegedly|meaning_vi|bị cho là; theo lời cáo buộc|ai
+en:allegedly|part_of_speech|adverb|ai
+en:annualize|meaning_vi|quy đổi theo năm|ai
+en:annualize|part_of_speech|verb|ai
+en:unauthorize|meaning_vi|không cho phép (thường dùng: unauthorized - trái phép)|ai
+en:unauthorize|part_of_speech|verb|ai
+en:unfavorable|meaning_vi|bất lợi; không thuận lợi|ai
+en:unfavorable|part_of_speech|adjective|ai
+en:policyholder|meaning_vi|người mua bảo hiểm|ai
+en:policyholder|part_of_speech|noun|ai
+en:annum|meaning_vi|năm (per annum: mỗi năm)|ai
+en:annum|part_of_speech|noun|ai
+en:rebound|meaning_vi|phục hồi; bật lại|ai
+en:rebound|part_of_speech|verb|ai
+en:scorecard|meaning_vi|bảng điểm; bảng đánh giá|ai
+en:scorecard|part_of_speech|noun|ai
+en:ounce|meaning_vi|ao-xơ (đơn vị khối lượng); chút xíu|ai
+en:ounce|part_of_speech|noun|ai
+en:empowerment|meaning_vi|trao quyền|ai
+en:empowerment|part_of_speech|noun|ai

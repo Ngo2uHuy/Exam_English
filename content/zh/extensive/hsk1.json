@@ -1,0 +1,434 @@
+{
+  "items": [
+    {
+      "id": "extensive-zh-hsk1-01",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "我的家",
+      "topic": "family",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "我家有五口人：爸爸、妈妈、哥哥、妹妹和我。爸爸是医生，在医院工作。妈妈是老师，她在大学工作。哥哥是大学生，他很忙，不在家吃饭。妹妹今年九岁，在小学学习。我也是学生，我在中学读书。晚上我们都在家，爸爸做饭，妈妈看电视，我和妹妹在房间里写字。我很爱我的家。",
+          "pinyin": "Wǒ jiā yǒu wǔ kǒu rén: bàba, māma, gēge, mèimei hé wǒ. Bàba shì yīshēng, zài yīyuàn gōngzuò. Māma shì lǎoshī, tā zài dàxué gōngzuò. Gēge shì dàxuéshēng, tā hěn máng, bú zài jiā chīfàn. Mèimei jīnnián jiǔ suì, zài xiǎoxué xuéxí. Wǒ yě shì xuésheng, wǒ zài zhōngxué dúshū. Wǎnshang wǒmen dōu zài jiā, bàba zuòfàn, māma kàn diànshì, wǒ hé mèimei zài fángjiān li xiězì. Wǒ hěn ài wǒ de jiā."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "妈妈在哪儿工作？",
+          "prompt_pinyin": "Māma zài nǎr gōngzuò?",
+          "options": [
+            "医院",
+            "大学",
+            "小学"
+          ],
+          "options_pinyin": [
+            "Yīyuàn",
+            "Dàxué",
+            "Xiǎoxué"
+          ],
+          "answer": "B",
+          "explanation_vi": "Văn bản nói mẹ làm việc ở đại học; bệnh viện là nơi bố làm việc, tiểu học là nơi em gái học. Dịch: Nhà tôi có năm người: bố, mẹ, anh trai, em gái và tôi. Bố là bác sĩ, làm việc ở bệnh viện. Mẹ là giáo viên, mẹ làm việc ở trường đại học. Anh trai là sinh viên, anh rất bận, không ăn cơm ở nhà. Em gái năm nay chín tuổi, học ở trường tiểu học. Tôi cũng là học sinh, tôi học ở trường trung học. Buổi tối cả nhà đều ở nhà, bố nấu cơm, mẹ xem ti vi, tôi và em gái viết chữ trong phòng. Tôi rất yêu gia đình của mình.",
+          "evidence": "她在大学工作",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk1-02",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "星期六",
+      "topic": "daily_life",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "今天是星期六，天气很好。早上我七点起床，吃面包，喝牛奶。上午我和朋友去商店买东西。我买了一件衣服，很好看，五十块。朋友买了一本书和一个杯子。中午我们在饭店吃饭，我吃米饭和鸡蛋，朋友吃面条儿。下午我们回家，看电影，很高兴。晚上我给妈妈打电话，我说：“妈妈，我很好。”",
+          "pinyin": "Jīntiān shì xīngqīliù, tiānqì hěn hǎo. Zǎoshang wǒ qī diǎn qǐchuáng, chī miànbāo, hē niúnǎi. Shàngwǔ wǒ hé péngyou qù shāngdiàn mǎi dōngxi. Wǒ mǎi le yí jiàn yīfu, hěn hǎokàn, wǔshí kuài. Péngyou mǎi le yì běn shū hé yí gè bēizi. Zhōngwǔ wǒmen zài fàndiàn chīfàn, wǒ chī mǐfàn hé jīdàn, péngyou chī miàntiáor. Xiàwǔ wǒmen huí jiā, kàn diànyǐng, hěn gāoxìng. Wǎnshang wǒ gěi māma dǎ diànhuà, wǒ shuō: “Māma, wǒ hěn hǎo.”"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们中午在哪儿吃饭？",
+          "prompt_pinyin": "Tāmen zhōngwǔ zài nǎr chīfàn?",
+          "options": [
+            "家",
+            "饭店",
+            "学校"
+          ],
+          "options_pinyin": [
+            "Jiā",
+            "Fàndiàn",
+            "Xuéxiào"
+          ],
+          "answer": "B",
+          "explanation_vi": "Văn bản nói buổi trưa họ ăn ở nhà hàng; đến buổi chiều mới về nhà. Dịch: Hôm nay là thứ Bảy, thời tiết rất đẹp. Sáng tôi dậy lúc bảy giờ, ăn bánh mì, uống sữa. Buổi sáng tôi cùng bạn đi cửa hàng mua đồ. Tôi mua một cái áo, rất đẹp, năm mươi tệ. Bạn mua một quyển sách và một cái cốc. Buổi trưa chúng tôi ăn cơm ở nhà hàng, tôi ăn cơm và trứng, bạn ăn mì. Buổi chiều chúng tôi về nhà, xem phim, rất vui. Buổi tối tôi gọi điện cho mẹ, tôi nói: “Mẹ ơi, con rất khỏe.”",
+          "evidence": "中午我们在饭店吃饭",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk1-03",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "去医院",
+      "topic": "health",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "昨天我不太好，不想吃饭，也不想去学校。妈妈说：“你生病了，我们去医院看病吧。”医院里有很多人。医生问我：“你哪儿不好？”我说：“我有点儿冷，不想吃东西。”医生说：“没什么事，你在家休息，多喝水，多睡觉。”我说：“谢谢您，医生。”今天我好多了，我去学校上课，同学们都很高兴。",
+          "pinyin": "Zuótiān wǒ bú tài hǎo, bù xiǎng chīfàn, yě bù xiǎng qù xuéxiào. Māma shuō: “Nǐ shēngbìng le, wǒmen qù yīyuàn kànbìng ba.” Yīyuàn li yǒu hěn duō rén. Yīshēng wèn wǒ: “Nǐ nǎr bù hǎo?” Wǒ shuō: “Wǒ yǒudiǎnr lěng, bù xiǎng chī dōngxi.” Yīshēng shuō: “Méi shénme shì, nǐ zài jiā xiūxi, duō hē shuǐ, duō shuìjiào.” Wǒ shuō: “Xièxie nín, yīshēng.” Jīntiān wǒ hǎo duō le, wǒ qù xuéxiào shàngkè, tóngxuémen dōu hěn gāoxìng."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "医生说他应该做什么？",
+          "prompt_pinyin": "Yīshēng shuō tā yīnggāi zuò shénme?",
+          "options": [
+            "去学校上课",
+            "在家休息",
+            "再去医院"
+          ],
+          "options_pinyin": [
+            "Qù xuéxiào shàngkè",
+            "Zài jiā xiūxi",
+            "Zài qù yīyuàn"
+          ],
+          "answer": "B",
+          "explanation_vi": "Bác sĩ dặn nghỉ ngơi ở nhà, uống nhiều nước, ngủ nhiều; hôm sau mới đi học. Dịch: Hôm qua tôi không được khỏe, không muốn ăn cơm, cũng không muốn đến trường. Mẹ nói: “Con bị ốm rồi, chúng ta đi bệnh viện khám đi.” Trong bệnh viện có rất nhiều người. Bác sĩ hỏi tôi: “Con khó chịu ở đâu?” Tôi nói: “Con hơi lạnh, không muốn ăn gì.” Bác sĩ nói: “Không có gì nghiêm trọng, con nghỉ ngơi ở nhà, uống nhiều nước, ngủ nhiều.” Hôm nay tôi đã khỏe hơn nhiều, tôi đến trường đi học, các bạn đều rất vui.",
+          "evidence": "你在家休息",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk1-04",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "下雨天",
+      "topic": "weather",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "我叫李明，在北京的大学学习汉语。今天下雨，天气很冷，我不想去外边，在家看书。下午我给朋友王朋打电话，他说他也在家，在看电影。我们在电话里说了很多。晚上我读书，写汉字，九点睡觉。他说明天天气很好，我们去书店。我想买两本汉语书。我很喜欢学汉语，也很喜欢北京。",
+          "pinyin": "Wǒ jiào Lǐ Míng, zài Běijīng de dàxué xuéxí Hànyǔ. Jīntiān xiàyǔ, tiānqì hěn lěng, wǒ bù xiǎng qù wàibian, zài jiā kàn shū. Xiàwǔ wǒ gěi péngyou Wáng Péng dǎ diànhuà, tā shuō tā yě zài jiā, zài kàn diànyǐng. Wǒmen zài diànhuà li shuō le hěn duō. Wǎnshang wǒ dúshū, xiě Hànzì, jiǔ diǎn shuìjiào. Tā shuō míngtiān tiānqì hěn hǎo, wǒmen qù shūdiàn. Wǒ xiǎng mǎi liǎng běn Hànyǔ shū. Wǒ hěn xǐhuan xué Hànyǔ, yě hěn xǐhuan Běijīng."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "今天天气怎么样？",
+          "prompt_pinyin": "Jīntiān tiānqì zěnmeyàng?",
+          "options": [
+            "很热",
+            "很冷",
+            "很好"
+          ],
+          "options_pinyin": [
+            "Hěn rè",
+            "Hěn lěng",
+            "Hěn hǎo"
+          ],
+          "answer": "B",
+          "explanation_vi": "Hôm nay trời mưa và lạnh; \"rất đẹp\" là thời tiết ngày mai. Dịch: Tôi tên là Lý Minh, học tiếng Hán ở một trường đại học tại Bắc Kinh. Hôm nay trời mưa, thời tiết rất lạnh, tôi không muốn ra ngoài, ở nhà đọc sách. Buổi chiều tôi gọi điện cho bạn là Vương Bằng, bạn nói bạn cũng ở nhà, đang xem phim. Chúng tôi nói chuyện rất nhiều. Bạn nói ngày mai thời tiết rất đẹp, chúng tôi sẽ đi hiệu sách. Tôi muốn mua hai quyển sách tiếng Hán. Tôi rất thích học tiếng Hán, cũng rất thích Bắc Kinh.",
+          "evidence": "今天下雨，天气很冷",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk1-05",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "我的朋友小王",
+      "topic": "friends",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "我的朋友叫小王，是我的同学，今年十九岁。他很喜欢唱歌，也喜欢看电影。星期天我们不上课，他说：“我们去电影院吧！”我说：“好！”我们看了电影，他说：“去我家吧，我做饭给你吃。”他做的菜很好吃，有鸡蛋，有面条儿，还有苹果。我很喜欢小王这个朋友，他对我很好。",
+          "pinyin": "Wǒ de péngyou jiào Xiǎo Wáng, shì wǒ de tóngxué, jīnnián shíjiǔ suì. Tā hěn xǐhuan chàng gē, yě xǐhuan kàn diànyǐng. Xīngqītiān wǒmen bú shàngkè, tā shuō: “Wǒmen qù diànyǐngyuàn ba!” Wǒ shuō: “Hǎo!” Wǒmen kàn le diànyǐng, tā shuō: “Qù wǒ jiā ba, wǒ zuòfàn gěi nǐ chī.” Tā zuò de cài hěn hǎochī, yǒu jīdàn, yǒu miàntiáor, hái yǒu píngguǒ. Wǒ hěn xǐhuan Xiǎo Wáng zhège péngyou, tā duì wǒ hěn hǎo."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "看完电影，小王请他做什么？",
+          "prompt_pinyin": "Kàn wán diànyǐng, Xiǎo Wáng qǐng tā zuò shénme?",
+          "options": [
+            "去他家吃饭",
+            "去商店买东西",
+            "去学校上课"
+          ],
+          "options_pinyin": [
+            "Qù tā jiā chīfàn",
+            "Qù shāngdiàn mǎi dōngxi",
+            "Qù xuéxiào shàngkè"
+          ],
+          "answer": "A",
+          "explanation_vi": "Xem phim xong, Tiểu Vương mời đến nhà và nấu cơm cho ăn. Dịch: Bạn tôi tên là Tiểu Vương, là bạn học của tôi, năm nay mười chín tuổi. Cậu ấy rất thích hát, cũng thích xem phim. Chủ nhật chúng tôi không đi học, cậu ấy nói: “Chúng ta đi rạp chiếu phim đi!” Tôi nói: “Được!” Chúng tôi xem phim, cậu ấy nói: “Đến nhà tớ đi, tớ nấu cơm cho cậu ăn.” Món cậu ấy nấu rất ngon, có trứng, có mì, còn có táo.",
+          "evidence": "去我家吧，我做饭给你吃",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk1-06",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "买苹果",
+      "topic": "shopping",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "妈妈说：“你去商店买五个苹果和一些茶。”我说：“好。”商店里的苹果很大，也很新，一个三块。五个苹果十五块。我给了她二十块，她找我五块。茶太贵了，我没有买。我回家，对妈妈说：“苹果买了，茶太贵，我没买。”妈妈说：“没关系。”这个商店的东西很好，我们家的水果都在这儿买。",
+          "pinyin": "Māma shuō: “Nǐ qù shāngdiàn mǎi wǔ gè píngguǒ hé yìxiē chá.” Wǒ shuō: “Hǎo.” Shāngdiàn li de píngguǒ hěn dà, yě hěn xīn, yí gè sān kuài. Wǔ gè píngguǒ shíwǔ kuài. Wǒ gěi le tā èrshí kuài, tā zhǎo wǒ wǔ kuài. Chá tài guì le, wǒ méiyǒu mǎi. Wǒ huí jiā, duì māma shuō: “Píngguǒ mǎi le, chá tài guì, wǒ méi mǎi.” Māma shuō: “Méi guānxi.” Zhège shāngdiàn de dōngxi hěn hǎo, wǒmen jiā de shuǐguǒ dōu zài zhèr mǎi."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他为什么没有买茶？",
+          "prompt_pinyin": "Tā wèishénme méiyǒu mǎi chá?",
+          "options": [
+            "茶太贵",
+            "茶不好喝",
+            "商店没有茶"
+          ],
+          "options_pinyin": [
+            "Chá tài guì",
+            "Chá bù hǎohē",
+            "Shāngdiàn méiyǒu chá"
+          ],
+          "answer": "A",
+          "explanation_vi": "Văn bản nói trà đắt quá nên không mua; không nói trà dở hay hết trà. Dịch: Mẹ nói: “Con đi cửa hàng mua năm quả táo và một ít trà.” Tôi nói: “Vâng.” Táo ở cửa hàng rất to, cũng rất tươi, ba tệ một quả. Năm quả táo mười lăm tệ. Tôi đưa cho cô ấy hai mươi tệ, cô ấy trả lại tôi năm tệ. Trà đắt quá, tôi không mua. Tôi về nhà, nói với mẹ: “Táo con mua rồi, trà đắt quá, con không mua.” Mẹ nói: “Không sao.” Đồ ở cửa hàng này rất tốt, trái cây nhà chúng tôi đều mua ở đây.",
+          "evidence": "茶太贵了，我没有买",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk1-07",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "我们的学校",
+      "topic": "school",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "我的学校在北京。学校里有很多学生，也有很多老师。我们早上八点上课，中午十二点吃饭，下午四点下课。我们的汉语老师是王老师，她很漂亮，说话很好听。她问我们：“你们认识这个字吗？”我们说：“认识。”她说：“你们写一下。”我们都写了。我很喜欢我的学校，也很喜欢王老师。",
+          "pinyin": "Wǒ de xuéxiào zài Běijīng. Xuéxiào li yǒu hěn duō xuésheng, yě yǒu hěn duō lǎoshī. Wǒmen zǎoshang bā diǎn shàngkè, zhōngwǔ shí’èr diǎn chīfàn, xiàwǔ sì diǎn xiàkè. Wǒmen de Hànyǔ lǎoshī shì Wáng lǎoshī, tā hěn piàoliang, shuōhuà hěn hǎotīng. Tā wèn wǒmen: “Nǐmen rènshi zhège zì ma?” Wǒmen shuō: “Rènshi.” Tā shuō: “Nǐmen xiě yíxià.” Wǒmen dōu xiě le. Wǒ hěn xǐhuan wǒ de xuéxiào, yě hěn xǐhuan Wáng lǎoshī."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们几点下课？",
+          "prompt_pinyin": "Tāmen jǐ diǎn xiàkè?",
+          "options": [
+            "八点",
+            "十二点",
+            "四点"
+          ],
+          "options_pinyin": [
+            "Bā diǎn",
+            "Shí’èr diǎn",
+            "Sì diǎn"
+          ],
+          "answer": "C",
+          "explanation_vi": "Văn bản nói buổi chiều bốn giờ tan học; tám giờ là giờ vào học, mười hai giờ là giờ ăn trưa. Dịch: Trường của tôi ở Bắc Kinh. Trong trường có rất nhiều học sinh và cũng có rất nhiều thầy cô. Chúng tôi vào học lúc tám giờ sáng, ăn trưa lúc mười hai giờ, tan học lúc bốn giờ chiều. Cô giáo tiếng Hán của chúng tôi là cô Vương, cô rất xinh, nói chuyện nghe rất hay. Cô hỏi chúng tôi: “Các em có biết chữ này không?” Chúng tôi nói: “Biết ạ.” Cô nói: “Các em viết thử xem.” Chúng tôi đều viết. Tôi rất thích trường của mình.",
+          "evidence": "下午四点下课",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk1-08",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "我家的猫",
+      "topic": "animals",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "我家有一只猫，叫小白。它很小，也很好看。它不喜欢吃米饭，喜欢喝牛奶，也喜欢吃鸡蛋。白天它睡觉，晚上它不睡觉，在房间里玩。我看书的时候，它在我的桌子上睡觉。妹妹说：“它是我们家的人。”我们都很爱它。有时候我很晚回家，它还在房间里，看见我，它很高兴。",
+          "pinyin": "Wǒ jiā yǒu yì zhī māo, jiào Xiǎobái. Tā hěn xiǎo, yě hěn hǎokàn. Tā bù xǐhuan chī mǐfàn, xǐhuan hē niúnǎi, yě xǐhuan chī jīdàn. Báitiān tā shuìjiào, wǎnshang tā bú shuìjiào, zài fángjiān li wán. Wǒ kàn shū de shíhou, tā zài wǒ de zhuōzi shang shuìjiào. Mèimei shuō: “Tā shì wǒmen jiā de rén.” Wǒmen dōu hěn ài tā. Yǒushíhou wǒ hěn wǎn huí jiā, tā hái zài fángjiān li, kànjiàn wǒ, tā hěn gāoxìng."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小白喜欢喝什么？",
+          "prompt_pinyin": "Xiǎobái xǐhuan hē shénme?",
+          "options": [
+            "茶",
+            "水",
+            "牛奶"
+          ],
+          "options_pinyin": [
+            "Chá",
+            "Shuǐ",
+            "Niúnǎi"
+          ],
+          "answer": "C",
+          "explanation_vi": "Văn bản nói nó thích uống sữa, không thích ăn cơm. Dịch: Nhà tôi có một con mèo, tên là Tiểu Bạch. Nó rất nhỏ, cũng rất xinh. Nó không thích ăn cơm, thích uống sữa. Ban ngày nó ngủ, ban đêm nó không ngủ, chơi trong phòng. Lúc tôi đọc sách, nó ngủ trên bàn của tôi. Em gái nói: “Nó là người trong nhà mình.” Chúng tôi đều rất yêu nó. Có lúc tôi không ở nhà, nó ở cửa nhìn ra ngoài, như đang nói: “Khi nào bạn về?”",
+          "evidence": "喜欢喝牛奶",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk1-09",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "上学的一天",
+      "topic": "daily_life",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "上学的时候，我早上六点起床，六点半吃早饭，七点去学校。上午我上课，中午在学校吃饭，下午四点下课。晚上我在家写字、读书，九点半睡觉。星期天我不上学，我十点起床，和妈妈做饭。妈妈说我很忙，我说：“我不忙，我很高兴。”我很爱学习，也很爱学校和我的家人。",
+          "pinyin": "Shàngxué de shíhou, wǒ zǎoshang liù diǎn qǐchuáng, liù diǎn bàn chī zǎofàn, qī diǎn qù xuéxiào. Shàngwǔ wǒ shàngkè, zhōngwǔ zài xuéxiào chīfàn, xiàwǔ sì diǎn xiàkè. Wǎnshang wǒ zài jiā xiězì, dúshū, jiǔ diǎn bàn shuìjiào. Xīngqītiān wǒ bú shàngxué, wǒ shí diǎn qǐchuáng, hé māma zuòfàn. Māma shuō wǒ hěn máng, wǒ shuō: “Wǒ bù máng, wǒ hěn gāoxìng.” Wǒ hěn ài xuéxí, yě hěn ài xuéxiào hé wǒ de jiārén."
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他星期天几点起床？",
+          "prompt_pinyin": "Tā xīngqītiān jǐ diǎn qǐchuáng?",
+          "options": [
+            "六点",
+            "七点",
+            "十点"
+          ],
+          "options_pinyin": [
+            "Liù diǎn",
+            "Qī diǎn",
+            "Shí diǎn"
+          ],
+          "answer": "C",
+          "explanation_vi": "Chủ nhật không đi học nên dậy lúc mười giờ; sáu giờ là giờ dậy ngày đi học. Dịch: Những ngày đi học, tôi dậy lúc sáu giờ sáng, sáu rưỡi ăn sáng, bảy giờ đến trường. Buổi sáng tôi học, buổi trưa ăn cơm ở trường, bốn giờ chiều tan học. Buổi tối tôi viết chữ, đọc sách ở nhà, chín rưỡi đi ngủ. Chủ nhật tôi không đi học, tôi dậy lúc mười giờ, nấu cơm cùng mẹ. Mẹ nói tôi rất bận, tôi nói: “Con không bận, con rất vui.” Tôi thấy khi học thì thời gian trôi rất nhanh.",
+          "evidence": "我十点起床",
+          "skill_tag": "detail"
+        }
+      ],
+      "vocab": []
+    },
+    {
+      "id": "extensive-zh-hsk1-10",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "hsk_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "打电话",
+      "topic": "daily_life",
+      "context": "Đọc để hiểu ý chính; câu hỏi kiểm tra là tùy chọn.",
+      "passages": [
+        {
+          "label": "Đọc mở rộng",
+          "text": "今天早上我不太好，不能去学校，我给王老师打电话。电话里我说：“喂，您好，请问您是王老师吗？”老师说：“我是，你是谁？”我说：“我是您的学生李明。”老师说：“李明，你好！有什么事？”我说：“老师，我生病了，今天不能去上课。”老师说：“没关系，你在家休息吧，再见。”我说：“谢谢您，老师，再见！”",
+          "pinyin": "Jīntiān zǎoshang wǒ bú tài hǎo, bù néng qù xuéxiào, wǒ gěi Wáng lǎoshī dǎ diànhuà. Diànhuà li wǒ shuō: “Wèi, nín hǎo, qǐngwèn nín shì Wáng lǎoshī ma?” Lǎoshī shuō: “Wǒ shì, nǐ shì shéi?” Wǒ shuō: “Wǒ shì nín de xuésheng Lǐ Míng.” Lǎoshī shuō: “Lǐ Míng, nǐ hǎo! Yǒu shénme shì?” Wǒ shuō: “Lǎoshī, wǒ shēngbìng le, jīntiān bù néng qù shàngkè.” Lǎoshī shuō: “Méi guānxi, nǐ zài jiā xiūxi ba, zàijiàn.” Wǒ shuō: “Xièxie nín, lǎoshī, zàijiàn!”"
+        }
+      ],
+      "audio_script": [],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他为什么给老师打电话？",
+          "prompt_pinyin": "Tā wèishénme gěi lǎoshī dǎ diànhuà?",
+          "options": [
+            "他想买书",
+            "他生病了",
+            "他想问问题"
+          ],
+          "options_pinyin": [
+            "Tā xiǎng mǎi shū",
+            "Tā shēngbìng le",
+            "Tā xiǎng wèn wèntí"
+          ],
+          "answer": "B",
+          "explanation_vi": "Anh ấy gọi để báo bị ốm, hôm nay không thể đi học. Dịch: Sáng nay tôi không khỏe, không thể đến trường, tôi gọi điện cho cô Vương. Trong điện thoại tôi nói: “A lô, chào cô, xin hỏi cô có phải cô Vương không ạ?” Cô nói: “Cô đây, em là ai?” Tôi nói: “Em là học sinh của cô, Lý Minh.” Cô nói: “Lý Minh, chào em! Có việc gì vậy?” Tôi nói: “Thưa cô, em bị ốm, hôm nay không thể đi học.” Cô nói: “Không sao, em ở nhà nghỉ ngơi đi, tạm biệt.” Tôi nói: “Cảm ơn cô, tạm biệt cô!”",
+          "evidence": "我生病了，今天不能去上课",
+          "skill_tag": "main_idea"
+        }
+      ],
+      "vocab": []
+    }
+  ]
+}

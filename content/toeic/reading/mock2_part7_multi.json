@@ -1,0 +1,528 @@
+{
+ "items": [
+  {
+   "id": "toeic-r-p7-m101",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_multi",
+   "level": 2,
+   "title": "Room booking and confirmation",
+   "topic": "events",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "To: bookings@marlowhall.example\nFrom: Yusuf Demir\nSubject: Room for staff training\nDate: February 3\n\nI would like to reserve a room on Friday, February 26, for a training day for 30 people from 9 A.M. to 4 P.M. We will need a projector. Our budget for the room is $300."
+    },
+    {
+     "label": "Text 2",
+     "text": "MARLOW HALL ROOM RATES (full day)\nRoom | Capacity | Rate | Projector\nAsh | 15 | $150 | included\nBeech | 35 | $260 | included\nCedar | 40 | $240 | $80 extra\nDouglas | 80 | $450 | included\nCatering orders must be placed ten days before the event."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why did Mr. Demir write?",
+     "options": [
+      "To apply for a job at the hall",
+      "To reserve a space for training",
+      "To cancel an event",
+      "To complain about a projector"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “I would like to reserve a room”. A sai: không ứng tuyển. C sai: anh đặt mới. D sai: chỉ nêu nhu cầu.",
+     "evidence": "I would like to reserve a room",
+     "skill_tag": "purpose"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "How many people does Mr. Demir expect?",
+     "options": [
+      "15",
+      "30",
+      "35",
+      "40"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “a training day for 30 people”. A sai: sức chứa phòng Ash. C sai: sức chứa phòng Beech. D sai: sức chứa phòng Cedar.",
+     "evidence": "a training day for 30 people",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Which room best meets all of Mr. Demir’s requirements?",
+     "options": [
+      "Ash",
+      "Cedar",
+      "Beech",
+      "Douglas"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “Beech | 35 | $260 | included”. A sai: chỉ chứa 15. B sai: thêm máy chiếu thành 320, vượt ngân sách 300. D sai: vượt ngân sách 300.",
+     "evidence": "Beech | 35 | $260 | included",
+     "skill_tag": "cross_reference",
+     "trap_vi": "Cần xét cả sức chứa, máy chiếu và giá."
+    },
+    {
+     "id": "q4",
+     "type": "mcq",
+     "prompt": "What would Cedar cost with a projector?",
+     "options": [
+      "$240",
+      "$260",
+      "$280",
+      "$320"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “Cedar | 40 | $240 | $80 extra”. A sai: chưa cộng máy chiếu. B sai: giá Beech. C sai: tính sai phí máy chiếu.",
+     "evidence": "Cedar | 40 | $240 | $80 extra",
+     "skill_tag": "cross_reference"
+    },
+    {
+     "id": "q5",
+     "type": "mcq",
+     "prompt": "By what date must Mr. Demir order catering?",
+     "options": [
+      "February 16",
+      "February 3",
+      "February 26",
+      "February 23"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “Catering orders must be placed ten days before the event”. B sai: ngày gửi e-mail. C sai: ngày sự kiện. D sai: chỉ trước 3 ngày.",
+     "evidence": "Catering orders must be placed ten days before the event",
+     "skill_tag": "cross_reference"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-m102",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_multi",
+   "level": 3,
+   "title": "Order and complaint about uniforms",
+   "topic": "retail",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "KESTREL UNIFORMS — ORDER 5821\nCustomer: Bluefin Café\nOrdered: May 2\n20 black aprons, logo embroidered ... $240\n12 white shirts, size M ... $216\nShipping (free on orders over $400) ... $0\nPromised delivery: May 16"
+    },
+    {
+     "label": "Text 2",
+     "text": "To: service@kestrel.example\nFrom: Ana Ruiz, Bluefin Café\nDate: May 17\nSubject: Order 5821\n\nOur box arrived yesterday, right on schedule. The shirts are perfect. The aprons, however, show the fish in our logo in green instead of blue. We reopen after renovations on June 1 and would like our staff to wear them that day."
+    },
+    {
+     "label": "Text 3",
+     "text": "To: Ana Ruiz\nFrom: Kestrel Service\nDate: May 18\n\nI am sorry. Our records show your artwork was correct, so the mistake was ours. We will remake all twenty aprons at no cost, which takes eight business days, and send them by express. There is no need to return the incorrect ones. Please also accept a 15 percent credit on your next order."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why was there no shipping charge?",
+     "options": [
+      "The café is a new customer",
+      "The order total exceeded a minimum",
+      "The goods were collected in person",
+      "A credit was applied"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “free on orders over $400”. A sai: không nhắc khách mới. C sai: hàng được giao. D sai: credit dành cho đơn sau.",
+     "evidence": "free on orders over $400",
+     "skill_tag": "inference"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What is wrong with the aprons?",
+     "options": [
+      "The size is wrong",
+      "Some are missing",
+      "The fabric is torn",
+      "A color in the logo is incorrect"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “show the fish in our logo in green instead of blue”. A sai: không nhắc cỡ. B sai: đủ số lượng. C sai: không rách.",
+     "evidence": "show the fish in our logo in green instead of blue",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "When did the box arrive?",
+     "options": [
+      "May 2",
+      "May 17",
+      "May 16",
+      "June 1"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “Our box arrived yesterday, right on schedule”. A sai: ngày đặt. B sai: ngày viết thư; hàng đến hôm trước. D sai: ngày mở lại.",
+     "evidence": "Our box arrived yesterday, right on schedule",
+     "skill_tag": "cross_reference"
+    },
+    {
+     "id": "q4",
+     "type": "mcq",
+     "prompt": "What is implied about the cause of the error?",
+     "options": [
+      "It occurred during production at Kestrel",
+      "The café sent the wrong file",
+      "The courier switched packages",
+      "The design had recently changed"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “your artwork was correct, so the mistake was ours”. B sai: hồ sơ cho thấy artwork đúng. C sai: lỗi ở màu thêu. D sai: không nhắc.",
+     "evidence": "your artwork was correct, so the mistake was ours",
+     "skill_tag": "inference"
+    },
+    {
+     "id": "q5",
+     "type": "mcq",
+     "prompt": "What is Ms. Ruiz told she does NOT need to do?",
+     "options": [
+      "Pay for the new aprons",
+      "Resubmit her logo",
+      "Send the faulty items back",
+      "Place another order"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “There is no need to return the incorrect ones”. A sai: không nhắc khoản thanh toán nào; việc làm lại là miễn phí. B sai: không nhắc gửi lại. D sai: credit là tuỳ chọn.",
+     "evidence": "There is no need to return the incorrect ones",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-m103",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_multi",
+   "level": 3,
+   "title": "Volunteer river cleanup",
+   "topic": "environment",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "RIVER CLEANUP DAY — Saturday, September 12\nMeet at 9:00 at one of three points: Old Mill (walking path, suitable for families), Iron Bridge (steep banks, adults only), or Boathouse (canoe teams; you must be able to swim). Gloves and bags are provided. Lunch at Boathouse at 12:30 for all volunteers. In case of heavy rain, the event moves to September 19. Sign up with Priya Nair."
+    },
+    {
+     "label": "Text 2",
+     "text": "To: Priya Nair\nFrom: Marcus Webb\nDate: September 3\n\nPlease put me down for the cleanup. I'm bringing my daughter, who is nine, so choose a spot that works for her. I have to leave by 12:00, which means I'll miss lunch."
+    },
+    {
+     "label": "Text 3",
+     "text": "To: All volunteers\nFrom: Priya Nair\nDate: September 11\n\nThe forecast shows heavy rain all day tomorrow, so we will use our backup date. Meeting points and times are unchanged, except that Iron Bridge volunteers should now report to Old Mill because the bank there has partly collapsed."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is provided to volunteers?",
+     "options": [
+      "Gloves and bags",
+      "Boots",
+      "Transportation",
+      "Canoe lessons"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “Gloves and bags are provided”. B sai: không nhắc ủng. C sai: không nhắc xe đưa đón. D sai: không dạy chèo.",
+     "evidence": "Gloves and bags are provided",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Where will Mr. Webb most likely be assigned?",
+     "options": [
+      "Iron Bridge",
+      "Old Mill",
+      "Boathouse",
+      "The lunch area"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “I'm bringing my daughter, who is nine”. A sai: chỉ dành cho người lớn. C sai: dành cho đội ca nô biết bơi. D sai: không phải điểm tập trung riêng.",
+     "evidence": "I'm bringing my daughter, who is nine",
+     "skill_tag": "cross_reference"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Why will Mr. Webb miss lunch?",
+     "options": [
+      "He will arrive late",
+      "He is bringing his own food",
+      "His daughter is ill",
+      "He must leave before it is served"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “I have to leave by 12:00”. A sai: anh không nói đến muộn. B sai: không nhắc. C sai: không nhắc bệnh.",
+     "evidence": "I have to leave by 12:00",
+     "skill_tag": "cross_reference"
+    },
+    {
+     "id": "q4",
+     "type": "mcq",
+     "prompt": "On what date will the cleanup take place?",
+     "options": [
+      "September 3",
+      "September 19",
+      "September 11",
+      "September 12"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “we will use our backup date”. A sai: ngày Marcus viết. C sai: ngày gửi thông báo. D sai: ngày gốc bị mưa.",
+     "evidence": "we will use our backup date",
+     "skill_tag": "cross_reference",
+     "trap_vi": "Ghép “backup date” với tờ thông báo."
+    },
+    {
+     "id": "q5",
+     "type": "mcq",
+     "prompt": "What is indicated about Iron Bridge?",
+     "options": [
+      "Part of its riverbank has collapsed",
+      "It is closed to vehicles",
+      "It will be used for lunch",
+      "It now allows children"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “the bank there has partly collapsed”. B sai: không nhắc xe. C sai: lunch ở Boathouse. D sai: không đổi quy định.",
+     "evidence": "the bank there has partly collapsed",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-m104",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_multi",
+   "level": 4,
+   "title": "Software purchase decision",
+   "topic": "it",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "SCHEDULING SOFTWARE COMPARISON (price per user per month, billed yearly)\nRostera: $4 — no mobile app; phone support weekdays\nShiftwise: $6 — mobile app; e-mail support only\nCrewboard: $7 — mobile app; phone support every day\nPlanora: $11 — mobile app; phone support every day; payroll link"
+    },
+    {
+     "label": "Text 2",
+     "text": "To: Lena Fischer\nFrom: Omar Haddad\nDate: October 8\n\nFor our 25 restaurant staff, two things are essential: they must be able to swap shifts from their phones, and I need to reach a person by phone on weekends, when problems usually happen. A payroll link would be nice, but our accountant says she is happy to keep entering hours herself. Can you recommend the least expensive option that works?"
+    },
+    {
+     "label": "Text 3",
+     "text": "To: Omar Haddad\nFrom: Lena Fischer\nDate: October 10\n\nI've chosen one for you. Before you sign, note that the listed price assumes a one-year commitment; paying monthly adds 20 percent. There is also a 30-day free trial. I suggest starting it after the holiday rush so your team has time to learn the system."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Which product will Ms. Fischer most likely recommend?",
+     "options": [
+      "Rostera",
+      "Shiftwise",
+      "Planora",
+      "Crewboard"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “Crewboard: $7”. A sai: không có ứng dụng di động. B sai: chỉ hỗ trợ qua e-mail. C sai: đáp ứng nhưng đắt hơn.",
+     "evidence": "Crewboard: $7",
+     "skill_tag": "cross_reference",
+     "trap_vi": "Hai điều kiện bắt buộc: app và gọi điện cuối tuần."
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What is suggested about Mr. Haddad’s business?",
+     "options": [
+      "It has no accountant",
+      "It is closed on weekends",
+      "Problems tend to arise on Saturdays and Sundays",
+      "It employs 30 people"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “on weekends, when problems usually happen”. A sai: có kế toán. B sai: vấn đề thường xảy ra cuối tuần. D sai: 25 người.",
+     "evidence": "on weekends, when problems usually happen",
+     "skill_tag": "inference"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Why is a payroll link not necessary?",
+     "options": [
+      "The staff are unpaid volunteers",
+      "The accountant will continue entering hours manually",
+      "Payroll is handled by another company",
+      "The link is available only yearly"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “our accountant says she is happy to keep entering hours herself”. A sai: nhân viên nhà hàng. C sai: kế toán tự nhập. D sai: không nói.",
+     "evidence": "our accountant says she is happy to keep entering hours herself",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q4",
+     "type": "mcq",
+     "prompt": "What happens if Mr. Haddad pays monthly?",
+     "options": [
+      "He will lose the free trial",
+      "Phone support will end",
+      "The price will be 20 percent higher",
+      "He must sign for two years"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “paying monthly adds 20 percent”. A sai: không liên quan. B sai: không nói. D sai: không nói.",
+     "evidence": "paying monthly adds 20 percent",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q5",
+     "type": "mcq",
+     "prompt": "When does Ms. Fischer suggest beginning the trial?",
+     "options": [
+      "After a busy period",
+      "Immediately on October 8",
+      "During the holidays",
+      "After one year"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “starting it after the holiday rush”. B sai: cô khuyên đợi. C sai: phải sau đợt cao điểm. D sai: không nói.",
+     "evidence": "starting it after the holiday rush",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-m105",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_multi",
+   "level": 5,
+   "title": "Grant application feedback",
+   "topic": "community",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "CARTWRIGHT FOUNDATION — SMALL GRANTS\nAwards of up to $8,000 for projects that widen access to the arts. Funds may pay artists' fees, materials, and venue hire, but not salaries of permanent staff or purchases of equipment over $500. Applicants must show at least 25 percent of the total budget from other sources; donated space or labor counts if it is valued in writing. Deadline: 31 March."
+    },
+    {
+     "label": "Text 2",
+     "text": "To: Ngozi Eze\nFrom: Tom Alder\nDate: 12 March\n\nHere is the draft budget for the mural project: artist's fee $4,500; paint and primer $1,500; scaffold purchase $1,800; our part-time youth worker, hired just for this project, $2,200. Total $10,000. The school is lending its hall for the workshops free of charge, which I haven't included anywhere."
+    },
+    {
+     "label": "Text 3",
+     "text": "To: Tom Alder\nFrom: Ngozi Eze\nDate: 14 March\n\nGood start, but the scaffold will sink us as written. Rent it instead; I have a quote for $400. The youth worker is fine, since the post is not permanent. Do ask the head teacher for a letter stating what the hall would normally cost. At the local rate of $2,000 it would cover our share without our having to raise another penny."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the purpose of the grants?",
+     "options": [
+      "To repair school buildings",
+      "To pay permanent employees",
+      "To buy large equipment",
+      "To help more people take part in the arts"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “projects that widen access to the arts”. A sai: không phải sửa trường. B sai: bị cấm. C sai: giới hạn 500.",
+     "evidence": "projects that widen access to the arts",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Why would the scaffold be a problem?",
+     "options": [
+      "Buying it exceeds the equipment limit",
+      "It is not available locally",
+      "It is unsafe for young people",
+      "It was left out of the budget"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “purchases of equipment over $500”. B sai: đã có báo giá thuê. C sai: không nhắc an toàn. D sai: có trong ngân sách.",
+     "evidence": "purchases of equipment over $500",
+     "skill_tag": "cross_reference"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Why is the youth worker’s pay eligible?",
+     "options": [
+      "The worker is a volunteer",
+      "The worker is also the artist",
+      "The school pays it",
+      "The position is temporary"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “The youth worker is fine, since the post is not permanent”. A sai: được trả lương. B sai: hai khoản riêng. C sai: trường chỉ cho mượn hội trường.",
+     "evidence": "The youth worker is fine, since the post is not permanent",
+     "skill_tag": "cross_reference"
+    },
+    {
+     "id": "q4",
+     "type": "mcq",
+     "prompt": "What should Mr. Alder obtain?",
+     "options": [
+      "A second artist’s quote",
+      "A written valuation of the donated space",
+      "A receipt for paint",
+      "A new deadline"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “ask the head teacher for a letter stating what the hall would normally cost”. A sai: không yêu cầu. C sai: không yêu cầu. D sai: không xin gia hạn.",
+     "evidence": "ask the head teacher for a letter stating what the hall would normally cost",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q5",
+     "type": "mcq",
+     "prompt": "What does Ms. Eze imply about the hall?",
+     "options": [
+      "It will cost the project $2,000",
+      "It is too small for the workshops",
+      "Its value would meet the matching-funds requirement",
+      "It cannot be counted as a contribution"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “it would cover our share without our having to raise another penny”. A sai: được cho mượn miễn phí. B sai: không nhắc. D sai: được tính nếu định giá bằng văn bản.",
+     "evidence": "it would cover our share without our having to raise another penny",
+     "skill_tag": "inference"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  }
+ ]
+}

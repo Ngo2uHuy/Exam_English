@@ -1,0 +1,254 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk4-b-r-gap-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Chọn từ điền chỗ trống (1)",
+      "topic": "society",
+      "passages": [
+        {
+          "label": "1",
+          "text": "请大家____顺序排队上车，不要挤。"
+        },
+        {
+          "label": "2",
+          "text": "他是个很____的人，从来不怕困难。"
+        },
+        {
+          "label": "3",
+          "text": "这个问题看起来简单，____上非常复杂。"
+        },
+        {
+          "label": "4",
+          "text": "我等了他两个小时，他____忘了我们的约会！"
+        },
+        {
+          "label": "5",
+          "text": "王老师对学生特别____，同一个问题讲十遍也不生气。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "积极",
+            "温暖",
+            "竟然",
+            "按照",
+            "耐心",
+            "实际"
+          ],
+          "answer": "D",
+          "explanation_vi": "“按照顺序” = theo thứ tự. Đáp án: 按照",
+          "evidence": "请大家____顺序排队上车，不要挤。",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "积极",
+            "温暖",
+            "竟然",
+            "按照",
+            "耐心",
+            "实际"
+          ],
+          "answer": "A",
+          "explanation_vi": "“积极” = tích cực, hợp với \"không sợ khó khăn\". Đáp án: 积极",
+          "evidence": "他是个很____的人，从来不怕困难。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "积极",
+            "温暖",
+            "竟然",
+            "按照",
+            "耐心",
+            "实际"
+          ],
+          "answer": "F",
+          "explanation_vi": "“实际上” = thực tế thì…, đối lập với \"看起来\". Đáp án: 实际",
+          "evidence": "这个问题看起来简单，____上非常复杂。",
+          "skill_tag": "zh_word_order"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "积极",
+            "温暖",
+            "竟然",
+            "按照",
+            "耐心",
+            "实际"
+          ],
+          "answer": "C",
+          "explanation_vi": "“竟然” = vậy mà, bày tỏ bất ngờ. Đáp án: 竟然",
+          "evidence": "我等了他两个小时，他____忘了我们的约会！",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "积极",
+            "温暖",
+            "竟然",
+            "按照",
+            "耐心",
+            "实际"
+          ],
+          "answer": "E",
+          "explanation_vi": "“耐心” = kiên nhẫn, giảng 10 lần không giận. Đáp án: 耐心",
+          "evidence": "王老师对学生特别____，同一个问题讲十遍也不生气。",
+          "skill_tag": "vocabulary_in_context"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-gap-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Chọn từ điền chỗ trống (2)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "A：你又把钥匙忘在家里了？B：是啊，我太____了。"
+        },
+        {
+          "label": "2",
+          "text": "A：____你不认识他吗？B：真的不认识。"
+        },
+        {
+          "label": "3",
+          "text": "A：明天的会几点开始？B：九点，请大家____到。"
+        },
+        {
+          "label": "4",
+          "text": "A：这件事真是____你了。B：别客气，小事一件。"
+        },
+        {
+          "label": "5",
+          "text": "A：那家公司给你的工资挺高的，你怎么没去？B：别提了，我现在特别____。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "麻烦",
+            "粗心",
+            "准时",
+            "后悔",
+            "难道",
+            "另外"
+          ],
+          "answer": "B",
+          "explanation_vi": "“粗心” = cẩu thả, đãng trí; quên chìa khóa lần nữa. Đáp án: 粗心",
+          "evidence": "A：你又把钥匙忘在家里了？B：是啊，我太____了。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "麻烦",
+            "粗心",
+            "准时",
+            "后悔",
+            "难道",
+            "另外"
+          ],
+          "answer": "E",
+          "explanation_vi": "“难道……吗” = lẽ nào…, câu hỏi phản vấn tỏ ngạc nhiên. Đáp án: 难道",
+          "evidence": "A：____你不认识他吗？B：真的不认识。",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "麻烦",
+            "粗心",
+            "准时",
+            "后悔",
+            "难道",
+            "另外"
+          ],
+          "answer": "C",
+          "explanation_vi": "“准时到” = đến đúng giờ. Đáp án: 准时",
+          "evidence": "A：明天的会几点开始？B：九点，请大家____到。",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "麻烦",
+            "粗心",
+            "准时",
+            "后悔",
+            "难道",
+            "另外"
+          ],
+          "answer": "A",
+          "explanation_vi": "“麻烦你了” = làm phiền bạn rồi, đáp lại bằng \"别客气\". Đáp án: 麻烦",
+          "evidence": "A：这件事真是____你了。B：别客气，小事一件。",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "麻烦",
+            "粗心",
+            "准时",
+            "后悔",
+            "难道",
+            "另外"
+          ],
+          "answer": "D",
+          "explanation_vi": "“后悔” = hối hận vì đã không nhận việc. Đáp án: 后悔",
+          "evidence": "A：那家公司给你的工资挺高的，你怎么没去？B：别提了，我现在特别____。",
+          "skill_tag": "vocabulary_in_context"
+        }
+      ]
+    }
+  ]
+}

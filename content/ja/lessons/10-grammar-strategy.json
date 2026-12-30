@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-ja-grammar-strategy",
+      "exam": "jlpt",
+      "skill": "general",
+      "section": null,
+      "title": "Chiến lược phần Ngữ pháp (文法)",
+      "level_min": 1,
+      "order": 10,
+      "body_md": "## Các dạng câu\n- **文法形式の判断**: điền chỗ trống bằng dạng ngữ pháp đúng (trợ từ, dạng động từ, liên từ).\n- **文の組み立て (★)**: sắp xếp bốn mảnh vào chỗ trống, chọn mảnh nằm ở vị trí ★.\n- **文章の文法**: điền chỗ trống trong đoạn văn ngắn, dựa vào mạch văn.\n\n## Cách làm 文法形式\n1. Đọc cả câu để xác định vế trước và vế sau.\n2. Xác định loại từ cần điền: trợ từ, dạng động từ, hay liên từ.\n3. Kiểm tra từng đáp án có khớp **dạng chia** không (ない, た, て, từ điển).\n\n## Cách làm ★ (sắp xếp câu)\n1. Tìm các cặp chắc chắn: danh từ + trợ từ, động từ + bổ trợ (ている, たい, ことがある).\n2. Dựng khung câu: chủ ngữ, trạng ngữ, tân ngữ, vị ngữ.\n3. Đặt từng mảnh, đọc lại cả câu, rồi mới nhìn vị trí ★.\n4. Nhớ rằng câu tiếng Nhật kết thúc bằng vị ngữ.\n\n## Cách làm 文章の文法\nĐọc toàn đoạn một lượt trước, xác định liên kết (しかし, それで, そして), rồi điền từng chỗ.\n\n## Cách luyện\n- Mỗi ngày một mẫu: đọc giải thích, làm sáu bài tập, rồi ôn lại sau 1, 3, 7, 14, 30 ngày.\n- Ghi lại các lỗi theo nhóm: trợ từ, chia động từ, nghĩa tương tự."
+    }
+  ]
+}

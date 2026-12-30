@@ -1,0 +1,7 @@
+# id / phát âm đúng / lý do (phân cách bằng tab). Sửa 발음 của krdict khi lệch 표준발음법; mục ghi src.pron = self.
+# 작은-: krdict ghi 자근아버지 nhưng ghi 큰아버지 → 크나버지; 표준국어대사전 và 표준발음법 제15항 đều nối ㄴ sang nguyên âm sau (자그나버지).
+ko:작은아버지	자그나버지	표준발음법 제15항, như 큰아버지 → 크나버지
+ko:작은어머니	자그너머니	표준발음법 제15항
+ko:작은언니	자그넌니	표준발음법 제15항
+ko:작은오빠	자그노빠	표준발음법 제15항
+ko:작은엄마	자그넘마	표준발음법 제15항

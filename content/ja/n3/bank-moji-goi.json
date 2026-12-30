@@ -1,0 +1,789 @@
+{
+  "items": [
+    {
+      "id": "jlpt-n3-bank-v-yomi",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_yomi",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "questions": "ai"
+      },
+      "title": "漢字読み – N3 Kho luyện",
+      "topic": "Cách đọc kanji",
+      "context": "Từ trong 「」 là từ cần đọc (tương ứng chữ gạch chân trong đề thật).",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "この町は「交通」が便利だ。",
+          "options": [
+            "きょうつう",
+            "こうず",
+            "こうつ",
+            "こうつう"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "交通 đọc là こうつう (giao thông).",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "毎日、「日記」をつけている。",
+          "options": [
+            "にちき",
+            "にっき",
+            "ひき",
+            "にき"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "日記 đọc là にっき (nhật ký): にち + き → にっき.",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "彼の「意見」に賛成です。",
+          "options": [
+            "いげん",
+            "いけん",
+            "いっけん",
+            "いみ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "意見 đọc là いけん (ý kiến).",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "この川は「深い」から、泳がないでください。",
+          "options": [
+            "あさい",
+            "ふかい",
+            "こわい",
+            "ひろい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "深い đọc là ふかい (sâu). あさい là 浅い (nông).",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "新しい「規則」ができた。",
+          "options": [
+            "きそく",
+            "きぞく",
+            "きしょく",
+            "ぎそく"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "規則 đọc là きそく (quy tắc).",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "先生に「相談」してみよう。",
+          "options": [
+            "しょうだん",
+            "そだん",
+            "そうたん",
+            "そうだん"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "相談 đọc là そうだん (bàn bạc, hỏi ý kiến).",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "大切な書類を「無くして」しまった。",
+          "options": [
+            "ぶくして",
+            "むくして",
+            "なくして",
+            "ないして"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "無くす đọc là なくす (làm mất).",
+          "skill_tag": "ja_kanji_reading"
+        },
+        {
+          "id": "q8",
+          "type": "mcq",
+          "prompt": "駅前に新しいビルが「建った」。",
+          "options": [
+            "たてった",
+            "けんった",
+            "こった",
+            "たった"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "建つ đọc là たつ → 建った (được xây lên).",
+          "skill_tag": "ja_kanji_reading"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-bank-v-hyoki",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_hyoki",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "questions": "ai"
+      },
+      "title": "表記 – N3 Kho luyện",
+      "topic": "Cách viết bằng kanji",
+      "context": "Chọn cách viết bằng kanji của từ trong 「」.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "今日は「さむい」ので、コートを着ていこう。",
+          "options": [
+            "暑い",
+            "寒い",
+            "冷い",
+            "凍い"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "さむい = 寒い (lạnh, thời tiết). 冷たい là lạnh khi chạm.",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "この仕事は「せきにん」が重い。",
+          "options": [
+            "責任感",
+            "責任",
+            "積任",
+            "績任"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "せきにん = 責任 (trách nhiệm).",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "「しゅっせき」をとります。",
+          "options": [
+            "出隻",
+            "出度",
+            "出席簿",
+            "出席"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "しゅっせき = 出席 (có mặt, điểm danh).",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "ここに名前を「かいて」ください。",
+          "options": [
+            "描いて",
+            "書いて",
+            "欠いて",
+            "掻いて"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Viết tên: 書く. 描く là vẽ tranh.",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "事故の「げんいん」を調べる。",
+          "options": [
+            "元因",
+            "原因",
+            "原員",
+            "源因"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "げんいん = 原因 (nguyên nhân).",
+          "skill_tag": "ja_orthography"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "みんなで「きょうりょく」して作った。",
+          "options": [
+            "共力",
+            "協力",
+            "協功",
+            "強力"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "きょうりょく = 協力 (hợp tác). 強力 đọc きょうりょく nhưng nghĩa \"mạnh mẽ\".",
+          "skill_tag": "ja_orthography"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-bank-v-bunmyaku",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_bunmyaku",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "questions": "ai"
+      },
+      "title": "文脈規定 – N3 Kho luyện",
+      "topic": "Từ hợp ngữ cảnh",
+      "context": "Chọn từ thích hợp nhất cho （　　　）.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "寝る前にコーヒーを飲むと、（　　　）眠れない。",
+          "options": [
+            "だんだん",
+            "なかなか",
+            "そろそろ",
+            "ますます"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "なかなか + phủ định = mãi không (ngủ được).",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "この服は洗濯したら（　　　）しまった。",
+          "options": [
+            "下がって",
+            "減って",
+            "縮んで",
+            "落ちて"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Quần áo giặt xong bị co lại: 縮む.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "彼の説明は（　　　）で、とてもわかりやすい。",
+          "options": [
+            "簡単",
+            "面倒",
+            "複雑",
+            "大変"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Dễ hiểu ↔ giải thích ngắn gọn, đơn giản: 簡単.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "駅で友達と待ち（　　　）をした。",
+          "options": [
+            "受け",
+            "合わせ",
+            "込み",
+            "出し"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "待ち合わせ = hẹn gặp ở một chỗ.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "急に用事ができたので、約束を（　　　）しまった。",
+          "options": [
+            "チェックして",
+            "スタートして",
+            "キャンセルして",
+            "セットして"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Có việc đột xuất → hủy hẹn: キャンセルする.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "このスープは（　　　）ので、気をつけて飲んでね。",
+          "options": [
+            "熱い",
+            "暑い",
+            "厚い",
+            "温かい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Súp nóng: 熱い. 暑い dùng cho thời tiết; 厚い là dày.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "昨日は疲れていたので、（　　　）寝てしまった。",
+          "options": [
+            "うっかり",
+            "すっかり",
+            "しっかり",
+            "ぐっすり"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "ぐっすり寝る = ngủ say.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q8",
+          "type": "mcq",
+          "prompt": "この地図を見れば、道に（　　　）ことはないでしょう。",
+          "options": [
+            "迷う",
+            "困る",
+            "倒れる",
+            "迎える"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "道に迷う = lạc đường.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q9",
+          "type": "mcq",
+          "prompt": "彼女は（　　　）がいいので、一度聞いたことはすぐ覚える。",
+          "options": [
+            "想像力",
+            "記憶力",
+            "体力",
+            "能力"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Nghe một lần nhớ ngay → trí nhớ tốt: 記憶力.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q10",
+          "type": "mcq",
+          "prompt": "宿題を（　　　）してから、遊びに行きなさい。",
+          "options": [
+            "済ませて",
+            "済んで",
+            "終わって",
+            "片付いて"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Có trợ từ を nên cần ngoại động từ: 宿題を済ませる (làm xong). Các phương án còn lại là tự động từ.",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q11",
+          "type": "mcq",
+          "prompt": "新しい商品の（　　　）を調べるために、アンケートをとった。",
+          "options": [
+            "記事",
+            "番組",
+            "評判",
+            "材料"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Khảo sát để biết đánh giá (danh tiếng) của sản phẩm: 評判.",
+          "skill_tag": "vocabulary_in_context"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-bank-v-iikae",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_iikae",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "questions": "ai"
+      },
+      "title": "言い換え類義 – N3 Kho luyện",
+      "topic": "Từ đồng nghĩa",
+      "context": "Chọn cách nói gần nghĩa nhất với phần trong 「」.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "今日は「くたびれた」。",
+          "options": [
+            "驚いた",
+            "困った",
+            "疲れた",
+            "急いだ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "くたびれる = mệt mỏi ≈ 疲れる.",
+          "skill_tag": "paraphrase"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "彼は「しばらく」休んでいる。",
+          "options": [
+            "少しの間",
+            "ずっと前から",
+            "たった今",
+            "一回だけ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "しばらく = một lúc, một thời gian ≈ 少しの間.",
+          "skill_tag": "paraphrase"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "この問題は「やさしい」。",
+          "options": [
+            "大切だ",
+            "親切だ",
+            "簡単だ",
+            "確かだ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "やさしい (易しい) = dễ ≈ 簡単だ. Lưu ý 優しい (hiền) là nghĩa khác.",
+          "skill_tag": "paraphrase"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "店の前に客が「ずらりと」並んでいる。",
+          "options": [
+            "静かに",
+            "少しだけ",
+            "たくさん一列に",
+            "急いで"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "ずらりと = xếp thành hàng dài, rất nhiều.",
+          "skill_tag": "paraphrase"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "この計画は「中止」になった。",
+          "options": [
+            "遅れることになった",
+            "始まることになった",
+            "変わることになった",
+            "やめることになった"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "中止 = dừng/hủy ≈ やめる.",
+          "skill_tag": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-bank-v-yoho",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "v_yoho",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "questions": "ai"
+      },
+      "title": "用法 – N3 Kho luyện",
+      "topic": "Cách dùng từ",
+      "context": "Chọn câu dùng từ ở đầu bài đúng và tự nhiên nhất.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "うっかり",
+          "options": [
+            "うっかりして、電車の中にかさを忘れてしまった。",
+            "うっかり勉強したので、試験に合格した。",
+            "朝はうっかり起きるようにしている。",
+            "この料理はうっかりしていておいしい。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "うっかり = lơ đễnh, vô ý (dẫn tới sơ suất).",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "利用",
+          "options": [
+            "友達の利用で旅行に行った。",
+            "この図書館はだれでも無料で利用できる。",
+            "母に利用して料理を作った。",
+            "利用の天気は晴れでしょう。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "利用する = sử dụng (dịch vụ, cơ sở).",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "なつかしい",
+          "options": [
+            "初めて会った人がなつかしい。",
+            "明日のテストがなつかしい。",
+            "このかばんはなつかしくて重い。",
+            "子どものころの写真を見て、なつかしい気持ちになった。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "なつかしい = hoài niệm, nhớ về điều quen thuộc trong quá khứ.",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "届ける",
+          "options": [
+            "本を棚に届けて並べた。",
+            "忘れ物を事務所に届けた。",
+            "電話で声を届けて話した。",
+            "朝早く起きて目を届けた。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "届ける = mang đến, giao nộp (đồ để quên) cho nơi nhận.",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "ぴったり",
+          "options": [
+            "彼はぴったり怒っている。",
+            "昨日はぴったり雨が降った。",
+            "このくつは私の足にぴったりだ。",
+            "ぴったり早く起きてください。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "ぴったり = vừa khít, vừa vặn.",
+          "skill_tag": "collocation"
+        }
+      ]
+    }
+  ]
+}

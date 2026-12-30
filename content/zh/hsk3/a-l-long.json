@@ -1,0 +1,459 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-a-l-long-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Bài dài: 去南方玩",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "下个月放假，我们去南方的海边玩，怎么样？",
+          "pinyin": "Xià gè yuè fàngjià, wǒmen qù nánfāng de hǎi biān wán, zěnmeyàng?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好啊！我们怎么去？坐飞机还是坐火车？",
+          "pinyin": "Hǎo a! Wǒmen zěnme qù? Zuò fēijī háishi zuò huǒchē?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "坐飞机太贵了，我们坐高铁吧，只要五个小时。",
+          "pinyin": "Zuò fēijī tài guì le, wǒmen zuò gāotiě ba, zhǐyào wǔ gè xiǎoshí."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好的。那你什么时候买票？",
+          "pinyin": "Hǎo de. Nà nǐ shénme shíhou mǎi piào?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "今天晚上我在网上买。你想做什么？",
+          "pinyin": "Jīntiān wǎnshang wǒ zài wǎngshang mǎi. Nǐ xiǎng zuò shénme?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我想在海里游泳，还想多照一些照片。",
+          "pinyin": "Wǒ xiǎng zài hǎi lǐ yóuyǒng, hái xiǎng duō zhào yìxiē zhàopiàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们为什么不坐飞机？",
+          "prompt_pinyin": "Tāmen wèishénme bú zuò fēijī?",
+          "options": [
+            "飞机太慢了",
+            "飞机太贵了",
+            "飞机票卖完了"
+          ],
+          "options_pinyin": [
+            "fēijī tài màn le",
+            "fēijī tài guì le",
+            "fēijī piào mài wán le"
+          ],
+          "answer": "B",
+          "explanation_vi": "女的说“坐飞机太贵了”，所以决定坐高铁。",
+          "evidence": "坐飞机太贵了",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "男的想做什么？",
+          "prompt_pinyin": "Nán de xiǎng zuò shénme?",
+          "options": [
+            "游泳和照相",
+            "爬山和买衣服",
+            "看电影和跑步"
+          ],
+          "options_pinyin": [
+            "yóuyǒng hé zhàoxiàng",
+            "pá shān hé mǎi yīfu",
+            "kàn diànyǐng hé pǎobù"
+          ],
+          "answer": "A",
+          "explanation_vi": "男的说想在海里游泳，还想多照一些照片。",
+          "evidence": "我想在海里游泳，还想多照一些照片",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-long-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Bài dài: 考试",
+      "topic": "school",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "老师，下个星期的考试是在教室里考吗？",
+          "pinyin": "Lǎoshī, xià gè xīngqī de kǎoshì shì zài jiàoshì lǐ kǎo ma?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "对，星期三上午九点，在二号教室。",
+          "pinyin": "Duì, xīngqī sān shàngwǔ jiǔ diǎn, zài èr hào jiàoshì."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "考什么？",
+          "pinyin": "Kǎo shénme?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "考课文和作业里的句子。",
+          "pinyin": "Kǎo kèwén hé zuòyè lǐ de jùzi."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我要带词典吗？",
+          "pinyin": "Wǒ yào dài cídiǎn ma?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "不用带词典，也不能带手机。",
+          "pinyin": "Búyòng dài cídiǎn, yě bù néng dài shǒujī."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "考试在什么时候？",
+          "prompt_pinyin": "Kǎoshì zài shénme shíhou?",
+          "options": [
+            "星期三上午九点",
+            "星期三下午九点",
+            "星期五上午九点"
+          ],
+          "options_pinyin": [
+            "xīngqī sān shàngwǔ jiǔ diǎn",
+            "xīngqī sān xiàwǔ jiǔ diǎn",
+            "xīngqī wǔ shàngwǔ jiǔ diǎn"
+          ],
+          "answer": "A",
+          "explanation_vi": "男的说“星期三上午九点”。",
+          "evidence": "星期三上午九点",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "考试的时候不能带什么？",
+          "prompt_pinyin": "Kǎoshì de shíhou bù néng dài shénme?",
+          "options": [
+            "笔",
+            "课本",
+            "手机"
+          ],
+          "options_pinyin": [
+            "bǐ",
+            "kèběn",
+            "shǒujī"
+          ],
+          "answer": "C",
+          "explanation_vi": "男的说不用带词典，也不能带手机。",
+          "evidence": "也不能带手机",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-long-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Bài dài: 动物园通知",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "朋友们，大家好。欢迎来到动物园。今天天气很好，大熊猫的房子在公园的东面，现在可以去看。中午十二点，公园里的小饭店可以吃饭。下午三点，请大家在门口见面，我们一起回学校。",
+          "pinyin": "Péngyoumen, dàjiā hǎo. Huānyíng lái dào dòngwùyuán. Jīntiān tiānqì hěn hǎo, dàxióngmāo de fángzi zài gōngyuán de dōng miàn, xiànzài kěyǐ qù kàn. Zhōngwǔ shí èr diǎn, gōngyuán lǐ de xiǎo fàndiàn kěyǐ chī fàn. Xiàwǔ sān diǎn, qǐng dàjiā zài ménkǒu jiànmiàn, wǒmen yìqǐ huí xuéxiào."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "大熊猫的房子在哪儿？",
+          "prompt_pinyin": "Dàxióngmāo de fángzi zài nǎr?",
+          "options": [
+            "公园的南面",
+            "公园的西面",
+            "公园的东面"
+          ],
+          "options_pinyin": [
+            "gōngyuán de nán miàn",
+            "gōngyuán de xī miàn",
+            "gōngyuán de dōng miàn"
+          ],
+          "answer": "C",
+          "explanation_vi": "通知说大熊猫的房子在公园的东面。",
+          "evidence": "大熊猫的房子在公园的东面",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "大家几点在门口见面？",
+          "prompt_pinyin": "Dàjiā jǐ diǎn zài ménkǒu jiànmiàn?",
+          "options": [
+            "三点",
+            "十二点",
+            "两点"
+          ],
+          "options_pinyin": [
+            "sān diǎn",
+            "shí èr diǎn",
+            "liǎng diǎn"
+          ],
+          "answer": "A",
+          "explanation_vi": "通知说下午三点在门口见面。",
+          "evidence": "下午三点，请大家在门口见面",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-long-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Bài dài: 新工作",
+      "topic": "work",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你今天怎么这么高兴？",
+          "pinyin": "Nǐ jīntiān zěnme zhème gāoxìng?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "经理说我下个月可以去别的城市工作。",
+          "pinyin": "Jīnglǐ shuō wǒ xià gè yuè kěyǐ qù biéde chéngshì gōngzuò."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "真的吗？太好了！那里很大，你会喜欢的。",
+          "pinyin": "Zhēn de ma? Tài hǎo le! Nàlǐ hěn dà, nǐ huì xǐhuan de."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "可是我有点儿担心，我不认识那里的人。",
+          "pinyin": "Kěshì wǒ yǒudiǎnr dānxīn, wǒ bú rènshi nàlǐ de rén."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "别担心，我有一个朋友在那里，我给你他的电话号码。",
+          "pinyin": "Bié dānxīn, wǒ yǒu yí gè péngyou zài nàlǐ, wǒ gěi nǐ tā de diànhuà hàomǎ."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "太谢谢你了。",
+          "pinyin": "Tài xièxie nǐ le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的为什么高兴？",
+          "prompt_pinyin": "Nǚ de wèishénme gāoxìng?",
+          "options": [
+            "她要去开会",
+            "她要去别的城市工作",
+            "她换了新手机"
+          ],
+          "options_pinyin": [
+            "tā yào qù kāihuì",
+            "tā yào qù biéde chéngshì gōngzuò",
+            "tā huàn le xīn shǒujī"
+          ],
+          "answer": "B",
+          "explanation_vi": "女的说经理让她下个月去别的城市工作。",
+          "evidence": "经理说我下个月可以去别的城市工作",
+          "skill_tag": "main_idea"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "男的要怎么帮助女的？",
+          "prompt_pinyin": "Nán de yào zěnme bāngzhù nǚ de?",
+          "options": [
+            "给她买票",
+            "给她朋友的电话号码",
+            "请她吃饭"
+          ],
+          "options_pinyin": [
+            "gěi tā mǎi piào",
+            "gěi tā péngyou de diànhuà hàomǎ",
+            "qǐng tā chī fàn"
+          ],
+          "answer": "B",
+          "explanation_vi": "男的说要把他朋友的电话号码给女的。",
+          "evidence": "我给你他的电话号码",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-l-long-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Bài dài: 跑步",
+      "topic": "health",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你最近看起来瘦了很多。",
+          "pinyin": "Nǐ zuìjìn kàn qǐlái shòu le hěn duō."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "是的，我每天晚上都去跑步，一次跑一个小时。",
+          "pinyin": "Shì de, wǒ měi tiān wǎnshang dōu qù pǎobù, yí cì pǎo yí gè xiǎoshí."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "真不错。我也想锻炼，可是我下班太晚了。",
+          "pinyin": "Zhēn búcuò. Wǒ yě xiǎng duànliàn, kěshì wǒ xiàbān tài wǎn le."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那你可以早上起床以后跑步。",
+          "pinyin": "Nà nǐ kěyǐ zǎoshang qǐchuáng yǐhòu pǎobù."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "可是我早上起不来。",
+          "pinyin": "Kěshì wǒ zǎoshang qǐ bù lái."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你先从半个小时开始，慢慢来。",
+          "pinyin": "Nǐ xiān cóng bàn gè xiǎoshí kāishǐ, màn màn lái."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的为什么瘦了？",
+          "prompt_pinyin": "Nǚ de wèishénme shòu le?",
+          "options": [
+            "她吃得很少",
+            "她生病了",
+            "她每天跑步"
+          ],
+          "options_pinyin": [
+            "tā chī de hěn shǎo",
+            "tā shēngbìng le",
+            "tā měi tiān pǎobù"
+          ],
+          "answer": "C",
+          "explanation_vi": "女的说她每天晚上都去跑步。",
+          "evidence": "我每天晚上都去跑步",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "女的觉得男的什么时候可以锻炼？",
+          "prompt_pinyin": "Nǚ de juéde nán de shénme shíhou kěyǐ duànliàn?",
+          "options": [
+            "晚上",
+            "早上",
+            "中午"
+          ],
+          "options_pinyin": [
+            "wǎnshang",
+            "zǎoshang",
+            "zhōngwǔ"
+          ],
+          "answer": "B",
+          "explanation_vi": "女的说可以早上起床以后跑步。",
+          "evidence": "你可以早上起床以后跑步",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

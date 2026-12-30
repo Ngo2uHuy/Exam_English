@@ -1,0 +1,336 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-b-r-gap-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc – Chọn từ điền chỗ trống (1)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "我____三年没有见到他了。",
+          "pinyin": "Wǒ ____ sān nián méiyǒu jiàn dào tā le."
+        },
+        {
+          "label": "2",
+          "text": "他不舒服，可能是____了。",
+          "pinyin": "Tā bù shūfu, kěnéng shì ____ le."
+        },
+        {
+          "label": "3",
+          "text": "大家都____这个办法，我们就这样做吧。",
+          "pinyin": "Dàjiā dōu ____ zhège bànfǎ, wǒmen jiù zhèyàng zuò ba."
+        },
+        {
+          "label": "4",
+          "text": "你有什么____帮助的吗？",
+          "pinyin": "Nǐ yǒu shénme ____ bāngzhù de ma?"
+        },
+        {
+          "label": "5",
+          "text": "看书太晚会____第二天的工作。",
+          "pinyin": "Kàn shū tài wǎnhuì ____ dì èr tiān de gōngzuò."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "感冒",
+            "需要",
+            "影响",
+            "还是",
+            "已经",
+            "同意"
+          ],
+          "options_pinyin": [
+            "gǎnmào",
+            "xūyào",
+            "yǐngxiǎng",
+            "háishi",
+            "yǐjīng",
+            "tóngyì"
+          ],
+          "answer": "E",
+          "explanation_vi": "“已经”表示事情在说话以前就发生了。 Đáp án: 已经",
+          "evidence": "我____三年没有见到他了。",
+          "skill_tag": "zh_numbers_time"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "感冒",
+            "需要",
+            "影响",
+            "还是",
+            "已经",
+            "同意"
+          ],
+          "options_pinyin": [
+            "gǎnmào",
+            "xūyào",
+            "yǐngxiǎng",
+            "háishi",
+            "yǐjīng",
+            "tóngyì"
+          ],
+          "answer": "A",
+          "explanation_vi": "“感冒”是一种常见的病，和“不舒服”相合。 Đáp án: 感冒",
+          "evidence": "他不舒服，可能是____了。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "感冒",
+            "需要",
+            "影响",
+            "还是",
+            "已经",
+            "同意"
+          ],
+          "options_pinyin": [
+            "gǎnmào",
+            "xūyào",
+            "yǐngxiǎng",
+            "háishi",
+            "yǐjīng",
+            "tóngyì"
+          ],
+          "answer": "F",
+          "explanation_vi": "“同意”表示认为对，和“就这样做”相合。 Đáp án: 同意",
+          "evidence": "大家都____这个办法，我们就这样做吧。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "感冒",
+            "需要",
+            "影响",
+            "还是",
+            "已经",
+            "同意"
+          ],
+          "options_pinyin": [
+            "gǎnmào",
+            "xūyào",
+            "yǐngxiǎng",
+            "háishi",
+            "yǐjīng",
+            "tóngyì"
+          ],
+          "answer": "B",
+          "explanation_vi": "“有什么需要帮助的”是常用说法。 Đáp án: 需要",
+          "evidence": "你有什么____帮助的吗？",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "感冒",
+            "需要",
+            "影响",
+            "还是",
+            "已经",
+            "同意"
+          ],
+          "options_pinyin": [
+            "gǎnmào",
+            "xūyào",
+            "yǐngxiǎng",
+            "háishi",
+            "yǐjīng",
+            "tóngyì"
+          ],
+          "answer": "C",
+          "explanation_vi": "“影响工作”表示对工作有不好的作用。 Đáp án: 影响",
+          "evidence": "看书太晚会____第二天的工作。",
+          "skill_tag": "collocation"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-r-gap-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc – Chọn từ điền chỗ trống: hội thoại (2)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "A：这个问题难吗？B：很____，我一下子就懂了。",
+          "pinyin": "Zhège wèntí nán ma? hěn ____, wǒ yíxiàzi jiù dǒng le."
+        },
+        {
+          "label": "2",
+          "text": "A：房间打扫好了吗？B：好了，现在很____。",
+          "pinyin": "Fángjiān dǎsǎo hǎo le ma? hǎo le, xiànzài hěn ____."
+        },
+        {
+          "label": "3",
+          "text": "A：你们的衣服____，是在哪儿买的？B：在学校旁边的商店买的。",
+          "pinyin": "Nǐmen de yīfu ____, shì zài nǎr mǎi de? zài xuéxiào pángbiān de shāngdiàn mǎi de."
+        },
+        {
+          "label": "4",
+          "text": "A：他怎么还没到？B：他应该九点到，可是十一点____到。",
+          "pinyin": "Tā zěnme hái méi dào? tā yīnggāi jiǔ diǎn dào, kěshì shíyī diǎn ____ dào."
+        },
+        {
+          "label": "5",
+          "text": "A：我们一起走吧。B：你____去吧，我马上就来。",
+          "pinyin": "Wǒmen yìqǐ zǒu ba. nǐ ____ qù ba, wǒ mǎshàng jiù lái."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "先",
+            "简单",
+            "才",
+            "一样",
+            "干净",
+            "难过"
+          ],
+          "options_pinyin": [
+            "xiān",
+            "jiǎndān",
+            "cái",
+            "yíyàng",
+            "gānjìng",
+            "nánguò"
+          ],
+          "answer": "B",
+          "explanation_vi": "问题容易，所以一下子就懂，用“简单”。 Đáp án: 简单",
+          "evidence": "很____，我一下子就懂了。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "先",
+            "简单",
+            "才",
+            "一样",
+            "干净",
+            "难过"
+          ],
+          "options_pinyin": [
+            "xiān",
+            "jiǎndān",
+            "cái",
+            "yíyàng",
+            "gānjìng",
+            "nánguò"
+          ],
+          "answer": "E",
+          "explanation_vi": "打扫以后房间很“干净”。 Đáp án: 干净",
+          "evidence": "好了，现在很____。",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "先",
+            "简单",
+            "才",
+            "一样",
+            "干净",
+            "难过"
+          ],
+          "options_pinyin": [
+            "xiān",
+            "jiǎndān",
+            "cái",
+            "yíyàng",
+            "gānjìng",
+            "nánguò"
+          ],
+          "answer": "D",
+          "explanation_vi": "“一样”表示相同。 Đáp án: 一样",
+          "evidence": "你们的衣服____，是在哪儿买的？",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "先",
+            "简单",
+            "才",
+            "一样",
+            "干净",
+            "难过"
+          ],
+          "options_pinyin": [
+            "xiān",
+            "jiǎndān",
+            "cái",
+            "yíyàng",
+            "gānjìng",
+            "nánguò"
+          ],
+          "answer": "C",
+          "explanation_vi": "“才”表示比预想的晚。 Đáp án: 才",
+          "evidence": "可是十一点____到。",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "先",
+            "简单",
+            "才",
+            "一样",
+            "干净",
+            "难过"
+          ],
+          "options_pinyin": [
+            "xiān",
+            "jiǎndān",
+            "cái",
+            "yíyàng",
+            "gānjìng",
+            "nánguò"
+          ],
+          "answer": "A",
+          "explanation_vi": "“你先去，我马上来”表示一个人在前，一个人在后。 Đáp án: 先",
+          "evidence": "你____去吧，我马上就来。",
+          "skill_tag": "zh_word_order"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "tasks": [
+    {
+      "id": "zh-hsk4-w-short-1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_short",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "tips_vi": "ai",
+        "outline_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đoạn văn: Ngày lễ tôi thích nhất",
+      "topic": "culture",
+      "prompt": "以“我最喜欢的节日”为题，写一篇短文（80字以上）。",
+      "min_chars": 80,
+      "time_minutes": 15,
+      "tips_vi": "Giới thiệu ngày lễ, thời gian, phong tục, hoạt động của gia đình bạn và lý do yêu thích. Dùng 每到……的时候, 一边……一边…….",
+      "outline_vi": "Mở: ngày lễ là gì, vào lúc nào. Thân: phong tục, việc gia đình bạn làm. Kết: vì sao bạn thích.",
+      "useful_language": [
+        "首先……然后……最后……",
+        "虽然……但是……",
+        "不但……而且……",
+        "让我难忘的是……"
+      ],
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "我最喜欢的节日是春节。每到春节的时候，不管离家多远，家里人都会想办法回来。除夕晚上，我们一家人一边包饺子，一边聊天，非常热闹。吃完年夜饭，大家坐在一起看电视节目，一直到十二点。第二天，我们穿上新衣服，去亲戚朋友家拜年。我喜欢春节，不只是因为可以收到红包，更是因为它让一家人团聚在一起。",
+          "comment_vi": "Đủ trên 80 chữ, có mở – thân – kết, dùng liên từ nối ý và từ vựng HSK4."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-w-short-2",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_short",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "tips_vi": "ai",
+        "outline_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đoạn văn: Người ảnh hưởng đến tôi",
+      "topic": "family",
+      "prompt": "以“对我影响最大的人”为题，写一篇短文（80字以上）。",
+      "min_chars": 80,
+      "time_minutes": 15,
+      "tips_vi": "Giới thiệu người đó là ai, một việc cụ thể thể hiện tính cách, người đó đã thay đổi bạn thế nào.",
+      "outline_vi": "Mở: người đó là ai. Thân: tính cách + một ví dụ cụ thể. Kết: ảnh hưởng đến bạn.",
+      "useful_language": [
+        "首先……然后……最后……",
+        "虽然……但是……",
+        "不但……而且……",
+        "让我难忘的是……"
+      ],
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "对我影响最大的人是我的中学老师王老师。她对学生非常耐心，不管我们问多少次，她都会认真地回答。有一次，我考试没考好，心里很难过，想放弃学习。王老师没有批评我，而是陪我分析错误，还每天给我辅导。在她的帮助下，我的成绩慢慢提高了。从她身上，我明白了遇到困难不能放弃，也希望自己以后能像她一样帮助别人。",
+          "comment_vi": "Đủ trên 80 chữ, có mở – thân – kết, dùng liên từ nối ý và từ vựng HSK4."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-w-short-3",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_short",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "tips_vi": "ai",
+        "outline_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đoạn văn: Thói quen tốt của tôi",
+      "topic": "health",
+      "prompt": "以“我的一个好习惯”为题，写一篇短文（80字以上）。",
+      "min_chars": 80,
+      "time_minutes": 15,
+      "tips_vi": "Nêu thói quen, bắt đầu từ khi nào, vì sao, lợi ích. Dùng 坚持, 养成, 不但……而且…….",
+      "outline_vi": "Mở: thói quen là gì. Thân: bắt đầu thế nào, kiên trì ra sao. Kết: lợi ích, lời khuyên.",
+      "useful_language": [
+        "首先……然后……最后……",
+        "虽然……但是……",
+        "不但……而且……",
+        "让我难忘的是……"
+      ],
+      "samples": [
+        {
+          "score": "Mẫu",
+          "text": "我有一个好习惯，就是每天晚上睡觉以前读半个小时的书。这个习惯是我上大学的时候养成的。开始的时候，我常常因为工作太累就忘了读书，后来我把书放在床边，慢慢地就坚持下来了。读书不但让我学到了很多知识，而且让我晚上睡得更好。我觉得，好习惯不需要很难，只要每天坚持，就能给生活带来很大的变化。",
+          "comment_vi": "Đủ trên 80 chữ, có mở – thân – kết, dùng liên từ nối ý và từ vựng HSK4."
+        }
+      ]
+    }
+  ]
+}

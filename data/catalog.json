@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-28T18:28:15.102Z",
+  "content": {
+    "path": "data/content",
+    "validation": "passed",
+    "runtimeActive": true,
+    "runtimePid": 30048,
+    "runtimeUrl": "http://127.0.0.1:8090",
+    "snapshotSha256": "4e7ae71585ff590a710083ea89b8cbfad687aa440e95680b62606655948f920f"
+  },
+  "tooich": {
+    "courses": 90,
+    "beforeWords": 232935,
+    "afterWords": 204953,
+    "duplicates": 27955,
+    "rejected": 27,
+    "normalized": 566,
+    "prunedMedia": 358,
+    "examStudyLessons": 11,
+    "previousExamStudyLessons": 16,
+    "indexedSenses": 144257,
+    "reportDir": "data/tooich/curation",
+    "rawArchive": "local/tooich"
+  },
+  "online": {
+    "path": "data/online",
+    "documents": 32,
+    "onlineTasks": 22
+  },
+  "sources": {
+    "catalog": "scripts/collect/catalog.json",
+    "attribution": "content/sources.json"
+  },
+  "examCollection": {
+    "path": "data/exams",
+    "target": 160,
+    "ieltsTarget": 80,
+    "toeicTarget": 80,
+    "ieltsFullSkillPapers": 80,
+    "toeicFull200Papers": 134,
+    "questions": 30000,
+    "complete": true,
+    "aiGeneratedByUs": false,
+    "tooichExcluded": true,
+    "audit": "data/exams/audit.json"
+  }
+}

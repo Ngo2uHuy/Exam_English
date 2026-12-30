@@ -1,0 +1,482 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk4-a-r-passage-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 准时",
+      "topic": "work",
+      "passages": [
+        {
+          "text": "小张上班从来没迟到过。他每天提前二十分钟到办公室，先把一天要做的事情写在本子上，然后一件一件地完成。经理常说，大家都应该向小张学习。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小张有什么好习惯？",
+          "options": [
+            "下班后学习",
+            "工作前先计划",
+            "中午不休息",
+            "经常帮助经理"
+          ],
+          "answer": "B",
+          "explanation_vi": "Mỗi sáng anh ghi việc cần làm trong ngày vào sổ rồi làm lần lượt → lập kế hoạch trước.",
+          "evidence": "先把一天要做的事情写在本子上",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-passage-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 笑",
+      "topic": "health",
+      "passages": [
+        {
+          "text": "笑是最好的“药”。研究发现，经常笑的人不容易感到压力，身体也更健康。所以，遇到烦恼的时候，不妨看个有趣的节目，或者跟朋友聊聊天，笑一笑，心情就会好很多。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "这段话主要想告诉我们什么？",
+          "options": [
+            "看节目很浪费时间",
+            "朋友越多越好",
+            "笑对身体有好处",
+            "压力能让人进步"
+          ],
+          "answer": "C",
+          "explanation_vi": "Ý chính: cười là \"thuốc\" tốt nhất, người hay cười ít áp lực và khỏe hơn.",
+          "evidence": "经常笑的人不容易感到压力",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-passage-3",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 买车",
+      "topic": "transport",
+      "passages": [
+        {
+          "text": "以前，很多人觉得有车才方便。可现在大城市里车越来越多，停车难，堵车也严重。所以不少年轻人选择不买车，平时坐地铁或者骑共享自行车，既省钱又环保。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "不少年轻人为什么选择不买车？",
+          "options": [
+            "不会开车",
+            "车太贵了",
+            "停车难，堵车严重",
+            "住的地方离公司近"
+          ],
+          "answer": "C",
+          "explanation_vi": "Thành phố lớn khó đỗ xe, tắc đường nghiêm trọng nên nhiều người trẻ không mua xe.",
+          "evidence": "停车难，堵车也严重",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-passage-4",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 友谊",
+      "topic": "society",
+      "passages": [
+        {
+          "text": "真正的朋友不一定每天见面，也不一定常常联系。但是当你遇到困难的时候，他会第一个站出来帮助你。这样的朋友，一辈子有一两个就够了。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "作者认为真正的朋友是什么样的？",
+          "options": [
+            "每天都见面",
+            "经常打电话",
+            "在你困难时帮助你",
+            "和你兴趣相同"
+          ],
+          "answer": "C",
+          "explanation_vi": "Bạn thật sự không cần gặp hằng ngày, nhưng sẽ là người đầu tiên giúp khi bạn gặp khó khăn.",
+          "evidence": "他会第一个站出来帮助你",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-passage-5",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 节约用水",
+      "topic": "environment",
+      "passages": [
+        {
+          "text": "我们的城市虽然在河边，但是水资源并不丰富。为了节约用水，市里规定，从今年夏天开始，洗车店必须使用可以重复利用的水，公园里的草地也只能在晚上浇水。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "关于这个城市，可以知道什么？",
+          "options": [
+            "离河很远",
+            "夏天经常下雨",
+            "水资源不丰富",
+            "公园很少"
+          ],
+          "answer": "C",
+          "explanation_vi": "Thành phố tuy ở cạnh sông nhưng tài nguyên nước \"并不丰富\" (không hề dồi dào).",
+          "evidence": "水资源并不丰富",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-passage-6",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 选专业",
+      "topic": "education",
+      "passages": [
+        {
+          "text": "选择大学专业的时候，很多学生只考虑以后能不能赚钱。其实，兴趣也很重要。如果对自己的专业没有兴趣，学习起来就会很痛苦，也很难学好。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "作者认为选专业时还应该考虑什么？",
+          "options": [
+            "父母的意见",
+            "学校的大小",
+            "自己的兴趣",
+            "城市的环境"
+          ],
+          "answer": "C",
+          "explanation_vi": "Tác giả nhấn mạnh ngoài thu nhập, sở thích cũng rất quan trọng.",
+          "evidence": "兴趣也很重要",
+          "skill_tag": "writer_view"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-passage-7",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 排队",
+      "topic": "society",
+      "passages": [
+        {
+          "text": "周末的早上，这家包子店门口总是排着长长的队。老板说，他家的包子都是当天早上做的，而且二十年来价格只涨过一次，所以很多老顾客一直都来这里买。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "这家包子店为什么受欢迎？",
+          "options": [
+            "包子新鲜，价格稳定",
+            "店很大",
+            "老板很年轻",
+            "周末打折"
+          ],
+          "answer": "A",
+          "explanation_vi": "Bánh làm ngay buổi sáng (tươi) và 20 năm chỉ tăng giá một lần.",
+          "evidence": "二十年来价格只涨过一次",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-passage-8",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 读书",
+      "topic": "education",
+      "passages": [
+        {
+          "text": "有人说：“读书不一定能改变你的生活，但一定能改变你看世界的方法。”读的书越多，你就越能理解不同的人和不同的想法，也就越不容易对别人生气。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "根据这段话，读书多的人会怎么样？",
+          "options": [
+            "更容易理解别人",
+            "更容易赚钱",
+            "更容易生气",
+            "朋友更少"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đọc càng nhiều càng hiểu được người khác và quan điểm khác nhau.",
+          "evidence": "你就越能理解不同的人和不同的想法",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-passage-9",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 爷爷的花园",
+      "topic": "family",
+      "passages": [
+        {
+          "text": "爷爷退休以后，在院子里开了一个小花园，种了很多花和蔬菜。每天早上，他都会花两个小时浇水、除草。他说，看着这些植物一天天长大，比什么都开心。邻居们也经常来他的花园参观，爷爷总是很热情地把新鲜的蔬菜送给他们。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "爷爷什么时候开始种花的？",
+          "options": [
+            "退休以后",
+            "工作的时候",
+            "搬家以后",
+            "生病以后"
+          ],
+          "answer": "A",
+          "explanation_vi": "Câu đầu: sau khi nghỉ hưu ông mới làm vườn.",
+          "evidence": "爷爷退休以后",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "关于爷爷，下面哪个是对的？",
+          "options": [
+            "每天浇一次水",
+            "不喜欢邻居来参观",
+            "花园里只有花",
+            "把蔬菜送给邻居"
+          ],
+          "answer": "D",
+          "explanation_vi": "Ông nhiệt tình tặng rau tươi cho hàng xóm; vườn có cả hoa và rau.",
+          "evidence": "把新鲜的蔬菜送给他们",
+          "skill_tag": "not_true"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-passage-10",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 手机支付",
+      "topic": "technology",
+      "passages": [
+        {
+          "text": "在中国，用手机付钱已经非常普遍了。不管是在超市买东西，还是在路边买水果，只要扫一下二维码就能付款。很多人出门根本不带钱包。不过，对一些老年人来说，学会使用手机支付并不容易，所以很多地方仍然接受现金。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "在中国，很多人出门不带什么？",
+          "options": [
+            "手机",
+            "身份证",
+            "钥匙",
+            "钱包"
+          ],
+          "answer": "D",
+          "explanation_vi": "Nhiều người ra ngoài hoàn toàn không mang ví vì trả bằng điện thoại.",
+          "evidence": "很多人出门根本不带钱包",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "为什么很多地方仍然接受现金？",
+          "options": [
+            "现金更安全",
+            "手机支付太慢",
+            "水果店没有二维码",
+            "一些老年人不会用手机支付"
+          ],
+          "answer": "D",
+          "explanation_vi": "Vì với một số người cao tuổi, học dùng thanh toán di động không dễ.",
+          "evidence": "对一些老年人来说，学会使用手机支付并不容易",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-r-passage-11",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Đọc hiểu: 一次失败的经历",
+      "topic": "work",
+      "passages": [
+        {
+          "text": "大学毕业后，我和两个朋友一起开了一家咖啡店。我们以为只要咖啡好喝，顾客自然就会来。可是我们没有认真调查，店开在一个很少有人经过的地方。半年后，咖啡店就关门了。虽然那次失败让我们损失了不少钱，但是我也明白了一个道理：做任何事情以前，都要先做好准备。现在，我在一家大公司负责市场调查工作，每次做决定前，我都会想起那家小咖啡店。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "咖啡店为什么关门了？",
+          "options": [
+            "咖啡不好喝",
+            "地方选得不好",
+            "朋友不想干了",
+            "价格太贵"
+          ],
+          "answer": "B",
+          "explanation_vi": "Họ không khảo sát kỹ, mở quán ở nơi rất ít người qua lại.",
+          "evidence": "店开在一个很少有人经过的地方",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "那次失败让作者明白了什么？",
+          "options": [
+            "钱比经验重要",
+            "朋友不能一起做生意",
+            "开店一定会失败",
+            "做事前要先做好准备"
+          ],
+          "answer": "D",
+          "explanation_vi": "Bài học: trước khi làm bất cứ việc gì cũng phải chuẩn bị kỹ.",
+          "evidence": "做任何事情以前，都要先做好准备",
+          "skill_tag": "main_idea"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "作者现在做什么工作？",
+          "options": [
+            "开咖啡店",
+            "做服务员",
+            "当大学老师",
+            "负责市场调查"
+          ],
+          "answer": "D",
+          "explanation_vi": "Hiện tác giả phụ trách khảo sát thị trường ở một công ty lớn.",
+          "evidence": "负责市场调查工作",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

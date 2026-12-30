@@ -1,0 +1,1238 @@
+# Kanji danh sách N2 (listed=1) và kanji khác dùng trong từ N2. Sinh bằng scripts/ja/import_level.cjs --level 2; không sửa tay.
+# Nguồn: listed = jlpt-tanos; strokes, radical (classical), grade, freq, on, kun, hv_cands (r_type=vietnam, đã đổi dấu về kiểu cũ), meaning_en = kanjidic2 (CC BY-SA 4.0; meaning_en chỉ để AI dịch).
+# char	listed	strokes	radical	grade	freq	on	kun	hv_cands	meaning_en
+一		1	1	1	2	イチ イツ	ひと- ひと.つ	nhất	one, one radical (no.1)
+丁		2	1	3	1312	チョウ テイ チン トウ チ	ひのと	đinh,chênh	street, ward, town
+万		3	1	2	375	マン バン	よろず	vạn,mặc	ten thousand, 10,000
+三		3	1	1	14	サン ゾウ	み み.つ みっ.つ	tam,tám	three
+上		3	1	1	35	ジョウ ショウ シャン	うえ -うえ うわ- かみ あ.げる -あ.げる あ.がる -あ.がる あ.がり -あ.がり のぼ.る のぼ.り のぼ.せる のぼ.す たてまつ.る	thượng,thướng	above, up
+下		3	1	1	97	カ ゲ	した しも もと さ.げる さ.がる くだ.る くだ.り くだ.す -くだ.す くだ.さる お.ろす お.りる	hạ,há	below, down, descend
+不		4	1	4	101	フ ブ		bất,phầu,phủ,phi	negative, non-, bad
+与		3	1	8	308	ヨ	あた.える あずか.る くみ.する ともに	dữ	bestow, participate in, give
+世		5	1	3	135	セイ セ ソウ	よ	thế	generation, world, society
+両		6	1	3	247	リョウ	てる ふたつ	lạng	both, old Japanese coin, counter for carriages (e.g., in a train)
+並	1	8	1	6	599	ヘイ ホウ	な.み なみ なら.べる なら.ぶ なら.びに	tịnh	row, and, besides
+中		4	2	1	11	チュウ	なか うち あた.る	trung,trúng	in, inside, middle
+丸	1	3	3	2	542	ガン	まる まる.める まる.い	hoàn	round, full (month), perfection
+主		5	3	3	95	シュ ス シュウ	ぬし おも あるじ	chủ	lord, chief, master
+丼		5	3	8	2088	トン タン ショウ セイ	どんぶり	đảm,tỉnh	bowl, bowl of food
+久	1	3	4	5	688	キュウ ク	ひさ.しい	cửu	long time, old story
+乗		9	4	3	377	ジョウ ショウ	の.る -の.り の.せる	thặng,thừa	ride, power, multiplication
+乱	1	7	5	6	755	ラン ロン	みだ.れる みだ.る みだ.す みだ おさ.める わた.る	loạn,làn,loàn	riot, war, disorder
+乳	1	8	5	6	1289	ニュウ	ちち ち	nhũ	milk, breasts
+乾	1	11	5	8	1453	カン ケン	かわ.く かわ.かす ほ.す ひ.る いぬい	kiền,can	drought, dry, desiccate
+了	1	2	6	8	792	リョウ		liễu	complete, finish
+予		4	6	3	180	ヨ シャ	あらかじ.め	dư,dữ	beforehand, previous, myself
+争		6	6	4	271	ソウ	あらそ.う いか.でか	tranh,tránh,chanh,danh	contend, dispute, argue
+事		8	6	3	18	ジ ズ	こと つか.う つか.える	sự	matter, thing, fact
+互		4	7	8	914	ゴ	たが.い かたみ.に	hỗ	mutually, reciprocally, together
+五		4	7	1	31	ゴ	いつ いつ.つ	ngũ	five
+井		4	7	4	339	セイ ショウ	い	tỉnh	well, well crib, town
+亡		3	8	6	661	ボウ モウ	な.い な.き- ほろ.びる ほろ.ぶ ほろ.ぼす	vong,vô	deceased, the late, dying
+交		6	8	2	178	コウ	まじ.わる まじ.える ま.じる まじ.る ま.ざる ま.ぜる -か.う か.わす かわ.す こもごも	giao	mingle, mixing, association
+人		2	9	1	5	ジン ニン	ひと -り -と	nhân	person
+介	1	4	9	8	617	カイ		giới	jammed in, shellfish, mediate
+仏	1	4	9	5	819	ブツ フツ	ほとけ	phật	Buddha, the dead, France
+仕		5	9	3	439	シ ジ	つか.える	sĩ	attend, doing, official
+付		5	9	4	322	フ	つ.ける -つ.ける -づ.ける つ.け つ.け- -つ.け -づ.け -づけ つ.く -づ.く つ.き -つ.き -つき -づ.き -づき	phó	adhere, attach, refer to
+代		5	9	3	66	ダイ タイ	か.わる かわ.る かわ.り か.わり -がわ.り -が.わり か.える よ しろ	đại	substitute, change, convert
+令	1	5	9	4	804	レイ		lệnh,linh	orders, laws, command
+以		5	9	4	126	イ	もっ.て	dĩ	by means of, because, in view of
+仮		6	9	5	1039	カ ケ	かり かり-	phản	sham, temporary, interim
+仲	1	6	9	4	919	チュウ	なか	trọng	go-between, relationship
+任		6	9	5	217	ニン	まか.せる まか.す	nhâm,nhậm	responsibility, duty, term
+休		6	9	1	642	キュウ	やす.む やす.まる やす.める	hưu	rest, day off, retire
+会		6	9	2	4	カイ エ	あ.う あ.わせる あつ.まる	cối,hội,hụi	meeting, meet, party
+伝		6	9	4	416	デン テン	つた.わる つた.える つた.う つだ.う -づた.い つて	vân	transmit, go along, walk along
+伸	1	7	9	8	730	シン	の.びる の.ばす の.べる の.す	thân	expand, stretch, extend
+伺	1	7	9	8	2209	シ	うかが.う	tý,tứ	pay respects, visit, ask
+似		7	9	5	923	ジ	に.る ひ.る	tự	becoming, resemble, counterfeit
+但		7	9	8	2404	タン	ただ.し	đãn	however, but
+低	1	7	9	4	435	テイ	ひく.い ひく.める ひく.まる	đê	lower, short, humble
+住		7	9	3	270	ジュウ ヂュウ チュウ	す.む す.まう -ず.まい	trụ	dwell, reside, live
+体		7	9	2	88	タイ テイ	からだ かたち	thể	body, substance, object
+何		7	9	2	340	カ	なに なん なに- なん-	hà	what
+余		7	9	5	680	ヨ	あま.る あま.り あま.す あんま.り	dư	too much, myself, surplus
+佚		7	9			イツ テツ	たのし.む のが.れる	dật	lost, hide, peace
+作		7	9	2	103	サク サ	つく.る つく.り -づく.り	tác	make, production, prepare
+例		8	9	4	399	レイ	たと.える	lệ	example, custom, usage
+依	1	8	9	8	906	イ エ	よ.る	y,ỷ	reliant, depend on, consequently
+価		8	9	5	250	カ ケ	あたい	giá,giới	value, price
+侵		9	9	8	1025	シン	おか.す	xâm	encroach, invade, raid
+便		9	9	4	729	ベン ビン	たよ.り	tiện	convenience, facility, excrement
+係		9	9	3	232	ケイ	かか.る かかり -がかり かか.わる	hệ	person in charge, connection, duty
+促		9	9	8	998	ソク	うなが.す	xúc	stimulate, urge, press
+俄		9	9	9		ガ	にわか	nga	sudden, abrupt, improvised
+保		9	9	5	146	ホ ホウ	たも.つ	bảo	protect, guarantee, keep
+信		9	9	4	208	シン		tín	faith, truth, fidelity
+修		10	9	5	603	シュウ シュ	おさ.める おさ.まる	tu	discipline, conduct oneself well, study
+俳		10	9	6	1137	ハイ		bài	haiku, actor
+倉		10	9	4	1114	ソウ	くら	thương,thảng	godown, warehouse, storehouse
+個	1	10	9	5	451	コ カ		cá	individual, counter for articles
+倍	1	10	9	3	714	バイ		bội	double, twice, times
+倒		10	9	8	791	トウ	たお.れる -だお.れ たお.す さかさま さかさ さかしま	đảo	overthrow, fall, collapse
+倣		10	9	8	2454	ホウ	なら.う	phỏng	emulate, imitate
+偉		12	9	8	1639	イ	えら.い	vĩ	admirable, greatness, remarkable
+停	1	11	9	5	733	テイ	と.める と.まる	đình	halt, stopping
+健		11	9	4	572	ケン	すこ.やか	kiện	healthy, health, strength
+側		11	9	4	216	ソク	かわ がわ そば	trắc	side, lean, oppose
+偶		11	9	8	1602	グウ	たま	ngẫu	accidentally, even number, couple
+傑		13	9	8	1926	ケツ	すぐ.れる	kiệt	greatness, excellence
+備		12	9	5	356	ビ	そな.える そな.わる つぶさ.に	bị	equip, provision, preparation
+催		13	9	8	536	サイ	もよう.す もよお.す	thôi	sponsor, hold (a meeting), give (a dinner)
+傷		13	9	6	845	ショウ	きず いた.む いた.める	thương	wound, hurt, injure
+傾	1	13	9	8	938	ケイ	かたむ.く かたむ.ける かたぶ.く かた.げる かし.げる	khuynh	lean, incline, tilt
+像	1	14	9	5	856	ゾウ		tượng	statue, picture, image
+儀		15	9	8	739	ギ		nghi	ceremony, rule, affair
+億	1	15	9	4	716	オク		ức	hundred million, 10**8
+儲		17	9	9	2442	チョ	もう.ける もう.かる もうけ たくわ.える	trừ,trữ,trừu	be profitable, yield profit
+元		4	10	2	192	ゲン ガン	もと	nguyên	beginning, former time, origin
+充		6	10	8	949	ジュウ	あ.てる み.たす	sung	allot, fill
+兆	1	6	10	4	1174	チョウ	きざ.す きざ.し	triệu	portent, 10**12, trillion
+先		6	10	1	173	セン	さき ま.ず	tiên,tiến	before, ahead, previous
+光		6	10	2	527	コウ	ひか.る ひかり	quang	ray, light
+免		8	10	8	1080	メン	まぬか.れる まぬが.れる	miễn,vấn	excuse, dismissal
+児	1	7	10	4	679	ジ ニ ゲイ	こ -こ -っこ	nhi	newborn babe, child, young of animals
+党	1	10	10	6	39	トウ	なかま むら	đảng	party, faction, clique
+入		2	11	1	56	ニュウ ジュ	い.る -い.る -い.り い.れる -い.れ はい.る	nhập	enter, insert
+全		6	11	3	75	ゼン	まった.く すべ.て	toàn	whole, entire, all
+公		4	12	2	118	コウ ク	おおやけ	công	public, prince, official
+共		6	12	4	174	キョウ	とも とも.に -ども	cộng,cung	together, both, neither
+兵	1	7	12	4	522	ヘイ ヒョウ	つわもの	binh	soldier, private, troops
+具		8	12	3	629	グ	そな.える つぶさ.に	cụ	tool, utensil, means
+典		8	12	4	1055	テン デン	ふみ のり	điển	code, ceremony, law
+兼		10	12	8	1164	ケン	か.ねる -か.ねる	kiêm	concurrently, and, beforehand
+内		4	13	2	44	ナイ ダイ	うち	nạp,nội,nói,nòi,nồi,nỗi,nụi	inside, within, between
+円		4	13	1	69	エン	まる.い まる まど まど.か まろ.やか	viên	circle, yen, round
+冊	1	5	13	6	1313	サツ サク	ふみ	sách,sạch	tome, counter for books, volume
+再	1	6	13	5	275	サイ サ	ふたた.び	tái	again, twice, second time
+写		5	14	3	453	シャ ジャ	うつ.す うつ.る うつ- うつ.し	tả	copy, be photographed, describe
+冠		9	14	8	1503	カン	かんむり	quan,quán	crown, best, peerless
+冷		7	15	4	667	レイ	つめ.たい ひ.える ひ.や ひ.ややか ひ.やす ひ.やかす さ.める さ.ます	lãnh	cool, cold (beer, person), chill
+凄		10	15	8	2313	セイ サイ	さむ.い すご.い すさ.まじい	thê	uncanny, weird, threatening
+凍	1	10	15	8	1284	トウ	こお.る こご.える こご.る い.てる し.みる	đống	frozen, congeal, refrigerate
+凡		3	16	8	1730	ボン ハン	およ.そ おうよ.そ すべ.て	phàm	commonplace, ordinary, mediocre
+凸		5	17	8	2143	トツ	でこ	đột	convex, beetle brow, uneven
+凹		5	17	8	2206	オウ	くぼ.む へこ.む ぼこ	ao	concave, hollow, sunken
+出		5	17	1	13	シュツ スイ	で.る -で だ.す -だ.す い.でる い.だす	xuất,xuý	exit, leave, go out
+刀		2	18	2	1794	トウ	かたな そり	đao	sword, saber, knife
+分		4	18	2	24	ブン フン ブ	わ.ける わ.け わ.かれる わ.かる わ.かつ	phân,phận	part, minute of time, segment
+切		4	18	2	324	セツ サイ	き.る -き.る き.り -き.り -ぎ.り き.れる -き.れる き.れ -き.れ -ぎ.れ	thiết,thế	cut, cutoff, be sharp
+刊	1	5	18	5	855	カン		khan,san	publish, carve, engrave
+列		6	18	3	927	レツ レ		liệt	file, row, rank
+初		7	18	4	152	ショ	はじ.め はじ.めて はつ はつ- うい- -そ.める -ぞ.め	sơ	first time, beginning
+判		7	18	5	197	ハン バン	わか.る	phán	judgement, judgment, signature
+別		7	18	4	214	ベツ	わか.れる わ.ける	biệt	separate, branch off, diverge
+利		7	18	4	203	リ	き.く	lợi	profit, advantage, benefit
+制		8	18	5	108	セイ		chế	system, law, rule
+刷	1	8	18	4	1352	サツ	す.る -ず.り -ずり は.く	xoát,loát	printing, print, brush
+券	1	8	18	6	583	ケン		khoán	ticket
+刺	1	8	18	8	1031	シ	さ.す さ.さる さ.し さし とげ	thứ,thích	thorn, pierce, stab
+刻		8	18	6	866	コク	きざ.む きざ.み	khắc	engrave, cut fine, chop
+剃		9	18		2411	テイ	まい そ.る す.る	thế	shave
+則	1	9	18	5	753	ソク	のっと.る のり すなわち	tắc	rule, law, follow
+削		9	18	8	814	サク	けず.る はつ.る そ.ぐ	tước	plane, sharpen, whittle
+前		9	18	2	27	ゼン	まえ -まえ	tiền	in front, before
+剤		10	18	8	1151	ザイ スイ セイ	かる けず.る	tề	dose, medicine, drug
+剥		10	18		2383	ハク ホク	へ.ぐ へず.る む.く む.ける は.がれる は.ぐ は.げる は.がす	bác,phốc,bóc	come off, peel, fade
+副	1	11	18	4	360	フク		phó	vice-, assistant, aide
+剰		11	18	8	1448	ジョウ	あまつさえ あま.り あま.る	thặng,thừa	surplus, besides
+割		12	18	6	318	カツ	わ.る わり わ.り わ.れる さ.く	cát	proportion, comparatively, divide
+創		12	18	6	741	ソウ ショウ	つく.る はじ.める きず けず.しける	sang,sáng	genesis, wound, injury
+劇	1	15	18	6	662	ゲキ		kịch	drama, play
+力		2	19	1	62	リョク リキ リイ	ちから	lực	power, strength, strong
+功		5	19	4	857	コウ ク	いさお	công	achievement, merits, success
+加		5	19	4	130	カ	くわ.える くわ.わる	gia	add, addition, increase
+助		7	19	3	397	ジョ	たす.ける たす.かる す.ける すけ	trợ	help, rescue, assist
+努		7	19	4	749	ド	つと.める	nỗ	toil, diligent, as much as possible
+効	1	8	19	5	538	コウ	き.く ききめ なら.う	hiệu	merit, efficacy, efficiency
+勇	1	9	19	4	1319	ユウ	いさ.む	dũng	courage, cheer up, be in high spirits
+動		11	19	3	73	ドウ	うご.く うご.かす	động	move, motion, change
+勘		11	19	8	1494	カン		khám	intuition, perception, check
+務		11	19	5	111	ム	つと.める	vụ	task, duties
+勝		12	19	3	185	ショウ	か.つ -が.ち まさ.る すぐ.れる かつ	thắng,thăng	victory, win, prevail
+募	1	12	19	8	809	ボ	つの.る	mộ	recruit, campaign, gather (contributions)
+勢	1	13	19	5	260	セイ ゼイ	いきお.い はずみ	thế	forces, energy, military strength
+勤		12	19	6	830	キン ゴン	つと.める -づと.め つと.まる いそ.しむ	cần	diligence, become employed, serve
+匂		4	20	8	2213		にお.う にお.い にお.わせる	cái	fragrant, stink, glow
+包	1	5	20	4	954	ホウ	つつ.む くる.む	bao	wrap, pack up, cover
+化		4	21	3	89	カ ケ	ば.ける ば.かす ふ.ける け.する	hoá	change, take the form of, influence
+北		5	21	2	153	ホク	きた	bắc	north
+匙		11	21			シ	さじ	thi	spoon
+匹	1	4	23	8	1384	ヒツ	ひき	thất	equal, head, counter for small animals
+区	1	4	23	3	137	ク オウ コウ		âu,khu	ward, district
+十		2	24	1	8	ジュウ ジッ ジュッ	とお と そ	thập	ten
+半		5	24	2	224	ハン	なか.ば	bán	half, middle, odd number
+卑		9	24	8	2003	ヒ	いや.しい いや.しむ いや.しめる	ti	lowly, base, vile
+卒	1	8	24	4	772	ソツ シュツ	そっ.する お.える お.わる ついに にわか	tốt,tuất,thốt	graduate, soldier, private
+協	1	8	24	4	121	キョウ		hiệp	co-, cooperation
+南		9	24	2	341	ナン ナ	みなみ	nam	south
+単		9	24	4	586	タン	ひとえ	đan,đạn,đơn,thiền	simple, one, single
+占	1	5	25	8	694	セン	し.める うらな.う	chiêm,chiếm	fortune-telling, divining, forecasting
+印	1	6	26	4	682	イン	しるし -じるし しる.す	ấn	stamp, seal, mark
+危		6	26	6	606	キ	あぶ.ない あや.うい あや.ぶむ	nguy	dangerous, fear, uneasy
+却		7	26	8	959	キャク	かえ.って しりぞ.く しりぞ.ける	khước,ngang,tức	instead, on the contrary, rather
+卵	1	7	26	6	1342	ラン	たまご	noãn	egg, ovum, spawn
+卸		9	26	8	1520	シャ	おろ.す おろし おろ.し	tá	wholesale
+厚	1	9	27	5	768	コウ	あつ.い あか	hậu	thick, heavy, rich
+原		10	27	2	172	ゲン	はら	nguyên	meadow, original, primitive
+厳		17	27	6	638	ゲン ゴン	おごそ.か きび.しい いか.めしい いつくし	nghiêm	stern, strictness, severity
+参		8	28	4	201	サン シン	まい.る まい- まじわる みつ	sâm,tam,tảm,tham,xam,khươm	nonplussed, three (in documents), going
+又		2	29	8	1874	ユウ	また また- また.の-	hựu	or again, furthermore, on the other hand
+及		3	29	8	544	キュウ	およ.ぶ およ.び および およ.ぼす	cập	reach out, exert, exercise
+友		4	29	2	622	ユウ	とも	hữu	friend
+双	1	4	29	8	1029	ソウ	ふた たぐい ならぶ ふたつ	song	pair, set, comparison
+反		4	29	3	191	ハン ホン タン ホ	そ.る そ.らす かえ.す かえ.る -かえ.る	phản,phiên	anti-
+収		4	29	6	337	シュウ	おさ.める おさ.まる	thâu,thu,thua	income, obtain, reap
+取		8	29	3	122	シュ	と.る と.り と.り- とり -ど.り	thủ	take, fetch, take up
+受		8	29	3	136	ジュ	う.ける -う.け う.かる	thụ	accept, undergo, answer (phone)
+口		3	30	1	284	コウ ク	くち	khẩu	mouth
+古		5	30	2	509	コ	ふる.い ふる- -ふる.す	cổ	old
+句		5	30	5	1244	ク		cú,câu,cấu	phrase, clause, sentence
+只		5	30	9	2288	シ	ただ	chỉ	only, free, in addition
+叫	1	6	30	8	1426	キョウ	さけ.ぶ	khiếu	shout, exclaim, yell
+召	1	5	30	8	1540	ショウ	め.す	triệu	seduce, call, send for
+可		5	30	5	314	カ コク	-べ.き -べ.し	khả,khắc	can, passable, approval
+台		5	30	2	262	ダイ タイ	うてな われ つかさ	thai,đài,di	pedestal, a stand, counter for machines and vehicles
+史	1	5	30	5	511	シ		sử	history, chronicle
+号		5	30	3	585	ゴウ	さけ.ぶ よびな	hiệu	nickname, number, item
+司		5	30	4	759	シ	つかさど.る	ti,tư	director, official, govt office
+各	1	6	30	4	243	カク	おのおの	các	each, every, either
+合		6	30	2	41	ゴウ ガッ カッ	あ.う -あ.う あ.い あい- -あ.い -あい あ.わす あ.わせる -あ.わせる	hợp,cáp	fit, suit, join
+吊		6	30		2475	チョウ	つ.る つる.す	điếu	suspend, hang, wear (sword)
+同		6	30	2	15	ドウ	おな.じ	đồng	same, agree, equal
+名		6	30	1	177	メイ ミョウ	な -な	danh	name, noted, distinguished
+吐		6	30	8	1674	ト	は.く つ.く	thổ	spit, vomit, belch
+向		6	30	3	182	コウ	む.く む.い -む.き む.ける -む.け む.かう む.かい む.こう む.こう- むこ むか.い	hướng	yonder, facing, beyond
+含	1	7	30	8	466	ガン	ふく.む ふく.める	hàm	contain, include, hold in the mouth
+吹		7	30	8	1133	スイ	ふ.く	xuy,xuý	blow, breathe, puff
+呂		7	30	8	2055	ロ リョ	せぼね	lữ,lã	spine, backbone
+呑		7	30		2362	トン ドン	の.む	thôn	drink
+周	1	8	30	4	562	シュウ	まわ.り	chu	circumference, circuit, lap
+味		8	30	3	442	ミ	あじ あじ.わう	vị	flavor, taste
+呼		8	30	6	498	コ	よ.ぶ	hô,há	call, call out to, invite
+命		8	30	3	465	メイ ミョウ	いのち	mệnh	fate, command, decree
+和		8	30	3	124	ワ オ カ	やわ.らぐ やわ.らげる なご.む なご.やか あ.える	hoà,hoạ	harmony, Japanese style, peace
+咥		9	30			テツ キ	か.む くわ.える	hý,điệt	laugh, chew, eat
+咲	1	9	30	8	1534	ショウ	さ.く -ざき	tiếu	blossom, bloom
+品		9	30	3	225	ヒン ホン	しな	phẩm	goods, refinement, dignity
+員		10	30	3	54	イン		viên,vân	employee, member, number
+唇		10	30	8	1992	シン	くちびる	thần	lips
+商		11	30	3	413	ショウ	あきな.う	thương	make a deal, selling, dealing in
+問		11	30	3	64	モン	と.う と.い とん	vấn	question, ask, problem
+喫	1	12	30	8	1347	キツ	の.む	khiết	consume, eat, drink
+営	1	12	30	5	303	エイ	いとな.む いとな.み	dinh,doanh	camp, perform, build
+嗅		13	30	8	2480	キュウ	か.ぐ	khứu	smell, sniff, scent
+器		15	30	4	525	キ	うつわ	khí	utensil, vessel, receptacle
+噴		15	30	8	1270	フン	ふ.く	phún	erupt, spout, emit
+囁		21	30			ショウ	ささや.く	chiếp	whisper, murmur
+四		5	31	1	47	シ	よ よ.つ よっ.つ よん	tứ	four
+回		6	31	2	50	カイ エ	まわ.る -まわ.る -まわ.り まわ.す -まわ.す まわ.し- -まわ.し もとお.る か.える	hồi,hối	-times, round, game
+因		6	31	5	636	イン	よ.る ちな.む	nhân	cause, factor, be associated with
+団	1	6	31	5	213	ダン トン	かたまり まる.い	đoàn	group, association
+囲	1	7	31	5	771	イ	かこ.む かこ.う かこ.い	vi	surround, besiege, store
+図		7	31	2	539	ズ ト	え はか.る	đồ,vi	map, drawing, plan
+固	1	8	31	4	750	コ	かた.める かた.まる かた.まり かた.い	cố	harden, set, clot
+国		8	31	2	3	コク	くに	quốc,cuốc	country
+園		13	31	2	628	エン	その	viên	park, garden, yard
+圧	1	5	32	5	718	アツ エン オウ	お.す へ.す おさ.える お.さえる	áp,yểm,yếp	pressure, push, overwhelm
+在		6	32	5	211	ザイ	あ.る	tại	exist, outskirts, suburbs
+地		6	32	2	40	チ ジ		địa	ground, earth
+坂	1	7	32	3	865	ハン	さか	phản	slope, incline, hill
+均	1	7	32	5	715	キン	なら.す	quân,vận	level, average
+坊		7	32	8	1832	ボウ ボッ		phường	boy, priest's residence, priest
+垂		8	32	6	1720	スイ	た.れる た.らす た.れ -た.れ なんなんと.す	thuỳ	droop, suspend, hang
+型	1	9	32	5	482	ケイ	かた -がた	hình	mould, type, model
+垣		9	32	8	1539	エン	かき	viên	hedge, fence, wall
+埋	1	10	32	8	1110	マイ	う.める う.まる う.もれる うず.める うず.まる い.ける	mai	bury, be filled up, embedded
+城	1	9	32	4	795	ジョウ セイ	しろ	thành	castle
+域	1	11	32	6	396	イキ		vực	range, region, limits
+執		11	32	8	800	シツ シュウ	と.る	chấp	tenacious, take hold, grasp
+基		11	32	5	241	キ	もと もとい	cơ	fundamentals, radical (chem), counter for machines
+堀		11	32	8	1285	クツ	ほり	quật	ditch, moat, canal
+堅		12	32	8	1049	ケン	かた.い -がた.い	kiên	strict, hard, solid
+場		12	32	2	52	ジョウ チョウ	ば	tràng,trường	location, place
+塊		13	32	8	1800	カイ ケ	かたまり つちくれ	khối	clod, lump, chunk
+塔	1	12	32	8	1708	トウ		tháp	pagoda, tower, steeple
+塗	1	13	32	8	1414	ト	ぬ.る ぬ.り まみ.れる	đồ,trà	paint, plaster, daub
+塞		13	32	8		ソク サイ	ふさ.ぐ とりで み.ちる	tắc,tái	close, shut, cover
+塩	1	13	32	4	1148	エン	しお	diêm	salt
+塵		14	32			チン ジン	ちり ごみ	trần	dust, trash, garbage
+境	1	14	32	5	346	キョウ ケイ	さかい	cảnh	boundary, border, region
+増		14	32	5	231	ゾウ	ま.す ま.し ふ.える ふ.やす	tăng	increase, add, augment
+墨		14	32	8	1616	ボク	すみ	mặc	black ink, India ink, ink stick
+士		3	33	5	526	シ	さむらい	sĩ	gentleman, scholar, samurai
+売		7	33	2	202	バイ	う.る う.れる	mại,xác,xạc	sell
+夕		3	36	1	924	セキ	ゆう	tịch	evening
+外		5	36	2	81	ガイ ゲ	そと ほか はず.す はず.れる と-	ngoại	outside
+夜		8	36	2	487	ヤ	よ よる	dạ	night, evening
+大		3	37	1	7	ダイ タイ	おお- おお.きい -おお.いに	đại,thái	large, big
+天		4	37	1	512	テン	あまつ あめ あま-	thiên	heavens, sky, imperial
+太		4	37	2	552	タイ タ	ふと.い ふと.る	thái	plump, thick, big around
+夫		4	37	4	335	フ フウ ブ	おっと それ	phu,phù	husband, man
+央	1	5	37	3	582	オウ		ương	center, middle
+失		5	37	4	447	シツ	うしな.う う.せる	thất	lose, error, fault
+奥	1	12	37	8	1018	オウ	おく おく.まる くま	áo,úc	heart, interior
+女		3	38	1	151	ジョ ニョ ニョウ	おんな め	nữ,nứ,nhữ	woman, female
+好		6	38	4	423	コウ	この.む す.く よ.い い.い	hảo,hiếu	fond, pleasing, like something
+妥		7	38	8	1102	ダ		thoả	gentle, peace, satisfactory
+妨		7	38	8	1482	ボウ	さまた.げる	phương,phướng	disturb, prevent, hamper
+妹		8	38	2	1446	マイ	いもうと	muội	younger sister
+妻		8	38	5	691	サイ	つま	thê,thế	wife, spouse
+姉		8	38	2	1473	シ	あね はは	tỉ,tỷ,chị	elder sister
+始		8	38	3	244	シ	はじ.める -はじ.める はじ.まる	thuỷ,thí	commence, begin
+姓	1	8	38	8	1628	セイ ショウ		tính	surname
+委	1	8	38	3	187	イ	ゆだ.ねる	uỷ,uy	committee, entrust to, leave to
+姪		9	38	9		テツ チツ ジチ イツ イチ	めい おい	điệt	niece
+姿		9	38	6	441	シ	すがた	tư	figure, form, shape
+威		9	38	8	1103	イ	おど.す おど.し おど.かす	uy	intimidate, dignity, majesty
+娯		10	38	8	1827	ゴ		ngu	recreation, pleasure
+嫁		13	38	8	1581	カ	よめ とつ.ぐ い.く ゆ.く	giá	marry into, bride
+嫌		13	38	8	1207	ケン ゲン	きら.う きら.い いや	hiềm	dislike, detest, hate
+子		3	39	1	72	シ ス ツ	こ -こ ね	tử,tý	child, sign of the rat, 11PM-1AM
+字		6	39	1	485	ジ	あざ あざな -な	tự	character, letter, word
+存		6	39	6	577	ソン ゾン	ながら.える あ.る たも.つ と.う	tồn	exist, suppose, be aware of
+孝		7	39	6	1030	コウ キョウ		hiếu	filial piety, child's respect
+季	1	8	39	4	842	キ		quý	seasons
+学		8	39	1	63	ガク	まな.ぶ	học	study, learning, science
+孫	1	10	39	4	1388	ソン	まご	tôn,tốn	grandchild, descendants
+宇	1	6	40	6	883	ウ		vũ	eaves, roof, house
+守		6	40	3	457	シュ ス	まも.る まも.り もり -もり かみ	thủ,thú	guard, protect, defend
+安		6	40	3	144	アン	やす.い やす.まる やす やす.らか	an	relax, cheap, low
+官		8	40	4	230	カン		quan	bureaucrat, the government, organ
+定		8	40	3	48	テイ ジョウ	さだ.める さだ.まる さだ.か	định,đính	determine, fix, establish
+宛		8	40	8		エン	あ.てる -あて -づつ あたか.も	uyển,uyên	address, just like, fortunately
+宝	1	8	40	6	1139	ホウ	たから	bảo,báu,bửu	treasure, wealth, valuables
+実		8	40	3	68	ジツ シツ	み みの.る まこと みの みち.る	thực	reality, truth, seed
+客		9	40	3	557	キャク カク		khách	guest, visitor, customer
+宣		9	40	6	695	セン	のたま.う	tuyên	proclaim, say, announce
+室		9	40	2	550	シツ	むろ	thất	room, apartment, chamber
+害		10	40	4	358	ガイ		hại,hạt	harm, injury
+宴		10	40	8	1675	エン	うたげ	yến	banquet, feast, party
+家		10	40	2	133	カ ケ	いえ や うち	gia,cô	house, home, family
+容		10	40	5	264	ヨウ	い.れる	dong	contain, form, looks
+寄		11	40	5	673	キ	よ.る -よ.り よ.せる	kí	draw near, stop in, bring near
+寒		12	40	3	1456	カン	さむ.い	hàn	cold
+寝		13	40	8	1034	シン	ね.る ね.かす い.ぬ みたまや や.める	tẩm	lie down, sleep, rest
+寮		15	40	8	1705	リョウ		liêu	dormitory, hostel, villa
+寸		3	41	6	1669	スン		thốn	measurement, tenth of a shaku, a little
+寺	1	6	41	2	879	ジ	てら	tự	Buddhist temple
+対		7	41	3	34	タイ ツイ	あいて こた.える そろ.い つれあ.い なら.ぶ むか.う	đối	vis-a-vis, opposite, even
+寿		7	41	8	1245	ジュ ス シュウ	ことぶき ことぶ.く ことほ.ぐ	thọ	longevity, congratulations, one's natural life
+封	1	9	41	8	1143	フウ ホウ		phong	seal, closing
+専	1	9	41	6	506	セン	もっぱ.ら	chuyên	specialty, exclusive, mainly
+射		10	41	6	937	シャ	い.る さ.す う.つ	xạ,dạ,dịch	shoot, shine into, onto
+将	1	10	41	6	634	ショウ ソウ	まさ.に はた まさ ひきい.る もって	thương,tương,tướng	leader, commander, general
+尊	1	12	41	6	1181	ソン	たっと.い とうと.い たっと.ぶ とうと.ぶ	tôn	revered, valuable, precious
+導	1	15	41	5	354	ドウ	みちび.く	đạo	guidance, leading, conduct
+小		3	42	1	114	ショウ	ちい.さい こ- お- さ-	tiểu	little, small
+少		4	42	2	287	ショウ	すく.ない すこ.し	thiểu,thiếu	few, little
+尖		6	42	9	2133	セン	とが.る さき するど.い	tiêm	be pointed, sharp, taper
+就		12	43	6	624	シュウ ジュ	つ.く つ.ける	tựu	concerning, settle, take position
+局		7	44	3	286	キョク	つぼね	cục	bureau, board, office
+居		8	44	5	836	キョ コ	い.る -い お.る	cư,kí	reside, to be, exist
+届	1	8	44	6	939	カイ	とど.ける -とど.け とど.く	giới	deliver, reach, arrive
+屋		9	44	3	616	オク	や	ốc	roof, house, shop
+屑		10	44	9		セツ	くず いさぎよ.い	tiết	rubbish, junk, trash
+展		10	44	6	352	テン		triển	unfold, expand
+属		12	44	5	912	ゾク ショク	さかん つく やから	chú,chúc,thục,thuộc	belong, genus, subordinate official
+層	1	14	44	6	801	ソウ		tằng	stratum, social class, layer
+履		15	44	8	1619	リ	は.く	lý	perform, complete, footgear
+山		3	46	1	131	サン セン	やま	san,sơn	mountain
+岩	1	8	46	2	787	ガン	いわ	nham	boulder, rock, cliff
+岬		8	46	8	1972	コウ	みさき	giáp	headland, cape, spit
+岸	1	8	46	3	556	ガン	きし	ngạn	beach
+峠		9	46	8	1941		とうげ	đèo	mountain peak, mountain pass, climax
+島	1	10	46	3	245	トウ	しま	đảo	island
+崩		11	46	8	778	ホウ	くず.れる -くず.れ くず.す	băng	crumble, die, demolish
+州	1	6	47	3	386	シュウ ス	す	châu	state, province
+巡		6	47	8	1262	ジュン	めぐ.る めぐ.り	tuần	patrol, go around, circumference
+工		3	48	2	299	コウ ク グ		công	craft, construction, katakana e radical (no. 48)
+巨	1	5	48	8	892	キョ		cự,há	gigantic, big, large
+差		10	48	4	449	サ	さ.す さ.し	soa,si,sai,sái	distinction, difference, variation
+巻	1	9	49	6	944	カン ケン	ま.く まき ま.き	quyển	scroll, volume, book
+巾		3	50	8		キン フク	おお.い ちきり きれ	cân	towel, hanging scroll, width
+布	1	5	50	5	877	フ ホ	ぬの し.く きれ	bố	linen, cloth, spread
+希	1	7	50	4	896	キ ケ	まれ こいねが.う	hy	hope, beg, request
+師		10	50	5	563	シ	いくさ	sư	expert, teacher, master
+席		10	50	4	370	セキ	むしろ	tịch	seat, mat, occasion
+帯	1	10	50	4	746	タイ	お.びる おび	đái,đới,đai	sash, belt, obi
+帰		10	50	2	504	キ	かえ.る かえ.す おく.る とつ.ぐ	quy	homecoming, arrive at, lead to
+帳		11	50	3	1459	チョウ	とばり	trướng	notebook, account book, album
+帽	1	12	50	8	1742	ボウ モウ	ずきん おお.う	mạo	cap, headgear
+幅	1	12	50	8	641	フク	はば	phúc,bức	hanging scroll, width
+幣		15	50	8	1803	ヘイ	ぬさ	tệ	cash, bad habit, humble prefix
+干	1	3	51	6	1349	カン	ほ.す ほ.し- -ぼ.し ひ.る	can	dry, parch, ebb
+平		5	51	3	128	ヘイ ビョウ ヒョウ	たい.ら たい.らげる ひら	bình,biền	even, flat, peace
+年		6	51	1	6	ネン	とし	niên	year, counter for years
+幹		13	51	5	364	カン	みき	cán	tree trunk, main part, talent
+幼	1	5	52	6	1227	ヨウ	おさな.い	ấu	infancy, childhood
+幾		12	52	8	1725	キ	いく- いく.つ いく.ら	ki,kỉ,kí	how many, how much, how far
+庁	1	5	53	6	793	チョウ テイ	やくしょ	sảnh,thinh	government office
+広		5	53	2	263	コウ	ひろ.い ひろ.まる ひろ.める ひろ.がる ひろ.げる	quảng	wide, broad, spacious
+床	1	7	53	8	1175	ショウ	とこ ゆか	sàng	bed, counter for beds, floor
+序		7	53	5	1160	ジョ	つい.で ついで	tự	preface, beginning, order
+底	1	8	53	4	867	テイ	そこ	để	bottom, sole, depth
+庖		8	53			ホウ	くりや	bào	kitchen
+店		8	53	2	378	テン	みせ たな	điếm	store, shop
+府	1	8	53	4	170	フ		phủ	borough, urban prefecture, govt office
+度		9	53	3	110	ド ト タク	たび -た.い	độ,đạc	degrees, occurrence, time
+座		10	53	6	588	ザ	すわ.る	toạ	squat, seat, cushion
+庫	1	10	53	3	852	コ ク	くら	khố	warehouse, storehouse
+庭		10	53	3	816	テイ	にわ	đình,thính	courtyard, garden, yard
+延	1	8	54	6	747	エン	の.びる の.べる の.べ の.ばす	duyên	prolong, stretching
+建		9	54	4	300	ケン コン	た.てる た.て -だ.て た.つ	kiến,kiển	build
+式		6	56	3	251	シキ		thức	style, ceremony, rite
+引		4	57	2	218	イン	ひ.く ひ.ける	dẫn,dấn	pull, tug, jerk
+弧		9	57	8	2371	コ		hồ,o	arc, arch, bow
+弱	1	10	57	2	958	ジャク	よわ.い よわ.る よわ.まる よわ.める	nhược	weak, frail
+張		11	57	5	403	チョウ	は.る -は.り -ば.り	trương,trướng	counter for bows & stringed instruments, stretch, spread
+強		11	57	2	112	キョウ ゴウ	つよ.い つよ.まる つよ.める し.いる こわ.い	cường,cưỡng,càng,cướng,cượng,gàn,gàng,gắng,gương,gượng,ngượng	strong
+当		6	58	2	91	トウ	あ.たる あ.たり あ.てる あ.て まさ.に まさ.にべし	đang,đáng,đương	hit, right, appropriate
+形		7	59	2	418	ケイ ギョウ	かた -がた かたち なり	hình	shape, form, style
+彫		11	59	8	1533	チョウ	ほ.る -ぼ.り	điêu	carve, engrave, chisel
+影		15	59	8	464	エイ	かげ	ảnh	shadow, silhouette, phantom
+役		7	60	3	315	ヤク エキ		dịch	duty, war, campaign
+往		8	60	5	1421	オウ	い.く いにしえ さき.に ゆ.く	vãng	journey, travel, chase away
+径		8	60	4	1435	ケイ	みち こみち さしわたし ただちに	kính	diameter, path, method
+待		9	60	3	391	タイ	ま.つ -ま.ち	đãi	wait, depend on
+律	1	9	60	6	992	リツ リチ レツ		luật	rhythm, law, regulation
+後		9	60	2	26	ゴ コウ	のち うし.ろ うしろ あと おく.れる	hậu,hấu	behind, back, later
+従		10	60	6	601	ジュウ ショウ ジュ	したが.う したが.える より	tòng,tùng,tuồng	accompany, obey, submit to
+得		11	60	5	175	トク	え.る う.る	đắc	gain, get, find
+御		12	60	8	1087	ギョ ゴ	おん- お- み-	ngự,nhạ	honorable, manipulate, govern
+復	1	12	60	5	438	フク	また	phục,phúc	restore, return to, revert
+循		12	60	8	1699	ジュン		tuần	sequential, follow
+微		13	60	8	1108	ビ	かす.か	vi	delicate, minuteness, insignificance
+心		4	61	2	157	シン	こころ -ごころ	tâm	heart, mind, spirit
+必		5	61	4	265	ヒツ	かなら.ず	tất	invariably, certain, inevitable
+応		7	61	5	266	オウ ヨウ	あた.る まさに こた.える	ứng	apply, answer, yes
+快	1	7	61	5	1074	カイ	こころよ.い	khoái	cheerful, pleasant, agreeable
+念		8	61	4	390	ネン		niệm	wish, sense, idea
+思		9	61	2	132	シ	おも.う おもえら.く おぼ.す	tư,tứ,tai	think
+怠		9	61	8	1703	タイ	おこた.る なま.ける	đãi	neglect, laziness
+急		9	61	3	309	キュウ	いそ.ぐ いそ.ぎ せ.く	cấp	hurry, emergency, sudden
+性		8	61	5	104	セイ ショウ	さが	tính	sex, gender, nature
+怪		8	61	8	1634	カイ ケ	あや.しい あや.しむ	quái	suspicious, mystery, apparition
+怯		8	61			キョウ コウ	ひる.む おびえ.る おじる おび.える おそ.れる	khiếp	cowardice, wince, flinch
+恋	1	10	61	8	1296	レン	こ.う こい こい.しい	luyến	romance, in love, yearn for
+恐		10	61	8	878	キョウ	おそ.れる おそ.る おそ.ろしい こわ.い こわ.がる	khủng,khúng	fear, dread, awe
+恨		9	61	8	1877	コン	うら.む うら.めしい	hận	regret, bear a grudge, resentment
+恩		10	61	6	1418	オン		ân	grace, kindness, goodness
+息		10	61	3	882	ソク	いき	tức	breath, respiration, son
+恵		10	61	8	925	ケイ エ	めぐ.む めぐ.み	huệ	favor, blessing, grace
+悔		9	61	8	1460	カイ	く.いる く.やむ くや.しい	hối,hổi	repent, regret
+悠		11	61	8	1921	ユウ		du	permanence, distant, long time
+患	1	11	61	8	796	カン	わずら.う	hoạn	afflicted, disease, suffer from
+悩	1	10	61	8	1084	ノウ	なや.む なや.ます なや.ましい なやみ	não	trouble, worry, in pain
+悪		11	61	3	530	アク オ	わる.い わる- あ.し にく.い -にく.い ああ いずくに いずくんぞ にく.む	ác,ố,óc	bad, vice, rascal
+情		11	61	5	235	ジョウ セイ	なさ.け	tình	feelings, emotion, passion
+惜		11	61	8	1641	セキ	お.しい お.しむ	tích	pity, be sparing of, frugal
+想		13	61	3	381	ソウ ソ	おも.う	tưởng	idea, thought, conception
+意		13	61	3	99	イ		ý	idea, mind, heart
+感		13	61	3	233	カン		cảm	emotion, feeling, sensation
+慣		14	61	5	1177	カン	な.れる な.らす	quán	accustomed, get used to, become experienced
+慰		15	61	8	1158	イ	なぐさ.める なぐさ.む	uý	consolation, amusement, seduce
+慶		15	61	8	1300	ケイ	よろこ.び	khánh,khương,khanh	jubilation, congratulate, rejoice
+憎	1	14	61	8	1808	ゾウ	にく.む にく.い にく.らしい にく.しみ	tăng	hate, detest
+憧		15	61	8	2259	ショウ トウ ドウ	あこが.れる	sung,tráng	yearn after, long for, aspire to
+懐		16	61	8	1493	カイ エ	ふところ なつ.かしい なつ.かしむ なつ.く なつ.ける なず.ける いだ.く おも.う	hoài	feelings, heart, yearn
+成		6	62	4	116	セイ ジョウ	な.る な.す -な.す	thành	turn into, become, get
+戸	1	4	63	2	575	コ	と	hộ,họ	door, counter for houses, door radical (no. 63)
+戻		7	63	8	890	レイ	もど.す もど.る	lệ	re-, return, revert
+房		8	63	8	808	ボウ	ふさ	phòng,bàng	tassel, tuft, fringe
+所		8	63	3	221	ショ	ところ -ところ どころ とこ	sở	place, extent
+扇		10	63	8	1805	セン	おうぎ	phiến,thiên	fan, folding fan
+手		4	64	1	60	シュ ズ	て て- -て た-	thủ	hand
+打		5	64	3	239	ダ ダース	う.つ う.ち- ぶ.つ	đả	strike, hit, knock
+払		5	64	8	813	フツ ヒツ ホツ	はら.う -はら.い -ばら.い	chàng	pay, clear out, prune
+承	1	8	64	6	775	ショウ ジョウ	うけたまわ.る う.ける	thừa	acquiesce, hear, listen to
+技	1	7	64	5	434	ギ	わざ	kĩ	skill, art, craft
+投		7	64	3	236	トウ	な.げる -な.げ	đầu	throw, discard, abandon
+折		7	64	4	962	セツ シャク	お.る おり お.り -お.り お.れる	chiết,đề	fold, break, fracture
+押		8	64	8	789	オウ	お.す お.し- お.っ- お.さえる おさ.える	áp	push, stop, check
+抽		8	64	8	1437	チュウ	ひき-	trừu	pluck, pull, extract
+担	1	8	64	6	422	タン	かつ.ぐ にな.う	đam,đảm,đãn,đản,đẵm,đán,đắn,đẵn,dằng,đét,đởm,dứt,đứt,tạ	shouldering, carry, raise
+拝	1	8	64	6	1443	ハイ	おが.む おろが.む	bài	worship, adore, pray to
+拡		8	64	6	611	カク コウ	ひろ.がる ひろ.げる ひろ.める	khuếch	broaden, extend, expand
+括		9	64	8	1026	カツ	くく.る	quát,hoạt	fasten, tie up, arrest
+拭		9	64	8	2421	ショク シキ	ぬぐ.う ふ.く	thức	wipe, mop, swab
+拾	1	9	64	3	1479	シュウ ジュウ	ひろ.う	thập,thiệp,kiệp	pick up, gather, find
+持		9	64	3	119	ジ	も.つ -も.ち も.てる	trì	hold, have
+指		9	64	3	155	シ	ゆび さ.す -さ.し	chỉ	finger, point to, indicate
+挙		10	64	4	257	キョ	あ.げる あ.がる こぞ.る	cử,gỡ,gở	raise, plan, project
+挟	1	9	64	8	1870	キョウ ショウ	はさ.む はさ.まる わきばさ.む さしはさ.む	cáp,hiệp,tiệp,giáp	pinch, between
+振		10	64	8	614	シン	ふ.る ふ.れる ふ.るう	chấn,chân	shake, wave, wag
+挿		10	64	8	1908	ソウ	さ.す はさ.む	sáp,tháp,khắp,sấp,tráp,xếp	insert, put in, graft
+捕		10	64	8	604	ホ	と.らえる と.らわれる と.る とら.える とら.われる つか.まえる つか.まる	bộ	catch, capture
+捜	1	10	64	8	592	ソウ シュ シュウ	さが.す	sưu	search, look for, locate
+捨	1	11	64	6	1266	シャ	す.てる	xả	discard, throw away, abandon
+捩		10	64			レイ レツ	よじ.る ね.じる ねじ.れる もじ.る	liệt,lệ	screw, twist, wrench
+捻		11	64	8		ネン ジョウ	ね.じる ねじ.る ひね.くる ひね.る	niệp,niệm	twirl, twist, play with
+掃	1	11	64	8	1255	ソウ シュ	は.く	tảo	sweep, brush
+授		11	64	5	535	ジュ	さず.ける さず.かる	thụ	impart, instruct, grant
+掌		12	64	8	1757	ショウ	てのひら たなごころ	chưởng	palm of hand, rule, administer
+掏		11	64			トウ	す.る えら.ぶ	đào	pickpocket
+掘	1	11	64	8	1257	クツ	ほ.る	quật	dig, delve, excavate
+掛		11	64	8	1027	カイ ケイ	か.ける -か.ける か.け -か.け -が.け か.かる -か.かる -が.かる か.かり -が.かり かかり -がかり	quải	hang, suspend, depend
+採	1	11	64	5	607	サイ	と.る	thải,thái	pick, take, fetch
+探		11	64	6	930	タン	さぐ.る さが.す	tham,thám	grope, search, look for
+接	1	11	64	5	523	セツ ショウ	つ.ぐ	tiếp	touch, contact, adjoin
+推		11	64	6	507	スイ	お.す	thôi	conjecture, infer, guess
+掻		11	64			ソウ	か.く	tao	scratch, rake, comb
+揃		12	64	9	2412	セン	そろ.える そろ.う そろ.い き.る	tiên,tiễn	be complete, uniform, all present
+揉		12	64			ジュウ	も.む も.める	nhu,nhụ	rub, massage, shampoo
+揚		12	64	8	1316	ヨウ	あ.げる -あ.げ あ.がる	dương	raise, elevate, hoist
+換	1	12	64	8	687	カン	か.える -か.える か.わる	hoán	interchange, period, change
+揮		12	64	6	946	キ	ふる.う	huy	brandish, wave, wag
+援		12	64	8	312	エン		viên,viện	abet, help, save
+損	1	13	64	5	807	ソン	そこ.なう そこな.う -そこ.なう そこ.ねる -そこ.ねる	tổn	damage, loss, disadvantage
+摩		15	64	8	1252	マ	ま.する さす.る す.る	ma	chafe, rub, polish
+摸		13	64			モ モウ バク ボ マク		mạc,mô,mó,mò,mọ,mua	search, imitate, copy
+撒		15	64	9		サン サツ	ま.く	tát,tản	scatter, sprinkle, give them the slip
+撫		15	64	9	2402	ブ フ	な.でる	phủ,mô	stroke, pat, smooth down
+撮		15	64	8	1023	サツ	と.る つま.む -ど.り	toát	snapshot, take pictures
+撲		15	64	8	1283	ボク		phác,bạc	slap, strike, hit
+操		16	64	6	1016	ソウ サン	みさお あやつ.る	thao,tháo	maneuver, manipulate, operate
+擦		17	64	8	1485	サツ	す.る す.れる -ず.れ こす.る こす.れる	sát	grate, rub, scratch
+支		4	65	5	159	シ	ささ.える つか.える か.う	chi	branch, support, sustain
+改	1	7	66	4	147	カイ	あらた.める あらた.まる	cải	reformation, change, modify
+攻		7	66	8	532	コウ	せ.める	công	aggression, attack, criticize
+放		8	66	3	288	ホウ	はな.す -っぱな.し はな.つ はな.れる こ.く ほう.る	phóng,phỏng	set free, release, fire
+政		9	66	5	17	セイ ショウ	まつりごと まん	chánh	politics, government
+敗		11	66	4	516	ハイ	やぶ.れる	bại	failure, defeat, reversal
+教		11	66	2	166	キョウ	おし.える おそ.わる	giáo	teach, faith, doctrine
+散		12	66	4	758	サン	ち.る ち.らす -ち.らす ち.らかす ち.らかる ち.らばる ばら ばら.ける	tán,tản	scatter, disperse, spend
+敬	1	12	66	6	1078	ケイ キョウ	うやま.う	kính	awe, respect, honor
+数		13	66	2	148	スウ ス サク ソク シュ	かず かぞ.える しばしば せ.める わずらわ.しい	sác,số,sổ,xúc,sỗ,sộ,xọ	number, strength, fate
+整		16	66	3	478	セイ	ととの.える ととの.う	chỉnh	organize, arranging, tune
+敷		15	66	8	1212	フ	し.く -し.き	phu	spread, pave, sit
+文		4	67	1	190	ブン モン	ふみ あや	văn,vấn	sentence, literature, style
+斉		8	67	8	1209	セイ サイ	そろ.う ひと.しい ひと.しく あたる はやい	tế,tề,tày,tầy,tè	adjusted, alike, equal
+料		10	68	4	295	リョウ		liêu,liệu	fee, materials
+斜		11	68	8	1504	シャ	なな.め はす	tà,gia	diagonal, slanting, oblique
+斬		11	69	8	2132	ザン サン セン ゼン	き.る	trảm	beheading, kill, murder
+断		11	69	5	338	ダン	た.つ ことわ.る さだ.める	đoán,đoạn,đón	severance, decline, refuse
+新		13	69	2	51	シン	あたら.しい あら.た あら- にい-	tân	new
+方		4	70	2	46	ホウ	かた -かた -がた	phương	direction, person, alternative
+日		4	72	1	1	ニチ ジツ	ひ -び -か	nhật	day, sun, Japan
+旦		5	72	8		タン ダン	あき.らか あきら ただし あさ あした	đán	daybreak, dawn, morning
+旧	1	5	72	5	549	キュウ	ふる.い もと	cựu,cậu	old times, old things, old friend
+旨		6	72	8	1166	シ	むね うま.い	chỉ	delicious, relish, show a liking for
+早		6	72	1	402	ソウ サッ	はや.い はや はや- はや.まる はや.める さ-	tảo	early, fast
+旬		6	72	8	1162	ジュン シュン		tuần,quân	decameron, ten-day period, season (for specific products)
+昇	1	8	72	8	826	ショウ	のぼ.る	thăng	rise up
+明		8	72	2	67	メイ ミョウ ミン	あ.かり あか.るい あか.るむ あか.らむ あき.らか あ.ける -あ.け あ.く あ.くる あ.かす	minh	bright, light
+易		8	72	5	571	エキ イ	やさ.しい やす.い	dịch,dị	easy, ready to, simple
+星	1	9	72	2	844	セイ ショウ	ほし -ぼし	tinh	star, spot, dot
+映		9	72	6	404	エイ	うつ.る うつ.す は.える -ば.え	ánh	reflect, reflection, projection
+昨		9	72	4	226	サク		tạc	yesterday, previous
+昼		9	72	2	1115	チュウ	ひる	trú	daytime, noon
+時		10	72	2	16	ジ	とき -どき	thì,thời	time, hour
+普	1	12	72	8	757	フ	あまね.く あまねし	phổ	universal, wide(ly), generally
+晴		12	72	2	1022	セイ	は.れる は.れ は.れ- -ば.れ は.らす	tình	clear up
+暑		12	72	3	1442	ショ	あつ.い	thử	sultry, hot, summer heat
+暖		13	72	6	1371	ダン ノン	あたた.か あたた.かい あたた.まる あたた.める	noãn	warmth
+暗		13	72	3	1040	アン	くら.い くら.む くれ.る	ám	darkness, disappear, shade
+暦		14	72	8	1765	レキ リャク	こよみ	lịch	calendar, almanac
+暴	1	15	72	5	692	ボウ バク	あば.く あば.れる	bạo,bộc	outburst, rave, fret
+曇	1	16	72	8	1899	ドン	くも.る	đàm	cloudy weather, cloud up
+曜		18	72	2	940	ヨウ		diệu	weekday
+曲		6	73	3	810	キョク	ま.がる ま.げる くま	khúc	bend, music, melody
+更		7	73	8	861	コウ	さら さら.に ふ.ける ふ.かす	canh,cánh	grow late, night watch, sit up late
+書		10	73	2	169	ショ	か.く -が.き -がき	thư	write
+替	1	12	73	8	979	タイ	か.える か.え- か.わる	thế	exchange, spare, substitute
+月		4	74	1	23	ゲツ ガツ	つき	nguyệt	month, moon
+有		6	74	3	282	ユウ ウ	あ.る	hữu,dựu	possess, have, exist
+服		8	74	3	873	フク		phục	clothing, admit, obey
+朗		10	74	6	1374	ロウ	ほが.らか あき.らか	lãng	melodious, clear, bright
+望		11	74	4	470	ボウ モウ	のぞ.む もち	vọng	ambition, full moon, hope
+期		12	74	3	117	キ ゴ		kỳ,ky	period, time, date
+木		4	75	1	317	ボク モク	き こ-	mộc	tree, wood
+未		5	75	4	650	ミ ビ	いま.だ ま.だ ひつじ	vị,mùi	un-, not yet, hitherto
+末		5	75	4	456	マツ バツ	すえ うら うれ	mạt	end, close, tip
+本		5	75	1	10	ホン	もと	bổn,bản	book, present, main
+札	1	5	75	4	921	サツ	ふだ	trát	tag, paper money, counter for bonds
+机	1	6	75	6	1671	キ	つくえ	cơ,ki,kỉ,ky,kỷ	desk, table
+杉		7	75	8	1095	サン	すぎ	sam	cedar, cryptomeria
+材	1	7	75	4	565	ザイ		tài	lumber, log, timber
+村	1	7	75	1	253	ソン	むら	thôn	village, town
+来		7	75	2	102	ライ タイ	く.る きた.る きた.す き.たす き.たる き こ	lai,lãi,lay,lơi,ray,rơi	come, due, next
+杯		8	75	8	1235	ハイ	さかずき	bôi	counter for cupfuls, wine glass, glass
+東		8	75	2	37	トウ	ひがし	đông	east
+板	1	8	75	3	926	ハン バン	いた	bản	plank, board, plate
+枕		8	75	8	2084	チン シン	まくら	chẩm,chấm	pillow
+林	1	8	75	1	656	リン	はやし	lâm	grove, forest
+枚	1	8	75	6	911	マイ バイ		mai	sheet of..., counter for flat thin objects or sheets
+果		8	75	4	258	カ	は.たす はた.す -は.たす は.てる -は.てる は.て	quả	fruit, reward, carry out
+枝	1	8	75	5	1401	シ	えだ	chi,kỳ	bough, branch, twig
+枯	1	9	75	8	1749	コ	か.れる か.らす	khô	wither, die, dry up
+架		9	75	8	1555	カ	か.ける か.かる	giá	erect, frame, mount
+染		9	75	6	837	セン	そ.める そ.まる し.みる し.み	nhiễm	dye, color, paint
+柔	1	9	75	8	1187	ジュウ ニュウ	やわ.らか やわ.らかい やわ やわ.ら	nhu	tender, weakness, gentleness
+柱	1	9	75	3	1119	チュウ	はしら	trụ,trú	pillar, post, cylinder
+査	1	9	75	5	184	サ		tra	investigate
+栄	1	9	75	4	920	エイ ヨウ	さか.える は.え -ば.え は.える え	vinh	flourish, prosperity, honor
+栓		10	75	8	2199	セン		xuyên	plug, bolt, cork
+校		10	75	1	294	コウ キョウ		giáo,hiệu,hào	exam, school, printing
+根	1	10	75	3	620	コン	ね -ね	căn	root, radical, head (pimple)
+格		10	75	5	281	カク コウ キャク ゴウ		cách,các	status, rank, capacity
+桁		10	75	8		コウ	けた	hành,hàng,hãng	beam, girder, spar
+案		10	75	4	206	アン	つくえ	án	plan, suggestion, draft
+梯		11	75	9	2218	テイ タイ	はしご	đệ,thê	ladder, stairs, insatiable drinking
+械	1	11	75	4	1321	カイ	かせ	giới	contraption, fetter, machine
+棄		13	75	8	901	キ	す.てる	khí	abandon, throw away, discard
+棋		12	75	8	1311	キ	ご	kỳ,kí	chess piece, Japanese chess, shogi
+棒	1	12	75	6	1455	ボウ		bổng	rod, stick, cane
+棚		12	75	8	1594	ホウ	たな -だな	bằng	shelf, ledge, rack
+森	1	12	75	1	609	シン	もり	sâm	forest, woods
+椀		12	75	9		ワン	はち	oản	wooden or lacquered bowl
+植	1	12	75	3	699	ショク	う.える う.わる	thực,trĩ	plant
+椒		12	75			ショウ	はじかみ	tiêu	Japanese pepper tree
+楕		13	75	9	2476	ダ タ		thoả	ellipse
+業		13	75	3	43	ギョウ ゴウ	わざ	nghiệp	business, vocation, arts
+極	1	12	75	4	460	キョク ゴク	きわ.める きわ.まる きわ.まり きわ.み き.める -ぎ.め き.まる	cực	extreme, pole, extremely
+楽		13	75	2	373	ガク ラク ゴウ	たの.しい たの.しむ この.む	lạc,nhạc	music, comfort, ease
+概		14	75	8	1335	ガイ	おおむ.ね	khái	outline, condition, approximation
+構		14	75	5	316	コウ	かま.える かま.う	cấu	posture, stance, appearance
+様		14	75	3	493	ヨウ ショウ	さま さん	dạng	Esq., way, manner
+標		15	75	4	686	ヒョウ	しるべ しるし	tiêu,phiêu	signpost, seal, mark
+橋	1	16	75	3	553	キョウ	はし	kiều,khiêu,cao	bridge
+機		16	75	4	127	キ	はた	ky,cơ	loom, mechanism, machine
+櫛		17	75	9	2256	シツ	くし くしけず.る	trất	comb
+欄		20	75	8	1523	ラン	てすり	lan	column, handrail, blank
+次		6	76	3	222	ジ シ	つ.ぐ つぎ	thứ	next, order, sequence
+欧	1	8	76	8	421	オウ	うた.う は.く	âu,ẩu	Europe
+欲		11	76	6	902	ヨク	ほっ.する ほ.しい	dục	longing, covetousness, greed
+歌		14	76	2	519	カ	うた うた.う	ca	song, sing
+止		4	77	2	310	シ	と.まる -ど.まり と.める -と.める -ど.め とど.める とど.め とど.まる や.める や.む -や.む よ.す -さ.す -さ.し	chỉ	stop, halt
+正		5	77	1	143	セイ ショウ	ただ.しい ただ.す まさ まさ.に	chánh,chính	correct, justice, righteous
+武	1	8	77	5	387	ブ ム	たけ たけ.し	vũ,võ	warrior, military, chivalry
+歯		12	77	3	1106	シ	よわい は よわ.い よわい.する	xỉ	tooth, cog
+歳		13	77	8	269	サイ セイ	とし とせ よわい	tuế,tuổi	year-end, age, occasion
+歴	1	14	77	5	632	レキ レッキ		lịch	curriculum, continuation, passage of time
+死		6	78	3	229	シ	し.ぬ し.に-	tử	death, die
+殊		10	78	8	1361	シュ	こと	thù	particularly, especially, exceptionally
+残		10	78	4	380	ザン サン	のこ.る のこ.す そこな.う のこ.り	tàn	remainder, leftover, balance
+殖		12	78	8	1362	ショク	ふ.える ふ.やす	thực	augment, increase, multiply
+段		9	79	6	479	ダン タン		đoạn	grade, steps, stairs
+殻		11	79	8	1892	カク コク バイ	から がら	xác	husk, nut shell
+殿	1	13	79	8	1199	デン テン	との -どの	điện,điến	Mr., hall, mansion
+母		5	80	2	570	ボ	はは も	mẫu	mother
+毎		6	80	2	436	マイ	ごと -ごと.に	mỗi	every
+毒	1	8	80	5	1419	ドク		độc,đốc	poison, virus, venom
+比	1	4	81	5	329	ヒ	くら.べる	bỉ,bí,bì,tỉ	compare, race, ratio
+毛	1	4	82	2	1179	モウ	け	mao,mô	fur, hair, feather
+氏		4	83	4	84	シ	うじ -うじ	thị,chi	family name, surname, clan
+民		5	83	4	28	ミン	たみ	dân	people, nation, subjects
+気		6	84	1	113	キ ケ	いき き	khí	spirit, mind, air
+水		4	85	1	223	スイ	みず みず-	thuỷ	water
+氷	1	5	85	3	1450	ヒョウ	こおり ひ こお.る	băng	icicle, ice, hail
+永	1	5	85	5	846	エイ	なが.い	vĩnh	eternity, long, lengthy
+汁		5	85	8	1843	ジュウ	しる -しる つゆ	trấp,hiệp	soup, juice, broth
+汗	1	6	85	8	1502	カン	あせ	hãn,hàn	sweat, perspire
+汚	1	6	85	8	908	オ	けが.す けが.れる けが.らわしい よご.す よご.れる きたな.い	ô,ố,phiếm	dirty, pollute, disgrace
+池	1	6	85	2	827	チ	いけ	trì	pond, cistern, pool
+汰		7	85	8		タ タイ	おご.る にご.る よな.げる	thái,thải	washing, sieving, filtering
+汲		7	85	9		キュウ	く.む	cấp	draw (water), ladle, scoop
+決		7	85	3	71	ケツ	き.める -ぎ.め き.まる さ.く	quyết	decide, fix, agree upon
+沈	1	7	85	8	1271	チン ジン	しず.む しず.める	trầm,thẩm,trấm	sink, be submerged, subside
+沙		7	85	8	1897	サ シャ	すな よなげる	sa,sá	sand
+河	1	8	85	5	663	カ	かわ	hà	river
+沸	1	8	85	8	1709	フツ	わ.く わ.かす	phí,phất	seethe, boil, ferment
+油	1	8	85	3	690	ユ ユウ	あぶら	du	oil, fat
+治		8	85	4	109	ジ チ	おさ.める おさ.まる なお.る なお.す	trì,trị	reign, be at peace, calm down
+況	1	8	85	8	490	キョウ	まし.て いわ.んや おもむき	huống	condition, situation
+泉	1	9	85	6	1086	セン	いずみ	tuyền,toàn	spring, fountain
+泊	1	8	85	8	1233	ハク	と.まる と.める	bạc,phách	overnight stay, put up at, ride at anchor
+法		8	85	4	100	ホウ ハッ ホッ フラン	のり	pháp	method, law, rule
+波	1	8	85	3	740	ハ	なみ	ba	waves, billows, Poland
+泥	1	8	85	8	1589	デイ ナイ デ ニ	どろ なず.む	nê,nệ,nễ	mud, mire, adhere to
+注		8	85	3	497	チュウ	そそ.ぐ さ.す つ.ぐ	chú	pour, irrigate, shed (tears)
+洋		9	85	3	763	ヨウ		dương	ocean, sea, foreign
+洒		9	85		2440	シャ ソン サイ セン セイ	すす.ぐ あら.う	sái,tẩy,thối	wash, sprinkle
+洗		9	85	6	1168	セン	あら.う	tẩy,tiển	wash, inquire into, probe
+活		9	85	2	171	カツ	い.きる い.かす い.ける	hoạt,quạt	lively, resuscitation, being helped
+派		9	85	6	164	ハ		phái	faction, group, party
+流		10	85	3	280	リュウ ル	なが.れる なが.れ なが.す -なが.す	lưu	current, a sink, flow
+浅	1	9	85	4	1253	セン	あさ.い	thiển,tiên	shallow, superficial, frivolous
+浮		10	85	8	776	フ	う.く う.かれる う.かぶ う.かべる	phù	floating, float, rise to surface
+浴	1	10	85	4	1136	ヨク	あ.びる あ.びせる	dục	bathe, be favored with, bask in
+海		9	85	2	200	カイ	うみ	hải	sea, ocean
+浸		10	85	8	1447	シン	ひた.す ひた.る つ.かる	tẩm	immersed, soak, dip
+消		10	85	3	345	ショウ	き.える け.す	tiêu	extinguish, blow out, turn off
+涙	1	10	85	8	1381	ルイ レイ	なみだ	lệ	tears, sympathy
+液	1	11	85	5	1210	エキ		dịch	fluid, liquid, juice
+涼	1	11	85	8	1783	リョウ	すず.しい すず.む すず.やか うす.い ひや.す まことに	lương,lượng	refreshing, nice and cool
+淡		11	85	8	1436	タン	あわ.い	đạm	thin, faint, pale
+深		11	85	3	484	シン	ふか.い -ぶか.い ふか.まる ふか.める み-	thâm	deep, heighten, intensify
+混	1	11	85	5	824	コン	ま.じる -ま.じり ま.ざる ま.ぜる こ.む	hỗn,cổn	mix, blend, confuse
+清	1	11	85	4	705	セイ ショウ シン	きよ.い きよ.まる きよ.める	thanh	pure, purify, cleanse
+渇		11	85	8	1944	カツ	かわ.く	khát	thirst, dry up, parch
+減	1	12	85	5	261	ゲン	へ.る へ.らす	giảm	dwindle, decrease, reduce
+温	1	12	85	3	838	オン	あたた.か あたた.かい あたた.まる あたた.める ぬく	ôn,uẩn,ồn,ổn,un	warm
+測	1	12	85	5	761	ソク	はか.る	trắc	fathom, plan, scheme
+湖	1	12	85	3	1344	コ	みずうみ	hồ	lake
+湧		12	85	8	2070	ユウ ヨウ ユ	わ.く	dũng	boil, ferment, seethe
+湯	1	12	85	3	1356	トウ	ゆ	thang,sương,thãng	hot water, bath, hot spring
+湾	1	12	85	8	545	ワン	いりえ	loan	gulf, bay, inlet
+湿	1	12	85	8	1517	シツ シュウ	しめ.る しめ.す うるお.う うるお.す	chập,sấp,thấp	damp, wet, moist
+満		12	85	4	515	マン バン	み.ちる み.つ み.たす	mãn	full, fullness, enough
+準	1	13	85	5	425	ジュン	じゅん.じる じゅん.ずる なぞら.える のり ひと.しい みずもり	chuẩn,chuyết	semi-, correspond to, proportionate to
+溜		13	85	9	2451	リュウ	た.まる たま.る た.める したた.る たまり ため	lựu,lưu,rượu	collect, gather, be in arrears
+溶	1	13	85	8	1364	ヨウ	と.ける と.かす と.く	dong	melt, dissolve, thaw
+滝		13	85	8	1478	ロウ ソウ	たき	long,lùng,rông,rồng,sông,suông	waterfall, rapids, cascade
+滴	1	14	85	8	2019	テキ	しずく したた.る	tích,trích	drip, drop
+漁	1	14	85	4	1094	ギョ リョウ	あさ.る	ngư	fishing, fishery
+演		14	85	5	267	エン		diễn	performance, act, play
+漢		13	85	3	1487	カン		hán	Sino-, China
+漸		14	85	8	2115	ゼン	ようや.く やや ようよ.う すす.む	tiệm,tiêm,tiềm	steadily, gradually advancing, finally
+潔		15	85	5	1595	ケツ	いさぎよ.い	khiết	undefiled, pure, clean
+潜		15	85	8	1329	セン	ひそ.む もぐ.る かく.れる くぐ.る ひそ.める	tiềm,tèm,tỉm	submerge, conceal, hide
+潰		15	85	8		カイ エ	つぶ.す つぶ.れる つい.える	hội	crush, smash, break
+澄		15	85	8	1722	チョウ	す.む す.ます -す.ます	trừng	lucidity, be clear, clear
+激		16	85	6	560	ゲキ	はげ.しい	kích	violent, get excited, enraged
+濁		16	85	8	1883	ダク ジョク	にご.る にご.す	trọc,trạc	voiced, uncleanness, wrong
+濃	1	16	85	8	1200	ノウ	こ.い	nùng	concentrated, thick, dark
+濡		17	85	9	2260	ジュ ニュ	ぬれ.る ぬら.す ぬ.れる ぬ.らす うるお.い うるお.う うるお.す	nhu,nhi	get wet, damp, make love
+濯	1	17	85	8	1698	タク	すす.ぐ ゆす.ぐ	trạc	laundry, wash, pour on
+瀬		19	85	8	1152	ライ	せ	lại	rapids, current, torrent
+火		4	86	1	574	カ	ひ -び ほ-	hoả	fire
+灯	1	6	86	4	1605	トウ	ひ ほ- ともしび とも.す あかり	đăng	lamp, a light, light
+灰	1	6	86	6	1717	カイ	はい	hôi,khôi	ashes, puckery juice, cremate
+災		7	86	5	976	サイ	わざわ.い	tai	disaster, calamity, woe
+炊		8	86	8	1777	スイ	た.く -だ.き	xuy,xuý	cook, boil
+炒		8	86		2001	ソウ ショウ	い.る いた.める	sao	broil, parch, roast
+炭	1	9	86	3	1307	タン	すみ	thán	charcoal, coal
+点		9	86	2	165	テン	つ.ける つ.く た.てる さ.す とぼ.す とも.す ぼち	điểm	spot, point, mark
+為		9	86	8	831	イ	ため な.る な.す す.る たり つく.る なり	vi	do, change, make
+焚		12	86	9		フン ホン ハン	た.く や.く やきがり	phần,phẫn	burn, kindle, build a fire
+無		12	86	4	274	ム ブ	な.い	vô,mô	nothingness, none, ain't
+焦		12	86	8	973	ショウ	こ.げる こ.がす こ.がれる あせ.る じ.れる じ.らす	tiêu,tiều	char, hurry, impatient
+然		12	86	4	401	ゼン ネン	しか しか.り しか.し さ	nhiên	sort of thing, so, if so
+焼	1	12	86	4	982	ショウ	や.く や.き や.き- -や.き や.ける	thiêu	bake, burning
+煉		12	86	9		レン	ね.る	luyện	refine metals, kneading over fire
+煎		13	86	8	2458	セン	せん.じる い.る に.る	tiên,tiễn	broil, parch, roast
+煙		13	86	8	1290	エン	けむ.る けむり けむ.い	yên	smoke
+照	1	13	86	4	1004	ショウ	て.る て.らす て.れる	chiếu	illuminate, shine, compare
+煮		12	86	8	1565	シャ	に.る -に に.える に.やす	chử	boil, cook
+熟		15	86	6	1415	ジュク	う.れる	thục	mellow, ripen, mature
+熱		15	86	4	700	ネツ	あつ.い	nhiệt	heat, temperature, fever
+燃	1	16	86	5	948	ネン	も.える も.やす も.す	nhiên	burn, blaze, glow
+燥	1	17	86	8	1819	ソウ	はしゃ.ぐ	táo	parch, dry up
+燭		17	86	9		ソク ショク	ともしび	chúc	light, candlepower
+爆	1	19	86	8	735	バク	は.ぜる	bạo,bạc,bộc	bomb, burst open, pop
+爪		4	87	8	2025	ソウ	つめ つま-	trảo	claw, nail, talon
+父		4	88	2	646	フ	ちち	phụ,phủ	father
+片	1	4	91	6	1076	ヘン	かた- かた	phiến	one-sided, leaf, sheet
+版	1	8	91	5	802	ハン		bản	printing block, printing plate, edition
+牧		8	93	4	1360	ボク	まき	mục	breed, care for, shepherd
+物		8	93	3	215	ブツ モツ	もの もの-	vật	thing, object, matter
+特		10	93	4	234	トク		đặc	special
+犯		5	94	5	874	ハン ボン	おか.す	phạm	crime, sin, offense
+狙		8	94	8	745	ソ ショ	ねら.う ねら.い	thư	aim at, sight, shadow
+狡		9	94			コウ キョウ	ずる.い こす.い わるがしこ.い	giảo	cunning, sly, crafty
+独		9	94	5	365	ドク トク	ひと.り	độc	single, alone, spontaneously
+献		13	94	8	637	ケン コン	たてまつ.る	hiến,ta	offering, counter for drinks, present
+率		11	95	5	383	ソツ リツ シュツ	ひき.いる	suất,suý,luật,soát	ratio, rate, proportion
+玉	1	5	96	1	737	ギョク	たま たま- -だま	ngọc,túc	jewel, ball
+王		4	96	1	684	オウ		vương,vượng	king, rule, magnate
+珍	1	9	96	8	1330	チン	めずら.しい たから	trân	rare, curious, strange
+現		11	96	5	85	ゲン	あらわ.れる あらわ.す うつつ うつ.つ	hiện	present, existing, actual
+球		11	96	3	302	キュウ	たま	cầu	ball, sphere
+理		11	96	2	86	リ	ことわり	lý	logic, arrangement, reason
+琴		12	96	8	1591	キン ゴン	こと	cầm	harp, koto
+環		17	96	8	409	カン	わ	hoàn	ring, circle, loop
+瓦		5	98	8	1850	ガ	かわら ぐらむ	ngoã	tile, gram
+瓶	1	11	98	8	1528	ビン ヘイ	かめ	bình	bottle, vial, jar
+甘	1	5	99	8	1248	カン	あま.い あま.える あま.やかす うま.い	cam	sweet, coax, pamper
+甚		9	99	8	1961	ジン	はなは.だ はなは.だしい	thậm	tremendously, very, great
+生		5	100	1	29	セイ ショウ	い.きる い.かす い.ける う.まれる うま.れる う.まれ うまれ う.む お.う は.える は.やす き なま なま- な.る な.す む.す -う	sanh,sinh	life, genuine, birth
+産		11	100	4	161	サン	う.む う.まれる うぶ- む.す	sản,sẵn,sởn	products, bear, give birth
+用		5	101	2	107	ヨウ	もち.いる	dụng	utilize, business, service
+田		5	102	1	90	デン	た	điền	rice field, rice paddy
+申		5	102	3	492	シン	もう.す もう.し- さる	thân	have the honor to, sign of the monkey, 3-5PM
+男		7	102	1	240	ダン ナン	おとこ お	nam	male
+町		7	102	1	292	チョウ	まち	đinh	town, village, block
+界		9	102	3	158	カイ		giới	world, boundary
+留		10	102	5	731	リュウ ル	と.める と.まる とど.める とど.まる るうぶる	lưu	detain, fasten, halt
+畜	1	10	102	8	1824	チク		súc,húc	livestock, domestic fowl and animals
+略	1	11	102	5	774	リャク	ほぼ はぶ.く おか.す おさ.める はかりごと はか.る	lược	abbreviation, omission, outline
+番		12	102	2	348	バン	つが.い	phiên,phan,ba,bà	turn, number in a series
+畳	1	12	102	8	1665	ジョウ チョウ	たた.む たたみ かさ.なる	điệp	tatami mat, counter for tatami mats, fold
+病		10	104	3	384	ビョウ ヘイ	や.む -や.み やまい	bệnh	ill, sick
+療	1	17	104	8	600	リョウ		liệu	heal, cure
+発		9	105	3	32	ハツ ホツ	た.つ あば.く おこ.る つか.わす はな.つ	bát,phát	departure, discharge, publish
+登		12	105	3	566	トウ ト ドウ ショウ チョウ	のぼ.る あ.がる	đăng	ascend, climb up
+白		5	106	1	483	ハク ビャク	しろ しら- しろ.い	bạch	white
+的		8	106	4	105	テキ	まと	đích,để	bull's eye, mark, target
+皇		9	106	6	721	コウ オウ		hoàng	emperor
+皮	1	5	107	3	1092	ヒ	かわ	bì	pelt, skin, hide
+皿	1	5	108	3	1812	ベイ	さら	mãnh	dish, a helping, plate
+盆		9	108	8	1654	ボン		bồn	basin, lantern festival, tray
+盗		11	108	8	1051	トウ	ぬす.む ぬす.み	bàn,đạo	steal, rob, pilfer
+盛		11	108	6	712	セイ ジョウ	も.る さか.る さか.ん	thịnh,thình	boom, prosper, copulate
+盤		15	108	8	881	バン		bàn	tray, shallow bowl, platter
+目		5	109	1	76	モク ボク	め -め ま-	mục	eye, class, look
+直		8	109	2	246	チョク ジキ ジカ	ただ.ちに なお.す -なお.す なお.る なお.き す.ぐ	trực	straightaway, honesty, frankness
+相		9	109	3	45	ソウ ショウ	あい-	tương,tướng	inter-, mutual, together
+盾		9	109	8	1476	ジュン	たて	thuẫn	shield, escutcheon, pretext
+省	1	9	109	4	548	セイ ショウ	かえり.みる はぶ.く	tỉnh	government ministry, conserve, omit
+看		9	109	6	1060	カン	み.る	khán	watch over, see
+県	1	9	109	3	140	ケン	か.ける	huyền	prefecture
+真		10	109	3	279	シン	ま ま- まこと	chân	true, reality, Buddhist sect
+着		12	109	3	376	チャク ジャク	き.る き.せる つ.く つ.ける	khán	don, arrive, wear
+睨		13	109			ゲイ	にら.む にら.み	nghễ	glaring at, authority, power
+瞳		17	109	8	2069	ドウ トウ	ひとみ	đồng	pupil (of eye)
+矛		5	110	8	1538	ム ボウ	ほこ	mâu	halberd, arms, festival float
+矢		5	111	2	1294	シ	や	thỉ	dart, arrow
+知		8	111	2	205	チ	し.る し.らせる	tri	know, wisdom
+短	1	12	111	3	689	タン	みじか.い	đoản	short, brevity, fault
+石		5	112	1	342	セキ シャク コク	いし	thạch	stone
+砂	1	9	112	6	1146	サ シャ	すな	sa	sand
+研		9	112	3	336	ケン	と.ぐ	nghiên,nghiễn,nghiến,nghiền,nghiện	polish, study of, sharpen
+砕		9	112	8	1579	サイ	くだ.く くだ.ける	toái	smash, break, crush
+砲		10	112	8	1268	ホウ		pháo	cannon, gun
+破		10	112	5	590	ハ	やぶ.る やぶ.れる わ.れる	phá	rend, rip, tear
+硬	1	12	112	8	1101	コウ	かた.い	ngạnh	stiff, hard
+碁		13	112	8	1609	ゴ		kỳ	Go
+碗		13	112	9		ワン	こばち	oản	porcelain bowl, tea cup
+確		15	112	5	252	カク コウ	たし.か たし.かめる	xác	assurance, firm, tight
+磁		14	112	6	1686	ジ		từ	magnet, porcelain
+磨	1	16	112	8	1608	マ	みが.く す.る	ma,má	grind, polish, scour
+礎		18	112	8	1224	ソ	いしずえ	sở	cornerstone, foundation stone
+社		7	113	2	21	シャ	やしろ	xã	company, firm, office
+祈	1	8	113	8	1462	キ	いの.る	kì	pray, wish
+祖		9	113	5	1226	ソ		tổ	ancestor, pioneer, founder
+祝	1	9	113	4	1184	シュク シュウ	いわ.う	chúc,chú	celebrate, congratulate
+神		9	113	3	347	シン ジン	かみ かん- こう-	thần	gods, mind, soul
+祭	1	11	113	3	1124	サイ	まつ.る まつ.り まつり	tế,sái	ritual, offer prayers, celebrate
+禁	1	13	113	5	681	キン		cấm,câm	prohibition, ban, forbid
+私		7	115	6	242	シ	わたくし わたし	tư	private, I, me
+科		9	115	2	531	カ		khoa	department, course, section
+秒	1	9	115	3	1015	ビョウ		miểu	second (1/60 minute)
+秤		10	115	9		ショウ ヒン ビン	はかり	xứng	balances, scales, steelyard
+移	1	11	115	5	448	イ	うつ.る うつ.す	di,dị,sỉ	shift, move, change
+稀		12	115	9	2232	キ ケ	まれ まばら	hi	rare, phenomenal, dilute (acid)
+程		12	115	5	514	テイ	ほど -ほど	trình	extent, degree, law
+税	1	12	115	5	289	ゼイ		thoát,thối,thuế,thuê	tax, duty
+稚		13	115	8	1560	チ ジ	いとけない おさない おくて おでる	trĩ	immature, young
+稽		15	115	8	2372	ケイ	かんが.える とど.める	kê,khể	think, consider
+稿		15	115	8	1400	コウ	わら したがき	cảo	draft, copy, manuscript
+積		16	115	4	541	セキ	つ.む -づ.み つ.もる つ.もり	tích,tí	volume, product (x*y), acreage
+空		8	116	1	304	クウ	そら あ.く あ.き あ.ける から す.く す.かす むな.しい	không,khống,khổng	empty, sky, void
+突		8	116	8	521	トツ カ	つ.く	đột	stab, protruding, thrust
+窓		11	116	6	1186	ソウ ス	まど てんまど けむだし	song	window, pane
+立		5	117	1	58	リツ リュウ リットル	た.つ -た.つ た.ち- た.てる -た.てる た.て- たて- -た.て -だ.て -だ.てる	lập	stand up, rise, set up
+章	1	11	117	3	990	ショウ		chương	badge, chapter, composition
+童	1	12	117	3	1138	ドウ	わらべ	đồng	juvenile, child
+端		14	117	8	960	タン	はし は はた -ばた はな	đoan	edge, origin, end
+競	1	20	117	4	610	キョウ ケイ	きそ.う せ.る くら.べる	cạnh	emulate, compete with, bid
+竹	1	6	118	1	593	チク	たけ	trúc	bamboo
+符	1	11	118	8	1798	フ		phù	token, sign, mark
+第		11	118	3	160	ダイ テイ		đệ	No., residence
+筆	1	12	118	3	1132	ヒツ	ふで	bút	writing brush, writing, painting brush
+等		12	118	3	798	トウ	ひと.しい など -ら	đẳng	etc., and so forth, class (first)
+筒	1	12	118	8	1631	トウ	つつ	đồng	cylinder, pipe, tube
+答		12	118	2	486	トウ	こた.える こた.え	đáp	solution, answer
+策		12	118	6	209	サク		sách	scheme, plan, policy
+箋		14	118	8		セン	ふだ	tiên	paper, label, letter
+箒		14	118			ソウ シュウ	ほうき	trửu	broom
+算	1	14	118	2	361	サン	そろ	toán	calculate, divining, number
+管	1	14	118	4	517	カン	くだ	quản	pipe, tube, wind instrument
+箸		15	118	8	2156	チョ チャク	はし	trứ,trợ	chopsticks
+節		13	118	4	934	セツ セチ	ふし -ぶし のっと	tiết,tiệt	node, season, period
+築	1	16	118	5	821	チク	きず.く	trúc	fabricate, build, construct
+簡	1	18	118	6	983	カン ケン	えら.ぶ ふだ	giản	simplicity, brevity
+籍	1	20	118	8	907	セキ		tịch,tạ	enroll, domiciliary register, membership
+米		6	119	2	61	ベイ マイ メエトル	こめ よね	mễ	rice, USA, metre
+粉	1	10	119	5	1484	フン	デシメートル こ こな	phấn	flour, powder, dust
+粋		10	119	8	1768	スイ	いき	tuý	chic, style, purity
+粒	1	11	119	8	1635	リュウ	つぶ	lạp	grains, drop, counter for tiny particles
+粗		11	119	8	1689	ソ	あら.い あら-	thô	coarse, rough, rugged
+糊		15	119	9		コ ゴ コツ	のり	hồ	paste, glue, sizing
+糸	1	6	120	1	1488	シ	いと	mịch	thread
+系		7	120	6	567	ケイ		hệ	lineage, system
+紅	1	9	120	6	1299	コウ ク	べに くれない あか.い	hồng	crimson, deep red
+納		10	120	6	987	ノウ ナッ ナ ナン トウ	おさ.める -おさ.める おさ.まる	nạp	settlement, obtain, reap
+純	1	10	120	6	1044	ジュン		thuần,chuẩn,đồn,truy	genuine, purity, innocence
+紙		10	120	2	559	シ	かみ	chỉ	paper
+級		9	120	3	785	キュウ		cấp	class, rank, grade
+素		10	120	5	660	ソ ス	もと	tố	elementary, principle, naked
+索		10	120	8	1127	サク		tác,sách	cord, rope, searching
+紫		12	120	8	1516	シ	むらさき	tử	purple, violet
+細	1	11	120	2	537	サイ	ほそ.い ほそ.る こま.か こま.かい	tế	dainty, get thin, taper
+紹	1	11	120	8	963	ショウ		thiệu	introduce, inherit, help
+紺		11	120	8	1825	コン		cám	dark blue, navy
+終		11	120	3	256	シュウ	お.わる -お.わる おわ.る お.える つい つい.に	chung	end, finish
+組		11	120	2	204	ソ	く.む くみ -ぐみ	tổ	association, braid, plait
+経		11	120	5	79	ケイ キョウ キン	へ.る た.つ たていと はか.る のり	kinh	sutra, longitude, pass thru
+絞		12	120	8	1288	コウ	しぼ.る し.める し.まる	giảo,hào	strangle, constrict, wring
+絡	1	12	120	8	806	ラク	から.む から.まる	lạc	entwine, coil around, get caught in
+給		12	120	4	615	キュウ	たま.う たも.う -たま.え	cấp	salary, wage, gift
+統		12	120	5	125	トウ	す.べる	thống	overall, relationship, ruling
+絵		12	120	2	895	カイ エ		hội,gói,gối	picture, drawing, painting
+絶		12	120	5	784	ゼツ	た.える た.やす た.つ	tuyệt,tiệt,tịt,toẹt	discontinue, sever, cut off
+継		13	120	8	743	ケイ	つ.ぐ まま-	bối,kế	inherit, succeed, continue
+続		13	120	4	141	ゾク ショク コウ キョウ	つづ.く つづ.ける つぐ.ない	tục	continue, series, sequel
+綱		14	120	8	1053	コウ	つな	cương	hawser, class (genus), rope
+綿	1	14	120	5	1495	メン	わた	miên	cotton
+総	1	14	120	5	129	ソウ	す.べて すべ.て ふさ	tổng	general, whole, all
+緑	1	14	120	3	1180	リョク ロク	みどり	lục	green
+線	1	15	120	2	382	セン	すじ	tuyến	line, track
+締		15	120	8	797	テイ	し.まる し.まり し.める -し.め -じ.め	đề	tighten, tie, shut
+編	1	15	120	5	591	ヘン	あ.む -あ.み	biên	compilation, knit, plait
+緩		15	120	8	933	カン	ゆる.い ゆる.やか ゆる.む ゆる.める	hoãn	slacken, loosen, relax
+緯		16	120	8	1430	イ	よこいと ぬき	vĩ	horizontal, woof, left & right
+練	1	14	120	3	788	レン	ね.る ね.り	luyện	practice, gloss, train
+縛		16	120	8	1764	バク	しば.る	phược,phọc	truss, arrest, bind
+縞		16	120	9	2491	コウ	しま しろぎぬ	cảo	stripe
+縫		16	120	8	1723	ホウ	ぬ.う	phùng,phúng	sew, stitch, embroider
+縮		17	120	6	909	シュク	ちぢ.む ちぢ.まる ちぢ.める ちぢ.れる ちぢ.らす	súc	shrink, contract, shrivel
+績	1	17	120	5	820	セキ		tích	exploits, achievements, unreeling cocoons
+繋		17	120			ケイ	つな.ぐ かか.る か.ける	hệ	tie, fasten, chain
+繕		18	120	8	2195	ゼン	つくろ.う	thiện	darning, repair, mend
+繰		19	120	8	872	ソウ	く.る	sào	winding, reel, spin
+纏		21	120	9		テン デン	まつ.わる まと.う まと.める まと.まる まと.い	triền	wear, wrap, tie
+缶	1	6	121	8	1543	カン	かま	phữu,phẫu,phũ	tin can, container, jar radical (no. 121)
+置		13	122	4	277	チ	お.く -お.き	trí	placement, put, set
+署	1	13	122	6	725	ショ		thự	signature, govt office, police station
+羊		6	123	3	1852	ヨウ	ひつじ	dương	sheep
+美		9	123	3	462	ビ ミ	うつく.しい	mỹ	beauty, beautiful
+群	1	13	123	4	1012	グン	む.れる む.れ むら むら.がる	quần	flock, group, crowd
+羨		13	123	8		セン エン	うらや.む あまり	tiện	envious, be jealous, covet
+義		13	123	5	415	ギ		nghĩa	righteousness, justice, morality
+羽	1	6	124	2	748	ウ	は わ はね	vũ	feathers, counter for birds, rabbits
+翌	1	11	124	6	1070	ヨク		dực	the following, next
+習		11	124	3	706	シュウ ジュ	なら.う なら.い	tập	learn
+者		8	125	3	38	シャ	もの	giả	someone, person
+耕	1	10	127	5	1568	コウ	たがや.す	canh	till, plow, cultivate
+耗		10	127	8		モウ コウ		háo,mạo,mao	decrease
+職		18	128	5	305	ショク ソク		chức	post, employment, work
+肉		6	130	2	986	ニク	しし	nhục,nhụ,nậu	meat
+肌	1	6	130	8	1559	キ	はだ	cơ	texture, skin, body
+肘		7	130	8		チュウ	ひじ	trửu	elbow, arm
+肩	1	8	130	8	1215	ケン	かた	kiên	shoulder
+肯	1	8	130	8	1813	コウ	がえんじ.る	khẳng,khải	agreement, consent, comply with
+育		8	130	3	369	イク	そだ.つ そだ.ち そだ.てる はぐく.む	dục	bring up, grow up, raise
+胃	1	9	130	6	1647	イ		vị	stomach, paunch, crop
+背		9	130	6	696	ハイ	せ せい そむ.く そむ.ける	bối,bội	stature, height, back
+胡		9	130	9	1995	ウ コ ゴ	なんぞ	hồ	barbarian, foreign
+胸	1	10	130	6	1144	キョウ	むね むな-	hung	bosom, breast, chest
+能		10	130	5	273	ノウ	よ.く あた.う	năng,nai,nại	ability, talent, skill
+脂	1	10	130	8	1548	シ	あぶら	chi	fat, grease, tallow
+脈		10	130	5	1477	ミャク	すじ	mạch	vein, pulse, hope
+脱		11	130	8	782	ダツ	ぬ.ぐ ぬ.げる	đoái,thoát,thoắt,thoạt,xoát	undress, removing, escape from
+脳	1	11	130	6	459	ノウ ドウ	のうずる	não	brain, memory
+腕	1	12	130	8	1163	ワン	うで	oản	arm, ability, talent
+腰	1	13	130	8	1306	ヨウ	こし	yêu	loins, hips, waist
+膚	1	15	130	8	1679	フ	はだ	phu	skin, body, grain
+膨		16	130	8	1293	ボウ	ふく.らむ ふく.れる	bành	swell, get fat, thick
+臓	1	19	130	6	991	ゾウ	はらわた	tạng	entrails, viscera, bowels
+臣	1	7	131	4	1249	シン ジン		thần	retainer, subject
+臨		18	131	6	722	リン	のぞ.む	lâm,lấm	look to, face, meet
+自		6	132	2	19	ジ シ	みずか.ら おの.ずから おの.ずと	tự	oneself
+臭		9	132	8	1760	シュウ	くさ.い -くさ.い にお.う にお.い	xú,khứu	stinking, ill-smelling, suspicious looking
+至		6	133	6	996	シ	いた.る	chí	climax, arrive, proceed
+舎		8	9	5	1170	シャ セキ	やど.る	xá	cottage, inn, hut
+舞		15	136	8	655	ブ	ま.う -ま.う まい	vũ	dance, flit, circle
+舟	1	6	137	8	1786	シュウ	ふね ふな- -ぶね	chu	boat, ship
+航	1	10	137	5	665	コウ		hàng	navigate, sail, cruise
+般	1	10	137	8	649	ハン		bàn,ban,bát	carrier, carry, all
+船		11	137	2	713	セン	ふね ふな-	thuyền	ship, boat
+良		7	138	4	501	リョウ	よ.い -よ.い い.い -い.い	lương	good, pleasing, skilled
+色		6	139	2	621	ショク シキ	いろ	sắc	color
+艶		19	139	8	2207	エン	つや なま.めかしい あで.やか つや.めく なま.めく	diễm	glossy, luster, glaze
+芯		7	140	8	2202	シン		tâm	wick
+花		7	140	1	578	カ ケ	はな	hoa	flower
+芸	1	7	140	4	719	ゲイ ウン	う.える のり わざ	vân	technique, art, craft
+若		8	140	6	458	ジャク ニャク ニャ	わか.い わか- も.しくわ も.し も.しくは ごと.し	nhược	young, if, perhaps
+苦		8	140	3	623	ク	くる.しい -ぐる.しい くる.しむ くる.しめる にが.い にが.る	khổ	suffering, trial, worry
+英		8	140	4	430	エイ	はなぶさ	anh	England, English, hero
+茂		8	140	8	1188	モ	しげ.る	mậu	overgrown, grow thick, be luxuriant
+茶		9	140	2	1116	チャ サ		trà	tea
+草		9	140	1	967	ソウ	くさ くさ- -ぐさ	thảo	grass, weeds, herbs
+荒	1	9	140	8	1099	コウ	あ.らす あ.れる あら.い すさ.ぶ すさ.む あ.らし	hoang	laid waste, rough, rude
+荘		9	140	8	1489	ソウ ショウ チャン	ほうき おごそ.か	trang	villa, inn, cottage
+荷	1	10	140	3	1230	カ	に	hà	baggage, shoulder-pole load, bear (a burden)
+菓	1	11	140	8	1719	カ		quả	candy, cakes, fruit
+菜	1	11	140	4	1327	サイ	な	thái	vegetable, side dish, greens
+落		12	140	3	420	ラク	お.ちる お.ち お.とす	lạc	fall, drop, come down
+葉		12	140	3	414	ヨウ	は	diệp	leaf, plane, lobe
+著	1	11	140	6	849	チョ チャク	あらわ.す いちじる.しい	trứ	renowned, publish, write
+葬		12	140	8	754	ソウ	ほうむ.る	táng	interment, bury, shelve
+蒔		13	140	9	2368	シ ジ	う.える ま.く	thì,thi	sow (seeds)
+蒸	1	13	140	6	1552	ジョウ セイ	む.す む.れる む.らす	chưng	steam, heat, sultry
+蓄		13	140	8	1260	チク	たくわ.える	súc	amass, raise, hoard
+蓋		13	140	8	2388	ガイ カイ コウ	ふた けだ.し おお.う かさ かこう	cái	cover, lid, flap
+蔵	1	15	140	6	468	ゾウ ソウ	くら おさ.める かく.れる	tàng,tạng	storehouse, hide, own
+蕎		15	140	9		キョウ	そば	kiều	buckwheat
+薄	1	16	140	8	1009	ハク	うす.い うす- -うす うす.める うす.まる うす.らぐ うす.ら- うす.れる すすき	bạc,bác	dilute, thin, weak (tea)
+薬		16	140	3	702	ヤク	くすり	dược,ước	medicine, chemical, enamel
+蘇		19	140	9	1968	ソ ス	よみがえ.る	tô	be resuscitated, revived, perilla
+虚		11	141	8	1454	キョ コ	むな.しい うつ.ろ	hư,khư,hơ,hử,hự,hưa,khờ	void, emptiness, unpreparedness
+虫	1	6	142	1	1351	チュウ キ	むし	trùng	insect, bug, temper
+虹		9	142	8	2110	コウ	にじ	hồng	rainbow
+蚊		10	142	8	2121	ブン	か	văn	mosquito
+蛇		11	142	8	1721	ジャ ダ イ ヤ	へび	xà,di	snake, serpent, hard drinker
+蛍		11	142	8	2031	ケイ	ほたる	huỳnh	lightning-bug, firefly
+蝋		14	142			ロウ	みつろう ろうそく	chá,thự,trác	wax
+血	1	6	143	3	832	ケツ	ち	huyết	blood
+衆		12	143	6	450	シュウ シュ	おお.い	chúng,trống	masses, great numbers, multitude
+行		6	144	2	20	コウ ギョウ アン	い.く ゆ.く -ゆ.き -ゆき -い.き -いき おこな.う おこ.なう	hành,hạnh,hàng,hạng	going, journey, carry out
+術		11	144	5	350	ジュツ	すべ	thuật	art, technique, skill
+街		12	144	4	891	ガイ カイ	まち	nhai	boulevard, street, town
+衛		16	144	5	400	エイ エ		vệ	defense, protection
+衣	1	6	145	4	1214	イ エ	ころも きぬ -ぎ	y,ý	garment, clothes, dressing
+表		8	145	3	77	ヒョウ	おもて -おもて あらわ.す あらわ.れる あら.わす	biểu	surface, table, chart
+袋	1	11	145	8	1125	タイ ダイ	ふくろ	đại	sack, bag, pouch
+被	1	10	145	8	431	ヒ	こうむ.る おお.う かぶ.る かぶ.せる	bị,bí	incur, cover, veil
+裁		12	145	6	297	サイ	た.つ さば.く	tài	tailor, judge, decision
+裂		12	145	8	1041	レツ	さ.く さ.ける -ぎ.れ	liệt	split, rend, tear
+装	1	12	145	6	657	ソウ ショウ	よそお.う よそお.い	trang	attire, dress, pretend
+裏	1	13	145	6	812	リ	うら	lý	back, amidst, in
+補	1	12	145	6	332	ホ	おぎな.う	bổ	supplement, supply, make good
+製		14	145	5	488	セイ		chế	made in..., manufacture
+複	1	14	145	5	915	フク		phức	duplicate, double, compound
+襖		17	145	9		オウ	ふすま あお	áo	opaque sliding door
+西		6	146	2	259	セイ サイ ス	にし	tây,tê	west, Spain
+要		9	146	4	106	ヨウ	い.る かなめ	yếu,yêu	need, main point, essence
+見		7	147	1	22	ケン	み.る み.える み.せる	kiến,hiện	see, hopes, chances
+規		11	147	5	349	キ		quy	standard, measure
+覗		12	147			シ	のぞ.く うかが.う	tư,tự	peep, peek, come in sight
+覚		12	147	4	710	カク	おぼ.える さ.ます さ.める さと.る	giác,giáo,dác	memorize, learn, remember
+覧		17	147	6	1510	ラン	み.る	lãm	perusal, see
+親		16	147	2	406	シン	おや おや- した.しい した.しむ	thân,thấn	parent, intimacy, relative
+観		18	147	4	476	カン	み.る しめ.す	quan,quán	outlook, look, appearance
+角	1	7	148	2	805	カク	かど つの	giác,giốc	angle, corner, square
+解		13	148	5	176	カイ ゲ	と.く と.かす と.ける ほど.く ほぐ.す わか.る さと.る	giải,giới,giái	unravel, notes, key
+触	1	13	148	8	904	ショク	ふ.れる さわ.る さわ	xúc	contact, touch, feel
+言		7	149	2	83	ゲン ゴン	い.う こと	ngôn,ngân	say, word
+計		9	149	2	228	ケイ	はか.る はか.らう	kế,kê	plot, plan, scheme
+討		10	149	6	528	トウ	う.つ	thảo	chastise, attack, defeat
+訓	1	10	149	4	1134	クン キン	おし.える よ.む くん.ずる	huấn	instruction, Japanese character reading, explanation
+記		10	149	2	149	キ	しる.す	kí	scribe, account, narrative
+設	1	11	149	5	145	セツ	もう.ける	thiết	establishment, provision, prepare
+訳		11	149	6	1050	ヤク	わけ	dịch	translate, reason, circumstance
+診		12	149	8	1019	シン	み.る	chẩn	checkup, seeing, diagnose
+評		12	149	5	454	ヒョウ		bình	evaluate, criticism, comment
+詞	1	12	149	6	1636	シ	ことば	từ	part of speech, words, poetry
+詫		13	149	9	2481	タ	わび わび.しい かこつ わ.びる わび.る	sá	apologize
+詰	1	13	149	8	1020	キツ キチ	つ.める つ.め -づ.め つ.まる つ.む	cật	packed, close, pressed
+話		13	149	2	134	ワ	はな.す はなし	thoại	tale, talk
+誌	1	14	149	6	851	シ		chí	document, records
+誓		14	149	8	1567	セイ	ちか.う	thệ	vow, swear, pledge
+語		14	149	2	301	ゴ	かた.る かた.らう	ngữ,ngứ	word, speech, language
+説		14	149	4	326	セツ ゼイ	と.く	duyệt,thoát,thuế,thuyết,thót,thốt	opinion, theory, explanation
+読		14	149	2	618	ドク トク トウ	よ.む -よ.み	đậu,độc	read
+課	1	15	149	4	455	カ		khoá	chapter, lesson, section
+調		15	149	3	87	チョウ	しら.べる しら.べ ととの.う ととの.える	điều,điệu	tune, tone, meter
+請		15	149	8	524	セイ シン ショウ	こ.う う.ける	thỉnh,tính	solicit, invite, ask
+論		15	149	6	227	ロン	あげつら.う	luận,luân	argument, discourse
+諸	1	15	149	6	658	ショ	もろ	chư	various, many, several
+謎		16	149	8	2021	メイ ベイ	なぞ	mê	riddle, puzzle, enigma
+謙		17	149	8	1582	ケン	へりくだ.る	khiêm,khiệm	self-effacing, humble oneself, condescend
+講	1	17	149	5	653	コウ		giảng	lecture, club, association
+謡		16	149	8	1580	ヨウ	うた.い うた.う	dao	song, sing, ballad
+識		19	149	5	496	シキ	し.る しる.す	thức,chí	discriminating, know, write
+警		19	149	6	366	ケイ	いまし.める	cảnh	admonish, commandment
+谷	1	7	150	2	508	コク	たに きわ.まる	cốc,lộc,dục	valley
+豊	1	13	151	5	762	ホウ ブ	ゆた.か とよ	lễ,phong	bountiful, excellent, rich
+象	1	12	152	5	394	ショウ ゾウ	かたど.る	tượng	elephant, pattern after, imitate
+貝	1	7	154	1	1787	バイ	かい	bối	shellfish
+負		9	154	3	443	フ	ま.ける ま.かす お.う	phụ	defeat, negative, -
+貨	1	11	154	4	822	カ	たから	hoá	freight, goods, property
+販	1	11	154	8	627	ハン		phiến,phán	marketing, sell, trade
+貯	1	12	154	5	1100	チョ	た.める たくわ.える	trữ	savings, store, lay in
+買		12	154	2	520	バイ	か.う	mãi	buy
+貸		12	154	5	995	タイ	か.す か.し- かし-	thải,thắc	lend
+貿	1	12	154	5	652	ボウ		mậu	trade, exchange
+資		13	154	5	179	シ		tư	assets, resources, capital
+賞	1	15	154	5	426	ショウ	ほ.める	thưởng	prize, reward, praise
+賢	1	16	154	8	1159	ケン	かしこ.い	hiền	intelligent, wise, wisdom
+質		15	154	5	389	シツ シチ チ	たち ただ.す もと わりふ	chất,chí	substance, quality, matter
+贈	1	18	154	8	1001	ゾウ ソウ	おく.る	tặng	presents, send, give to
+赤		7	155	1	584	セキ シャク	あか あか- あか.い あか.らむ あか.らめる	xích,thích	red
+走		7	156	2	626	ソウ	はし.る	tẩu	run
+起		10	156	3	374	キ	お.きる お.こる お.こす おこ.す た.つ	khởi	rouse, wake up, get up
+超	1	12	156	8	597	チョウ	こ.える こ.す	siêu	transcend, super-, ultra-
+越		12	156	8	897	エツ オツ	こ.す -こ.す -ご.し こ.える -ご.え	việt,hoạt	surpass, cross over, move to
+足		7	157	1	343	ソク	あし た.りる た.る た.す	túc	leg, foot, be sufficient
+跡	1	13	157	8	953	セキ	あと	tích	tracks, mark, print
+路		13	157	3	529	ロ ル	-じ みち	lộ	path, route, road
+跳		13	157	8	1716	チョウ	は.ねる と.ぶ -と.び	khiêu	hop, leap up, spring
+踊	1	14	157	8	1308	ヨウ	おど.る	dũng	jump, dance, leap
+踏		15	157	8	723	トウ	ふ.む ふ.まえる	đạp	step, trample, carry through
+蹴		19	157	8	2377	シュク シュウ	け.る	xúc	kick
+躍		21	157	8	900	ヤク	おど.る	dược	leap, dance, skip
+身		7	158	3	320	シン	み	thân,quyên	somebody, person, one's station in life
+車		7	159	1	333	シャ	くるま	xa	car
+軍	1	9	159	4	189	グン	いくさ	quân	army, force, troops
+軒	1	10	159	8	1416	ケン	のき	hiên	flats, counter for houses, eaves
+軟	1	11	159	8	1269	ナン	やわ.らか やわ.らかい	nhuyễn	soft
+転		11	159	3	327	テン	ころ.がる ころ.げる ころ.がす ころ.ぶ まろ.ぶ うたた うつ.る くる.めく	chuyển	revolve, turn around, change
+軽	1	12	159	3	790	ケイ キョウ キン	かる.い かろ.やか かろ.んじる	khinh	lightly, trifling, unimportant
+較		13	159	8	1172	カク コウ	くら.べる	giác,giếu,giảo	contrast, compare
+載		13	159	8	825	サイ	の.せる の.る	tái,tại,tải	ride, board, get on
+輩		15	159	8	1365	ハイ	-ばら やから やかい ともがら	bối	comrade, fellow, people
+輪	1	15	159	4	693	リン	わ	luân	wheel, ring, circle
+輸	1	16	159	5	371	ユ シュ		thâu,thú	transport, send, be inferior
+辛	1	7	160	8	1607	シン	から.い つら.い -づら.い かのと	tân	spicy, bitter, hot
+辞		13	160	4	633	ジ	や.める いな.む	từ	resign, word, term
+農	1	13	161	3	385	ノウ		nông	agriculture, farmers
+辺	1	5	162	4	428	ヘン	あた.り ほと.り -べ	biên	environs, boundary, border
+込		5	162	8	675		-こ.む こ.む こ.み -こ.み こ.める	liêu	crowded, mixture, in bulk
+迎		7	162	8	625	ゲイ	むか.える	nghênh,nghịnh	welcome, meet, greet
+近		7	162	2	194	キン コン	ちか.い	cận,cấn,ký	near, early, akin
+返		7	162	3	685	ヘン	かえ.す -かえ.す かえ.る -かえ.る	phản	return, answer, fade
+迫		8	162	8	773	ハク	せま.る	bách	urge, force, imminent
+述	1	8	162	5	379	ジュツ	の.べる	thuật	mention, state, speak
+迷		9	162	5	942	メイ	まよ.う	mê	astray, be perplexed, in doubt
+追		9	162	3	411	ツイ	お.う	truy,đôi	chase, drive away, follow
+退		9	162	6	424	タイ	しりぞ.く しりぞ.ける ひ.く の.く の.ける ど.く	thối,thoái	retreat, withdraw, retire
+送		9	162	3	311	ソウ	おく.る	tống	escort, send
+逃		9	162	8	931	トウ	に.げる に.がす のが.す のが.れる	đào	escape, flee, shirk
+逆	1	9	162	5	683	ギャク ゲキ	さか さか.さ さか.らう	nghịch,nghịnh	inverted, reverse, opposite
+透		10	162	8	1035	トウ	す.く す.かす す.ける とう.る とう.す	thấu	transparent, permeate, filter
+途		10	162	8	717	ト	みち	đồ	route, way, road
+這		10	162	9		シャ ゲン	は.う は.い むか.える この	giá,nghiện	crawl, creep, grovel
+通		10	162	2	80	ツウ ツ	とお.る とお.り -とお.り -どお.り とお.す とお.し -どお.し かよ.う	thông	traffic, pass through, avenue
+速		10	162	3	576	ソク	はや.い はや- はや.める すみ.やか	tốc	quick, fast
+造	1	10	162	5	429	ゾウ	つく.る つく.り -づく.り	tạo,tháo	create, make, structure
+連		10	162	4	30	レン	つら.なる つら.ねる つ.れる -づ.れ	liên	take along, lead, join
+週		11	162	2	540	シュウ		chu	week
+逸		11	162	8	1524	イツ	そ.れる そ.らす はぐ.れる	dật	deviate, idleness, leisure
+遊		12	162	3	941	ユウ ユ	あそ.ぶ あそ.ばす	du	play
+運		12	162	3	255	ウン	はこ.ぶ	vận	carry, luck, destiny
+過		12	162	5	285	カ	す.ぎる す.ごす あやま.ち あやま.つ よぎ.る よ.ぎる	quá,qua	overdo, exceed, go beyond
+道		12	162	2	207	ドウ トウ	みち いう	đạo,đáo	road-way, street, district
+達		12	162	4	500	タツ ダ	-たち	đạt	accomplished, reach, arrive
+違		13	162	8	344	イ	ちが.う ちが.い ちが.える -ちが.える たが.う たが.える	vi	difference, differ
+遜		13	162	8		ソン	したが.う へりくだ.る ゆず.る	tốn	humble, modest
+遠		13	162	2	887	エン オン	とお.い	viễn,viển	distant, far
+遡		13	162	8		ソ サク	さかのぼ.る	tố	go upstream, retrace the past
+遣		13	162	8	664	ケン	つか.う -つか.い -づか.い つか.わす や.る	khiển,khán	dispatch, despatch, send
+適		14	162	5	670	テキ	かな.う	thích,đích	suitable, occasional, rare
+遭		14	162	8	1554	ソウ	あ.う あ.わせる	tao	encounter, meet, party
+郊	1	9	163	8	1304	コウ		giao	outskirts, suburbs, rural area
+郡		10	163	4	965	グン	こおり	quận	county, district
+部		11	163	3	36	ブ	-べ	bộ	section, bureau, dept
+郵	1	11	163	6	917	ユウ		bưu	mail, stagecoach stop
+都		11	163	3	123	ト ツ	みやこ	đô	metropolis, capital, all
+酌		10	164	8	2271	シャク	く.む	chước	bar-tending, serving sake, the host
+配		10	164	3	359	ハイ	くば.る	phối	distribute, spouse, exile
+酒		10	164	3	1006	シュ	さけ さか-	tửu	sake, alcohol
+酔		11	164	8	1640	スイ	よ.う よ.い よ	tuý	drunk, feel sick, poisoned
+酢		12	164	8	1955	サク	す	tạc	vinegar, sour, acid
+酸		14	164	5	1218	サン	す.い	toan	acid, bitterness, sour
+醜		17	164	8	2074	シュウ	みにく.い しこ	xú	ugly, unclean, shame
+醤		17	164		2485	ショウ	ひしお	tương	a kind of miso
+重		9	166	3	193	ジュウ チョウ	え おも.い おも.り おも.なう かさ.ねる かさ.なる おも	trọng,trùng	heavy, important, esteem
+野		11	166	2	120	ヤ ショ	の の-	dã	plains, field, rustic
+量	1	12	166	4	469	リョウ	はか.る	lượng,lương	quantity, measure, weight
+金		8	167	1	53	キン コン ゴン	かね かな- -がね	kim	gold
+釘		10	167	9	2496	テイ チョウ	くぎ	đinh	nail, tack, peg
+釜		10	167	8	1761	フ	かま	phủ	kettle, cauldron, iron pot
+針	1	10	167	6	505	シン	はり	châm	needle, pin, staple
+釣		11	167	8	1542	チョウ	つ.る つ.り つ.り-	điếu	angling, fish, catch
+鈍	1	12	167	8	1574	ドン	にぶ.い にぶ.る にぶ- なま.る なまく.ら	độn	dull, slow, foolish
+鈴		13	167	8	880	レイ リン	すず	linh	small bell, buzzer
+鉄	1	13	167	3	672	テツ	くろがね	thiết	iron
+鉢		13	167	8	1890	ハチ ハツ		bát	bowl, rice tub, pot
+鉱	1	13	167	5	1376	コウ	あらがね	khoáng	mineral, ore
+銅	1	14	167	5	1505	ドウ	あかがね	đồng	copper
+銘		14	167	8	1394	メイ		minh	inscription, signature (of artisan)
+鋭	1	15	167	8	1395	エイ	するど.い	duệ,nhuệ	pointed, sharpness, edge
+錆		16	167	9		ショウ セイ	さび くわ.しい	sanh,thương,thanh,xanh	rust, tarnish
+録	1	16	167	4	546	ロク	しる.す と.る	lục	record
+鏡		19	167	4	1506	キョウ ケイ	かがみ	kính	mirror, speculum, barrel-head
+鐘		20	167	8	1681	ショウ	かね	chung	bell, gong, chimes
+鑑		23	167	8	1391	カン	かんが.みる かがみ	giám	specimen, take warning from, learn from
+長		8	168	2	12	チョウ	なが.い おさ	trường,trưởng,trướng	long, leader, superior
+門	1	8	169	2	452	モン	かど と	môn	gate, counter for cannons
+閉		11	169	6	951	ヘイ	と.じる と.ざす し.める し.まる た.てる	bế	closed, shut
+開		12	169	3	59	カイ	ひら.く ひら.き -びら.き ひら.ける あ.く あ.ける	khai	open, unfold, unseal
+間		12	169	2	33	カン ケン	あいだ ま あい	gian	interval, space
+関		14	169	4	70	カン	せき -ぜき かか.わる からくり かんぬき	quan	connection, barrier, gateway
+防	1	7	170	5	331	ボウ	ふせ.ぐ	phòng	ward off, defend, protect
+附		8	170	8	2396	フ	つ.ける つ.く	phụ	affixed, attach, refer to
+降		10	170	6	596	コウ ゴ	お.りる お.ろす ふ.る ふ.り くだ.る くだ.す	hàng,giáng	descend, precipitate, fall
+限		9	170	5	405	ゲン	かぎ.る かぎ.り -かぎ.り	hạn	limit, restrict, to best of ability
+院		10	170	3	150	イン		viện	Inst., institution, temple
+除		10	170	6	594	ジョ ジ	のぞ.く -よ.け	trừ	exclude, division (x/3), remove
+陰		11	170	8	1393	イン	かげ かげ.る	âm	shade, yin, negative
+陸	1	11	170	4	736	リク ロク	おか	lục	land, six
+険		11	170	5	707	ケン	けわ.しい	hiểm	precipitous, inaccessible place, impregnable position
+陽		12	170	3	1071	ヨウ	ひ	dương	sunshine, yang principle, positive
+隅	1	12	170	8	1601	グウ	すみ	ngung	corner, nook
+隊		12	170	4	605	タイ		đội	regiment, party, company
+階	1	12	170	3	513	カイ	きざはし	giai	storey, stair, counter for storeys of a building
+随		12	170	8	1396	ズイ	まにま.に したが.う	tuỳ	follow, though, notwithstanding
+隔		13	170	8	1382	カク	へだ.てる へだ.たる	cách	isolate, alternate, distance
+隙		13	170	8		ゲキ キャク ケキ	すき す.く す.かす ひま	khích	crevice, fissure, discord
+障		14	170	6	742	ショウ	さわ.る	chướng	hinder, hurt, harm
+隻	1	10	172	8	1546	セキ		chích	vessels, counter for ships, fish
+集		12	172	3	210	シュウ	あつ.まる あつ.める つど.う	tập	gather, meet, congregate
+雇	1	12	172	8	975	コ	やと.う	cố	employ, hire
+雑		14	172	5	839	ザツ ゾウ	まじ.える まじ.る	tạp	miscellaneous
+難		18	172	6	330	ナン	かた.い -がた.い むずか.しい むづか.しい むつか.しい -にく.い	nan,nạn	difficult, impossible, trouble
+雨		8	173	1	950	ウ	あめ あま- -さめ	vũ,vú	rain
+雪		11	173	2	1131	セツ	ゆき	tuyết	snow
+雲	1	12	173	2	1256	ウン	くも -ぐも	vân	cloud
+零	1	13	173	8	1217	レイ	ぜろ こぼ.す こぼ.れる	linh	zero, spill, overflow
+電		13	173	2	268	デン		điện	electricity
+需		14	173	8	935	ジュ		nhu	demand, request, need
+震	1	15	173	8	893	シン	ふる.う ふる.える ふる.わせる ふる.わす	chấn	quake, shake, tremble
+青		8	174	1	589	セイ ショウ	あお あお- あお.い	thanh	blue, green
+静		14	174	4	764	セイ ジョウ	しず- しず.か しず.まる しず.める	tĩnh,tịnh	quiet
+面		9	176	3	186	メン ベン	おも おもて つら	diện	mask, face, features
+革	1	9	177	6	249	カク	かわ	cách,cức	leather, skin, reform
+音		9	180	1	491	オン イン	おと ね	âm	sound, noise
+響		20	180	8	502	キョウ	ひび.く	hưởng	echo, sound, resound
+頂		11	181	6	1350	チョウ	いただ.く いただき	đính	place on the head, receive, top of head
+頃		11	181	8	2015	ケイ キョウ	ころ ごろ しばら.く	khoảnh,khuynh,khuể	time, about, toward
+項		12	181	8	884	コウ	うなじ	hạng	paragraph, nape of neck, clause
+順	1	12	181	4	779	ジュン		thuận	obey, order, turn
+預	1	13	181	6	981	ヨ	あず.ける あず.かる	dự	deposit, custody, leave with
+領	1	14	181	5	138	リョウ	えり	lĩnh	jurisdiction, dominion, territory
+頭		16	181	2	433	トウ ズ ト	あたま かしら -がしら かぶり	đầu	head, counter for large animals
+頼		16	181	8	708	ライ	たの.む たの.もしい たよ.る	lại,trái	trust, request
+題		18	181	3	96	ダイ		đề	topic, subject
+額	1	18	181	5	407	ガク	ひたい	ngạch	forehead, tablet, plaque
+顕		18	181	8	1536	ケン	あきらか あらわ.れる	hiển	appear, existing
+類		18	181	4	678	ルイ	たぐ.い	loại	sort, kind, variety
+風		9	182	2	558	フウ フ	かぜ かざ-	phong	wind, air, style
+飛		9	183	4	580	ヒ	と.ぶ と.ばす -と.ばす	phi	fly, skip (pages), scatter
+食		9	184	2	328	ショク ジキ	く.う く.らう た.べる は.む	thực,tự	eat, food
+飢		10	184	8	1659	キ	う.える	cơ	hungry, starve
+飲		12	184	3	969	イン オン	の.む -の.み	ấm,ẩm,hẩm,ỡm	drink, smoke, take
+飽		13	184	8	1780	ホウ	あ.きる あ.かす あ.く	bão	sated, tired of, bored
+飾		13	184	8	1193	ショク	かざ.る かざ.り	sức	decorate, ornament, adorn
+餅		14	184	8	2152	ヘイ ヒョウ	もち もちい	bính	mochi rice cake
+養		15	184	4	888	ヨウ リョウ	やしな.う	dưỡng,dượng	foster, bring up, rear
+館		16	184	3	613	カン	やかた たて	quán	building, mansion, large building
+饉		20	184			キン	う.える	cận	hunger
+首		9	185	2	98	シュ	くび	thủ,thú	neck, counter for songs and poems
+香	1	9	186	4	859	コウ キョウ	か かお.り かお.る	hương	incense, smell, perfume
+馬		10	187	2	639	バ メ マ ボ モ	うま ま	mã	horse
+馳		13	187	9		チ ジ	は.せる	trì	run, gallop, sail
+馴		13	187	9		ジュン シュン クン	な.れる な.らす したが.う	tuần	get used to, experienced, tamed
+駄		14	187	8	1500	ダ タ		đà	burdensome, pack horse, horse load
+駐	1	15	187	8	955	チュウ		trú	stop-over, reside in, resident
+騒		18	187	8	1069	ソウ	さわ.ぐ うれい さわ.がしい	tao	boisterous, make noise, clamor
+験		18	187	4	410	ケン ゲン	あかし しるし ため.す ためし	nghiệm	verification, effect, testing
+驚		22	187	8	1141	キョウ	おどろ.く おどろ.かす	kinh	wonder, be surprised, frightened
+骨	1	10	188	6	936	コツ	ほね	cốt	skeleton, bone, remains
+高		10	189	2	65	コウ	たか.い たか -だか たか.まる たか.める	cao	tall, high, expensive
+髪		14	190	8	1474	ハツ	かみ	phát	hair of the head
+髭		16	190			シ	ひげ くちひげ	tì	beard, mustache
+魚		11	195	2	1208	ギョ	うお さかな -ざかな	ngư	fish
+鳴		14	196	2	1279	メイ	な.く な.る な.らす	minh	chirp, cry, bark
+鹸		19	197			ケン カン セン	あ.く	kiềm	saltiness
+麓		19	198	8	2366	ロク	ふもと	lộc	foot of a mountain
+麦	1	7	199	2	1615	バク	むぎ	mạch	barley, wheat
+黄	1	11	201	2	1240	コウ オウ	き こ-	hoàng	yellow
+黒		11	203	2	573	コク	くろ くろ.ずむ くろ.い	hắc	black
+鼓		13	207	8	1795	コ	つづみ	cổ	drum, beat, rouse
+鼻	1	14	209	3	1632	ビ	はな	tị	nose, snout
+齢	1	17	211	8	770	レイ	よわい とし	linh	age

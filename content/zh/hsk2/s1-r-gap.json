@@ -1,0 +1,170 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s1-r-gap-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Chọn từ điền trống A–F",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "我家（　）学校很近，走路十分钟就到。",
+          "pinyin": "Wǒ jiā (__) xuéxiào hěn jìn, zǒulù shí fēnzhōng jiù dào."
+        },
+        {
+          "label": "2",
+          "text": "哥哥十八岁，我十六岁，我（　）哥哥小。",
+          "pinyin": "Gēge shíbā suì, wǒ shíliù suì, wǒ (__) gēge xiǎo."
+        },
+        {
+          "label": "3",
+          "text": "朋友来电话的时候，我（　）开车。",
+          "pinyin": "Péngyou lái diànhuà de shíhou, wǒ (__) kāichē."
+        },
+        {
+          "label": "4",
+          "text": "他说汉语说（　）很好，大家都听得懂。",
+          "pinyin": "Tā shuō Hànyǔ shuō (__) hěn hǎo, dàjiā dōu tīng de dǒng."
+        },
+        {
+          "label": "5",
+          "text": "请（　）前走，右边就是火车站。",
+          "pinyin": "Qǐng (__) qián zǒu, yòubian jiù shì huǒchēzhàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 1.",
+          "options": [
+            "往",
+            "得",
+            "比",
+            "离",
+            "正在",
+            "过"
+          ],
+          "options_pinyin": [
+            "wǎng",
+            "de",
+            "bǐ",
+            "lí",
+            "zhèngzài",
+            "guo"
+          ],
+          "answer": "D",
+          "explanation_vi": "离 chỉ khoảng cách giữa hai nơi: 我家离学校很近.",
+          "evidence": "我家（　）学校很近",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 2.",
+          "options": [
+            "往",
+            "得",
+            "比",
+            "离",
+            "正在",
+            "过"
+          ],
+          "options_pinyin": [
+            "wǎng",
+            "de",
+            "bǐ",
+            "lí",
+            "zhèngzài",
+            "guo"
+          ],
+          "answer": "C",
+          "explanation_vi": "Câu so sánh dùng 比: A 比 B + tính từ.",
+          "evidence": "我（　）哥哥小",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 3.",
+          "options": [
+            "往",
+            "得",
+            "比",
+            "离",
+            "正在",
+            "过"
+          ],
+          "options_pinyin": [
+            "wǎng",
+            "de",
+            "bǐ",
+            "lí",
+            "zhèngzài",
+            "guo"
+          ],
+          "answer": "E",
+          "explanation_vi": "正在 diễn tả việc đang diễn ra: lúc bạn gọi, tôi đang lái xe.",
+          "evidence": "我（　）开车",
+          "skill_tag": "zh_particle"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 4.",
+          "options": [
+            "往",
+            "得",
+            "比",
+            "离",
+            "正在",
+            "过"
+          ],
+          "options_pinyin": [
+            "wǎng",
+            "de",
+            "bǐ",
+            "lí",
+            "zhèngzài",
+            "guo"
+          ],
+          "answer": "B",
+          "explanation_vi": "Bổ ngữ trạng thái dùng 得: 说得很好.",
+          "evidence": "说（　）很好",
+          "skill_tag": "zh_complement"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 5.",
+          "options": [
+            "往",
+            "得",
+            "比",
+            "离",
+            "正在",
+            "过"
+          ],
+          "options_pinyin": [
+            "wǎng",
+            "de",
+            "bǐ",
+            "lí",
+            "zhèngzài",
+            "guo"
+          ],
+          "answer": "A",
+          "explanation_vi": "往 chỉ hướng: 往前走 (đi về phía trước).",
+          "evidence": "请（　）前走",
+          "skill_tag": "zh_word_order"
+        }
+      ]
+    }
+  ]
+}

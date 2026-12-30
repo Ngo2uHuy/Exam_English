@@ -1,0 +1,1530 @@
+{
+ "items": [
+  {
+   "id": "toeic-l-p3-201",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 1,
+   "title": "Picking up a catering order",
+   "topic": "dining",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Hi, I'm here to pick up the lunch order for Larkin Law. It should be twenty sandwiches."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Let me see. Yes, I have it here. Would you like any drinks with that?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "No, thank you. We have drinks at the office. Could I get some extra napkins, though?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Of course. I'll put a pack in the bag. The total is ninety dollars."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Great. I'll pay with the company card."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the woman doing?",
+     "options": [
+      "Reserving a table",
+      "Collecting a food order",
+      "Applying for a job",
+      "Delivering office supplies"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “I'm here to pick up the lunch order”. A sai: cô ấy đến lấy đơn, không đặt bàn. C sai: không nhắc ứng tuyển. D sai: cô ấy lấy đồ ăn, không giao hàng.",
+     "evidence": "I'm here to pick up the lunch order",
+     "skill_tag": "purpose",
+     "trap_vi": "Câu mở đầu nêu mục đích."
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does the woman ask for?",
+     "options": [
+      "Some napkins",
+      "Some drinks",
+      "A receipt",
+      "A larger bag"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “Could I get some extra napkins”. B sai: văn phòng đã có đồ uống. C sai: không xin hoá đơn. D sai: người đàn ông chỉ bỏ khăn vào túi.",
+     "evidence": "Could I get some extra napkins",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "How will the woman pay?",
+     "options": [
+      "With cash",
+      "By check",
+      "With a company card",
+      "By bank transfer"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “I'll pay with the company card”. A sai: không nói tiền mặt. B sai: không nhắc séc. D sai: không nhắc chuyển khoản.",
+     "evidence": "I'll pay with the company card",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "pick up",
+     "meaning_vi": "đến lấy"
+    },
+    {
+     "word": "napkin",
+     "meaning_vi": "khăn giấy"
+    },
+    {
+     "word": "total",
+     "meaning_vi": "tổng tiền"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-202",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 1,
+   "title": "A lost ID badge",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Excuse me, I think I left my ID badge somewhere. Has anyone turned one in?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Someone brought a badge to the front desk this morning. What's your name?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "It's Daniel Cho. I work in accounting on the fourth floor."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Yes, this is yours. It was found in the parking garage."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "What a relief. I have a training class in ten minutes, so I'd better go."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What has the man lost?",
+     "options": [
+      "A car key",
+      "A parking permit",
+      "A training manual",
+      "An identification badge"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “I think I left my ID badge somewhere”. A sai: thứ bị mất là thẻ. B sai: bãi xe chỉ là nơi nhặt được. C sai: lớp đào tạo được nhắc sau, không mất tài liệu.",
+     "evidence": "I think I left my ID badge somewhere",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Where was the item found?",
+     "options": [
+      "At a front desk",
+      "In a parking garage",
+      "In the accounting office",
+      "In a training room"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “It was found in the parking garage”. A sai: quầy lễ tân là nơi giữ, không phải nơi nhặt. C sai: đó là nơi anh làm. D sai: chưa đến lớp.",
+     "evidence": "It was found in the parking garage",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the man do next?",
+     "options": [
+      "Move his car",
+      "Call the accounting team",
+      "Order a new badge",
+      "Attend a class"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “I have a training class in ten minutes”. A sai: không nói dời xe. B sai: không gọi điện. C sai: thẻ đã tìm thấy.",
+     "evidence": "I have a training class in ten minutes",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "badge",
+     "meaning_vi": "thẻ"
+    },
+    {
+     "word": "turn in",
+     "meaning_vi": "nộp lại"
+    },
+    {
+     "word": "relief",
+     "meaning_vi": "nhẹ nhõm"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-203",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 2,
+   "title": "Gym membership upgrade",
+   "topic": "health",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Good evening. I have a basic membership, and I'm thinking about adding the swimming pool."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "That would be our Plus plan. It's twelve dollars more each month and includes the pool and all group classes."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Is the pool crowded after work? That's the only time I can come."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Weekdays from six to eight are pretty busy. After eight, you'll usually get a lane to yourself."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "After eight is fine. Can I try it once before I decide?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Sure. I'll print you a free day pass."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why is the woman talking to the man?",
+     "options": [
+      "She is considering a different membership plan",
+      "She wants to cancel her membership",
+      "She is looking for a swimming instructor",
+      "She lost her membership card"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “I'm thinking about adding the swimming pool”. B sai: cô muốn thêm dịch vụ, không huỷ. C sai: không tìm huấn luyện viên. D sai: không nhắc mất thẻ.",
+     "evidence": "I'm thinking about adding the swimming pool",
+     "skill_tag": "purpose",
+     "trap_vi": "adding the pool được diễn đạt lại thành đổi gói."
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does the man say about the pool?",
+     "options": [
+      "It is closed on weekdays",
+      "It requires a reservation",
+      "It is less busy later in the evening",
+      "It is being renovated"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “After eight, you'll usually get a lane to yourself”. A sai: ngày thường vẫn mở. B sai: không nhắc đặt trước. D sai: không nhắc sửa chữa.",
+     "evidence": "After eight, you'll usually get a lane to yourself",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the man give the woman?",
+     "options": [
+      "A class timetable",
+      "A discount coupon",
+      "A free pass",
+      "A locker key"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “I'll print you a free day pass”. A sai: không đưa lịch lớp. B sai: không nói giảm giá. D sai: không nhắc tủ đồ.",
+     "evidence": "I'll print you a free day pass",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "membership",
+     "meaning_vi": "tư cách hội viên"
+    },
+    {
+     "word": "lane",
+     "meaning_vi": "làn bơi"
+    },
+    {
+     "word": "day pass",
+     "meaning_vi": "vé ngày"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-204",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 2,
+   "title": "Trouble with a badge printer",
+   "topic": "it",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Lena, the badge printer at the registration table keeps jamming. The conference opens in an hour."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Did you check the card stock? The new cards are slightly thicker than the old ones."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "I didn't think of that. I loaded the ones from the blue box."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Those are the thick ones. There should be a few packs of the old cards in my car. I'll go get them."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Thanks. Meanwhile, I'll start writing name tags by hand for the speakers."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What problem are the speakers discussing?",
+     "options": [
+      "A machine is not working properly",
+      "A speaker has canceled",
+      "Registration forms are missing",
+      "A room has not been booked"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “the badge printer at the registration table keeps jamming”. B sai: không có diễn giả huỷ. C sai: không nhắc biểu mẫu. D sai: không nhắc đặt phòng.",
+     "evidence": "the badge printer at the registration table keeps jamming",
+     "skill_tag": "main_idea"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does the woman suggest is causing the problem?",
+     "options": [
+      "The ink has run out",
+      "A cable is loose",
+      "The software is outdated",
+      "The cards are too thick"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “The new cards are slightly thicker than the old ones”. A sai: không nhắc mực. B sai: không nhắc dây. C sai: không nhắc phần mềm.",
+     "evidence": "The new cards are slightly thicker than the old ones",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the man do while the woman is away?",
+     "options": [
+      "Greet the arriving guests",
+      "Prepare some name tags manually",
+      "Go to the parking lot",
+      "Order more card stock"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “I'll start writing name tags by hand”. A sai: anh viết thẻ, không đón khách. C sai: người ra xe là phụ nữ. D sai: không đặt hàng thêm.",
+     "evidence": "I'll start writing name tags by hand",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "jam",
+     "meaning_vi": "kẹt giấy"
+    },
+    {
+     "word": "card stock",
+     "meaning_vi": "giấy bìa in thẻ"
+    },
+    {
+     "word": "by hand",
+     "meaning_vi": "bằng tay"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-205",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 2,
+   "title": "A window display",
+   "topic": "retail",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Marco, the spring clothing shipment just came in. Should we change the front window today?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "I'd like to, but we're short-staffed this afternoon. Jia called in sick."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "I could stay an extra two hours after closing. It'd be easier without customers around anyway."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "That would really help. I'll approve the overtime. Can you sketch a layout before we start?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Sure. I'll do it during my break."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What has recently happened?",
+     "options": [
+      "A window has been broken",
+      "A store has extended its hours",
+      "New merchandise has arrived",
+      "A sale has ended"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “the spring clothing shipment just came in”. A sai: cửa sổ trưng bày chỉ cần thay mẫu. B sai: không đổi giờ mở cửa. D sai: không nhắc đợt giảm giá.",
+     "evidence": "the spring clothing shipment just came in",
+     "skill_tag": "paraphrase",
+     "trap_vi": "shipment đồng nghĩa với merchandise đến."
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Why does the man say, “we're short-staffed this afternoon”?",
+     "options": [
+      "To ask the woman to hire someone",
+      "To explain why a task may have to wait",
+      "To announce that the store will close early",
+      "To complain about a delivery company"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “we're short-staffed this afternoon”. A sai: không yêu cầu tuyển người. C sai: không đóng sớm. D sai: không phàn nàn đơn vị giao.",
+     "evidence": "we're short-staffed this afternoon",
+     "skill_tag": "speaker_implication",
+     "trap_vi": "I’d like to, but... báo trở ngại."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What does the man ask the woman to do?",
+     "options": [
+      "Draw a plan",
+      "Call a coworker",
+      "Unpack the boxes immediately",
+      "Lock the front door"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “Can you sketch a layout before we start”. B sai: không gọi Jia. C sai: không yêu cầu mở hàng ngay. D sai: không nhắc khoá cửa.",
+     "evidence": "Can you sketch a layout before we start",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "short-staffed",
+     "meaning_vi": "thiếu người"
+    },
+    {
+     "word": "overtime",
+     "meaning_vi": "làm thêm giờ"
+    },
+    {
+     "word": "layout",
+     "meaning_vi": "bố cục"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-206",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 3,
+   "title": "Planning a factory tour",
+   "topic": "manufacturing",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Hiroshi, the visitors from the Delmar Group arrive on Thursday. Are we all set for the plant tour?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Almost. The only issue is that line three will be shut down for maintenance that morning."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "That's the line they're most interested in. Could maintenance be moved to Friday?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "I doubt it. The technician is coming from out of town. But the line should be running again by two o'clock."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Then let's give them the company presentation first and save the tour for after lunch."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Good idea. I'll revise the schedule and send it to everyone today."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What are the speakers preparing for?",
+     "options": [
+      "A safety inspection",
+      "A job fair",
+      "A product launch",
+      "A visit from another company"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “the visitors from the Delmar Group arrive on Thursday”. A sai: người đến là khách đối tác. B sai: không nhắc hội chợ việc làm. C sai: không ra mắt sản phẩm.",
+     "evidence": "the visitors from the Delmar Group arrive on Thursday",
+     "skill_tag": "main_idea"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What problem does the man mention?",
+     "options": [
+      "A technician has canceled",
+      "Some equipment will be unavailable in the morning",
+      "A presentation is incomplete",
+      "Lunch has not been ordered"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “line three will be shut down for maintenance that morning”. A sai: kỹ thuật viên vẫn đến. C sai: không nói bài trình bày thiếu. D sai: không nhắc đặt ăn.",
+     "evidence": "line three will be shut down for maintenance that morning",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What does the woman suggest?",
+     "options": [
+      "Rescheduling the visit for Friday",
+      "Showing a different production line",
+      "Canceling the lunch",
+      "Changing the order of activities"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “let's give them the company presentation first and save the tour for after lunch”. A sai: cô hỏi dời bảo trì, không dời chuyến thăm. B sai: không đổi dây chuyền. C sai: lunch vẫn giữ.",
+     "evidence": "let's give them the company presentation first and save the tour for after lunch",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "plant",
+     "meaning_vi": "nhà máy"
+    },
+    {
+     "word": "maintenance",
+     "meaning_vi": "bảo trì"
+    },
+    {
+     "word": "revise",
+     "meaning_vi": "chỉnh sửa"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-207",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 3,
+   "title": "Office supply order",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": "Supplier Price List\nItem | Price per box\nBallpoint pens | $8\nSticky notes | $11\nFile folders | $15\nStaples | $4",
+   "audio_script": [
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Nadia, I'm about to place the monthly supply order. Do you need anything for the new hires?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Yes. Five people start on Monday, so we'll need folders for their paperwork."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "I wasn't planning on folders. Our budget for this order is nearly used up."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "The folders are essential. Could you drop something else?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "I could leave out the most expensive item after folders. We still have plenty of those in the cabinet."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Perfect. And please ask for delivery by Friday."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why does the woman need folders?",
+     "options": [
+      "An audit is scheduled",
+      "A cabinet is being reorganized",
+      "Some new employees will be starting",
+      "A client requested documents"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “Five people start on Monday”. A sai: không nhắc kiểm toán. B sai: tủ chỉ là nơi còn hàng. D sai: không nhắc khách.",
+     "evidence": "Five people start on Monday",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Look at the graphic. Which item will the man probably leave out of the order?",
+     "options": [
+      "Sticky notes",
+      "Ballpoint pens",
+      "File folders",
+      "Staples"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “leave out the most expensive item after folders”. B sai: giá 8, không phải đắt nhất sau folders. C sai: folders là thứ bắt buộc. D sai: giá 4 là rẻ nhất.",
+     "evidence": "leave out the most expensive item after folders",
+     "skill_tag": "graphic",
+     "trap_vi": "Đắt thứ nhì sau folders 15 là sticky notes 11."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What does the woman ask the man to do?",
+     "options": [
+      "Request a delivery date",
+      "Increase the budget",
+      "Count the items in a cabinet",
+      "Contact the new hires"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “please ask for delivery by Friday”. B sai: không xin tăng ngân sách. C sai: không yêu cầu đếm. D sai: không liên hệ nhân viên mới.",
+     "evidence": "please ask for delivery by Friday",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "supply",
+     "meaning_vi": "văn phòng phẩm"
+    },
+    {
+     "word": "new hire",
+     "meaning_vi": "nhân viên mới"
+    },
+    {
+     "word": "leave out",
+     "meaning_vi": "bỏ ra"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-208",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 3,
+   "title": "A flight change",
+   "topic": "travel",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Thank you for calling Skylark Travel. How may I help you?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "This is Arun Mehta. I booked a flight to Singapore for the eighteenth, but my meeting there has been moved up a day."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "I can put you on the same flight on the seventeenth. There's a change fee of sixty dollars."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "My company has a corporate account with you. I thought changes were free."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Let me check. You're right, the fee is waived for corporate clients. I'll update the ticket now."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Thanks. Could you also add a night at the hotel?"
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why does the man need to change his flight?",
+     "options": [
+      "His passport has expired",
+      "A flight was canceled",
+      "His meeting will take place earlier",
+      "He will travel with a colleague"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “my meeting there has been moved up a day”. A sai: không nhắc hộ chiếu. B sai: chuyến bay không bị huỷ. D sai: đi một mình.",
+     "evidence": "my meeting there has been moved up a day",
+     "skill_tag": "paraphrase",
+     "trap_vi": "moved up = dời sớm hơn."
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does the man imply when he says, “My company has a corporate account with you”?",
+     "options": [
+      "He wants to open another account",
+      "He expects a seat upgrade",
+      "He wants the bill sent to a different person",
+      "He believes he should not have to pay a fee"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “My company has a corporate account with you”. A sai: không mở thêm tài khoản. B sai: không xin nâng hạng. C sai: không đổi người nhận hoá đơn.",
+     "evidence": "My company has a corporate account with you",
+     "skill_tag": "speaker_implication",
+     "trap_vi": "Câu tiếp theo làm rõ ý: changes were free."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What does the man ask the woman to do?",
+     "options": [
+      "Book a taxi",
+      "Extend a hotel stay",
+      "E-mail a receipt",
+      "Change a meal request"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “Could you also add a night at the hotel”. A sai: không nhắc taxi. C sai: không xin biên lai. D sai: không nhắc bữa ăn.",
+     "evidence": "Could you also add a night at the hotel",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "corporate account",
+     "meaning_vi": "tài khoản doanh nghiệp"
+    },
+    {
+     "word": "waive",
+     "meaning_vi": "miễn"
+    },
+    {
+     "word": "move up",
+     "meaning_vi": "dời lên sớm"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-209",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 3,
+   "title": "Survey results on a new app",
+   "topic": "marketing",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "I've been through the survey responses for our delivery app. Most users like the new design."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "That's encouraging. Were there any complaints?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "A lot of people said they couldn't find the button for tracking their packages."
+    },
+    {
+     "speaker": "M2",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "That's probably because we moved it into the account menu. I can put it back on the home screen."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "How long would that take, Owen?"
+    },
+    {
+     "speaker": "M2",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "A couple of days, including testing."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Let's do it before the advertising campaign starts next month."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What are the speakers mainly discussing?",
+     "options": [
+      "The cost of an advertising campaign",
+      "A delayed package",
+      "Customer feedback on a mobile application",
+      "A new hiring plan"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “I've been through the survey responses for our delivery app”. A sai: chiến dịch chỉ là mốc thời gian. B sai: không có kiện hàng trễ cụ thể. D sai: không nhắc tuyển dụng.",
+     "evidence": "I've been through the survey responses for our delivery app",
+     "skill_tag": "main_idea"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What complaint did many users have?",
+     "options": [
+      "A feature was hard to locate",
+      "The app crashed often",
+      "Delivery fees were high",
+      "The design was unattractive"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “they couldn't find the button for tracking their packages”. B sai: không nhắc treo ứng dụng. C sai: không nhắc phí. D sai: đa số thích thiết kế.",
+     "evidence": "they couldn't find the button for tracking their packages",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What does Owen offer to do?",
+     "options": [
+      "Write a new survey",
+      "Contact unhappy customers",
+      "Design an advertisement",
+      "Move a button to the home screen"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “I can put it back on the home screen”. A sai: không soạn khảo sát. B sai: không liên hệ khách. C sai: không thiết kế quảng cáo.",
+     "evidence": "I can put it back on the home screen",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "survey",
+     "meaning_vi": "khảo sát"
+    },
+    {
+     "word": "track",
+     "meaning_vi": "theo dõi"
+    },
+    {
+     "word": "campaign",
+     "meaning_vi": "chiến dịch"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-210",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 3,
+   "title": "Lease renewal",
+   "topic": "real estate",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Mr. Feld sent over the renewal terms for our office lease. The monthly rent would go up by nine percent."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Nine percent? Similar spaces on this street are going for less than that."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "He says the increase covers the new air-conditioning system."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "We've only had it for a month, and it's still not cooling the back rooms properly."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "I could gather some listings for nearby offices. That would give us something to negotiate with."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Do that. Let's meet with him early next week."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the conversation about?",
+     "options": [
+      "The purchase of an air conditioner",
+      "The terms for renting an office",
+      "A move to another city",
+      "The design of a back room"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “the renewal terms for our office lease”. A sai: máy lạnh do chủ nhà lắp. C sai: không chuyển thành phố. D sai: không bàn thiết kế.",
+     "evidence": "the renewal terms for our office lease",
+     "skill_tag": "main_idea"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Why does the man say, “it's still not cooling the back rooms properly”?",
+     "options": [
+      "To request a new technician",
+      "To question the reason for a price increase",
+      "To suggest moving some desks",
+      "To explain why he works from home"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “it's still not cooling the back rooms properly”. A sai: không yêu cầu kỹ thuật viên. C sai: không nhắc dời bàn. D sai: không nhắc làm ở nhà.",
+     "evidence": "it's still not cooling the back rooms properly",
+     "skill_tag": "speaker_implication",
+     "trap_vi": "Phản bác lý do chủ nhà đưa ra."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What does the woman offer to do?",
+     "options": [
+      "Sign the new lease",
+      "Repair a cooling system",
+      "Collect information about other properties",
+      "Cancel a meeting"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “I could gather some listings for nearby offices”. A sai: chưa ký. B sai: cô không sửa máy. D sai: cuộc họp được lên lịch.",
+     "evidence": "I could gather some listings for nearby offices",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "lease",
+     "meaning_vi": "hợp đồng thuê"
+    },
+    {
+     "word": "listing",
+     "meaning_vi": "tin rao cho thuê"
+    },
+    {
+     "word": "negotiate",
+     "meaning_vi": "thương lượng"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-211",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 4,
+   "title": "Delayed lab equipment",
+   "topic": "science",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Dr. Osei, the customs office is holding the centrifuge we ordered. There's a problem with the paperwork."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "What kind of problem? We need it for the trials beginning on the sixth."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "The invoice lists the model number but not the declared value. The supplier has to issue a corrected copy."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Can we borrow a unit from the chemistry department in the meantime?"
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Theirs is smaller, so we'd have to run the samples in two batches."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "That's manageable. I'll speak with their department head, and you follow up with the supplier."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why has a shipment been held?",
+     "options": [
+      "A payment has not been made",
+      "A device was damaged",
+      "An address was incorrect",
+      "A document is missing some information"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “The invoice lists the model number but not the declared value”. A sai: không nhắc thanh toán. B sai: không bị hỏng. C sai: địa chỉ không được nhắc.",
+     "evidence": "The invoice lists the model number but not the declared value",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What disadvantage does the man mention about a borrowed unit?",
+     "options": [
+      "The work would have to be done in two rounds",
+      "It would be expensive to rent",
+      "It is not accurate enough",
+      "It is already being repaired"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “we'd have to run the samples in two batches”. B sai: mượn nội bộ, không nhắc phí thuê. C sai: không nói kém chính xác. D sai: không đang sửa.",
+     "evidence": "we'd have to run the samples in two batches",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the woman do next?",
+     "options": [
+      "Contact the customs office",
+      "Talk to the head of another department",
+      "Postpone the trials",
+      "Correct the invoice"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “I'll speak with their department head”. A sai: không liên hệ hải quan. C sai: thử nghiệm không hoãn. D sai: nhà cung cấp mới sửa hoá đơn.",
+     "evidence": "I'll speak with their department head",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "customs",
+     "meaning_vi": "hải quan"
+    },
+    {
+     "word": "declared value",
+     "meaning_vi": "giá trị khai báo"
+    },
+    {
+     "word": "batch",
+     "meaning_vi": "mẻ"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-212",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 4,
+   "title": "Rearranging shifts at a clinic",
+   "topic": "healthcare",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Peter, I've been looking at next month's roster. We're opening on Saturdays, and only two nurses have signed up."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "I'm not surprised. The memo didn't say anything about extra pay."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Head office hasn't decided on that yet."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Then maybe offer a weekday off in exchange. A lot of the staff have children in school and would value that."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "That wouldn't cost us anything extra. I'd need the director's approval, though."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "She's in until noon. If I were you, I'd catch her today."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the woman concerned about?",
+     "options": [
+      "A clinic may have to close",
+      "Some patients have complained",
+      "A schedule was sent late",
+      "Not enough staff have volunteered for weekend work"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “only two nurses have signed up”. A sai: phòng khám còn mở thêm thứ Bảy. B sai: không nhắc bệnh nhân phàn nàn. C sai: không nói gửi trễ.",
+     "evidence": "only two nurses have signed up",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does the man propose?",
+     "options": [
+      "Raising hourly wages",
+      "Hiring temporary nurses",
+      "Giving time off during the week",
+      "Closing earlier on weekdays"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “offer a weekday off in exchange”. A sai: lương thêm chưa được quyết. B sai: không nhắc thuê tạm. D sai: không đổi giờ đóng.",
+     "evidence": "offer a weekday off in exchange",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What does the man mean when he says, “She's in until noon”?",
+     "options": [
+      "The woman should speak to the director soon",
+      "The director will not be back this month",
+      "The woman should work a morning shift",
+      "A meeting will run long"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “She's in until noon”. B sai: không nói vắng cả tháng. C sai: không nói đổi ca. D sai: không nhắc họp kéo dài.",
+     "evidence": "She's in until noon",
+     "skill_tag": "speaker_implication",
+     "trap_vi": "Câu kế tiếp: catch her today."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "roster",
+     "meaning_vi": "lịch phân ca"
+    },
+    {
+     "word": "memo",
+     "meaning_vi": "thông báo nội bộ"
+    },
+    {
+     "word": "in exchange",
+     "meaning_vi": "đổi lại"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p3-213",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part3",
+   "test_id": null,
+   "level": 5,
+   "title": "Recycling vendor evaluation",
+   "topic": "environment",
+   "context": null,
+   "image_description": null,
+   "graphic": "Disposal Proposals\nVendor | Monthly fee | Pickups per week\nGreenPath | $420 | 1\nReloop | $510 | 2\nCivicWaste | $560 | 3\nBrightBin | $640 | 3",
+   "audio_script": [
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Simone, have you compared the four waste-collection proposals?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "I have. Cost matters, but the bigger issue is that our loading area only holds about three days' worth of material."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "So a once-a-week service is out."
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Right, and twice a week is risky during the holiday rush. I'd go with three pickups."
+    },
+    {
+     "speaker": "M",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Two vendors offer that. Is there any reason to pay more?"
+    },
+    {
+     "speaker": "W",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "None that I can see. Their certifications are identical. I'll draft the recommendation for the cheaper of the two."
+    }
+   ],
+   "options_audio_only": false,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What limitation does the woman mention?",
+     "options": [
+      "The budget has been frozen",
+      "Vendors lack certification",
+      "Storage space is small",
+      "Holiday staff are unavailable"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “our loading area only holds about three days' worth of material”. A sai: chi phí có quan trọng nhưng không bị đóng băng. B sai: chứng nhận giống nhau. D sai: đợt lễ là cao điểm, không phải thiếu người.",
+     "evidence": "our loading area only holds about three days' worth of material",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Look at the graphic. Which vendor will the woman recommend?",
+     "options": [
+      "CivicWaste",
+      "GreenPath",
+      "Reloop",
+      "BrightBin"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “the cheaper of the two”. B sai: chỉ thu 1 lần/tuần. C sai: chỉ thu 2 lần/tuần. D sai: cũng 3 lần nhưng đắt hơn.",
+     "evidence": "the cheaper of the two",
+     "skill_tag": "graphic",
+     "trap_vi": "Lọc 3 lần/tuần rồi chọn phí thấp hơn."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the woman do next?",
+     "options": [
+      "Sign a contract",
+      "Prepare a written recommendation",
+      "Visit a loading area",
+      "Request new proposals"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “I'll draft the recommendation”. A sai: mới đề xuất, chưa ký. C sai: không đi thăm. D sai: đã đủ bốn đề xuất.",
+     "evidence": "I'll draft the recommendation",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "proposal",
+     "meaning_vi": "đề xuất"
+    },
+    {
+     "word": "pickup",
+     "meaning_vi": "lượt thu gom"
+    },
+    {
+     "word": "certification",
+     "meaning_vi": "chứng nhận"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  }
+ ]
+}

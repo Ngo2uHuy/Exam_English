@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-ja-kanji-reading",
+      "exam": "jlpt",
+      "skill": "general",
+      "section": null,
+      "title": "Âm On, âm Kun, okurigana và các từ đọc đặc biệt",
+      "level_min": 1,
+      "order": 6,
+      "body_md": "## Hai nhóm cách đọc\n- **On'yomi (音読み)**: âm gốc Hán, dùng nhiều trong từ ghép (学校 がっこう, 電話 でんわ).\n- **Kun'yomi (訓読み)**: âm thuần Nhật, thường gắn với nghĩa gốc và okurigana (食べる たべる, 大きい おおきい).\n- Quy tắc kinh nghiệm: kanji đứng một mình hay có okurigana thường đọc Kun; hai kanji ghép thường đọc On.\n\n## Okurigana\nPhần hiragana đi sau kanji để biến đổi hình thức: 食べる, 食べます, 食べた. Học từ **nguyên cả cụm** (食べる) thay vì kanji trơ trụi.\n\n## Từ đọc đặc biệt (熟字訓)\nMột số từ đọc theo nghĩa cả từ, không tách theo từng chữ: 今日 (きょう), 大人 (おとな), 一人 (ひとり), 昨日 (きのう), 明日 (あした), 今年 (ことし). Hãy học thuộc theo từ.\n\n## Dạng bài trong JLPT\n- **漢字読み:** chọn cách đọc của từ gạch chân.\n- **表記:** chọn kanji đúng cho từ viết bằng hiragana.\nHai dạng này hỏi từ chứ không hỏi kanji đứng riêng, vì vậy hãy học kanji **cùng từ**.\n\n## Mẹo\n1. Luôn ghi lại ví dụ có kanji ở cả hai dạng On và Kun.\n2. Với từ có đuôi, nghe lại để chắc chắn đọc đúng (đặc biệt っ và trường âm).\n3. Đừng học kanji hàng loạt mà không gắn với từ."
+    }
+  ]
+}

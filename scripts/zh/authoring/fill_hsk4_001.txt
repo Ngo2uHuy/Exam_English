@@ -1,0 +1,52 @@
+# Lô 001 HSK4 · agent L1 (Opus) · 2026-12-24 · đầu vào: scripts/zh/data/import/hsk4*.tsv (CVDICT, KANJIDIC2, hsk30-haruki).
+# Dòng: id|field|value|src. hanzi:<chữ>[:<pinyin>]|hanviet chọn âm Hán Việt khi ứng viên đầu sai; src kanjidic2[:<chữ phồn/Nhật>] là âm chọn từ nguồn, ai là âm tự điền vì nguồn không có.
+# Nghĩa và từ loại AI chỉ cho mục CVDICT/hsk30-haruki không có.
+hanzi:亲|hanviet|thân|kanjidic2:親
+hanzi:价|hanviet|giá|kanjidic2:價
+hanzi:任|hanviet|nhậm|kanjidic2
+hanzi:份|hanviet|phần|kanjidic2
+hanzi:内|hanviet|nội|kanjidic2
+hanzi:划|hanviet|hoạch|kanjidic2
+hanzi:厂|hanviet|xưởng|kanjidic2:廠
+hanzi:厅|hanviet|sảnh|kanjidic2
+hanzi:厉|hanviet|lệ|kanjidic2
+hanzi:台|hanviet|đài|kanjidic2
+hanzi:叶|hanviet|diệp|kanjidic2:葉
+hanzi:将|hanviet|tương|kanjidic2
+hanzi:尽|hanviet|tận|kanjidic2
+hanzi:并|hanviet|tịnh|kanjidic2
+hanzi:广|hanviet|quảng|kanjidic2:廣
+hanzi:弹|hanviet|đàn|kanjidic2
+hanzi:彩|hanviet|thái|kanjidic2
+hanzi:懒|hanviet|lãn|kanjidic2
+hanzi:抬|hanviet|đài|kanjidic2
+hanzi:断|hanviet|đoạn|kanjidic2
+hanzi:柿|hanviet|thị|kanjidic2
+hanzi:标|hanviet|tiêu|kanjidic2:標
+hanzi:棵|hanviet|khoả|kanjidic2
+hanzi:污|hanviet|ô|kanjidic2
+hanzi:济|hanviet|tế|kanjidic2
+hanzi:确|hanviet|xác|kanjidic2
+hanzi:示|hanviet|thị|kanjidic2
+hanzi:脱|hanviet|thoát|kanjidic2
+hanzi:赶|hanviet|cản|kanjidic2
+hanzi:趟|hanviet|thảng|kanjidic2
+hanzi:闹|hanviet|náo|kanjidic2
+hanzi:降|hanviet|giáng|kanjidic2
+hanzi:产|hanviet|sản|kanjidic2:産
+hanzi:阅|hanviet|duyệt|kanjidic2:閲
+hanzi:乒|hanviet|binh|ai
+hanzi:乓|hanviet|bàng|ai
+hanzi:嗯|hanviet|ân|ai
+hanzi:量:liáng|hanviet|lương|kanjidic2
+zh:差点儿:cha4dian3r5|meaning_vi|suýt nữa; suýt chút nữa|ai
+zh:干活儿:gan4huo2r5|meaning_vi|làm việc; làm lụng|ai
+zh:嗯:ng4|meaning_vi|ừ; ờ (tỏ ý đồng ý)|ai
+zh:体检:ti3jian3|meaning_vi|khám sức khoẻ|ai
+zh:血:xie3|meaning_vi|máu (khẩu ngữ)|ai
+zh:此次:ci3ci4|zh.pos|pron|ai
+zh:打招呼:da3zhao1hu5|zh.pos|v|ai
+zh:开玩笑:kai1wan2xiao4|zh.pos|v|ai
+zh:零下:ling2xia4|zh.pos|n|ai
+zh:能否:neng2fou3|zh.pos|phrase|ai
+zh:十字路口:shi2zi4lu4kou3|zh.pos|n|ai

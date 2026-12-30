@@ -1,0 +1,45 @@
+# HSK5 · lô 001 · agent L2A · đầu vào: scripts/zh/data/import/hsk5*.tsv. Dòng: id|field|value|src.
+# Hán Việt: src kanjidic2 là âm chọn lại từ ứng viên nguồn, ai là âm tự điền. Nghĩa, từ loại AI chỉ cho mục nguồn không có.
+hanzi:刺|hanviet|thích|kanjidic2
+hanzi:吵|hanviet|sảo|kanjidic2
+hanzi:传|hanviet|truyền|kanjidic2
+hanzi:冠|hanviet|quán|kanjidic2
+hanzi:仿|hanviet|phỏng|kanjidic2
+hanzi:县|hanviet|huyện|kanjidic2
+hanzi:属|hanviet|thuộc|kanjidic2
+hanzi:扮|hanviet|ban|kanjidic2
+hanzi:拼|hanviet|bính|kanjidic2
+hanzi:挣|hanviet|tránh|kanjidic2
+hanzi:拖|hanviet|tha|kanjidic2
+hanzi:摸|hanviet|mô|kanjidic2
+hanzi:档|hanviet|đương|kanjidic2
+hanzi:汇|hanviet|vựng|kanjidic2
+hanzi:碰|hanviet|bính|kanjidic2
+hanzi:索|hanviet|sách|kanjidic2
+hanzi:访|hanviet|phỏng|kanjidic2
+hanzi:采|hanviet|thái|kanjidic2
+hanzi:湿|hanviet|thấp|kanjidic2
+hanzi:柜|hanviet|quỹ|kanjidic2
+hanzi:综|hanviet|tông|kanjidic2
+hanzi:占|hanviet|chiếm|kanjidic2
+hanzi:宽|hanviet|khoan|ai
+hanzi:录|hanviet|lục|ai
+hanzi:闲|hanviet|nhàn|ai
+zh:从不:cong2bu4|zh.pos|adv|ai
+zh:大厦:da4sha4|meaning_vi|toà nhà lớn; cao ốc|ai
+hanzi:佛:fú|hanviet|phất|ai
+zh:丰富多彩:feng1fu4duo1cai3|zh.pos|idiom|ai
+zh:各行各业:ge4hang2ge4ye4|zh.pos|idiom|ai
+zh:纪录:ji4lu4|meaning_vi|kỷ lục; ghi chép|ai
+zh:近年来:jin4nian2lai2|zh.pos|phrase|ai
+zh:亲朋好友:qin1peng2hao3you3|zh.pos|idiom|ai
+hanzi:舍:shě|hanviet|xả|kanjidic2
+zh:收看:shou1kan4|meaning_vi|xem (truyền hình)|ai
+zh:酸甜苦辣:suan1tian2ku3la4|zh.pos|idiom|ai
+hanzi:挑:tiǎo|hanviet|khiêu|ai
+zh:五颜六色:wu3yan2liu4se4|zh.pos|idiom|ai
+zh:一路顺风:yi1lu4shun4feng1|zh.pos|idiom|ai
+zh:由此:you2ci3|zh.pos|adv|ai
+zh:有害:you3hai4|zh.pos|adj|ai
+zh:原有:yuan2you3|zh.pos|adj|ai
+zh:中华民族:zhong1hua2min2zu2|zh.pos|phrase|ai

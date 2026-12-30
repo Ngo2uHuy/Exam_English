@@ -1,0 +1,756 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk4-a-l-long-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 搬家",
+      "topic": "housing",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你新家收拾好了吗？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "还没有呢，东西太多了，箱子还没打开一半。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "周六我没事，过去帮你吧。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "太好了！我请你吃饭。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的周六打算做什么？",
+          "options": [
+            "去旅游",
+            "帮女的搬家收拾",
+            "在家休息",
+            "请女的吃饭"
+          ],
+          "answer": "B",
+          "explanation_vi": "Người nam nói thứ Bảy rảnh, sẽ sang giúp cô ấy dọn đồ nhà mới; người mời ăn là người nữ.",
+          "evidence": "过去帮你吧",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 面试",
+      "topic": "work",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "昨天的面试怎么样？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "还可以，他们问了我很多专业问题，我都回答出来了。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那什么时候能知道结果？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "他们说一周内会给我打电话。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的什么时候能知道面试结果？",
+          "options": [
+            "一周内",
+            "明天",
+            "今天",
+            "一个月后"
+          ],
+          "answer": "A",
+          "explanation_vi": "Bên tuyển dụng hẹn sẽ gọi trong vòng một tuần (一周内).",
+          "evidence": "他们说一周内会给我打电话",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 健身",
+      "topic": "health",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你最近好像瘦了不少。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "是啊，我每天下班后都去游泳，已经坚持两个月了。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "真厉害！我也想锻炼，可总是坚持不下去。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那你明天跟我一起去吧，有人一起就容易坚持了。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的为什么瘦了？",
+          "options": [
+            "她工作太累",
+            "她不吃晚饭",
+            "她每天游泳",
+            "她生病了"
+          ],
+          "answer": "C",
+          "explanation_vi": "Cô ấy bơi mỗi ngày sau giờ làm, kiên trì đã hai tháng.",
+          "evidence": "我每天下班后都去游泳",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 订机票",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你好，我想订一张下周三去上海的机票。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "上午的已经卖完了，下午两点和晚上七点的还有。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那就要晚上的吧，下午我还要上班。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好的，请告诉我您的护照号码。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的订了几点的机票？",
+          "options": [
+            "上午十点",
+            "晚上七点",
+            "下午两点",
+            "晚上九点"
+          ],
+          "answer": "B",
+          "explanation_vi": "Chuyến buổi sáng hết vé; chiều cô còn đi làm nên chọn chuyến buổi tối 7 giờ.",
+          "evidence": "那就要晚上的吧",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 修电脑",
+      "topic": "technology",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我的电脑又打不开了，你能帮我看看吗？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我也不太懂，你还是送到附近的维修店吧。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "那家店我去过，师傅说要等三天才能修好。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那就先用我的旧电脑吧。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的建议男的怎么做？",
+          "options": [
+            "买台新电脑",
+            "去别的城市修",
+            "自己修电脑",
+            "先用她的旧电脑"
+          ],
+          "answer": "D",
+          "explanation_vi": "Tiệm sửa phải chờ 3 ngày, nên cô ấy đề nghị tạm dùng máy cũ của mình.",
+          "evidence": "那就先用我的旧电脑吧",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-6",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 周末计划",
+      "topic": "leisure",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "这个周末你有什么安排？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "本来想去爬山，可是听说周末有大雨。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那我们去看京剧吧，我正好有两张票。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好啊，我还从来没看过京剧呢。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的为什么不去爬山了？",
+          "options": [
+            "他没有时间",
+            "他要去上班",
+            "山太高了",
+            "周末有大雨"
+          ],
+          "answer": "D",
+          "explanation_vi": "Anh ấy định leo núi nhưng nghe nói cuối tuần mưa to.",
+          "evidence": "听说周末有大雨",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-7",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 学汉语",
+      "topic": "education",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你的汉语说得这么流利，是怎么学的？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我每天都和中国朋友聊天，还经常看中国电视剧。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "看电视剧能听懂吗？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "开始听不懂，就看字幕，慢慢地就习惯了。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的学汉语的方法是什么？",
+          "options": [
+            "只看语法书",
+            "和中国朋友聊天",
+            "每天上辅导班",
+            "每天写日记"
+          ],
+          "answer": "B",
+          "explanation_vi": "Cô ấy trò chuyện với bạn Trung Quốc mỗi ngày và xem phim truyền hình Trung Quốc.",
+          "evidence": "我每天都和中国朋友聊天",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-8",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 停车",
+      "topic": "transport",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "先生，对不起，这里不能停车。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我就停五分钟，去银行取点儿钱。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那也不行，前面一百米有个停车场，您停那儿吧。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好的，谢谢。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "对话最可能发生在哪儿？",
+          "options": [
+            "银行里",
+            "饭店门口",
+            "停车场里",
+            "路边"
+          ],
+          "answer": "D",
+          "explanation_vi": "Người nam đỗ xe ở chỗ cấm đỗ ven đường để đi rút tiền; bãi đỗ xe ở phía trước 100 m.",
+          "evidence": "这里不能停车",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-9",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 小王的旅行",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "小王上个月去云南旅游了。他本来打算只待一个星期，可是那里的风景太美了，人也很热情，他一下子待了半个月。回来以后，他给我们看了很多照片，还说明年春天还要再去一次。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小王在云南待了多长时间？",
+          "options": [
+            "半个月",
+            "十天",
+            "一个星期",
+            "一个月"
+          ],
+          "answer": "A",
+          "explanation_vi": "Dự định một tuần nhưng cảnh đẹp, người nhiệt tình nên ở luôn nửa tháng.",
+          "evidence": "他一下子待了半个月",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "小王明年打算做什么？",
+          "options": [
+            "去云南工作",
+            "去国外旅游",
+            "再去云南",
+            "开照相馆"
+          ],
+          "answer": "C",
+          "explanation_vi": "Anh ấy nói mùa xuân năm sau sẽ đi Vân Nam thêm lần nữa.",
+          "evidence": "明年春天还要再去一次",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-10",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 早睡早起",
+      "topic": "health",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "很多年轻人习惯晚上玩手机，常常到半夜才睡觉。这样第二天起床很困难，上班的时候也没有精神。其实，只要每天早睡半个小时，坚持一个月，你就会发现自己的精力好多了，心情也会变得更愉快。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "很多年轻人有什么习惯？",
+          "options": [
+            "晚上玩手机",
+            "早上锻炼身体",
+            "不吃早饭",
+            "周末加班"
+          ],
+          "answer": "A",
+          "explanation_vi": "Nhiều người trẻ quen chơi điện thoại buổi tối, thường nửa đêm mới ngủ.",
+          "evidence": "很多年轻人习惯晚上玩手机",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "说话人建议怎么做？",
+          "options": [
+            "中午多睡一会儿",
+            "每天早睡半个小时",
+            "少喝咖啡",
+            "多运动"
+          ],
+          "answer": "B",
+          "explanation_vi": "Người nói khuyên mỗi ngày ngủ sớm hơn nửa tiếng, kiên trì một tháng.",
+          "evidence": "只要每天早睡半个小时",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-11",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 网上购物",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "现在网上购物越来越方便了，不用出门，在家里就能买到各种东西，而且价格往往比商店便宜。但是网上购物也有缺点，比如看不到真的东西，收到以后可能发现颜色或者大小不合适。所以买东西以前，最好先看看别人的评价。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "网上购物有什么好处？",
+          "options": [
+            "东西质量更好",
+            "价格往往更便宜",
+            "可以试穿",
+            "送货很快"
+          ],
+          "answer": "B",
+          "explanation_vi": "Người nói nêu: không cần ra ngoài và giá thường rẻ hơn cửa hàng.",
+          "evidence": "价格往往比商店便宜",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "说话人建议买东西以前做什么？",
+          "options": [
+            "先去商店看看",
+            "先看看别人的评价",
+            "先问问朋友",
+            "先比较价格"
+          ],
+          "answer": "B",
+          "explanation_vi": "Lời khuyên cuối bài: trước khi mua nên xem đánh giá của người khác.",
+          "evidence": "最好先看看别人的评价",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-12",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 我的邻居",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我的邻居是一位七十多岁的老人。他每天早上六点就起床，先在楼下打半个小时太极拳，然后去市场买菜。虽然他年纪大了，但是身体特别好，而且很热心，楼里谁家有困难，他都愿意帮忙。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "老人每天早上先做什么？",
+          "options": [
+            "去市场买菜",
+            "散步",
+            "帮邻居打扫",
+            "打太极拳"
+          ],
+          "answer": "D",
+          "explanation_vi": "Ông dậy lúc 6 giờ, việc đầu tiên là tập thái cực quyền nửa tiếng, sau đó mới đi chợ.",
+          "evidence": "先在楼下打半个小时太极拳",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "关于这位老人，可以知道什么？",
+          "options": [
+            "很愿意帮助别人",
+            "刚搬来不久",
+            "身体不太好",
+            "每天睡得很晚"
+          ],
+          "answer": "A",
+          "explanation_vi": "Ông rất nhiệt tình, nhà nào gặp khó khăn ông cũng sẵn lòng giúp.",
+          "evidence": "他都愿意帮忙",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-long-13",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 图书馆通知",
+      "topic": "education",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "各位读者请注意，从下个月开始，图书馆的开放时间有些变化。周一到周五早上八点开门，晚上十点关门；周末改为早上九点开门，下午五点关门。另外，每人每次最多可以借五本书，借书时间是一个月。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "下个月起，图书馆周末几点关门？",
+          "options": [
+            "晚上八点",
+            "下午五点",
+            "晚上九点",
+            "晚上十点"
+          ],
+          "answer": "B",
+          "explanation_vi": "Cuối tuần mở 9 giờ sáng, đóng 5 giờ chiều; 10 giờ tối là giờ đóng ngày thường.",
+          "evidence": "下午五点关门",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "每人每次最多能借几本书？",
+          "options": [
+            "五本",
+            "四本",
+            "三本",
+            "十本"
+          ],
+          "answer": "A",
+          "explanation_vi": "Mỗi lần mỗi người mượn tối đa năm cuốn, trong một tháng.",
+          "evidence": "每人每次最多可以借五本书",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    }
+  ]
+}

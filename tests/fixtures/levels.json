@@ -1,0 +1,19 @@
+{"exams":[
+ {"exam":"toeic","lang":"en","default":750,"kind":"score","min":250,"max":990,"step":5,"starter_below":400,
+  "milestones":[250,400,550,650,785,860,945,990],
+  "cefr":[{"from":120,"label":"A1"},{"from":225,"label":"A2"},{"from":550,"label":"B1"},{"from":785,"label":"B2"},{"from":945,"label":"C1"}]},
+ {"exam":"ielts","lang":"en","default":6.5,"kind":"score","min":3,"max":9,"step":0.5,"starter_below":4,
+  "milestones":[3.5,4.5,5.5,6.5,7,8,9],
+  "cefr":[{"from":4,"label":"B1"},{"from":5.5,"label":"B2"},{"from":7,"label":"C1"},{"from":8.5,"label":"C2"}]},
+ {"exam":"hsk","lang":"zh","default":3,"kind":"level","levels":[
+  {"value":1,"label":"HSK 1","paper":1,"rank":1},{"value":2,"label":"HSK 2","paper":2,"rank":2},{"value":3,"label":"HSK 3","paper":3,"rank":3},
+  {"value":4,"label":"HSK 4","paper":4,"rank":4},{"value":5,"label":"HSK 5","paper":5,"rank":5},{"value":6,"label":"HSK 6","paper":6,"rank":6},
+  {"value":7,"label":"HSK 7","paper":7,"rank":7,"note":"Đề chung 7–9"},{"value":8,"label":"HSK 8","paper":7,"rank":8,"note":"Đề chung 7–9"},{"value":9,"label":"HSK 9","paper":7,"rank":9,"note":"Đề chung 7–9"}]},
+ {"exam":"jlpt","lang":"ja","default":4,"kind":"level","levels":[
+  {"value":5,"label":"N5","paper":5,"rank":1},{"value":4,"label":"N4","paper":4,"rank":2},{"value":3,"label":"N3","paper":3,"rank":3},
+  {"value":2,"label":"N2","paper":2,"rank":4},{"value":1,"label":"N1","paper":1,"rank":5}]},
+ {"exam":"topik","lang":"ko","default":2,"kind":"level","levels":[
+  {"value":1,"label":"Cấp 1","paper":1,"rank":1,"note":"TOPIK I"},{"value":2,"label":"Cấp 2","paper":1,"rank":2,"note":"TOPIK I"},
+  {"value":3,"label":"Cấp 3","paper":3,"rank":3,"note":"TOPIK II"},{"value":4,"label":"Cấp 4","paper":3,"rank":4,"note":"TOPIK II"},
+  {"value":5,"label":"Cấp 5","paper":3,"rank":5,"note":"TOPIK II"},{"value":6,"label":"Cấp 6","paper":3,"rank":6,"note":"TOPIK II"}]}
+]}

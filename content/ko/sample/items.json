@@ -1,0 +1,107 @@
+{
+  "items": [
+    {
+      "id": "topik-1-l1-answer-sample-01",
+      "exam": "topik",
+      "skill": "listening",
+      "section": "l1_answer",
+      "topik_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "물음에 맞는 대답 – Mẫu cấp 1",
+      "topic": "Đồ vật",
+      "audio_script": [
+        { "speaker": "남자", "gender": "male", "voice": "ko-KR", "text": "가방이 있어요?" }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "다음을 듣고 물음에 맞는 대답을 고르십시오.",
+          "options": ["네, 가방이 있어요.", "네, 가방이 아니에요.", "아니요, 가방이 커요.", "아니요, 가방을 사요."],
+          "option_labels": ["①", "②", "③", "④"],
+          "answer": "①",
+          "explanation_vi": "Câu hỏi 있어요? (có … không?) nên đáp 네, … 있어요 hoặc 아니요, … 없어요.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "topik-1-r1-topic-sample-01",
+      "exam": "topik",
+      "skill": "reading",
+      "section": "r1_topic",
+      "topik_level": 1,
+      "level": 1,
+      "status": "reviewed",
+      "title": "무엇에 대한 내용 – Mẫu cấp 1",
+      "topic": "Gia đình",
+      "passages": [{ "text": "저는 언니가 있습니다. 동생도 있습니다." }],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "무엇에 대한 내용입니까?",
+          "options": ["가족", "주말", "날씨", "취미"],
+          "option_labels": ["①", "②", "③", "④"],
+          "answer": "①",
+          "explanation_vi": "언니 (chị gái), 동생 (em) là thành viên gia đình → 가족.",
+          "evidence": "저는 언니가 있습니다.",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "topik-2-r1-blank-sample-01",
+      "exam": "topik",
+      "skill": "reading",
+      "section": "r1_blank",
+      "topik_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "빈칸 – Mẫu cấp 2",
+      "topic": "Mua sắm",
+      "passages": [{ "text": "시장에 갔습니다. 사과(   ) 샀습니다." }],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "options": ["를", "에", "가", "도"],
+          "option_labels": ["①", "②", "③", "④"],
+          "answer": "①",
+          "explanation_vi": "사과 kết thúc bằng nguyên âm và là tân ngữ của 샀습니다 nên dùng trợ từ 를.",
+          "skill_tag": "vocabulary_in_context"
+        }
+      ]
+    },
+    {
+      "id": "topik-4-r2-insert-sample-01",
+      "exam": "topik",
+      "skill": "reading",
+      "section": "r2_insert",
+      "topik_level": 4,
+      "level": 3,
+      "status": "reviewed",
+      "title": "문장 위치 – Mẫu cấp 4",
+      "topic": "Sức khỏe",
+      "passages": [
+        {
+          "text": "걷기는 누구나 쉽게 할 수 있는 운동이다. ( ㉠ ) 특별한 도구가 필요하지 않다. ( ㉡ ) 하루에 삼십 분 정도 걸으면 건강에 도움이 된다. ( ㉢ ) 다만 처음부터 너무 오래 걸으면 다리가 아플 수 있다. ( ㉣ )"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "다음 문장이 들어갈 곳으로 가장 알맞은 것을 고르십시오.\n그래서 조금씩 시간을 늘리는 것이 좋다.",
+          "options": ["㉠", "㉡", "㉢", "㉣"],
+          "option_labels": ["①", "②", "③", "④"],
+          "answer": "④",
+          "explanation_vi": "그래서 (vì vậy) nối với câu cảnh báo đi lâu ngay từ đầu sẽ đau chân, nên câu chèn đứng ở ㉣.",
+          "skill_tag": "sentence_insertion"
+        }
+      ]
+    }
+  ]
+}

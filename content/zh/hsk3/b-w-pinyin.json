@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-b-w-pinyin-1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_pinyin",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Viết – Nhìn pinyin viết chữ (B)",
+      "topic": "daily_life",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "gap",
+          "prompt": "今天天气很好，我们去____吧。（yóuyǒng）",
+          "prompt_pinyin": "Jīntiān tiānqì hěn hǎo, wǒmen qù ____ ba. (yóuyǒng)",
+          "answer": [
+            "游泳"
+          ],
+          "explanation_vi": "游泳 (yóuyǒng): bơi. Cả hai chữ đều có bộ 氵 (nước).",
+          "skill_tag": "zh_char_form"
+        },
+        {
+          "id": "q2",
+          "type": "gap",
+          "prompt": "这个问题很____，我会做。（jiǎndān）",
+          "prompt_pinyin": "Zhège wèntí hěn ____, wǒ huì zuò. (jiǎndān)",
+          "answer": [
+            "简单"
+          ],
+          "explanation_vi": "简单 (jiǎndān): đơn giản. 简 có bộ 竹 (trúc), 单 là đơn.",
+          "skill_tag": "zh_char_form"
+        },
+        {
+          "id": "q3",
+          "type": "gap",
+          "prompt": "我的____丢了，你看见了吗？（shǒujī）",
+          "prompt_pinyin": "Wǒ de ____ diū le, nǐ kànjiàn le ma? (shǒujī)",
+          "answer": [
+            "手机"
+          ],
+          "explanation_vi": "手机 (shǒujī): điện thoại di động. 手 là tay, 机 là máy.",
+          "skill_tag": "zh_char_form"
+        },
+        {
+          "id": "q4",
+          "type": "gap",
+          "prompt": "老师说明天有____。（kǎoshì）",
+          "prompt_pinyin": "Lǎoshī shuō míngtiān yǒu ____. (kǎoshì)",
+          "answer": [
+            "考试"
+          ],
+          "explanation_vi": "考试 (kǎoshì): kỳ thi. 考 trên có 耂, 试 có bộ 讠 (ngôn).",
+          "skill_tag": "zh_char_form"
+        },
+        {
+          "id": "q5",
+          "type": "gap",
+          "prompt": "他是我最好的____。（péngyou）",
+          "prompt_pinyin": "Tā shì wǒ zuìhǎo de ____. (péngyou)",
+          "answer": [
+            "朋友"
+          ],
+          "explanation_vi": "朋友 (péngyou): bạn. 朋 gồm hai chữ 月, 友 (hữu) là bạn; chữ 友 đọc nhẹ thanh.",
+          "skill_tag": "zh_char_form"
+        }
+      ]
+    }
+  ]
+}

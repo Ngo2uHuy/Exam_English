@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime   @default(now())
+  userWords    UserWord[]
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  goal        String
+  description String
+  order       Int      @default(0)
+  lessons     Lesson[]
+}
+
+model Lesson {
+  id       String @id @default(cuid())
+  courseId String
+  title    String
+  subtitle String  @default("")
+  emoji    String  @default("📘")
+  imageUrl String?
+  order    Int     @default(0)
+  course  Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  words    Word[]
+
+  @@index([courseId])
+}
+
+model Word {
+  id           String     @id @default(cuid())
+  lessonId     String
+  term         String
+  ipa          String
+  partOfSpeech String
+  meaningVi    String
+  exampleEn    String
+  exampleVi    String
+  imageUrl     String?
+  lesson       Lesson     @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  userWords    UserWord[]
+
+  @@index([lessonId])
+}
+
+model UserWord {
+  id             String   @id @default(cuid())
+  userId         String
+  wordId         String
+  level          Int      @default(1)
+  nextReviewAt   DateTime
+  lastReviewedAt DateTime?
+  correctCount   Int      @default(0)
+  wrongCount     Int      @default(0)
+  stability      Float    @default(0)
+  difficulty     Float    @default(0)
+  reps           Int      @default(0)
+  lapses         Int      @default(0)
+  state          Int      @default(0)
+  scheduledDays  Int      @default(0)
+  elapsedDays    Int      @default(0)
+  learningSteps  Int      @default(0)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word           Word     @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, wordId])
+  @@index([userId, nextReviewAt])
+}

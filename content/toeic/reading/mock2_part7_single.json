@@ -1,0 +1,661 @@
+{
+ "items": [
+  {
+   "id": "toeic-r-p7-s101",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_single",
+   "level": 1,
+   "title": "Parking garage sign",
+   "topic": "transport",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "LAKEVIEW GARAGE\nThe top level will be closed on Sunday, October 3, for repainting. Please remove your vehicle by 10 P.M. Saturday. Monthly pass holders may use the lot behind the post office at no charge."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why will part of the garage be closed?",
+     "options": [
+      "It will be resurfaced",
+      "It will be repainted",
+      "A private event will be held",
+      "A gate is broken"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “for repainting”. A sai: không nói trải nhựa. C sai: không nhắc sự kiện. D sai: không nhắc cổng.",
+     "evidence": "for repainting",
+     "skill_tag": "purpose"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What are monthly pass holders permitted to do?",
+     "options": [
+      "Park at another location for free",
+      "Leave their cars on the top level",
+      "Request a refund",
+      "Park on Sunday at the post office entrance"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “may use the lot behind the post office at no charge”. B sai: tầng trên phải dọn. C sai: không nhắc hoàn tiền. D sai: bãi ở phía sau, không phải lối vào.",
+     "evidence": "may use the lot behind the post office at no charge",
+     "skill_tag": "detail"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-s102",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_single",
+   "level": 1,
+   "title": "Text message about a delivery",
+   "topic": "office",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "From: Ben Ortega (11:05 A.M.)\nHi Carla, the new chairs are at the loading dock, but the driver needs a signature and I'm stuck in a client call until noon. Could you go down and sign? Please count them too. There should be eight."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why does Mr. Ortega contact Carla?",
+     "options": [
+      "To invite her to a client call",
+      "To order more chairs",
+      "To ask her to accept a delivery",
+      "To report a damaged item"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “Could you go down and sign”. A sai: anh đang bận gọi, không mời. B sai: ghế đã đến. D sai: không nhắc hư hỏng.",
+     "evidence": "Could you go down and sign",
+     "skill_tag": "purpose"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does Mr. Ortega ask Carla to check?",
+     "options": [
+      "The color of the chairs",
+      "The delivery fee",
+      "The driver's identification",
+      "The number of chairs"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “Please count them too”. A sai: không nhắc màu. B sai: không nhắc phí. C sai: không yêu cầu xem giấy tờ.",
+     "evidence": "Please count them too",
+     "skill_tag": "detail"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-s103",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_single",
+   "level": 2,
+   "title": "Job advertisement",
+   "topic": "hr",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "HELP WANTED: Weekend Tour Guide\nHarbor City Walks seeks a guide for Saturday and Sunday mornings. Applicants should enjoy speaking to groups and be able to walk for two hours. Knowledge of local history is helpful but not required, as we provide a two-week paid training course. To apply, send a short video introducing yourself to jobs@harborwalks.example by June 15."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is NOT required of applicants?",
+     "options": [
+      "Ability to walk for two hours",
+      "Knowledge of local history",
+      "Enjoyment of speaking to groups",
+      "Availability on weekend mornings"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “Knowledge of local history is helpful but not required”. A sai: được yêu cầu. C sai: được yêu cầu. D sai: công việc vào sáng cuối tuần.",
+     "evidence": "Knowledge of local history is helpful but not required",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "How should candidates apply?",
+     "options": [
+      "By visiting the office",
+      "By completing a paper form",
+      "By telephoning the manager",
+      "By submitting a video"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “send a short video introducing yourself”. A sai: không nhắc đến trực tiếp. B sai: không nhắc biểu mẫu. C sai: không cho số điện thoại.",
+     "evidence": "send a short video introducing yourself",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-s104",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_single",
+   "level": 2,
+   "title": "Online chat with a software company",
+   "topic": "it",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "Kira Bell [2:10 P.M.]\nI was charged twice for my design software subscription this month.\nSupport agent Milo [2:12 P.M.]\nI see two accounts under your name with different e-mail addresses. Did you open the second one?\nKira Bell [2:13 P.M.]\nOh. My school address. I used it for a class last year and forgot all about it.\nSupport agent Milo [2:15 P.M.]\nNo problem. I can close that one and return this month's payment.\nKira Bell [2:16 P.M.]\nThat would be great. Will my saved files be lost?\nSupport agent Milo [2:17 P.M.]\nNot if you transfer them first. I'll hold off until you tell me you're done."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the cause of the problem?",
+     "options": [
+      "Ms. Bell has a second account",
+      "A bank processed a payment late",
+      "The software price increased",
+      "A classmate used her card"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “I see two accounts under your name”. B sai: không nhắc ngân hàng. C sai: không nhắc tăng giá. D sai: tài khoản là của chính cô.",
+     "evidence": "I see two accounts under your name",
+     "skill_tag": "inference"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "At 2:13 P.M., what does Ms. Bell most likely mean when she writes, “Oh”?",
+     "options": [
+      "She is disappointed with the agent",
+      "She does not understand the question",
+      "She has just remembered something",
+      "She wants to end the chat"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “I used it for a class last year and forgot all about it”. A sai: không có ý trách. B sai: cô giải thích ngay sau đó. D sai: cuộc chat vẫn tiếp tục.",
+     "evidence": "I used it for a class last year and forgot all about it",
+     "skill_tag": "inference"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will the agent wait for?",
+     "options": [
+      "A copy of a bank statement",
+      "Approval from a supervisor",
+      "Confirmation that files have been moved",
+      "A new e-mail address"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “I'll hold off until you tell me you're done”. A sai: không yêu cầu sao kê. B sai: không nhắc quản lý. D sai: không cần địa chỉ mới.",
+     "evidence": "I'll hold off until you tell me you're done",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-s105",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_single",
+   "level": 2,
+   "title": "Cooking school flyer",
+   "topic": "education",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "SPICE ROOM COOKING SCHOOL\nSpring evening classes are now open for registration. Choose from Thai Basics, Fresh Pasta, or Bread at Home. Each course meets once a week for four weeks. The fee covers all ingredients, but students should bring containers to take food home. Register two courses at once and receive a free chef's apron. Classes with fewer than five students will be canceled, and fees will be refunded in full."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is included in the course fee?",
+     "options": [
+      "Ingredients",
+      "Food containers",
+      "A cookbook",
+      "Parking"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “The fee covers all ingredients”. B sai: học viên tự mang. C sai: không nhắc. D sai: không nhắc.",
+     "evidence": "The fee covers all ingredients",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "How can a student receive an apron?",
+     "options": [
+      "By bringing a friend",
+      "By registering early",
+      "By attending all four weeks",
+      "By signing up for two courses"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “Register two courses at once”. A sai: không nhắc rủ bạn. B sai: không có ưu đãi đăng ký sớm. C sai: không phải điều kiện.",
+     "evidence": "Register two courses at once",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Why might a class be canceled?",
+     "options": [
+      "The instructor is unavailable",
+      "Too few people enroll",
+      "Ingredients cannot be delivered",
+      "The kitchen is being repaired"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “Classes with fewer than five students will be canceled”. A sai: không nhắc giảng viên. C sai: không nhắc. D sai: không nhắc sửa bếp.",
+     "evidence": "Classes with fewer than five students will be canceled",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-s106",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_single",
+   "level": 3,
+   "title": "Memo on a shuttle service",
+   "topic": "office",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "MEMO\nTo: All Fairmont Campus Staff\nFrom: Operations\nDate: August 2\n\nStarting August 16, a free shuttle will run between Central Station and our campus every fifteen minutes from 7:30 to 9:30 A.M. and from 4:30 to 6:30 P.M. [1] We are introducing it because the construction of Building D will remove 120 parking spaces for at least a year. [2] Staff who give up their parking permits will receive a monthly transit allowance. [3] The allowance does not apply to contractors. [4] Please direct questions to Grace Lim."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the main reason for the shuttle service?",
+     "options": [
+      "A train station is moving",
+      "Office hours are changing",
+      "Parking will be reduced",
+      "Fuel costs have risen"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “will remove 120 parking spaces”. A sai: ga không di chuyển. B sai: không đổi giờ làm. D sai: không nhắc nhiên liệu.",
+     "evidence": "will remove 120 parking spaces",
+     "skill_tag": "purpose"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Who can receive a monthly allowance?",
+     "options": [
+      "All contractors",
+      "Employees who surrender a permit",
+      "Anyone who rides the shuttle",
+      "Staff working in Building D"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “Staff who give up their parking permits will receive a monthly transit allowance”. A sai: nhà thầu bị loại trừ. C sai: phải trả lại thẻ đỗ. D sai: không liên quan toà D.",
+     "evidence": "Staff who give up their parking permits will receive a monthly transit allowance",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Outside these hours, staff can take city bus 27, which stops at the main gate.”",
+     "options": [
+      "[1]",
+      "[2]",
+      "[3]",
+      "[4]"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “from 7:30 to 9:30 A.M. and from 4:30 to 6:30 P.M.”. B sai: đoạn này nói lý do mở tuyến. C sai: đang nói trợ cấp. D sai: đang nói đối tượng loại trừ.",
+     "evidence": "from 7:30 to 9:30 A.M. and from 4:30 to 6:30 P.M.",
+     "skill_tag": "sentence_insertion",
+     "trap_vi": "Câu nhắc “these hours” phải đứng ngay sau khung giờ."
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-s107",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_single",
+   "level": 3,
+   "title": "Product review",
+   "topic": "retail",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "Aero-Lite Standing Desk ★★★★☆\nI've used this desk in my home studio for three months. Assembly took under half an hour, and the motor is quieter than the one in the desk I had at my last job. My only complaint is the cable tray, which is too shallow for a power strip, so I ended up attaching a larger one I bought separately. When one of the feet arrived scratched, the company mailed a replacement within two days without asking me to return the original. — R. Delgado"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What does the reviewer compare with a previous desk?",
+     "options": [
+      "The noise of the motor",
+      "The height of the desktop",
+      "The time needed for assembly",
+      "The size of the cable tray"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “the motor is quieter than the one in the desk I had”. B sai: không so chiều cao. C sai: chỉ nêu thời gian, không so. D sai: khay chỉ bị chê nông.",
+     "evidence": "the motor is quieter than the one in the desk I had",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What problem did the reviewer solve independently?",
+     "options": [
+      "A scratched foot",
+      "A noisy motor",
+      "Missing assembly instructions",
+      "Insufficient space for cables and power equipment"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “too shallow for a power strip”. A sai: công ty đã gửi đồ thay. B sai: mô tơ êm. C sai: không nhắc hướng dẫn.",
+     "evidence": "too shallow for a power strip",
+     "skill_tag": "inference"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What is indicated about the company?",
+     "options": [
+      "It offers free assembly",
+      "It replaced a part quickly",
+      "It required a damaged item to be returned",
+      "It no longer sells the desk"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “mailed a replacement within two days”. A sai: người viết tự lắp. C sai: không yêu cầu trả lại. D sai: không nhắc.",
+     "evidence": "mailed a replacement within two days",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-s108",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_single",
+   "level": 3,
+   "title": "Notice to water customers",
+   "topic": "community",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "EASTBROOK WATER AUTHORITY\nBetween 9 and 23 November, crews will flush water mains in the Hillview district. Work takes place overnight, but you may notice discolored water the following morning. It is safe, though we advise against washing light-colored laundry until the water runs clear. Run a cold tap for a few minutes to speed this up. Flushing removes mineral buildup and helps maintain firefighting pressure. Residents who depend on water for home medical equipment should call us so that we can notify them of the exact date for their street."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What are residents advised to avoid for a while?",
+     "options": [
+      "Drinking any tap water",
+      "Running cold taps",
+      "Parking on the street",
+      "Washing pale clothing"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “we advise against washing light-colored laundry”. A sai: nước được nói là an toàn. B sai: được khuyên mở vòi lạnh. C sai: không nhắc đỗ xe.",
+     "evidence": "we advise against washing light-colored laundry",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What is stated as a benefit of the work?",
+     "options": [
+      "It lowers water bills",
+      "It improves the taste of water",
+      "It helps ensure pressure for emergencies",
+      "It reduces overnight noise"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “helps maintain firefighting pressure”. A sai: không nhắc hoá đơn. B sai: không nhắc vị. D sai: không nhắc tiếng ồn.",
+     "evidence": "helps maintain firefighting pressure",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Who is asked to contact the authority?",
+     "options": [
+      "People who use medical devices requiring water",
+      "Owners of laundry businesses",
+      "Residents outside Hillview",
+      "Anyone who sees cloudy water"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “Residents who depend on water for home medical equipment should call us”. B sai: không nhắc. C sai: chỉ làm trong Hillview. D sai: nước đổi màu là bình thường.",
+     "evidence": "Residents who depend on water for home medical equipment should call us",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-s109",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_single",
+   "level": 4,
+   "title": "Article on a bookstore",
+   "topic": "business",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "Two years ago, Page & Pine was weeks from closing. Online sellers had taken much of its textbook trade, and the rent on its Mill Road premises had just risen. Owner Dana Whitcombe did not try to compete on price. [1] She cut the stock by a third and used the space for a small café and a room that local groups could rent. [2] Today the room is booked most evenings, by knitting circles, tax advisers, and a chess club that has nearly forty members. [3] Ms. Whitcombe is careful not to call this a formula. A landlord who agreed to a longer lease, she says, mattered as much as any idea of hers. [4]"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What threatened the store?",
+     "options": [
+      "Lost sales and higher rent",
+      "A fire in the building",
+      "The owner's retirement",
+      "A new shop next door"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “Online sellers had taken much of its textbook trade”. B sai: không nhắc hoả hoạn. C sai: chủ vẫn điều hành. D sai: đối thủ là bán online.",
+     "evidence": "Online sellers had taken much of its textbook trade",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What did Ms. Whitcombe do?",
+     "options": [
+      "Lowered prices",
+      "Moved to a cheaper street",
+      "Reduced the number of books on sale",
+      "Began selling online"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “She cut the stock by a third”. A sai: cô không cạnh tranh giá. B sai: vẫn ở Mill Road. D sai: không nhắc.",
+     "evidence": "She cut the stock by a third",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What is suggested about Ms. Whitcombe?",
+     "options": [
+      "She plans to open a second store",
+      "She regrets opening a café",
+      "She advises others to copy her method",
+      "She believes good fortune played a part in the recovery"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “A landlord who agreed to a longer lease, she says, mattered as much as any idea of hers”. A sai: không nhắc. B sai: không hối tiếc. C sai: cô không gọi đó là công thức.",
+     "evidence": "A landlord who agreed to a longer lease, she says, mattered as much as any idea of hers",
+     "skill_tag": "inference"
+    },
+    {
+     "id": "q4",
+     "type": "mcq",
+     "prompt": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Instead, she asked what a website could not offer.”",
+     "options": [
+      "[1]",
+      "[2]",
+      "[3]",
+      "[4]"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “did not try to compete on price”. B sai: đã chuyển sang kết quả. C sai: đang nói phòng được thuê. D sai: đoạn kết.",
+     "evidence": "did not try to compete on price",
+     "skill_tag": "sentence_insertion",
+     "trap_vi": "“Instead” nối trực tiếp với việc không cạnh tranh giá."
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p7-s110",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part7_single",
+   "level": 5,
+   "title": "Policy letter to contributors",
+   "topic": "media",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "Dear Contributor,\n\nFrom the autumn issue, Northern Ground will pay on acceptance rather than on publication. We have long held finished essays for a year or more, and it is hard to defend making writers wait that long for money they have already earned. The change has a cost. To stay within budget we will accept roughly four fewer pieces per issue, and we will no longer pay kill fees for commissions withdrawn before a draft is delivered; once a draft is in our hands, the fee is owed in full whether or not we print it. Contracts signed before 1 September keep their original terms unless you ask us, in writing, to move them to the new ones.\n\nThe Editors"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the main change?",
+     "options": [
+      "Payment rates will rise",
+      "Writers will be paid earlier",
+      "Issues will appear less often",
+      "Essays will be published faster"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “will pay on acceptance rather than on publication”. A sai: không nhắc tăng mức trả. C sai: chỉ ít bài hơn mỗi số. D sai: vẫn có thể giữ bài lâu.",
+     "evidence": "will pay on acceptance rather than on publication",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What is mentioned as a consequence of the change?",
+     "options": [
+      "Subscription prices will increase",
+      "Drafts will be shorter",
+      "Fewer works will be accepted",
+      "Editors will be paid less"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “we will accept roughly four fewer pieces per issue”. A sai: không nhắc giá đặt báo. B sai: không nhắc độ dài. D sai: không nhắc lương biên tập.",
+     "evidence": "we will accept roughly four fewer pieces per issue",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will happen if the magazine decides not to print a delivered draft?",
+     "options": [
+      "The writer will receive the whole fee",
+      "The writer will receive a reduced kill fee",
+      "The writer will receive nothing",
+      "The draft will be held for another year"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “once a draft is in our hands, the fee is owed in full”. B sai: kill fee chỉ bỏ cho trường hợp chưa nộp nháp. C sai: trái với văn bản. D sai: không nói.",
+     "evidence": "once a draft is in our hands, the fee is owed in full",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q4",
+     "type": "mcq",
+     "prompt": "What can a writer with an August contract do?",
+     "options": [
+      "Cancel the contract without notice",
+      "Demand a higher fee",
+      "Delay delivering a draft until winter",
+      "Request the new terms in writing"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “unless you ask us, in writing, to move them to the new ones”. A sai: không nhắc. B sai: không nhắc. C sai: không nhắc.",
+     "evidence": "unless you ask us, in writing, to move them to the new ones",
+     "skill_tag": "inference"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  }
+ ]
+}

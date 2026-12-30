@@ -1,0 +1,302 @@
+# Lô 004 N3 · agent L1 (Opus) · 2026-12-24 · đầu vào: scripts/ja/data/import/n3.tsv (nghĩa Anh JMdict).
+# Nghĩa Việt AI dịch cho từ không có mục kaikki-viwiktionary khớp cả chữ lẫn cách đọc (draft, chờ rà).
+ja:全:ぜん|meaning_vi|toàn bộ; tất cả|jmdict-e:1394770~ai
+ja:全員:ぜんいん|meaning_vi|toàn thể thành viên; mọi người|jmdict-e:1394840~ai
+ja:専攻:せんこう|meaning_vi|chuyên ngành|jmdict-e:1389780~ai
+ja:全国:ぜんこく|meaning_vi|toàn quốc|jmdict-e:1581180~ai
+ja:先日:せんじつ|meaning_vi|hôm trước|jmdict-e:1388300~ai
+ja:前者:ぜんしゃ|meaning_vi|cái trước; người trước|jmdict-e:1393090~ai
+ja:選手:せんしゅ|meaning_vi|tuyển thủ; vận động viên|jmdict-e:1392250~ai
+ja:前進:ぜんしん|meaning_vi|tiến lên; tiến bộ|jmdict-e:1393350~ai
+ja:全然:ぜんぜん|meaning_vi|hoàn toàn (không)|jmdict-e:1395620~ai
+ja:センター:センター|meaning_vi|trung tâm|jmdict-e:1075040~ai
+ja:全体:ぜんたい|meaning_vi|toàn thể; toàn bộ|jmdict-e:1395660~ai
+ja:選択:せんたく|meaning_vi|lựa chọn|jmdict-e:1392290~ai
+ja:象:ぞう|meaning_vi|con voi|jmdict-e:1351830~ai
+ja:騒音:そうおん|meaning_vi|tiếng ồn|jmdict-e:1403060~ai
+ja:増加:ぞうか|meaning_vi|gia tăng|jmdict-e:1403160~ai
+ja:操作:そうさ|meaning_vi|thao tác; điều khiển|jmdict-e:1400050~ai
+ja:想像:そうぞう|meaning_vi|tưởng tượng|jmdict-e:1399610~ai
+ja:相続:そうぞく|meaning_vi|thừa kế|jmdict-e:1401090~ai
+ja:装置:そうち|meaning_vi|thiết bị; trang bị|jmdict-e:1402360~ai
+ja:相当:そうとう|meaning_vi|tương đương; khá; đáng kể|jmdict-e:1401240~ai
+ja:速度:そくど|meaning_vi|tốc độ|jmdict-e:1405050~ai
+ja:底:そこ|meaning_vi|đáy|jmdict-e:1436050~ai
+ja:そこで:そこで|meaning_vi|vì vậy; thế là|jmdict-e:1406090~ai
+ja:組織:そしき|meaning_vi|tổ chức|jmdict-e:1397630~ai
+ja:注ぐ:そそぐ|meaning_vi|đổ vào; tưới; dồn (sức)|jmdict-e:1581730~ai
+ja:育つ:そだつ|meaning_vi|lớn lên; được nuôi dưỡng|jmdict-e:1160540~ai
+ja:そっくり:そっくり|meaning_vi|giống hệt; toàn bộ|jmdict-e:1006790~ai
+ja:そっと:そっと|meaning_vi|nhẹ nhàng; lặng lẽ|jmdict-e:1006810~ai
+ja:袖:そで|meaning_vi|tay áo|jmdict-e:1406000~ai
+ja:備える:そなえる|meaning_vi|chuẩn bị; trang bị|jmdict-e:1244960~ai
+ja:そのうち:そのうち|meaning_vi|chẳng bao lâu nữa; một ngày nào đó|jmdict-e:1006930~ai
+ja:そのまま:そのまま|meaning_vi|cứ để nguyên; y nguyên|jmdict-e:1406030~ai
+ja:側:そば|meaning_vi|bên cạnh; gần|jmdict-e:1403830~ai
+ja:ソファー:ソファー|meaning_vi|ghế sofa|jmdict-e:1075480~ai
+ja:粗末:そまつ|meaning_vi|sơ sài; cẩu thả|jmdict-e:1397100~ai
+ja:それぞれ:それぞれ|meaning_vi|từng cái; mỗi|jmdict-e:1596690~ai
+ja:それでも:それでも|meaning_vi|dù vậy; tuy thế|jmdict-e:1406060~ai
+ja:それと:それと|meaning_vi|và; ngoài ra|jmdict-e:2396190~ai
+ja:それとも:それとも|meaning_vi|hay là; hoặc là|jmdict-e:1007010~ai
+ja:損:そん|meaning_vi|thiệt; lỗ|jmdict-e:1406660~ai
+ja:損害:そんがい|meaning_vi|thiệt hại|jmdict-e:1406710~ai
+ja:尊敬:そんけい|meaning_vi|tôn kính|jmdict-e:1406400~ai
+ja:存在:そんざい|meaning_vi|tồn tại|jmdict-e:1406150~ai
+ja:尊重:そんちょう|meaning_vi|tôn trọng|jmdict-e:1406460~ai
+ja:田:た|meaning_vi|ruộng lúa|jmdict-e:1442730~ai
+ja:他:た|meaning_vi|khác; người khác|jmdict-e:1949190~ai
+ja:対:たい|meaning_vi|đối; so với|jmdict-e:1409800~ai
+ja:大:だい|meaning_vi|lớn; to|jmdict-e:2082450~ai
+ja:台:だい|meaning_vi|bệ; giá đỡ; (đếm xe, máy) chiếc|jmdict-e:1412560~ai
+ja:題:だい|meaning_vi|đề; tiêu đề; chủ đề|jmdict-e:1415470~ai
+ja:体育:たいいく|meaning_vi|thể dục|jmdict-e:1409200~ai
+ja:体温:たいおん|meaning_vi|thân nhiệt|jmdict-e:1409250~ai
+ja:大会:たいかい|meaning_vi|đại hội; giải đấu|jmdict-e:1413180~ai
+ja:代金:だいきん|meaning_vi|tiền hàng; giá tiền|jmdict-e:1411790~ai
+ja:退屈:たいくつ|meaning_vi|buồn chán; tẻ nhạt|jmdict-e:1596750~ai
+ja:滞在:たいざい|meaning_vi|lưu trú; ở lại|jmdict-e:1410930~ai
+ja:大使:たいし|meaning_vi|đại sứ|jmdict-e:1413880~ai
+ja:大した:たいした|meaning_vi|đáng kể; ghê gớm|jmdict-e:1412960~ai
+ja:対象:たいしょう|meaning_vi|đối tượng|jmdict-e:1410120~ai
+ja:大臣:だいじん|meaning_vi|bộ trưởng|jmdict-e:1414160~ai
+ja:対する:たいする|meaning_vi|đối với; đối diện|jmdict-e:1610160~ai
+ja:大戦:たいせん|meaning_vi|đại chiến; chiến tranh thế giới|jmdict-e:1414360~ai
+ja:大抵:たいてい|meaning_vi|phần lớn; thường|jmdict-e:1414580~ai
+ja:態度:たいど|meaning_vi|thái độ|jmdict-e:1410780~ai
+ja:大統領:だいとうりょう|meaning_vi|tổng thống|jmdict-e:1414650~ai
+ja:大半:たいはん|meaning_vi|đa số; phần lớn|jmdict-e:1414790~ai
+ja:代表:だいひょう|meaning_vi|đại diện; tiêu biểu|jmdict-e:1412170~ai
+ja:大部分:だいぶぶん|meaning_vi|phần lớn; đại bộ phận|jmdict-e:1414850~ai
+ja:タイプライター:タイプライター|meaning_vi|máy đánh chữ|jmdict-e:1075960~ai
+ja:大変:たいへん|meaning_vi|vất vả; nghiêm trọng; rất|jmdict-e:1415000~ai
+ja:逮捕:たいほ|meaning_vi|bắt giữ|jmdict-e:1411470~ai
+ja:ダイヤ:ダイヤ|meaning_vi|kim cương; lịch chạy tàu|jmdict-e:1076860~ai
+ja:太陽:たいよう|meaning_vi|mặt trời|jmdict-e:1408370~ai
+ja:平ら:たいら|meaning_vi|bằng phẳng|jmdict-e:1506930~ai
+ja:代理:だいり|meaning_vi|đại diện; thay mặt|jmdict-e:1412400~ai
+ja:大陸:たいりく|meaning_vi|lục địa|jmdict-e:1415150~ai
+ja:倒す:たおす|meaning_vi|làm đổ; đánh bại|jmdict-e:1445770~ai
+ja:タオル:タオル|meaning_vi|khăn tắm|jmdict-e:1076170~ai
+ja:だが:だが|meaning_vi|nhưng; tuy nhiên|jmdict-e:2055530~ai
+ja:互い:たがい|meaning_vi|lẫn nhau|jmdict-e:1268770~ai
+ja:宝:たから|meaning_vi|kho báu; báu vật|jmdict-e:1516160~ai
+ja:宅:たく|meaning_vi|nhà; nhà (người khác)|jmdict-e:1415750~ai
+ja:だけど:だけど|meaning_vi|nhưng mà|jmdict-e:1007370~ai
+ja:確かめる:たしかめる|meaning_vi|xác nhận; kiểm tra lại|jmdict-e:1205780~ai
+ja:多少:たしょう|meaning_vi|ít nhiều; một chút|jmdict-e:1407810~ai
+ja:助ける:たすける|meaning_vi|giúp đỡ; cứu|jmdict-e:1344410~ai
+ja:ただ:ただ|meaning_vi|miễn phí; bình thường; chỉ|jmdict-e:1538900~ai
+ja:唯:ただ|meaning_vi|chỉ; duy nhất; miễn phí|jmdict-e:1538900~ai
+ja:戦い:たたかい|meaning_vi|trận chiến; cuộc đấu tranh|jmdict-e:1596950~ai
+ja:戦う:たたかう|meaning_vi|chiến đấu; thi đấu|jmdict-e:1596960~ai
+ja:叩く:たたく|meaning_vi|đánh; gõ; chỉ trích|jmdict-e:1416170~ai
+ja:直ちに:ただちに|meaning_vi|ngay lập tức|jmdict-e:1430670~ai
+ja:立ち上がる:たちあがる|meaning_vi|đứng dậy; vùng lên|jmdict-e:1551370~ai
+ja:立場:たちば|meaning_vi|lập trường; vị trí|jmdict-e:1551710~ai
+ja:経つ:たつ|meaning_vi|(thời gian) trôi qua|jmdict-e:1251100~ai
+ja:達する:たっする|meaning_vi|đạt tới; đạt được|jmdict-e:1416230~ai
+ja:だって:だって|meaning_vi|bởi vì; nhưng mà; ngay cả|jmdict-e:2643970~ai
+ja:たっぷり:たっぷり|meaning_vi|nhiều; đầy đủ; thong thả|jmdict-e:1007240~ai
+ja:縦:たて|meaning_vi|chiều dọc; chiều cao|jmdict-e:1335640~ai
+ja:たとえ:たとえ|meaning_vi|giả sử; dù cho|jmdict-e:1597125~ai
+ja:谷:たに|meaning_vi|thung lũng|jmdict-e:1581590~ai
+ja:他人:たにん|meaning_vi|người khác; người dưng|jmdict-e:1581400~ai
+ja:種:たね|meaning_vi|hạt giống; nguyên nhân|jmdict-e:1328820~ai
+ja:束:たば|meaning_vi|bó; cuộn|jmdict-e:1404450~ai
+ja:度:たび|meaning_vi|lần; mỗi khi|jmdict-e:1445150~ai
+ja:旅:たび|meaning_vi|chuyến đi; du lịch|jmdict-e:1553120~ai
+ja:たびたび:たびたび|meaning_vi|thường xuyên; nhiều lần|jmdict-e:1597160~ai
+ja:多分:たぶん|meaning_vi|có lẽ|jmdict-e:1407980~ai
+ja:玉:たま|meaning_vi|viên; quả cầu; hạt|jmdict-e:1240530~ai
+ja:球:たま|meaning_vi|quả bóng; quả cầu|jmdict-e:1240530~ai
+ja:弾:たま|meaning_vi|viên đạn|jmdict-e:1240530~ai
+ja:偶:たま|meaning_vi|thỉnh thoảng; hiếm khi|jmdict-e:2068840~ai
+ja:偶々:たまたま|meaning_vi|tình cờ; ngẫu nhiên|jmdict-e:1597180~ai
+ja:たまらない:たまらない|meaning_vi|không chịu nổi; hết sức|jmdict-e:1211340~ai
+ja:黙る:だまる|meaning_vi|im lặng|jmdict-e:1534930~ai
+ja:試し:ためし|meaning_vi|sự thử|jmdict-e:1312250~ai
+ja:試す:ためす|meaning_vi|thử|jmdict-e:1312260~ai
+ja:便り:たより|meaning_vi|tin tức; thư từ|jmdict-e:1512410~ai
+ja:頼る:たよる|meaning_vi|dựa vào; nhờ cậy|jmdict-e:1597200~ai
+ja:段:だん|meaning_vi|bậc; tầng; đẳng cấp|jmdict-e:1633690~ai
+ja:単位:たんい|meaning_vi|đơn vị; tín chỉ|jmdict-e:1417040~ai
+ja:単語:たんご|meaning_vi|từ vựng; từ đơn|jmdict-e:1417330~ai
+ja:男子:だんし|meaning_vi|nam giới; con trai|jmdict-e:1420070~ai
+ja:単純:たんじゅん|meaning_vi|đơn giản; đơn thuần|jmdict-e:1417550~ai
+ja:誕生:たんじょう|meaning_vi|ra đời; sinh nhật|jmdict-e:1419080~ai
+ja:ダンス:ダンス|meaning_vi|khiêu vũ; nhảy|jmdict-e:1077250~ai
+ja:団体:だんたい|meaning_vi|đoàn thể; tập thể|jmdict-e:1419270~ai
+ja:担当:たんとう|meaning_vi|phụ trách; đảm nhiệm|jmdict-e:1418160~ai
+ja:単なる:たんなる|meaning_vi|đơn thuần; chỉ là|jmdict-e:1417020~ai
+ja:単に:たんに|meaning_vi|đơn giản là; chỉ|jmdict-e:1417030~ai
+ja:地:ち|meaning_vi|đất; mặt đất|jmdict-e:1420730~ai
+ja:地位:ちい|meaning_vi|địa vị|jmdict-e:1420780~ai
+ja:地域:ちいき|meaning_vi|khu vực; vùng|jmdict-e:1420800~ai
+ja:チーズ:チーズ|meaning_vi|phô mai|jmdict-e:1077330~ai
+ja:チーム:チーム|meaning_vi|đội|jmdict-e:1077360~ai
+ja:知恵:ちえ|meaning_vi|trí tuệ; sự khôn ngoan|jmdict-e:1420530~ai
+ja:地下:ちか|meaning_vi|dưới mặt đất; ngầm|jmdict-e:1420840~ai
+ja:違い:ちがい|meaning_vi|sự khác biệt; sai lầm|jmdict-e:1158870~ai
+ja:違いない:ちがいない|meaning_vi|chắc chắn là|jmdict-e:1610740~ai
+ja:近頃:ちかごろ|meaning_vi|gần đây; dạo này|jmdict-e:1242300~ai
+ja:地球:ちきゅう|meaning_vi|trái đất|jmdict-e:1420970~ai
+ja:地区:ちく|meaning_vi|khu vực; quận|jmdict-e:1421020~ai
+ja:遅刻:ちこく|meaning_vi|đến muộn|jmdict-e:1422050~ai
+ja:知事:ちじ|meaning_vi|tỉnh trưởng; thống đốc|jmdict-e:1420580~ai
+ja:知識:ちしき|meaning_vi|tri thức; kiến thức|jmdict-e:1420590~ai
+ja:父親:ちちおや|meaning_vi|người cha|jmdict-e:1497680~ai
+ja:知能:ちのう|meaning_vi|trí tuệ; trí năng|jmdict-e:1420680~ai
+ja:地平線:ちへいせん|meaning_vi|đường chân trời|jmdict-e:1421440~ai
+ja:地方:ちほう|meaning_vi|địa phương; vùng|jmdict-e:1421450~ai
+ja:茶:ちゃ|meaning_vi|trà|jmdict-e:1422570~ai
+ja:チャンス:チャンス|meaning_vi|cơ hội|jmdict-e:1078040~ai
+ja:ちゃんと:ちゃんと|meaning_vi|đàng hoàng; chu đáo; đúng đắn|jmdict-e:1007720~ai
+ja:中:ちゅう|meaning_vi|giữa; trung bình; trong khi|jmdict-e:1620400~ai
+ja:注:ちゅう|meaning_vi|chú thích|jmdict-e:1426520~ai
+ja:中学:ちゅうがく|meaning_vi|trường trung học cơ sở|jmdict-e:1423640~ai
+ja:中古:ちゅうこ|meaning_vi|đồ cũ; đã qua sử dụng|jmdict-e:1424150~ai
+ja:中止:ちゅうし|meaning_vi|đình chỉ; huỷ bỏ|jmdict-e:1424410~ai
+ja:駐車:ちゅうしゃ|meaning_vi|đỗ xe|jmdict-e:1426910~ai
+ja:昼食:ちゅうしょく|meaning_vi|bữa trưa|jmdict-e:1602330~ai
+ja:中心:ちゅうしん|meaning_vi|trung tâm|jmdict-e:1424550~ai
+ja:注目:ちゅうもく|meaning_vi|chú ý; để ý|jmdict-e:1426670~ai
+ja:注文:ちゅうもん|meaning_vi|đặt hàng; gọi món; yêu cầu|jmdict-e:1426650~ai
+ja:長期:ちょうき|meaning_vi|dài hạn|jmdict-e:1429850~ai
+ja:調子:ちょうし|meaning_vi|tình trạng; nhịp điệu; giọng|jmdict-e:1429170~ai
+ja:頂上:ちょうじょう|meaning_vi|đỉnh núi; đỉnh|jmdict-e:1430220~ai
+ja:ちょうだい:ちょうだい|meaning_vi|xin (nhận); cho tôi|jmdict-e:1430230~ai
+ja:貯金:ちょきん|meaning_vi|tiết kiệm tiền; tiền tiết kiệm|jmdict-e:1427170~ai
+ja:直接:ちょくせつ|meaning_vi|trực tiếp|jmdict-e:1431110~ai
+ja:著者:ちょしゃ|meaning_vi|tác giả|jmdict-e:1427110~ai
+ja:遂に:ついに|meaning_vi|cuối cùng; rốt cuộc|jmdict-e:1372630~ai
+ja:通過:つうか|meaning_vi|đi qua; thông qua|jmdict-e:1433070~ai
+ja:通学:つうがく|meaning_vi|đi học (đi lại)|jmdict-e:1433090~ai
+ja:通行:つうこう|meaning_vi|đi lại; giao thông|jmdict-e:1433180~ai
+ja:通じる:つうじる|meaning_vi|thông; dẫn tới; hiểu được|jmdict-e:1432880~ai
+ja:通信:つうしん|meaning_vi|thông tin liên lạc; truyền tin|jmdict-e:1433330~ai
+ja:捕まる:つかまる|meaning_vi|bị bắt; bám vào|jmdict-e:1514110~ai
+ja:掴む:つかむ|meaning_vi|nắm lấy; tóm|jmdict-e:1433650~ai
+ja:疲れ:つかれ|meaning_vi|sự mệt mỏi|jmdict-e:1483730~ai
+ja:月:つき|meaning_vi|mặt trăng; tháng|jmdict-e:1255430~ai
+ja:付き合い:つきあい|meaning_vi|quan hệ giao tiếp; giao du|jmdict-e:1495640~ai
+ja:次々:つぎつぎ|meaning_vi|lần lượt; liên tiếp|jmdict-e:1597850~ai
+ja:就く:つく|meaning_vi|nhận (chức); theo (học)|jmdict-e:1331530~ai
+ja:注ぐ:つぐ|meaning_vi|rót; đổ|jmdict-e:2145240~ai
+ja:付ける:つける|meaning_vi|gắn; đính; bật (đèn); ghi|jmdict-e:1495770~ai
+ja:土:つち|meaning_vi|đất|jmdict-e:1445270~ai
+ja:続き:つづき|meaning_vi|phần tiếp theo|jmdict-e:1894690~ai
+ja:包み:つつみ|meaning_vi|gói; bọc|jmdict-e:1515340~ai
+ja:勤め:つとめ|meaning_vi|công việc; nhiệm vụ|jmdict-e:1240810~ai
+ja:務め:つとめ|meaning_vi|nghĩa vụ; nhiệm vụ|jmdict-e:1240810~ai
+ja:繋ぐ:つなぐ|meaning_vi|nối; buộc; giữ|jmdict-e:1251900~ai
+ja:常に:つねに|meaning_vi|luôn luôn; thường xuyên|jmdict-e:1355970~ai
+ja:翼:つばさ|meaning_vi|cánh|jmdict-e:1547530~ai
+ja:つまり:つまり|meaning_vi|tóm lại; tức là|jmdict-e:1610430~ai
+ja:罪:つみ|meaning_vi|tội; tội lỗi|jmdict-e:1296680~ai
+ja:詰める:つめる|meaning_vi|nhồi; nhét; rút ngắn|jmdict-e:1226510~ai
+ja:積もる:つもる|meaning_vi|chất đống; tích tụ|jmdict-e:1382990~ai
+ja:梅雨:つゆ|meaning_vi|mùa mưa|jmdict-e:1582960~ai
+ja:辛い:つらい|meaning_vi|cay đắng; khổ sở; vất vả|jmdict-e:1365860~ai
+ja:釣:つり|meaning_vi|câu cá; tiền thối lại|jmdict-e:1434040~ai
+ja:連れ:つれ|meaning_vi|bạn đồng hành|jmdict-e:1559260~ai
+ja:で:で|meaning_vi|ra; xuất phát|jmdict-e:1896380~ai
+ja:出会い:であい|meaning_vi|cuộc gặp gỡ|jmdict-e:1338400~ai
+ja:出会う:であう|meaning_vi|gặp gỡ; tình cờ gặp|jmdict-e:1598530~ai
+ja:提案:ていあん|meaning_vi|đề án; đề xuất|jmdict-e:1436320~ai
+ja:定期:ていき|meaning_vi|định kỳ|jmdict-e:1435490~ai
+ja:抵抗:ていこう|meaning_vi|chống cự; điện trở|jmdict-e:1436260~ai
+ja:提出:ていしゅつ|meaning_vi|nộp; đệ trình|jmdict-e:1436410~ai
+ja:程度:ていど|meaning_vi|mức độ; trình độ|jmdict-e:1436540~ai
+ja:停留所:ていりゅうじょ|meaning_vi|trạm dừng (xe buýt)|jmdict-e:1435080~ai
+ja:デート:デート|meaning_vi|hẹn hò|jmdict-e:1081430~ai
+ja:敵:てき|meaning_vi|kẻ thù; đối thủ|jmdict-e:1582000~ai
+ja:出来事:できごと|meaning_vi|sự việc; biến cố|jmdict-e:1340570~ai
+ja:適する:てきする|meaning_vi|thích hợp|jmdict-e:1437340~ai
+ja:適切:てきせつ|meaning_vi|thích đáng; phù hợp|jmdict-e:1437430~ai
+ja:適度:てきど|meaning_vi|vừa phải; điều độ|jmdict-e:1437440~ai
+ja:適用:てきよう|meaning_vi|áp dụng|jmdict-e:1437500~ai
+ja:出来るだけ:できるだけ|meaning_vi|càng nhiều càng tốt; hết mức có thể|jmdict-e:1340460~ai
+ja:できれば:できれば|meaning_vi|nếu có thể|jmdict-e:2825960~ai
+ja:手品:てじな|meaning_vi|ảo thuật|jmdict-e:1328310~ai
+ja:ですから:ですから|meaning_vi|vì thế; do đó|jmdict-e:1008430~ai
+ja:鉄:てつ|meaning_vi|sắt|jmdict-e:1437780~ai
+ja:手伝い:てつだい|meaning_vi|việc giúp đỡ; người giúp|jmdict-e:1328170~ai
+ja:徹底:てってい|meaning_vi|triệt để|jmdict-e:1437670~ai
+ja:鉄道:てつどう|meaning_vi|đường sắt|jmdict-e:1437960~ai
+ja:徹夜:てつや|meaning_vi|thức trắng đêm|jmdict-e:1437700~ai
+ja:手間:てま|meaning_vi|công sức; thời gian|jmdict-e:1327410~ai
+ja:デモ:デモ|meaning_vi|biểu tình|jmdict-e:1084000~ai
+ja:典型:てんけい|meaning_vi|điển hình|jmdict-e:1438080~ai
+ja:天候:てんこう|meaning_vi|thời tiết; khí hậu|jmdict-e:1438970~ai
+ja:電子:でんし|meaning_vi|điện tử|jmdict-e:1443320~ai
+ja:テント:テント|meaning_vi|lều; trại|jmdict-e:1081040~ai
+ja:伝統:でんとう|meaning_vi|truyền thống|jmdict-e:1442260~ai
+ja:天然:てんねん|meaning_vi|thiên nhiên; tự nhiên|jmdict-e:1439580~ai
+ja:度:ど|meaning_vi|độ; lần|jmdict-e:1445160~ai
+ja:問い:とい|meaning_vi|câu hỏi|jmdict-e:1535930~ai
+ja:党:とう|meaning_vi|đảng (chính trị)|jmdict-e:1445980~ai
+ja:塔:とう|meaning_vi|tháp|jmdict-e:1446740~ai
+ja:答案:とうあん|meaning_vi|bài thi; bài làm|jmdict-e:1449550~ai
+ja:同一:どういつ|meaning_vi|đồng nhất; giống hệt|jmdict-e:1451900~ai
+ja:どうか:どうか|meaning_vi|xin vui lòng; bằng cách nào đó|jmdict-e:1632200~ai
+ja:当時:とうじ|meaning_vi|lúc đó; thời ấy|jmdict-e:1449090~ai
+ja:同時:どうじ|meaning_vi|cùng lúc; đồng thời|jmdict-e:1452500~ai
+ja:どうしても:どうしても|meaning_vi|bằng mọi giá; dù thế nào cũng|jmdict-e:1466950~ai
+ja:到着:とうちゃく|meaning_vi|đến nơi|jmdict-e:1449870~ai
+ja:投票:とうひょう|meaning_vi|bỏ phiếu|jmdict-e:1447320~ai
+ja:同様:どうよう|meaning_vi|tương tự; giống như|jmdict-e:1453550~ai
+ja:同僚:どうりょう|meaning_vi|đồng nghiệp|jmdict-e:1453580~ai
+ja:道路:どうろ|meaning_vi|đường sá; con đường|jmdict-e:1454290~ai
+ja:通す:とおす|meaning_vi|cho qua; xuyên qua; thông qua|jmdict-e:1432900~ai
+ja:通り:とおり|meaning_vi|đường phố; sự qua lại|jmdict-e:1432920~ai
+ja:通り過ぎる:とおりすぎる|meaning_vi|đi qua; vượt qua|jmdict-e:1432980~ai
+ja:都会:とかい|meaning_vi|đô thị; thành phố|jmdict-e:1444970~ai
+ja:時:とき|meaning_vi|lúc; khi|jmdict-e:1315840~ai
+ja:解く:とく|meaning_vi|giải (bài); cởi; tháo|jmdict-e:1198890~ai
+ja:毒:どく|meaning_vi|chất độc; độc hại|jmdict-e:1455500~ai
+ja:得意:とくい|meaning_vi|giỏi; sở trường; đắc ý|jmdict-e:1454510~ai
+ja:読書:どくしょ|meaning_vi|đọc sách|jmdict-e:1456420~ai
+ja:独身:どくしん|meaning_vi|độc thân|jmdict-e:1455850~ai
+ja:特徴:とくちょう|meaning_vi|đặc trưng; đặc điểm|jmdict-e:1455170~ai
+ja:独特:どくとく|meaning_vi|độc đáo; đặc biệt|jmdict-e:1456010~ai
+ja:独立:どくりつ|meaning_vi|độc lập|jmdict-e:1456040~ai
+ja:解ける:とける|meaning_vi|được giải; tan; cởi ra|jmdict-e:1198910~ai
+ja:どこか:どこか|meaning_vi|đâu đó|jmdict-e:1189000~ai
+ja:ところが:ところが|meaning_vi|thế nhưng|jmdict-e:1008570~ai
+ja:ところで:ところで|meaning_vi|nhân tiện; mà này|jmdict-e:1343110~ai
+ja:登山:とざん|meaning_vi|leo núi|jmdict-e:1444780~ai
+ja:年月:としつき|meaning_vi|năm tháng|jmdict-e:1582870~ai
+ja:年寄:としより|meaning_vi|người già|jmdict-e:1598750~ai
+ja:閉じる:とじる|meaning_vi|nhắm (mắt); đóng|jmdict-e:1508550~ai
+ja:途端:とたん|meaning_vi|ngay khi; vừa mới|jmdict-e:1610870~ai
+ja:土地:とち|meaning_vi|đất đai; vùng|jmdict-e:1445470~ai
+ja:突然:とつぜん|meaning_vi|đột nhiên|jmdict-e:1457040~ai
+ja:届く:とどく|meaning_vi|đến được; với tới; được gửi đến|jmdict-e:1457200~ai
+ja:とにかく:とにかく|meaning_vi|dù sao đi nữa; trước hết|jmdict-e:1443990~ai
+ja:飛ばす:とばす|meaning_vi|làm bay; bỏ qua; phóng nhanh|jmdict-e:1485230~ai
+ja:飛び出す:とびだす|meaning_vi|lao ra; nhảy ra|jmdict-e:1485350~ai
+ja:留める:とめる|meaning_vi|dừng lại; ghim; giữ lại|jmdict-e:1310670~ai
+ja:友:とも|meaning_vi|bạn|jmdict-e:1539980~ai
+ja:共に:ともに|meaning_vi|cùng với; cùng nhau|jmdict-e:1234260~ai
+ja:土曜:どよう|meaning_vi|thứ Bảy|jmdict-e:1445580~ai
+ja:虎:とら|meaning_vi|con hổ|jmdict-e:1267610~ai
+ja:ドライブ:ドライブ|meaning_vi|lái xe dạo chơi|jmdict-e:1088580~ai
+ja:トラック:トラック|meaning_vi|xe tải|jmdict-e:1085760~ai
+ja:ドラマ:ドラマ|meaning_vi|phim truyền hình|jmdict-e:1088830~ai
+ja:トランプ:トランプ|meaning_vi|bài tây|jmdict-e:1086410~ai
+ja:取り上げる:とりあげる|meaning_vi|nhặt lên; nêu ra; tịch thu|jmdict-e:1326800~ai
+ja:努力:どりょく|meaning_vi|nỗ lực|jmdict-e:1445130~ai
+ja:ドレス:ドレス|meaning_vi|váy dạ hội|jmdict-e:1089280~ai
+ja:取れる:とれる|meaning_vi|rời ra; hết (đau); lấy được|jmdict-e:1326990~ai
+ja:泥:どろ|meaning_vi|bùn|jmdict-e:1436900~ai
+ja:とん:とん|meaning_vi|cộc (tiếng gõ)|jmdict-e:2629920~ai
+ja:とんでもない:とんでもない|meaning_vi|không thể tưởng tượng; hoàn toàn không|jmdict-e:1008790~ai
+ja:どんな:どんな|meaning_vi|như thế nào; loại gì|jmdict-e:1009330~ai
+ja:どんなに:どんなに|meaning_vi|bao nhiêu; dù thế nào|jmdict-e:1009340~ai
+ja:トンネル:トンネル|meaning_vi|đường hầm|jmdict-e:1087630~ai
+ja:名:な|meaning_vi|tên; danh tiếng|jmdict-e:1531330~ai
+ja:なお:なお|meaning_vi|hơn nữa; vẫn còn|jmdict-e:1349300~ai
+ja:仲:なか|meaning_vi|mối quan hệ|jmdict-e:1425710~ai
+ja:流す:ながす|meaning_vi|cho chảy; xả; lan truyền|jmdict-e:1552120~ai
+ja:なかなか:なかなか|meaning_vi|khá là; mãi mà (không)|jmdict-e:1599420~ai

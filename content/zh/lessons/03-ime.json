@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-zh-ime",
+      "exam": "hsk",
+      "skill": "general",
+      "section": null,
+      "title": "Cài và dùng bộ gõ pinyin (Windows, macOS, Android, iOS)",
+      "level_min": 1,
+      "order": 3,
+      "body_md": "## Mục tiêu\nGõ được chữ Hán bằng pinyin trên máy của bạn để làm bài Viết, đặt câu và tra từ. Tên menu có thể khác theo phiên bản hệ điều hành; nếu không thấy đúng tên thì tìm mục tương tự.\n\n## Nguyên lý chung\n1. Bạn gõ pinyin **không dấu thanh** (ví dụ nihao), bộ gõ hiện danh sách chữ gợi ý.\n2. Chọn bằng phím số 1–9 hoặc phím cách (chọn gợi ý đầu).\n3. Chữ **ü** gõ bằng **v**: nv → 女, lv → 绿. Riêng sau j, q, x, y gõ u như bình thường: xue → 学.\n4. Dấu nháy đơn ngăn cách âm tiết khi nhập nhằng: xi'an (西安) khác xian (先).\n5. Dùng chữ cái đầu để gõ nhanh cụm quen thuộc: nh có thể ra 你好.\nỨng dụng nhận cả chữ giản thể và có thể chấp nhận phồn thể, nhưng bài soạn dùng giản thể, nên hãy chọn bộ gõ **Chinese (Simplified)**.\n\n## Windows 10 / 11\n1. Vào **Settings > Time & language > Language & region**.\n2. Chọn **Add a language**, tìm **Chinese (Simplified, China)**, cài đặt.\n3. Trong mục Options của ngôn ngữ này, kiểm tra bàn phím **Microsoft Pinyin** đã có.\n4. Chuyển bàn phím bằng **Windows + Space**. Khi đang gõ Microsoft Pinyin, phím **Shift** chuyển nhanh giữa gõ chữ Hán và gõ chữ Latin.\n\n## macOS\n1. Vào **System Settings > Keyboard > Text Input > Input Sources > Edit**.\n2. Bấm **+**, chọn **Chinese, Simplified**, rồi thêm **Pinyin - Simplified**.\n3. Chuyển bằng phím **Globe (fn)** hoặc **Control + Space**, tuỳ cài đặt của bạn.\n(Trên bản macOS cũ hơn, menu tương ứng là **System Preferences > Keyboard > Input Sources**.)\n\n## Android\nCách này dùng Gboard; bàn phím khác có thao tác tương tự.\n1. Mở **Settings > System > Languages & input > On-screen keyboard > Gboard > Languages**.\n2. Chọn **Add keyboard**, chọn **Chinese (Simplified)** và kiểu **Pinyin** (loại QWERTY 26 phím).\n3. Khi gõ, bấm biểu tượng quả địa cầu để chuyển giữa tiếng Việt, tiếng Anh và tiếng Trung.\n\n## iOS (iPhone, iPad)\n1. Vào **Settings > General > Keyboard > Keyboards > Add New Keyboard**.\n2. Chọn **Chinese, Simplified**, rồi chọn **Pinyin - QWERTY** (hoặc 10 phím nếu bạn quen kiểu cũ).\n3. Giữ biểu tượng quả địa cầu để chuyển bàn phím. Có thêm kiểu viết tay (Handwriting) nếu bạn chưa nhớ cách đọc của một chữ.\n\n## Mẹo sử dụng\n- Học thuộc cách gõ cho chữ khó: ü bằng v, 儿 hóa gõ r (ví dụ 花儿 gõ huar).\n- Khi bài yêu cầu \"viết chữ theo pinyin\", hãy gõ pinyin của chữ thiếu và chọn chữ đúng theo ngữ cảnh, không chọn bừa chữ đầu danh sách.\n- Tập gõ thẳng cả câu (xiang qu shangdian), bộ gõ sẽ gợi ý từ ghép tốt hơn so với gõ từng chữ.\n- Nếu không gõ được chữ nào, dùng chế độ viết tay hoặc tìm theo bộ thủ để tìm chữ đó rồi học lại âm đọc."
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-b-r-passage-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Gia đình",
+      "topic": "family",
+      "passages": [
+        {
+          "text": "我家有四口人：爸爸、妈妈、姐姐和我。爸爸在医院工作，妈妈是老师，姐姐在大学学习历史。星期天我们常常一起去公园玩，晚上一起做饭。",
+          "pinyin": "Wǒ jiā yǒu sì kǒu rén: bàba, māma, jiějie hé wǒ. Bàba zài yīyuàn gōngzuò, māma shì lǎoshī, jiějie zài dàxué xuéxí lìshǐ. Xīngqītiān wǒmen chángcháng yìqǐ qù gōngyuán wán, wǎnshang yìqǐ zuòfàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "姐姐在哪儿学习历史？",
+          "prompt_pinyin": "Jiějie zài nǎr xuéxí lìshǐ?",
+          "options": [
+            "在大学",
+            "在医院",
+            "在中学"
+          ],
+          "options_pinyin": [
+            "zài dàxué",
+            "zài yīyuàn",
+            "zài zhōngxué"
+          ],
+          "answer": "A",
+          "explanation_vi": "短文说姐姐在大学学习历史。",
+          "evidence": "姐姐在大学学习历史",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "星期天他们常常做什么？",
+          "prompt_pinyin": "Xīngqītiān tāmen chángcháng zuò shénme?",
+          "options": [
+            "去公园玩",
+            "在家看书",
+            "去商店买东西"
+          ],
+          "options_pinyin": [
+            "qù gōngyuán wán",
+            "zài jiā kàn shū",
+            "qù shāngdiàn mǎi dōngxi"
+          ],
+          "answer": "A",
+          "explanation_vi": "短文说星期天常常一起去公园玩。",
+          "evidence": "星期天我们常常一起去公园玩",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-r-passage-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Giờ mở cửa thư viện",
+      "topic": "school",
+      "passages": [
+        {
+          "text": "图书馆星期一到星期五早上八点开门，晚上九点关门。星期六和星期日只上午开，下午不开。借书的人请带好自己的卡。",
+          "pinyin": "Túshūguǎn xīngqī yī dào xīngqī wǔ zǎoshang bā diǎn kāi mén, wǎnshang jiǔ diǎn guān mén. Xīngqī liù hé xīngqīrì zhǐ shàngwǔ kāi, xiàwǔ bù kāi. Jiè shū de rén qǐng dài hǎo zìjǐ de kǎ."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "星期六下午图书馆开吗？",
+          "prompt_pinyin": "Xīngqī liù xiàwǔ túshūguǎn kāi ma?",
+          "options": [
+            "开",
+            "不开",
+            "只开一个小时"
+          ],
+          "options_pinyin": [
+            "kāi",
+            "bù kāi",
+            "zhǐ kāi yí gè xiǎoshí"
+          ],
+          "answer": "B",
+          "explanation_vi": "通知说星期六和星期日下午不开。",
+          "evidence": "下午不开",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "星期一图书馆几点关门？",
+          "prompt_pinyin": "Xīngqī yī túshūguǎn jǐ diǎn guān mén?",
+          "options": [
+            "八点",
+            "九点",
+            "十二点"
+          ],
+          "options_pinyin": [
+            "bā diǎn",
+            "jiǔ diǎn",
+            "shí èr diǎn"
+          ],
+          "answer": "B",
+          "explanation_vi": "通知说星期一到星期五晚上九点关门。",
+          "evidence": "晚上九点关门",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-r-passage-3",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Nhật ký ngày đầu đi học",
+      "topic": "school",
+      "passages": [
+        {
+          "text": "今天是我第一天去新学校。老师和同学都很热情，教室也很干净。可是我找不到图书馆，问了三个人才找到。我觉得，明天一定会更好。",
+          "pinyin": "Jīntiān shì wǒ dì yī tiān qù xīn xuéxiào. Lǎoshī hé tóngxué dōu hěn rèqíng, jiàoshì yě hěn gānjìng. Kěshì wǒ zhǎo bú dào túshūguǎn, wèn le sān gè rén cái zhǎo dào. Wǒ juéde, míngtiān yídìng huì gèng hǎo."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他为什么问了三个人？",
+          "prompt_pinyin": "Tā wèishénme wèn le sān gè rén?",
+          "options": [
+            "他不认识老师",
+            "他想借书",
+            "他找不到图书馆"
+          ],
+          "options_pinyin": [
+            "tā bú rènshi lǎoshī",
+            "tā xiǎng jiè shū",
+            "tā zhǎo bú dào túshūguǎn"
+          ],
+          "answer": "C",
+          "explanation_vi": "他找不到图书馆，所以问了三个人才找到。",
+          "evidence": "我找不到图书馆，问了三个人才找到",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "他觉得新学校怎么样？",
+          "prompt_pinyin": "Tā juéde xīn xuéxiào zěnmeyàng?",
+          "options": [
+            "老师和同学都很热情",
+            "教室不干净",
+            "同学都不认识他"
+          ],
+          "options_pinyin": [
+            "lǎoshī hé tóngxué dōu hěn rèqíng",
+            "jiàoshì bù gānjìng",
+            "tóngxué dōu bú rènshi tā"
+          ],
+          "answer": "A",
+          "explanation_vi": "短文说老师和同学都很热情，教室也很干净。",
+          "evidence": "老师和同学都很热情，教室也很干净",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-r-passage-4",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Đi học muộn",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "text": "昨天晚上下了大雨，今天早上路上有很多水。小明坐公交车去学校，比平时多用了二十分钟，所以迟到了。老师没有生气，因为很多同学也迟到了。",
+          "pinyin": "Zuótiān wǎnshang xià le dà yǔ, jīntiān zǎoshang lùshang yǒu hěn duō shuǐ. Xiǎomíng zuò gōngjiāochē qù xuéxiào, bǐ píngshí duō yòng le èr shí fēnzhōng, suǒyǐ chídào le. Lǎoshī méiyǒu shēngqì, yīnwèi hěn duō tóngxué yě chídào le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小明为什么迟到了？",
+          "prompt_pinyin": "Xiǎomíng wèishénme chídào le?",
+          "options": [
+            "他起床晚了",
+            "路上用的时间比平时长",
+            "他没有坐公交车"
+          ],
+          "options_pinyin": [
+            "tā qǐchuáng wǎn le",
+            "lùshang yòng de shíjiān bǐ píngshí cháng",
+            "tā méiyǒu zuò gōngjiāochē"
+          ],
+          "answer": "B",
+          "explanation_vi": "路上有很多水，坐公交车比平时多用了二十分钟。",
+          "evidence": "比平时多用了二十分钟，所以迟到了",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "老师为什么没有生气？",
+          "prompt_pinyin": "Lǎoshī wèishénme méiyǒu shēngqì?",
+          "options": [
+            "老师不在教室",
+            "小明说对不起了",
+            "很多同学也迟到了"
+          ],
+          "options_pinyin": [
+            "lǎoshī bú zài jiàoshì",
+            "xiǎomíng shuō duìbùqǐ le",
+            "hěn duō tóngxué yě chídào le"
+          ],
+          "answer": "C",
+          "explanation_vi": "短文说因为很多同学也迟到了。",
+          "evidence": "因为很多同学也迟到了",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-r-passage-5",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Kế hoạch du học",
+      "topic": "school",
+      "passages": [
+        {
+          "text": "朋友说中国的大学很不错，我现在每天学习汉语两个小时，希望明年可以去中国留学。我还想先去旅游，看看那里的山和河。",
+          "pinyin": "Péngyou shuō Zhōngguó de dàxué hěn búcuò, wǒ xiànzài měi tiān xuéxí Hànyǔ liǎng gè xiǎoshí, xīwàng míngnián kěyǐ qù Zhōngguó liúxué. Wǒ hái xiǎng xiān qù lǚyóu, kànkan nàlǐ de shān hé hé."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他现在每天学习汉语多长时间？",
+          "prompt_pinyin": "Tā xiànzài měi tiān xuéxí Hànyǔ duō cháng shíjiān?",
+          "options": [
+            "一个小时",
+            "三个小时",
+            "两个小时"
+          ],
+          "options_pinyin": [
+            "yí gè xiǎoshí",
+            "sān gè xiǎoshí",
+            "liǎng gè xiǎoshí"
+          ],
+          "answer": "C",
+          "explanation_vi": "短文说他每天学习汉语两个小时。",
+          "evidence": "我现在每天学习汉语两个小时",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "他打算去中国做什么？",
+          "prompt_pinyin": "Tā dǎsuàn qù Zhōngguó zuò shénme?",
+          "options": [
+            "工作",
+            "留学，还想旅游",
+            "看朋友"
+          ],
+          "options_pinyin": [
+            "gōngzuò",
+            "liúxué, hái xiǎng lǚyóu",
+            "kàn péngyou"
+          ],
+          "answer": "B",
+          "explanation_vi": "短文说他想去中国留学，还想先去旅游。",
+          "evidence": "希望明年可以去中国留学",
+          "skill_tag": "main_idea"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# HSK6 · lô 001 · agent L2A · đầu vào: scripts/zh/data/import/hsk6*.tsv. Dòng: id|field|value|src.
+# Hán Việt: src kanjidic2 là âm chọn lại từ ứng viên nguồn, ai là âm tự điền. Nghĩa, từ loại AI chỉ cho mục nguồn không có.
+hanzi:予|hanviet|dữ|kanjidic2
+hanzi:偷|hanviet|thâu|kanjidic2
+hanzi:扑|hanviet|phác|kanjidic2
+hanzi:吓|hanviet|hách|kanjidic2
+hanzi:艘|hanviet|sưu|kanjidic2
+hanzi:储|hanviet|trữ|kanjidic2
+hanzi:睁|hanviet|tranh|kanjidic2
+hanzi:庞|hanviet|bàng|ai
+hanzi:蚁|hanviet|nghĩ|ai
+hanzi:蚂|hanviet|mã|ai
+hanzi:踩|hanviet|thải|ai
+zh:不耐烦:bu4nai4fan2|zh.pos|adj|ai
+zh:成千上万:cheng2qian1shang4wan4|zh.pos|idiom|ai
+zh:打交道:da3jiao1dao5|zh.pos|v|ai
+zh:大吃一惊:da4chi1yi1jing1|zh.pos|idiom|ai
+zh:大伙儿:da4huo3r5|meaning_vi|mọi người; cả bọn|ai
+hanzi:铺:pù|hanviet|phố|kanjidic2
+zh:多才多艺:duo1cai2duo1yi4|zh.pos|idiom|ai
+hanzi:恶:ě|hanviet|ố|kanjidic2
+zh:恶心:e3xin5|meaning_vi|buồn nôn; ghê tởm|ai
+zh:高新技术:gao1xin1ji4shu4|zh.pos|n|ai
+zh:海内外:hai3nei4wai4|zh.pos|n|ai
+zh:毫不:hao2bu4|zh.pos|adv|ai
+zh:毫无:hao2wu2|zh.pos|v|ai
+zh:局限:ju2xian4|meaning_vi|hạn chế; giới hạn|ai
+zh:千家万户:qian1jia1wan4hu4|zh.pos|idiom|ai
+zh:人工智能:ren2gong1zhi4neng2|zh.pos|n|ai
+zh:人山人海:ren2shan1ren2hai3|zh.pos|idiom|ai
+zh:下功夫:xia4gong1fu5|meaning_vi|bỏ công sức; dồn tâm sức|ai
+zh:下功夫:xia4gong1fu5|zh.pos|v|ai
+zh:小偷儿:xiao3tou1r5|meaning_vi|kẻ trộm|ai
+zh:新媒体:xin1mei2ti3|meaning_vi|phương tiện truyền thông mới|ai
+zh:新能源:xin1neng2yuan2|meaning_vi|năng lượng mới|ai
+zh:一帆风顺:yi1fan1feng1shun4|zh.pos|idiom|ai
+zh:一模一样:yi1mu2yi1yang4|zh.pos|idiom|ai
+zh:衣食住行:yi1shi2zhu4xing2|zh.pos|idiom|ai
+zh:至关重要:zhi4guan1zhong4yao4|zh.pos|adj|ai
+zh:众所周知:zhong4suo3zhou1zhi1|zh.pos|idiom|ai
+zh:自言自语:zi4yan2zi4yu3|zh.pos|idiom|ai

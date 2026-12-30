@@ -1,0 +1,504 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-b-l-dialog-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 现在几点",
+      "topic": "numbers",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "现在几点了？",
+          "pinyin": "Xiànzài jǐ diǎn le?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "差五分八点。",
+          "pinyin": "Chà wǔ fēn bā diǎn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "现在几点？",
+          "prompt_pinyin": "Xiànzài jǐ diǎn?",
+          "options": [
+            "八点零五分",
+            "八点五十分",
+            "七点五十五分"
+          ],
+          "options_pinyin": [
+            "bā diǎn líng wǔ fēn",
+            "bā diǎn wǔ shí fēn",
+            "qī diǎn wǔ shí wǔ fēn"
+          ],
+          "answer": "C",
+          "explanation_vi": "“差五分八点”就是七点五十五分。",
+          "evidence": "差五分八点",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-dialog-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 找小明",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "喂，请问小明在吗？",
+          "pinyin": "Wèi, qǐngwèn Xiǎomíng zài ma?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "他不在，他去超市了。",
+          "pinyin": "Tā bú zài, tā qù chāoshì le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小明去哪儿了？",
+          "prompt_pinyin": "Xiǎomíng qù nǎr le?",
+          "options": [
+            "超市",
+            "学校",
+            "医院"
+          ],
+          "options_pinyin": [
+            "chāoshì",
+            "xuéxiào",
+            "yīyuàn"
+          ],
+          "answer": "A",
+          "explanation_vi": "男的说小明去超市了。",
+          "evidence": "他去超市了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-dialog-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 买鞋",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "这双鞋四百块，那双二百块。",
+          "pinyin": "Zhè shuāng xié sì bǎi kuài, nà shuāng èr bǎi kuài."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我买便宜的那双。",
+          "pinyin": "Wǒ mǎi piányi de nà shuāng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的买的鞋多少钱？",
+          "prompt_pinyin": "Nǚ de mǎi de xié duōshao qián?",
+          "options": [
+            "二百块",
+            "四百块",
+            "六百块"
+          ],
+          "options_pinyin": [
+            "èr bǎi kuài",
+            "sì bǎi kuài",
+            "liù bǎi kuài"
+          ],
+          "answer": "A",
+          "explanation_vi": "女的买便宜的那双，也就是二百块的。",
+          "evidence": "那双二百块",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-dialog-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 早上",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你每天几点起床？",
+          "pinyin": "Nǐ měi tiān jǐ diǎn qǐchuáng?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "六点半，我先跑步，然后吃早饭。",
+          "pinyin": "Liù diǎn bàn, wǒ xiān pǎobù, ránhòu chī zǎofàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的起床以后先做什么？",
+          "prompt_pinyin": "Nán de qǐchuáng yǐhòu xiān zuò shénme?",
+          "options": [
+            "吃早饭",
+            "看新闻",
+            "跑步"
+          ],
+          "options_pinyin": [
+            "chī zǎofàn",
+            "kàn xīnwén",
+            "pǎobù"
+          ],
+          "answer": "C",
+          "explanation_vi": "男的说起床后“先跑步，然后吃早饭”。",
+          "evidence": "我先跑步，然后吃早饭",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-dialog-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 颜色",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你喜欢什么颜色？",
+          "pinyin": "Nǐ xǐhuan shénme yánsè?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我喜欢红色，可是现在穿的这件是黑色的。",
+          "pinyin": "Wǒ xǐhuan hóngsè, kěshì xiànzài chuān de zhè jiàn shì hēisè de."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的喜欢什么颜色？",
+          "prompt_pinyin": "Nǚ de xǐhuan shénme yánsè?",
+          "options": [
+            "黑色",
+            "红色",
+            "白色"
+          ],
+          "options_pinyin": [
+            "hēisè",
+            "hóngsè",
+            "báisè"
+          ],
+          "answer": "B",
+          "explanation_vi": "女的说“我喜欢红色”，黑色只是她现在穿的衣服。",
+          "evidence": "我喜欢红色",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-dialog-6",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 班里的学生",
+      "topic": "school",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你们班有多少个学生？",
+          "pinyin": "Nǐmen bān yǒu duōshao gè xuéshēng?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "二十五个，十个男生，十五个女生。",
+          "pinyin": "Èr shí wǔ gè, shí gè nánshēng, shí wǔ gè nǚshēng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "班里有多少个女生？",
+          "prompt_pinyin": "Bān lǐ yǒu duōshao gè nǚshēng?",
+          "options": [
+            "十个",
+            "二十五个",
+            "十五个"
+          ],
+          "options_pinyin": [
+            "shí gè",
+            "èr shí wǔ gè",
+            "shí wǔ gè"
+          ],
+          "answer": "C",
+          "explanation_vi": "男的说有十五个女生。",
+          "evidence": "十五个女生",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-dialog-7",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 迟到",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你怎么迟到了？",
+          "pinyin": "Nǐ zěnme chídào le?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "路上车太多，我坐了一个小时的车。",
+          "pinyin": "Lùshang chē tài duō, wǒ zuò le yí gè xiǎoshí de chē."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的为什么迟到？",
+          "prompt_pinyin": "Nǚ de wèishénme chídào?",
+          "options": [
+            "路上车太多",
+            "她起床晚了",
+            "她生病了"
+          ],
+          "options_pinyin": [
+            "lùshang chē tài duō",
+            "tā qǐchuáng wǎn le",
+            "tā shēngbìng le"
+          ],
+          "answer": "A",
+          "explanation_vi": "女的说路上车太多。",
+          "evidence": "路上车太多",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-dialog-8",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 留学",
+      "topic": "school",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "明年你打算做什么？",
+          "pinyin": "Míngnián nǐ dǎsuàn zuò shénme?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我打算去中国留学，学习汉语。",
+          "pinyin": "Wǒ dǎsuàn qù Zhōngguó liúxué, xuéxí Hànyǔ."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的明年打算做什么？",
+          "prompt_pinyin": "Nǚ de míngnián dǎsuàn zuò shénme?",
+          "options": [
+            "去中国工作",
+            "去中国留学",
+            "去中国旅游"
+          ],
+          "options_pinyin": [
+            "qù Zhōngguó gōngzuò",
+            "qù Zhōngguó liúxué",
+            "qù Zhōngguó lǚyóu"
+          ],
+          "answer": "B",
+          "explanation_vi": "女的说打算去中国留学。",
+          "evidence": "我打算去中国留学",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-dialog-9",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 修电脑",
+      "topic": "work",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我的电脑坏了，你能帮我看看吗？",
+          "pinyin": "Wǒ de diànnǎo huài le, nǐ néng bāng wǒ kànkan ma?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "可以，我下午有时间。",
+          "pinyin": "Kěyǐ, wǒ xiàwǔ yǒu shíjiān."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的什么时候可以帮忙？",
+          "prompt_pinyin": "Nán de shénme shíhou kěyǐ bāngmáng?",
+          "options": [
+            "晚上",
+            "下午",
+            "现在"
+          ],
+          "options_pinyin": [
+            "wǎnshang",
+            "xiàwǔ",
+            "xiànzài"
+          ],
+          "answer": "B",
+          "explanation_vi": "男的说“我下午有时间”。",
+          "evidence": "我下午有时间",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-dialog-10",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: 银行",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "请问，银行在哪儿？",
+          "pinyin": "Qǐngwèn, yínháng zài nǎr?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "往前走，在右边，就在超市旁边。",
+          "pinyin": "Wǎng qián zǒu, zài yòubian, jiù zài chāoshì pángbiān."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "银行在哪儿？",
+          "prompt_pinyin": "Yínháng zài nǎr?",
+          "options": [
+            "学校旁边",
+            "医院旁边",
+            "超市旁边"
+          ],
+          "options_pinyin": [
+            "xuéxiào pángbiān",
+            "yīyuàn pángbiān",
+            "chāoshì pángbiān"
+          ],
+          "answer": "C",
+          "explanation_vi": "女的说银行在超市旁边。",
+          "evidence": "就在超市旁边",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

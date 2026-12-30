@@ -1,0 +1,141 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s1-r-picture-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_picture",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Câu với tranh: Năm bức tranh",
+      "topic": "daily_life",
+      "image_description": "Sáu bức tranh A–F được mô tả bằng chữ ở phần đoạn văn; ghép mỗi câu với một tranh.",
+      "passages": [
+        {
+          "label": "A",
+          "text": "一个男孩儿在跑步。",
+          "pinyin": "Yí gè nánháir zài pǎobù."
+        },
+        {
+          "label": "B",
+          "text": "一个女孩儿在看书。",
+          "pinyin": "Yí gè nǚháir zài kàn shū."
+        },
+        {
+          "label": "C",
+          "text": "一只猫在喝牛奶。",
+          "pinyin": "Yì zhī māo zài hē niúnǎi."
+        },
+        {
+          "label": "D",
+          "text": "一家人在吃饭。",
+          "pinyin": "Yì jiārén zài chīfàn."
+        },
+        {
+          "label": "E",
+          "text": "学生们在上课。",
+          "pinyin": "Xuéshengmen zài shàngkè."
+        },
+        {
+          "label": "F",
+          "text": "一个人在游泳。",
+          "pinyin": "Yí gè rén zài yóuyǒng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "他每天早上都去跑步。",
+          "prompt_pinyin": "Tā měitiān zǎoshang dōu qù pǎobù.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "A",
+          "explanation_vi": "Câu nói về việc 跑步 (chạy bộ), khớp tranh A.",
+          "evidence": "一个男孩儿在跑步",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "它最喜欢喝牛奶。",
+          "prompt_pinyin": "Tā zuì xǐhuan hē niúnǎi.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "C",
+          "explanation_vi": "它 chỉ con vật, 喝牛奶 khớp tranh C (mèo uống sữa).",
+          "evidence": "一只猫在喝牛奶",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "妈妈做了很多菜，大家都很高兴。",
+          "prompt_pinyin": "Māma zuò le hěn duō cài, dàjiā dōu hěn gāoxìng.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "D",
+          "explanation_vi": "Nấu nhiều món, mọi người vui: cả nhà ăn cơm (tranh D).",
+          "evidence": "一家人在吃饭",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "老师说得很慢，大家都听得懂。",
+          "prompt_pinyin": "Lǎoshī shuō de hěn màn, dàjiā dōu tīng de dǒng.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "E",
+          "explanation_vi": "Có 老师 và đang nghe giảng: học sinh đang học (tranh E).",
+          "evidence": "学生们在上课",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "她很喜欢看书，每天都看两个小时。",
+          "prompt_pinyin": "Tā hěn xǐhuan kàn shū, měitiān dōu kàn liǎng gè xiǎoshí.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "B",
+          "explanation_vi": "Chữ 看书 (đọc sách) khớp tranh B.",
+          "evidence": "一个女孩儿在看书",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

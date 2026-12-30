@@ -1,0 +1,189 @@
+{
+  "tasks": [
+    {
+      "id": "zh-hsk4-w-sentence-b1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "data": "ai",
+        "tips_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đặt câu: 堵车",
+      "topic": "transport",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một hàng dài ô tô đứng yên trên đường giờ cao điểm.",
+      "keywords": [
+        "堵车"
+      ],
+      "min_chars": 8,
+      "time_minutes": 4,
+      "tips_vi": "堵车 là động từ ly hợp, không mang tân ngữ: 路上堵车了 / 堵车很严重.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "下班的时候路上堵车很严重。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "因为堵车，他上班迟到了。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-w-sentence-b2",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "data": "ai",
+        "tips_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đặt câu: 暖和",
+      "topic": "weather",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: ánh nắng mùa xuân, một gia đình đang đi dạo trong công viên.",
+      "keywords": [
+        "暖和"
+      ],
+      "min_chars": 8,
+      "time_minutes": 4,
+      "tips_vi": "暖和 là tính từ: 天气暖和了 / 越来越暖和.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "春天到了，天气越来越暖和了。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "今天很暖和，我们去公园散步吧。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-w-sentence-b3",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "data": "ai",
+        "tips_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đặt câu: 包子",
+      "topic": "food",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một đĩa bánh bao nóng hổi trên bàn ăn sáng.",
+      "keywords": [
+        "包子"
+      ],
+      "min_chars": 8,
+      "time_minutes": 4,
+      "tips_vi": "Lượng từ cho 包子 là 个; có thể dùng 刚……的 để tả bánh vừa ra lò.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "这些包子是刚做好的，很香。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "我早饭吃了两个包子。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-w-sentence-b4",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "data": "ai",
+        "tips_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đặt câu: 表扬",
+      "topic": "education",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: cô giáo mỉm cười khen một học sinh trước lớp.",
+      "keywords": [
+        "表扬"
+      ],
+      "min_chars": 8,
+      "time_minutes": 4,
+      "tips_vi": "Có thể dùng câu bị động: 被老师表扬了; hoặc 表扬 + người.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "他今天被老师表扬了。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "老师表扬了认真完成作业的同学。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-w-sentence-b5",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "data": "ai",
+        "tips_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đặt câu: 收拾",
+      "topic": "travel",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một người đang xếp quần áo vào va li trước chuyến đi.",
+      "keywords": [
+        "收拾"
+      ],
+      "min_chars": 8,
+      "time_minutes": 4,
+      "tips_vi": "Dùng 收拾 + 行李/房间; có thể thêm 好 làm bổ ngữ kết quả: 收拾好了.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "他正在收拾明天旅行要带的行李。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "行李我已经收拾好了。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    }
+  ]
+}

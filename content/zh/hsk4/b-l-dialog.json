@@ -1,0 +1,662 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk4-b-l-dialog-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 寄包裹",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我想把这个包裹寄到广州，大概几天能到？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "普通的要五天，快递的话两天就到，不过要多付二十块。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "如果选快递，包裹几天能到？",
+          "options": [
+            "一天",
+            "五天",
+            "两天",
+            "一个星期"
+          ],
+          "answer": "C",
+          "explanation_vi": "Gửi nhanh (快递) hai ngày là đến, phải trả thêm 20 tệ; gửi thường mất 5 ngày.",
+          "evidence": "快递的话两天就到",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 看比赛",
+      "topic": "leisure",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "今晚的足球比赛你看了吗？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "看了，最后五分钟才进球，太精彩了！"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的觉得比赛怎么样？",
+          "options": [
+            "很无聊",
+            "很精彩",
+            "时间太长",
+            "结果不公平"
+          ],
+          "answer": "B",
+          "explanation_vi": "Cô ấy nói phút cuối mới ghi bàn, \"太精彩了\" (quá hấp dẫn).",
+          "evidence": "太精彩了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 请假",
+      "topic": "work",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "经理，我孩子发烧了，下午想请半天假。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "去吧，工作的事明天再说，孩子要紧。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的为什么要请假？",
+          "options": [
+            "她孩子发烧了",
+            "她自己生病了",
+            "她要去面试",
+            "她要去机场"
+          ],
+          "answer": "A",
+          "explanation_vi": "Con của cô ấy bị sốt nên xin nghỉ nửa ngày.",
+          "evidence": "我孩子发烧了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 问路",
+      "topic": "transport",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "请问，去国家博物馆怎么走？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "一直往前走，到第二个路口往左拐，就在银行对面。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "博物馆在哪儿？",
+          "options": [
+            "第一个路口",
+            "银行旁边",
+            "银行对面",
+            "路口右边"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đi thẳng, đến ngã tư thứ hai rẽ trái, bảo tàng ở đối diện ngân hàng.",
+          "evidence": "就在银行对面",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 换座位",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "先生，不好意思，能跟您换一下座位吗？我想和我女儿坐在一起。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "没问题，我坐哪儿都一样。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的为什么想换座位？",
+          "options": [
+            "想和女儿坐在一起",
+            "想坐在窗户旁边",
+            "座位太小了",
+            "旁边太吵"
+          ],
+          "answer": "A",
+          "explanation_vi": "Cô ấy muốn ngồi cùng con gái.",
+          "evidence": "我想和我女儿坐在一起",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-6",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 空调",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "房间里怎么这么热？空调没开吗？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "开了，可能是坏了，一直不凉快。我已经给师傅打电话了。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的已经做了什么？",
+          "options": [
+            "打开了窗户",
+            "给师傅打了电话",
+            "买了新空调",
+            "换了房间"
+          ],
+          "answer": "B",
+          "explanation_vi": "Điều hòa có lẽ hỏng, cô ấy đã gọi thợ.",
+          "evidence": "我已经给师傅打电话了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-7",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 迟到",
+      "topic": "education",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你今天怎么又迟到了？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "对不起，我的闹钟没响，醒来的时候已经八点了。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的为什么迟到了？",
+          "options": [
+            "路上堵车",
+            "他生病了",
+            "闹钟没响",
+            "他忘了时间"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đồng hồ báo thức không kêu nên dậy muộn.",
+          "evidence": "我的闹钟没响",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-8",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 减肥",
+      "topic": "health",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你晚饭怎么只吃一个苹果？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我在减肥，医生说我得减五公斤。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的为什么只吃苹果？",
+          "options": [
+            "她不饿",
+            "苹果很便宜",
+            "她在减肥",
+            "她不喜欢米饭"
+          ],
+          "answer": "C",
+          "explanation_vi": "Cô ấy đang giảm cân, bác sĩ bảo phải giảm 5 kg.",
+          "evidence": "我在减肥",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-9",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 打印",
+      "topic": "work",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "小刘，这份材料帮我打印二十份，下午开会用。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好的，打印机好像没纸了，我先去拿一些。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的先要做什么？",
+          "options": [
+            "去开会",
+            "去拿纸",
+            "修打印机",
+            "给经理打电话"
+          ],
+          "answer": "B",
+          "explanation_vi": "Máy in hết giấy nên anh ấy trước tiên đi lấy giấy.",
+          "evidence": "我先去拿一些",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-10",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 电影",
+      "topic": "leisure",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "这部电影听说很感人，我们一起去看吧？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我上周已经看过了，确实不错，你和别人去吧。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "关于女的，可以知道什么？",
+          "options": [
+            "不喜欢看电影",
+            "这周没有时间",
+            "已经看过这部电影",
+            "想看别的电影"
+          ],
+          "answer": "C",
+          "explanation_vi": "Cô ấy đã xem phim đó tuần trước rồi.",
+          "evidence": "我上周已经看过了",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-11",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 买水果",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "这葡萄怎么卖？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "十块钱一斤，您买两斤的话，我算您十八块。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "买两斤葡萄要多少钱？",
+          "options": [
+            "十块",
+            "十八块",
+            "二十块",
+            "二十二块"
+          ],
+          "answer": "B",
+          "explanation_vi": "Giá 10 tệ/cân nhưng mua hai cân người bán tính 18 tệ.",
+          "evidence": "我算您十八块",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-12",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 手机",
+      "topic": "technology",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你的手机怎么又没电了？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "这部手机用了四年了，电池不行了，我打算换个新的。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的打算做什么？",
+          "options": [
+            "修手机",
+            "借男的的手机",
+            "买充电器",
+            "换新手机"
+          ],
+          "answer": "D",
+          "explanation_vi": "Pin điện thoại đã yếu sau 4 năm, cô ấy định đổi máy mới.",
+          "evidence": "我打算换个新的",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-13",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 签证",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你的签证办好了吗？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "还没有，材料交上去了，他们说要等十个工作日。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的的签证现在怎么样？",
+          "options": [
+            "已经办好了",
+            "材料还没交",
+            "正在等结果",
+            "被拒绝了"
+          ],
+          "answer": "C",
+          "explanation_vi": "Hồ sơ đã nộp, phải chờ 10 ngày làm việc → đang chờ kết quả.",
+          "evidence": "材料交上去了",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-dialog-14",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 聚会",
+      "topic": "leisure",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "明天的聚会你来吗？大家都很想见你。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我肯定去，不过可能会晚一点儿，我得先去接孩子。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的为什么会晚到？",
+          "options": [
+            "要先接孩子",
+            "要加班",
+            "要去买礼物",
+            "不认识路"
+          ],
+          "answer": "A",
+          "explanation_vi": "Cô ấy phải đón con trước nên có thể đến muộn.",
+          "evidence": "我得先去接孩子",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

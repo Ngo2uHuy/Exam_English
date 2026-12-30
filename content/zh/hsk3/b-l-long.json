@@ -1,0 +1,459 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-b-l-long-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Bài dài: 爬山",
+      "topic": "hobby",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "这个星期天天气很好，我们去爬山吧。",
+          "pinyin": "Zhège xīngqītiān tiānqì hěn hǎo, wǒmen qù pá shān ba."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "好啊，我早就想去了。几点出发？",
+          "pinyin": "Hǎo a, wǒ zǎo jiù xiǎng qù le. Jǐ diǎn chūfā?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "早上七点，我们先坐地铁，再坐公交车。",
+          "pinyin": "Zǎoshang qī diǎn, wǒmen xiān zuò dìtiě, zài zuò gōngjiāochē."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "要带吃的吗？",
+          "pinyin": "Yào dài chī de ma?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "带一些水果和水就行，面包我已经买了。",
+          "pinyin": "Dài yìxiē shuǐguǒ hé shuǐ jiù xíng, miànbāo wǒ yǐjīng mǎi le."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那我带上相机，我们多照几张照片。",
+          "pinyin": "Nà wǒ dài shàng xiàngjī, wǒmen duō zhào jǐ zhāng zhàopiàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们怎么去爬山？",
+          "prompt_pinyin": "Tāmen zěnme qù pá shān?",
+          "options": [
+            "先坐地铁再坐公交车",
+            "坐出租车去",
+            "骑自行车去"
+          ],
+          "options_pinyin": [
+            "xiān zuò dìtiě zài zuò gōngjiāochē",
+            "zuò chūzūchē qù",
+            "qí zìxíngchē qù"
+          ],
+          "answer": "A",
+          "explanation_vi": "男的说先坐地铁，再坐公交车。",
+          "evidence": "我们先坐地铁，再坐公交车",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "女的要带什么？",
+          "prompt_pinyin": "Nǚ de yào dài shénme?",
+          "options": [
+            "面包",
+            "水果",
+            "相机"
+          ],
+          "options_pinyin": [
+            "miànbāo",
+            "shuǐguǒ",
+            "xiàngjī"
+          ],
+          "answer": "C",
+          "explanation_vi": "女的说她带相机。",
+          "evidence": "那我带上相机",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-long-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Bài dài: 搬家",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你听说了吗？小红下个月要搬家了。",
+          "pinyin": "Nǐ tīngshuō le ma? Xiǎohóng xià gè yuè yào bānjiā le."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "真的吗？她搬到哪儿去？",
+          "pinyin": "Zhēn de ma? Tā bān dào nǎr qù?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "搬到学校附近，因为她的新工作在那里。",
+          "pinyin": "Bān dào xuéxiào fùjìn, yīnwèi tā de xīn gōngzuò zài nàlǐ."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那太好了，她以后不用每天坐一个小时的车了。",
+          "pinyin": "Nà tài hǎo le, tā yǐhòu búyòng měi tiān zuò yí gè xiǎoshí de chē le."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "对，而且她的新房子有两个房间，很大。",
+          "pinyin": "Duì, érqiě tā de xīn fángzi yǒu liǎng gè fángjiān, hěn dà."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小红为什么搬家？",
+          "prompt_pinyin": "Xiǎohóng wèishénme bānjiā?",
+          "options": [
+            "房子太小了",
+            "她要去别的城市",
+            "她的新工作在学校附近"
+          ],
+          "options_pinyin": [
+            "fángzi tài xiǎo le",
+            "tā yào qù biéde chéngshì",
+            "tā de xīn gōngzuò zài xuéxiào fùjìn"
+          ],
+          "answer": "C",
+          "explanation_vi": "男的说因为她的新工作在学校附近。",
+          "evidence": "因为她的新工作在那里",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "小红的新房子怎么样？",
+          "prompt_pinyin": "Xiǎohóng de xīn fángzi zěnmeyàng?",
+          "options": [
+            "离地铁很近",
+            "有两个房间，很大",
+            "很便宜"
+          ],
+          "options_pinyin": [
+            "lí dìtiě hěn jìn",
+            "yǒu liǎng gè fángjiān, hěn dà",
+            "hěn piányi"
+          ],
+          "answer": "B",
+          "explanation_vi": "男的说新房子有两个房间，很大。",
+          "evidence": "她的新房子有两个房间，很大",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-long-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Bài dài: 老师的通知",
+      "topic": "school",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "同学们，请注意。明天上午的汉语课不上了，因为我要去开会。下午两点我们在教室里复习课文，请大家带好课本和笔记本。星期五我们考试。",
+          "pinyin": "Tóngxuémen, qǐng zhùyì. Míngtiān shàngwǔ de Hànyǔ kè bú shàng le, yīnwèi wǒ yào qù kāihuì. Xiàwǔ liǎng diǎn wǒmen zài jiàoshì lǐ fùxí kèwén, qǐng dàjiā dài hǎo kèběn hé bǐjìběn. Xīngqī wǔ wǒmen kǎoshì."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "明天上午怎么样？",
+          "prompt_pinyin": "Míngtiān shàngwǔ zěnmeyàng?",
+          "options": [
+            "有考试",
+            "去公园",
+            "不上课"
+          ],
+          "options_pinyin": [
+            "yǒu kǎoshì",
+            "qù gōngyuán",
+            "bú shàngkè"
+          ],
+          "answer": "C",
+          "explanation_vi": "老师说明天上午的汉语课不上了。",
+          "evidence": "明天上午的汉语课不上了",
+          "skill_tag": "main_idea"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "明天下午要带什么？",
+          "prompt_pinyin": "Míngtiān xiàwǔ yào dài shénme?",
+          "options": [
+            "词典和手机",
+            "课本和笔记本",
+            "电脑和笔"
+          ],
+          "options_pinyin": [
+            "cídiǎn hé shǒujī",
+            "kèběn hé bǐjìběn",
+            "diànnǎo hé bǐ"
+          ],
+          "answer": "B",
+          "explanation_vi": "老师让大家带好课本和笔记本。",
+          "evidence": "请大家带好课本和笔记本",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-long-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Bài dài: 打电话",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "喂，你好。",
+          "pinyin": "Wèi, nǐhǎo."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "阿姨好，我是小红的同学。小红在家吗？",
+          "pinyin": "Āyí hǎo, wǒ shì Xiǎohóng de tóngxué. Xiǎohóng zài jiā ma?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "她出去了，去图书馆了。",
+          "pinyin": "Tā chūqù le, qù túshūguǎn le."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "她几点能回来？",
+          "pinyin": "Tā jǐ diǎn néng huílái?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "大概五点吧，你有什么事吗？",
+          "pinyin": "Dàgài wǔ diǎn ba, nǐ yǒu shénme shì ma?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我想问问她明天的作业是什么。",
+          "pinyin": "Wǒ xiǎng wènwen tā míngtiān de zuòyè shì shénme."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "好，我让她给你打电话。",
+          "pinyin": "Hǎo, wǒ ràng tā gěi nǐ dǎdiànhuà."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的为什么给小红打电话？",
+          "prompt_pinyin": "Nán de wèishénme gěi Xiǎohóng dǎdiànhuà?",
+          "options": [
+            "借一本书",
+            "问明天的作业",
+            "请她吃饭"
+          ],
+          "options_pinyin": [
+            "jiè yì běn shū",
+            "wèn míngtiān de zuòyè",
+            "qǐng tā chī fàn"
+          ],
+          "answer": "B",
+          "explanation_vi": "男的说想问明天的作业是什么。",
+          "evidence": "我想问问她明天的作业是什么",
+          "skill_tag": "purpose"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "小红现在在哪儿？",
+          "prompt_pinyin": "Xiǎohóng xiànzài zài nǎr?",
+          "options": [
+            "在图书馆",
+            "在学校",
+            "在家"
+          ],
+          "options_pinyin": [
+            "zài túshūguǎn",
+            "zài xuéxiào",
+            "zài jiā"
+          ],
+          "answer": "A",
+          "explanation_vi": "女的说小红去图书馆了。",
+          "evidence": "她出去了，去图书馆了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-l-long-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Nghe – Bài dài: 机场",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你的行李多吗？",
+          "pinyin": "Nǐ de xíngli duō ma?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "不多，只有一个箱子和一个包。",
+          "pinyin": "Bù duō, zhǐyǒu yí gè xiāngzi hé yí gè bāo."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "飞机几点起飞？",
+          "pinyin": "Fēijī jǐ diǎn qǐfēi?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "飞机是十点二十的，可是晚点了，要十一点才起飞。",
+          "pinyin": "Fēijī shì shí diǎn èr shí de, kěshì wǎndiǎn le, yào shí yì diǎn cái qǐfēi."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "那我们先去吃点东西吧。",
+          "pinyin": "Nà wǒmen xiān qù chī diǎn dōngxi ba."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "好，我有点儿饿了。",
+          "pinyin": "Hǎo, wǒ yǒudiǎnr è le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "飞机几点起飞？",
+          "prompt_pinyin": "Fēijī jǐ diǎn qǐfēi?",
+          "options": [
+            "十一点",
+            "十点二十",
+            "十二点"
+          ],
+          "options_pinyin": [
+            "shí yì diǎn",
+            "shí diǎn èr shí",
+            "shí èr diǎn"
+          ],
+          "answer": "A",
+          "explanation_vi": "飞机晚点了，十一点才起飞。",
+          "evidence": "要十一点才起飞",
+          "skill_tag": "numbers_spelling"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "他们接下来要做什么？",
+          "prompt_pinyin": "Tāmen jiē xiàlái yào zuò shénme?",
+          "options": [
+            "去买票",
+            "回家休息",
+            "去吃东西"
+          ],
+          "options_pinyin": [
+            "qù mǎi piào",
+            "huí jiā xiūxi",
+            "qù chī dōngxi"
+          ],
+          "answer": "C",
+          "explanation_vi": "男的提议先去吃点东西，女的同意。",
+          "evidence": "那我们先去吃点东西吧",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

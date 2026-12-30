@@ -1,0 +1,1254 @@
+{
+ "items": [
+  {
+   "id": "toeic-l-p2-201",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 1,
+   "title": "Question-response 1",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Who has the key to the supply cabinet?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Yes, it's locked.",
+      "Ms. Ortiz keeps it at her desk.",
+      "The supplies arrived on Monday."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu hỏi “Who has the key to the supply cabinet?” được đáp hợp lý bằng “Ms. Ortiz keeps it at her desk.”. A sai: Yes/No không trả lời được câu hỏi có từ để hỏi. C sai: lặp âm/từ trong câu hỏi nhưng lạc ý.",
+     "evidence": "Who has the key to the supply cabinet?",
+     "skill_tag": "detail",
+     "trap_vi": "Câu hỏi Who cần người hoặc nơi có thể tìm người."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "supply cabinet",
+     "meaning_vi": "tủ văn phòng phẩm"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-202",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 1,
+   "title": "Question-response 2",
+   "topic": "schedule",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "When does the pharmacy close today?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "At eight, I believe.",
+      "It's close to the bank.",
+      "Some cold medicine."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu hỏi “When does the pharmacy close today?” được đáp hợp lý bằng “At eight, I believe.”. B sai: close ở đây là gần, không phải đóng cửa. C sai: trả lời What.",
+     "evidence": "When does the pharmacy close today?",
+     "skill_tag": "detail",
+     "trap_vi": "close vừa là đóng cửa vừa là gần."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "pharmacy",
+     "meaning_vi": "hiệu thuốc"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-203",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 1,
+   "title": "Question-response 3",
+   "topic": "travel",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Where can I buy a train ticket?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "About two hours.",
+      "No, the train was full.",
+      "There's a machine by the entrance."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu hỏi “Where can I buy a train ticket?” được đáp hợp lý bằng “There's a machine by the entrance.”. A sai: trả lời How long. B sai: Yes/No không trả lời được câu hỏi có từ để hỏi.",
+     "evidence": "Where can I buy a train ticket?",
+     "skill_tag": "detail",
+     "trap_vi": "Where cần địa điểm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "entrance",
+     "meaning_vi": "lối vào"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-204",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 1,
+   "title": "Question-response 4",
+   "topic": "dining",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Would you like some coffee?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The copier is out of order.",
+      "A table for four.",
+      "No, thanks, I just had some."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu hỏi “Would you like some coffee?” được đáp hợp lý bằng “No, thanks, I just had some.”. A sai: lạc chủ đề (coffee/copy). B sai: lạc chủ đề đặt bàn.",
+     "evidence": "Would you like some coffee?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Lời mời được đáp bằng chấp nhận hoặc từ chối lịch sự."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "would you like",
+     "meaning_vi": "bạn có muốn"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-205",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 2,
+   "title": "Question-response 5",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Why was the staff meeting postponed?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "In the second-floor lounge.",
+      "The director's flight was delayed.",
+      "I'll post it on the board."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu hỏi “Why was the staff meeting postponed?” được đáp hợp lý bằng “The director's flight was delayed.”. A sai: trả lời Where. C sai: post gần âm postpone.",
+     "evidence": "Why was the staff meeting postponed?",
+     "skill_tag": "detail",
+     "trap_vi": "postpone và post dễ gây nhiễu."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "postpone",
+     "meaning_vi": "hoãn"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-206",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 2,
+   "title": "Question-response 6",
+   "topic": "equipment",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "How often is the elevator inspected?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Twice a year.",
+      "On the tenth floor.",
+      "Yes, I expect so."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu hỏi “How often is the elevator inspected?” được đáp hợp lý bằng “Twice a year.”. B sai: trả lời Where. C sai: expect gần âm inspect.",
+     "evidence": "How often is the elevator inspected?",
+     "skill_tag": "detail",
+     "trap_vi": "How often hỏi tần suất."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "inspect",
+     "meaning_vi": "kiểm tra"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-207",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 2,
+   "title": "Question-response 7",
+   "topic": "hr",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Has the new intern finished orientation?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The orientation of the building.",
+      "She's in the last session now.",
+      "A summer internship."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu hỏi “Has the new intern finished orientation?” được đáp hợp lý bằng “She's in the last session now.”. A sai: lặp âm/từ trong câu hỏi nhưng lạc ý. C sai: lặp âm/từ trong câu hỏi nhưng lạc ý.",
+     "evidence": "Has the new intern finished orientation?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Câu trả lời gián tiếp ngụ ý chưa xong."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "orientation",
+     "meaning_vi": "buổi định hướng"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-208",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 2,
+   "title": "Question-response 8",
+   "topic": "sales",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Which brochure should we send to the client?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The one with the updated prices.",
+      "By express mail.",
+      "He's a regular client."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu hỏi “Which brochure should we send to the client?” được đáp hợp lý bằng “The one with the updated prices.”. B sai: trả lời How. C sai: lặp âm/từ trong câu hỏi nhưng lạc ý.",
+     "evidence": "Which brochure should we send to the client?",
+     "skill_tag": "detail",
+     "trap_vi": "Which one thường được đáp bằng The one..."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "brochure",
+     "meaning_vi": "tờ giới thiệu"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-209",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 2,
+   "title": "Question-response 9",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Could you help me move these filing cabinets?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I saw that movie too.",
+      "The files are alphabetical.",
+      "Sure, right after this call."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu hỏi “Could you help me move these filing cabinets?” được đáp hợp lý bằng “Sure, right after this call.”. A sai: move gần âm movie. B sai: lặp âm/từ trong câu hỏi nhưng lạc ý.",
+     "evidence": "Could you help me move these filing cabinets?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Lời nhờ được đồng ý kèm điều kiện thời gian."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "filing cabinet",
+     "meaning_vi": "tủ hồ sơ"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-210",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 2,
+   "title": "Question-response 10",
+   "topic": "travel",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Are you driving to the trade fair or taking the bus?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Yes, it's a fair price.",
+      "The bus stop was repainted.",
+      "I'm getting a ride with Kenji."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu hỏi “Are you driving to the trade fair or taking the bus?” được đáp hợp lý bằng “I'm getting a ride with Kenji.”. A sai: câu hỏi lựa chọn không đáp Yes; fair lạc nghĩa. B sai: lặp âm/từ trong câu hỏi nhưng lạc ý.",
+     "evidence": "Are you driving to the trade fair or taking the bus?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp án có thể chọn phương án thứ ba."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "get a ride",
+     "meaning_vi": "đi nhờ xe"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-211",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 3,
+   "title": "Question-response 11",
+   "topic": "finance",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "The quarterly budget looks tight, doesn't it?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The belt is a bit tight.",
+      "We may have to delay the renovation.",
+      "Every three months."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu hỏi “The quarterly budget looks tight, doesn't it?” được đáp hợp lý bằng “We may have to delay the renovation.”. A sai: lặp âm/từ trong câu hỏi nhưng lạc ý. C sai: giải nghĩa quarterly, không phản hồi.",
+     "evidence": "The quarterly budget looks tight, doesn't it?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Câu hỏi đuôi về nhận xét, đáp bằng hệ quả."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "tight",
+     "meaning_vi": "eo hẹp"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-212",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 3,
+   "title": "Question-response 12",
+   "topic": "it",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "Why don't we ask IT to look at the projector?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "I already sent them a request.",
+      "Because the project is over.",
+      "It looks very nice."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu hỏi “Why don't we ask IT to look at the projector?” được đáp hợp lý bằng “I already sent them a request.”. B sai: project gần âm projector. C sai: lặp âm/từ trong câu hỏi nhưng lạc ý.",
+     "evidence": "Why don't we ask IT to look at the projector?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Why don't we là đề nghị, không phải hỏi lý do."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "request",
+     "meaning_vi": "yêu cầu"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-213",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 3,
+   "title": "Question-response 13",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Where did you put the signed contracts?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Yes, I signed them.",
+      "Didn't Priya pick them up this morning?",
+      "For another twelve months."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu hỏi “Where did you put the signed contracts?” được đáp hợp lý bằng “Didn't Priya pick them up this morning?”. A sai: Yes/No không trả lời được câu hỏi có từ để hỏi. C sai: trả lời How long.",
+     "evidence": "Where did you put the signed contracts?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp bằng câu hỏi ngược là đáp án hợp lệ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "contract",
+     "meaning_vi": "hợp đồng"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-214",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 3,
+   "title": "Question-response 14",
+   "topic": "events",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "Who's going to introduce the keynote speaker?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The program hasn't been finalized yet.",
+      "A very informative speech.",
+      "The speakers are in the storage room."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu hỏi “Who's going to introduce the keynote speaker?” được đáp hợp lý bằng “The program hasn't been finalized yet.”. B sai: lạc ý. C sai: speakers nghĩa là loa.",
+     "evidence": "Who's going to introduce the keynote speaker?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Chưa biết cũng là câu trả lời."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "keynote",
+     "meaning_vi": "bài phát biểu chính"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-215",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 3,
+   "title": "Question-response 15",
+   "topic": "shipping",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Didn't the replacement parts arrive yesterday?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "He left the party early.",
+      "I can replace the light.",
+      "Only about half of them did."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu hỏi “Didn't the replacement parts arrive yesterday?” được đáp hợp lý bằng “Only about half of them did.”. A sai: parts gần âm party. B sai: lặp âm/từ trong câu hỏi nhưng lạc ý.",
+     "evidence": "Didn't the replacement parts arrive yesterday?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Câu hỏi phủ định vẫn đáp theo sự thật."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "replacement part",
+     "meaning_vi": "linh kiện thay thế"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-216",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 3,
+   "title": "Question-response 16",
+   "topic": "hr",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "How should I submit my expense report?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "It was quite expensive.",
+      "Upload it to the finance portal.",
+      "By the end of the week."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu hỏi “How should I submit my expense report?” được đáp hợp lý bằng “Upload it to the finance portal.”. A sai: expensive gần âm expense. C sai: trả lời When.",
+     "evidence": "How should I submit my expense report?",
+     "skill_tag": "detail",
+     "trap_vi": "How hỏi cách thức, không phải hạn."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "expense report",
+     "meaning_vi": "bản kê chi phí"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-217",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 3,
+   "title": "Question-response 17",
+   "topic": "retail",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "Do you know why the store is so busy today?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The holiday sale just started.",
+      "No, I'm not busy this evening.",
+      "It's on the corner of Elm Street."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu hỏi “Do you know why the store is so busy today?” được đáp hợp lý bằng “The holiday sale just started.”. B sai: lặp âm/từ trong câu hỏi nhưng lạc ý. C sai: trả lời Where.",
+     "evidence": "Do you know why the store is so busy today?",
+     "skill_tag": "detail",
+     "trap_vi": "Câu hỏi gián tiếp: trọng tâm là why."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "holiday sale",
+     "meaning_vi": "đợt giảm giá lễ"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-218",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 3,
+   "title": "Question-response 18",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "I can't get the printer to connect to my laptop."
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "A ream of paper.",
+      "The connecting flight is at noon.",
+      "Try restarting both of them."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu hỏi “I can't get the printer to connect to my laptop.” được đáp hợp lý bằng “Try restarting both of them.”. A sai: lạc ý. B sai: connect lạc nghĩa.",
+     "evidence": "I can't get the printer to connect to my laptop.",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Câu trần thuật nêu vấn đề, đáp bằng giải pháp."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "connect",
+     "meaning_vi": "kết nối"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-219",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 4,
+   "title": "Question-response 19",
+   "topic": "meeting",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Should we hold the client lunch here or at a restaurant?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Yes, we should.",
+      "I had a sandwich.",
+      "Which would be easier for the Osaka team?"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu hỏi “Should we hold the client lunch here or at a restaurant?” được đáp hợp lý bằng “Which would be easier for the Osaka team?”. A sai: câu lựa chọn không đáp Yes. B sai: lạc ý.",
+     "evidence": "Should we hold the client lunch here or at a restaurant?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Đáp bằng câu hỏi làm rõ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "hold",
+     "meaning_vi": "tổ chức"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-220",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 4,
+   "title": "Question-response 20",
+   "topic": "marketing",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "When will the new advertisements go online?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "We're still waiting for legal approval.",
+      "On several popular websites.",
+      "The line was very long."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu hỏi “When will the new advertisements go online?” được đáp hợp lý bằng “We're still waiting for legal approval.”. B sai: trả lời Where. C sai: line gần âm online.",
+     "evidence": "When will the new advertisements go online?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Không nêu thời gian cụ thể vẫn đúng."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "approval",
+     "meaning_vi": "sự phê duyệt"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-221",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 4,
+   "title": "Question-response 21",
+   "topic": "facilities",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Weren't we supposed to have the carpets cleaned this week?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "A green one would look better.",
+      "The crew rescheduled for Friday.",
+      "I suppose it's in the car."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu hỏi “Weren't we supposed to have the carpets cleaned this week?” được đáp hợp lý bằng “The crew rescheduled for Friday.”. A sai: lạc ý. C sai: suppose/car gây nhiễu âm.",
+     "evidence": "Weren't we supposed to have the carpets cleaned this week?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "be supposed to hỏi kế hoạch đã định."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "reschedule",
+     "meaning_vi": "đổi lịch"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-222",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 4,
+   "title": "Question-response 22",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Can I borrow your calculator for a moment?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The accountant calculated it.",
+      "It only took a moment.",
+      "Mine's on the shelf behind you."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu hỏi “Can I borrow your calculator for a moment?” được đáp hợp lý bằng “Mine's on the shelf behind you.”. A sai: lặp âm/từ trong câu hỏi nhưng lạc ý. B sai: lặp âm/từ trong câu hỏi nhưng lạc ý.",
+     "evidence": "Can I borrow your calculator for a moment?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Chỉ chỗ để là đồng ý ngầm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "borrow",
+     "meaning_vi": "mượn"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-223",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 4,
+   "title": "Question-response 23",
+   "topic": "hr",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "I heard Mr. Abara is transferring to the Lisbon office."
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Who's going to take over his accounts?",
+      "The bus transfer is free.",
+      "Yes, I hear you clearly."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Câu hỏi “I heard Mr. Abara is transferring to the Lisbon office.” được đáp hợp lý bằng “Who's going to take over his accounts?”. B sai: transfer lạc nghĩa. C sai: hear lạc nghĩa.",
+     "evidence": "I heard Mr. Abara is transferring to the Lisbon office.",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Phản hồi tin mới bằng câu hỏi hệ quả."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "take over",
+     "meaning_vi": "tiếp quản"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-224",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 5,
+   "title": "Question-response 24",
+   "topic": "finance",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "Haven't you reviewed the vendor's estimate yet?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "The view from here is lovely.",
+      "It only landed in my inbox an hour ago.",
+      "About fifteen hundred dollars."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Câu hỏi “Haven't you reviewed the vendor's estimate yet?” được đáp hợp lý bằng “It only landed in my inbox an hour ago.”. A sai: review/view gần âm. C sai: trả lời How much.",
+     "evidence": "Haven't you reviewed the vendor's estimate yet?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Giải thích lý do thay cho Yes/No."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "estimate",
+     "meaning_vi": "bản báo giá"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p2-225",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part2",
+   "test_id": null,
+   "level": 5,
+   "title": "Question-response 25",
+   "topic": "events",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [
+    {
+     "speaker": "S",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "The banquet room can seat eighty, right?"
+    }
+   ],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Please take a seat.",
+      "The banquet was delicious.",
+      "Not with the stage set up."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Câu hỏi “The banquet room can seat eighty, right?” được đáp hợp lý bằng “Not with the stage set up.”. A sai: seat lạc nghĩa. B sai: lặp âm/từ trong câu hỏi nhưng lạc ý.",
+     "evidence": "The banquet room can seat eighty, right?",
+     "skill_tag": "indirect_response",
+     "trap_vi": "Phủ nhận gián tiếp bằng điều kiện."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "banquet",
+     "meaning_vi": "tiệc lớn"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  }
+ ]
+}

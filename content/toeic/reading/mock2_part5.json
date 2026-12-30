@@ -1,0 +1,1348 @@
+{
+ "items": [
+  {
+   "id": "toeic-r-p5-201",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 1,
+   "title": "Pronoun – possessive",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Please leave ------ timesheet in the tray by the door.",
+     "options": [
+      "you",
+      "your",
+      "yours",
+      "yourself"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Trước danh từ cần tính từ sở hữu. A sai: đại từ chủ ngữ, không đứng trước danh từ. C sai: đại từ sở hữu không kèm danh từ. D sai: đại từ phản thân.",
+     "evidence": "Please leave ------ timesheet in the tray by the door.",
+     "skill_tag": "grammar_pronoun",
+     "trap_vi": "Trước danh từ cần tính từ sở hữu."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "timesheet",
+     "meaning_vi": "bảng chấm công"
+    },
+    {
+     "word": "tray",
+     "meaning_vi": "khay"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-202",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 1,
+   "title": "Preposition of time",
+   "topic": "retail",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The shoe department will be closed for stocktaking ------ Monday.",
+     "options": [
+      "on",
+      "in",
+      "at",
+      "of"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Ngày trong tuần đi với on. B sai: dùng cho tháng, năm. C sai: dùng cho giờ. D sai: không chỉ thời điểm.",
+     "evidence": "The shoe department will be closed for stocktaking ------ Monday.",
+     "skill_tag": "grammar_preposition",
+     "trap_vi": "Ngày trong tuần đi với on."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "stocktaking",
+     "meaning_vi": "kiểm kê"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-203",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 1,
+   "title": "Word form – adjective",
+   "topic": "dining",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Our lunch menu offers a ------ selection of soups and sandwiches.",
+     "options": [
+      "widely",
+      "widen",
+      "wide",
+      "width"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Giữa mạo từ và danh từ cần tính từ. A sai: trạng từ không bổ nghĩa danh từ. B sai: động từ. D sai: danh từ.",
+     "evidence": "Our lunch menu offers a ------ selection of soups and sandwiches.",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "Giữa mạo từ và danh từ cần tính từ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "selection",
+     "meaning_vi": "sự lựa chọn"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-204",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 1,
+   "title": "Subject-verb agreement",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The new photocopier ------ up to sixty pages per minute.",
+     "options": [
+      "print",
+      "printing",
+      "to print",
+      "prints"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Chủ ngữ số ít, sự thật hiển nhiên dùng hiện tại đơn. A sai: thiếu -s cho chủ ngữ số ít. B sai: thiếu trợ động từ. C sai: không làm vị ngữ.",
+     "evidence": "The new photocopier ------ up to sixty pages per minute.",
+     "skill_tag": "grammar_agreement",
+     "trap_vi": "Chủ ngữ số ít, sự thật hiển nhiên dùng hiện tại đơn."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "photocopier",
+     "meaning_vi": "máy photocopy"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-205",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Verb form after modal",
+   "topic": "hr",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "All applicants must ------ two references with their forms.",
+     "options": [
+      "submits",
+      "submit",
+      "submitted",
+      "submitting"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Sau must là động từ nguyên mẫu. A sai: sau must dùng nguyên mẫu. C sai: thiếu have. D sai: không theo sau modal.",
+     "evidence": "All applicants must ------ two references with their forms.",
+     "skill_tag": "grammar_verb_form",
+     "trap_vi": "Sau must là động từ nguyên mẫu."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "applicant",
+     "meaning_vi": "ứng viên"
+    },
+    {
+     "word": "reference",
+     "meaning_vi": "người giới thiệu"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-206",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Conjunction – reason",
+   "topic": "travel",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The shuttle was late ------ road work on Fifth Avenue.",
+     "options": [
+      "because",
+      "although",
+      "so that",
+      "because of"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Sau chỗ trống là cụm danh từ nên dùng because of. A sai: cần một mệnh đề theo sau. B sai: chỉ nhượng bộ và cần mệnh đề. C sai: chỉ mục đích.",
+     "evidence": "The shuttle was late ------ road work on Fifth Avenue.",
+     "skill_tag": "grammar_conjunction",
+     "trap_vi": "Sau chỗ trống là cụm danh từ nên dùng because of."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "shuttle",
+     "meaning_vi": "xe đưa đón"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-207",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Tense – past",
+   "topic": "finance",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Netherby Ltd. ------ its annual report to shareholders last Friday.",
+     "options": [
+      "sent",
+      "sends",
+      "will send",
+      "has sent"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. last Friday buộc dùng quá khứ đơn. B sai: hiện tại, không hợp last Friday. C sai: tương lai. D sai: không đi với mốc quá khứ xác định.",
+     "evidence": "Netherby Ltd. ------ its annual report to shareholders last Friday.",
+     "skill_tag": "grammar_tense",
+     "trap_vi": "last Friday buộc dùng quá khứ đơn."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "shareholder",
+     "meaning_vi": "cổ đông"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-208",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Word form – noun",
+   "topic": "facilities",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Regular ------ of the heating system helps prevent costly breakdowns.",
+     "options": [
+      "maintain",
+      "maintained",
+      "maintenance",
+      "maintains"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Sau tính từ Regular cần danh từ. A sai: động từ. B sai: phân từ, không làm chủ ngữ. D sai: động từ chia ngôi.",
+     "evidence": "Regular ------ of the heating system helps prevent costly breakdowns.",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "Sau tính từ Regular cần danh từ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "breakdown",
+     "meaning_vi": "sự hỏng hóc"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-209",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Collocation – make",
+   "topic": "marketing",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The design team has ------ significant progress on the new packaging.",
+     "options": [
+      "done",
+      "taken",
+      "made",
+      "given"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Cụm cố định make progress. A sai: progress không đi với do. B sai: không phải cụm take progress. D sai: sai kết hợp.",
+     "evidence": "The design team has ------ significant progress on the new packaging.",
+     "skill_tag": "collocation",
+     "trap_vi": "Cụm cố định make progress."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "progress",
+     "meaning_vi": "tiến độ"
+    },
+    {
+     "word": "packaging",
+     "meaning_vi": "bao bì"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-210",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Preposition – by deadline",
+   "topic": "shipping",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Orders must be received ------ 3 P.M. to ship the same day.",
+     "options": [
+      "by",
+      "until",
+      "since",
+      "during"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. by = không muộn hơn; until = kéo dài đến. B sai: diễn tả hành động kéo dài. C sai: chỉ mốc bắt đầu. D sai: cần một khoảng thời gian.",
+     "evidence": "Orders must be received ------ 3 P.M. to ship the same day.",
+     "skill_tag": "grammar_preposition",
+     "trap_vi": "by = không muộn hơn; until = kéo dài đến."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "ship",
+     "meaning_vi": "gửi hàng"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-211",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Comparative",
+   "topic": "events",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "This year's charity run attracted ------ participants than last year's.",
+     "options": [
+      "most",
+      "much",
+      "many",
+      "more"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Có than nên dùng so sánh hơn. A sai: so sánh nhất, không đi với than. B sai: không dùng với danh từ đếm được. C sai: thiếu dạng so sánh.",
+     "evidence": "This year's charity run attracted ------ participants than last year's.",
+     "skill_tag": "grammar_comparison",
+     "trap_vi": "Có than nên dùng so sánh hơn."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "participant",
+     "meaning_vi": "người tham gia"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-212",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 2,
+   "title": "Relative pronoun",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The consultant ------ led yesterday's workshop will return in May.",
+     "options": [
+      "which",
+      "who",
+      "whose",
+      "whom"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Mệnh đề quan hệ thiếu chủ ngữ chỉ người. A sai: dùng cho vật. C sai: cần danh từ theo sau. D sai: làm tân ngữ, ở đây cần chủ ngữ.",
+     "evidence": "The consultant ------ led yesterday's workshop will return in May.",
+     "skill_tag": "grammar_relative_clause",
+     "trap_vi": "Mệnh đề quan hệ thiếu chủ ngữ chỉ người."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "consultant",
+     "meaning_vi": "cố vấn"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-213",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Word form – adverb",
+   "topic": "hr",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Ms. Haddad ------ reviews each contract before it is signed.",
+     "options": [
+      "thorough",
+      "thoroughness",
+      "thoroughly",
+      "more thorough"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Vị trí giữa chủ ngữ và động từ cần trạng từ. A sai: tính từ. B sai: danh từ. D sai: tính từ so sánh.",
+     "evidence": "Ms. Haddad ------ reviews each contract before it is signed.",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "Vị trí giữa chủ ngữ và động từ cần trạng từ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "thoroughly",
+     "meaning_vi": "kỹ lưỡng"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-214",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Vocabulary – reimburse",
+   "topic": "finance",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Employees will be ------ for travel expenses within ten business days.",
+     "options": [
+      "refunded",
+      "reimbursed",
+      "repaired",
+      "replaced"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. reimburse someone for expenses là cụm chuẩn. A sai: refund đi với khoản tiền, không đi với người + for chi phí công tác. C sai: nghĩa là sửa chữa. D sai: nghĩa là thay thế.",
+     "evidence": "Employees will be ------ for travel expenses within ten business days.",
+     "skill_tag": "vocabulary_in_context",
+     "trap_vi": "reimburse someone for expenses là cụm chuẩn."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "reimburse",
+     "meaning_vi": "hoàn trả chi phí"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-215",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Passive voice",
+   "topic": "it",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The company's website ------ next weekend to improve security.",
+     "options": [
+      "will be updated",
+      "will update",
+      "has updated",
+      "updating"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Chủ ngữ chịu tác động và có mốc tương lai. B sai: thiếu bị động, website không tự cập nhật. C sai: sai thì và thể. D sai: thiếu trợ động từ.",
+     "evidence": "The company's website ------ next weekend to improve security.",
+     "skill_tag": "grammar_tense",
+     "trap_vi": "Chủ ngữ chịu tác động và có mốc tương lai."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "security",
+     "meaning_vi": "bảo mật"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-216",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Conjunction – unless",
+   "topic": "manufacturing",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The assembly line will not restart ------ a supervisor approves it.",
+     "options": [
+      "despite",
+      "whereas",
+      "nor",
+      "unless"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. unless = if not. A sai: giới từ, không nối mệnh đề. B sai: chỉ đối lập. C sai: không nối mệnh đề điều kiện.",
+     "evidence": "The assembly line will not restart ------ a supervisor approves it.",
+     "skill_tag": "grammar_conjunction",
+     "trap_vi": "unless = if not."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "assembly line",
+     "meaning_vi": "dây chuyền lắp ráp"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-217",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Participle adjective",
+   "topic": "real estate",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Tenants ------ in renewing their leases should contact the office.",
+     "options": [
+      "interesting",
+      "interested",
+      "interest",
+      "interests"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Người cảm thấy hứng thú dùng -ed. A sai: tả thứ gây hứng thú. C sai: danh từ/động từ nguyên mẫu. D sai: động từ chia ngôi.",
+     "evidence": "Tenants ------ in renewing their leases should contact the office.",
+     "skill_tag": "grammar_verb_form",
+     "trap_vi": "Người cảm thấy hứng thú dùng -ed."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "tenant",
+     "meaning_vi": "người thuê"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-218",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Reflexive pronoun",
+   "topic": "sales",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Mr. Oduya prepared the entire sales proposal ------.",
+     "options": [
+      "him",
+      "his",
+      "he",
+      "himself"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Nhấn mạnh tự làm dùng đại từ phản thân. A sai: đại từ tân ngữ, gây nghĩa khác. B sai: tính từ sở hữu. C sai: đại từ chủ ngữ.",
+     "evidence": "Mr. Oduya prepared the entire sales proposal ------.",
+     "skill_tag": "grammar_pronoun",
+     "trap_vi": "Nhấn mạnh tự làm dùng đại từ phản thân."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "proposal",
+     "meaning_vi": "đề xuất"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-219",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Collocation – meet",
+   "topic": "logistics",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "To ------ the holiday demand, the distributor hired thirty temporary workers.",
+     "options": [
+      "reach",
+      "arrive",
+      "meet",
+      "match up"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. meet demand = đáp ứng nhu cầu. A sai: không kết hợp tự nhiên với demand. B sai: nội động từ. D sai: dùng sai cấu trúc.",
+     "evidence": "To ------ the holiday demand, the distributor hired thirty temporary workers.",
+     "skill_tag": "collocation",
+     "trap_vi": "meet demand = đáp ứng nhu cầu."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "demand",
+     "meaning_vi": "nhu cầu"
+    },
+    {
+     "word": "distributor",
+     "meaning_vi": "nhà phân phối"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-220",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Preposition – despite",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "------ a tight schedule, the renovation was finished two days early.",
+     "options": [
+      "Despite",
+      "Although",
+      "Instead",
+      "Because"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Trước cụm danh từ dùng Despite. B sai: cần mệnh đề. C sai: cần of và nghĩa khác. D sai: cần mệnh đề và sai nghĩa.",
+     "evidence": "------ a tight schedule, the renovation was finished two days early.",
+     "skill_tag": "grammar_preposition",
+     "trap_vi": "Trước cụm danh từ dùng Despite."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "renovation",
+     "meaning_vi": "cải tạo"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-221",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Gerund after preposition",
+   "topic": "meeting",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Before ------ the proposal, please check the budget figures again.",
+     "options": [
+      "submitting",
+      "submit",
+      "submitted",
+      "submission"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Before + V-ing + tân ngữ. B sai: sau giới từ dùng V-ing. C sai: thiếu cấu trúc bị động. D sai: không nhận tân ngữ trực tiếp.",
+     "evidence": "Before ------ the proposal, please check the budget figures again.",
+     "skill_tag": "grammar_verb_form",
+     "trap_vi": "Before + V-ing + tân ngữ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "figure",
+     "meaning_vi": "con số"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-222",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Word form – adjective",
+   "topic": "health",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The clinic's new booking system is far more ------ than the old one.",
+     "options": [
+      "efficiently",
+      "efficiency",
+      "efficient",
+      "efficiencies"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Sau be + more cần tính từ. A sai: trạng từ sau be không hợp. B sai: danh từ. D sai: danh từ số nhiều.",
+     "evidence": "The clinic's new booking system is far more ------ than the old one.",
+     "skill_tag": "grammar_word_form",
+     "trap_vi": "Sau be + more cần tính từ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "efficient",
+     "meaning_vi": "hiệu quả"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-223",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 3,
+   "title": "Vocabulary – venue",
+   "topic": "events",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The organizers are still looking for a ------ large enough for 500 guests.",
+     "options": [
+      "vendor",
+      "value",
+      "voucher",
+      "venue"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. venue = địa điểm tổ chức. A sai: nghĩa là nhà cung cấp. B sai: nghĩa là giá trị. C sai: phiếu giảm giá.",
+     "evidence": "The organizers are still looking for a ------ large enough for 500 guests.",
+     "skill_tag": "vocabulary_in_context",
+     "trap_vi": "venue = địa điểm tổ chức."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "venue",
+     "meaning_vi": "địa điểm"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-224",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 4,
+   "title": "Subjunctive",
+   "topic": "finance",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The auditor recommended that the department ------ its receipts digitally.",
+     "options": [
+      "stores",
+      "store",
+      "stored",
+      "storing"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. recommend that + S + V nguyên mẫu. A sai: sau recommend that dùng nguyên mẫu. C sai: sai cấu trúc giả định. D sai: không làm vị ngữ.",
+     "evidence": "The auditor recommended that the department ------ its receipts digitally.",
+     "skill_tag": "grammar_verb_form",
+     "trap_vi": "recommend that + S + V nguyên mẫu."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "auditor",
+     "meaning_vi": "kiểm toán viên"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-225",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 4,
+   "title": "Conjunction – provided",
+   "topic": "legal",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The warranty remains valid ------ the product is serviced by an authorized dealer.",
+     "options": [
+      "in spite of",
+      "so as",
+      "provided that",
+      "owing to"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. provided that = với điều kiện là. A sai: cần cụm danh từ. B sai: cần to + V. D sai: cần cụm danh từ.",
+     "evidence": "The warranty remains valid ------ the product is serviced by an authorized dealer.",
+     "skill_tag": "grammar_conjunction",
+     "trap_vi": "provided that = với điều kiện là."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "warranty",
+     "meaning_vi": "bảo hành"
+    },
+    {
+     "word": "authorized",
+     "meaning_vi": "được uỷ quyền"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-226",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 4,
+   "title": "Agreement – each of",
+   "topic": "office",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Each of the branch managers ------ required to attend the budget briefing.",
+     "options": [
+      "is",
+      "are",
+      "were",
+      "being"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Chủ ngữ thật là Each. B sai: Each of + số nhiều vẫn chia số ít. C sai: số nhiều. D sai: không làm vị ngữ.",
+     "evidence": "Each of the branch managers ------ required to attend the budget briefing.",
+     "skill_tag": "grammar_agreement",
+     "trap_vi": "Chủ ngữ thật là Each."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "briefing",
+     "meaning_vi": "buổi phổ biến"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-227",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 4,
+   "title": "Relative – whose",
+   "topic": "research",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The award goes to an employee ------ suggestions have led to measurable savings.",
+     "options": [
+      "who",
+      "which",
+      "whom",
+      "whose"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Sau chỗ trống là danh từ thuộc về employee. A sai: không sở hữu được danh từ. B sai: không chỉ sở hữu của người ở đây. C sai: tân ngữ.",
+     "evidence": "The award goes to an employee ------ suggestions have led to measurable savings.",
+     "skill_tag": "grammar_relative_clause",
+     "trap_vi": "Sau chỗ trống là danh từ thuộc về employee."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "measurable",
+     "meaning_vi": "đo đếm được"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-228",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 4,
+   "title": "Vocabulary – tentative",
+   "topic": "business",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Because the dates are still ------, please do not book flights yet.",
+     "options": [
+      "attentive",
+      "tentative",
+      "extensive",
+      "sensitive"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. tentative = tạm thời, chưa chốt. A sai: chăm chú. C sai: rộng lớn. D sai: nhạy cảm.",
+     "evidence": "Because the dates are still ------, please do not book flights yet.",
+     "skill_tag": "vocabulary_in_context",
+     "trap_vi": "tentative = tạm thời, chưa chốt."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "tentative",
+     "meaning_vi": "tạm thời"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-229",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 5,
+   "title": "Inversion",
+   "topic": "management",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Not until the figures were audited ------ the size of the shortfall.",
+     "options": [
+      "the board realized",
+      "did the board realize",
+      "the board did realize",
+      "realizing the board"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Not until đứng đầu câu kéo theo đảo ngữ. A sai: thiếu đảo ngữ sau Not until. C sai: trật tự trợ động từ sai. D sai: thiếu vị ngữ chia thì.",
+     "evidence": "Not until the figures were audited ------ the size of the shortfall.",
+     "skill_tag": "grammar_tense",
+     "trap_vi": "Not until đứng đầu câu kéo theo đảo ngữ."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "shortfall",
+     "meaning_vi": "khoản thiếu hụt"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p5-230",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part5",
+   "test_id": null,
+   "level": 5,
+   "title": "Vocabulary – waive",
+   "topic": "legal",
+   "context": null,
+   "image_description": null,
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": false,
+   "passages": [],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "The landlord agreed to ------ the late fee as a gesture of goodwill.",
+     "options": [
+      "wave",
+      "waver",
+      "waive",
+      "withhold"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. waive a fee = miễn phí. A sai: vẫy tay, dễ nhầm âm. B sai: do dự. D sai: giữ lại, không hợp việc miễn phí cho người thuê.",
+     "evidence": "The landlord agreed to ------ the late fee as a gesture of goodwill.",
+     "skill_tag": "vocabulary_in_context",
+     "trap_vi": "waive a fee = miễn phí."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "waive",
+     "meaning_vi": "miễn"
+    },
+    {
+     "word": "goodwill",
+     "meaning_vi": "thiện chí"
+    }
+   ],
+   "src": {
+    "questions": "ai"
+   },
+   "status": "draft"
+  }
+ ]
+}

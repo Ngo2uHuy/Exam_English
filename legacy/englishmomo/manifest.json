@@ -1,0 +1,348 @@
+{
+  "format": 1,
+  "source_project": "EnglishMoMo",
+  "counts": {
+    "courses": 26,
+    "lessons": 1062,
+    "words": 9790,
+    "users": 1,
+    "progress": 0
+  },
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 182,
+      "sha256": "6a33b651cfc0cecc65385a5c34d2e164b15ba89ac02f9f692a82dcfa7ffd1fb2"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 527,
+      "sha256": "67d6e6d4bf0920627883a89fa4799c9dbe83b411e600ca39e6e176b69e16d0f0"
+    },
+    {
+      "path": "data/mochi/content.json",
+      "bytes": 4499502,
+      "sha256": "359609fb503d8ed13fa5b903e0377b9b4d1785062c644ce6fdc8398314356211"
+    },
+    {
+      "path": "data/mochi/courses-and-words.json",
+      "bytes": 5014858,
+      "sha256": "f97c9c32a661baa81e6b466b5f447b7d8e7859031c80a699ce3c52c6ed91fb13"
+    },
+    {
+      "path": "data/mochi/README.md",
+      "bytes": 1487,
+      "sha256": "820beadc7ecadc0f2c335b1760e8813c1aeba95638a69a70eb46f9ec7ab4b732"
+    },
+    {
+      "path": "data/mochi/report.json",
+      "bytes": 299,
+      "sha256": "e3ae153ebb6b866a65963a9416541b3fe897febc10b8750e915ddbf64b540c22"
+    },
+    {
+      "path": "data/mochi/verification-before.json",
+      "bytes": 124,
+      "sha256": "a006b6a73b5e5414900b346e42bd62ad0e048253ab1377f2224e87917c2d274b"
+    },
+    {
+      "path": "data/sample.csv",
+      "bytes": 655,
+      "sha256": "0a6e406ec9c5fd4504b3e2e3b10566378cf63635e73aec29d16c13ce0e197ab0"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "bytes": 465,
+      "sha256": "870f1adccecf3051cbcd9fd307cef51d7633cf510979c181a81f4b1797273493"
+    },
+    {
+      "path": "next-env.d.ts",
+      "bytes": 288,
+      "sha256": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b"
+    },
+    {
+      "path": "next.config.ts",
+      "bytes": 237,
+      "sha256": "31b1dbd2ddfa016df05a0c5befb4b110aa0d247367b5dbedd80fbcb72916df0d"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 299506,
+      "sha256": "08f4df6d7446fb43c7c9d9c7134a2a5dd07f638fb18b6bafaf3b5add7510b5a4"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1050,
+      "sha256": "12124b817c63578b5bb6f30ae76706d039862b96387c24279efcf90a674ed43f"
+    },
+    {
+      "path": "prisma/migrations/20261022062823_init/migration.sql",
+      "bytes": 2269,
+      "sha256": "e9feed037912baa6ec9ea0bb32dbc9d2bad3877832701053ff071e973c20c29a"
+    },
+    {
+      "path": "prisma/migrations/20261022063936_lesson_display/migration.sql",
+      "bytes": 767,
+      "sha256": "4da5fdb29ea205787f2b9640375fd762400c77cf691676a490e4c455fe324a89"
+    },
+    {
+      "path": "prisma/migrations/20261022074829_fsrs/migration.sql",
+      "bytes": 1538,
+      "sha256": "52aa4fdd29f07351ca5f2e2e6542e1797fb74636200f3df0d3ba552ebc7145f8"
+    },
+    {
+      "path": "prisma/migrations/migration_lock.toml",
+      "bytes": 124,
+      "sha256": "3389dbaf2a3cf4b413275867ac6f550b27f79efe85ee9c12082cdd8c5b8239c4"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "bytes": 2100,
+      "sha256": "63bea798edb2858ceaa38e78194352e910be99c2c8c733ffb7e1f68c730b52cb"
+    },
+    {
+      "path": "prisma/seed.ts",
+      "bytes": 12426,
+      "sha256": "8a69116040856bba8803bc0823aee5e6c511e8a8ca3f5a78f0badd9a3c0f22f1"
+    },
+    {
+      "path": "public/file.svg",
+      "bytes": 391,
+      "sha256": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4"
+    },
+    {
+      "path": "public/globe.svg",
+      "bytes": 1035,
+      "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf"
+    },
+    {
+      "path": "public/next.svg",
+      "bytes": 1375,
+      "sha256": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc"
+    },
+    {
+      "path": "public/vercel.svg",
+      "bytes": 128,
+      "sha256": "f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4"
+    },
+    {
+      "path": "public/window.svg",
+      "bytes": 385,
+      "sha256": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1"
+    },
+    {
+      "path": "scripts/crawl-mochi.ts",
+      "bytes": 3911,
+      "sha256": "08257de78ef1b6da24faa1e13d4b8e62519ce5deb1c28727c1afd25f11b85723"
+    },
+    {
+      "path": "scripts/export-mochi.ts",
+      "bytes": 3058,
+      "sha256": "c2846950aebf481c1cada6b3a3a6254f72eca4403062beed28ff0846900ca17a"
+    },
+    {
+      "path": "scripts/import-csv.ts",
+      "bytes": 3646,
+      "sha256": "9972e1ca4e9892cf85beff7bfb4868d8421026076c23985999ae311546ab9ac2"
+    },
+    {
+      "path": "scripts/import-mochi.ts",
+      "bytes": 4714,
+      "sha256": "4c4a80e6196b41a1e8dd88fa8c6a204b6090ce4fdafafe20cefc077a3104a2ba"
+    },
+    {
+      "path": "src/app/actions/auth.ts",
+      "bytes": 2078,
+      "sha256": "e47c018a5580329f3282210dd5c23303a329d553266ca5fd03fa05ef3bf18ca1"
+    },
+    {
+      "path": "src/app/actions/srs.ts",
+      "bytes": 2506,
+      "sha256": "a2695ae117b650631f94b3a0baa7c113bac8d682a4088385487814957225532b"
+    },
+    {
+      "path": "src/app/courses/page.tsx",
+      "bytes": 1799,
+      "sha256": "f56f09e2fe6dd2ccf50974e677d08737a168fcb7bf33870506bc24d83bf6f5fe"
+    },
+    {
+      "path": "src/app/courses/[slug]/page.tsx",
+      "bytes": 3109,
+      "sha256": "79478615df5129981b304f41ddc952425fbe9a8a657aa94dfed9bf71f9bbe71c"
+    },
+    {
+      "path": "src/app/favicon.ico",
+      "bytes": 15086,
+      "sha256": "c28fdd2a4f31e2dc64f653962286da5c82a4cdfc518b242d32812c624e9a19a4"
+    },
+    {
+      "path": "src/app/globals.css",
+      "bytes": 412,
+      "sha256": "688d3f59f864d470a3ee9294ea7b20bb1767b037c304366664a28970035b3c87"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "bytes": 784,
+      "sha256": "7cef4e09e1076e9d2b5f9711348beaeebc0e02d276ca5d5bc64babd6ee75628b"
+    },
+    {
+      "path": "src/app/learn/[lessonId]/page.tsx",
+      "bytes": 1698,
+      "sha256": "5859df5754bce59d5f773e830a6b8badba9c23d82098dc8bc076779ed71522db"
+    },
+    {
+      "path": "src/app/login/page.tsx",
+      "bytes": 186,
+      "sha256": "e6e2ca407edbefe9081e4100b39ff81a649884b83619a6d4c92563befd117a28"
+    },
+    {
+      "path": "src/app/notebook/page.tsx",
+      "bytes": 3454,
+      "sha256": "0d2b9a8500f0674c9a33bcfd2df7786d659e10d35c495d17e6c964163016516b"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "bytes": 104,
+      "sha256": "d78f1a6e16f3db06b000ec8623a1d0d4dabe12d93446742e6e4159c23ebf8179"
+    },
+    {
+      "path": "src/app/rank/page.tsx",
+      "bytes": 1788,
+      "sha256": "9bad4ceb6640234e26536024f272aac3630433b7c4c1c14db0bb1dcb23a1ae9f"
+    },
+    {
+      "path": "src/app/register/page.tsx",
+      "bytes": 198,
+      "sha256": "d7f89f53c1abe87361e7364ff69405ed98b16791afa10d3ab98cb4373f4dac4a"
+    },
+    {
+      "path": "src/app/review/page.tsx",
+      "bytes": 2550,
+      "sha256": "b14a32b8564aa99297b752e03a63855fc1d7bc13821105442b89c117226af056"
+    },
+    {
+      "path": "src/app/review/session/page.tsx",
+      "bytes": 1217,
+      "sha256": "c37f4174e205ccccadd0f6d02cc8c6364618ae08de2ba506507144e2363623d4"
+    },
+    {
+      "path": "src/components/AuthForm.tsx",
+      "bytes": 2025,
+      "sha256": "1c93a92f15530ec48853bc65e97f903acc32bd66f19dfbfcd91b963cc64f1d9d"
+    },
+    {
+      "path": "src/components/Flashcard.tsx",
+      "bytes": 3564,
+      "sha256": "52b5cedea665f7abfd8d5507477cff9846eabf471000caf1182bb4975d5cad83"
+    },
+    {
+      "path": "src/components/Header.tsx",
+      "bytes": 380,
+      "sha256": "57df75c62759753a232d73eb91ee7719612529393a7a3b102cdceeee131bdc6d"
+    },
+    {
+      "path": "src/components/HeaderNav.tsx",
+      "bytes": 2438,
+      "sha256": "acf5315e9a75dbc367c174fe581d7f540e02e22a5477ffc29e891e5f4d1579d7"
+    },
+    {
+      "path": "src/components/LearnSession.tsx",
+      "bytes": 5522,
+      "sha256": "ca67d10684194f074eff80244d5a11d3fd50c18e60b89ab51ea16429fe152b98"
+    },
+    {
+      "path": "src/components/QuizRunner.tsx",
+      "bytes": 8640,
+      "sha256": "be7ab6734fe182ee826174a0f4d6442194a407a5f2b96106548d7b2bbb14cf0d"
+    },
+    {
+      "path": "src/components/ReviewSession.tsx",
+      "bytes": 1652,
+      "sha256": "373be36e1bb433b5b92ffa4c22c16145ac76b7f040c71eecb29b4394e298960a"
+    },
+    {
+      "path": "src/components/SpeakButton.tsx",
+      "bytes": 438,
+      "sha256": "529a74bdbba3555f25b1a2d78f1f96f3e6081786b2642c8ec5add30b5f37e201"
+    },
+    {
+      "path": "src/lib/auth.ts",
+      "bytes": 821,
+      "sha256": "9a3efd0486ba9793ec716afe5076d8a9da8af73c4f8c71d735c7266493a43162"
+    },
+    {
+      "path": "src/lib/content.ts",
+      "bytes": 2315,
+      "sha256": "d709aa8f05db51a282e72ea605475573b545810655437e2fb7b99f9d4e4eba14"
+    },
+    {
+      "path": "src/lib/db.ts",
+      "bytes": 270,
+      "sha256": "123b24d372d1c33c15c61be0de0f7201b610b646fbca07a2cd5725f1defd32ba"
+    },
+    {
+      "path": "src/lib/mochi-crawl.test.ts",
+      "bytes": 2135,
+      "sha256": "cc49dbd82b124262da4db8d375c0754e81b31939b071e0e99d23a28075761c45"
+    },
+    {
+      "path": "src/lib/mochi-crawl.ts",
+      "bytes": 5288,
+      "sha256": "717a7226a0d8741cc33fd5a32ec40a122dde3f263d6f0936820f0c925c4d07b8"
+    },
+    {
+      "path": "src/lib/mochi-import.test.ts",
+      "bytes": 1918,
+      "sha256": "422784def34d75c18b1c35b95f233c72166f74fe37da10d07333f1821b5e7581"
+    },
+    {
+      "path": "src/lib/mochi-import.ts",
+      "bytes": 3456,
+      "sha256": "eea63015f903f3b5f6753273f2dd0077a0f7e5ab50617d30a79bda4c1c6ffe8e"
+    },
+    {
+      "path": "src/lib/quiz.ts",
+      "bytes": 1646,
+      "sha256": "b6fe1d7c1fddcb2f5beb6faaab6c8ce04faa88285275f1ed2b4560cab6819d48"
+    },
+    {
+      "path": "src/lib/session.ts",
+      "bytes": 831,
+      "sha256": "3451737034322d054025477a2bfef1663976fe3ffa7d78681b59b91d5a795ab0"
+    },
+    {
+      "path": "src/lib/speech.ts",
+      "bytes": 286,
+      "sha256": "cbf7d22638bab637e2b3281bdd5b242e0f842acdb0f0109230b83cbebf359100"
+    },
+    {
+      "path": "src/lib/srs.test.ts",
+      "bytes": 2657,
+      "sha256": "dc0dd294845c54d48821650b54362159f9a7cd1c53a71e0c83c702cce4632c2a"
+    },
+    {
+      "path": "src/lib/srs.ts",
+      "bytes": 2610,
+      "sha256": "d0a72c5b151d203f0d3e42d28c3d97a52c75c9d322334a8cf3edfd9bb5afa35c"
+    },
+    {
+      "path": "src/proxy.ts",
+      "bytes": 741,
+      "sha256": "d74b3d474ed9b9fe407af19997cf6637e4c8830a367bec2e997a44c14bca58a7"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 670,
+      "sha256": "5c51df4c59f4510d8c7dadf07a5c32132228826a3b331da5e286207b4df7ef9c"
+    }
+  ],
+  "captured_files": 1079,
+  "excluded": [
+    "node_modules",
+    ".next",
+    ".git",
+    ".env",
+    "*.tsbuildinfo"
+  ],
+  "account_policy": "Accounts/password hashes stay in private SQLite snapshots; use existing Exam_English account. No learning progress existed at migration time.",
+  "content_sha256": "adcf8f986efa9073672268b9890a3bb3cbbfe8041afde3dbe84b7859f689c679"
+}

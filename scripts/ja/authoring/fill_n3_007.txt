@@ -1,0 +1,123 @@
+# Lô 007 N3 · agent L1 (Opus) · 2026-12-24 · đầu vào: scripts/ja/data/import/n3_kanji.tsv (nghĩa Anh KANJIDIC2).
+# Nghĩa Việt AI dịch cho kanji N3 chưa có trong kanji.json (draft, chờ rà).
+# kanji:<chữ>|hanviet chọn âm Hán Việt trong ứng viên KANJIDIC2 khi ứng viên đầu không phải âm thông dụng.
+kanji:与|meaning_vi|ban cho; tham dự|kanjidic2~ai
+kanji:互|meaning_vi|lẫn nhau|kanjidic2~ai
+kanji:他|meaning_vi|khác; người khác|kanjidic2~ai
+kanji:件|meaning_vi|vụ việc; sự kiện|kanjidic2~ai
+kanji:任|meaning_vi|trách nhiệm; nhiệm vụ|kanjidic2~ai
+kanji:位|meaning_vi|vị trí; cấp bậc|kanjidic2~ai
+kanji:余|meaning_vi|dư thừa; còn lại|kanjidic2~ai
+kanji:信|meaning_vi|tin tưởng; lòng tin|kanjidic2~ai
+kanji:候|meaning_vi|khí hậu; mùa|kanjidic2~ai
+kanji:値|meaning_vi|giá trị; giá|kanjidic2~ai
+kanji:偉|meaning_vi|vĩ đại; xuất chúng|kanjidic2~ai
+kanji:側|meaning_vi|bên; phía|kanjidic2~ai
+kanji:偶|meaning_vi|ngẫu nhiên; số chẵn|kanjidic2~ai
+kanji:共|meaning_vi|cùng nhau; chung|kanjidic2~ai
+kanji:処|meaning_vi|xử lý; nơi chốn|kanjidic2~ai
+kanji:列|meaning_vi|hàng; dãy|kanjidic2~ai
+kanji:判|meaning_vi|phán đoán; con dấu|kanjidic2~ai
+kanji:到|meaning_vi|đến; đạt tới|kanjidic2~ai
+kanji:制|meaning_vi|chế độ; quy định|kanjidic2~ai
+kanji:刻|meaning_vi|khắc; thời khắc|kanjidic2~ai
+kanji:加|meaning_vi|thêm; cộng vào|kanjidic2~ai
+kanji:助|meaning_vi|giúp đỡ; cứu|kanjidic2~ai
+kanji:努|meaning_vi|nỗ lực; cố gắng|kanjidic2~ai
+kanji:労|meaning_vi|lao động; vất vả|kanjidic2~ai
+kanji:収|meaning_vi|thu nhập; thu được|kanjidic2~ai
+kanji:否|meaning_vi|phủ định; không|kanjidic2~ai
+kanji:告|meaning_vi|thông báo; báo cho biết|kanjidic2~ai
+kanji:和|meaning_vi|hoà hợp; kiểu Nhật|kanjidic2~ai
+kanji:商|meaning_vi|buôn bán; thương mại|kanjidic2~ai
+kanji:在|meaning_vi|tồn tại; ở|kanjidic2~ai
+kanji:完|meaning_vi|hoàn thành; trọn vẹn|kanjidic2~ai
+kanji:実|meaning_vi|thực tế; quả|kanjidic2~ai
+kanji:害|meaning_vi|tác hại; tổn hại|kanjidic2~ai
+kanji:容|meaning_vi|dung chứa; dung mạo|kanjidic2~ai
+kanji:富|meaning_vi|giàu có; phong phú|kanjidic2~ai
+kanji:師|meaning_vi|thầy; chuyên gia|kanjidic2~ai
+kanji:平|meaning_vi|bằng phẳng; hoà bình|kanjidic2~ai
+kanji:幸|meaning_vi|hạnh phúc; may mắn|kanjidic2~ai
+kanji:幾|meaning_vi|bao nhiêu; mấy|kanjidic2~ai
+kanji:式|meaning_vi|kiểu; nghi lễ|kanjidic2~ai
+kanji:得|meaning_vi|được; đạt được|kanjidic2~ai
+kanji:恐|meaning_vi|sợ hãi|kanjidic2~ai
+kanji:情|meaning_vi|tình cảm; cảm xúc|kanjidic2~ai
+kanji:想|meaning_vi|ý tưởng; suy nghĩ|kanjidic2~ai
+kanji:愛|meaning_vi|yêu; tình yêu|kanjidic2~ai
+kanji:感|meaning_vi|cảm xúc; cảm giác|kanjidic2~ai
+kanji:成|meaning_vi|trở thành; thành công|kanjidic2~ai
+kanji:才|meaning_vi|tài năng; tuổi|kanjidic2~ai
+kanji:抜|meaning_vi|rút ra; nhổ|kanjidic2~ai
+kanji:抱|meaning_vi|ôm; ôm ấp|kanjidic2~ai
+kanji:断|meaning_vi|cắt đứt; từ chối; quyết đoán|kanjidic2~ai
+kanji:更|meaning_vi|thay đổi; càng thêm|kanjidic2~ai
+kanji:望|meaning_vi|mong muốn; hy vọng|kanjidic2~ai
+kanji:期|meaning_vi|thời kỳ; kỳ hạn|kanjidic2~ai
+kanji:未|meaning_vi|chưa|kanjidic2~ai
+kanji:末|meaning_vi|cuối; ngọn|kanjidic2~ai
+kanji:杯|meaning_vi|chén; cốc|kanjidic2~ai
+kanji:格|meaning_vi|tư cách; cấp bậc|kanjidic2~ai
+kanji:様|meaning_vi|dáng vẻ; cách thức; ngài|kanjidic2~ai
+kanji:権|meaning_vi|quyền; quyền lực|kanjidic2~ai
+kanji:欠|meaning_vi|thiếu; khuyết|kanjidic2~ai
+kanji:殺|meaning_vi|giết|kanjidic2~ai
+kanji:求|meaning_vi|yêu cầu; tìm kiếm|kanjidic2~ai
+kanji:流|meaning_vi|dòng chảy; chảy|kanjidic2~ai
+kanji:浮|meaning_vi|nổi|kanjidic2~ai
+kanji:満|meaning_vi|đầy; thoả mãn|kanjidic2~ai
+kanji:演|meaning_vi|diễn; biểu diễn|kanjidic2~ai
+kanji:然|meaning_vi|như vậy; tự nhiên|kanjidic2~ai
+kanji:煙|meaning_vi|khói|kanjidic2~ai
+kanji:犯|meaning_vi|phạm tội; vi phạm|kanjidic2~ai
+kanji:状|meaning_vi|tình trạng; thư|kanjidic2~ai
+kanji:王|meaning_vi|vua|kanjidic2~ai
+kanji:現|meaning_vi|hiện tại; xuất hiện|kanjidic2~ai
+kanji:球|meaning_vi|quả cầu; bóng|kanjidic2~ai
+kanji:疑|meaning_vi|nghi ngờ|kanjidic2~ai
+kanji:破|meaning_vi|phá; xé rách|kanjidic2~ai
+kanji:示|meaning_vi|chỉ ra; biểu thị|kanjidic2~ai
+kanji:福|meaning_vi|phúc; may mắn|kanjidic2~ai
+kanji:程|meaning_vi|mức độ; trình độ|kanjidic2~ai
+kanji:種|meaning_vi|loại; giống; hạt giống|kanjidic2~ai
+kanji:積|meaning_vi|chất đống; tích luỹ; diện tích|kanjidic2~ai
+kanji:突|meaning_vi|đâm; đột ngột|kanjidic2~ai
+kanji:精|meaning_vi|tinh tế; tinh thần|kanjidic2~ai
+kanji:給|meaning_vi|lương; cung cấp|kanjidic2~ai
+kanji:絶|meaning_vi|tuyệt; cắt đứt|kanjidic2~ai
+kanji:罪|meaning_vi|tội|kanjidic2~ai
+kanji:老|meaning_vi|già; người già|kanjidic2~ai
+kanji:職|meaning_vi|nghề nghiệp; chức vụ|kanjidic2~ai
+kanji:能|meaning_vi|năng lực; khả năng|kanjidic2~ai
+kanji:腹|meaning_vi|bụng|kanjidic2~ai
+kanji:船|meaning_vi|thuyền; tàu|kanjidic2~ai
+kanji:良|meaning_vi|tốt|kanjidic2~ai
+kanji:観|meaning_vi|quan sát; quan điểm|kanjidic2~ai
+kanji:解|meaning_vi|giải; tháo gỡ|kanjidic2~ai
+kanji:許|meaning_vi|cho phép|kanjidic2~ai
+kanji:認|meaning_vi|công nhận; thừa nhận|kanjidic2~ai
+kanji:誤|meaning_vi|sai lầm; nhầm|kanjidic2~ai
+kanji:論|meaning_vi|luận; lý luận|kanjidic2~ai
+kanji:識|meaning_vi|nhận biết; tri thức|kanjidic2~ai
+kanji:貧|meaning_vi|nghèo|kanjidic2~ai
+kanji:責|meaning_vi|trách nhiệm; trách mắng|kanjidic2~ai
+kanji:費|meaning_vi|chi phí; tiêu tốn|kanjidic2~ai
+kanji:資|meaning_vi|tư bản; tài nguyên|kanjidic2~ai
+kanji:賛|meaning_vi|tán thành; ca ngợi|kanjidic2~ai
+kanji:路|meaning_vi|đường|kanjidic2~ai
+kanji:迷|meaning_vi|lạc; bối rối|kanjidic2~ai
+kanji:追|meaning_vi|đuổi theo|kanjidic2~ai
+kanji:限|meaning_vi|giới hạn|kanjidic2~ai
+kanji:陽|meaning_vi|mặt trời; dương|kanjidic2~ai
+kanji:面|meaning_vi|mặt; bề mặt|kanjidic2~ai
+kanji:頂|meaning_vi|đỉnh; nhận|kanjidic2~ai
+kanji:顔|meaning_vi|khuôn mặt|kanjidic2~ai
+kanji:願|meaning_vi|mong ước; thỉnh cầu|kanjidic2~ai
+kanji:類|meaning_vi|loại; chủng loại|kanjidic2~ai
+kanji:馬|meaning_vi|ngựa|kanjidic2~ai
+kanji:任|hanviet|nhậm|kanjidic2
+kanji:収|hanviet|thu|kanjidic2
+kanji:幾|hanviet|kỉ|kanjidic2
+kanji:示|hanviet|thị|kanjidic2
+kanji:断|hanviet|đoạn|kanjidic2

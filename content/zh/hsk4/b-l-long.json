@@ -1,0 +1,756 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk4-b-l-long-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 找工作",
+      "topic": "work",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你毕业以后打算做什么？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我想先去一家大公司工作几年，积累一些经验。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "以后呢？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "以后想回老家开一家自己的公司。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的毕业后首先打算做什么？",
+          "options": [
+            "回老家",
+            "开公司",
+            "去大公司工作",
+            "继续读书"
+          ],
+          "answer": "C",
+          "explanation_vi": "Trước hết anh muốn làm ở công ty lớn vài năm để tích lũy kinh nghiệm; mở công ty là dự định sau.",
+          "evidence": "我想先去一家大公司工作几年",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 租车",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你好，我想租一辆车，用三天。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "好的，请出示您的驾照和身份证。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "给你。一天多少钱？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "一天两百，三天一共六百，另外要交一千块押金。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "租车三天一共多少钱？（不算押金）",
+          "options": [
+            "两百",
+            "一千六",
+            "一千",
+            "六百"
+          ],
+          "answer": "D",
+          "explanation_vi": "Mỗi ngày 200 tệ, ba ngày 600 tệ; 1000 tệ là tiền đặt cọc.",
+          "evidence": "三天一共六百",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 看房",
+      "topic": "housing",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "这套房子阳光很好，客厅也很大。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "是不错，就是离我公司有点儿远。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "楼下就是地铁站，坐地铁只要二十分钟。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "那还可以，我再考虑考虑。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的担心什么？",
+          "options": [
+            "房子太贵",
+            "离公司远",
+            "阳光不好",
+            "客厅太小"
+          ],
+          "answer": "B",
+          "explanation_vi": "Anh ấy lo nhà hơi xa công ty.",
+          "evidence": "就是离我公司有点儿远",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 报名",
+      "topic": "education",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我想报名参加周末的游泳班。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "游泳班已经满了，下个月还有一期，您要报吗？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "那瑜伽班呢？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "瑜伽班还有三个名额。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "关于游泳班，可以知道什么？",
+          "options": [
+            "很便宜",
+            "下个月没有了",
+            "只有三个名额",
+            "已经满了"
+          ],
+          "answer": "D",
+          "explanation_vi": "Lớp bơi đã đủ người; còn 3 suất là của lớp yoga.",
+          "evidence": "游泳班已经满了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 等人",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "小林怎么还没来？说好七点见面的。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "他刚给我发短信，说路上出了交通事故，堵得很厉害。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那我们先点菜吧。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好，他说大概半小时后到。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小林为什么还没到？",
+          "options": [
+            "他忘了时间",
+            "他在加班",
+            "路上堵车",
+            "他生病了"
+          ],
+          "answer": "C",
+          "explanation_vi": "Trên đường có tai nạn giao thông, tắc đường nghiêm trọng.",
+          "evidence": "堵得很厉害",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-6",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 选礼物",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你帮我看看，这条围巾送我妈妈合适吗？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "颜色有点儿暗，你妈妈喜欢亮一点儿的吧？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "对，她喜欢红色。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那就选这条红的吧，质量也不错。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的最后可能买哪条围巾？",
+          "options": [
+            "黑色的",
+            "红色的",
+            "白色的",
+            "蓝色的"
+          ],
+          "answer": "B",
+          "explanation_vi": "Mẹ anh thích màu đỏ, người nữ khuyên chọn chiếc màu đỏ.",
+          "evidence": "那就选这条红的吧",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-7",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 加油站",
+      "topic": "transport",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "车快没油了，前面有加油站吗？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "导航显示还有五公里。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "应该够了。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "下次出门前一定要先加满油。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "离加油站还有多远？",
+          "options": [
+            "五公里",
+            "三公里",
+            "一公里",
+            "十公里"
+          ],
+          "answer": "A",
+          "explanation_vi": "Định vị cho biết còn 5 km.",
+          "evidence": "导航显示还有五公里",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-8",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 护照丢了",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "糟糕，我的护照好像丢了！"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "别着急，你再好好想想，最后一次用是什么时候？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "在酒店办入住的时候。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "那我们给酒店前台打个电话问问。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的建议怎么做？",
+          "options": [
+            "马上去警察局",
+            "回国再办",
+            "给酒店前台打电话",
+            "去机场找"
+          ],
+          "answer": "C",
+          "explanation_vi": "Lần cuối dùng hộ chiếu là lúc nhận phòng, nên cô gợi ý gọi lễ tân khách sạn.",
+          "evidence": "我们给酒店前台打个电话问问",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-9",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 熊猫",
+      "topic": "nature",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "大熊猫是中国特有的动物，主要生活在四川、陕西和甘肃的山区。它们每天要花十几个小时吃竹子，剩下的时间大多在睡觉。因为数量很少，大熊猫受到国家的重点保护。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "大熊猫每天大部分时间在做什么？",
+          "options": [
+            "吃竹子和睡觉",
+            "玩儿",
+            "散步",
+            "游泳"
+          ],
+          "answer": "A",
+          "explanation_vi": "Gấu trúc dành hơn chục tiếng ăn tre, thời gian còn lại phần lớn ngủ.",
+          "evidence": "它们每天要花十几个小时吃竹子",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "大熊猫为什么受到重点保护？",
+          "options": [
+            "它们很可爱",
+            "生活在山区",
+            "它们吃竹子",
+            "数量很少"
+          ],
+          "answer": "D",
+          "explanation_vi": "Vì số lượng rất ít nên được nhà nước bảo vệ đặc biệt.",
+          "evidence": "因为数量很少",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-10",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 马拉松",
+      "topic": "health",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我第一次参加马拉松是在三年前。那时候我跑了不到十公里就跑不动了。后来我每天早上坚持跑步，慢慢地增加距离。去年，我终于跑完了全程，虽然用了五个多小时，但是我非常高兴。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "说话人第一次参加马拉松时怎么样？",
+          "options": [
+            "跑完了全程",
+            "跑了不到十公里",
+            "得了第一名",
+            "没有参加"
+          ],
+          "answer": "B",
+          "explanation_vi": "Lần đầu anh chạy chưa được 10 km đã không chạy nổi.",
+          "evidence": "我跑了不到十公里就跑不动了",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "这段话告诉我们什么？",
+          "options": [
+            "跑步很危险",
+            "早上不适合跑步",
+            "马拉松很无聊",
+            "坚持就能成功"
+          ],
+          "answer": "D",
+          "explanation_vi": "Nhờ kiên trì luyện mỗi sáng, năm ngoái anh đã chạy hết cự ly → kiên trì sẽ thành công.",
+          "evidence": "我终于跑完了全程",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-11",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 超市广播",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "各位顾客，欢迎光临。本超市今天全部水果打九折，牛奶买二送一。活动时间是上午十点到下午四点。另外，二楼的服装区正在进行换季活动，部分商品打五折。祝您购物愉快！"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "今天水果有什么优惠？",
+          "options": [
+            "打五折",
+            "打九折",
+            "买二送一",
+            "免费品尝"
+          ],
+          "answer": "B",
+          "explanation_vi": "Trái cây giảm 10% (打九折); mua 2 tặng 1 là sữa; giảm 50% là quần áo.",
+          "evidence": "全部水果打九折",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "二楼卖什么？",
+          "options": [
+            "水果",
+            "牛奶",
+            "电器",
+            "衣服"
+          ],
+          "answer": "D",
+          "explanation_vi": "Tầng 2 là khu quần áo (服装区).",
+          "evidence": "二楼的服装区",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-12",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 爸爸的爱好",
+      "topic": "family",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我爸爸是一名普通的工人，他最大的爱好是钓鱼。每个星期天，他都会一大早骑车去城外的河边，一坐就是一整天。妈妈常说他钓的鱼还不够油钱，可爸爸说，钓鱼让他心里很安静，这比什么都重要。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "爸爸星期天一般去哪儿？",
+          "options": [
+            "城外的河边",
+            "公园",
+            "工厂",
+            "朋友家"
+          ],
+          "answer": "A",
+          "explanation_vi": "Mỗi Chủ nhật bố đạp xe ra bờ sông ngoài thành phố câu cá.",
+          "evidence": "骑车去城外的河边",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "爸爸为什么喜欢钓鱼？",
+          "options": [
+            "能让心里安静",
+            "可以卖鱼赚钱",
+            "妈妈喜欢吃鱼",
+            "可以锻炼身体"
+          ],
+          "answer": "A",
+          "explanation_vi": "Bố nói câu cá khiến lòng ông bình yên, điều đó quan trọng hơn hết.",
+          "evidence": "钓鱼让他心里很安静",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-l-long-13",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_long",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Bài dài: 语言学习",
+      "topic": "education",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "学习一门外语，最重要的不是记住多少个词，而是敢不敢开口说。很多人怕说错，所以一直不说，结果学了好几年还是不会交流。其实，说错了没关系，别人一般都会理解你，而且只有说错了，你才知道哪里需要改。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "说话人认为学外语最重要的是什么？",
+          "options": [
+            "记很多词",
+            "学好语法",
+            "敢开口说",
+            "找好老师"
+          ],
+          "answer": "C",
+          "explanation_vi": "Theo người nói, quan trọng nhất là dám mở miệng nói.",
+          "evidence": "而是敢不敢开口说",
+          "skill_tag": "main_idea"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "关于说错，说话人是什么态度？",
+          "options": [
+            "说错没关系",
+            "说错很丢人",
+            "应该少说话",
+            "说错要马上道歉"
+          ],
+          "answer": "A",
+          "explanation_vi": "Nói sai không sao, chỉ khi nói sai mới biết cần sửa ở đâu.",
+          "evidence": "说错了没关系",
+          "skill_tag": "writer_view"
+        }
+      ]
+    }
+  ]
+}

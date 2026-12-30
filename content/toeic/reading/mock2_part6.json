@@ -1,0 +1,332 @@
+{
+ "items": [
+  {
+   "id": "toeic-r-p6-201",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part6",
+   "level": 1,
+   "title": "Library notice",
+   "topic": "community",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "NOTICE\nThe Elmwood Library will have new opening hours starting next month. On weekdays, we will open at 9 A.M. and close at 8 P.M. This change gives working people more time to [[q1]] us after the office. [[q2]] The weekend hours will stay the [[q3]]. If you have any questions, please ask a staff member at the front desk. We look forward to [[q4]] you."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Choose the best option for q1.",
+     "options": [
+      "visits",
+      "visit",
+      "visited",
+      "visiting"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “more time to”. A sai: sau to dùng nguyên mẫu. C sai: sau to không dùng quá khứ. D sai: không theo sau to chỉ mục đích.",
+     "evidence": "more time to",
+     "skill_tag": "grammar_verb_form"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Choose the best option for q2.",
+     "options": [
+      "The book drop outside will remain available at all times.",
+      "The library was built by a local architect.",
+      "Please return your meal trays to the counter.",
+      "Our flights depart from the north terminal."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “new opening hours”. B sai: lạc khỏi chủ đề giờ mở cửa. C sai: không liên quan thư viện. D sai: lạc chủ đề.",
+     "evidence": "new opening hours",
+     "skill_tag": "sentence_insertion"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Choose the best option for q3.",
+     "options": [
+      "equal",
+      "like",
+      "same",
+      "similar"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “The weekend hours will stay the”. A sai: cần giới từ to và nghĩa khác. B sai: không đi sau the. D sai: the similar không tự nhiên sau stay.",
+     "evidence": "The weekend hours will stay the",
+     "skill_tag": "vocabulary_in_context"
+    },
+    {
+     "id": "q4",
+     "type": "mcq",
+     "prompt": "Choose the best option for q4.",
+     "options": [
+      "see",
+      "seen",
+      "saw",
+      "seeing"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “We look forward to”. A sai: look forward to + V-ing. B sai: phân từ quá khứ. C sai: quá khứ.",
+     "evidence": "We look forward to",
+     "skill_tag": "grammar_verb_form"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p6-202",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part6",
+   "level": 3,
+   "title": "E-mail about new expense software",
+   "topic": "finance",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "To: All Staff\nFrom: Accounting\nSubject: Expense claims\n\nBeginning April 1, expense claims will be handled through a new online system. Paper forms will no longer be [[q1]]. To file a claim, simply photograph your receipt and upload it. The system reads the amount and date [[q2]]. [[q3]] Short training sessions will be held during the last week of March. Attendance is optional, [[q4]] we strongly encourage it for anyone who travels often."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Choose the best option for q1.",
+     "options": [
+      "accepting",
+      "accepted",
+      "acceptable",
+      "acceptance"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “Paper forms will no longer be”. A sai: thiếu nghĩa bị động. C sai: tính từ, sai nghĩa với no longer be. D sai: danh từ.",
+     "evidence": "Paper forms will no longer be",
+     "skill_tag": "grammar_verb_form"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Choose the best option for q2.",
+     "options": [
+      "automatic",
+      "automation",
+      "automate",
+      "automatically"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “The system reads the amount and date”. A sai: tính từ không bổ nghĩa động từ reads. B sai: danh từ. C sai: động từ.",
+     "evidence": "The system reads the amount and date",
+     "skill_tag": "grammar_word_form"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Choose the best option for q3.",
+     "options": [
+      "You only need to check them and add a project code.",
+      "Our cafeteria now opens earlier on Fridays.",
+      "Receipts from last year have all been destroyed.",
+      "The old forms can be picked up at reception."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “The system reads the amount and date”. B sai: lạc chủ đề. C sai: mâu thuẫn và không nối mạch. D sai: mâu thuẫn với việc bỏ biểu mẫu giấy.",
+     "evidence": "The system reads the amount and date",
+     "skill_tag": "sentence_insertion"
+    },
+    {
+     "id": "q4",
+     "type": "mcq",
+     "prompt": "Choose the best option for q4.",
+     "options": [
+      "so",
+      "nor",
+      "but",
+      "because"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “Attendance is optional”. A sai: quan hệ kết quả sai nghĩa. B sai: cần phủ định trước. D sai: lý do ngược nghĩa.",
+     "evidence": "Attendance is optional",
+     "skill_tag": "grammar_conjunction"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p6-203",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part6",
+   "level": 3,
+   "title": "Article about a market expansion",
+   "topic": "business",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "RIVERTON (May 8)—The Saturday Farmers' Market will move from Church Lane to Mill Square next month. Organizers say the current site has become too small for the growing number of [[q1]]. Mill Square offers room for sixty stalls, nearly twice as many as before. [[q2]] Some shop owners on Church Lane worry about losing weekend customers. The city has responded by [[q3]] to hold a monthly craft fair there. The first market at the new location is [[q4]] for June 6."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Choose the best option for q1.",
+     "options": [
+      "vending",
+      "vend",
+      "vendors",
+      "vendible"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “the growing number of”. A sai: danh động từ, không đếm người. B sai: động từ. D sai: tính từ.",
+     "evidence": "the growing number of",
+     "skill_tag": "grammar_word_form"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Choose the best option for q2.",
+     "options": [
+      "It also has public restrooms and a large parking area.",
+      "However, the market has been canceled permanently.",
+      "Church Lane was repaved in the nineteenth century.",
+      "Tickets for the concert are already sold out."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “Mill Square offers room for sixty stalls”. B sai: mâu thuẫn với phần sau. C sai: lạc chủ đề. D sai: không liên quan chợ.",
+     "evidence": "Mill Square offers room for sixty stalls",
+     "skill_tag": "sentence_insertion"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Choose the best option for q3.",
+     "options": [
+      "agree",
+      "agreement",
+      "agreed",
+      "agreeing"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “The city has responded by”. A sai: sau by dùng V-ing. B sai: không theo sau bằng to-V như ở đây. C sai: phân từ quá khứ sau by không đúng.",
+     "evidence": "The city has responded by",
+     "skill_tag": "grammar_verb_form"
+    },
+    {
+     "id": "q4",
+     "type": "mcq",
+     "prompt": "Choose the best option for q4.",
+     "options": [
+      "schedule",
+      "scheduled",
+      "scheduling",
+      "schedules"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “The first market at the new location is”. A sai: thiếu bị động. C sai: sai thể. D sai: động từ chia ngôi sau is.",
+     "evidence": "The first market at the new location is",
+     "skill_tag": "grammar_verb_form"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-r-p6-204",
+   "exam": "toeic",
+   "skill": "reading",
+   "section": "part6",
+   "level": 4,
+   "title": "Letter to a hotel guest",
+   "topic": "hospitality",
+   "passages": [
+    {
+     "label": "Text 1",
+     "text": "Dear Ms. Varga,\n\nThank you for your letter describing your recent stay at the Ashford Hotel. I was sorry to learn that noise from our renovation work disturbed you. Guests should have been informed of the work [[q1]] booking, and in your case that did not happen. [[q2]] I have refunded the cost of your second night to your card. [[q3]], I would like to offer you a complimentary dinner on your next visit. The work will be complete in August, and we are confident that [[q4]] rooms will be quieter than ever.\n\nSincerely,\nDaniel Price, Manager"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Choose the best option for q1.",
+     "options": [
+      "in spite of",
+      "as far as",
+      "at the time of",
+      "rather than"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “Guests should have been informed of the work”. A sai: chỉ nhượng bộ, sai nghĩa. B sai: chỉ phạm vi. D sai: chỉ sự thay thế.",
+     "evidence": "Guests should have been informed of the work",
+     "skill_tag": "grammar_preposition"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Choose the best option for q2.",
+     "options": [
+      "We are pleased that you enjoyed the peaceful atmosphere.",
+      "We have since changed our reservation process to prevent this.",
+      "Your job application is now under review.",
+      "The restaurant will be closed permanently."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “in your case that did not happen”. A sai: trái với lời phàn nàn. C sai: lạc chủ đề. D sai: mâu thuẫn với lời mời ăn tối.",
+     "evidence": "in your case that did not happen",
+     "skill_tag": "sentence_insertion"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Choose the best option for q3.",
+     "options": [
+      "In addition",
+      "Otherwise",
+      "Nevertheless",
+      "For instance"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “I have refunded the cost of your second night”. B sai: nghĩa là nếu không. C sai: đối lập, hai ý cùng chiều. D sai: không phải ví dụ.",
+     "evidence": "I have refunded the cost of your second night",
+     "skill_tag": "grammar_conjunction"
+    },
+    {
+     "id": "q4",
+     "type": "mcq",
+     "prompt": "Choose the best option for q4.",
+     "options": [
+      "we",
+      "us",
+      "ours",
+      "our"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “we are confident that”. A sai: đại từ chủ ngữ. B sai: đại từ tân ngữ. C sai: không đứng trước danh từ.",
+     "evidence": "we are confident that",
+     "skill_tag": "grammar_pronoun"
+    }
+   ],
+   "src": {
+    "passages": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+  "items": [
+    {
+      "id": "ielts-r-t1-p3",
+      "exam": "ielts",
+      "skill": "reading",
+      "section": "passage3",
+      "test_id": "ielts-test1",
+      "level": 5,
+      "title": "Does Speaking Two Languages Sharpen the Mind?",
+      "topic": "psychology",
+      "context": "You should spend about 20 minutes on Questions 27-40, which are based on Reading Passage 3 below.",
+      "image_description": null,
+      "graphic": null,
+      "audio_script": [],
+      "options_audio_only": false,
+      "passages": [
+        {
+          "label": "Does Speaking Two Languages Sharpen the Mind?",
+          "text": "For several decades, a popular belief has held that growing up with two languages confers a general cognitive advantage. Early studies of children in bilingual communities appeared to support this view, and by the 2000s the so-called bilingual advantage had become a staple of popular science writing. The most frequently cited explanation involves executive control, the set of mental processes that allow us to focus attention, ignore distractions and switch between tasks. Because a bilingual speaker must continually suppress one language while using the other, the argument runs, the brain receives constant training in precisely these skills. The idea is intuitively attractive, not least because it seems to turn an ordinary social fact, that millions of people grow up speaking more than one language, into a source of hidden benefit.\n\nThe strongest early evidence came from the psychologist Ingrid Solberg, who in a series of experiments compared monolingual and bilingual children on tasks requiring them to ignore misleading information. Her bilingual participants were consistently faster and more accurate. Subsequent work by Tomás Vidal extended the finding to older adults, reporting that lifelong bilinguals developed symptoms of dementia, on average, four to five years later than monolinguals with similar levels of education. If these results were robust, they would have implications for public health as well as for education. Governments might, for example, be persuaded to fund bilingual schooling more generously, and doctors might regard a second language as one of several factors that protect the ageing brain.\n\nIt is worth pausing, however, over how these studies were designed. Many compared groups that differed in ways other than language. Bilingual children in some samples came from immigrant families whose cultural background, diet and attitudes to schooling differed from those of the monolingual comparison group, and any of these factors might plausibly affect performance on a test of attention. Researchers sometimes attempted to match the groups on income, but matching is rarely perfect. A cautious reader should therefore treat the early claims as suggestive rather than conclusive.\n\nDoubts have grown as larger studies have appeared. Amara Okafor and her colleagues tested more than a thousand children across four countries and found no reliable difference between bilinguals and monolinguals once socioeconomic status was taken into account. A review by Daniel Chua went further, suggesting that journals had been more willing to publish studies that found an advantage than those that did not, thus inflating the apparent effect. It is a pattern familiar from other areas of psychology, and it should make us wary of any result that seems too convenient. Studies that found nothing were often left in a drawer, so a reader of the published literature could be forgiven for thinking that the case was far stronger than it was, and a reader of newspaper headlines, still more so.\n\nDefenders of the bilingual advantage have not given up. Mei-Ling Tan argues that the failures to replicate arise because the tasks used are too simple: they measure abilities that all healthy adults have developed to the ceiling, so no difference can appear. She suggests that the benefits may emerge only under demanding conditions, or in later life when cognitive resources are declining. This is a reasonable hypothesis, but it carries a risk. A theory that can explain any pattern of results, positive or negative, by appealing to the right task or the right age group is in danger of becoming impossible to test. Tan herself acknowledges the difficulty and has called for studies whose predictions are stated in advance, so that a failure to find the expected pattern would count against the theory rather than being explained away afterwards.\n\nWhat, then, should we conclude? In my view, the evidence does not justify the confident claims that have been made on behalf of bilingualism, and parents should not be told that a second language will raise their children's intelligence. But it would be equally mistaken to dismiss the question. There are good reasons to learn languages that have nothing to do with executive control: access to another culture, wider employment opportunities and the pleasure of understanding a joke in its original form. Indeed, one danger of overselling a cognitive payoff is that, when it fails to materialise, people may conclude that language learning is not worth the effort.\n\nFuture research would be more productive if it abandoned the search for a single, universal advantage. Bilingualism is not one experience but many: a child who switches languages many times a day differs from one who uses a second language only at school. Researchers such as Tan have begun to measure these differences in detail, and studies that track the same individuals over many years are beginning to appear. Until their results are available, scepticism seems the wisest position, though not a hostile one. A claim that has been repeated for so long deserves to be tested properly, and if the advantage proves real, it will be all the more convincing for having survived a demanding examination; if it proves illusory, we shall at least have learned something about how easily an appealing idea can take hold."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "ynng",
+          "prompt": "The writer believes that the early evidence for a bilingual advantage is not yet decisive.",
+          "answer": "YES",
+          "explanation_vi": "Đáp án YES. Đoạn 3 tác giả kết luận người đọc thận trọng nên coi các tuyên bố ban đầu là \"suggestive rather than conclusive\" = gợi ý chứ chưa mang tính quyết định (not yet decisive). Quan điểm này khớp với câu hỏi.",
+          "evidence": "A cautious reader should therefore treat the early claims as suggestive rather than conclusive.",
+          "skill_tag": "writer_view",
+          "trap_vi": "Đây là câu hỏi về quan điểm tác giả, không phải sự kiện; chú ý các từ nhận định như 'therefore', 'cautious'."
+        },
+        {
+          "id": "q2",
+          "type": "ynng",
+          "prompt": "The writer thinks parents should encourage children to learn a second language mainly to raise their intelligence.",
+          "answer": "NO",
+          "explanation_vi": "Đáp án NO. Đoạn 6: tác giả nói parents \"should not be told that a second language will raise their children's intelligence\" và nêu các lý do khác (văn hoá, việc làm). Điều này mâu thuẫn với ý 'mainly to raise intelligence'.",
+          "evidence": "parents should not be told that a second language will raise their children's intelligence",
+          "skill_tag": "writer_view",
+          "trap_vi": "Phủ định 'should not be told' dễ bị bỏ sót, dẫn đến chọn YES vì chủ đề có nhắc đến lợi ích trí tuệ."
+        },
+        {
+          "id": "q3",
+          "type": "ynng",
+          "prompt": "The writer considers publication bias to be a bigger problem in psychology than in other sciences.",
+          "answer": "NOT GIVEN",
+          "explanation_vi": "Đáp án NOT GIVEN. Đoạn 4 chỉ nói hiện tượng này quen thuộc ở \"other areas of psychology\" (các mảng khác trong tâm lý học); tác giả không so sánh tâm lý học với các ngành khoa học khác. Không thể chọn NO vì bài không phủ nhận so sánh đó.",
+          "evidence": "It is a pattern familiar from other areas of psychology",
+          "skill_tag": "writer_view",
+          "trap_vi": "'other areas of psychology' (các nhánh tâm lý) khác 'other sciences' (các ngành khoa học khác); đây là chỗ gài NOT GIVEN."
+        },
+        {
+          "id": "q4",
+          "type": "ynng",
+          "prompt": "The writer regards Tan's explanation as plausible but potentially problematic.",
+          "answer": "YES",
+          "explanation_vi": "Đáp án YES. Đoạn 5: \"This is a reasonable hypothesis, but it carries a risk.\" reasonable = plausible; carries a risk = potentially problematic. Rủi ro là lý thuyết khó kiểm chứng.",
+          "evidence": "This is a reasonable hypothesis, but it carries a risk.",
+          "skill_tag": "writer_view",
+          "trap_vi": "Nếu chỉ thấy 'reasonable' sẽ chọn YES nhưng thiếu vế 'problematic'; ở đây cả hai vế đều khớp."
+        },
+        {
+          "id": "q5",
+          "type": "ynng",
+          "prompt": "The writer feels that the link between bilingualism and cognition is not worth further investigation.",
+          "answer": "NO",
+          "explanation_vi": "Đáp án NO. Đoạn 6: \"it would be equally mistaken to dismiss the question\"; đoạn 7 còn đề xuất hướng nghiên cứu tương lai. Tức là tác giả cho rằng vẫn đáng nghiên cứu thêm.",
+          "evidence": "it would be equally mistaken to dismiss the question",
+          "skill_tag": "writer_view",
+          "trap_vi": "Tác giả hoài nghi các tuyên bố nhưng không bác bỏ việc nghiên cứu; đừng nhầm hoài nghi với phủ nhận hoàn toàn."
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "According to paragraph 3, why might the early studies be unreliable?",
+          "options": [
+            "The samples of children were too small.",
+            "The tasks were too difficult for young participants.",
+            "The groups compared differed in factors besides language.",
+            "The researchers were influenced by popular beliefs."
+          ],
+          "option_labels": null,
+          "answer": "C",
+          "explanation_vi": "Đáp án C. Đoạn 3: \"Many compared groups that differed in ways other than language\" (văn hoá, chế độ ăn, thái độ với việc học). A sai: cỡ mẫu nhỏ chỉ được đề cập ở các nghiên cứu sau theo hướng ngược lại (nghiên cứu lớn hơn). B sai: không nói bài tập quá khó. D sai: không nói nhà nghiên cứu bị niềm tin phổ biến chi phối.",
+          "evidence": "Many compared groups that differed in ways other than language.",
+          "skill_tag": "detail",
+          "trap_vi": "Đáp án D hấp dẫn vì đoạn 1 nhắc niềm tin phổ biến, nhưng đoạn 3 không gắn nó với thiên lệch của người nghiên cứu."
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "What did Daniel Chua's review suggest?",
+          "options": [
+            "Studies reporting a positive effect were more likely to appear in journals.",
+            "Bilingual children perform worse than monolingual children on attention tasks.",
+            "Larger studies are less reliable than small ones.",
+            "Socioeconomic status has no effect on test results."
+          ],
+          "option_labels": null,
+          "answer": "A",
+          "explanation_vi": "Đáp án A. Đoạn 4: tạp chí \"more willing to publish studies that found an advantage\" = nghiên cứu có kết quả dương tính dễ được đăng hơn. B sai: chưa có ý bilingual kém hơn. C sai: bài ngụ ý nghiên cứu lớn đáng tin hơn. D sai: Okafor đã kiểm soát yếu tố kinh tế xã hội, vì nó có thể ảnh hưởng.",
+          "evidence": "journals had been more willing to publish studies that found an advantage than those that did not",
+          "skill_tag": "paraphrase",
+          "trap_vi": "Chú ý phân biệt phát hiện của Okafor (không có khác biệt) và Chua (thiên lệch xuất bản); đừng gộp hai nhà nghiên cứu."
+        },
+        {
+          "id": "q8",
+          "type": "mcq",
+          "prompt": "What concern does the writer express about Tan's argument?",
+          "options": [
+            "It ignores the effects of ageing on cognition.",
+            "It relies on tasks that are too complicated for adults.",
+            "It contradicts the findings of earlier studies on children.",
+            "It may be impossible to prove wrong."
+          ],
+          "option_labels": null,
+          "answer": "D",
+          "explanation_vi": "Đáp án D. Đoạn 5: lý thuyết giải thích được mọi kết quả \"is in danger of becoming impossible to test\" = có thể không thể bác bỏ/kiểm chứng. A sai: Tan chính là người nhắc tới tuổi tác. B sai: Tan cho rằng các bài tập quá đơn giản chứ không phải quá phức tạp. C sai: bài không nói Tan mâu thuẫn với các nghiên cứu về trẻ em.",
+          "evidence": "is in danger of becoming impossible to test",
+          "skill_tag": "inference",
+          "trap_vi": "Phương án B đảo ngược 'too simple' thành 'too complicated' – bẫy đối nghĩa."
+        },
+        {
+          "id": "q9",
+          "type": "mcq",
+          "prompt": "What risk of overselling the cognitive benefits does the writer identify?",
+          "options": [
+            "Parents may expect too much from schools.",
+            "People may lose interest in language learning if the benefits do not appear.",
+            "Researchers may stop investigating other advantages of bilingualism.",
+            "Employers may prefer bilingual candidates unfairly."
+          ],
+          "option_labels": null,
+          "answer": "B",
+          "explanation_vi": "Đáp án B. Đoạn 6: nếu lợi ích nhận thức không xuất hiện, \"people may conclude that language learning is not worth the effort\" = mất hứng thú với việc học ngôn ngữ. A, C, D không được nhắc đến; D chỉ gần với ý 'wider employment opportunities' nhưng đó là lợi ích chứ không phải rủi ro.",
+          "evidence": "people may conclude that language learning is not worth the effort",
+          "skill_tag": "detail",
+          "trap_vi": "Phương án D lấy từ 'employment opportunities' trong cùng đoạn nhưng gắn sai chức năng."
+        },
+        {
+          "id": "q10",
+          "type": "matching",
+          "prompt": "tested a large number of children in several countries and found no difference once background was controlled for",
+          "options": ["Solberg", "Vidal", "Okafor", "Chua", "Tan"],
+          "option_labels": null,
+          "answer": "C",
+          "explanation_vi": "Đáp án C (Okafor). Đoạn 4: Okafor và đồng nghiệp \"found no reliable difference between bilinguals and monolinguals once socioeconomic status was taken into account\"; background = socioeconomic status.",
+          "evidence": "found no reliable difference between bilinguals and monolinguals once socioeconomic status was taken into account",
+          "skill_tag": "matching_features",
+          "trap_vi": "Chua cũng nằm trong đoạn 4 và cũng phê bình, nhưng đóng góp của Chua là về thiên lệch xuất bản, không phải thử nghiệm trẻ em."
+        },
+        {
+          "id": "q11",
+          "type": "matching",
+          "prompt": "reported that bilingual children were quicker and more precise on tasks involving misleading information",
+          "options": ["Solberg", "Vidal", "Okafor", "Chua", "Tan"],
+          "option_labels": null,
+          "answer": "A",
+          "explanation_vi": "Đáp án A (Solberg). Đoạn 2: \"Her bilingual participants were consistently faster and more accurate.\" quicker = faster; more precise = more accurate.",
+          "evidence": "Her bilingual participants were consistently faster and more accurate.",
+          "skill_tag": "matching_features",
+          "trap_vi": "Cần lần ngược lại 'Her' chỉ Solberg ở câu trước."
+        },
+        {
+          "id": "q12",
+          "type": "matching",
+          "prompt": "proposed that the advantage may appear only when tasks are demanding or when people are older",
+          "options": ["Solberg", "Vidal", "Okafor", "Chua", "Tan"],
+          "option_labels": null,
+          "answer": "E",
+          "explanation_vi": "Đáp án E (Tan). Đoạn 5: \"the benefits may emerge only under demanding conditions, or in later life\". when people are older = in later life.",
+          "evidence": "the benefits may emerge only under demanding conditions, or in later life",
+          "skill_tag": "matching_features",
+          "trap_vi": "Vidal cũng nghiên cứu người lớn tuổi nhưng không đề xuất điều kiện 'chỉ khi' này."
+        },
+        {
+          "id": "q13",
+          "type": "matching",
+          "prompt": "linked lifelong use of two languages with a later onset of dementia",
+          "options": ["Solberg", "Vidal", "Okafor", "Chua", "Tan"],
+          "option_labels": null,
+          "answer": "B",
+          "explanation_vi": "Đáp án B (Vidal). Đoạn 2: \"lifelong bilinguals developed symptoms of dementia, on average, four to five years later than monolinguals\". later onset = developed symptoms later.",
+          "evidence": "lifelong bilinguals developed symptoms of dementia, on average, four to five years later than monolinguals",
+          "skill_tag": "matching_features",
+          "trap_vi": "Tên Vidal xuất hiện cùng cụm 'extended the finding to older adults' – cần nhìn vế 'dementia'."
+        },
+        {
+          "id": "q14",
+          "type": "matching",
+          "prompt": "suggested that the results of some studies were exaggerated because of the way research is published",
+          "options": ["Solberg", "Vidal", "Okafor", "Chua", "Tan"],
+          "option_labels": null,
+          "answer": "D",
+          "explanation_vi": "Đáp án D (Chua). Đoạn 4: tạp chí \"more willing to publish studies that found an advantage\", \"thus inflating the apparent effect\". exaggerated = inflating; the way research is published = journals willing to publish.",
+          "evidence": "journals had been more willing to publish studies that found an advantage than those that did not",
+          "skill_tag": "matching_features",
+          "trap_vi": "Okafor cũng làm giảm hiệu ứng, nhưng bằng kiểm soát biến số, không liên quan việc xuất bản."
+        }
+      ],
+      "vocab": [
+        { "word": "confer", "meaning_vi": "mang lại, ban cho" },
+        { "word": "executive control", "meaning_vi": "kiểm soát điều hành (chức năng nhận thức)" },
+        { "word": "robust", "meaning_vi": "vững chắc, đáng tin" },
+        { "word": "socioeconomic status", "meaning_vi": "địa vị kinh tế - xã hội" },
+        { "word": "inflate", "meaning_vi": "thổi phồng" },
+        { "word": "replicate", "meaning_vi": "tái lập (kết quả nghiên cứu)" },
+        { "word": "hypothesis", "meaning_vi": "giả thuyết" },
+        { "word": "materialise", "meaning_vi": "trở thành hiện thực" },
+        { "word": "scepticism", "meaning_vi": "thái độ hoài nghi" }
+      ]
+    }
+  ]
+}

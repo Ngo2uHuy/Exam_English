@@ -1,0 +1,806 @@
+# Chữ dùng trong từ HSK4. Sinh bằng scripts/zh/import_level.cjs --level 4; không sửa tay.
+# Nguồn: strokes, radical = unihan (kTotalStrokes, kRSUnicode); trad = hsk30-ivankra; hsk_read, hsk_write = hsk30-haruki; hv_cands = các âm Hán Việt theo hv_src (kanjidic2 r_type=vietnam qua chữ phồn, nếu không có thì unihan kVietnamese), đã đổi dấu về kiểu cũ (hoá, thuỷ).
+# char	strokes	radical	trad	hsk_read	hsk_write	hv_cands	hv_src
+一	1	1		1	1	nhất	kanjidic2
+万	3	1	萬	2		vạn,mặc	kanjidic2
+上	3	1		1	1	thượng,thướng	kanjidic2
+下	3	1		1	1	hạ,há	kanjidic2
+不	4	1		1	1	bất,phầu,phủ,phi	kanjidic2
+与	3	1	與	4	4	dữ	kanjidic2
+专	4	1	專	4	4	chuyên,choen,choèn,chuyến,chuyện	kanjidic2
+且	5	1		3	3	thả,thư	kanjidic2
+世	5	1		3		thế	kanjidic2
+业	5	1	業	3	3	nghiệp	kanjidic2
+东	5	1	東	1		đông	kanjidic2
+两	7	1	兩	1	1	lạng,lưỡng,lượng	kanjidic2
+严	7	1	嚴	4		nghiêm	kanjidic2
+个	3	2	個	1	1	cá	kanjidic2
+中	4	2		1	1	trung,trúng	kanjidic2
+丰	4	2	豐	4		phong,phùng	kanjidic2
+为	4	3	為	2	1	vi	kanjidic2
+主	5	3		3	3	chủ	kanjidic2
+丽	8	1	麗	4		lệ,ly	kanjidic2
+举	9	3	舉	4	4	cử	kanjidic2
+么	3	4	麼	1	1	yêu	kanjidic2
+之	4	4		4	4	chi	kanjidic2
+乒	6	4		4			
+乓	6	4		4			
+乘	10	4		4		thừa,thặng	kanjidic2
+也	3	5		1	1	dã	kanjidic2
+习	3	5	習	1	1	tập	kanjidic2
+乡	3	52	鄉	4		hương	kanjidic2
+书	4	5	書	1	1	thư	kanjidic2
+买	6	5	買	1		mãi	kanjidic2
+乱	7	5	亂	4		loạn,làn,loàn	kanjidic2
+了	2	6	瞭	1	1	liễu	kanjidic2
+争	6	6	爭	4		tranh,tránh,chanh,danh	kanjidic2
+事	8	6		1		sự	kanjidic2
+于	3	7	於	3	3	vu,hu	kanjidic2
+云	4	7	雲	4	4	vân	kanjidic2
+互	4	7		4		hỗ	kanjidic2
+亚	6	7	亞	4	4	á	kanjidic2
+交	6	8		2		giao	kanjidic2
+产	6	8	產	4	4		
+京	8	8		4	4	kinh	kanjidic2
+亮	9	8		1		lượng	kanjidic2
+亲	9	8	親	4		trăn	kanjidic2
+人	2	9		1	1	nhân	kanjidic2
+仅	4	9	僅	4		cận	kanjidic2
+今	4	9		1	1	kim	kanjidic2
+仍	4	9		4		nhưng	kanjidic2
+从	4	9	從	2		tòng	kanjidic2
+仔	5	9		4		tử,tể	kanjidic2
+付	5	9		4		phó	kanjidic2
+以	5	9		1	1	dĩ	kanjidic2
+件	6	9		1		kiện	kanjidic2
+价	6	9	價	4		giới	kanjidic2
+任	6	9		4	4	nhâm,nhậm	kanjidic2
+份	6	9		4	4	phân,phần	kanjidic2
+众	6	9	眾	4	4	chúng,với	kanjidic2
+优	6	9	優	4		ưu	kanjidic2
+伙	6	9	夥	4		hoả,khoả,loã	kanjidic2
+会	6	9	會	1	1	cối,hội,hụi	kanjidic2
+伤	6	9	傷	4		thương	kanjidic2
+估	7	9		4		cổ	kanjidic2
+位	7	9		2		vị	kanjidic2
+低	7	9		4	4	đê	kanjidic2
+住	7	9		1		trụ	kanjidic2
+体	7	9	體	2		thể	kanjidic2
+何	7	9		4		hà	kanjidic2
+作	7	9		1	1	tác	kanjidic2
+使	8	9		4	4	sử,sứ	kanjidic2
+例	8	9		4	4	lệ	kanjidic2
+供	8	9		4		cung	kanjidic2
+便	9	9		1		tiện	kanjidic2
+保	9	9		4	4	bảo	kanjidic2
+信	9	9		3	3	tín	kanjidic2
+俩	9	9	倆	4	4	lưỡng	kanjidic2
+修	10	9		4		tu	kanjidic2
+倍	10	9		4		bội	kanjidic2
+倒	10	9		4	4	đảo	kanjidic2
+候	10	9		1		hậu	kanjidic2
+值	10	9		4		trị	kanjidic2
+假	11	9		3	3	giả,giá	kanjidic2
+做	11	9		1		tố	kanjidic2
+停	11	9		4	4	đình	kanjidic2
+健	10	9		3		kiện	kanjidic2
+偶	11	9		4		ngẫu	kanjidic2
+傅	12	9		4		phó,phụ	kanjidic2
+傲	12	9		4		ngạo	kanjidic2
+儿	2	10	兒	1	1	nhân	kanjidic2
+允	4	10		4		duẫn	kanjidic2
+兄	5	10		4	4	huynh	kanjidic2
+先	6	10		1		tiên,tiến	kanjidic2
+光	6	10		4		quang	kanjidic2
+克	7	10		4	4	khắc	kanjidic2
+免	7	10		4		miễn,vấn	kanjidic2
+入	2	11		4	4	nhập	kanjidic2
+全	6	11		3	3	toàn	kanjidic2
+公	4	12		1		công	kanjidic2
+共	6	12		3	3	cộng,cung	kanjidic2
+关	6	12	關	1		quan,loan	kanjidic2
+兴	6	12	興	1		hưng,hứng	kanjidic2
+其	8	12		3	3	kỳ,ký,ki	kanjidic2
+具	8	12		4		cụ	kanjidic2
+养	9	12	養	3	3	dưỡng,dượng	kanjidic2
+内	4	13	內	4	4	nạp,nội,nói,nòi,nồi,nỗi,nụi	kanjidic2
+再	6	13		1		tái	kanjidic2
+写	5	14	寫	1	1	tả	kanjidic2
+农	6	14	農	4	4	nông	kanjidic2
+况	7	15	況	4	4	huống	kanjidic2
+冷	7	15		1		lãnh	kanjidic2
+准	10	15	準	2		chuẩn	kanjidic2
+凉	10	15	涼	3	3	lương	kanjidic2
+减	11	15	減	4		giảm,xảm	kanjidic2
+出	5	17		1		xuất,xuý	kanjidic2
+刀	2	18		4	4	đao	kanjidic2
+分	4	18		1	1	phân,phận	kanjidic2
+切	4	18		4		thiết,thế	kanjidic2
+划	6	18	劃	4	4	hoa,hoạ,hoạch,quả,họach	kanjidic2
+列	6	18		4		liệt	kanjidic2
+则	6	18	則	4		tắc	kanjidic2
+判	7	18		4		phán	kanjidic2
+利	7	18		4	4	lợi	kanjidic2
+别	7	18	別,彆	2		biệt	kanjidic2
+到	8	18		1		đáo	kanjidic2
+前	9	18		1		tiền	kanjidic2
+剧	10	18	劇	4		kịch	kanjidic2
+剩	12	18		4		thặng	kanjidic2
+力	2	19		3	3	lực	kanjidic2
+办	4	19	辦	3	3	ban,bạn,biện	kanjidic2
+功	5	19		4		công	kanjidic2
+加	5	19		3	3	gia	kanjidic2
+务	6	19	務	3	3	vụ	kanjidic2
+动	6	19	動	2		động	kanjidic2
+励	7	19	勵	4		lệ	kanjidic2
+勇	9	19		4		dũng	kanjidic2
+包	5	20		1		bao	kanjidic2
+北	5	21		3	3	bắc	kanjidic2
+匙	11	21		4		thi	kanjidic2
+区	4	23	區	3	3	âu,khu	kanjidic2
+十	2	24		1	1	thập	kanjidic2
+千	3	24		1		thiên	kanjidic2
+午	4	24		1	1	ngọ	kanjidic2
+单	8	24	單	3	3	đan,thiền,thiện	kanjidic2
+南	9	24		3	3	nam	kanjidic2
+博	12	24		4		bác	kanjidic2
+卫	3	26	衛	3		vệ	kanjidic2
+印	6	26		4	4	ấn	kanjidic2
+危	6	26		4		nguy	kanjidic2
+即	7	26		4		tức	kanjidic2
+却	7	26	卻	4		khước,ngang,tức	kanjidic2
+厂	2	27	廠	4	4	hán	kanjidic2
+厅	4	27	廳	4		thính,sảnh	kanjidic2
+历	4	27	歷,曆	3		lại,lệ,lẹ	kanjidic2
+厉	5	27	厲	4		lại,lệ,lẹ	kanjidic2
+压	6	27	壓	4	4	áp	kanjidic2
+厌	6	27	厭	4		yếm,áp,yêm,ấp	kanjidic2
+厕	8	27	廁	4		xí,trắc	kanjidic2
+厚	9	27		4		hậu	kanjidic2
+原	10	27		4	4	nguyên	kanjidic2
+厨	12	27	廚	4		trù,chù,chuà,sù	kanjidic2
+去	5	28		1	1	khứ,khu	kanjidic2
+参	8	28	參	3	3	sâm,tam,tảm,tham,xam,khươm	kanjidic2
+及	4	29		4	4	cập	kanjidic2
+友	4	29		1		hữu	kanjidic2
+反	4	29		4	4	phản,phiên	kanjidic2
+发	5	29	發,髮	3	3	phát	kanjidic2
+取	8	29		4	4	thủ	kanjidic2
+受	8	29		3	3	thụ	kanjidic2
+变	8	29	變	3	3	biến,biện	kanjidic2
+口	3	30		1	1	khẩu	kanjidic2
+另	5	30		4	4	lánh,quả,liếng,lính,tránh	kanjidic2
+只	5	30	隻	1		chỉ	kanjidic2
+叫	5	30		1	1	khiếu	kanjidic2
+可	5	30		1	1	khả,khắc	kanjidic2
+台	5	30	臺,颱,檯	4	4	thai,đài,di	kanjidic2
+右	5	30		2		hữu	kanjidic2
+叶	5	30	葉	4		hiệp	kanjidic2
+号	5	30	號	1		hiệu	kanjidic2
+吃	6	30		1		cật	kanjidic2
+各	6	30		4	4	các	kanjidic2
+合	6	30		3	3	hợp,cáp	kanjidic2
+同	6	30		1	1	đồng	kanjidic2
+名	6	30		1	1	danh	kanjidic2
+后	6	30	後	1	1	hậu	kanjidic2
+否	7	30		4	4	phủ,bĩ	kanjidic2
+听	7	30	聽	1		dẫn,ngân,thệ,thính,xính	kanjidic2
+吸	6	30		4		hấp	kanjidic2
+吹	7	30		4	4	xuy,xuý	kanjidic2
+告	7	30		2		cáo,cốc,cáu,kiếu	kanjidic2
+员	7	30	員	3		viên,vân	kanjidic2
+周	8	30	週	2		chu	kanjidic2
+味	8	30		4	4	vị	kanjidic2
+呼	8	30		4		hô,há	kanjidic2
+命	8	30		4		mệnh	kanjidic2
+和	8	30		1	1	hoà,hoạ	kanjidic2
+咳	9	30		4		khái	kanjidic2
+咸	9	30	鹹	4		hàm	kanjidic2
+品	9	30		4	4	phẩm	kanjidic2
+响	9	30	響	3	3	hướng,hưởng,hắng	kanjidic2
+售	11	30		4		thụ	kanjidic2
+唱	11	30		1		xướng	kanjidic2
+商	11	30		1		thương	kanjidic2
+啊	10	30		2		a,á,à,ạ	kanjidic2
+喊	12	30		4	4	hảm	kanjidic2
+嗯	13	30		4			
+嗽	14	30		4		thấu	kanjidic2
+回	6	31	迴	1		hồi,hối	kanjidic2
+因	6	31		2		nhân	kanjidic2
+困	7	31		4	4	khốn	kanjidic2
+围	7	31	圍	4		vi	kanjidic2
+国	8	31	國	1	1	quốc,cuốc	kanjidic2
+图	8	31	圖	3	3	đồ	kanjidic2
+土	3	32		4	4	thổ,độ,đỗ	kanjidic2
+在	6	32		1	1	tại	kanjidic2
+地	6	32		2	1	địa	kanjidic2
+场	6	32	場	2		tràng,trường	kanjidic2
+圾	6	32		4		cấp,ngập,sắc	kanjidic2
+址	7	32		4		chỉ	kanjidic2
+坏	7	32	壞	2		phôi,bùi	kanjidic2
+坐	7	32		1		toạ	kanjidic2
+垃	8	32		4		lạp,lập,khắp,lấp,lắp,lọp,lớp,rập	kanjidic2
+城	9	32		3	3	thành	kanjidic2
+基	11	32		4	4	cơ	kanjidic2
+堂	11	32		4	4	đường	kanjidic2
+堵	11	32		4		đổ	kanjidic2
+塑	13	32		4		tố	kanjidic2
+填	13	32		4		điền,trần,điễn,trấn	kanjidic2
+增	15	32		4	4	tăng	unihan
+士	3	33		1		sĩ	kanjidic2
+声	7	33	聲	3	3	thanh	kanjidic2
+处	5	34	處	3	3	xử,xứ	kanjidic2
+复	9	35	複,覆,復	3	3	phức	kanjidic2
+外	5	36		1		ngoại	kanjidic2
+多	6	36		1	1	đa	kanjidic2
+夜	8	36		4	4	dạ	kanjidic2
+够	11	36	夠	4	4	cấu	kanjidic2
+大	3	37		1	1	đại,thái	kanjidic2
+夫	4	37		2		phu,phù	kanjidic2
+失	5	37		4		thất	kanjidic2
+头	5	37	頭	2		đầu	kanjidic2
+奋	8	37	奮	4		phấn	kanjidic2
+奖	9	37	獎	4		tưởng	kanjidic2
+套	10	37		4	4	sáo	kanjidic2
+女	3	38		1	1	nữ,nứ,nhữ	kanjidic2
+奶	5	38		1		nãi,nái	kanjidic2
+好	6	38		1	1	hảo,hiếu	kanjidic2
+如	6	38		3	3	như	kanjidic2
+姑	8	38		4		cô	kanjidic2
+娘	10	38		4		nương	kanjidic2
+子	3	39		1	1	tử,tý	kanjidic2
+字	6	39		1	1	tự	kanjidic2
+存	6	39		4		tồn	kanjidic2
+孙	6	39	孫	4		tôn,tốn	kanjidic2
+学	8	39	學	1	1	học	kanjidic2
+安	6	40		3	3	an	kanjidic2
+完	7	40		2		hoàn	kanjidic2
+定	8	40		3	3	định,đính	kanjidic2
+实	8	40	實	3	3	thật	kanjidic2
+客	9	40		1		khách	kanjidic2
+害	10	40		3		hại,hạt	kanjidic2
+家	10	40	傢	1	1	gia,cô	kanjidic2
+容	10	40		3		dong	kanjidic2
+寄	11	40		4	4	kí	kanjidic2
+密	11	40		4		mật	kanjidic2
+富	12	40		4		phú	kanjidic2
+寒	12	40		4		hàn	kanjidic2
+察	14	40		4		sát	kanjidic2
+对	5	41	對	1	1	đối	kanjidic2
+导	6	41	導	4	4	đạo	kanjidic2
+将	10	41	將	4	4	thương,tương,tướng	kanjidic2
+尊	12	41		4		tôn	kanjidic2
+小	3	42		1	1	tiểu	kanjidic2
+少	4	42		1	1	thiểu,thiếu	kanjidic2
+尔	5	42	爾	4		nhĩ	kanjidic2
+尤	4	43		4		vưu	kanjidic2
+就	12	43		2		tựu	kanjidic2
+尽	6	44	儘,盡	4		tẫn,tận,hết	kanjidic2
+工	3	48		1	1	công	kanjidic2
+左	5	48		2		tả,tá	kanjidic2
+巧	5	48		4		xảo	kanjidic2
+差	10	48		3	3	soa,si,sai,sái	kanjidic2
+已	3	49		2		dĩ	kanjidic2
+巴	4	49		4	4	ba	kanjidic2
+巾	3	50		4		cân	kanjidic2
+市	5	50		1		thị	kanjidic2
+帅	5	50	帥	4		suất,suý	kanjidic2
+师	6	50	師	1		sư	kanjidic2
+常	11	50		1		thường	kanjidic2
+帽	12	50		4		mạo	kanjidic2
+幅	12	50		4		phúc,bức	kanjidic2
+干	3	51	乾,幹	3	3	can	kanjidic2
+平	5	51		3	3	bình,biền	kanjidic2
+年	6	51		1	1	niên	kanjidic2
+并	6	51	並,併	4	4	bạng,bính,bình,phanh,tinh,tính,tịnh	kanjidic2
+幸	8	51	倖	4		hạnh	kanjidic2
+幽	9	52		4		u	kanjidic2
+广	3	53	廣	4	4	nghiễm,yểm	kanjidic2
+庆	6	53	慶	4		khánh,khương,khanh	kanjidic2
+序	7	53		4		tự	kanjidic2
+应	7	53	應	3	3	ứng,ưng	kanjidic2
+底	8	53		4		để	kanjidic2
+度	9	53		4	4	độ,đạc	kanjidic2
+座	10	53		4	4	toạ	kanjidic2
+庭	10	53		4	4	đình,thính	kanjidic2
+建	9	54		4	4	kiến,kiển	kanjidic2
+开	4	55	開	1		kiên,tinh	kanjidic2
+弃	7	55	棄	4		khí	kanjidic2
+弄	7	55		4	4	lộng	kanjidic2
+式	6	56		4	4	thức	kanjidic2
+引	4	57		4		dẫn,dấn	kanjidic2
+弟	7	57		1		đệ,đễ	kanjidic2
+张	7	57	張	3	3	trương,trướng	kanjidic2
+弹	11	57	彈	4		đạn,đàn	kanjidic2
+强	12	57	強	4	4	cường,cưỡng,càng,cướng,cượng,gàn,gàng,gắng,gương,gượng,ngượng	kanjidic2
+当	6	58	當	3	3	đang,đáng,đương	kanjidic2
+彩	11	59		4		thải,thái	kanjidic2
+往	8	60		2		vãng	kanjidic2
+待	9	60		4		đãi	kanjidic2
+律	9	60		4		luật	kanjidic2
+得	11	60		1		đắc	kanjidic2
+微	13	60		4		vi	kanjidic2
+心	4	61		3	3	tâm	kanjidic2
+必	5	61		3	3	tất	kanjidic2
+忆	4	61	憶	4		ức	kanjidic2
+志	7	61	誌	4	4	chí	kanjidic2
+忘	7	61		2		vong	kanjidic2
+快	7	61		2		khoái	kanjidic2
+忽	8	61		4	4	hốt	kanjidic2
+怀	7	61	懷	4		hoài	kanjidic2
+态	8	61	態	4	4	thái	kanjidic2
+怕	8	61		3	3	phạ	kanjidic2
+性	8	61		4	4	tính	kanjidic2
+总	9	61	總	3	3	tổng	kanjidic2
+恐	10	61		4		khủng,khúng	kanjidic2
+息	10	61		1		tức	kanjidic2
+恼	9	61	惱	4		não	kanjidic2
+悉	11	61		4		tất	kanjidic2
+悔	10	61		4		hối,hổi	kanjidic2
+情	11	61		2		tình	kanjidic2
+惊	11	61	驚	4		kinh,lương,kiêng	kanjidic2
+惜	11	61		4		tích	kanjidic2
+想	13	61		1		tưởng	kanjidic2
+愉	12	61		4		du,thâu	kanjidic2
+意	13	61		2		ý	kanjidic2
+感	13	61		3		cảm	kanjidic2
+慕	14	61		4		mộ	kanjidic2
+懒	16	61	懶	4		lại,lãn	kanjidic2
+成	7	62		3	3	thành	kanjidic2
+戚	11	62		4		thích	kanjidic2
+戴	17	62		4		đái	kanjidic2
+户	4	63	戶	4		hộ,họ	kanjidic2
+房	8	63		1		phòng,bàng	kanjidic2
+所	8	63		2		sở	kanjidic2
+手	4	64		1		thủ	kanjidic2
+打	5	64		1	1	đả	kanjidic2
+扔	5	64		4	4	nhưng,nhận,nấy,nầy,nẫy,nảy,nẩy,nơi,nới	kanjidic2
+扫	6	64	掃	3		tảo	kanjidic2
+扬	6	64	揚	4		dương	kanjidic2
+扰	7	64	擾	4		nhiễu	kanjidic2
+批	7	64		4		phê	kanjidic2
+找	7	64		1		hoa,trảo	kanjidic2
+技	7	64		4	4	kĩ	kanjidic2
+折	7	64	摺	4		chiết,đề	kanjidic2
+护	7	64	護	3	3	hộ	kanjidic2
+报	7	64	報	3	3	báo	kanjidic2
+抬	8	64		4		sĩ,đài	kanjidic2
+抱	8	64		4	4	bão	kanjidic2
+拉	8	64		4	4	lạp	kanjidic2
+拍	8	64		3		phách	kanjidic2
+拒	7	64		4		cự,củ	kanjidic2
+招	8	64		4		chiêu,thiêu,thiều	kanjidic2
+拾	9	64		4		thập,thiệp,kiệp	kanjidic2
+持	9	64		3		trì	kanjidic2
+挂	9	64	掛	4	4	quải	kanjidic2
+指	9	64		4	4	chỉ	kanjidic2
+按	9	64		4		án	kanjidic2
+换	10	64	換	3	3	hoán	kanjidic2
+授	11	64		4		thụ	kanjidic2
+掉	11	64		4	4	điệu,trạo	kanjidic2
+排	11	64		4	4	bài	kanjidic2
+接	11	64		3		tiếp	kanjidic2
+推	11	64		4	4	thôi	kanjidic2
+提	12	64		3		đề,thì,để	kanjidic2
+摄	13	64	攝	4		nhiếp	kanjidic2
+播	15	64		4		bá,bả	kanjidic2
+操	16	64		4		thao,tháo	kanjidic2
+擦	17	64		4		sát	kanjidic2
+支	4	65		4	4	chi	kanjidic2
+收	6	66		3	3	thu,thú	kanjidic2
+改	7	66		4	4	cải	kanjidic2
+放	8	66		3	3	phóng,phỏng	kanjidic2
+故	9	66		3	3	cố	kanjidic2
+效	10	66		4		hiệu	kanjidic2
+教	11	66		2		giáo	kanjidic2
+敢	12	66		4	4	cảm	kanjidic2
+散	12	66		4		tán,tản	kanjidic2
+数	13	66	數	3		sác,số,sổ,xúc,sỗ,sộ,xọ	kanjidic2
+敲	14	66		4		xao	kanjidic2
+整	16	66		4		chỉnh	kanjidic2
+文	4	67		1	1	văn,vấn	kanjidic2
+料	10	68		3		liêu,liệu	kanjidic2
+断	11	69	斷	4	4	đoán,đoạn,đón	kanjidic2
+新	13	69		1		tân	kanjidic2
+方	4	70		3	3	phương	kanjidic2
+旅	10	70		2		lữ	kanjidic2
+族	11	70		4		tộc	kanjidic2
+无	4	71	無	4	4	vô	kanjidic2
+既	9	71		4		kí,ký,dĩ	kanjidic2
+日	4	72		1	1	nhật	kanjidic2
+早	6	72		1		tảo	kanjidic2
+时	7	72	時	1	1	thì,thời	kanjidic2
+明	8	72		1		minh	kanjidic2
+星	9	72		1		tinh	kanjidic2
+是	9	72		1	1	thị	kanjidic2
+晚	11	72		1		hào,mạn,man	kanjidic2
+晨	11	72		4	4	thần	kanjidic2
+普	12	72		4	4	phổ	kanjidic2
+景	12	72		4		cảnh	kanjidic2
+暂	12	72	暫,蹔	4		tạm	kanjidic2
+暑	13	72		4		thử	kanjidic2
+暖	13	72		4		noãn	kanjidic2
+更	7	73		3	3	canh,cánh	kanjidic2
+最	12	13		2		tối	kanjidic2
+月	4	74		1	1	nguyệt	kanjidic2
+有	6	74		1	1	hữu,dựu	kanjidic2
+望	11	74		2		vọng	kanjidic2
+期	12	74		1		kỳ,ky	kanjidic2
+末	5	75		3		mạt	kanjidic2
+本	5	75		1		bổn,bản	kanjidic2
+术	5	75	術	4	4	thuật	kanjidic2
+机	6	75	機	1		cơ,ki,kỉ,ky,kỷ	kanjidic2
+杂	6	75	雜	4		tạp	kanjidic2
+材	7	75		4		tài	kanjidic2
+村	7	75		4	4	thôn	kanjidic2
+条	7	75	條	1		điêu	kanjidic2
+来	7	75	來	1	1	lai,lãi,lay,lơi,ray,rơi	kanjidic2
+杯	8	75		1		bôi	kanjidic2
+松	8	75	鬆	4		tùng	kanjidic2
+极	7	75	極	3		cấp,cập,cực,kiệp	kanjidic2
+林	8	75		4		lâm	kanjidic2
+果	8	75		1		quả	kanjidic2
+染	9	75		4		nhiễm	kanjidic2
+查	9	75		3	3	tra	kanjidic2
+柿	9	75		4		sĩ,thị,sỹ	kanjidic2
+标	9	75	標	4	4	ất,lẫm,lẩm	kanjidic2
+树	9	75	樹	3	3	thụ	kanjidic2
+样	10	75	樣	1		dạng	kanjidic2
+格	10	75		4		cách,các	kanjidic2
+案	10	75		4		án	kanjidic2
+桥	10	75	橋	4		kiều,khiêu,cao	kanjidic2
+桶	11	75		4		dũng	kanjidic2
+梦	11	75	夢	4		mộng	kanjidic2
+检	11	75	檢	3		kiểm	kanjidic2
+棒	12	75		4		bổng	kanjidic2
+森	12	75		4		sâm	kanjidic2
+棵	12	75		4		khoã,khoả,quả	kanjidic2
+植	12	75		4		thực,trĩ	kanjidic2
+次	6	76		2		thứ	kanjidic2
+歉	14	76		4		khiểm	kanjidic2
+歌	14	76		1		ca	kanjidic2
+止	4	77		4	4	chỉ	kanjidic2
+正	5	77		1		chánh,chính	kanjidic2
+此	6	77		4	4	thử	kanjidic2
+步	7	77		2		bộ	unihan
+死	6	78		4		tử	kanjidic2
+母	5	80		4		mẫu	kanjidic2
+比	4	81		2	1	bỉ,bí,bì,tỉ	kanjidic2
+毕	6	81	畢	4		tất	kanjidic2
+毛	4	82		3	3	mao,mô	kanjidic2
+氏	4	83		4		thị,chi	kanjidic2
+民	5	83		4	4	dân	kanjidic2
+气	4	84	氣	1		khí,khất	kanjidic2
+水	4	85		1		thuỷ	kanjidic2
+永	5	85		4	4	vĩnh	kanjidic2
+汁	5	85		4		trấp,hiệp	kanjidic2
+汗	6	85		4		hãn,hàn	kanjidic2
+江	6	85		4	4	giang	kanjidic2
+污	6	85		4		hu,ô,ố,oa,hạn,ồ	kanjidic2
+汤	6	85	湯	4	4	thang,sương,thãng	kanjidic2
+汽	7	85		3	3	khí	kanjidic2
+油	8	85		4	4	du	kanjidic2
+法	8	85		3	3	pháp	kanjidic2
+泼	8	85	潑	4		bát,phát	kanjidic2
+洋	9	85		4		dương	kanjidic2
+洲	9	85		4		châu	kanjidic2
+活	9	85		3	3	hoạt,quạt	kanjidic2
+流	10	85		4	4	lưu	kanjidic2
+济	9	85	濟	4	4	tể,tế	kanjidic2
+浪	10	85		4		lãng,lang	kanjidic2
+海	10	85		3	3	hải	kanjidic2
+消	10	85		4		tiêu	kanjidic2
+深	11	85		4	4	thâm	kanjidic2
+温	13	85	溫	4	4	ôn,uẩn,ồn,ổn,un	kanjidic2
+游	12	85	遊	2		du	kanjidic2
+满	14	85	滿	3		mãn	kanjidic2
+演	14	85		3		diễn	kanjidic2
+漫	14	85		4		mạn,man	kanjidic2
+激	16	85		3		kích	kanjidic2
+火	4	86		1		hoả	kanjidic2
+点	9	86	點	1	1	điểm	kanjidic2
+烟	10	86	煙	4		yên	kanjidic2
+烤	10	86		4		khảo	kanjidic2
+烦	10	86	煩	4	4	phiền	kanjidic2
+热	10	86	熱	1		nhiệt	kanjidic2
+然	12	86		2		nhiên	kanjidic2
+照	13	86		3		chiếu	kanjidic2
+熊	14	86		3		hùng	kanjidic2
+熟	15	86		4	4	thục	kanjidic2
+爱	10	87	愛	1	1	ái	kanjidic2
+父	4	88		4	4	phụ,phủ	kanjidic2
+片	4	91		3	3	phiến	kanjidic2
+牌	12	91		4	4	bài	kanjidic2
+牙	4	92		3	3	nha	kanjidic2
+物	8	93		3	3	vật	kanjidic2
+特	10	93		3	3	đặc	kanjidic2
+猜	11	94		4		sai	kanjidic2
+玩	8	96		1		ngoạn	kanjidic2
+环	8	96	環	3		hoàn	kanjidic2
+现	8	96	現	1	1	hiện	kanjidic2
+班	10	96		1		ban	kanjidic2
+球	11	96		2		cầu	kanjidic2
+理	11	96		3		lý	kanjidic2
+琴	12	96		4		cầm	kanjidic2
+甚	9	99		4		thậm	kanjidic2
+生	5	100		1	1	sanh,sinh	kanjidic2
+用	5	101		3	3	dụng	kanjidic2
+由	5	102		4	4	do	kanjidic2
+申	5	102		4		thân	kanjidic2
+电	5	102	電	1		điện	kanjidic2
+男	7	102		1	1	nam	kanjidic2
+留	10	102		2		lưu	kanjidic2
+疑	14	103		4		nghi	kanjidic2
+痛	12	104		4	4	thống	kanjidic2
+登	12	105		4		đăng	kanjidic2
+白	5	106		1		bạch	kanjidic2
+的	8	106		1	1	đích,để	kanjidic2
+皮	5	107		4		bì	kanjidic2
+盐	10	108	鹽	4		diêm	kanjidic2
+盒	11	108		4		hạp	kanjidic2
+目	5	109		3	3	mục	kanjidic2
+直	8	109		3	3	trực	kanjidic2
+相	9	109		3	3	tương,tướng	kanjidic2
+省	9	109		4	4	tỉnh	kanjidic2
+看	9	109		1		khán	kanjidic2
+真	10	109		1		chân	kanjidic2
+眼	11	109		2		nhãn	kanjidic2
+着	12	109	著	2		khán	kanjidic2
+知	8	111		1		tri	kanjidic2
+短	12	111		3		đoản	kanjidic2
+码	8	112	碼	3		mã	kanjidic2
+研	9	112		4	4	nghiên,nghiễn,nghiến,nghiền,nghiện	kanjidic2
+破	10	112		4		phá	kanjidic2
+础	10	112	礎	4		sở	kanjidic2
+硕	11	112	碩	4		thạc	kanjidic2
+确	12	112	確	4	4	khác,sác,xác	kanjidic2
+示	5	113		4	4	kì,thị	kanjidic2
+礼	6	113	禮	3	3	lễ	kanjidic2
+社	8	113		4	4	xã	kanjidic2
+祝	10	113		4		chúc,chú	kanjidic2
+票	11	113		2		phiếu,tiêu,phiêu	kanjidic2
+禁	13	113		4		cấm,câm	kanjidic2
+福	14	113		4		phúc	kanjidic2
+离	11	114	離	2		cầm,lệ,li,ly,le,lìa	kanjidic2
+秀	7	115		4		tú	kanjidic2
+种	9	115	種	3	3	chủng,chúng	kanjidic2
+科	9	115		4	4	khoa	kanjidic2
+秒	9	115		4		miểu	kanjidic2
+租	10	115		1		tô	kanjidic2
+积	10	115	積	4		tích,tí	kanjidic2
+程	12	115		4	4	trình	kanjidic2
+稍	12	115		4		sảo,sao	kanjidic2
+究	7	116		4	4	cứu	kanjidic2
+空	8	116		3	3	không,khống,khổng	kanjidic2
+窗	12	116		4		song	kanjidic2
+站	10	117		2		trạm	kanjidic2
+竞	10	117	競	4		cạnh	kanjidic2
+竟	11	180		4		cánh	kanjidic2
+章	11	180		4	4	chương	kanjidic2
+童	12	117		4		đồng	kanjidic2
+笑	10	118		2		tiếu	kanjidic2
+笔	10	118	筆	2		bút,phút	kanjidic2
+符	11	118		4		phù	kanjidic2
+笨	11	118		4		bổn	kanjidic2
+等	12	118		2		đẳng	kanjidic2
+答	12	118		3	3	đáp	kanjidic2
+签	13	118	簽,籤	4		thiêm	kanjidic2
+算	14	118		3		toán	kanjidic2
+管	14	118		4	4	quản	kanjidic2
+篇	15	118		4	4	thiên	kanjidic2
+籍	20	118		4		tịch,tạ	kanjidic2
+粗	11	119		4		thô	kanjidic2
+精	14	119		4		tinh	kanjidic2
+系	7	120	係,繫	1		hệ	kanjidic2
+紧	10	120	緊	4		khẩn	kanjidic2
+累	11	120		2		luy,luỹ,luỵ	kanjidic2
+红	6	120	紅	2		hồng	kanjidic2
+约	6	120	約	4	4	ước	kanjidic2
+纪	6	120	紀	4		kỉ	kanjidic2
+纸	7	120	紙	3	3	chỉ	kanjidic2
+线	8	120	線	4	4	tuyến	kanjidic2
+练	8	120	練	3	3	luyện	kanjidic2
+组	8	120	組	4	4	tổ	kanjidic2
+细	8	120	細	4		tế	kanjidic2
+终	8	120	終	3		chung	kanjidic2
+经	8	120	經	2		kinh	kanjidic2
+结	9	120	結	3	3	kết	kanjidic2
+绝	9	120	絕	4		tuyệt,tiệt,tịt,toẹt	kanjidic2
+继	10	120	繼	4		kế	kanjidic2
+续	11	120	續	4		tục	kanjidic2
+缺	10	121		4		khuyết	kanjidic2
+网	6	122	網	2		võng	kanjidic2
+美	9	123		4	4	mỹ	kanjidic2
+羞	10	123		4		tu	kanjidic2
+羡	12	123	羨	4		tiện,dĩ,tận,tiển,tợn	kanjidic2
+翻	18	124		4		phiên	kanjidic2
+老	6	125		1		lão	kanjidic2
+考	6	125		2		khảo	kanjidic2
+者	9	125		3	3	giả	kanjidic2
+而	6	126		3	3	nhi	kanjidic2
+耐	9	126		4		nại	kanjidic2
+聊	11	128		3		liêu	kanjidic2
+职	11	128	職	4		chức	kanjidic2
+联	12	128	聯	4	4	liên	kanjidic2
+聘	13	128		4		sính	kanjidic2
+聚	14	128		4		tụ	kanjidic2
+肚	7	130		4		đỗ	kanjidic2
+肤	8	130	膚	4		phu	kanjidic2
+肯	8	130		4		khẳng,khải	kanjidic2
+育	8	130		3	3	dục	kanjidic2
+背	9	130		4	4	bối,bội	kanjidic2
+胳	10	130		4		cách,các,ca,lạc,cặc,lặc	kanjidic2
+能	10	130		1		năng,nai,nại	kanjidic2
+脱	11	130	脫	4		đoái,thoát,thoắt,thoạt,xoát	kanjidic2
+脾	12	130		4		tì	kanjidic2
+膊	14	130		4		bác	kanjidic2
+膏	14	130		4		cao,cáo	kanjidic2
+自	6	132		2		tự	kanjidic2
+至	6	133		4	4	chí	kanjidic2
+航	10	137		4		hàng	kanjidic2
+色	6	139		2		sắc	kanjidic2
+艺	5	140	藝	4		nghệ	kanjidic2
+节	6	140	節	3	3	tiết,tiệt	kanjidic2
+花	8	140		2		hoa	kanjidic2
+苦	9	140		4		khổ	kanjidic2
+茶	10	140		1	1	trà	kanjidic2
+获	10	140	獲,穫	4		hoạch	kanjidic2
+萄	11	140		4		đào	kanjidic2
+落	12	140		4		lạc	kanjidic2
+著	13	140		4		trứ	kanjidic2
+葡	13	140		4		bồ	kanjidic2
+虎	8	141		4	4	hổ	kanjidic2
+虑	10	141	慮	4		lự,lư	kanjidic2
+血	6	143		4	4	huyết	kanjidic2
+行	6	144		3	3	hành,hạnh,hàng,hạng	kanjidic2
+街	12	144		3		nhai	kanjidic2
+衣	6	145		1		y,ý	kanjidic2
+表	8	145	錶	2		biểu	kanjidic2
+袋	11	145		4		đại	kanjidic2
+袜	10	145	襪	4		mạt,miệt,mặc,vạt	kanjidic2
+装	12	145	裝	4	4	trang	kanjidic2
+西	6	146		1		tây,tê	kanjidic2
+要	9	146		1	1	yếu,yêu	kanjidic2
+见	4	147	見	1		kiến,hiện	kanjidic2
+观	6	147	觀	4	4	quan,quán	kanjidic2
+规	8	147	規	4		quy	kanjidic2
+视	8	113	視	1		thị	kanjidic2
+觉	9	147	覺	1		giác,giáo	kanjidic2
+解	13	148		3		giải,giới,giái	kanjidic2
+警	19	149		4		cảnh	kanjidic2
+计	4	149	計	4	4	kế,kê	kanjidic2
+订	4	149	訂	4		đính	kanjidic2
+讨	5	149	討	4	4	thảo	kanjidic2
+议	5	149	議	3		nghị	kanjidic2
+记	5	149	記	2		kí	kanjidic2
+许	6	149	許	4	4	hứa,hử,hổ	kanjidic2
+论	6	149	論	4	4	luận,luân	kanjidic2
+证	7	149	證	4		chứng	kanjidic2
+评	7	149	評	4		bình	kanjidic2
+识	7	149	識	1		thức,chí	kanjidic2
+词	7	149	詞	2		từ	kanjidic2
+译	7	149	譯	4		dịch	kanjidic2
+试	8	149	試	2		thí	kanjidic2
+诚	8	149	誠	4		thành	kanjidic2
+话	8	149	話	1		thoại	kanjidic2
+详	8	149	詳	4		tường	kanjidic2
+语	9	149	語	1	1	ngữ,ngứ	kanjidic2
+误	9	149	誤	4	4	ngộ	kanjidic2
+说	9	149	說	1	1	duyệt,thoát,thuế,thuyết,thót,thốt	kanjidic2
+请	10	149	請	1		thỉnh,tính	kanjidic2
+读	10	149	讀	1		độc,đậu	kanjidic2
+课	10	149	課	1		khoá	kanjidic2
+调	10	149	調	3	3	điều,điệu	kanjidic2
+谅	10	149	諒	4		lượng	kanjidic2
+谈	10	149	談	4	4	đàm	kanjidic2
+谊	10	149	誼	4		nghị	kanjidic2
+谢	12	149	謝	1		tạ	kanjidic2
+象	12	152		4	4	tượng	kanjidic2
+貌	14	153		4		mạo,mộc	kanjidic2
+负	6	154	負	4		phụ	kanjidic2
+责	8	154	責	4		trách,trái	kanjidic2
+败	8	154	敗	4		bại	kanjidic2
+账	8	154	賬	4		trướng,trường,trương	kanjidic2
+货	8	154	貨	4		hoá	kanjidic2
+质	8	154	質	4		chất,chí	kanjidic2
+购	8	154	購	4		cấu	kanjidic2
+费	9	154	費	4		phí,bỉ	kanjidic2
+贺	9	154	賀	4		hạ	kanjidic2
+资	10	154	資	4	4	tư	kanjidic2
+赚	14	154	賺	4		trám	kanjidic2
+赛	14	154	賽	3		tái,trại	kanjidic2
+赢	17	154	贏	4		doanh	kanjidic2
+赶	10	156	趕	4		cảm,cản,hãn	kanjidic2
+起	10	156		1		khởi	kanjidic2
+超	12	156		1		siêu	kanjidic2
+趟	15	156		4		thang,thảng,tranh	kanjidic2
+趣	15	156		3		thú,xúc	kanjidic2
+距	12	157		4		cự	kanjidic2
+路	13	157		2		lộ	kanjidic2
+身	7	158		2		thân,quyên	kanjidic2
+躺	15	158		4		thảng,thượng,tháng,thẳng	kanjidic2
+车	4	159	車	1		xa	kanjidic2
+转	8	159	轉	4	4	chuyển,chuyến	kanjidic2
+轻	9	159	輕	3	3	khinh,khánh	kanjidic2
+输	13	159	輸	4	4	thâu,thú	kanjidic2
+辛	7	160		4		tân	kanjidic2
+辣	14	160		4		lạt	kanjidic2
+达	7	162	達	4	4	đạt,thế,đặt	kanjidic2
+过	7	162	過	2	1	quá,qua	kanjidic2
+进	7	162	進	2		tiến	kanjidic2
+远	7	162	遠	2		viễn,viển	kanjidic2
+连	8	162	連	4	4	liên	kanjidic2
+迟	7	162	遲	3		trì,trí	kanjidic2
+迷	10	162		4		mê	kanjidic2
+送	10	162		2		tống	kanjidic2
+适	10	162	適	3	3	đích,địch,quát,thích,trích,thếch	kanjidic2
+递	10	162	遞	4		đệ,đái	kanjidic2
+通	11	162		4	4	thông	kanjidic2
+逛	10	162		4		cuống,cuồng	kanjidic2
+速	11	162		4		tốc	kanjidic2
+遍	12	162		3		biến	kanjidic2
+道	13	162		1		đạo,đáo	kanjidic2
+邀	16	162		4		yêu	kanjidic2
+郊	8	163		4		giao	kanjidic2
+部	10	163		4	4	bộ	kanjidic2
+都	12	163		1		đô	kanjidic2
+酒	10	164		2		tửu	kanjidic2
+酸	14	164		4		toan	kanjidic2
+醒	16	164		4		tỉnh	kanjidic2
+释	12	165	釋	4		thích,dịch	kanjidic2
+里	7	166	裡,裏	1		lý	kanjidic2
+重	9	166		3	3	trọng,trùng	kanjidic2
+量	12	166		4	4	lượng,lương	kanjidic2
+金	8	167		4	4	kim	kanjidic2
+针	7	167	針	4		châm	kanjidic2
+钢	9	167	鋼	4		cương	kanjidic2
+钥	9	167	鑰	4		thược	kanjidic2
+钱	10	167	錢	1		tiễn,tiền	kanjidic2
+错	13	167	錯	2		thác	kanjidic2
+键	13	167	鍵	4		kiện	kanjidic2
+镜	16	167	鏡	4		kính	kanjidic2
+长	4	168	長	2	1	trường,trưởng,trướng	kanjidic2
+门	3	169	門	2		môn	kanjidic2
+间	7	169	間	1	1	gian	kanjidic2
+闹	8	169	鬧	4		nháo,náo	kanjidic2
+闻	9	169	聞	3	3	văn,vấn,vặn	kanjidic2
+阅	10	169	閱	4			
+队	5	170	隊	4	4	đội	kanjidic2
+阳	6	170	陽	3	3	dương	kanjidic2
+际	7	170	際	4	4	tế	kanjidic2
+降	9	170		4		hàng,giáng	kanjidic2
+院	9	170		1		viện	kanjidic2
+险	9	170	險	4		hiểm	kanjidic2
+陪	10	170		4		bồi	kanjidic2
+随	11	170	隨	4	4	tuỳ	kanjidic2
+难	10	172	難	3	3	nan,nạn	kanjidic2
+零	13	173		1		linh	kanjidic2
+青	8	174		4	4	thanh	kanjidic2
+静	14	174	靜	3		tĩnh,tịnh	kanjidic2
+面	9	176	麵	1		diện	kanjidic2
+鞋	15	177		3		hài	kanjidic2
+页	6	181	頁	3	3	hiệt	kanjidic2
+项	9	181	項	4		hạng	kanjidic2
+顺	9	181	順	4	4	thuận	kanjidic2
+顾	10	181	顧	3		cố	kanjidic2
+顿	10	181	頓	4		đốn	kanjidic2
+预	10	181	預	4		dự	kanjidic2
+频	13	181	頻	4		tần	kanjidic2
+题	15	181	題	1		đề	kanjidic2
+风	4	182	風	3	3	phong	kanjidic2
+食	9	184		4	4	thực,tự	kanjidic2
+餐	16	184		4	4	xan	kanjidic2
+饼	9	184	餅	4		bính	kanjidic2
+馆	11	184	館	2		quán	kanjidic2
+馒	14	184	饅	4		man	kanjidic2
+首	9	185		4		thủ,thú	kanjidic2
+香	9	186		3	3	hương	kanjidic2
+骄	9	187	驕	4		kiêu	kanjidic2
+验	10	187	驗	4	4	nghiệm	kanjidic2
+高	10	189		1		cao	kanjidic2
+鲜	14	195	鮮	3		tiên,tiển	kanjidic2
+麻	11	200		4	4	ma	kanjidic2
+默	16	203		4		mặc	kanjidic2
+鼓	13	207		4		cổ	kanjidic2
+鼻	14	209		4		tị	kanjidic2
+龄	13	211	齡	4		linh	kanjidic2

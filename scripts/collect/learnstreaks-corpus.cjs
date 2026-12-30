@@ -1,0 +1,65 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const{acquireLock}=require('./exam-corpus.cjs'),{openDom}=require('./mango-toeic.cjs'),{validateStudyPaper}=require('./study4-corpus-dom.cjs'),{paperSignature,samePaper}=require('./exam-corpus-duplicates.cjs'),{mediaExtension}=require('./tooich-media.cjs');
+const ROOT=path.resolve(__dirname,'../..'),ORIGIN='https://learnstreaks.com',API=ORIGIN+'/api/learnstreaks',hash=b=>crypto.createHash('sha256').update(b).digest('hex'),read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+const write=(f,d)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f+'.tmp',JSON.stringify(d,null,2)+'\n');fs.renameSync(f+'.tmp',f);};
+const QFIELDS=['id','title','sort','question_text','question_type','level','options','correct_answer','media_file','video_url','image','difficulty_score','metadata'];
+const PFIELDS=['id','title','question_text','question_type','correct_answer','media_file','video_url','image','metadata'];
+const FIELDS=['id','slug','status','sort','questions.sort',...QFIELDS.map(f=>'questions.questions_id.'+f),'questions.questions_id.parent_question.id',...PFIELDS.map(f=>'questions.questions_id.parent_question.'+f),'questions.questions_id.childs_question.id',...QFIELDS.map(f=>'questions.questions_id.childs_question.'+f)];
+function assetURL(value){const id=typeof value==='object'?value?.id:value;if(!id)return null;if(typeof id!=='string'||!(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))throw Error('Unsupported source asset identifier');return API+'/assets/'+id;}
+function sourceURL(value){const u=new URL(value);if(u.origin!==ORIGIN||u.username||u.password||u.hash||!/^\/api\/learnstreaks\/(?:items\/(?:courses|lessons)|assets\/[a-f0-9-]{36})$/.test(u.pathname))throw Error('Unapproved source route');return u;}
+function lessonURL(slug){const u=new URL(API+'/items/lessons');u.searchParams.set('fields',FIELDS.join(','));u.searchParams.set('filter',JSON.stringify({_and:[{course_id:{slug:{_eq:slug}}},{status:{_eq:'published'}}]}));u.searchParams.set('sort','sort');u.searchParams.set('limit','100');return u.href;}
+function normalizeLessons(lessons){
+ const parts=lessons.map(lesson=>{
+  const part=Number(lesson.slug?.match(/-part-([1-7])(?:-|$)/)?.[1]);if(!part)throw Error('Source part label missing');
+  const nodes=new Map(),parents=new Map();function add(q,parent){if(!q||typeof q!=='object'||q.id==null)throw Error('Missing source question');const id=String(q.id),old=nodes.get(id);nodes.set(id,{...old,...q,childs_question:(q.childs_question?.length||0)>=(old?.childs_question?.length||0)?q.childs_question:old.childs_question});if(parent)parents.set(id,String(parent));if(q.parent_question&&typeof q.parent_question==='object'){add(q.parent_question);parents.set(id,String(q.parent_question.id));}for(const child of q.childs_question||[])add(child,id);}
+  for(const link of lesson.questions||[])add(link.questions_id);
+  const groups=new Map();for(const q of nodes.values()){
+   if(!Array.isArray(q.options)||q.options.length===0)continue;if(q.childs_question?.length)throw Error('Source parent unexpectedly contains answer options');
+   const titleNumber=q.title?.match(/\bQ(?:uestion)?\s*(\d{1,3})\b/i)?.[1],number=Number(q.metadata?.question_number??titleNumber);if(!Number.isInteger(number)||number<1||number>200||(q.metadata?.part!=null&&Number(q.metadata.part)!==part))throw Error('Source question number/part missing');if(q.metadata?.question_number==null&&q.sort!=null&&Number(q.sort)!==number)throw Error('Conflicting source title/sort number');
+   const parentId=parents.get(String(q.id)),parent=parentId?nodes.get(parentId):q;if(!parent)throw Error('Source parent missing');const key=parentId||String(q.id);
+   if(!groups.has(key))groups.set(key,{sourceGroupId:key,sourceHTML:parentId?(parent.metadata?.passage_text_cleaned||parent.question_text||''):'',transcript:(parent.metadata?.listeningSegments?.segments||[]).map(s=>s.text).filter(Boolean).join('\n'),audioUrls:[],imageUrls:[],questions:[]});
+   const g=groups.get(key);for(const n of[parent,q]){if(n.video_url)throw Error('Source video needs separate review');if(n.media_file)g.audioUrls.push(assetURL(n.media_file));if(n.image)g.imageUrls.push(assetURL(n.image));}
+   const options=q.options.map(o=>({label:String(o.value||'').toUpperCase(),text:o.text||''})),flags=q.options.filter(o=>o.is_correct===true).map(o=>String(o.value).toUpperCase()),answer=String(q.correct_answer||(flags.length===1?flags[0]:'')).toUpperCase();if(flags.length&&(!flags.includes(answer)||flags.length!==1))throw Error('Conflicting source answer keys');
+   g.questions.push({sourceId:String(q.id),number,prompt:q.question_text||'',options,answer,sourceMetadata:{part:q.metadata?.part,question_number:q.metadata?.question_number,title:q.title,numberField:q.metadata?.question_number==null?'title':'metadata.question_number',vocabularies:q.metadata?.vocabularies,explanation_vi:q.metadata?.explanation_vi}});
+  }
+  const list=[...groups.values()].map(g=>({...g,audioUrls:[...new Set(g.audioUrls)],imageUrls:[...new Set(g.imageUrls)],questions:g.questions.sort((a,b)=>a.number-b.number)})).sort((a,b)=>a.questions[0].number-b.questions[0].number);
+  return{part,sourceLessonId:lesson.id,groups:list,questions:list.flatMap(g=>g.questions)};
+ });return parts.sort((a,b)=>a.part-b.part);
+}
+class Reader{
+ constructor(dir,token){if(/[\r\n]/.test(token))throw Error('Invalid LEARNSTREAKS_TOKEN');this.token=token;this.dir=dir;this.registry=path.join(dir,'learnstreaks-downloads.jsonl');this.records=new Map();this.next=0;if(fs.existsSync(this.registry))for(const l of fs.readFileSync(this.registry,'utf8').split(/\r?\n/).filter(Boolean)){const r=JSON.parse(l);this.records.set(r.url,r);}}
+ async get(value,kind='json'){
+  const u=sourceURL(value),old=this.records.get(u.href);if(old){if(!/^(?:raw|media)\/[a-f0-9]{64}\.[a-z0-9]+$/.test(old.file)||hash(fs.readFileSync(path.join(this.dir,old.file)))!==old.sha256)throw Error('Cache integrity failure');return old;}
+  const slot=Math.max(Date.now(),this.next);this.next=slot+(kind==='json'?1000:350);await new Promise(r=>setTimeout(r,Math.max(0,slot-Date.now())));
+  const headers={accept:kind==='json'?'application/json':'*/*','user-agent':'exam-english-collector/1.0'};
+  if(this.token)headers.authorization='Bearer '+this.token;
+  const r=await fetch(u,{headers,redirect:'manual',signal:AbortSignal.timeout(90000)});if(!r.ok){await r.body?.cancel();throw Error('LEARNSTREAKS_HTTP_'+r.status);}const chunks=[];let total=0;for await(const c of r.body){total+=c.length;if(total>64*1024*1024)throw Error('Source response too large');chunks.push(c);}const bytes=Buffer.concat(chunks),sha256=hash(bytes);if(kind==='json'){const data=JSON.parse(bytes.toString('utf8'));if(!Array.isArray(data.data))throw Error('Expected source data list');}
+  const ext=kind==='json'?'json':mediaExtension(bytes,kind==='speech'?'speech':'image'),file=(kind==='json'?'raw/':'media/')+sha256+'.'+ext;fs.mkdirSync(path.dirname(path.join(this.dir,file)),{recursive:true});fs.writeFileSync(path.join(this.dir,file),bytes);const record={url:u.href,file,kind,sha256,bytes:bytes.length,fetched_at:new Date().toISOString()};fs.appendFileSync(this.registry,JSON.stringify(record)+'\n');this.records.set(u.href,record);return record;
+ }
+ clear(){this.token='';}
+}
+async function collect({root=ROOT,token=process.env.LEARNSTREAKS_TOKEN||''}={}){
+ delete process.env.LEARNSTREAKS_TOKEN;const dir=path.join(root,'data/exams/toeic'),statusFile=path.join(dir,'sources/learnstreaks/status.json'),saveStatus=data=>write(statusFile,{pid:process.pid,updated_at:new Date().toISOString(),...data});let release,dom;const reader=new Reader(dir,token);
+ try{
+  const deadline=Date.now()+7200000;for(;;){try{release=acquireLock(dir);break;}catch(e){if(!e.message.includes('already running'))throw e;if(Date.now()>deadline)throw Error('Reader queue timeout');saveStatus({status:'waiting-for-active-collector'});await new Promise(r=>setTimeout(r,5000));}}
+  const file=path.join(dir,'catalog.json'),catalog=read(file),save=()=>{catalog.updated_at=new Date().toISOString();catalog.complete=catalog.papers.filter(r=>r.status==='complete').length;write(file,catalog);};
+  catalog.learnstreaksWorker={pid:process.pid,status:'running'};save();saveStatus({status:'running'});dom=await openDom();
+  const u=new URL(API+'/items/courses');u.searchParams.set('fields','id,slug,translations.languages_code,translations.title,translations.status,lessons.id,lessons.status');u.searchParams.set('filter',JSON.stringify({status:{_eq:'published'},course_type:{_eq:'test'},slug:{_contains:'toeic'}}));u.searchParams.set('sort','id');u.searchParams.set('limit','100');
+  const catalogRecord=await reader.get(u.href),courses=read(path.join(dir,catalogRecord.file)).data.filter(c=>c.slug?.includes('toeic'));catalog.learnstreaksCandidates=courses.map(c=>({id:c.id,slug:c.slug}));save();
+  const signatures=catalog.papers.filter(r=>r.status==='complete').map(r=>({id:r.id,signature:paperSignature(read(path.join(dir,r.file)))}));
+  try{for(const course of courses){
+   const id='learnstreaks-'+course.id;if(catalog.papers.some(r=>r.id===id&&['complete','duplicate'].includes(r.status)))continue;const title=course.translations?.find(t=>t.languages_code==='en-US')?.title||course.slug,row={id,provider:'Learnstreaks',exam:'toeic',title,url:ORIGIN+'/vi/tests/'+course.slug,status:'reading-source'};catalog.papers=catalog.papers.filter(r=>r.id!==id);catalog.papers.push(row);save();
+   try{
+    const record=await reader.get(lessonURL(course.slug)),parts=normalizeLessons(read(path.join(dir,record.file)).data);for(const p of parts){p.groups=await dom.cleanGroups(p.groups);for(const g of p.groups){for(const value of g.embeddedImages){const a=sourceURL(new URL(value,ORIGIN).href);if(!a.pathname.startsWith('/api/learnstreaks/assets/'))throw Error('Unsupported embedded image');g.imageUrls.push(a.origin+a.pathname);}delete g.embeddedImages;g.imageUrls=[...new Set(g.imageUrls)];}p.questions=p.groups.flatMap(g=>g.questions);p.audioUrls=[...new Set(p.groups.flatMap(g=>g.audioUrls))];p.imageUrls=[...new Set(p.groups.flatMap(g=>g.imageUrls))];}
+    const paper={id,provider:'Learnstreaks',schema:'toeic-grouped-v1',exam:'toeic',title,parts,raw:[catalogRecord,record],urls:[{url:row.url},{url:record.url}],assets:[],sourceAnswerSlots:parts.flatMap(p=>p.questions).filter(q=>q.answer).length,sourceQuestionDistribution:parts.map(p=>p.questions.length),aiGeneratedByUs:false,autoScoring:false,rights:'Source retains rights; private archive, no open licence asserted'};paper.format=paper.sourceQuestionDistribution.join(',')==='6,25,39,30,30,16,54'?'current-200-question-format':'source-specific-200-question-format';
+    const errors=validateStudyPaper(paper);if(errors.length)throw Error('SOURCE_INCOMPLETE: '+errors.join(', '));const signature=paperSignature(paper),duplicate=signatures.find(s=>samePaper(s.signature,signature));if(duplicate){row.status='duplicate';row.duplicateOf=duplicate.id;save();continue;}
+    const jobs=[...new Map(parts.flatMap(p=>[...p.audioUrls.map(u=>[u,'speech']),...p.imageUrls.map(u=>[u,'image'])])).entries()];row.status='downloading-media';row.requiredMedia=jobs.length;row.readyMedia=0;save();let next=0,failure=null;async function worker(){while(next<jobs.length&&!failure){const[url,kind]=jobs[next++];try{paper.assets.push(await reader.get(url,kind));row.readyMedia=paper.assets.length;save();}catch(e){failure=e;}}}await Promise.all([worker(),worker(),worker(),worker()]);if(failure)throw failure;
+    paper.fingerprint=hash(JSON.stringify(parts.map(p=>p.groups.map(g=>({context:g.context,questions:g.questions.map(q=>({number:q.number,prompt:q.prompt,options:q.options,answer:q.answer}))})))));const relative='papers/'+id+'.json';write(path.join(dir,relative),paper);Object.assign(row,{status:'complete',file:relative,sha256:hash(fs.readFileSync(path.join(dir,relative))),fingerprint:paper.fingerprint,questions:200,sourceAnswerSlots:paper.sourceAnswerSlots,mediaFiles:paper.assets.length,format:paper.format});signatures.push({id,signature});
+   }catch(e){row.status='partial';row.reason=e.message;save();if(/HTTP_(?:401|403|429)/.test(e.message))throw e;}
+   save();saveStatus({status:'running',current:id,completeTOEIC:catalog.complete});console.log(JSON.stringify({id,status:row.status,reason:row.reason,completeTOEIC:catalog.complete}));
+  }catalog.learnstreaksWorker.status='finished';save();saveStatus({status:'finished',completeTOEIC:catalog.complete});return{completeTOEIC:catalog.complete};}catch(e){catalog.learnstreaksWorker.status='stopped';catalog.learnstreaksWorker.error=e.message;save();throw e;}
+ }catch(e){saveStatus({status:'stopped',error:e.message});throw e;}finally{reader.clear();await dom?.close();release?.();}
+}
+module.exports={assetURL,sourceURL,lessonURL,normalizeLessons,Reader,collect};
+if(require.main===module)collect().then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error(e.message);process.exitCode=1;});

@@ -1,0 +1,174 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-ielts-reading-tfng",
+      "exam": "ielts",
+      "skill": "reading",
+      "section": "passage1",
+      "title": "IELTS Reading: TRUE, FALSE, NOT GIVEN",
+      "level_min": 2,
+      "order": 40,
+      "body_md": "## Quy trình ba bước\n1. Gạch chân mệnh đề cần kiểm tra, nhất là từ tuyệt đối như **all** hoặc **only**.\n2. Tìm đúng phần văn bản bằng tên riêng, số hoặc từ đồng nghĩa; đọc cả câu trước và sau.\n3. So **nội dung được khẳng định**, không so sự giống nhau của từ. TRUE: cùng nghĩa. FALSE: văn bản nói điều trái ngược. NOT GIVEN: văn bản không đủ thông tin để quyết định.\n\nVí dụ, bài đọc nói “Some buses were replaced by electric vehicles”. Câu “All buses are electric” là NOT GIVEN nếu bài không nói về toàn bộ đội xe; không tự suy ra FALSE. Nếu bài nói “Several diesel buses remain”, câu đó mới là FALSE.\n\n## Luyện tập\nTự ghi lại cụm bằng chứng và lý do loại hai nhãn còn lại. Khi không tìm thấy bằng chứng sau một phút, đánh dấu rồi chuyển câu."
+    },
+    {
+      "id": "lesson-ielts-reading-headings",
+      "exam": "ielts",
+      "skill": "reading",
+      "section": "passage2",
+      "title": "IELTS Reading: matching headings theo chức năng đoạn",
+      "level_min": 2,
+      "order": 41,
+      "body_md": "## Đọc để tìm vai trò của đoạn\nĐọc câu mở, câu kết và các từ chuyển ý. Tự đặt một nhan đề ngắn trước khi xem danh sách headings. Một ví dụ trong đoạn chỉ hỗ trợ ý chính; đừng chọn heading chỉ vì nó lặp một danh từ nổi bật.\n\nNếu đoạn mở bằng một phương pháp cũ rồi dành phần lớn thời gian giải thích vì sao phương pháp mới tốt hơn, heading hợp lý là “A change in approach”, không phải “The old method”.\n\n## Quy trình\nGhép các heading rõ nhất trước. Gạch bỏ mục đã dùng nếu đề quy định mỗi mục chỉ dùng một lần. Với hai heading gần nhau, hỏi: đoạn **giải thích nguyên nhân, mô tả quy trình, nêu lợi ích hay phản biện**? Trả lời câu đó bằng một câu bằng chứng cụ thể."
+    },
+    {
+      "id": "lesson-ielts-reading-matching",
+      "exam": "ielts",
+      "skill": "reading",
+      "section": "passage2",
+      "title": "IELTS Reading: nối tên người và phát hiện paraphrase",
+      "level_min": 2,
+      "order": 42,
+      "body_md": "## Định vị theo tên riêng\nQuét nhanh tên nhà nghiên cứu, năm và tên dự án. Đọc cụm quanh tên để ghi lại **ý kiến hoặc phát hiện**, rồi mới nối với phát biểu trong câu hỏi. Tên có thể xuất hiện nhiều lần; chọn phát biểu dựa trên lập luận, không chỉ vị trí gần nhất.\n\nVí dụ “the trial reduced household energy use” có thể được viết lại là “families consumed less electricity”. Tạo thẻ paraphrase cho hai cách nói này.\n\n## Kiểm tra\nXem đề có cho dùng một tên nhiều lần không. Nếu có, đừng ép phân phối đều. Đối chiếu đối tượng, mức độ khẳng định và thời gian; “might improve” yếu hơn “proved effective”."
+    },
+    {
+      "id": "lesson-ielts-reading-gap",
+      "exam": "ielts",
+      "skill": "reading",
+      "section": "passage1",
+      "title": "IELTS Reading: điền chỗ trống đúng giới hạn từ",
+      "level_min": 2,
+      "order": 43,
+      "body_md": "## Dự đoán trước khi tìm\nTừ vị trí ngữ pháp, đoán cần danh từ, số hay tính từ. Sau đó quét bài theo ý, vì câu hỏi thường dùng paraphrase. Chép chính xác từ trong bài nếu hướng dẫn là “words from the passage”.\n\n**NO MORE THAN TWO WORDS AND/OR A NUMBER** nghĩa là ba từ sẽ bị tính sai dù đúng ý. Kiểm tra mạo từ, số ít/số nhiều và chính tả. Đọc lại cả câu sau khi điền: “a methods” là tín hiệu phải sửa.\n\n## Tự chữa\nVới mỗi đáp án sai, ghi ba cột: từ khóa câu hỏi, cụm tương ứng trong bài, lỗi đã mắc. Đó là một thẻ ôn paraphrase có ngữ cảnh."
+    },
+    {
+      "id": "lesson-ielts-listening-form",
+      "exam": "ielts",
+      "skill": "listening",
+      "section": "section1",
+      "title": "IELTS Listening Section 1: biểu mẫu và bẫy sửa thông tin",
+      "level_min": 2,
+      "order": 44,
+      "body_md": "## Trước khi nghe\nĐọc tiêu đề biểu mẫu, đoán mỗi ô là tên, địa chỉ, ngày hay số tiền. Tên riêng và mã thường được đánh vần; ghi tạm âm rồi xác nhận khi người nói nhắc lại.\n\nCẩn thận câu sửa: “The fee was fifteen pounds, but it has risen to fifty.” Đáp án là **fifty**, không phải con số nghe đầu tiên. Với số điện thoại, kiểm tra số lượng chữ số và các cặp dễ nhầm như thirteen/thirty.\n\n## Sau khi nghe\nNghe lại từng đoạn sai, chép nguyên câu có đáp án rồi khoanh từ báo hiệu thay đổi: *actually, sorry, rather, now*. Đọc lại yêu cầu giới hạn từ trước khi nộp."
+    },
+    {
+      "id": "lesson-ielts-listening-map",
+      "exam": "ielts",
+      "skill": "listening",
+      "section": "section2",
+      "title": "IELTS Listening: bản đồ và chỉ đường",
+      "level_min": 2,
+      "order": 45,
+      "body_md": "## Neo bản đồ trước\nXác định cổng vào, hướng bắc nếu có, và đường đi chính. Đọc mọi nhãn sẵn có; chúng là mốc để không bị lạc khi người nói rẽ nhiều lần.\n\nTheo dõi động từ và giới từ: *go past* là đi qua, *opposite* là đối diện, *at the far end* là cuối đường. Khi nghe “the café used to be here”, đó là vị trí cũ, không phải đáp án hiện tại.\n\n## Luyện lại\nSau lượt nghe như thi, tự thuật lại đường đi bằng tiếng Anh từ cổng đến từng vị trí. Nếu không thể giải thích một lựa chọn bằng hai mốc liên tiếp, nghe lại thay vì đoán theo cảm giác."
+    },
+    {
+      "id": "lesson-ielts-listening-academic",
+      "exam": "ielts",
+      "skill": "listening",
+      "section": "section4",
+      "title": "IELTS Listening Section 4: cấu trúc bài giảng",
+      "level_min": 2,
+      "order": 46,
+      "body_md": "## Nghe ý lớn trước\nBài giảng thường đi từ chủ đề → phương pháp → kết quả → giới hạn. Trước khi phát, đọc các đầu mục ghi chú để đoán vị trí thông tin. Đừng cố chép mọi từ; ghi từ khóa mang nghĩa và từ báo hiệu chuyển đoạn như *however, first, in contrast*.\n\nNếu bỏ lỡ một ô, tiếp tục theo đề. Các đáp án xuất hiện theo thứ tự; dừng lại suy nghĩ về ô cũ sẽ làm mất ô tiếp.\n\n## Chữa nghe\nDùng transcript đánh dấu câu chứa đáp án và câu chứa từ gây nhiễu. Chép chính tả một câu khó, rồi shadowing ở tốc độ chậm và bình thường."
+    },
+    {
+      "id": "lesson-ielts-writing-task1-overview",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task1_academic",
+      "title": "IELTS Task 1: viết overview có chọn lọc",
+      "level_min": 3,
+      "order": 47,
+      "body_md": "## Overview trả lời “điều gì nổi bật?”\nChọn hai đặc điểm lớn: xu hướng chung, cực trị, hoặc tương phản giữa nhóm. Overview không cần liệt kê mọi con số. Với biểu đồ đường, xem điểm đầu, cuối và đỉnh/đáy; với quy trình, xem số giai đoạn và điểm bắt đầu/kết thúc.\n\n**Ví dụ**: “Overall, rail use increased throughout the period, while bus travel declined after an early peak. Rail became the most popular mode by the final year.”\n\n## Tự kiểm\nOverview có so sánh và không thêm nguyên nhân không có trong dữ liệu? Mỗi body paragraph có nhóm số liệu và phép so sánh rõ ràng? Tránh “increased dramatically” nếu thay đổi nhỏ."
+    },
+    {
+      "id": "lesson-ielts-writing-task1-process",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task1_academic",
+      "title": "IELTS Task 1: quy trình và bản đồ",
+      "level_min": 3,
+      "order": 48,
+      "body_md": "## Quy trình\nMở bài diễn đạt lại đề, overview nêu số giai đoạn và đầu ra. Body đi theo thứ tự thời gian; dùng bị động khi tác nhân không quan trọng: “The beans are dried before they are roasted.” Đừng tự thêm mục đích kỹ thuật mà hình không cho biết.\n\n## Bản đồ\nChia thay đổi theo khu vực hoặc chức năng: đường sá, nhà ở, không gian xanh. Dùng mốc vị trí nhất quán: *north of, adjacent to, on the former site of*. So sánh trước và sau, không tả hai bản đồ tách rời.\n\n## Kiểm cuối\nMọi nhận xét phải chỉ được trên hình. Đủ 150 từ nhưng tránh câu dài chứa bốn thay đổi không liên quan."
+    },
+    {
+      "id": "lesson-ielts-writing-task2-argument",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "title": "IELTS Task 2: luận điểm, giải thích, ví dụ",
+      "level_min": 3,
+      "order": 49,
+      "body_md": "## Một đoạn thân bài có một nhiệm vụ\nCâu chủ đề nêu luận điểm. Hai câu tiếp giải thích cơ chế: tại sao điều đó xảy ra, ai chịu tác động. Ví dụ cụ thể minh họa, rồi câu cuối nối lại với câu hỏi.\n\nVí dụ về giao thông: “Reliable buses can reduce car use. When services run frequently, commuters face less uncertainty and are more willing to leave their cars at home. A city that reserves lanes for buses can therefore carry more passengers without widening roads.”\n\n## Tránh học thuộc\nKhông dùng ví dụ không thể giải thích hoặc số liệu tự bịa như một sự thật. Nêu ví dụ giả định bằng *for example* và viết vừa đủ để chứng minh luận điểm."
+    },
+    {
+      "id": "lesson-ielts-writing-task2-discuss",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "title": "IELTS Task 2: discuss both views và opinion",
+      "level_min": 3,
+      "order": 50,
+      "body_md": "## Phân tích đúng yêu cầu\nVới “Discuss both views and give your opinion”, cả hai quan điểm đều cần được giải thích công bằng, và ý kiến của bạn phải rõ từ mở bài đến kết luận. Một đoạn nêu lý do của phía A, một đoạn nêu phía B cùng đánh giá của bạn là cấu trúc dễ kiểm soát.\n\nĐừng viết “Some people think...” rồi chỉ lặp lại đề. Hãy giải thích cơ chế và điều kiện: chính sách nào hiệu quả, cho nhóm nào, trong hoàn cảnh nào.\n\n## Tự soát\nGạch chân phần trả lời từng vế của đề. Nếu không tìm thấy một vế trong body, bổ sung trước khi sửa từ vựng. Luận điểm rõ có giá trị hơn từ hiếm dùng sai."
+    },
+    {
+      "id": "lesson-ielts-writing-band",
+      "exam": "ielts",
+      "skill": "writing",
+      "section": "task2",
+      "title": "IELTS Writing: tự đánh giá theo bốn tiêu chí",
+      "level_min": 3,
+      "order": 51,
+      "body_md": "## Bốn góc nhìn\n**Task Response**: trả lời đầy đủ, quan điểm nhất quán, phát triển ví dụ. **Coherence and Cohesion**: đoạn có ý chính và tiến triển logic; từ nối không thay thế quan hệ ý. **Lexical Resource**: dùng từ đúng sắc thái và collocation, không chỉ nhiều từ khó. **Grammar**: kết hợp câu đơn và phức chính xác; lỗi có làm khó hiểu không?\n\nSau khi viết, đọc mỗi đoạn và tóm tắt bằng năm từ. Nếu hai đoạn có cùng tóm tắt, cần phân vai lại. Khoanh ba collocation chưa chắc để tra cứu. Đọc một lần chỉ để tìm lỗi mạo từ/số nhiều, một lần cho dấu câu.\n\nĐiểm từ phần mềm chỉ là ước lượng để chọn bài tập tiếp; đối chiếu nhận xét cụ thể trước khi sửa."
+    },
+    {
+      "id": "lesson-ielts-speaking-part2",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part2",
+      "title": "IELTS Speaking Part 2: một phút chuẩn bị",
+      "level_min": 3,
+      "order": 52,
+      "body_md": "## Ghi chú bằng từ khóa\nChia giấy thành bốn ý theo cue card: người/vật, thời điểm, diễn biến, cảm nhận. Viết từ khóa chứ không viết cả câu; trong một phút bạn cần một lộ trình nói, không phải bản thảo.\n\nMở bằng câu trực tiếp. Mỗi ý có một chi tiết giác quan hoặc ví dụ để tránh dừng sớm. Nếu quên một từ, diễn đạt vòng: “a tool for measuring distance” thay vì im lặng.\n\n## Luyện 4/3/2\nNói cùng nội dung ba lần với thời gian ngắn dần. Nghe lại bản đầu, đánh dấu một chỗ ngập ngừng và một câu cần nâng cấp. Ở lượt sau, giữ ý nhưng nói tự nhiên hơn; không cố đọc thuộc bài mẫu."
+    },
+    {
+      "id": "lesson-ielts-speaking-part3",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part3",
+      "title": "IELTS Speaking Part 3: phát triển câu trả lời trừu tượng",
+      "level_min": 3,
+      "order": 53,
+      "body_md": "## Khung claim → reason → example → qualification\nTrả lời thẳng ý, giải thích nguyên nhân, đưa ví dụ rồi nêu điều kiện hoặc ngoại lệ. Với câu hỏi “Should cities limit cars?”, có thể nói lợi ích với không khí, ví dụ về khu trung tâm, rồi thừa nhận người có hạn chế vận động vẫn cần lối tiếp cận.\n\nTránh biến Part 3 thành câu trả lời một dòng hoặc bài diễn văn học thuộc. Hỏi lại để xác nhận nếu chưa nghe rõ là hợp lý.\n\n## Tự nghe lại\nĐếm số lần lặp “I think”, thay một lần bằng câu nêu bằng chứng. Kiểm tra thì và phạm vi của các câu khái quát; “all people” thường quá mạnh."
+    },
+    {
+      "id": "lesson-ielts-speaking-pronunciation",
+      "exam": "ielts",
+      "skill": "speaking",
+      "section": "part1",
+      "title": "IELTS Speaking: trọng âm, nhịp và ngữ điệu",
+      "level_min": 3,
+      "order": 54,
+      "body_md": "## Người nghe cần từ khóa rõ\nNhấn từ mang nội dung, giảm âm các từ chức năng. Trong “I **BOUGHT** a **NEW BIKE**”, trọng âm giúp người nghe bắt ý dù một nguyên âm chưa hoàn hảo. Ngắt hơi ở ranh giới cụm nghĩa, không ngắt sau mỗi từ.\n\nCâu hỏi yes/no thường có thể lên giọng; câu khẳng định thường hạ giọng ở cuối. Không áp đặt một đường ngữ điệu cho mọi câu.\n\n## Luyện ba lượt\nNghe một câu ngắn, gạch từ nhấn. Đọc theo ở 0.8×, rồi ở tốc độ thường. Ghi âm và nghe lại: từ cuối có âm /s/, /t/, /d/ không; người nghe có nhận ra ý chính không?"
+    },
+    {
+      "id": "lesson-writing-sentence-revision",
+      "exam": "both",
+      "skill": "writing",
+      "section": null,
+      "title": "Sửa câu: nối ý mà không nối hai câu bằng dấu phẩy",
+      "level_min": 3,
+      "order": 55,
+      "body_md": "## Nhận diện comma splice\n“I studied every day, my score improved” gồm hai mệnh đề độc lập. Dấu phẩy đơn không đủ để nối chúng. Sửa bằng dấu chấm; bằng *and*; hoặc dùng mệnh đề phụ: “Because I studied every day, my score improved.”\n\n## Bài tập\nViết lại câu sau theo hai cách: “The train was delayed, the meeting started late.” Một bản dùng *so*, một bản dùng dấu chấm phẩy. Sau đó giải thích quan hệ nguyên nhân – kết quả.\n\n## Tự soát\nTìm các dấu phẩy trong bài viết. Nếu hai bên đều có chủ ngữ và động từ chính, kiểm tra có liên từ hợp lệ không. Đừng thay tất cả bằng câu quá dài; câu ngắn đúng vẫn tốt."
+    },
+    {
+      "id": "lesson-writing-collocation",
+      "exam": "both",
+      "skill": "writing",
+      "section": null,
+      "title": "Sửa câu: collocation và mức độ khẳng định",
+      "level_min": 3,
+      "order": 56,
+      "body_md": "## Học theo cụm\nGhi “conduct research”, “meet a deadline”, “play a role”, thay vì học riêng *conduct*, *meet*, *role*. Đặt cụm vào một câu về chủ đề đang luyện; như vậy lần ôn sau có ngữ cảnh.\n\n## Mức độ khẳng định\n“Proves” mạnh hơn “suggests”; “always” mạnh hơn “often”. Trong IELTS, bằng chứng hạn chế không cho phép kết luận tuyệt đối. TOEIC cũng hay dùng bẫy đổi “may” thành “will”.\n\n## Bài tập\nĐổi “This shows that online classes are always better” thành câu thận trọng có lý do. Gợi ý: “This suggests that online classes can be more convenient for students who live far from campus.” Tự kiểm tra từng cụm từ và phạm vi người được nhắc đến."
+    }
+  ]
+}

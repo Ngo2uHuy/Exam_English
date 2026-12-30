@@ -1,0 +1,189 @@
+{
+  "tasks": [
+    {
+      "id": "zh-hsk4-w-sentence-a1",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "data": "ai",
+        "tips_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đặt câu: 排队",
+      "topic": "transport",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: nhiều người đứng xếp hàng trước quầy bán vé ở nhà ga.",
+      "keywords": [
+        "排队"
+      ],
+      "min_chars": 8,
+      "time_minutes": 4,
+      "tips_vi": "Dùng 排队 + động từ chỉ mục đích (排队买票); 正在 tả hành động đang diễn ra.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "大家正在排队买火车票。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "请大家按顺序排队上车。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-w-sentence-a2",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "data": "ai",
+        "tips_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đặt câu: 浪费",
+      "topic": "environment",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một đĩa cơm còn thừa hơn nửa trên bàn ăn.",
+      "keywords": [
+        "浪费"
+      ],
+      "min_chars": 8,
+      "time_minutes": 4,
+      "tips_vi": "Mẫu khuyên: 不要浪费……; hoặc 太浪费了 làm vị ngữ.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "吃不完的饭菜不要浪费。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "这么多菜没吃完，真是太浪费了。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-w-sentence-a3",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "data": "ai",
+        "tips_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đặt câu: 整理",
+      "topic": "daily_life",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một cô gái đang xếp sách lên giá.",
+      "keywords": [
+        "整理"
+      ],
+      "min_chars": 8,
+      "time_minutes": 4,
+      "tips_vi": "Dùng 整理 + tân ngữ (书架/房间/材料) và 正在 để tả hành động đang diễn ra.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "她正在整理书架上的书。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "周末我花了一上午整理房间。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-w-sentence-a4",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "data": "ai",
+        "tips_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đặt câu: 激动",
+      "topic": "leisure",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: cổ động viên giơ tay reo hò khi đội nhà ghi bàn.",
+      "keywords": [
+        "激动"
+      ],
+      "min_chars": 8,
+      "time_minutes": 4,
+      "tips_vi": "Dùng bổ ngữ trạng thái: 激动得……; hoặc 非常激动.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "球迷们激动得跳了起来。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "看到自己的队赢了，他非常激动。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-w-sentence-a5",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "prompt": "ai",
+        "data": "ai",
+        "tips_vi": "ai",
+        "samples": "ai"
+      },
+      "title": "Đặt câu: 牙膏",
+      "topic": "daily_life",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một cậu bé đang bóp kem đánh răng lên bàn chải.",
+      "keywords": [
+        "牙膏"
+      ],
+      "min_chars": 8,
+      "time_minutes": 4,
+      "tips_vi": "Kết hợp lượng từ: 一支牙膏 / 挤牙膏. Có thể dùng 把: 把牙膏挤在牙刷上.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "他把牙膏挤在了牙刷上。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "家里的牙膏用完了，得去买一支新的。",
+          "comment_vi": "Một câu hoàn chỉnh, có từ cho sẵn, đúng trật tự từ, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    }
+  ]
+}

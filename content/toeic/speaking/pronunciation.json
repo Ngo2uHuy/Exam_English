@@ -1,0 +1,604 @@
+{
+  "tasks": [
+    {
+      "id": "pronunciation-01",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 1,
+      "title": "Phát âm 1: ship / sheep",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /ɪ/ và /iː/.\n\nThe ship leaves at six. The sheep are in the field.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Giữ /iː/ dài và căng hơn; đừng kéo dài mọi nguyên âm. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp ship / sheep trong ngữ cảnh; chú ý /ɪ/ và /iː/.",
+      "useful_language": [
+        "ship / sheep",
+        "The ship leaves at six. The sheep are in the field."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-02",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 1,
+      "title": "Phát âm 2: sit / seat",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /ɪ/ và /iː/.\n\nPlease sit near the window. Your seat is in row eight.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Quan sát nghĩa: sit là động từ, seat là chỗ ngồi. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp sit / seat trong ngữ cảnh; chú ý /ɪ/ và /iː/.",
+      "useful_language": [
+        "sit / seat",
+        "Please sit near the window. Your seat is in row eight."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-03",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 1,
+      "title": "Phát âm 3: live / leave",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /ɪ/ và /iː/.\n\nI live near campus. I leave home at seven.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Giữ /v/ cuối của cả hai từ; đổi chất lượng nguyên âm. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp live / leave trong ngữ cảnh; chú ý /ɪ/ và /iː/.",
+      "useful_language": [
+        "live / leave",
+        "I live near campus. I leave home at seven."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-04",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 1,
+      "title": "Phát âm 4: full / fool",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /ʊ/ và /uː/.\n\nThe bus is full. Do not fool the customer.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "/ʊ/ ngắn, lưỡi thả lỏng; /uː/ dài hơn. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp full / fool trong ngữ cảnh; chú ý /ʊ/ và /uː/.",
+      "useful_language": [
+        "full / fool",
+        "The bus is full. Do not fool the customer."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-05",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 1,
+      "title": "Phát âm 5: pull / pool",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /ʊ/ và /uː/.\n\nPull the door gently. The pool closes at nine.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Âm /p/ đầu giống nhau; nghe độ dài và vị trí lưỡi. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp pull / pool trong ngữ cảnh; chú ý /ʊ/ và /uː/.",
+      "useful_language": [
+        "pull / pool",
+        "Pull the door gently. The pool closes at nine."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-06",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 1,
+      "title": "Phát âm 6: bed / bad",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /e/ và /æ/.\n\nThe bed is beside the lamp. The weather is bad today.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Mở miệng rộng hơn ở /æ/; không đọc cả hai thành /e/. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp bed / bad trong ngữ cảnh; chú ý /e/ và /æ/.",
+      "useful_language": [
+        "bed / bad",
+        "The bed is beside the lamp. The weather is bad today."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-07",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 2,
+      "title": "Phát âm 7: pen / pan",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /e/ và /æ/.\n\nUse a blue pen. Heat the vegetables in a pan.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Chú ý /n/ cuối; đổi nguyên âm giữa từ. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp pen / pan trong ngữ cảnh; chú ý /e/ và /æ/.",
+      "useful_language": [
+        "pen / pan",
+        "Use a blue pen. Heat the vegetables in a pan."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-08",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 2,
+      "title": "Phát âm 8: cot / caught",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /ɒ/ và /ɔː/.\n\nThe baby slept in a cot. She caught the early train.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Một số giọng Mỹ nhập hai âm; tập nhận dạng theo giọng Anh. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp cot / caught trong ngữ cảnh; chú ý /ɒ/ và /ɔː/.",
+      "useful_language": [
+        "cot / caught",
+        "The baby slept in a cot. She caught the early train."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-09",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 2,
+      "title": "Phát âm 9: cut / cart",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /ʌ/ và /ɑː/.\n\nCut the paper in half. Put the boxes on the cart.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "/ɑː/ mở và dài hơn; /r/ chỉ phát rõ ở nhiều giọng Mỹ. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp cut / cart trong ngữ cảnh; chú ý /ʌ/ và /ɑː/.",
+      "useful_language": [
+        "cut / cart",
+        "Cut the paper in half. Put the boxes on the cart."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-10",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 2,
+      "title": "Phát âm 10: think / sink",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /θ/ và /s/.\n\nThink before you answer. The cup is in the sink.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Đặt đầu lưỡi nhẹ giữa răng cho /θ/; không thay bằng /s/. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp think / sink trong ngữ cảnh; chú ý /θ/ và /s/.",
+      "useful_language": [
+        "think / sink",
+        "Think before you answer. The cup is in the sink."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-11",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 2,
+      "title": "Phát âm 11: thin / tin",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /θ/ và /t/.\n\nThe paper is thin. Keep the tea in a tin.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "/θ/ là âm xát liên tục; /t/ bật ra một lần. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp thin / tin trong ngữ cảnh; chú ý /θ/ và /t/.",
+      "useful_language": [
+        "thin / tin",
+        "The paper is thin. Keep the tea in a tin."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-12",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 2,
+      "title": "Phát âm 12: they / day",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /ð/ và /d/.\n\nThey will arrive today. The day begins early.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Cho luồng khí qua đầu lưỡi ở /ð/; đừng thay bằng /d/. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp they / day trong ngữ cảnh; chú ý /ð/ và /d/.",
+      "useful_language": [
+        "they / day",
+        "They will arrive today. The day begins early."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-13",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 3,
+      "title": "Phát âm 13: rice / rise",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /s/ và /z/ cuối.\n\nWe served rice for lunch. Prices may rise next month.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "/z/ cuối có rung thanh quản; giữ âm cuối để phân biệt nghĩa. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp rice / rise trong ngữ cảnh; chú ý /s/ và /z/ cuối.",
+      "useful_language": [
+        "rice / rise",
+        "We served rice for lunch. Prices may rise next month."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-14",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 3,
+      "title": "Phát âm 14: price / prize",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /s/ và /z/ cuối.\n\nCheck the price on the label. The winner received a prize.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Đặt tay lên cổ để nhận rung ở /z/. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp price / prize trong ngữ cảnh; chú ý /s/ và /z/ cuối.",
+      "useful_language": [
+        "price / prize",
+        "Check the price on the label. The winner received a prize."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-15",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 3,
+      "title": "Phát âm 15: cap / cab",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /p/ và /b/ cuối.\n\nShe wore a red cap. We called a cab after work.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Khép môi ở cuối cả hai; nguyên âm trước /b/ thường dài hơn. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp cap / cab trong ngữ cảnh; chú ý /p/ và /b/ cuối.",
+      "useful_language": [
+        "cap / cab",
+        "She wore a red cap. We called a cab after work."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-16",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 3,
+      "title": "Phát âm 16: back / bag",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: /k/ và /g/ cuối.\n\nPut the book back. Her bag is by the door.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Đừng nuốt phụ âm cuối; kiểm tra nghĩa của câu. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp back / bag trong ngữ cảnh; chú ý /k/ và /g/ cuối.",
+      "useful_language": [
+        "back / bag",
+        "Put the book back. Her bag is by the door."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-17",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 3,
+      "title": "Phát âm 17: last / list",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: cụm /st/ cuối.\n\nThis is the last train. Check the list before you leave.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Giữ âm /s/ rồi chạm /t/ ngắn, không thêm nguyên âm sau từ. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp last / list trong ngữ cảnh; chú ý cụm /st/ cuối.",
+      "useful_language": [
+        "last / list",
+        "This is the last train. Check the list before you leave."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-18",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 3,
+      "title": "Phát âm 18: asked / acts",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: cụm phụ âm cuối.\n\nShe asked for a receipt. He acts in local plays.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Tách chậm /skt/ và /kts/ rồi tăng tốc; không bỏ âm cuối. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp asked / acts trong ngữ cảnh; chú ý cụm phụ âm cuối.",
+      "useful_language": [
+        "asked / acts",
+        "She asked for a receipt. He acts in local plays."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-19",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 4,
+      "title": "Phát âm 19: next / necks",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: cụm /kst/ và /ks/.\n\nThe next class starts soon. The scarves cover their necks.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Nghe có /t/ cuối trong next; nói chậm từng cụm trước. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp next / necks trong ngữ cảnh; chú ý cụm /kst/ và /ks/.",
+      "useful_language": [
+        "next / necks",
+        "The next class starts soon. The scarves cover their necks."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-20",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 4,
+      "title": "Phát âm 20: walked / worked",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: -ed sau âm vô thanh.\n\nWe walked to the station. She worked from home.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "-ed đọc /t/ sau /k/; không thêm một âm tiết /ɪd/. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp walked / worked trong ngữ cảnh; chú ý -ed sau âm vô thanh.",
+      "useful_language": [
+        "walked / worked",
+        "We walked to the station. She worked from home."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-21",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 4,
+      "title": "Phát âm 21: wanted / waited",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: -ed thành /ɪd/.\n\nThey wanted more time. We waited near the gate.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Sau /t/ hoặc /d/, -ed tạo thêm âm tiết /ɪd/. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp wanted / waited trong ngữ cảnh; chú ý -ed thành /ɪd/.",
+      "useful_language": [
+        "wanted / waited",
+        "They wanted more time. We waited near the gate."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-22",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 4,
+      "title": "Phát âm 22: books / bags",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: -s vô thanh và hữu thanh.\n\nThe books are on the shelf. The bags are under the table.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Sau /k/ đọc /s/; sau /g/ đọc /z/. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp books / bags trong ngữ cảnh; chú ý -s vô thanh và hữu thanh.",
+      "useful_language": [
+        "books / bags",
+        "The books are on the shelf. The bags are under the table."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-23",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 4,
+      "title": "Phát âm 23: an apple",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: nối phụ âm–nguyên âm.\n\nShe ate an apple after lunch.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Nối /n/ sang apple, nhưng vẫn giữ ranh giới ý. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp an apple trong ngữ cảnh; chú ý nối phụ âm–nguyên âm.",
+      "useful_language": [
+        "an apple",
+        "She ate an apple after lunch."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-24",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 4,
+      "title": "Phát âm 24: pick it up",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: nối /k/ và nguyên âm.\n\nPlease pick it up before you go.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Đọc liền pick-it-up; không bỏ /k/ hoặc /p/ cuối. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp pick it up trong ngữ cảnh; chú ý nối /k/ và nguyên âm.",
+      "useful_language": [
+        "pick it up",
+        "Please pick it up before you go."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-25",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 5,
+      "title": "Phát âm 25: turn off",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: nối /n/ sang nguyên âm.\n\nTurn off the lights when you leave.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Nối nhẹ /n/ với off; đừng đọc từng từ tách biệt. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp turn off trong ngữ cảnh; chú ý nối /n/ sang nguyên âm.",
+      "useful_language": [
+        "turn off",
+        "Turn off the lights when you leave."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-26",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 5,
+      "title": "Phát âm 26: could you",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: đồng hóa /d/ + /j/.\n\nCould you send the file today?",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Trong lời nói nhanh có thể nghe gần /kʊdʒə/; vẫn đọc rõ khi cần. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp could you trong ngữ cảnh; chú ý đồng hóa /d/ + /j/.",
+      "useful_language": [
+        "could you",
+        "Could you send the file today?"
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-27",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 5,
+      "title": "Phát âm 27: did you",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: đồng hóa /d/ + /j/.\n\nDid you finish the report?",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Nghe gần “didja”; nhận diện dạng nhanh rồi đọc lại dạng rõ. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp did you trong ngữ cảnh; chú ý đồng hóa /d/ + /j/.",
+      "useful_language": [
+        "did you",
+        "Did you finish the report?"
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-28",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 5,
+      "title": "Phát âm 28: want to",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: dạng yếu trong lời nói.\n\nI want to check the schedule.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Có thể nghe “wanna” trong hội thoại; khi viết vẫn dùng want to. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp want to trong ngữ cảnh; chú ý dạng yếu trong lời nói.",
+      "useful_language": [
+        "want to",
+        "I want to check the schedule."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-29",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 5,
+      "title": "Phát âm 29: going to",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: dạng yếu trong lời nói.\n\nWe are going to visit the museum.",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "Có thể nghe “gonna”; luyện cả dạng rõ và dạng nói nhanh. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp going to trong ngữ cảnh; chú ý dạng yếu trong lời nói.",
+      "useful_language": [
+        "going to",
+        "We are going to visit the museum."
+      ],
+      "samples": []
+    },
+    {
+      "id": "pronunciation-30",
+      "exam": "toeic",
+      "skill": "speaking",
+      "section": "s_read_aloud",
+      "level": 5,
+      "title": "Phát âm 30: a cup of tea",
+      "topic": "pronunciation",
+      "prompt": "Read aloud twice, then record a third attempt. Focus: âm yếu /əv/.\n\nWould you like a cup of tea?",
+      "prep_seconds": 20,
+      "response_seconds": 45,
+      "min_words": 0,
+      "tips_vi": "“of” thường yếu thành /əv/ hoặc /ə/; trọng âm ở cup và tea. Lượt 1 đọc chậm để giữ âm; lượt 2 đọc tự nhiên; lượt 3 nghe lại bản ghi và tự đánh dấu từ chưa rõ.",
+      "outline_vi": "Tự chép chính tả câu sau khi nghe TTS. So sánh cặp a cup of tea trong ngữ cảnh; chú ý âm yếu /əv/.",
+      "useful_language": [
+        "a cup of tea",
+        "Would you like a cup of tea?"
+      ],
+      "samples": []
+    }
+  ]
+}

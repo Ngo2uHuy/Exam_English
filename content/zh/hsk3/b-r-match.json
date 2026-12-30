@@ -1,0 +1,336 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-b-r-match-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_match",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu: Hỏi và đáp (1)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "周末你有什么打算？",
+          "pinyin": "Zhōumò nǐ yǒu shénme dǎsuàn?"
+        },
+        {
+          "label": "2",
+          "text": "你会开车吗？",
+          "pinyin": "Nǐ huì kāichē ma?"
+        },
+        {
+          "label": "3",
+          "text": "这个句子是什么意思？",
+          "pinyin": "Zhège jùzi shì shénme yìsi?"
+        },
+        {
+          "label": "4",
+          "text": "你饿了吗？",
+          "pinyin": "Nǐ è le ma?"
+        },
+        {
+          "label": "5",
+          "text": "你好，请问张老师在吗？",
+          "pinyin": "Nǐhǎo, qǐngwèn Zhāng lǎoshī zài ma?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "会，我已经开了五年车了。",
+            "有点儿饿，我们去吃面条儿吧。",
+            "他在办公室，你进去吧。",
+            "因为我昨天睡得太晚了。",
+            "我想和朋友一起去爬山。",
+            "我也不太懂，我们问问老师吧。"
+          ],
+          "options_pinyin": [
+            "Huì, wǒ yǐjīng kāi le wǔ nián chē le.",
+            "Yǒudiǎnr è, wǒmen qù chī miàntiáor ba.",
+            "Tā zài bàngōngshì, nǐ jìnqù ba.",
+            "Yīnwèi wǒ zuótiān shuì de tài wǎn le.",
+            "Wǒ xiǎng hé péngyou yìqǐ qù pá shān.",
+            "Wǒ yě bú tài dǒng, wǒmen wènwen lǎoshī ba."
+          ],
+          "answer": "E",
+          "explanation_vi": "问周末的打算，回答说去爬山。 Câu trả lời đúng: 我想和朋友一起去爬山。",
+          "evidence": "周末你有什么打算？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "会，我已经开了五年车了。",
+            "有点儿饿，我们去吃面条儿吧。",
+            "他在办公室，你进去吧。",
+            "因为我昨天睡得太晚了。",
+            "我想和朋友一起去爬山。",
+            "我也不太懂，我们问问老师吧。"
+          ],
+          "options_pinyin": [
+            "Huì, wǒ yǐjīng kāi le wǔ nián chē le.",
+            "Yǒudiǎnr è, wǒmen qù chī miàntiáor ba.",
+            "Tā zài bàngōngshì, nǐ jìnqù ba.",
+            "Yīnwèi wǒ zuótiān shuì de tài wǎn le.",
+            "Wǒ xiǎng hé péngyou yìqǐ qù pá shān.",
+            "Wǒ yě bú tài dǒng, wǒmen wènwen lǎoshī ba."
+          ],
+          "answer": "A",
+          "explanation_vi": "问会不会，回答“会”并说明经验。 Câu trả lời đúng: 会，我已经开了五年车了。",
+          "evidence": "你会开车吗？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "会，我已经开了五年车了。",
+            "有点儿饿，我们去吃面条儿吧。",
+            "他在办公室，你进去吧。",
+            "因为我昨天睡得太晚了。",
+            "我想和朋友一起去爬山。",
+            "我也不太懂，我们问问老师吧。"
+          ],
+          "options_pinyin": [
+            "Huì, wǒ yǐjīng kāi le wǔ nián chē le.",
+            "Yǒudiǎnr è, wǒmen qù chī miàntiáor ba.",
+            "Tā zài bàngōngshì, nǐ jìnqù ba.",
+            "Yīnwèi wǒ zuótiān shuì de tài wǎn le.",
+            "Wǒ xiǎng hé péngyou yìqǐ qù pá shān.",
+            "Wǒ yě bú tài dǒng, wǒmen wènwen lǎoshī ba."
+          ],
+          "answer": "F",
+          "explanation_vi": "问句子的意思，回答说不懂，要问老师。 Câu trả lời đúng: 我也不太懂，我们问问老师吧。",
+          "evidence": "这个句子是什么意思？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "会，我已经开了五年车了。",
+            "有点儿饿，我们去吃面条儿吧。",
+            "他在办公室，你进去吧。",
+            "因为我昨天睡得太晚了。",
+            "我想和朋友一起去爬山。",
+            "我也不太懂，我们问问老师吧。"
+          ],
+          "options_pinyin": [
+            "Huì, wǒ yǐjīng kāi le wǔ nián chē le.",
+            "Yǒudiǎnr è, wǒmen qù chī miàntiáor ba.",
+            "Tā zài bàngōngshì, nǐ jìnqù ba.",
+            "Yīnwèi wǒ zuótiān shuì de tài wǎn le.",
+            "Wǒ xiǎng hé péngyou yìqǐ qù pá shān.",
+            "Wǒ yě bú tài dǒng, wǒmen wènwen lǎoshī ba."
+          ],
+          "answer": "B",
+          "explanation_vi": "问饿不饿，回答说有点儿饿。 Câu trả lời đúng: 有点儿饿，我们去吃面条儿吧。",
+          "evidence": "你饿了吗？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "会，我已经开了五年车了。",
+            "有点儿饿，我们去吃面条儿吧。",
+            "他在办公室，你进去吧。",
+            "因为我昨天睡得太晚了。",
+            "我想和朋友一起去爬山。",
+            "我也不太懂，我们问问老师吧。"
+          ],
+          "options_pinyin": [
+            "Huì, wǒ yǐjīng kāi le wǔ nián chē le.",
+            "Yǒudiǎnr è, wǒmen qù chī miàntiáor ba.",
+            "Tā zài bàngōngshì, nǐ jìnqù ba.",
+            "Yīnwèi wǒ zuótiān shuì de tài wǎn le.",
+            "Wǒ xiǎng hé péngyou yìqǐ qù pá shān.",
+            "Wǒ yě bú tài dǒng, wǒmen wènwen lǎoshī ba."
+          ],
+          "answer": "C",
+          "explanation_vi": "找老师，回答说老师在办公室。 Câu trả lời đúng: 他在办公室，你进去吧。",
+          "evidence": "你好，请问张老师在吗？",
+          "skill_tag": "matching_information"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-b-r-match-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_match",
+      "test_id": "zh-hsk3-b",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu: Hỏi và đáp (2)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "你每天怎么去学校？",
+          "pinyin": "Nǐ měi tiān zěnme qù xuéxiào?"
+        },
+        {
+          "label": "2",
+          "text": "这个箱子太大了，我帮你拿吧。",
+          "pinyin": "Zhège xiāngzi tài dà le, wǒ bāng nǐ ná ba."
+        },
+        {
+          "label": "3",
+          "text": "你的汉语说得真好！",
+          "pinyin": "Nǐ de Hànyǔ shuō de zhēn hǎo!"
+        },
+        {
+          "label": "4",
+          "text": "明天早上七点你能来吗？",
+          "pinyin": "Míngtiān zǎoshang qī diǎn nǐ néng lái ma?"
+        },
+        {
+          "label": "5",
+          "text": "你为什么不吃蛋糕？",
+          "pinyin": "Nǐ wèishénme bù chī dàngāo?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "因为我不太爱吃甜的。",
+            "我骑自行车去，十分钟就到。",
+            "没有问题，我一定到。",
+            "哪里哪里，我还要多练习。",
+            "谢谢，你太热情了。",
+            "我们坐地铁去，比较快。"
+          ],
+          "options_pinyin": [
+            "Yīnwèi wǒ bú tài ài chī tián de.",
+            "Wǒ qí zìxíngchē qù, shí fēnzhōng jiù dào.",
+            "Méiyǒu wèntí, wǒ yídìng dào.",
+            "Nǎlǐ nǎlǐ, wǒ hái yào duō liànxí.",
+            "Xièxie, nǐ tài rèqíng le.",
+            "Wǒmen zuò dìtiě qù, bǐjiào kuài."
+          ],
+          "answer": "B",
+          "explanation_vi": "问怎么去，回答说骑自行车。 Câu trả lời đúng: 我骑自行车去，十分钟就到。",
+          "evidence": "你每天怎么去学校？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "因为我不太爱吃甜的。",
+            "我骑自行车去，十分钟就到。",
+            "没有问题，我一定到。",
+            "哪里哪里，我还要多练习。",
+            "谢谢，你太热情了。",
+            "我们坐地铁去，比较快。"
+          ],
+          "options_pinyin": [
+            "Yīnwèi wǒ bú tài ài chī tián de.",
+            "Wǒ qí zìxíngchē qù, shí fēnzhōng jiù dào.",
+            "Méiyǒu wèntí, wǒ yídìng dào.",
+            "Nǎlǐ nǎlǐ, wǒ hái yào duō liànxí.",
+            "Xièxie, nǐ tài rèqíng le.",
+            "Wǒmen zuò dìtiě qù, bǐjiào kuài."
+          ],
+          "answer": "E",
+          "explanation_vi": "别人帮忙，回答要表示感谢。 Câu trả lời đúng: 谢谢，你太热情了。",
+          "evidence": "这个箱子太大了，我帮你拿吧。",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "因为我不太爱吃甜的。",
+            "我骑自行车去，十分钟就到。",
+            "没有问题，我一定到。",
+            "哪里哪里，我还要多练习。",
+            "谢谢，你太热情了。",
+            "我们坐地铁去，比较快。"
+          ],
+          "options_pinyin": [
+            "Yīnwèi wǒ bú tài ài chī tián de.",
+            "Wǒ qí zìxíngchē qù, shí fēnzhōng jiù dào.",
+            "Méiyǒu wèntí, wǒ yídìng dào.",
+            "Nǎlǐ nǎlǐ, wǒ hái yào duō liànxí.",
+            "Xièxie, nǐ tài rèqíng le.",
+            "Wǒmen zuò dìtiě qù, bǐjiào kuài."
+          ],
+          "answer": "D",
+          "explanation_vi": "别人夸奖，常用“哪里哪里”表示客气。 Câu trả lời đúng: 哪里哪里，我还要多练习。",
+          "evidence": "你的汉语说得真好！",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "因为我不太爱吃甜的。",
+            "我骑自行车去，十分钟就到。",
+            "没有问题，我一定到。",
+            "哪里哪里，我还要多练习。",
+            "谢谢，你太热情了。",
+            "我们坐地铁去，比较快。"
+          ],
+          "options_pinyin": [
+            "Yīnwèi wǒ bú tài ài chī tián de.",
+            "Wǒ qí zìxíngchē qù, shí fēnzhōng jiù dào.",
+            "Méiyǒu wèntí, wǒ yídìng dào.",
+            "Nǎlǐ nǎlǐ, wǒ hái yào duō liànxí.",
+            "Xièxie, nǐ tài rèqíng le.",
+            "Wǒmen zuò dìtiě qù, bǐjiào kuài."
+          ],
+          "answer": "C",
+          "explanation_vi": "问能不能来，回答“没有问题”。 Câu trả lời đúng: 没有问题，我一定到。",
+          "evidence": "明天早上七点你能来吗？",
+          "skill_tag": "matching_information"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "因为我不太爱吃甜的。",
+            "我骑自行车去，十分钟就到。",
+            "没有问题，我一定到。",
+            "哪里哪里，我还要多练习。",
+            "谢谢，你太热情了。",
+            "我们坐地铁去，比较快。"
+          ],
+          "options_pinyin": [
+            "Yīnwèi wǒ bú tài ài chī tián de.",
+            "Wǒ qí zìxíngchē qù, shí fēnzhōng jiù dào.",
+            "Méiyǒu wèntí, wǒ yídìng dào.",
+            "Nǎlǐ nǎlǐ, wǒ hái yào duō liànxí.",
+            "Xièxie, nǐ tài rèqíng le.",
+            "Wǒmen zuò dìtiě qù, bǐjiào kuài."
+          ],
+          "answer": "A",
+          "explanation_vi": "问为什么不吃，回答用“因为”说明原因。 Câu trả lời đúng: 因为我不太爱吃甜的。",
+          "evidence": "你为什么不吃蛋糕？",
+          "skill_tag": "matching_information"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,842 @@
+{
+ "items": [
+  {
+   "id": "toeic-l-p4-201",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part4",
+   "level": 1,
+   "title": "Supermarket announcement",
+   "topic": "retail",
+   "audio_script": [
+    {
+     "speaker": "Announcer",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "Attention, shoppers. Our bakery is taking half off all bread for the rest of the evening. Please remember that the store closes at nine tonight. If you have a loyalty card, show it to the cashier to collect double points on today's purchases. Thank you for shopping at Greenfield Market."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is being discounted?",
+     "options": [
+      "Fruit",
+      "Bread",
+      "Dairy products",
+      "Cleaning supplies"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “half off all bread”. A sai: không nhắc trái cây. C sai: không nhắc sữa. D sai: không nhắc đồ vệ sinh.",
+     "evidence": "half off all bread",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "When will the store close?",
+     "options": [
+      "At 9 P.M.",
+      "At 7 P.M.",
+      "At 8 P.M.",
+      "At 10 P.M."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “the store closes at nine tonight”. B sai: không nhắc 7 giờ. C sai: không nhắc 8 giờ. D sai: không nhắc 10 giờ.",
+     "evidence": "the store closes at nine tonight",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "How can customers earn extra points?",
+     "options": [
+      "By buying two loaves",
+      "By completing a survey",
+      "By showing a membership card",
+      "By shopping online"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “show it to the cashier to collect double points”. A sai: không có điều kiện mua hai. B sai: không nhắc khảo sát. D sai: không nhắc mua trực tuyến.",
+     "evidence": "show it to the cashier to collect double points",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "loyalty card",
+     "meaning_vi": "thẻ khách hàng thân thiết"
+    },
+    {
+     "word": "cashier",
+     "meaning_vi": "thu ngân"
+    },
+    {
+     "word": "purchase",
+     "meaning_vi": "món mua"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p4-202",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part4",
+   "level": 2,
+   "title": "Voicemail from a repair shop",
+   "topic": "services",
+   "audio_script": [
+    {
+     "speaker": "Caller",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Hi, this message is for Ms. Vega. This is Tom from Cycle Works. I've had a look at your bicycle, and the rear wheel needs to be replaced, not just adjusted. A new wheel costs eighty-five dollars, and we have one in stock. If you give the go-ahead by noon, I can have the bike ready this evening. Please call me back at the shop."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Where does the speaker work?",
+     "options": [
+      "At a car dealership",
+      "At a furniture store",
+      "At a delivery company",
+      "At a bicycle repair shop"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “This is Tom from Cycle Works”. A sai: đang sửa xe đạp. B sai: không nhắc đồ nội thất. C sai: không nhắc giao hàng.",
+     "evidence": "This is Tom from Cycle Works",
+     "skill_tag": "purpose"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does the speaker say about the wheel?",
+     "options": [
+      "It can be adjusted",
+      "It must be replaced",
+      "It is out of stock",
+      "It is covered by a warranty"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “the rear wheel needs to be replaced”. A sai: anh nói không chỉ chỉnh được. C sai: còn hàng. D sai: không nhắc bảo hành.",
+     "evidence": "the rear wheel needs to be replaced",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What is the listener asked to do?",
+     "options": [
+      "Pay a deposit",
+      "Bring a receipt",
+      "Collect the bicycle at noon",
+      "Approve the work"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “If you give the go-ahead by noon”. A sai: không đòi đặt cọc. B sai: không yêu cầu biên lai. C sai: trưa là hạn trả lời, xe xong buổi tối.",
+     "evidence": "If you give the go-ahead by noon",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "rear",
+     "meaning_vi": "phía sau"
+    },
+    {
+     "word": "in stock",
+     "meaning_vi": "còn hàng"
+    },
+    {
+     "word": "go-ahead",
+     "meaning_vi": "sự đồng ý"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p4-203",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part4",
+   "level": 2,
+   "title": "Radio traffic report",
+   "topic": "transport",
+   "audio_script": [
+    {
+     "speaker": "Reporter",
+     "voice": "en-AU",
+     "gender": "male",
+     "text": "Good morning, commuters. Crews are repaving Harbor Bridge, so only one lane is open in each direction until Friday. Expect delays of up to thirty minutes during rush hour. The city is running extra ferries from Pier Two, and rides are free all week. Stay tuned for the weather forecast right after this short break."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is causing delays?",
+     "options": [
+      "Road resurfacing on a bridge",
+      "A vehicle accident",
+      "Heavy rain",
+      "A public parade"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “Crews are repaving Harbor Bridge”. B sai: không có tai nạn. C sai: thời tiết chỉ là mục sau. D sai: không nhắc diễu hành.",
+     "evidence": "Crews are repaving Harbor Bridge",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What is the city offering?",
+     "options": [
+      "Discounted parking",
+      "Additional bus routes",
+      "Free ferry rides",
+      "Bicycle rentals"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “rides are free all week”. A sai: không nhắc đỗ xe. B sai: tăng phà, không phải xe buýt. D sai: không nhắc thuê xe đạp.",
+     "evidence": "rides are free all week",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will listeners hear next after the break?",
+     "options": [
+      "A sports summary",
+      "An interview with the mayor",
+      "A weather forecast",
+      "A business update"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “Stay tuned for the weather forecast”. A sai: không nhắc thể thao. B sai: không có phỏng vấn. D sai: không nhắc kinh tế.",
+     "evidence": "Stay tuned for the weather forecast",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "repave",
+     "meaning_vi": "trải lại mặt đường"
+    },
+    {
+     "word": "rush hour",
+     "meaning_vi": "giờ cao điểm"
+    },
+    {
+     "word": "ferry",
+     "meaning_vi": "phà"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p4-204",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part4",
+   "level": 2,
+   "title": "Orientation for new volunteers",
+   "topic": "community",
+   "audio_script": [
+    {
+     "speaker": "Coordinator",
+     "voice": "en-AU",
+     "gender": "female",
+     "text": "Welcome, everyone, and thank you for volunteering at the Riverside Food Bank. This morning you'll be sorting donated cans by expiration date. Anything past its date goes in the red bin. Before we start, please put on the gloves you'll find on the table. At eleven, a photographer from the local newspaper will stop by, so let me know if you'd prefer not to appear in any pictures."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Who are the listeners?",
+     "options": [
+      "Volunteers at a food charity",
+      "Newspaper reporters",
+      "Restaurant cooks",
+      "Factory inspectors"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “thank you for volunteering at the Riverside Food Bank”. B sai: phóng viên ảnh đến sau. C sai: không nấu ăn. D sai: không kiểm tra nhà máy.",
+     "evidence": "thank you for volunteering at the Riverside Food Bank",
+     "skill_tag": "main_idea"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What should listeners do with expired items?",
+     "options": [
+      "Return them to donors",
+      "Put them on a table",
+      "Label them with a date",
+      "Place them in a red container"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “Anything past its date goes in the red bin”. A sai: không trả lại. B sai: bàn để găng tay. C sai: phân loại theo hạn, không dán nhãn.",
+     "evidence": "Anything past its date goes in the red bin",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Why should some listeners speak to the coordinator?",
+     "options": [
+      "They need larger gloves",
+      "They do not want to be photographed",
+      "They have to leave early",
+      "They want to write an article"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “let me know if you'd prefer not to appear in any pictures”. A sai: không hỏi cỡ găng. C sai: không nhắc về sớm. D sai: người viết là báo địa phương.",
+     "evidence": "let me know if you'd prefer not to appear in any pictures",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "donate",
+     "meaning_vi": "quyên góp"
+    },
+    {
+     "word": "expiration date",
+     "meaning_vi": "hạn sử dụng"
+    },
+    {
+     "word": "bin",
+     "meaning_vi": "thùng"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p4-205",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part4",
+   "level": 3,
+   "title": "Telephone menu at an insurer",
+   "topic": "finance",
+   "audio_script": [
+    {
+     "speaker": "Recording",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "You've reached Northshield Insurance. Due to yesterday's severe storm, we are receiving an unusually high number of calls. To report damage to your home, press one. You can also submit a claim with photographs through our mobile app, which is often much faster than waiting on the line. Please note that temporary repairs made to prevent further damage are reimbursable, so keep your receipts."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why are wait times longer than usual?",
+     "options": [
+      "A computer system has failed",
+      "The office is closing for a holiday",
+      "Many people are calling after a storm",
+      "Staff are attending training"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “Due to yesterday's severe storm”. A sai: không nhắc lỗi hệ thống. B sai: không nhắc nghỉ lễ. D sai: không nhắc đào tạo.",
+     "evidence": "Due to yesterday's severe storm",
+     "skill_tag": "detail"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What does the speaker recommend for quicker service?",
+     "options": [
+      "Visiting a branch",
+      "Using a mobile application",
+      "Calling tomorrow",
+      "Sending a letter"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “submit a claim with photographs through our mobile app”. A sai: không nhắc chi nhánh. C sai: không khuyên gọi lại. D sai: không nhắc thư.",
+     "evidence": "submit a claim with photographs through our mobile app",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What are listeners told to keep?",
+     "options": [
+      "Proof of repair expenses",
+      "A copy of the policy",
+      "A weather report",
+      "The damaged items"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “keep your receipts”. B sai: không yêu cầu hợp đồng. C sai: không nhắc. D sai: không yêu cầu giữ đồ hỏng.",
+     "evidence": "keep your receipts",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "claim",
+     "meaning_vi": "yêu cầu bồi thường"
+    },
+    {
+     "word": "reimbursable",
+     "meaning_vi": "được hoàn tiền"
+    },
+    {
+     "word": "severe",
+     "meaning_vi": "dữ dội"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p4-206",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part4",
+   "level": 3,
+   "title": "Excerpt from a staff meeting",
+   "topic": "office",
+   "audio_script": [
+    {
+     "speaker": "Manager",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "One more item before we finish. Starting in March, we'll be moving from fixed desks to shared workstations. I know some of you are attached to your own spot by the window. But on a typical day, nearly half our desks sit empty. The space we free up will become two quiet rooms, which many of you asked for in last year's survey. Facilities will hand out lockers next week, so please start clearing your drawers."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What change is the speaker announcing?",
+     "options": [
+      "The company is moving to a new building",
+      "Staff will work from home full time",
+      "The windows will be replaced",
+      "Employees will no longer have assigned desks"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “we'll be moving from fixed desks to shared workstations”. A sai: chỉ đổi cách dùng bàn. B sai: không nhắc làm ở nhà. C sai: cửa sổ chỉ là vị trí ngồi.",
+     "evidence": "we'll be moving from fixed desks to shared workstations",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Why does the speaker say, “nearly half our desks sit empty”?",
+     "options": [
+      "To complain about absences",
+      "To justify a decision",
+      "To request more hiring",
+      "To suggest selling furniture"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “nearly half our desks sit empty”. A sai: không trách nhân viên vắng. C sai: không xin tuyển. D sai: không đề nghị bán bàn.",
+     "evidence": "nearly half our desks sit empty",
+     "skill_tag": "speaker_implication"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What are listeners asked to do?",
+     "options": [
+      "Complete a survey",
+      "Choose a new desk",
+      "Reserve a quiet room",
+      "Empty their drawers"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “please start clearing your drawers”. A sai: khảo sát đã làm năm ngoái. B sai: không còn bàn cố định. C sai: phòng chưa làm xong.",
+     "evidence": "please start clearing your drawers",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "workstation",
+     "meaning_vi": "chỗ làm việc"
+    },
+    {
+     "word": "facilities",
+     "meaning_vi": "bộ phận cơ sở vật chất"
+    },
+    {
+     "word": "locker",
+     "meaning_vi": "tủ cá nhân"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p4-207",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part4",
+   "level": 3,
+   "title": "Conference schedule change",
+   "topic": "events",
+   "audio_script": [
+    {
+     "speaker": "Organizer",
+     "voice": "en-US",
+     "gender": "female",
+     "text": "May I have your attention? Our two o'clock presenter is stuck at the airport, so her talk will swap places with the four o'clock session. The rooms stay with the time slots, not with the topics. Also, the coffee station has moved to the lobby because of a leak near the east stairs. Slides from all sessions will be posted on the conference website tonight."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Why is the schedule changing?",
+     "options": [
+      "A room has a leak",
+      "A session was canceled",
+      "A presenter has been delayed",
+      "Too many people registered"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “Our two o'clock presenter is stuck at the airport”. A sai: rò nước làm dời quầy cà phê. B sai: buổi nói được đổi giờ, không huỷ. D sai: không nhắc quá đông.",
+     "evidence": "Our two o'clock presenter is stuck at the airport",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "Look at the graphic. In which room will the talk on Remote Teams now be held?",
+     "options": [
+      "Willow",
+      "Maple",
+      "Cedar",
+      "Birch"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “The rooms stay with the time slots, not with the topics”. B sai: là phòng khung 1 giờ. C sai: phòng khung 2 giờ nay dành cho Brand Design. D sai: phòng khung 3 giờ.",
+     "evidence": "The rooms stay with the time slots, not with the topics",
+     "skill_tag": "graphic",
+     "trap_vi": "Chủ đề dời sang khung 4:00 nên dùng phòng của khung đó."
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What will be available online tonight?",
+     "options": [
+      "Presentation slides",
+      "Video recordings",
+      "A revised floor map",
+      "Meal vouchers"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “Slides from all sessions will be posted”. B sai: không nhắc video. C sai: không nhắc bản đồ. D sai: không nhắc phiếu ăn.",
+     "evidence": "Slides from all sessions will be posted",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "swap",
+     "meaning_vi": "hoán đổi"
+    },
+    {
+     "word": "time slot",
+     "meaning_vi": "khung giờ"
+    },
+    {
+     "word": "leak",
+     "meaning_vi": "rò rỉ"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft",
+   "graphic": "Afternoon Sessions\nTime | Room | Topic\n1:00 | Maple | Pricing Strategy\n2:00 | Cedar | Remote Teams\n3:00 | Birch | Data Privacy\n4:00 | Willow | Brand Design"
+  },
+  {
+   "id": "toeic-l-p4-208",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part4",
+   "level": 4,
+   "title": "Report on a company merger",
+   "topic": "business",
+   "audio_script": [
+    {
+     "speaker": "Newscaster",
+     "voice": "en-GB",
+     "gender": "female",
+     "text": "In business news, Halvorsen Foods announced today that it will acquire Kettleford, a family-run maker of frozen soups. Analysts say the deal gives Halvorsen something it has struggled to build on its own: a presence in health-food stores. Kettleford's plant in Dunmore will stay open, and the company's founder will remain as an adviser for two years. The purchase is expected to be finalized in June, pending approval from regulators."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What is the report mainly about?",
+     "options": [
+      "A factory closing",
+      "A new soup recall",
+      "One company buying another",
+      "A founder's retirement"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “it will acquire Kettleford”. A sai: nhà máy vẫn mở. B sai: không có thu hồi. D sai: người sáng lập ở lại làm cố vấn.",
+     "evidence": "it will acquire Kettleford",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "According to analysts, what will Halvorsen gain?",
+     "options": [
+      "Lower production costs",
+      "An overseas factory",
+      "A larger research team",
+      "Access to a new type of retailer"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “a presence in health-food stores”. A sai: không nhắc chi phí. B sai: Dunmore không nói là nước ngoài. C sai: không nhắc nghiên cứu.",
+     "evidence": "a presence in health-food stores",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What must happen before the deal is completed?",
+     "options": [
+      "Shareholders must receive a report",
+      "Regulators must approve it",
+      "The plant must be renovated",
+      "The founder must step down"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “pending approval from regulators”. A sai: không nhắc cổ đông. C sai: không nhắc cải tạo. D sai: ông ở lại hai năm.",
+     "evidence": "pending approval from regulators",
+     "skill_tag": "detail"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "acquire",
+     "meaning_vi": "mua lại"
+    },
+    {
+     "word": "analyst",
+     "meaning_vi": "nhà phân tích"
+    },
+    {
+     "word": "pending",
+     "meaning_vi": "còn chờ"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p4-209",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part4",
+   "level": 4,
+   "title": "Briefing for a sales team",
+   "topic": "sales",
+   "audio_script": [
+    {
+     "speaker": "Director",
+     "voice": "en-US",
+     "gender": "male",
+     "text": "Here are last quarter's figures. Congratulations to the top region, whose results I expected. What I didn't expect was how far the second-place team came: they were last a year ago. I've asked their lead to explain at Thursday's call how they changed their follow-up routine. I'd like each of you to bring one client you lost this quarter, along with your best guess as to why."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "Look at the graphic. Which region was last a year ago?",
+     "options": [
+      "East",
+      "South",
+      "North",
+      "West"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “the second-place team came: they were last a year ago”. A sai: là vùng đứng đầu hiện tại. B sai: đang đứng cuối. D sai: đang đứng thứ ba.",
+     "evidence": "the second-place team came: they were last a year ago",
+     "skill_tag": "graphic",
+     "trap_vi": "Đứng thứ hai trong bảng là North 4.200."
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What will a team leader do on Thursday?",
+     "options": [
+      "Describe a change in procedure",
+      "Present a new product",
+      "Announce a promotion",
+      "Visit a major client"
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “explain at Thursday's call how they changed their follow-up routine”. B sai: không nhắc sản phẩm. C sai: không nhắc thăng chức. D sai: không thăm khách.",
+     "evidence": "explain at Thursday's call how they changed their follow-up routine",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "What are the listeners asked to prepare?",
+     "options": [
+      "A forecast for next year",
+      "A list of travel expenses",
+      "A revised price sheet",
+      "An example of a lost customer"
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “bring one client you lost this quarter”. A sai: không xin dự báo. B sai: không nhắc chi phí. C sai: không nhắc bảng giá.",
+     "evidence": "bring one client you lost this quarter",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "figure",
+     "meaning_vi": "số liệu"
+    },
+    {
+     "word": "follow-up",
+     "meaning_vi": "chăm sóc sau"
+    },
+    {
+     "word": "lead",
+     "meaning_vi": "trưởng nhóm"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft",
+   "graphic": "Quarterly Sales by Region (units)\nNorth | 4,200\nSouth | 2,900\nEast | 5,100\nWest | 3,600"
+  },
+  {
+   "id": "toeic-l-p4-210",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part4",
+   "level": 5,
+   "title": "Museum audio guide",
+   "topic": "arts",
+   "audio_script": [
+    {
+     "speaker": "Guide",
+     "voice": "en-GB",
+     "gender": "male",
+     "text": "You're now standing before the Weaver's Table, the piece most visitors walk straight past on their way to the portraits. Look at the left edge, where the grain changes color. For decades, restorers assumed this was water damage and tried to disguise it. Only when the workshop's account books surfaced did we learn that the maker had deliberately joined two woods, because a shortage left him no choice. We've since removed the later varnish, so you can see the seam as he left it."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "What does the speaker imply about the Weaver’s Table?",
+     "options": [
+      "It is the most popular exhibit",
+      "It is often overlooked",
+      "It was recently purchased",
+      "It is a copy of an original"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “the piece most visitors walk straight past”. A sai: đa số đi thẳng qua. C sai: không nhắc mua. D sai: không nói là bản sao.",
+     "evidence": "the piece most visitors walk straight past",
+     "skill_tag": "inference"
+    },
+    {
+     "id": "q2",
+     "type": "mcq",
+     "prompt": "What did restorers once believe?",
+     "options": [
+      "The table was made by several people",
+      "A color difference was the result of damage",
+      "The wood came from abroad",
+      "The account books were forged"
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “restorers assumed this was water damage”. A sai: chỉ nói về nguồn nước làm hỏng. C sai: không nhắc nhập gỗ. D sai: sổ sách là bằng chứng đúng.",
+     "evidence": "restorers assumed this was water damage",
+     "skill_tag": "paraphrase"
+    },
+    {
+     "id": "q3",
+     "type": "mcq",
+     "prompt": "Why did the maker use two kinds of wood?",
+     "options": [
+      "A customer requested it",
+      "He wanted a decorative effect",
+      "Materials were scarce",
+      "One piece had been soaked"
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “a shortage left him no choice”. A sai: không nhắc khách. B sai: cố ý ghép vì thiếu gỗ, không để trang trí. D sai: không có hư hại do nước.",
+     "evidence": "a shortage left him no choice",
+     "skill_tag": "paraphrase"
+    }
+   ],
+   "vocab": [
+    {
+     "word": "restorer",
+     "meaning_vi": "người phục chế"
+    },
+    {
+     "word": "surface",
+     "meaning_vi": "được phát hiện"
+    },
+    {
+     "word": "deliberately",
+     "meaning_vi": "cố ý"
+    },
+    {
+     "word": "varnish",
+     "meaning_vi": "lớp vecni"
+    }
+   ],
+   "src": {
+    "audio_script": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  }
+ ]
+}

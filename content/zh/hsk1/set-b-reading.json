@@ -1,0 +1,664 @@
+{
+  "notes": "Bộ B, phần Đọc HSK1 (20 câu: 5 ghép câu với tranh A–F, 5 ghép câu, 5 chọn từ điền trống, 5 đọc hiểu). Từ ngoài danh sách HSK1: chỉ tên riêng 王明, 小明, 李 (họ). Tranh mô tả bằng chữ (image_description).",
+  "items": [
+    {
+      "id": "zh-hsk1-b-r-picture-01",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_picture",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu với tranh A–F",
+      "topic": "daily_life",
+      "image_description": "Sáu tranh A–F: A. Một người đang đọc sách. B. Em bé đang ngủ. C. Mẹ đang nấu cơm. D. Một cậu bé đang viết chữ. E. Trời đang mưa. F. Chú chó nằm dưới bàn.",
+      "passages": [
+        {
+          "label": "1",
+          "text": "他在写字。",
+          "pinyin": "Tā zài xiě zì."
+        },
+        {
+          "label": "2",
+          "text": "妈妈在做饭。",
+          "pinyin": "Māma zài zuòfàn."
+        },
+        {
+          "label": "3",
+          "text": "现在在下雨。",
+          "pinyin": "Xiànzài zài xià yǔ."
+        },
+        {
+          "label": "4",
+          "text": "她在睡觉。",
+          "pinyin": "Tā zài shuìjiào."
+        },
+        {
+          "label": "5",
+          "text": "小狗在桌子下面。",
+          "pinyin": "Xiǎogǒu zài zhuōzi xiàmiàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Chọn tranh phù hợp với câu 1.",
+          "options": [
+            "Một người đang đọc sách.",
+            "Em bé đang ngủ.",
+            "Mẹ đang nấu cơm.",
+            "Một cậu bé đang viết chữ.",
+            "Trời đang mưa.",
+            "Chú chó nằm dưới bàn."
+          ],
+          "answer": "D",
+          "explanation_vi": "Câu viết 写字 (viết chữ), chọn tranh D.",
+          "evidence": "他在写字",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Chọn tranh phù hợp với câu 2.",
+          "options": [
+            "Một người đang đọc sách.",
+            "Em bé đang ngủ.",
+            "Mẹ đang nấu cơm.",
+            "Một cậu bé đang viết chữ.",
+            "Trời đang mưa.",
+            "Chú chó nằm dưới bàn."
+          ],
+          "answer": "C",
+          "explanation_vi": "Câu viết 妈妈在做饭 (mẹ nấu cơm), chọn tranh C.",
+          "evidence": "妈妈在做饭",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Chọn tranh phù hợp với câu 3.",
+          "options": [
+            "Một người đang đọc sách.",
+            "Em bé đang ngủ.",
+            "Mẹ đang nấu cơm.",
+            "Một cậu bé đang viết chữ.",
+            "Trời đang mưa.",
+            "Chú chó nằm dưới bàn."
+          ],
+          "answer": "E",
+          "explanation_vi": "Câu viết 下雨 (trời mưa), chọn tranh E.",
+          "evidence": "现在在下雨",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Chọn tranh phù hợp với câu 4.",
+          "options": [
+            "Một người đang đọc sách.",
+            "Em bé đang ngủ.",
+            "Mẹ đang nấu cơm.",
+            "Một cậu bé đang viết chữ.",
+            "Trời đang mưa.",
+            "Chú chó nằm dưới bàn."
+          ],
+          "answer": "B",
+          "explanation_vi": "Câu viết 睡觉 (ngủ), chọn tranh B.",
+          "evidence": "她在睡觉",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Chọn tranh phù hợp với câu 5.",
+          "options": [
+            "Một người đang đọc sách.",
+            "Em bé đang ngủ.",
+            "Mẹ đang nấu cơm.",
+            "Một cậu bé đang viết chữ.",
+            "Trời đang mưa.",
+            "Chú chó nằm dưới bàn."
+          ],
+          "answer": "F",
+          "explanation_vi": "Câu viết 小狗在桌子下面 (chó ở dưới bàn), chọn tranh F.",
+          "evidence": "小狗在桌子下面",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-r-match-01",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_match",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu: Hỏi và đáp",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "你好吗？",
+          "pinyin": "Nǐ hǎo ma?"
+        },
+        {
+          "label": "2",
+          "text": "你家在哪儿？",
+          "pinyin": "Nǐ jiā zài nǎr?"
+        },
+        {
+          "label": "3",
+          "text": "对不起！",
+          "pinyin": "Duìbuqǐ!"
+        },
+        {
+          "label": "4",
+          "text": "你有哥哥吗？",
+          "pinyin": "Nǐ yǒu gēge ma?"
+        },
+        {
+          "label": "5",
+          "text": "今天几号？",
+          "pinyin": "Jīntiān jǐ hào?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Chọn câu trả lời cho câu 1.",
+          "options": [
+            "他是我的朋友。",
+            "没关系。",
+            "今天五号。",
+            "我家在学校后边。",
+            "我很好，谢谢。",
+            "没有，我有一个姐姐。"
+          ],
+          "options_pinyin": [
+            "tā shì wǒ de péngyou",
+            "méi guānxi",
+            "jīntiān wǔ hào",
+            "wǒ jiā zài xuéxiào hòubian",
+            "wǒ hěn hǎo, xièxie",
+            "méiyǒu, wǒ yǒu yí gè jiějie"
+          ],
+          "answer": "E",
+          "explanation_vi": "Hỏi thăm sức khỏe (你好吗) thì đáp 我很好，谢谢 (tôi khỏe, cảm ơn).",
+          "evidence": "你好吗",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Chọn câu trả lời cho câu 2.",
+          "options": [
+            "他是我的朋友。",
+            "没关系。",
+            "今天五号。",
+            "我家在学校后边。",
+            "我很好，谢谢。",
+            "没有，我有一个姐姐。"
+          ],
+          "options_pinyin": [
+            "tā shì wǒ de péngyou",
+            "méi guānxi",
+            "jīntiān wǔ hào",
+            "wǒ jiā zài xuéxiào hòubian",
+            "wǒ hěn hǎo, xièxie",
+            "méiyǒu, wǒ yǒu yí gè jiějie"
+          ],
+          "answer": "D",
+          "explanation_vi": "Hỏi nhà ở đâu (你家在哪儿) thì đáp 我家在学校后边 (nhà tôi ở sau trường).",
+          "evidence": "你家在哪儿",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Chọn câu trả lời cho câu 3.",
+          "options": [
+            "他是我的朋友。",
+            "没关系。",
+            "今天五号。",
+            "我家在学校后边。",
+            "我很好，谢谢。",
+            "没有，我有一个姐姐。"
+          ],
+          "options_pinyin": [
+            "tā shì wǒ de péngyou",
+            "méi guānxi",
+            "jīntiān wǔ hào",
+            "wǒ jiā zài xuéxiào hòubian",
+            "wǒ hěn hǎo, xièxie",
+            "méiyǒu, wǒ yǒu yí gè jiějie"
+          ],
+          "answer": "B",
+          "explanation_vi": "Nói xin lỗi (对不起) thì đáp 没关系 (không sao).",
+          "evidence": "对不起",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Chọn câu trả lời cho câu 4.",
+          "options": [
+            "他是我的朋友。",
+            "没关系。",
+            "今天五号。",
+            "我家在学校后边。",
+            "我很好，谢谢。",
+            "没有，我有一个姐姐。"
+          ],
+          "options_pinyin": [
+            "tā shì wǒ de péngyou",
+            "méi guānxi",
+            "jīntiān wǔ hào",
+            "wǒ jiā zài xuéxiào hòubian",
+            "wǒ hěn hǎo, xièxie",
+            "méiyǒu, wǒ yǒu yí gè jiějie"
+          ],
+          "answer": "F",
+          "explanation_vi": "Hỏi có anh trai không (你有哥哥吗) thì đáp 没有，我有一个姐姐 (không, tôi có một chị gái).",
+          "evidence": "你有哥哥吗",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Chọn câu trả lời cho câu 5.",
+          "options": [
+            "他是我的朋友。",
+            "没关系。",
+            "今天五号。",
+            "我家在学校后边。",
+            "我很好，谢谢。",
+            "没有，我有一个姐姐。"
+          ],
+          "options_pinyin": [
+            "tā shì wǒ de péngyou",
+            "méi guānxi",
+            "jīntiān wǔ hào",
+            "wǒ jiā zài xuéxiào hòubian",
+            "wǒ hěn hǎo, xièxie",
+            "méiyǒu, wǒ yǒu yí gè jiějie"
+          ],
+          "answer": "C",
+          "explanation_vi": "Hỏi ngày mấy (今天几号) thì đáp 今天五号 (hôm nay mồng 5).",
+          "evidence": "今天几号",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-r-gap-01",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Chọn từ điền trống: Lượng từ",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "我家有四（　）人。",
+          "pinyin": "Wǒ jiā yǒu sì (__) rén."
+        },
+        {
+          "label": "2",
+          "text": "这（　）书很好看。",
+          "pinyin": "Zhè (__) shū hěn hǎokàn."
+        },
+        {
+          "label": "3",
+          "text": "我有两（　）猫。",
+          "pinyin": "Wǒ yǒu liǎng (__) māo."
+        },
+        {
+          "label": "4",
+          "text": "这（　）衣服很漂亮。",
+          "pinyin": "Zhè (__) yīfu hěn piàoliang."
+        },
+        {
+          "label": "5",
+          "text": "这个杯子二十（　）。",
+          "pinyin": "Zhège bēizi èrshí (__)."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 1.",
+          "options": [
+            "块",
+            "只",
+            "口",
+            "岁",
+            "件",
+            "本"
+          ],
+          "options_pinyin": [
+            "kuài",
+            "zhī",
+            "kǒu",
+            "suì",
+            "jiàn",
+            "běn"
+          ],
+          "answer": "C",
+          "explanation_vi": "Đếm số người trong gia đình dùng lượng từ 口: 四口人.",
+          "evidence": "我家有四（　）人",
+          "skill_tag": "zh_measure_word"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 2.",
+          "options": [
+            "块",
+            "只",
+            "口",
+            "岁",
+            "件",
+            "本"
+          ],
+          "options_pinyin": [
+            "kuài",
+            "zhī",
+            "kǒu",
+            "suì",
+            "jiàn",
+            "běn"
+          ],
+          "answer": "F",
+          "explanation_vi": "Lượng từ của sách là 本: 这本书.",
+          "evidence": "这（　）书很好看",
+          "skill_tag": "zh_measure_word"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 3.",
+          "options": [
+            "块",
+            "只",
+            "口",
+            "岁",
+            "件",
+            "本"
+          ],
+          "options_pinyin": [
+            "kuài",
+            "zhī",
+            "kǒu",
+            "suì",
+            "jiàn",
+            "běn"
+          ],
+          "answer": "B",
+          "explanation_vi": "Lượng từ của mèo (động vật nhỏ) là 只: 两只猫.",
+          "evidence": "我有两（　）猫",
+          "skill_tag": "zh_measure_word"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 4.",
+          "options": [
+            "块",
+            "只",
+            "口",
+            "岁",
+            "件",
+            "本"
+          ],
+          "options_pinyin": [
+            "kuài",
+            "zhī",
+            "kǒu",
+            "suì",
+            "jiàn",
+            "běn"
+          ],
+          "answer": "E",
+          "explanation_vi": "Lượng từ của quần áo là 件: 这件衣服.",
+          "evidence": "这（　）衣服很漂亮",
+          "skill_tag": "zh_measure_word"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Chọn từ điền vào chỗ trống của câu 5.",
+          "options": [
+            "块",
+            "只",
+            "口",
+            "岁",
+            "件",
+            "本"
+          ],
+          "options_pinyin": [
+            "kuài",
+            "zhī",
+            "kǒu",
+            "suì",
+            "jiàn",
+            "běn"
+          ],
+          "answer": "A",
+          "explanation_vi": "Nói giá tiền dùng 块: 二十块 (hai mươi đồng).",
+          "evidence": "这个杯子二十（　）",
+          "skill_tag": "zh_measure_word"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-r-passage-01",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Gia đình",
+      "topic": "family",
+      "passages": [
+        {
+          "text": "我叫王明，我家有五口人：爸爸、妈妈、哥哥、姐姐和我。",
+          "pinyin": "Wǒ jiào Wáng Míng, wǒ jiā yǒu wǔ kǒu rén: bàba, māma, gēge, jiějie hé wǒ."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "王明家有几口人？",
+          "prompt_pinyin": "Wáng Míng jiā yǒu jǐ kǒu rén?",
+          "options": [
+            "四口人",
+            "五口人",
+            "六口人"
+          ],
+          "options_pinyin": [
+            "sì kǒu rén",
+            "wǔ kǒu rén",
+            "liù kǒu rén"
+          ],
+          "answer": "B",
+          "explanation_vi": "Đoạn văn nói 我家有五口人 và kể năm người: bố, mẹ, anh, chị và tôi.",
+          "evidence": "我家有五口人",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-r-passage-02",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Một ngày đẹp trời",
+      "topic": "weather",
+      "passages": [
+        {
+          "text": "今天天气很好，不冷也不热。我和朋友去商店买东西，中午在饭店吃饭。",
+          "pinyin": "Jīntiān tiānqì hěn hǎo, bù lěng yě bú rè. Wǒ hé péngyou qù shāngdiàn mǎi dōngxi, zhōngwǔ zài fàndiàn chīfàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们中午在哪儿吃饭？",
+          "prompt_pinyin": "Tāmen zhōngwǔ zài nǎr chīfàn?",
+          "options": [
+            "饭店",
+            "家里",
+            "学校"
+          ],
+          "options_pinyin": [
+            "fàndiàn",
+            "jiā li",
+            "xuéxiào"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đoạn văn nói 中午在饭店吃饭 (buổi trưa ăn cơm ở nhà hàng).",
+          "evidence": "中午在饭店吃饭",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-r-passage-03",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Cô giáo ốm",
+      "topic": "school",
+      "passages": [
+        {
+          "text": "李老师今天不在学校，她在医院。明天她来上课。",
+          "pinyin": "Lǐ lǎoshī jīntiān bú zài xuéxiào, tā zài yīyuàn. Míngtiān tā lái shàngkè."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "李老师明天做什么？",
+          "prompt_pinyin": "Lǐ lǎoshī míngtiān zuò shénme?",
+          "options": [
+            "去医院",
+            "在家休息",
+            "来上课"
+          ],
+          "options_pinyin": [
+            "qù yīyuàn",
+            "zài jiā xiūxi",
+            "lái shàngkè"
+          ],
+          "answer": "C",
+          "explanation_vi": "Câu cuối: 明天她来上课 (ngày mai cô ấy đến dạy); hôm nay cô ở bệnh viện.",
+          "evidence": "明天她来上课",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-r-passage-04",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Tin nhắn cho mẹ",
+      "topic": "family",
+      "passages": [
+        {
+          "text": "妈妈，我下午四点回家。晚饭我想吃面条儿。——小明",
+          "pinyin": "Māma, wǒ xiàwǔ sì diǎn huí jiā. Wǎnfàn wǒ xiǎng chī miàntiáor. — Xiǎo Míng"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小明晚饭想吃什么？",
+          "prompt_pinyin": "Xiǎo Míng wǎnfàn xiǎng chī shénme?",
+          "options": [
+            "米饭",
+            "面条儿",
+            "包子"
+          ],
+          "options_pinyin": [
+            "mǐfàn",
+            "miàntiáor",
+            "bāozi"
+          ],
+          "answer": "B",
+          "explanation_vi": "Trong tin nhắn có 晚饭我想吃面条儿 (bữa tối con muốn ăn mì).",
+          "evidence": "晚饭我想吃面条儿",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-r-passage-05",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Bộ phim hay",
+      "topic": "hobby",
+      "passages": [
+        {
+          "text": "这个电影很好看。我和女朋友昨天晚上去电影院看了。你也去看吧！",
+          "pinyin": "Zhège diànyǐng hěn hǎokàn. Wǒ hé nǚpéngyou zuótiān wǎnshang qù diànyǐngyuàn kàn le. Nǐ yě qù kàn ba!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他什么时候看的电影？",
+          "prompt_pinyin": "Tā shénme shíhou kàn de diànyǐng?",
+          "options": [
+            "昨天晚上",
+            "今天下午",
+            "明天早上"
+          ],
+          "options_pinyin": [
+            "zuótiān wǎnshang",
+            "jīntiān xiàwǔ",
+            "míngtiān zǎoshang"
+          ],
+          "answer": "A",
+          "explanation_vi": "Đoạn văn nói 昨天晚上去电影院看了 (tối qua đã đến rạp xem).",
+          "evidence": "昨天晚上去电影院看了",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    }
+  ]
+}

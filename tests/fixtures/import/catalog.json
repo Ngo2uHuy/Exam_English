@@ -1,0 +1,5 @@
+{"sources":[
+  {"id":"demo-bysa","lang":"zh","title":"Demo BY-SA","homepage":"https://example.org/a","licence":"CC-BY-SA-4.0","licence_url":"https://creativecommons.org/licenses/by-sa/4.0/","attribution":"Demo A"},
+  {"id":"demo-mit","lang":"en","title":"Demo MIT","homepage":"https://example.org/b","licence":"MIT","licence_url":"https://example.org/b/LICENSE","attribution":"Demo B"},
+  {"id":"demo-gpl","lang":"en","title":"Demo GPL","homepage":"https://example.org/c","licence":"GPL-2.0-or-later","licence_url":"https://example.org/c/LICENSE","attribution":"Demo C"}
+]}

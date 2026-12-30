@@ -1,0 +1,532 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s1-l-dialog-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Hẹn thời gian",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你明天有时间吗？",
+          "pinyin": "Nǐ míngtiān yǒu shíjiān ma?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "明天我要上班，星期日可以。",
+          "pinyin": "Míngtiān wǒ yào shàngbān, xīngqīrì kěyǐ."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的什么时候有时间？",
+          "prompt_pinyin": "Nán de shénme shíhou yǒu shíjiān?",
+          "options": [
+            "明天",
+            "今天",
+            "星期日"
+          ],
+          "options_pinyin": [
+            "míngtiān",
+            "jīntiān",
+            "xīngqīrì"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người nam nói 明天我要上班, 星期日可以: chủ nhật mới rảnh.",
+          "evidence": "星期日可以",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-dialog-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Uống gì",
+      "topic": "food",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你喝茶还是喝咖啡？",
+          "pinyin": "Nǐ hē chá háishi hē kāfēi?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我不喝咖啡，我喝茶吧。",
+          "pinyin": "Wǒ bù hē kāfēi, wǒ hē chá ba."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的喝什么？",
+          "prompt_pinyin": "Nán de hē shénme?",
+          "options": [
+            "茶",
+            "咖啡",
+            "水"
+          ],
+          "options_pinyin": [
+            "chá",
+            "kāfēi",
+            "shuǐ"
+          ],
+          "answer": "A",
+          "explanation_vi": "Anh ấy nói 我不喝咖啡 nên chọn 茶 (trà).",
+          "evidence": "我喝茶吧",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-dialog-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Mua quần",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "这条裤子多少钱？",
+          "pinyin": "Zhè tiáo kùzi duōshao qián?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "一百二十块。",
+          "pinyin": "Yì bǎi èrshí kuài."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "太贵了，有便宜一点儿的吗？",
+          "pinyin": "Tài guì le, yǒu piányi yìdiǎnr de ma?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的觉得裤子怎么样？",
+          "prompt_pinyin": "Nán de juéde kùzi zěnmeyàng?",
+          "options": [
+            "很漂亮",
+            "太贵了",
+            "很便宜"
+          ],
+          "options_pinyin": [
+            "hěn piàoliang",
+            "tài guì le",
+            "hěn piányi"
+          ],
+          "answer": "B",
+          "explanation_vi": "Anh nói 太贵了: chiếc quần quá đắt.",
+          "evidence": "太贵了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-dialog-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Đi học",
+      "topic": "school",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你家离学校远吗？",
+          "pinyin": "Nǐ jiā lí xuéxiào yuǎn ma?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "不远，走路十分钟就到了。",
+          "pinyin": "Bù yuǎn, zǒulù shí fēnzhōng jiù dào le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的怎么去学校？",
+          "prompt_pinyin": "Nán de zěnme qù xuéxiào?",
+          "options": [
+            "坐地铁",
+            "走路",
+            "开车"
+          ],
+          "options_pinyin": [
+            "zuò dìtiě",
+            "zǒulù",
+            "kāichē"
+          ],
+          "answer": "B",
+          "explanation_vi": "Nghe 走路十分钟就到了: anh đi bộ đến trường.",
+          "evidence": "走路十分钟就到了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-dialog-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Gọi điện",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你在做什么呢？",
+          "pinyin": "Nǐ zài zuò shénme ne?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我在给妈妈打电话。",
+          "pinyin": "Wǒ zài gěi māma dǎ diànhuà."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "快吃饭吧，菜要冷了。",
+          "pinyin": "Kuài chī fàn ba, cài yào lěng le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的在做什么？",
+          "prompt_pinyin": "Nǚ de zài zuò shénme?",
+          "options": [
+            "吃饭",
+            "做饭",
+            "打电话"
+          ],
+          "options_pinyin": [
+            "chī fàn",
+            "zuòfàn",
+            "dǎ diànhuà"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người nữ nói 我在给妈妈打电话 (đang gọi điện cho mẹ).",
+          "evidence": "我在给妈妈打电话",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-dialog-6",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Tìm điện thoại",
+      "topic": "home",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你的手机在哪儿？",
+          "pinyin": "Nǐ de shǒujī zài nǎr?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "在桌子上，书的旁边。",
+          "pinyin": "Zài zhuōzi shang, shū de pángbiān."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "手机在哪儿？",
+          "prompt_pinyin": "Shǒujī zài nǎr?",
+          "options": [
+            "书的旁边",
+            "书包里",
+            "椅子上"
+          ],
+          "options_pinyin": [
+            "shū de pángbiān",
+            "shūbāo li",
+            "yǐzi shang"
+          ],
+          "answer": "A",
+          "explanation_vi": "Điện thoại ở 桌子上 (trên bàn), 书的旁边 (cạnh quyển sách).",
+          "evidence": "书的旁边",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-dialog-7",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Nghỉ học",
+      "topic": "health",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你怎么没去上课？",
+          "pinyin": "Nǐ zěnme méi qù shàngkè?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我头疼，今天在家休息。",
+          "pinyin": "Wǒ tóu téng, jīntiān zài jiā xiūxi."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的为什么没去上课？",
+          "prompt_pinyin": "Nǚ de wèishénme méi qù shàngkè?",
+          "options": [
+            "她很忙",
+            "她去旅游了",
+            "她生病了"
+          ],
+          "options_pinyin": [
+            "Tā hěn máng",
+            "Tā qù lǚyóu le",
+            "Tā shēngbìng le"
+          ],
+          "answer": "C",
+          "explanation_vi": "Cô ấy 头疼 (đau đầu) nên nghỉ ở nhà: bị ốm (生病).",
+          "evidence": "我头疼",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-dialog-8",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Cuối tuần",
+      "topic": "sports",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "这个星期六你想做什么？",
+          "pinyin": "Zhège xīngqīliù nǐ xiǎng zuò shénme?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我想去踢足球，你呢？",
+          "pinyin": "Wǒ xiǎng qù tī zúqiú, nǐ ne?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我想在家看电影。",
+          "pinyin": "Wǒ xiǎng zài jiā kàn diànyǐng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的星期六想做什么？",
+          "prompt_pinyin": "Nán de xīngqīliù xiǎng zuò shénme?",
+          "options": [
+            "踢足球",
+            "看电影",
+            "游泳"
+          ],
+          "options_pinyin": [
+            "tī zúqiú",
+            "kàn diànyǐng",
+            "yóuyǒng"
+          ],
+          "answer": "A",
+          "explanation_vi": "Anh nói 我想去踢足球; còn 看电影 là việc của người nữ.",
+          "evidence": "我想去踢足球",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-dialog-9",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Hỏi tuổi",
+      "topic": "age",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你今年多大了？",
+          "pinyin": "Nǐ jīnnián duō dà le?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我今年二十岁，你呢？",
+          "pinyin": "Wǒ jīnnián èrshí suì, nǐ ne?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我比你大两岁。",
+          "pinyin": "Wǒ bǐ nǐ dà liǎng suì."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的多大？",
+          "prompt_pinyin": "Nán de duō dà?",
+          "options": [
+            "十八岁",
+            "二十二岁",
+            "二十岁"
+          ],
+          "options_pinyin": [
+            "shíbā suì",
+            "èrshí'èr suì",
+            "èrshí suì"
+          ],
+          "answer": "B",
+          "explanation_vi": "Cô 20 tuổi, anh lớn hơn cô 两岁 (2 tuổi) nên 22 tuổi.",
+          "evidence": "我比你大两岁",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s1-l-dialog-10",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk2-set1",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Hỏi đường",
+      "topic": "directions",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "请问，这里有洗手间吗？",
+          "pinyin": "Qǐngwèn, zhèlǐ yǒu xǐshǒujiān ma?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "有，你往前走，右边就是。",
+          "pinyin": "Yǒu, nǐ wǎng qián zǒu, yòubian jiù shì."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "洗手间在哪边？",
+          "prompt_pinyin": "Xǐshǒujiān zài nǎ biān?",
+          "options": [
+            "左边",
+            "后面",
+            "右边"
+          ],
+          "options_pinyin": [
+            "zuǒbian",
+            "hòumiàn",
+            "yòubian"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người nam chỉ 右边就是: nhà vệ sinh ở bên phải.",
+          "evidence": "右边就是",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

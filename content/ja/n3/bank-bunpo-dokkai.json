@@ -1,0 +1,964 @@
+{
+  "items": [
+    {
+      "id": "jlpt-n3-bank-g-keishiki",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_keishiki",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "questions": "ai"
+      },
+      "title": "文法形式の判断 – N3 Kho luyện",
+      "topic": "Chọn mẫu ngữ pháp",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "もう少し早く出発して（　　　）、電車に間に合ったのに。",
+          "options": [
+            "いれば",
+            "いるなら",
+            "いても",
+            "いるので"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "〜ていれば…のに = giá mà… thì đã (hối tiếc).",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "この仕事は、経験がある人（　　　）できない。",
+          "options": [
+            "なら",
+            "でも",
+            "だけ",
+            "でなければ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "〜でなければ…ない = nếu không phải… thì không thể.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "お客様、こちらでお待ち（　　　）。",
+          "options": [
+            "します",
+            "ください",
+            "いたします",
+            "もらいます"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "お + V(masu) + ください = xin hãy (tôn kính).",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "彼は日本に十年住んでいる（　　　）、日本語があまり上手ではない。",
+          "options": [
+            "ために",
+            "おかげで",
+            "わりに",
+            "ことに"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "〜わりに = so với… thì (không như mong đợi).",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "父は医者に、お酒を（　　　）ように言われた。",
+          "options": [
+            "飲まない",
+            "飲む",
+            "飲もう",
+            "飲め"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "〜ように言われた (bị dặn): V-ない + ように = dặn đừng uống.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "この薬は一日三回、食事の（　　　）飲んでください。",
+          "options": [
+            "ところ",
+            "あいだ",
+            "うちに",
+            "あとで"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "食事のあとで = sau bữa ăn.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "雨が降り（　　　）から、早く帰りましょう。",
+          "options": [
+            "みたい",
+            "ようだ",
+            "らしい",
+            "そうだ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "V(masu) + そうだ = có vẻ sắp (mưa) dựa trên quan sát.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q8",
+          "type": "mcq",
+          "prompt": "彼女は歌が上手な（　　　）、ダンスも上手だ。",
+          "options": [
+            "うえに",
+            "ために",
+            "ように",
+            "ところに"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "〜うえに = không những… mà còn.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q9",
+          "type": "mcq",
+          "prompt": "この部屋は、掃除した（　　　）なのに、もう汚れている。",
+          "options": [
+            "ほど",
+            "まま",
+            "ばかり",
+            "だけに"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "V-た + ばかり = vừa mới (dọn).",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q10",
+          "type": "mcq",
+          "prompt": "試験の前（　　　）、もっと勉強すればよかった。",
+          "options": [
+            "なのだから",
+            "まで",
+            "に",
+            "のうちに"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "試験の前に = trước kỳ thi (thời điểm).",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q11",
+          "type": "mcq",
+          "prompt": "先生のお宅に（　　　）とき、きれいな庭を見せていただいた。",
+          "options": [
+            "おいでになった",
+            "いらっしゃった",
+            "うかがった",
+            "お見えになった"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Khiêm nhường ngữ của 訪ねる là うかがう (chủ ngữ là mình).",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q12",
+          "type": "mcq",
+          "prompt": "彼は、まるで自分が見てきた（　　　）話す。",
+          "options": [
+            "ばかりに",
+            "ために",
+            "かのように",
+            "としたら"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "まるで〜かのように = cứ như thể.",
+          "skill_tag": "ja_grammar_form"
+        },
+        {
+          "id": "q13",
+          "type": "mcq",
+          "prompt": "明日は大事な試験があるので、今夜は早く寝る（　　　）。",
+          "options": [
+            "ことにした",
+            "ことになった",
+            "ようになった",
+            "ばかりだ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Quyết định của bản thân: 〜ことにする. ことになる là quyết định khách quan.",
+          "skill_tag": "ja_grammar_form"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-bank-g-kumitate",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_kumitate",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "questions": "ai"
+      },
+      "title": "文の組み立て – N3 Kho luyện",
+      "topic": "Sắp xếp câu ★",
+      "context": "Sắp xếp bốn mảnh vào bốn chỗ trống; chọn mảnh nằm ở ô ★.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "雨が＿＿　＿＿　＿★＿　＿＿おこう。",
+          "options": [
+            "うちに",
+            "降らない",
+            "取り込んで",
+            "洗濯物を"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "Câu đúng: 雨が降らないうちに洗濯物を取り込んでおこう。 (〜ないうちに = trước khi…).",
+          "skill_tag": "ja_sentence_order",
+          "star_order": "2143"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "この店の＿＿　＿★＿　＿＿　＿＿安い。",
+          "options": [
+            "だけでなく",
+            "値段も",
+            "ケーキは",
+            "おいしい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "Câu đúng: この店のケーキはおいしいだけでなく値段も安い。",
+          "skill_tag": "ja_sentence_order",
+          "star_order": "3412"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "弟は＿＿　＿＿　＿★＿　＿＿しまった。",
+          "options": [
+            "寝て",
+            "テレビを",
+            "まま",
+            "つけた"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Câu đúng: 弟はテレビをつけたまま寝てしまった。 (〜たまま = để nguyên trạng thái).",
+          "skill_tag": "ja_sentence_order",
+          "star_order": "2431"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "日本語が＿＿　＿＿　＿＿　＿★＿毎日練習している。",
+          "options": [
+            "話せる",
+            "ために",
+            "ように",
+            "なる"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation_vi": "Câu đúng: 日本語が話せるようになるために毎日練習している。",
+          "skill_tag": "ja_sentence_order",
+          "star_order": "1342"
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "会議の＿＿　＿＿　＿★＿　＿＿知らせた。",
+          "options": [
+            "ことを",
+            "時間が",
+            "みんなに",
+            "変わった"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Câu đúng: 会議の時間が変わったことをみんなに知らせた。",
+          "skill_tag": "ja_sentence_order",
+          "star_order": "2413"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-bank-g-bunsho",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "g_bunsho",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "文章の文法 – N3 Kho luyện",
+      "topic": "Ngữ pháp đoạn văn",
+      "passages": [
+        {
+          "text": "私は去年の夏、初めて一人で海外旅行をしました。出発する前は、言葉が通じるか心配でした。（1）、実際に行ってみると、現地の人たちはとても親切で、私の下手な英語を最後まで聞いてくれました。\nある日、道に迷ってしまい、近くにいたおばあさんに道を聞きました。おばあさんは言葉で説明する（2）、目的地まで一緒に歩いてくれました。私はとても感動しました。\nこの旅行で、言葉が完ぺきでなくても、伝えようとする気持ちがあれば相手に（3）ことがわかりました。次の旅行では、もっと現地の言葉を勉強して、たくさんの人と話して（4）と思っています。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（1）",
+          "options": [
+            "しかし",
+            "だから",
+            "また",
+            "すると"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Lo lắng trước chuyến đi ↔ thực tế người dân rất thân thiện: しかし (đối lập).",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "（2）",
+          "options": [
+            "かわりに",
+            "ために",
+            "うちに",
+            "たびに"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "〜かわりに = thay vì (giải thích bằng lời) thì đi cùng.",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "（3）",
+          "options": [
+            "伝えられる",
+            "伝える",
+            "伝えさせる",
+            "伝わる"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "Chủ ngữ là 気持ち → tự động từ 伝わる (được truyền đạt).",
+          "skill_tag": "ja_text_grammar"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "（4）",
+          "options": [
+            "みせる",
+            "みた",
+            "みよう",
+            "みたい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "V-てみたいと思う = muốn thử làm.",
+          "skill_tag": "ja_text_grammar"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-bank-r-tanbun",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_tanbun",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "内容理解（短文） – N3 Kho luyện",
+      "topic": "Đọc hiểu đoạn ngắn",
+      "passages": [
+        {
+          "label": "（1）",
+          "text": "社員の皆さんへ\n来週の月曜日から、エレベーターの点検を行います。点検は三日間で、その間は東側のエレベーターしか使えません。重い荷物を運ぶ予定がある人は、総務課に連絡してください。\n総務課"
+        },
+        {
+          "label": "（2）",
+          "text": "私は毎晩寝る前に、その日あったよかったことを三つノートに書いている。小さなことでもいい。「昼ご飯がおいしかった」でもいいのだ。これを始めてから、いやなことがあった日でも、気持ちよく眠れるようになった。"
+        },
+        {
+          "label": "（3）",
+          "text": "ご注意ください\nこの公園では、午後九時以降、ボール遊びや花火をすることは禁止されています。また、ごみは各自で持ち帰ってください。犬の散歩はできますが、必ずひもをつけてください。\nさくら市公園課"
+        },
+        {
+          "label": "（4）",
+          "text": "よく「失敗は成功のもと」と言われる。しかし、失敗しただけで成功できるわけではない。なぜ失敗したのかを考え、次にどうすればいいかを決めて、初めて失敗は役に立つのである。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "重い荷物を運ぶ予定がある人は、どうしなければならないか。",
+          "options": [
+            "総務課に連絡する",
+            "東側のエレベーターを使わない",
+            "点検の前に荷物を運ぶ",
+            "階段を使う"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "evidence": "総務課に連絡してください",
+          "explanation_vi": "Thông báo yêu cầu ai định chuyển đồ nặng liên hệ phòng Tổng vụ.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "ノートに書くようになってから、筆者はどう変わったか。",
+          "options": [
+            "昼ご飯をおいしく作れるようになった",
+            "いやなことがなくなった",
+            "いやなことがあった日でもよく眠れるようになった",
+            "毎朝早く起きられるようになった"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "気持ちよく眠れるようになった",
+          "explanation_vi": "Từ khi viết 3 điều tốt mỗi tối, kể cả ngày có chuyện không vui cũng ngủ ngon.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "この公園でしてもいいことはどれか。",
+          "options": [
+            "夜に花火をすること",
+            "夜十時にボール遊びをすること",
+            "ごみを公園に置いていくこと",
+            "ひもをつけて犬の散歩をすること"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "犬の散歩はできますが",
+          "explanation_vi": "Được dắt chó đi dạo nhưng phải có dây; sau 21h cấm chơi bóng và bắn pháo hoa.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "筆者の考えに合うものはどれか。",
+          "options": [
+            "失敗しないことが一番大切だ",
+            "失敗すれば、必ず成功できる",
+            "失敗の原因を考えることで、失敗が役に立つ",
+            "失敗したら、すぐに忘れたほうがいい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "初めて失敗は役に立つのである",
+          "explanation_vi": "Thất bại chỉ có ích khi suy nghĩ nguyên nhân và quyết định cách làm tiếp theo.",
+          "skill_tag": "writer_view"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-bank-r-chubun-1",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "内容理解（中文） 1 – N3 Kho luyện",
+      "topic": "Đọc hiểu đoạn vừa",
+      "passages": [
+        {
+          "text": "私の会社では、去年から「ノー残業デー」を始めた。毎週水曜日は、全員が午後六時までに仕事を終えて帰らなければならないというルールだ。\n最初は、仕事が終わらないと文句を言う人も多かった。しかし、水曜日に早く帰るためには、ほかの日に仕事を計画的に進める必要がある。そのため、みんなが一日の予定を朝に確認するようになり、むだな会議も減った。\n水曜日の夜、私は料理教室に通い始めた。家族と一緒に夕食を食べる人や、運動をする人もいる。早く帰れる日があると、毎日の仕事にもやる気が出てくる。このルールは、会社にとっても社員にとってもよかったと思う。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "「ノー残業デー」とはどんなルールか。",
+          "options": [
+            "水曜日は会議をしない",
+            "毎日六時までに帰る",
+            "水曜日は六時までに仕事を終えて帰る",
+            "水曜日は仕事を休む"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "毎週水曜日は、全員が午後六時までに仕事を終えて帰らなければならない",
+          "explanation_vi": "Mỗi thứ Tư, mọi người phải xong việc và về trước 6 giờ.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "ルールが始まってから、会社はどう変わったか。",
+          "options": [
+            "社員の数が増えた",
+            "むだな会議が減った",
+            "文句を言う人が増えた",
+            "仕事の量が減った"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "evidence": "むだな会議も減った",
+          "explanation_vi": "Mọi người xác nhận lịch mỗi sáng, các cuộc họp vô ích giảm đi.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "筆者はこのルールについてどう思っているか。",
+          "options": [
+            "会社にも社員にもよかった",
+            "仕事が終わらなくて困る",
+            "水曜日以外も早く帰りたい",
+            "料理教室に通うのは大変だ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "evidence": "会社にとっても社員にとってもよかったと思う",
+          "explanation_vi": "Câu kết thể hiện đánh giá tích cực của tác giả.",
+          "skill_tag": "writer_view"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-bank-r-chubun-2",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chubun",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "内容理解（中文） 2 – N3 Kho luyện",
+      "topic": "Đọc hiểu đoạn vừa",
+      "passages": [
+        {
+          "text": "日本では、電車の中で電話で話すのはマナー違反だと考えられている。外国から来た友人は、最初これに驚いたと言っていた。友人の国では、電車の中で電話をするのは普通のことだそうだ。\nなぜ日本ではいけないのだろうか。ある調査によると、多くの人が「声が気になる」と答えている。電車の中は静かな場所だという考えが、多くの人に共有されているのだ。一方で、メールやメッセージを送ることは問題がないとされている。\nマナーは国や文化によって違う。大切なのは、自分の国のマナーが正しいと思い込まず、その場所の人たちが何を大切にしているかを知ろうとすることだろう。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "外国から来た友人が驚いたのはなぜか。",
+          "options": [
+            "日本人がよくメールを送るから",
+            "日本の電車がとても静かだから",
+            "日本では電車で電話をするのがマナー違反だから",
+            "電車の中で電話がつながらないから"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "電車の中で電話で話すのはマナー違反だと考えられている",
+          "explanation_vi": "Ở nước bạn ấy gọi điện trên tàu là bình thường nên ngạc nhiên.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "調査で多くの人が答えた理由は何か。",
+          "options": [
+            "声が気になるから",
+            "電話代が高いから",
+            "電車がゆれるから",
+            "メールのほうが便利だから"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "evidence": "「声が気になる」と答えている",
+          "explanation_vi": "Nhiều người trả lời \"để ý đến tiếng nói\".",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "筆者が大切だと考えていることは何か。",
+          "options": [
+            "電車ではメールも送らないこと",
+            "日本のマナーを外国に広めること",
+            "その場所の人が大切にしていることを知ろうとすること",
+            "自分の国のマナーを守ること"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "何を大切にしているかを知ろうとすること",
+          "explanation_vi": "Quan trọng là đừng mặc định phép lịch sự nước mình là đúng, mà tìm hiểu điều người nơi đó coi trọng.",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-bank-r-chobun",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_chobun",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "内容理解（長文） – N3 Kho luyện",
+      "topic": "Đọc hiểu đoạn dài",
+      "passages": [
+        {
+          "text": "最近、私の住んでいる町で、使わなくなった物を交換する「交換会」が開かれるようになった。きっかけは、近所に住む主婦たちの「まだ使えるのに捨てるのはもったいない」という声だった。\n交換会のルールは簡単だ。家で使わなくなった物を持ってきて、ほしい物があれば持って帰る。お金は一円も使わない。服や本、おもちゃ、食器など、毎回いろいろな物が集まる。持ってくる物がない人も参加できるが、一人が持って帰れるのは五つまでと決まっている。\n私も先月、子どもが小さくなって着られなくなった服を持って参加した。そこで、ちょうど子どもがほしがっていた絵本を見つけた。家に帰って渡すと、子どもはとても喜んで、その日のうちに全部読んでしまった。\n交換会のよいところは、物を大切にできることだけではない。参加している人たちと話すうちに、近所に知り合いが増えた。今では、道で会えばあいさつをするだけでなく、子育ての相談をすることもある。\n捨てる前に、だれかが使ってくれないか考えてみる。そんな小さなことが、町の人と人をつなげるのだと感じている。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "交換会が開かれるようになったきっかけは何か。",
+          "options": [
+            "子どもたちがおもちゃをほしがったこと",
+            "町がごみを減らすように言ったこと",
+            "主婦たちの「捨てるのはもったいない」という声",
+            "店が古い物を買わなくなったこと"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "まだ使えるのに捨てるのはもったいない",
+          "explanation_vi": "Khởi nguồn từ tiếng nói của các bà nội trợ trong khu phố.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "交換会のルールについて、正しいものはどれか。",
+          "options": [
+            "持って帰れる物は一人五つまでだ",
+            "物を持ってこないと参加できない",
+            "物は安い値段で売る",
+            "服は持ってきてはいけない"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "evidence": "一人が持って帰れるのは五つまでと決まっている",
+          "explanation_vi": "Mỗi người mang về tối đa 5 món; không mang đồ đến vẫn tham gia được.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "筆者が交換会で手に入れた物は何か。",
+          "options": [
+            "子ども用の絵本",
+            "子どもの服",
+            "新しい食器",
+            "おもちゃ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "evidence": "ちょうど子どもがほしがっていた絵本を見つけた",
+          "explanation_vi": "Tác giả mang quần áo cũ đến và tìm được cuốn truyện tranh con mình muốn.",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "筆者は交換会のよいところは何だと言っているか。",
+          "options": [
+            "物を大切にでき、近所の人とのつながりもできること",
+            "お金をたくさん節約できること",
+            "子どもの服がすぐに見つかること",
+            "ごみを出す日が減ること"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "evidence": "近所に知り合いが増えた",
+          "explanation_vi": "Không chỉ quý trọng đồ vật mà còn có thêm người quen trong khu phố.",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-bank-r-joho",
+      "exam": "jlpt",
+      "skill": "reading",
+      "section": "r_joho",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "情報検索 – N3 Kho luyện",
+      "topic": "Tìm thông tin",
+      "passages": [
+        {
+          "label": "案内",
+          "text": "ひかり市立体育館　利用案内\n利用時間：午前9時〜午後9時（毎週月曜日は休館）\n利用料金（2時間）\n　バスケットボールコート　一般1,200円　学生600円\n　卓球台（1台）　一般400円　学生200円\n　トレーニングルーム　一般300円　学生150円\n※予約は利用日の1か月前から、電話または窓口で受け付けます。\n※トレーニングルームは予約不要です。初めて利用する人は、30分の説明を受けてください（無料）。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "大学生の木村さんは、友達と二人で日曜日に卓球台を一台、2時間使いたい。料金はいくらか。",
+          "options": [
+            "600円",
+            "400円",
+            "200円",
+            "800円"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "学生200円",
+          "explanation_vi": "Phí tính theo bàn: học sinh 200 yên/bàn/2 giờ; hai người dùng một bàn vẫn là 200 yên.",
+          "skill_tag": "ja_info_search"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "初めてトレーニングルームを使う人は、どうしなければならないか。",
+          "options": [
+            "説明のお金を払う",
+            "1か月前に予約する",
+            "電話で申し込む",
+            "30分の説明を受ける"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "初めて利用する人は、30分の説明を受けてください",
+          "explanation_vi": "Phòng tập không cần đặt trước nhưng lần đầu phải nghe hướng dẫn 30 phút (miễn phí).",
+          "skill_tag": "ja_info_search"
+        }
+      ]
+    }
+  ]
+}

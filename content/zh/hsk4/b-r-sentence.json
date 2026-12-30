@@ -1,0 +1,145 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk4-b-r-sentence-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_sentence",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Chọn câu điền trống: 自行车",
+      "topic": "transport",
+      "passages": [
+        {
+          "text": "二十年前，自行车是中国人最主要的交通工具。后来，人们的生活条件好了，买汽车的家庭越来越多，（1）____。为了减少堵车和污染，（2）____。骑车上班（3）____，而且不用担心停车的问题。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（1）",
+          "options": [
+            "不仅可以锻炼身体",
+            "很多人又开始骑自行车上班",
+            "所以城市里的车越来越多"
+          ],
+          "answer": "C",
+          "explanation_vi": "\"买汽车的家庭越来越多\" dẫn tới hệ quả \"所以\" xe trong thành phố ngày càng nhiều.",
+          "skill_tag": "sentence_insertion"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "（2）",
+          "options": [
+            "不仅可以锻炼身体",
+            "很多人又开始骑自行车上班",
+            "所以城市里的车越来越多"
+          ],
+          "answer": "B",
+          "explanation_vi": "Để giảm tắc đường và ô nhiễm → nhiều người lại đạp xe đi làm.",
+          "skill_tag": "sentence_insertion"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "（3）",
+          "options": [
+            "不仅可以锻炼身体",
+            "很多人又开始骑自行车上班",
+            "所以城市里的车越来越多"
+          ],
+          "answer": "A",
+          "explanation_vi": "\"不仅……而且……\" là cặp liên từ: không chỉ rèn luyện sức khỏe mà còn không lo chỗ đỗ xe.",
+          "skill_tag": "sentence_insertion"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-b-r-sentence-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_sentence",
+      "test_id": "zh-hsk4-b",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "passages": "ai",
+        "questions": "ai"
+      },
+      "title": "Đọc – Chọn câu điền trống: 一封信",
+      "topic": "family",
+      "passages": [
+        {
+          "text": "前几天收拾房间的时候，我发现了一封旧信，（1）____。那时候我刚上小学，奶奶不会用电脑，就一个字一个字地写，（2）____：做一个诚实、勇敢的人。读完信，（3）____。为了好好保存这封信，（4）____。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "（1）",
+          "options": [
+            "我把它放在了书桌最下面的抽屉里",
+            "原来是奶奶十年前写给我的",
+            "信里写着她对我的希望",
+            "我的眼泪一下子流了下来"
+          ],
+          "answer": "B",
+          "explanation_vi": "Tìm thấy một lá thư cũ → \"原来是……\" cho biết hóa ra là bà viết mười năm trước.",
+          "skill_tag": "sentence_insertion"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "（2）",
+          "options": [
+            "我把它放在了书桌最下面的抽屉里",
+            "原来是奶奶十年前写给我的",
+            "信里写着她对我的希望",
+            "我的眼泪一下子流了下来"
+          ],
+          "answer": "C",
+          "explanation_vi": "Dấu hai chấm sau chỗ trống dẫn nội dung kỳ vọng của bà: \"trong thư viết kỳ vọng của bà đối với tôi\".",
+          "skill_tag": "sentence_insertion"
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "（3）",
+          "options": [
+            "我把它放在了书桌最下面的抽屉里",
+            "原来是奶奶十年前写给我的",
+            "信里写着她对我的希望",
+            "我的眼泪一下子流了下来"
+          ],
+          "answer": "D",
+          "explanation_vi": "Đọc xong thư → cảm xúc: nước mắt bỗng trào ra.",
+          "skill_tag": "sentence_insertion"
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "（4）",
+          "options": [
+            "我把它放在了书桌最下面的抽屉里",
+            "原来是奶奶十年前写给我的",
+            "信里写着她对我的希望",
+            "我的眼泪一下子流了下来"
+          ],
+          "answer": "A",
+          "explanation_vi": "\"为了好好保存\" (để giữ gìn) → hành động cất thư vào ngăn kéo.",
+          "skill_tag": "sentence_insertion"
+        }
+      ]
+    }
+  ]
+}

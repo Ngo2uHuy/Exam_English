@@ -1,0 +1,662 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk4-a-l-dialog-1",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 推迟会议",
+      "topic": "work",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "王经理，明天上午的会议还按原计划进行吗？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "不，客户的飞机晚点了，会议推迟到下午三点。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "会议为什么推迟了？",
+          "options": [
+            "客户的飞机晚点了",
+            "经理生病了",
+            "会议室有人用",
+            "材料还没准备好"
+          ],
+          "answer": "A",
+          "explanation_vi": "Người nữ nói khách hàng bị trễ máy bay (飞机晚点了) nên họp dời sang 3 giờ chiều.",
+          "evidence": "客户的飞机晚点了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-2",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 买衬衫",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "这件衬衫质量不错，颜色也适合你，就是有点儿贵。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "没关系，周末有活动，打八折，到时候再来买吧。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的打算什么时候买衬衫？",
+          "options": [
+            "周末",
+            "明天上午",
+            "今天下午",
+            "下个月"
+          ],
+          "answer": "A",
+          "explanation_vi": "Người nam nói cuối tuần có khuyến mãi giảm 20% (打八折) nên lúc đó mới mua.",
+          "evidence": "周末有活动",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-3",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 找钥匙",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你看见我的钥匙了吗？我记得放在桌子上了。"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "刚才打扫房间的时候，我把它放进你的抽屉里了。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "钥匙现在在哪儿？",
+          "options": [
+            "桌子上",
+            "门口",
+            "抽屉里",
+            "包里"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người nữ đã cất chìa khóa vào ngăn kéo (抽屉) khi dọn phòng; \"trên bàn\" là chỗ cũ, là phương án nhiễu.",
+          "evidence": "我把它放进你的抽屉里了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-4",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 加班",
+      "topic": "work",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你最近怎么总是这么晚回家？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "公司刚接了一个大项目，大家每天都要加班到十点左右。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的为什么回家晚？",
+          "options": [
+            "他去锻炼身体",
+            "路上总是堵车",
+            "他去朋友家玩",
+            "他在公司加班"
+          ],
+          "answer": "D",
+          "explanation_vi": "Công ty nhận dự án lớn, mọi người phải tăng ca (加班) đến khoảng 10 giờ.",
+          "evidence": "大家每天都要加班到十点左右",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-5",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 租房子",
+      "topic": "housing",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "这套房子离地铁站很近，房租也不贵，你觉得怎么样？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "条件是不错，可是房间太小了，放不下我的钢琴。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的觉得这套房子怎么样？",
+          "options": [
+            "离地铁站太远",
+            "房间太小",
+            "房租太贵了",
+            "周围太吵"
+          ],
+          "answer": "B",
+          "explanation_vi": "Cô ấy chê phòng quá nhỏ, không để vừa đàn piano (放不下). Gần ga và giá rẻ là ưu điểm người nam nêu.",
+          "evidence": "房间太小了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-6",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 看病",
+      "topic": "health",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "大夫，我这两天一直咳嗽，晚上也睡不好。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你是感冒了。这药一天吃三次，多喝水，别吃辣的。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "大夫让女的怎么做？",
+          "options": [
+            "多吃辣的",
+            "马上住院",
+            "按时吃药",
+            "少喝水"
+          ],
+          "answer": "C",
+          "explanation_vi": "Bác sĩ dặn uống thuốc ngày ba lần, uống nhiều nước, không ăn cay → uống thuốc đúng giờ.",
+          "evidence": "这药一天吃三次",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-7",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 坐火车",
+      "topic": "travel",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我们坐几点的火车？要不要现在就出发？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "别着急，火车九点四十才开，现在才八点，来得及。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "现在几点？",
+          "options": [
+            "九点",
+            "八点四十",
+            "八点",
+            "九点四十"
+          ],
+          "answer": "C",
+          "explanation_vi": "Tàu chạy lúc 9:40, còn bây giờ mới 8 giờ (现在才八点).",
+          "evidence": "现在才八点",
+          "skill_tag": "numbers_spelling"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-8",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 换工作",
+      "topic": "work",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "听说你要换工作了？现在的工作不是挺好的吗？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "工资是不低，但是离家太远，每天在路上要花三个小时。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的为什么想换工作？",
+          "options": [
+            "离家太远",
+            "同事不友好",
+            "工资太低",
+            "工作太累"
+          ],
+          "answer": "A",
+          "explanation_vi": "Lương không thấp, nhưng xa nhà quá, mỗi ngày mất 3 tiếng đi đường.",
+          "evidence": "离家太远",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-9",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 准备考试",
+      "topic": "education",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "下个月就要考试了，你复习得怎么样了？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "语法差不多了，就是听力还不太好，我打算每天多听半个小时。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的打算怎么做？",
+          "options": [
+            "多看语法书",
+            "多练习听力",
+            "找老师补课",
+            "推迟考试"
+          ],
+          "answer": "B",
+          "explanation_vi": "Cô ấy nói kỹ năng nghe còn yếu, định mỗi ngày nghe thêm nửa tiếng.",
+          "evidence": "我打算每天多听半个小时",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-10",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 生日礼物",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "小李下周过生日，你说送他什么礼物好？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "他最近对摄影特别感兴趣，送他一本摄影方面的书吧。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的建议送什么？",
+          "options": [
+            "一台照相机",
+            "一本书",
+            "一张电影票",
+            "一件衣服"
+          ],
+          "answer": "B",
+          "explanation_vi": "Người nam gợi ý tặng một cuốn sách về nhiếp ảnh. Máy ảnh là bẫy từ 摄影.",
+          "evidence": "送他一本摄影方面的书吧",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-11",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 天气",
+      "topic": "weather",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "外面好像要下雨了，你带伞了吗？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "天气预报说今天是晴天，我就没带。看来又不准了。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "关于女的，可以知道什么？",
+          "options": [
+            "没带雨伞",
+            "带了雨伞",
+            "不相信天气预报",
+            "想等雨停了再走"
+          ],
+          "answer": "A",
+          "explanation_vi": "Dự báo nói trời nắng nên cô ấy không mang ô (我就没带).",
+          "evidence": "我就没带",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-12",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 开车",
+      "topic": "transport",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你刚拿到驾照，开车的时候一定要注意安全。"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "放心吧，我会慢慢开的，绝对不会超速。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的提醒男的什么？",
+          "options": [
+            "早点儿出发",
+            "别忘了驾照",
+            "注意安全",
+            "多休息"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người nữ nhắc: lái xe nhất định phải chú ý an toàn.",
+          "evidence": "一定要注意安全",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-13",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 点菜",
+      "topic": "food",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "服务员，这个菜太咸了，能不能帮我们换一下？"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "真抱歉，我马上让厨师重新做一份。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男的觉得菜怎么样？",
+          "options": [
+            "太辣了",
+            "太甜了",
+            "太咸了",
+            "太少了"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người nam phàn nàn món quá mặn (太咸了).",
+          "evidence": "这个菜太咸了",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-a-l-dialog-14",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "test_id": "zh-hsk4-a",
+      "hsk_level": 4,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "Nghe – Hội thoại ngắn: 借书",
+      "topic": "education",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "这本小说我能借回去看看吗？"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "当然可以，不过这是图书馆的，下周五以前得还回去。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "这本小说是谁的？",
+          "options": [
+            "男的",
+            "图书馆",
+            "女的",
+            "男的的同学"
+          ],
+          "answer": "B",
+          "explanation_vi": "Người nam nói sách là của thư viện, phải trả trước thứ Sáu tuần sau.",
+          "evidence": "这是图书馆的",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

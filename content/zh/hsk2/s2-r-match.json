@@ -1,0 +1,276 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s2-r-match-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_match",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu: Hỏi và đáp",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "A",
+          "text": "我生病了，在家休息。",
+          "pinyin": "Wǒ shēngbìng le, zài jiā xiūxi."
+        },
+        {
+          "label": "B",
+          "text": "今天星期五。",
+          "pinyin": "Jīntiān xīngqīwǔ."
+        },
+        {
+          "label": "C",
+          "text": "我是中国人。",
+          "pinyin": "Wǒ shì Zhōngguórén."
+        },
+        {
+          "label": "D",
+          "text": "现在九点半。",
+          "pinyin": "Xiànzài jiǔ diǎn bàn."
+        },
+        {
+          "label": "E",
+          "text": "我最喜欢白色。",
+          "pinyin": "Wǒ zuì xǐhuan báisè."
+        },
+        {
+          "label": "F",
+          "text": "我有两个哥哥。",
+          "pinyin": "Wǒ yǒu liǎng gè gēge."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "你是哪国人？",
+          "prompt_pinyin": "Nǐ shì nǎ guó rén?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "C",
+          "explanation_vi": "Hỏi quốc tịch (哪国人) thì đáp 我是中国人.",
+          "evidence": "我是中国人",
+          "skill_tag": "zh_word_order"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "你今天为什么没来上课？",
+          "prompt_pinyin": "Nǐ jīntiān wèishénme méi lái shàngkè?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "A",
+          "explanation_vi": "Hỏi lý do (为什么), đáp 我生病了.",
+          "evidence": "我生病了，在家休息",
+          "skill_tag": "zh_word_order"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "请问，现在几点了？",
+          "prompt_pinyin": "Qǐngwèn, xiànzài jǐ diǎn le?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "D",
+          "explanation_vi": "Hỏi giờ (几点) thì đáp 九点半.",
+          "evidence": "现在九点半",
+          "skill_tag": "zh_numbers_time"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "你喜欢什么颜色？",
+          "prompt_pinyin": "Nǐ xǐhuan shénme yánsè?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "E",
+          "explanation_vi": "Hỏi màu sắc (颜色) thì đáp 白色.",
+          "evidence": "我最喜欢白色",
+          "skill_tag": "zh_word_order"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "今天星期几？",
+          "prompt_pinyin": "Jīntiān xīngqī jǐ?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "B",
+          "explanation_vi": "Hỏi thứ (星期几) thì đáp 星期五.",
+          "evidence": "今天星期五",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-r-match-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_match",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc – Ghép câu: Hỏi và đáp (2)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "A",
+          "text": "九月十号。",
+          "pinyin": "Jiǔ yuè shí hào."
+        },
+        {
+          "label": "B",
+          "text": "我今年十九岁。",
+          "pinyin": "Wǒ jīnnián shíjiǔ suì."
+        },
+        {
+          "label": "C",
+          "text": "他是我的同学。",
+          "pinyin": "Tā shì wǒ de tóngxué."
+        },
+        {
+          "label": "D",
+          "text": "我在医院工作。",
+          "pinyin": "Wǒ zài yīyuàn gōngzuò."
+        },
+        {
+          "label": "E",
+          "text": "我想吃米饭和鸡蛋。",
+          "pinyin": "Wǒ xiǎng chī mǐfàn hé jīdàn."
+        },
+        {
+          "label": "F",
+          "text": "往前走就到了。",
+          "pinyin": "Wǎng qián zǒu jiù dào le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "你在哪儿工作？",
+          "prompt_pinyin": "Nǐ zài nǎr gōngzuò?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "D",
+          "explanation_vi": "Hỏi nơi làm việc, đáp 我在医院工作.",
+          "evidence": "我在医院工作。",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "你想吃什么？",
+          "prompt_pinyin": "Nǐ xiǎng chī shénme?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "E",
+          "explanation_vi": "Hỏi muốn ăn gì, đáp 我想吃米饭和鸡蛋.",
+          "evidence": "我想吃米饭和鸡蛋。",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "你今年多大了？",
+          "prompt_pinyin": "Nǐ jīnnián duō dà le?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "B",
+          "explanation_vi": "Hỏi tuổi, đáp 我今年十九岁.",
+          "evidence": "我今年十九岁。",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "你的生日是几月几号？",
+          "prompt_pinyin": "Nǐ de shēngrì shì jǐ yuè jǐ hào?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "A",
+          "explanation_vi": "Hỏi ngày sinh, đáp 九月十号.",
+          "evidence": "九月十号。",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "请问，去火车站怎么走？",
+          "prompt_pinyin": "Qǐngwèn, qù huǒchēzhàn zěnme zǒu?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "answer": "F",
+          "explanation_vi": "Hỏi đường, đáp 往前走就到了.",
+          "evidence": "往前走就到了。",
+          "skill_tag": "detail"
+        }
+      ]
+    }
+  ]
+}

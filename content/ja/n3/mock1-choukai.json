@@ -1,0 +1,1627 @@
+{
+  "items": [
+    {
+      "id": "jlpt-n3-mock1-l-kadai-1",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "課題理解 1 – N3 Đề 1",
+      "topic": "Công ty",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "田中さん、明日の会議のことなんだけど、資料はもうできた？"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "はい、できています。今からコピーしようと思っていたところです。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "あ、コピーの前に、部長に一度見てもらってくれる？数字を変えるかもしれないから。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "わかりました。じゃあ、すぐ部長に持っていきます。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人はこのあとまず何をしますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人はこのあとまず何をしますか。",
+          "options": [
+            "数字を直す",
+            "資料をコピーする",
+            "会議室を予約する",
+            "部長に資料を見てもらう"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "部長に一度見てもらってくれる",
+          "explanation_vi": "Trước khi photo phải đưa trưởng phòng xem (số liệu có thể đổi).",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-kadai-2",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "課題理解 2 – N3 Đề 1",
+      "topic": "Phòng khám",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "もしもし、さくら歯科ですか。予約をしたいんですが。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "はい、初めての方ですか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "はい、そうです。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "では、保険証を必ずお持ちください。それから、いらっしゃる前にホームページから問診票をダウンロードして、書いてきていただけますか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "わかりました。木曜日の午後はあいていますか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "木曜日の午後三時でしたら大丈夫です。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人は歯医者に行く前に何をしなければなりませんか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人は歯医者に行く前に何をしなければなりませんか。",
+          "options": [
+            "問診票を書く",
+            "保険証を作る",
+            "電話で予約を変える",
+            "午前中に電話する"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "evidence": "問診票をダウンロードして",
+          "explanation_vi": "Phòng khám yêu cầu tải phiếu khám bệnh từ trang web và điền trước khi đến.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-kadai-3",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "課題理解 3 – N3 Đề 1",
+      "topic": "Đại học",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "先生、レポートのことで質問があるんですが。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "はい、何ですか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "テーマはもう決めたんですが、参考にする本が図書館で全部貸し出し中で…。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "そうですか。それなら、まずインターネットで論文を探してみたらどうですか。本は予約しておけば、来週には借りられると思いますよ。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "わかりました。本の予約は帰りにしていきます。まず、ネットで調べてみます。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "男の学生はまず何をしますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男の学生はまず何をしますか。",
+          "options": [
+            "先生に本を借りる",
+            "本を予約する",
+            "テーマを変える",
+            "インターネットで論文を探す"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "まず、ネットで調べてみます",
+          "explanation_vi": "Sinh viên nói \"まず、ネットで調べてみます\"; đặt sách để lúc về.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-kadai-4",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "課題理解 4 – N3 Đề 1",
+      "topic": "Tiệc chào mừng",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "来週の歓迎会、店はもう予約した？"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "うん、駅前の居酒屋にした。人数は十五人で伝えてあるよ。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "ありがとう。あ、でも、山田さんも来られることになったから、十六人になるよ。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "そうか。じゃあ、店に電話して人数を変えておくね。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "お願い。私は新しい人へのプレゼントを買っておくから。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "男の人はこのあと何をしますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男の人はこのあと何をしますか。",
+          "options": [
+            "山田さんに連絡する",
+            "プレゼントを買う",
+            "店に電話して人数を変える",
+            "別の店を予約する"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "店に電話して人数を変えておくね",
+          "explanation_vi": "Người nam sẽ gọi quán đổi số người; mua quà là việc của người nữ.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-kadai-5",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "課題理解 5 – N3 Đề 1",
+      "topic": "Khu nhà",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "すみません、引っ越してきたばかりなんですが、ごみの出し方を教えていただけますか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "はい。燃えるごみは月曜日と木曜日、プラスチックは水曜日です。朝八時までに出してくださいね。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "今日は水曜日だから…この段ボールも出していいですか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "段ボールは第二金曜日なんです。それまで部屋に置いておいてください。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "わかりました。じゃあ、今日はこのプラスチックのごみだけ出します。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "男の人は今日、何を出しますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男の人は今日、何を出しますか。",
+          "options": [
+            "古い新聞",
+            "燃えるごみ",
+            "段ボール",
+            "プラスチックのごみ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "今日はこのプラスチックのごみだけ出します",
+          "explanation_vi": "Hôm nay thứ Tư là ngày rác nhựa; thùng các-tông phải đợi thứ Sáu tuần thứ hai.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-kadai-6",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_kadai",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "課題理解 6 – N3 Đề 1",
+      "topic": "Cửa hàng",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "すみません、このシャツ、昨日買ったんですが、サイズが小さくて。交換できますか。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "はい、レシートはお持ちですか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "あ、家に忘れてしまいました。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "レシートがないと交換できないんです。申し訳ありませんが、もう一度お持ちいただけますか。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "わかりました。じゃあ、明日また来ます。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人はこのあとまず何をしなければなりませんか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人はこのあとまず何をしなければなりませんか。",
+          "options": [
+            "大きいサイズのシャツを買う",
+            "家にレシートを取りに帰る",
+            "お金を返してもらう",
+            "店に電話する"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "evidence": "レシートがないと交換できないんです",
+          "explanation_vi": "Không có hóa đơn thì không đổi được → phải về nhà lấy hóa đơn.",
+          "skill_tag": "inference"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-point-1",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "ポイント理解 1 – N3 Đề 1",
+      "topic": "Bạn bè",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "鈴木さん、昨日のパーティー、来なかったね。どうしたの？"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "行くつもりだったんだけど、急に母が来ることになって。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "そうか、お母さん、元気？"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "うん、ちょっと東京に用事があったみたい。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人はどうしてパーティーに行きませんでしたか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人はどうしてパーティーに行きませんでしたか。",
+          "options": [
+            "体の具合が悪かったから",
+            "母親が来ることになったから",
+            "仕事が忙しかったから",
+            "場所がわからなかったから"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "evidence": "急に母が来ることになって",
+          "explanation_vi": "Mẹ cô ấy đột nhiên đến chơi.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-point-2",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "ポイント理解 2 – N3 Đề 1",
+      "topic": "Nhà mới",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "新しいアパート、どう？"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "駅から少し遠いけど、部屋は広いし、家賃も前より安いんだ。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "いいね。何か困ってることはないの？"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "うん、となりの部屋の人が夜遅くまで音楽を聞いていて、それがちょっとね。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "男の人は新しいアパートの何に困っていますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男の人は新しいアパートの何に困っていますか。",
+          "options": [
+            "駅から遠いこと",
+            "となりの部屋の音",
+            "部屋のせまさ",
+            "家賃の高さ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "evidence": "夜遅くまで音楽を聞いていて",
+          "explanation_vi": "Hàng xóm nghe nhạc đến khuya; xa ga anh ấy chấp nhận được.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-point-3",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "ポイント理解 3 – N3 Đề 1",
+      "topic": "Chạy bộ",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "山本さん、最近毎朝走ってるんだって？"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "うん。健康のためって言いたいんだけど、実は来月、友達の結婚式があるの。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "ああ、ドレスを着るから？"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "そう。去年買ったドレスがちょっときつくなっちゃって。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人はどうして毎朝走っていますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人はどうして毎朝走っていますか。",
+          "options": [
+            "マラソン大会に出るため",
+            "健康のため",
+            "結婚式でドレスを着るため",
+            "友達にさそわれたため"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "去年買ったドレスがちょっときつくなっちゃって",
+          "explanation_vi": "\"健康のためって言いたいんだけど、実は…\" → lý do thật là mặc vừa váy dự đám cưới.",
+          "skill_tag": "speaker_implication"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-point-4",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "ポイント理解 4 – N3 Đề 1",
+      "topic": "Lớp học",
+      "audio_script": [
+        {
+          "speaker": "先生",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "来週のテストについて話します。範囲は教科書の第五課から第八課までです。辞書は使えませんが、テストの最後に作文があります。作文は二百字以上書いてください。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "来週のテストについて、正しいのはどれですか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "来週のテストについて、正しいのはどれですか。",
+          "options": [
+            "範囲は第一課からだ",
+            "辞書を使ってもいい",
+            "作文を書く問題がある",
+            "作文は百字でいい"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "evidence": "テストの最後に作文があります",
+          "explanation_vi": "Cuối bài có phần viết văn từ 200 chữ; không dùng từ điển; phạm vi bài 5–8.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-point-5",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "ポイント理解 5 – N3 Đề 1",
+      "topic": "Du lịch",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "佐藤さん、旅行どうだった？"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "景色はすばらしかったよ。でも、ずっと雨でね。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "それは残念だったね。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "うん。でも、一番困ったのは、帰りの飛行機が三時間も遅れたことだよ。次の日の朝早く会議があったから。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "男の人が一番困ったことは何ですか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "男の人が一番困ったことは何ですか。",
+          "options": [
+            "会議に出られなかったこと",
+            "ずっと雨だったこと",
+            "景色が見えなかったこと",
+            "帰りの飛行機が遅れたこと"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "一番困ったのは、帰りの飛行機が三時間も遅れたことだよ",
+          "explanation_vi": "\"一番困ったのは\" → chuyến bay về trễ 3 tiếng.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-point-6",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_point",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "ポイント理解 6 – N3 Đề 1",
+      "topic": "Nhà hàng",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "この店、いつも混んでるね。何がそんなに人気なのかな。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "もちろん料理もおいしいけど、私は店員さんがみんな親切なところがいいと思う。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "値段が安いからじゃないの？"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "値段は普通だよ。でも、また来たくなるのは、やっぱり店員さんのおかげだと思う。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人はこの店のどこがいいと言っていますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女の人はこの店のどこがいいと言っていますか。",
+          "options": [
+            "駅から近いところ",
+            "値段が安いところ",
+            "料理の量が多いところ",
+            "店員が親切なところ"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "evidence": "店員さんがみんな親切なところがいい",
+          "explanation_vi": "Cô ấy nói nhân viên đều thân thiện; giá chỉ bình thường.",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-gaiyo-1",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_gaiyo",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "概要理解 1 – N3 Đề 1",
+      "topic": "Radio",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "ラジオで男の人が話しています。"
+        },
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "最近、自転車で通勤する人が増えています。健康にいいし、交通費もかかりません。しかし、その一方で、自転車の事故も増えています。特に多いのは、スマートフォンを見ながら走ったり、夜にライトをつけずに走ったりすることによる事故です。自転車も車と同じように、ルールを守って安全に乗ることが大切です。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "男の人は何について話していますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "自転車に安全に乗ることの大切さ",
+            "自転車通勤のよい点",
+            "スマートフォンの便利な使い方",
+            "車の事故が増えている理由"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "1",
+          "explanation_vi": "Sau \"しかし\" là trọng tâm: tai nạn xe đạp tăng, cần tuân thủ luật và đi an toàn.",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-gaiyo-2",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_gaiyo",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "概要理解 2 – N3 Đề 1",
+      "topic": "Tin nhắn thoại",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "留守番電話のメッセージを聞いています。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "もしもし、田中です。明日の映画のことなんだけど、駅前の映画館、明日は機械の点検でお休みなんだって。それで、となり町の映画館に変えてもいいかな。時間は同じ二時からのがあるみたい。待ち合わせの場所と時間は、また夜に連絡するね。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人が一番伝えたいことは何ですか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "明日は映画に行けないこと",
+            "映画の時間が変わったこと",
+            "待ち合わせの場所",
+            "映画を見る映画館を変えたいこと"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation_vi": "Rạp gần ga nghỉ bảo trì → muốn đổi sang rạp thị trấn bên; giờ chiếu vẫn 2 giờ.",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-gaiyo-3",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_gaiyo",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 3,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "概要理解 3 – N3 Đề 1",
+      "topic": "Công ty",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "会社で女の人が話しています。"
+        },
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "皆さん、来月から会議のやり方を少し変えたいと思います。今まで会議は毎週一時間ぐらいかかっていましたが、これからは三十分で終わるようにします。そのために、資料は前の日までにメールで送ってください。会議では資料の説明はしないで、意見を出し合うことだけにしましょう。"
+        },
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "女の人は何について話していますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "資料の作り方",
+            "会議の回数を増やすこと",
+            "会議の時間を短くする方法",
+            "メールの書き方"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "3",
+          "explanation_vi": "Mục tiêu họp trong 30 phút; gửi tài liệu trước, trong họp chỉ trao đổi ý kiến.",
+          "skill_tag": "main_idea"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-hatsuwa-1",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_hatsuwa",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "発話表現 1 – N3 Đề 1",
+      "options_audio_only": true,
+      "image_description": "Văn phòng; nhân viên đứng trước bàn cấp trên.",
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "用事があって、今日は早く帰りたいです。上司に何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "すみません、今日は早く帰ってあげましょうか。",
+            "すみません、今日は早く帰ってもらえませんか。",
+            "すみません、今日は早めに帰らせていただけませんか。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "3",
+          "explanation_vi": "Xin phép về sớm: 〜させていただけませんか (sai khiến + khiêm nhường).",
+          "skill_tag": "ja_utterance"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-hatsuwa-2",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_hatsuwa",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "発話表現 2 – N3 Đề 1",
+      "options_audio_only": true,
+      "image_description": "Phòng khách nhà bạn; chủ nhà cầm ấm trà định rót thêm.",
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "友達の家で、お茶をもう一杯すすめられましたが、もういりません。何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "いえ、もうけっこうです。",
+            "はい、いただきます。",
+            "どうぞ、召し上がってください。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "1",
+          "explanation_vi": "Từ chối lịch sự: もうけっこうです.",
+          "skill_tag": "ja_utterance"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-hatsuwa-3",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_hatsuwa",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "発話表現 3 – N3 Đề 1",
+      "options_audio_only": true,
+      "image_description": "Thư viện; người bên cạnh nói chuyện to.",
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "図書館で、となりの人の声が大きいです。何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "すみません、もう少し静かにしていただけますか。",
+            "すみません、もう少し大きい声で話してください。",
+            "すみません、静かにしてもいいですか。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "1",
+          "explanation_vi": "Nhờ người khác: 〜していただけますか.",
+          "skill_tag": "ja_utterance"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-hatsuwa-4",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_hatsuwa",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "発話表現 4 – N3 Đề 1",
+      "options_audio_only": true,
+      "image_description": "Trước cửa lớp; trả lại chiếc ô cho bạn.",
+      "audio_script": [
+        {
+          "speaker": "ナレーター",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "友達に借りたかさを返します。何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "かさ、貸してあげようか。",
+            "この間はかさを借りてくれてありがとう。",
+            "この間はかさを貸してくれてありがとう。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "3",
+          "explanation_vi": "Bạn cho mình mượn: 貸してくれて. 借りてくれて sai hướng hành động.",
+          "skill_tag": "ja_utterance"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-sokuji-1",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "即時応答 1 – N3 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "この資料、明日までにまとめておいてもらえる？"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "はい、わかりました。",
+            "いいえ、まとめませんでした。",
+            "はい、まとめてもらいました。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "1",
+          "explanation_vi": "Lời nhờ → nhận lời: はい、わかりました.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-sokuji-2",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "即時応答 2 – N3 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "お先に失礼します。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "いってらっしゃい。",
+            "お疲れさまでした。",
+            "おかえりなさい。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "2",
+          "explanation_vi": "Đồng nghiệp về trước → お疲れさまでした.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-sokuji-3",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "即時応答 3 – N3 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "駅までどのくらいかかりますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "三百円ぐらいです。",
+            "歩いて十分ぐらいです。",
+            "駅の前にあります。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "2",
+          "explanation_vi": "どのくらいかかる hỏi thời gian → 十分ぐらい.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-sokuji-4",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "即時応答 4 – N3 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "昨日の試合、残念だったね。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "うん、もう少しで勝てたのに。",
+            "うん、勝ててよかったね。",
+            "じゃあ、見に行こうか。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "1",
+          "explanation_vi": "残念 → trận thua: \"suýt nữa thì thắng\".",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-sokuji-5",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "即時応答 5 – N3 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "このペン、ちょっと借りてもいい？"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "どうぞ、使って。",
+            "ありがとう、借りるね。",
+            "うん、貸してくれる？"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "1",
+          "explanation_vi": "Người khác xin mượn → cho mượn: どうぞ.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-sokuji-6",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "即時応答 6 – N3 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "部長、お茶をお入れしましょうか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "はい、いただきました。",
+            "ああ、ありがとう。頼むよ。",
+            "じゃあ、私が入れましょうか。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "2",
+          "explanation_vi": "Cấp dưới đề nghị pha trà → cấp trên nhận lời.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-sokuji-7",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "即時応答 7 – N3 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "あれ、窓が開けっぱなしになってるよ。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "じゃあ、開けてくれる？",
+            "あ、ごめん。すぐ閉めるね。",
+            "うん、窓が見えるね。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "2",
+          "explanation_vi": "開けっぱなし = để mở suốt (nhắc nhở) → xin lỗi và đóng lại.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-sokuji-8",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "即時応答 8 – N3 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "ja-JP",
+          "gender": "male",
+          "text": "すみません、この席、空いていますか。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "はい、空けてください。",
+            "いいえ、座ります。",
+            "ええ、どうぞ。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "3",
+          "explanation_vi": "Hỏi ghế trống → ええ、どうぞ.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-mock1-l-sokuji-9",
+      "exam": "jlpt",
+      "skill": "listening",
+      "section": "l_sokuji",
+      "test_id": "ja-n3-mock1",
+      "jlpt_level": 3,
+      "level": 2,
+      "status": "draft",
+      "src": {
+        "audio_script": "ai",
+        "questions": "ai"
+      },
+      "title": "即時応答 9 – N3 Đề 1",
+      "options_audio_only": true,
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "ja-JP",
+          "gender": "female",
+          "text": "明日の会議、何時からだったっけ？"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "",
+          "options": [
+            "会議室でやるよ。",
+            "一時間ぐらいだよ。",
+            "十時からだよ。"
+          ],
+          "option_labels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "3",
+          "explanation_vi": "〜だったっけ hỏi lại thông tin: mấy giờ → 十時から.",
+          "skill_tag": "ja_quick_response"
+        }
+      ]
+    }
+  ]
+}

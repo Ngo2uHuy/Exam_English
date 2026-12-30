@@ -1,0 +1,322 @@
+{
+ "items": [
+  {
+   "id": "toeic-l-p1-201",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part1",
+   "test_id": null,
+   "level": 1,
+   "title": "Empty conference room",
+   "topic": "office",
+   "context": null,
+   "image_description": "An empty meeting room contains a long table with chairs arranged around it. A whiteboard and a raised projection screen are on the wall. Bottles stand on the table, and daylight enters through the windows.",
+   "image": "toeic-p1-meeting-room.png",
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "People are gathered around the table.",
+      "Bottles have been placed on the table.",
+      "A man is cleaning the whiteboard.",
+      "Chairs are stacked in a corner."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “Bottles have been placed on the table.”. A sai: phòng không có người. C sai: không có ai lau bảng. D sai: ghế được xếp quanh bàn, không chồng ở góc.",
+     "evidence": "Bottles have been placed on the table.",
+     "skill_tag": "photo_description",
+     "trap_vi": "Nghe kỹ chủ thể và dạng động từ: đồ vật có trong ảnh chưa chắc đang được thao tác."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "bottle",
+     "meaning_vi": "chai"
+    },
+    {
+     "word": "projection screen",
+     "meaning_vi": "màn chiếu"
+    },
+    {
+     "word": "arrange",
+     "meaning_vi": "sắp xếp"
+    }
+   ],
+   "src": {
+    "image_description": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p1-202",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part1",
+   "test_id": null,
+   "level": 2,
+   "title": "Delivery workers",
+   "topic": "logistics",
+   "context": null,
+   "image_description": "Two workers wearing reflective vests are beside the open back doors of a delivery van. One worker is loading a cardboard box while the other holds a clipboard. More boxes are on the pavement.",
+   "image": "toeic-p1-delivery.png",
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "One of the workers is holding a clipboard.",
+      "The workers are closing the van doors.",
+      "One of the workers is sweeping the pavement.",
+      "The boxes are being wrapped in paper."
+     ],
+     "answer": "A",
+     "explanation_vi": "Đáp án A. Bằng chứng: “One of the workers is holding a clipboard.”. B sai: cửa sau đang mở và không ai đóng. C sai: không có ai quét. D sai: không có thao tác gói hộp.",
+     "evidence": "One of the workers is holding a clipboard.",
+     "skill_tag": "photo_description",
+     "trap_vi": "Nghe kỹ chủ thể và dạng động từ: đồ vật có trong ảnh chưa chắc đang được thao tác."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "clipboard",
+     "meaning_vi": "bảng kẹp giấy"
+    },
+    {
+     "word": "pavement",
+     "meaning_vi": "vỉa hè"
+    },
+    {
+     "word": "cardboard",
+     "meaning_vi": "bìa các-tông"
+    }
+   ],
+   "src": {
+    "image_description": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p1-203",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part1",
+   "test_id": null,
+   "level": 2,
+   "title": "Greeting outside an office",
+   "topic": "business",
+   "context": null,
+   "image_description": "A man and a woman wearing business suits are shaking hands on the steps outside a glass office building. The woman is holding a folder. Trees and parked cars can be seen along the street.",
+   "image": "toeic-p1-handshake.png",
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "A man is opening a car door.",
+      "They are sitting on the steps.",
+      "A woman is holding a folder.",
+      "A woman is handing out leaflets."
+     ],
+     "answer": "C",
+     "explanation_vi": "Đáp án C. Bằng chứng: “A woman is holding a folder.”. A sai: người đàn ông đang bắt tay, không mở cửa xe. B sai: hai người đang đứng. D sai: không có tờ rơi.",
+     "evidence": "A woman is holding a folder.",
+     "skill_tag": "photo_description",
+     "trap_vi": "Nghe kỹ chủ thể và dạng động từ: đồ vật có trong ảnh chưa chắc đang được thao tác."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "folder",
+     "meaning_vi": "bìa hồ sơ"
+    },
+    {
+     "word": "steps",
+     "meaning_vi": "bậc thềm"
+    },
+    {
+     "word": "shake hands",
+     "meaning_vi": "bắt tay"
+    }
+   ],
+   "src": {
+    "image_description": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p1-204",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part1",
+   "test_id": null,
+   "level": 3,
+   "title": "Canal path",
+   "topic": "transport",
+   "context": null,
+   "image_description": "A row of bicycles is parked along a metal railing beside a canal. Trees line the path. Boats are moored on the opposite bank and a small bridge is visible in the distance.",
+   "image": "toeic-p1-bicycles.png",
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "Some cyclists are riding along the water.",
+      "A railing is being painted.",
+      "Trees are being cut down beside the path.",
+      "Some boats are moored along the far bank."
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “Some boats are moored along the far bank.”. A sai: xe đạp đang đỗ, không có người đạp. B sai: không có ai sơn lan can. C sai: cây không bị đốn.",
+     "evidence": "Some boats are moored along the far bank.",
+     "skill_tag": "photo_description",
+     "trap_vi": "Nghe kỹ chủ thể và dạng động từ: đồ vật có trong ảnh chưa chắc đang được thao tác."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "moor",
+     "meaning_vi": "neo đậu"
+    },
+    {
+     "word": "railing",
+     "meaning_vi": "lan can"
+    },
+    {
+     "word": "bank",
+     "meaning_vi": "bờ kênh"
+    }
+   ],
+   "src": {
+    "image_description": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p1-205",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part1",
+   "test_id": null,
+   "level": 4,
+   "title": "Fruit stall",
+   "topic": "retail",
+   "context": null,
+   "image_description": "Fruit is displayed in wooden crates beneath a red-and-white striped awning. A vendor is arranging the fruit while a customer in front of the stall examines an apple.",
+   "image": "toeic-p1-market.png",
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "A customer is paying at a cash register.",
+      "A customer is examining a piece of fruit.",
+      "Crates are being loaded onto a truck.",
+      "A vendor is folding up the awning."
+     ],
+     "answer": "B",
+     "explanation_vi": "Đáp án B. Bằng chứng: “A customer is examining a piece of fruit.”. A sai: không có máy tính tiền hay thanh toán. C sai: không có xe tải. D sai: mái hiên vẫn giương.",
+     "evidence": "A customer is examining a piece of fruit.",
+     "skill_tag": "photo_description",
+     "trap_vi": "Nghe kỹ chủ thể và dạng động từ: đồ vật có trong ảnh chưa chắc đang được thao tác."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "vendor",
+     "meaning_vi": "người bán"
+    },
+    {
+     "word": "crate",
+     "meaning_vi": "thùng gỗ"
+    },
+    {
+     "word": "awning",
+     "meaning_vi": "mái hiên"
+    }
+   ],
+   "src": {
+    "image_description": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "toeic-l-p1-206",
+   "exam": "toeic",
+   "skill": "listening",
+   "section": "part1",
+   "test_id": null,
+   "level": 5,
+   "title": "Office copier",
+   "topic": "office",
+   "context": null,
+   "image_description": "A woman wearing a blue blouse is pressing a button on a copy machine while pages come out of the machine. Another woman is sitting at a nearby desk and reading a document.",
+   "image": "toeic-p1-copier.png",
+   "graphic": null,
+   "audio_script": [],
+   "options_audio_only": true,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "mcq",
+     "prompt": "",
+     "options": [
+      "A machine is being repaired by a technician.",
+      "Documents are being distributed to colleagues.",
+      "One of the women is putting away a binder.",
+      "Paper is coming out of a machine."
+     ],
+     "answer": "D",
+     "explanation_vi": "Đáp án D. Bằng chứng: “Paper is coming out of a machine.”. A sai: không có kỹ thuật viên sửa máy. B sai: không ai phát tài liệu. C sai: không ai cất bìa hồ sơ.",
+     "evidence": "Paper is coming out of a machine.",
+     "skill_tag": "photo_description",
+     "trap_vi": "Nghe kỹ chủ thể và dạng động từ: đồ vật có trong ảnh chưa chắc đang được thao tác."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "press",
+     "meaning_vi": "bấm"
+    },
+    {
+     "word": "copy machine",
+     "meaning_vi": "máy photocopy"
+    },
+    {
+     "word": "document",
+     "meaning_vi": "tài liệu"
+    }
+   ],
+   "src": {
+    "image_description": "ai",
+    "questions": "ai"
+   },
+   "status": "draft"
+  }
+ ]
+}

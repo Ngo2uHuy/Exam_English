@@ -1,0 +1,3541 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-26T11:58:22.943Z",
+  "scope": "English proverbs collected from a public Wikiquote page",
+  "aiGeneratedByUs": false,
+  "license": "CC BY-SA 4.0 (Wikiquote content; preserve attribution and license)",
+  "source": {
+    "url": "https://en.wikiquote.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&titles=English_proverbs",
+    "page": "English proverbs",
+    "responseSha256": "b1f846db9ec5aeaf54db4015628626d754f911dcfb85226c4ebb731b332ba132"
+  },
+  "counts": {
+    "proverbs": 881
+  },
+  "proverbs": [
+    {
+      "text": "Absence makes the heart grow fonder.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Long absent, soon forgotten.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The absent are always in the wrong.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Accidents will happen in the best families.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Actions speak louder than words.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Admiration: our polite recognition of another man's resemblance to ourselves.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He who does not advance goes backwards.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Advice most needed is least heeded.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Advise none to marry or go to war.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Advisers run no risks.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All is fair in love and war.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All is well that ends well.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "America is God's melting-pot.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Good riding at two anchors, men have told, for if the one fails, the other may hold.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Anger makes dull men witty, but it keeps them poor.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Do not let sunset find you still nursing your anger.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "To apologize is to lay the foundation for a further offense.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Applause is the echo of a platitude.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "One rotten apple will spoil the whole barrel. or One scabbed sheep mars the whole flock.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "An apple a day keeps the doctor away.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A rotten apple injures its companions.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "An apple a day keeps the doctor away--if you have good aim.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The best art conceals art.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "When all men say you are an ass it is time to bray.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't make clothes for a not yet born baby.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't throw the baby out with the bathwater.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Bad is the best choice.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A bad settlement is better than a good lawsuit.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A bad workman quarrels with his tools.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Good laws have sprung from bad customs.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Bait the hook well and the fish will bite.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Barking dogs seldom bite.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "His bark is worse than his bite.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A thing of beauty is a joy for ever.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Beauty is truth, truth beauty",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "As you make your bed, so you will sleep on it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Some days you get the bear, other days the bear gets you.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you can't beat them, join them.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The best is cheapest.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The good is the enemy of the best.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A beggar can never be bankrupt.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Beggars can't be choosers.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Put a beggar on horseback and he'll ride it to death; Set a beggar on horseback, and he'll ride to the Devil.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Two wrongs don't make a right.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A good beginning makes a good ending.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Well begun is half done.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A bellyful is one of meat, drink, or sorrow.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better a lean peace than a fat victory.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better is the enemy of good.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better late than never.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better safe than sorry.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better underdone than overdone.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Beware of the false prophets, who come to you in sheep's clothing, and inwardly are ravening wolves. (Matthew; bible quote).",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A bird in the hand is worth two in the bush.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Birds of a feather flock together.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Deal gently with the bird you mean to catch.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fine feathers make fine birds.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It is an ill bird that fouls its own nest.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It is the early bird that gets the worm.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't bark if you can't bite.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't bite off more than you can chew.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't bite the hand that feeds you.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Blood is thicker than water.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Good blood always shows itself.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A book is a friend.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A great book is a great evil.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Books must follow sciences, and not sciences books.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Books think for me.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Classic, a book which people praise and don't read.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't judge a book by its cover.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fear the man of one book.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Like author, like book.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No book was so bad, but some good might be got out of it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A rising tide lifts all boats.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "To be all in the same boat.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't judge a man until you have walked a mile in his boots.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Bore: a person who talks when you wish him to listen.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The boughs that bear most hang lowest.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better bow than break.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Much bran and little meal.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "None but the brave deserve the fair.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fortune favors the brave.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Half a loaf is better than no bread.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't cross a bridge before you come to it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A broken watch is right two times a day.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If it ain't broke, don't fix it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A new broome sweepeth cleane.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The younger brother the better gentleman.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You can't milk a bull.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A bully is always a coward.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "To burn the candle at both ends.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Business is business.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Everyone's business is no one's business.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Mind your own business.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The gambling known as business looks with austere disfavor upon the business known as gambling.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Buy cheap, sell dearǃ",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you buy cheaply, you pay dearly.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you buy quality, you only cry once.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You can't have your cake and eat it too.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A candle loses nothing by lighting another candle.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't burn the candle at both ends.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that is worst may still hold the candle.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Paddle your own canoe.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A cat may look at a king.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All cats love fish but hate to get their paws wet.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Curiosity killed the cat.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There's more than one way to skin a cat.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The more you stroke the cat's tail, the more he raises his back.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "When the cat is away, the mice will play. (16th century)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No man can justly censure or condemn another, because indeed no man truly knows another.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A chain is only as strong as its weakest link. Or, a chain is no stronger than its weakest link",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Charity begins at home.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Cold as charity.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Cheaters never prosper.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't count your chickens before they're hatched.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The child is father to the man.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Children are uncertain comforts but certain cares.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Spare the rod, spoil the child.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Onward, Christian soldiers!",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fear not the loss of the bell more than the loss of the steeple.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Circumstances alter cases.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The people are the city.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Good clothes open all doors.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Carrying coals to Newcastle.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The coast is clear.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Cobblers children are worst shod.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Shoemaker, stick to your last.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "As the old cock crows, so crows the young.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All colours will agree in the dark.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Counsel is no command.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Who has not served cannot command.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Common sense is not so common.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A man is known by the company he keeps.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better to be alone than in bad company.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Misery loves company.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Two is a company; three is a crowd.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Two is company, three is none.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Comparisons are odious.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Confidence begets confidence.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A guilty conscience needs no accuser.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He's an ill cook that cannot lick his own fingers.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Plough deep while sluggards sleep, and you will have corn to sell and keep.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Give neither salt nor counsel till you are asked for it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Keep your own counsel.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Ask not what your country can do for you - ask what you can do for your country.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "I only regret that I have but one life to lose for my country.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Our country, right or wrongǃ",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Courage lost, all lost.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Coward: one who in a perilous emergency thinks with his legs.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Give credit where credit is due.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "To shed crocodile tears.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Crows will not pick out crows eyes.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There's many a slip 'twixt cup and lip.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "What can't be cured must be endured.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Other times, other customs.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The customer is always right.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Cynic: a blackguard whose faulty vision sees things as they are, not as they ought to be.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Praise the day at sunset.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Enjoy the present day, trusting little to what tomorrow may bring.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The day is short and the work is long.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Today is the first day of the rest of your life.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "In the long run we are all dead.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It's safer to commend the dead than the living.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Deep calls to deep.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "In the deepest water is the best fishing.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The best defence is a good offence.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Delays are dangerous.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is danger in delay.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A parish demagogue.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "First deserve, then desire.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Away goes the devil if he finds the door shut against him.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better the devil you know (than the one you don't).",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Give the devil his due.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Idle hands are the devil's playthings.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you sup with the devil, use a long spoon.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Talk of the devil and he's sure to appear.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Where God has a church the devil will have his chapel.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Who digs a trap for others ends up in it himself.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "An ounce of discretion is worth a pound of wit.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Discretion is the better part of valor.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Discussion: a method of confirming others in their errors.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Cure the disease and kill the patient.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Desperate diseases must have desperate remedies.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "We all labour against our own cure, for death is the cure of all diseases.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better go about than fall into the ditch.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Do unto others as you would have them do unto you.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you want a thing done right, do it yourself.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "\"Well done\" is better than \"well said\".",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "God heals, and the doctor takes the fee.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hide nothing from thy minister, physician and lawyer.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Never lie to your doctor.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A dog will not howl if you beat him with a bone.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A staff is quickly found to beat a dog.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All are not thieves that dogs bark at.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Brag is a good dog, but holdfast is better.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The dogs bark but the caravan passes on.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Dogs wags their tails, not as much to you as to your bread.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Every dog has his day.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Give a dog a bad name and hang him.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Give a dog a bad name and he'll live up to it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that would hang his dog gives out first that he is mad.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you lie down with dogs, you'll get up with fleas.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Variant: A man is known by the company he keeps.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It's not the size of the dog in the fight; it's the size of the fight in the dog.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Let sleeping dogs lie.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Love me, love my dog.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Eat your own dog food.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The door swings both ways.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "When one door closes, another door opens. or God never closes one door without opening another.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "When in doubt, don't.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "When in doubt, do nothing.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "When in doubt, leave it out.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Dreams go by contraries.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "We are such stuff / As dreams are made of.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "What's drinking? / A mere pause from thinking.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Constant dropping wears away the stone.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Once a drunkard always a drunkard.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If it looks like a duck, swims like a duck, and quacks like a duck, then it probably is a duck.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Dwarf on a giant's shoulder sees farther of the two.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "In at one ear and out at the other.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Take heed what you say. Walls have ears.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Early to bed and early to rise, makes a man healthy, wealthy and wise.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Oh, East is East, and West is West, and never the twain shall meet...",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Easier said than done.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It's easy to be wise after the event.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Good eating deserves good drinking.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You don't shit where you eat.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Eavesdroppers hear no good of themselves.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Education: that which discloses to the wise and disguises from the foolish their lack of understanding.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better an egg today than a hen tomorrow.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't put all your eggs in one basket.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Eggs and oaths are soon broken.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that steals an egg will steal an ox.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You can't have an omelette unless you break the egg.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Egotist: a person of low taste, more interested in himself than in me.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Empty vessels make the greatest sound.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All's well that ends well.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Whatever you do, act wisely, and consider the end.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Do not think that one enemy is insignificant, or that a thousand friends are too many.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The enemy of my enemy is my friend.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you have no enemies it is a sign that fortune has forgotten you.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is no little enemy.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "We carry our greatest enemies within us.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Energy is Eternal Delight.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "An Englishman's house (home) is his castle.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Eternity is in love with the productions of time.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Every cloud has a silver lining.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Every maybe hath a may not be.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Every rose has its thorn.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Everyone talks about the weather, but nobody does anything about it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "What everybody says must be true.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Avoid evil and it will avoid thee.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Evil begets evil.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Of two evils choose the least.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Sufficient unto the day is the evil thereof.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Example is better than correction.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The exception proves the rule.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All experience is an arch, to build upon.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Experience is a revelation in the light of which we renounce our errors of youth for those of age.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Experience is the best teacher.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The eye looks but it is the mind that sees.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't cut off your nose to spite your face.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fair play's a jewel.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Common fame is seldom to blame.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't fall before you're pushed.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Our greatest glory is not in never falling but in rising every time we fall.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Far from eye, far from heart.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fashion: a despot whom the wise ridicule and obey.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The fat is in the fire.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Faults are thick where love is thin.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "We have nothing to fear but fear itself.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It is better to die on one's feet than live on one's knees.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Good fences make good neighbors.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "First come, first served.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The first step to health is to know that we are sick.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "First things first.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If at first you don't succeed, try, try again.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The last will be first, and the first last.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Love is not finding someone to live with; it's finding someone whom you can't live without.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Seek and ye shall find.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You always find something in the last place you look.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A burnt child dreads the fire.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Do not add oil to the fire.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fight fire with fire.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No fire without some smoke.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is no smoke without fire.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All is fish that comes to the net.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Give a man a fish and you feed him for a day. Teach a man to fish and you feed him for a lifetime.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There are as good fish in the sea as ever were caught.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you got it, flaunt it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Go with the flow.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Say it with flowers.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You can catch more flies with a drop of honey than with a barrel of vinegar.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A fool is ever laughing.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A fool sees not the same tree that a wise man sees.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better foolish by all than wise by yourself.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better to remain silent and be thought a fool, than to open your mouth and remove all doubt.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fools live poor to die rich.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The first chapter of fools is to think themselves wise.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Every fool is pleased with his own folly.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fool me once, shame on you. Fool me twice, shame on me.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fools rush in where angels fear to tread.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He is a fool that forgets himself.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that leaves certainty and sticks to chance, When fools pipe, he may dance.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If the fool would persist in his folly he would become wise.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Knaves and fools divide the world.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Natural folly is bad enough, but learned folly is intolerable.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A tongue of a fool carves a piece of his heart to all sit near him.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The last fool never dies.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There's no fool like an old fool.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A wise man changes his mind, but a fool never does.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Forewarned, forearmed.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Forgive and forget.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "To err is human, to forgive divine.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If fortune favours, beware of being exalted; if fortune thunders, beware of being overwhelmed.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fire, quoth the fox, when he pissed on the ice.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Set the fox to mind the geese.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The fox, when he cannot reach the grapes, says they are not ripe.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A friend cannot be known in prosperity nor an enemy be hidden in adversity.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A friend is best found in adversity.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A friend in need is a friend indeed.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A good friend never offends.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A true friend does sometime venture to be offensive.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A reconciled friend is a double enemy.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All are not friends who speak one fair.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Be a friend to thyself, and others will befriend thee.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Bought friends are not friends indeed.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Do not use a hatchet to remove a fly from your friend’s forehead.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "False friends are worse than open enemies.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Friends are lost by calling often and calling seldom.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Friends are thieves of time.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Friends, Romans, countrymen, lend me your ears!",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He is my friend who grinds at my mill.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He is my friend that succoreth me, not he that pitieth me.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you want enemies excel others, if you want friends let others excel you.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It is a good friend that is always giving, though it be never so little.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It is good to have some friends both in heaven and hell.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No longer foster, no longer friend.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Our friends are our mirrors and show us ourselves.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Perfect friendship cannot be without equality.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "When thy friend asks, let there be no to-morrow.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "With friends like that, who needs enemies?",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Stolen fruit is the sweetest.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You know the tree by its fruit.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Garbage in, garbage out.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A man of words and not of deeds, is like a garden full of weeds.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Genius is one percent inspiration and ninety nine percent perspiration.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It takes three generations to make a gentleman.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Once a gentleman, always a gentleman.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "From those to whom much is given, much is expected. (Luke 12:48",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Give and take is fair play.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Give, and ye shall receive.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Give him an inch and he'll take a yard.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He gives twice who gives in a trice.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Follow glory and it will flee, flee glory and it will follow thee.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't go between the tree and the bark.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "What goes around comes around.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "What goes up must come down.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "When the going gets tough, the tough get going.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "God helps the rich, the poor can beg.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "God is, and all is well.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "God is on the side of the strongest battalions.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "God sends fortune to fools.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "God works in mysterious ways.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "God's a good man.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Whom God will destroy, he first make mad.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All that glisters is not gold. or All that glitters is not gold.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All good things must come to an end.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Anything good in life is either illegal, immoral or fattening.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If it sounds too good to be true, it probably is.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you can't be good, be careful.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Only the good die young.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Rich men seem happy, great and wise, all which the good man only is.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The best goods are cheapest in the end.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't kill the goose that lays the golden eggs.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Every man thinks his own geese swans.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Goose, gander and gosling are three sounds but one thing.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "What's good for the goose is good for the gander.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Gossip is vice enjoyed vicariously.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Whoever gossips to you will gossip of you.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "That government is best which governs least.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The grass is always greener on the other side.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Grasp all, lose all.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Great events cast their shadows before them.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Great minds agree.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Great spirits have always encountered violent opposition from mediocre minds.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Beware of Greeks bearing gifts.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Habit is a great deadener.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fretting cares make grey hairs. (Strauss, 1994 p. 631",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Never do things by halves.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Never let the right hand know what the left hand is doing.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "One hand washes the other.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Handsome is that handsome does. (1670)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hard words break no bones.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Drumming is not the way to catch a hare.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You must not run after two hares at the same time.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Make haste slowly.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Haste makes waste.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hawks will not pick out Hawk's eyes.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that can have patience can have what he will.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that hath a head of wax must not walk in the sun.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Two heads are better than one.'",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "We should not expect to find old heads on young shoulders.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "When the head is sick, the whole body is sick.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Who falls short in the head must be long in the heels.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Health is better than wealth.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Health is wealth.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A man too busy to take care of his health is like a mechanic too busy to take care of his tools.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The heart sees farther than the head.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "We are as near to heaven by sea as by land!",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A hedge between keeps friends green.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Men leap over where the hedge is lower.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Take heed you find not what you do not seek.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "And thou unfit for any place but hell.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Come hell or high water.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hell is empty and all the devils are here.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The road to hell is paved with good intentions.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "But what is past my help, is past my care. (Francis Beaumont and John Fletcher)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Every little helps.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He who hesitates is lost.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If the hill will not come to Mahomet, Mahomet will go to the hill.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hindsight is always twenty-twenty.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "History repeats itself.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you're in a hole, stop digging.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Home is where the heart is.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Home sweet home. (H. R. Bishop) Laine, Jarkko (toim.): Suuri sitaattisanakirja. Otava, 1989, p. 157. ISBN 9511109618",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There's no place like home.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "What is honour? a word. What is that word, honour? Air.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Where honour ceaseth, there knowledge decreasefh.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He who lives on hope will die fasting .",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hope for the best — prepare for the Worst.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hope is a good breakfast, but it is a bad supper.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A horseǃ a horseǃ My kingdom for a horseǃ",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A nod's as good as a wink to a blind horse.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't change horses in midstream.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't put the cart before the horse.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If wishes were horses, beggars would ride.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "I'll hear it from the horse's mouth.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It's a good horse that never stumbles.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Look not a gift horse in the mouth.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Never look a gift horse in the mouth.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A golden bit does not make the horse any better.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You can lead a horse to water but you can't make it drink.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Zeal without knowledge is a runaway horse.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hospitality: the virtue which induces us to feed and lodge certain persons who are not in need of food and lodging.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All things are soon prepared in a well ordered house.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "My house is my castle.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "People who live in glass houses shouldn't throw stones.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Admiration is the daughter of ignorance.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Ignorance is bliss.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The ignorant always adore what they cannot understand.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Where ignorance is bliss, 'tis folly to be wise.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Imitation is the highest form of flattery.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Insanity is doing the same thing over and over, expecting different results.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't have too many irons in the fire. (16th century)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Iron sharpens iron.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It is always good when a man has two irons in the fire. (Francis Beaumont and John Fletcher)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Strike while the iron is hot. or Make hay while the sun shines.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No man is an island.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If a job is worth doing, it is worth doing well.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Joy shared, joy doubled: sorrow shared, sorrow halved.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hasty judgment leads to repentance.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Justice delayed is justice denied.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Justice pleaseth few in their own house.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Without justice, courage is weak.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Kindness, like grain, increases by sowing.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Keep your friends close, but your enemies closer.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The king can do no wrong.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Know thyself.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Learning is the eye of the mind.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Knowledge is power.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A good mind possesses a kingdom.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "'If you can't take the heat, get out of the kitchen.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Faint heart never won fair lady.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It ain't over till the fat lady sings.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Joan is as good as my lady in the dark.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "In the land of the blind, the one-eyed man is king.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The land of the free, and the home of the brave.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It's a long lane that has no turning.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "That's not good language that all understand not.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He laughs best who laughs last.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Laugh and the world laughs with you, cry and you cry alone.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Laws catch flies, but let hornets go free.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "To be on one's last legs.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Less is more.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It is a strange desire to seek power and to lose liberty.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A lie can go halfway around the world and back again while the truth is lacing up its boots.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Life begins at forty.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Life imitates art.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Life is what you make of it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Life's battles don't always go to the stronger or faster man, but sooner or later the man who wins is the one who thinks he can.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Look on the sunny side of life.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The best things in life are free.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Lightning never strikes twice in the same place.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Like cures like.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Like father, like son.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't wash your dirty linen in public. (Strauss, 1994 p. 702) (19th century, Citatboken, Bokförlaget Natur och Kultur, Stockholm, 1967, p. 189, ISBN 91-27-01681-1)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A losing trade, I assure you, sir; literature is a drug.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Little by little and bit by bit.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A little knowledge is a dangerous thing.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Live and let live.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Nobody is healthy in London, nobody can be.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Look before you leap.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Loose lips sink ships.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All is not lost that is in danger.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Use it or lose it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Love and ambition admit no fellowship.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Love ceases to be a pleasure, when it ceases to be a secret.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Love is blind.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Love laughs at locksmiths.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It's better to have loved and lost than never to have loved at all.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Love me little, love me long.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Those have most power to hurt us that we love. (Francis Beaumont and John Fletcher)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There's no such thing as a free lunch.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Though this be madness, yet there is method in't.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Make the best of a bad bargain.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A man's folly ought to be his greatest secret.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A man's home is his castle.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A man's worst enemies are often those of his own house.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Do a man a good turn and he'll never forgive you.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Good men are hard to find.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Man is a noble animal, splendid in ashes, and pompous in the grave.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Manners maketh the man.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The way to a man's heart is through his stomach.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Thou wilt scarce be a man before thy mother. (Francis Beaumont and John Fletcher)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Wise men learn by other men's harms, fools by their own.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Ne'er cast a clout till May be out.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Many a mickle makes a muckle.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Many things are lost for want of asking.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A young man married is a young man marred.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Marry in haste, and repent at leisure.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Measure twice, cut once.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It's never too late to mend.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Might is right.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Men talk only to conceal the mind.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Mind your P's and Q's. or British: Mind your manners.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Out of sight, out of mind.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The longest mile is the last mile home.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It's no use crying over spilt milk.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The best place for criticism is in front of your mirror.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Misfortunes never come singly.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A miss by an inch is a miss by a mile.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't make the same mistake twice.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The mob has many heads, but no brains.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "For the love of money is a root of all kinds of evil.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "I'm tired of Love: I'm still more tired of Rhyme. But Money gives me pleasure all the time.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Money is a good servant, but a bad master.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Money is like muck, not good except it be spread.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Money makes the mare go.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Money speaks sense in a language all nations understand.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Money talks.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Put your money where your mouth is.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Time is money.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "More haste, less speed.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The more the merrier.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The more things change, the more they stay the same.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't make a mountain out of a molehill.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Burn not your house to rid it of the mouse.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Keep your mouth shut and your eyes open.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Much is expected where much is given.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Where there's muck there's brass.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "For want of a nail the shoe is lost, for want of a shoe the horse is lost, for want of a horse the rider is lost.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The nail that sticks up will be hammered down. (Whatling, 2009) From the Japanese, \"deru kugi wa utareru.\"",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All things are artificial, for nature is the art of God. (Sir Thomas Browne]]",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Nature is beyond all teaching.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Nature, to be commanded, must be obeyed.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Necessity is mother of invention.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Never lie to your lawyer.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Never put off till (until) tomorrow what you can do today.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Never say die.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Never say never.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you don't have anything nice to say, don't say anything at all.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No man can serve two masters.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No man is indispensable.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No means no.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No news is good news.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No pain, no gain.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Lose nothing for want of asking.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Nothing for nothing.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Nothing happens, nobody comes, nobody goes, it's awful!",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Nothing ventured, nothing gained.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You don't get nothing for nothing.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is luck in odd numbers.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that would eat the kernel must crack the nut.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Little strokes fell great oaks.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Old habits die hard.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Take care of number one.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The only free cheese is in the mouse trap.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The only stupid question is the one that is not asked.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Opportunity makes the thief.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Out of sight... Out of mind.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "From big oaks little acorns grow.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It ain't over till it's over.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The world is your oyster.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Good things come in small packages.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You get what you pay for.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is no greater torment than to be alone in paradise.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Never ask pardon before you are accused.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All political parties die at last of swallowing their own lies.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you want peace, prepare for war.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Peace: in international affairs, a period of cheating between two periods of fighting.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There's no peace for the wicked.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Those who wish to live in peace, must hear, see, and say nothing.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The pen worse than the sword.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A penny for your thoughts.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "In for a penny in for a pound.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Look after the pennies and the pounds will look after themselves.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Penny wise, pound foolish.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Take care of the pennies and the pounds will take care of themselves.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A penny saved is a penny earned.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The voice of the people is the voice of god.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He who desires but acts not, breeds pestilence.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "When the pig is proffered, hold up the poke.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Bitter pills may have blessed effects.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A picture is worth a thousand words.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It's a cracked pitcher that goes oftenest to the well.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Little pitchers have big ears.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All rising to great place is by a winding stair.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Better play a small game than to stand out.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He had need rise early who would please everybody.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Poets are born, but orators are trained.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Politeness costs nothing and gains everything.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Politics makes strange bedfellows.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A little pot is easily hot.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Shit or get off the pot.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A watched pot never boils.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Come away; poverty's catching.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Poverty is the reward of idleness.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Power tends to corrupt; absolute power corrupts absolutely.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Practice makes perfect.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Practice what you preach.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Precepts teach, examples move.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You can't be a little pregnant.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A prejudice is a vagrant opinion without visible means of support.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hope for the best, but prepare for the worst.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "An ounce of prevention is worth a pound of cure.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Prevention is better than cure.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All those men have their price.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Every man has his price.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Everything is worth its price.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "I know my price.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Pride comes before the fall.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Prisons are built with stones of Law, brothels with bricks of Religion.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you're not part of the solution, you're part of the problem.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A problem shared is a problem halved.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "An acre of performance is worth the whole world of promise.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Perverts the Prophets, and purloins the Psalms.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that swells in prosperity will shrink in adversity.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "As proud as a peacock.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "As proud as Lucifer.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Proverbs run in pairs.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Now Barabbas was a publisher.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The proof of the pudding is in the eating.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Punishment is lame but it comes.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A civil question deserves a civil answer.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Slow and steady wins the race.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A rag and a bone and a hank of hair.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Like a red rag to a bull.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Rats desert a sinking ship.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Reality is not only stranger than we imagine, it is stranger than we can imagine.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "What you sow is what you reap.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Reason does not come before years.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The remedy is worse than the disease. (Francis Bacon) (Citatboken, Bokförlaget Natur och Kultur, Stockholm, 1967, p. 56, ISBN 91-27-01681-1)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Revenge is a dish best served cold.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is small revenge in words, but words may be greatly revenged.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "To forget wrong is the best revenge.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Revolution: in politics, an abrupt change in the form of misgovernment.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you're so smart, why aren't you rich?",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Riches are for spending.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is no royal road to learning.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He makes a rod for his own back.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All roads lead to Rome.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Rome wasn't built in a day.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "At Rome one must do the Romans do.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Name not a rope in his house who hanged himself.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Rules were meant to be broken.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Least said, soonest mended.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He complains wrongfully at the sea that suffer shipwreck twice.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Monkey see, monkey do.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There are none so blind as they who do not want to see.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "What you see is what you get.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Proffer'd service stinks.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Catch not at the shadow and lose the substance.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Shame take him that shame thinketh.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that makes himself a sheep shall be eaten by the wolf.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "One might as well be hanged for a sheep as a lamb.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If the shoe fits, wear it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No one knows where the shoe pinches, but he who wears it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "To know where the shoe pinches.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Eighty percent of life is showing up.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The show must go on.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Silence gives consent.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Silence is the virtue of fools.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The rest is silence.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Keep it simple, stupid.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There's a sin of omission as well as commision.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The sky's the limit.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "As slippery as an eel.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There's daggers in men's smiles.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "When you call me that, smileǃ",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "By perseverance the snail reached the arc.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you snooze you lose.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A son is a son 'till he gets him a wife; a daughter's a daughter all her life.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "O, God, if there be a God, save my soul if I have a soulǃ (A soldier before the battle of Blenheim in 1704)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "As you sow, so you reap.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Sow thin, shear thin.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "To sow one's wild oats.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Call a spade a spade.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It is not what you say, it is the way you say it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Variety is the spice of life.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The spirit is willing but the flesh is weak.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "While the grass grows the steed starves.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A stitch in time saves nine.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Leave no stone unturned.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Sticks and stones may break my bones but words will never hurt me.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A rolling stone gathers no moss.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A drowning man will clutch at a straw.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Cross the stream where it is shallowest.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Old streets a glamour hold.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Strike when the iron is hot.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A store is no sore.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Confidence is the companion of success.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Failure is the stepping stone for success.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Nothing succeeds like success.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "One secret of success is to know how to deny yourself and other people.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Success is a journey not a destination.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is nothing new under the sun.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Sunday clears away the rust of the whole week.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is a superstition in avoiding superstition.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A good surgeon has an eagle's eye, a lion's heart, and a lady's hand.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Suspicions amongst thoughts are like bats amongst birds, they ever fly by twilight.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "One swallow does not make a summer.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Good swimmers are often drowned.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A blow with a word strikes deeper than a blow with a sword.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Live by the sword, die by the sword.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The pen is mightier than the sword.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Take things as you find them.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that talketh what he knoweth, will also talk what he knoweth not.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that talks to himself, speaks to a fool.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It takes two to tango.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Tit for tat.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Without temptation there is no victory.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Once a thief always a thief.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Set a thief to catch a thief.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you want a thing well done, do it yourself.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The worth of a thing is what it will bring.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Things done cannot be undone.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Think before you speak.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "First thoughts are best.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Second thoughts are the best.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Thought is freeǃ",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Footprints on the sands of time are not made by sitting down.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Nature, time, and patience are three great physicians.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Procrastination is the thief of time.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Time and tide wait for no man.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Time flies.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Time flies when you're having fun.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Time himself is bald.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Time is precious.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Time will tell.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is no time like the present. (18th century)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is nothing more precious than time and nothing more prodigally wasted.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "To choose time is to save time.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Avoid the pleasure which will bite tomorrow.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Never put off till tomorrow what can be done today.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Tomorrow is another day.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A still tongue makes a wise head.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A bad workman blames his tools.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Do not play with edged tools.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Jack of all trades and master of none.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A good name is the best of all treasures.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "People only throw stones at trees with fruit on them.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The apple never falls far from the tree.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is no tree but bears some fruit.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that waits on another man's trencher, makes many a late dinner.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Never trouble trouble 'til trouble troubles you.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "So pack up your troubles in your old kit-bag. And smile, smile, smile.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If you trust before you try, you may repent before you die.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Divers Proverbs, Nathan Bailey, 1721 p.b72",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A half truth is a whole lie.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Truth gives a short answer, lies go round about.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The truth shall set you free, or The truth will set you free.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Truth is stranger than fiction.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Truth lies within a little and certain compass, but error is immense.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Truth may be blamed, but it shall never be shamed.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Truth seeks no corners.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't try to be someone you're not.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You never know what you can do until you try.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "One good turn deserves another.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It takes two to make a quarrel.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Two heads are better than one.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that stays in the valley will not get over the hill.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Variety is the soul of pleasure.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Let every vat stand upon its own bottom.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Empty vessels make the most sound.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The vicar of Bray will be vicar of Bray.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Where vice goes before, vengeance follows after.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It takes a village to raise a child.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Virtue which parleys is near a surrender.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hitch your wagon to a star.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Wait and see.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't talk the talk if you can't walk the walk.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Learn to walk before you run.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Walk softly, carry a big stick.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Walk the talk.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "War is too important to be left to the generals.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Waste not, want not.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Willful waste makes woeful want.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Still water runs deep.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Wade not in unknown waters.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "What a tangled web we weave, when first we practice to deceive.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All the wealth I had ran in my veins; I was a gentleman.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Wealth rarely brings happiness.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Go West, young man, go West!",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Set a herring to catch a whale.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Don't try to reinvent the wheel.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The squeaky wheel gets the grease.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A cheerful wife is the spice of life.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A man's best fortune or his worst is a wife.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Choose a wife rather by your ear than your eye.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that will thrive must first ask his wife.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The cobbler's wife is the worst shod.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There are only two kinds of women, the plain and the coloured.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Two things prolong your life: A quiet heart and a loving wife.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Wives are young men's mistresses; companions for middle age; and old men's nurses.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that will not when he may, when he will he may have nay.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Take the will for the deed.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Where there is a will, there is a way.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He that sows the wind shall reap the whirlwind.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "For when the wine is in the wit is out.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Life is too short (to drink bad wine).",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Good wine needs no bush.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Wine in , truth out.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Winning isn't everything, it's the only thing.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The road of excess leads to the palace of wisdom.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Some are wise and some are otherwise.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Be careful what you wish for, you just might get it.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The wish is father to the thought.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He who is not with me is against me.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "The wolf finds a reason for taking the lamb.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Hell hath no fury like a woman scorned.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "There is no other purgatory but a woman. (Francis Beaumont and John Fletcher)",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Well behaved women seldom make history.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Touch wood.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "You cannot see the wood for trees.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A deluge of words and a drop of sense.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A word spoken is past recalling.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Deeds are fruits, words are but leaves.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Fine words butter no parsnips.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Many a true word is spoken in jest.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Many words will not fill a bushel.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No need of words, trust deeds.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "A woman's work is never done.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "All work and no play makes Jack a dull boy.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Many hands make light work.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "No man is born into this world, whose work is not born with him.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Quick at meat, quick at work.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Tread on a worm and it will turn.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It takes all sorts of people to make a world.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Smile, and the world smiles with you; cry, and you cry alone.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Take all things as they come and be content.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "He is worth his weight in gold.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "If anything can go wrong, it will.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "It is not wise to open old wounds.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Diligent youth makes easy age.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Reckless youth makes rueful age.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "They who would be young when they are old must be old when they are young.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Young men may die, old men must.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Young men think old men fools, and old men know young men to be so.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Young saint, old devil.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Youth and age will never agree.",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Irish proverbs",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Jamaican proverbs",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Maori proverbs",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Middle English proverbs",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Scots proverbs",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Welsh proverbs",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Proverb Hunter English Proverbs Explained",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "Proverbs and their meanings",
+      "source": "Wikiquote · English proverbs"
+    },
+    {
+      "text": "English Proverbs Center Over 2000 English proverbs and Sayings.",
+      "source": "Wikiquote · English proverbs"
+    }
+  ]
+}

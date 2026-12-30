@@ -1,0 +1,4 @@
+{"sources":{
+  "demo-bysa":{"lang":"zh","files":[{"file":"words.tsv","sha256":"e8b7974f317e3a0cecf6f9c502aa1da4fc901e6b9d727b06b2d5cf78edb8fdd5","fetched_at":"2026-01-01T00:00:00Z"}]},
+  "demo-mit":{"lang":"en","files":[{"file":"words.csv","sha256":"f39d867bc5e879a2911401b5ff5dec03b76a5bb6d60c0a275c506cdf10a61635","fetched_at":"2026-01-01T00:00:00Z"}]}
+}}

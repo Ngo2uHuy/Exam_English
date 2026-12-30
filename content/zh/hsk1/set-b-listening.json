@@ -1,0 +1,818 @@
+{
+  "notes": "Bộ B, phần Nghe HSK1 (20 câu: 5 chọn tranh, 5 câu đáp, 5 ghép hội thoại với tranh A–F, 5 câu + câu hỏi). Từ ngoài danh sách HSK1: chỉ tên riêng 李明, 王明, 小李, 小王, 李 (họ). Tranh mô tả bằng chữ tiếng Việt (image_description hoặc phương án).",
+  "items": [
+    {
+      "id": "zh-hsk1-b-l-picture-01",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Áo mới",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我今天穿了一件新衣服。",
+          "pinyin": "Wǒ jīntiān chuān le yí jiàn xīn yīfu."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Một cô gái đang mặc bộ quần áo mới.",
+            "Một cô gái đang ăn bánh bao.",
+            "Một cô gái đang nghe nhạc."
+          ],
+          "answer": "A",
+          "explanation_vi": "Nghe 穿了一件新衣服 (mặc một bộ quần áo mới), chọn tranh cô gái mặc đồ mới.",
+          "evidence": "我今天穿了一件新衣服",
+          "skill_tag": "photo_description"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-picture-02",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Đi máy bay",
+      "topic": "transport",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "他们坐飞机去中国。",
+          "pinyin": "Tāmen zuò fēijī qù Zhōngguó."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Hai người đang ngồi trên tàu hỏa.",
+            "Hai người đang ngồi trên máy bay.",
+            "Hai người đang ngồi trên xe taxi."
+          ],
+          "answer": "B",
+          "explanation_vi": "Nghe 坐飞机 (đi máy bay), chọn tranh hai người trên máy bay.",
+          "evidence": "他们坐飞机去中国",
+          "skill_tag": "photo_description"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-picture-03",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Mua bánh bao",
+      "topic": "food",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你好，我要两个包子。",
+          "pinyin": "Nǐ hǎo, wǒ yào liǎng gè bāozi."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Một người mua hai quả trứng.",
+            "Một người mua hai quả táo.",
+            "Một người mua hai chiếc bánh bao."
+          ],
+          "answer": "C",
+          "explanation_vi": "Nghe 两个包子 (hai chiếc bánh bao), chọn tranh mua bánh bao.",
+          "evidence": "我要两个包子",
+          "skill_tag": "photo_description"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-picture-04",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Đi xe",
+      "topic": "family",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "爸爸在开车，妈妈和孩子坐在后边。",
+          "pinyin": "Bàba zài kāichē, māma hé háizi zuò zài hòubian."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Cả nhà đang ngồi ăn cơm.",
+            "Bố lái xe, mẹ và con ngồi ghế sau.",
+            "Bố mẹ và con đang đi bộ."
+          ],
+          "answer": "B",
+          "explanation_vi": "Nghe 爸爸在开车 (bố đang lái xe) và 坐在后边 (ngồi phía sau), chọn tranh trong xe ô tô.",
+          "evidence": "爸爸在开车",
+          "skill_tag": "photo_description"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-picture-05",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Chọn tranh: Chú mèo",
+      "topic": "pets",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "小猫在桌子下边。",
+          "pinyin": "Xiǎomāo zài zhuōzi xiàbian."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Tranh nào phù hợp với nội dung bạn nghe?",
+          "options": [
+            "Con mèo nhỏ ở trên bàn.",
+            "Con mèo nhỏ ở trên ghế.",
+            "Con mèo nhỏ ở dưới bàn."
+          ],
+          "answer": "C",
+          "explanation_vi": "Nghe 桌子下边 (dưới bàn), chọn tranh mèo ở dưới bàn.",
+          "evidence": "小猫在桌子下边",
+          "skill_tag": "photo_description"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-picture-06",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_picture",
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Ghép tranh A–F",
+      "topic": "daily_life",
+      "image_description": "Sáu tranh A–F: A. Một cô gái đang uống nước. B. Một người đang học tiếng Trung ở trường. C. Cả nhà bốn người đang ăn cơm. D. Một cô gái đang gọi điện thoại cho mẹ. E. Hai người đang xem phim ở rạp. F. Trời đang mưa.",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你家有几口人？",
+          "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "四口人，现在我们在吃饭。",
+          "pinyin": "Sì kǒu rén, xiànzài wǒmen zài chīfàn."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你想喝什么？",
+          "pinyin": "Nǐ xiǎng hē shénme?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我想喝水。",
+          "pinyin": "Wǒ xiǎng hē shuǐ."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我们去电影院看电影吧。",
+          "pinyin": "Wǒmen qù diànyǐngyuàn kàn diànyǐng ba."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "好。",
+          "pinyin": "Hǎo."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我在学校学习汉语。",
+          "pinyin": "Wǒ zài xuéxiào xuéxí Hànyǔ."
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "喂，妈妈，我在学校。",
+          "pinyin": "Wèi, māma, wǒ zài xuéxiào."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "Bài nghe 1: chọn tranh phù hợp.",
+          "options": [
+            "Một cô gái đang uống nước.",
+            "Một người đang học tiếng Trung ở trường.",
+            "Cả nhà bốn người đang ăn cơm.",
+            "Một cô gái đang gọi điện thoại cho mẹ.",
+            "Hai người đang xem phim ở rạp.",
+            "Trời đang mưa."
+          ],
+          "answer": "C",
+          "explanation_vi": "Nghe 四口人 và 吃饭 (nhà bốn người đang ăn cơm), chọn tranh C.",
+          "evidence": "四口人，现在我们在吃饭",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "Bài nghe 2: chọn tranh phù hợp.",
+          "options": [
+            "Một cô gái đang uống nước.",
+            "Một người đang học tiếng Trung ở trường.",
+            "Cả nhà bốn người đang ăn cơm.",
+            "Một cô gái đang gọi điện thoại cho mẹ.",
+            "Hai người đang xem phim ở rạp.",
+            "Trời đang mưa."
+          ],
+          "answer": "A",
+          "explanation_vi": "Nghe 我想喝水 (tôi muốn uống nước), chọn tranh A.",
+          "evidence": "我想喝水",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "Bài nghe 3: chọn tranh phù hợp.",
+          "options": [
+            "Một cô gái đang uống nước.",
+            "Một người đang học tiếng Trung ở trường.",
+            "Cả nhà bốn người đang ăn cơm.",
+            "Một cô gái đang gọi điện thoại cho mẹ.",
+            "Hai người đang xem phim ở rạp.",
+            "Trời đang mưa."
+          ],
+          "answer": "E",
+          "explanation_vi": "Nghe 电影院看电影 (xem phim ở rạp), chọn tranh E.",
+          "evidence": "我们去电影院看电影吧",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Bài nghe 4: chọn tranh phù hợp.",
+          "options": [
+            "Một cô gái đang uống nước.",
+            "Một người đang học tiếng Trung ở trường.",
+            "Cả nhà bốn người đang ăn cơm.",
+            "Một cô gái đang gọi điện thoại cho mẹ.",
+            "Hai người đang xem phim ở rạp.",
+            "Trời đang mưa."
+          ],
+          "answer": "B",
+          "explanation_vi": "Nghe 学校学习汉语 (học tiếng Trung ở trường), chọn tranh B.",
+          "evidence": "我在学校学习汉语",
+          "skill_tag": "photo_description"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "Bài nghe 5: chọn tranh phù hợp.",
+          "options": [
+            "Một cô gái đang uống nước.",
+            "Một người đang học tiếng Trung ở trường.",
+            "Cả nhà bốn người đang ăn cơm.",
+            "Một cô gái đang gọi điện thoại cho mẹ.",
+            "Hai người đang xem phim ở rạp.",
+            "Trời đang mưa."
+          ],
+          "answer": "D",
+          "explanation_vi": "Nghe 喂，妈妈 (alo, mẹ) là đang gọi điện, chọn tranh D.",
+          "evidence": "喂，妈妈",
+          "skill_tag": "photo_description"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-dialog-01",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "paper_part": 2,
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Câu đáp: Chào hỏi",
+      "topic": "school",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你好吗？",
+          "pinyin": "Nǐ hǎo ma?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Chọn câu đáp phù hợp với câu bạn nghe.",
+          "options": [
+            "我很好，谢谢。",
+            "我是学生。",
+            "我在家。"
+          ],
+          "options_pinyin": [
+            "wǒ hěn hǎo, xièxie",
+            "wǒ shì xuésheng",
+            "wǒ zài jiā"
+          ],
+          "answer": "A",
+          "explanation_vi": "Hỏi thăm sức khỏe (你好吗) thì đáp 我很好，谢谢 (tôi khỏe, cảm ơn).",
+          "evidence": "你好吗",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-dialog-02",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "paper_part": 2,
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Câu đáp: Xin lỗi",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "对不起！",
+          "pinyin": "Duìbuqǐ!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Chọn câu đáp phù hợp với câu bạn nghe.",
+          "options": [
+            "谢谢。",
+            "再见。",
+            "没关系。"
+          ],
+          "options_pinyin": [
+            "xièxie",
+            "zàijiàn",
+            "méi guānxi"
+          ],
+          "answer": "C",
+          "explanation_vi": "Nghe 对不起 (xin lỗi) thì đáp 没关系 (không sao).",
+          "evidence": "对不起",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-dialog-03",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "paper_part": 2,
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Câu đáp: Đồ uống",
+      "topic": "time",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "你喝什么？",
+          "pinyin": "Nǐ hē shénme?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Chọn câu đáp phù hợp với câu bạn nghe.",
+          "options": [
+            "我是老师。",
+            "我喝茶。",
+            "我在学校。"
+          ],
+          "options_pinyin": [
+            "wǒ shì lǎoshī",
+            "wǒ hē chá",
+            "wǒ zài xuéxiào"
+          ],
+          "answer": "B",
+          "explanation_vi": "Hỏi uống gì (喝什么) thì đáp 我喝茶 (tôi uống trà).",
+          "evidence": "你喝什么",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-dialog-04",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "paper_part": 2,
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Câu đáp: Món ăn",
+      "topic": "food",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你想吃什么？",
+          "pinyin": "Nǐ xiǎng chī shénme?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Chọn câu đáp phù hợp với câu bạn nghe.",
+          "options": [
+            "我想吃米饭。",
+            "我想去商店。",
+            "我想喝茶。"
+          ],
+          "options_pinyin": [
+            "wǒ xiǎng chī mǐfàn",
+            "wǒ xiǎng qù shāngdiàn",
+            "wǒ xiǎng hē chá"
+          ],
+          "answer": "A",
+          "explanation_vi": "Hỏi muốn ăn gì (吃什么) thì đáp 我想吃米饭 (tôi muốn ăn cơm).",
+          "evidence": "你想吃什么",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-dialog-05",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "paper_part": 2,
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Câu đáp: Thứ ngày",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "明天星期几？",
+          "pinyin": "Míngtiān xīngqī jǐ?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Chọn câu đáp phù hợp với câu bạn nghe.",
+          "options": [
+            "今天十号。",
+            "他是我朋友。",
+            "明天星期六。"
+          ],
+          "options_pinyin": [
+            "jīntiān shí hào",
+            "tā shì wǒ péngyou",
+            "míngtiān xīngqī liù"
+          ],
+          "answer": "C",
+          "explanation_vi": "Hỏi thứ mấy (星期几) thì đáp 明天星期六 (ngày mai thứ bảy).",
+          "evidence": "明天星期几",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-dialog-06",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "paper_part": 4,
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Hai đứa con",
+      "topic": "family",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我有两个孩子。儿子八岁，女儿五岁。他们都在小学学习。",
+          "pinyin": "Wǒ yǒu liǎng gè háizi. Érzi bā suì, nǚ'ér wǔ suì. Tāmen dōu zài xiǎoxué xuéxí."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女儿几岁？",
+          "prompt_pinyin": "Nǚ'ér jǐ suì?",
+          "options": [
+            "六岁",
+            "五岁",
+            "八岁"
+          ],
+          "options_pinyin": [
+            "liù suì",
+            "wǔ suì",
+            "bā suì"
+          ],
+          "answer": "B",
+          "explanation_vi": "Người nói nói 女儿五岁 (con gái năm tuổi); tám tuổi là con trai.",
+          "evidence": "女儿五岁",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-dialog-07",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "paper_part": 4,
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Đi làm",
+      "topic": "daily_life",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我叫李明，我是医生。我早上七点起床，八点去医院上班。",
+          "pinyin": "Wǒ jiào Lǐ Míng, wǒ shì yīshēng. Wǒ zǎoshang qī diǎn qǐchuáng, bā diǎn qù yīyuàn shàngbān."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "李明几点去上班？",
+          "prompt_pinyin": "Lǐ Míng jǐ diǎn qù shàngbān?",
+          "options": [
+            "七点",
+            "九点",
+            "八点"
+          ],
+          "options_pinyin": [
+            "qī diǎn",
+            "jiǔ diǎn",
+            "bā diǎn"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người nói nói 八点去医院上班 (tám giờ đến bệnh viện làm việc); bảy giờ là giờ dậy.",
+          "evidence": "八点去医院上班",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-dialog-08",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "paper_part": 4,
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Ở đâu",
+      "topic": "shopping",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "喂，你在哪儿？",
+          "pinyin": "Wèi, nǐ zài nǎr?"
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "我在家。你呢？",
+          "pinyin": "Wǒ zài jiā. Nǐ ne?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我在商店，想给你买一些水果。",
+          "pinyin": "Wǒ zài shāngdiàn, xiǎng gěi nǐ mǎi yìxiē shuǐguǒ."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "谢谢，我想吃苹果。",
+          "pinyin": "Xièxie, wǒ xiǎng chī píngguǒ."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的在哪儿？",
+          "prompt_pinyin": "Nǚ de zài nǎr?",
+          "options": [
+            "家",
+            "商店",
+            "学校"
+          ],
+          "options_pinyin": [
+            "jiā",
+            "shāngdiàn",
+            "xuéxiào"
+          ],
+          "answer": "B",
+          "explanation_vi": "Người nữ nói 我在商店 (tôi đang ở cửa hàng); người nam mới là người ở nhà.",
+          "evidence": "我在商店",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-dialog-09",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "paper_part": 4,
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Xem phim",
+      "topic": "hobby",
+      "audio_script": [
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "你昨天去哪儿了？",
+          "pinyin": "Nǐ zuótiān qù nǎr le?"
+        },
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "我去电影院看电影了，电影很好看。",
+          "pinyin": "Wǒ qù diànyǐngyuàn kàn diànyǐng le, diànyǐng hěn hǎokàn."
+        },
+        {
+          "speaker": "男",
+          "voice": "zh-CN",
+          "gender": "male",
+          "text": "是吗？我也想去看。",
+          "pinyin": "Shì ma? Wǒ yě xiǎng qù kàn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "女的觉得电影怎么样？",
+          "prompt_pinyin": "Nǚ de juéde diànyǐng zěnmeyàng?",
+          "options": [
+            "很好看",
+            "不好看",
+            "很贵"
+          ],
+          "options_pinyin": [
+            "hěn hǎokàn",
+            "bù hǎokàn",
+            "hěn guì"
+          ],
+          "answer": "A",
+          "explanation_vi": "Người nữ nói 电影很好看 (phim rất hay).",
+          "evidence": "电影很好看",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-b-l-dialog-10",
+      "exam": "hsk",
+      "skill": "listening",
+      "section": "l_dialog",
+      "paper_part": 4,
+      "test_id": "zh-hsk1-b",
+      "level": 1,
+      "hsk_level": 1,
+      "status": "reviewed",
+      "title": "Nghe – Hội thoại ngắn: Ngày tháng",
+      "topic": "time",
+      "audio_script": [
+        {
+          "speaker": "女",
+          "voice": "zh-CN",
+          "gender": "female",
+          "text": "今天是十二月二十号，星期六。明天我不上班，我想去看爸爸妈妈。",
+          "pinyin": "Jīntiān shì shí'èr yuè èrshí hào, xīngqīliù. Míngtiān wǒ bú shàngbān, wǒ xiǎng qù kàn bàba māma."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "今天几号？",
+          "prompt_pinyin": "Jīntiān jǐ hào?",
+          "options": [
+            "十二号",
+            "二十二号",
+            "二十号"
+          ],
+          "options_pinyin": [
+            "shí'èr hào",
+            "èrshí'èr hào",
+            "èrshí hào"
+          ],
+          "answer": "C",
+          "explanation_vi": "Người nói nói 十二月二十号 (ngày 20 tháng 12); 十二 là tháng, không phải ngày.",
+          "evidence": "今天是十二月二十号",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    }
+  ]
+}

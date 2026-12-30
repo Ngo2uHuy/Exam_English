@@ -1,0 +1,336 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk3-a-r-gap-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc – Chọn từ điền chỗ trống (1)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "他____去公园跑步，所以身体很好。",
+          "pinyin": "Tā ____ qù gōngyuán pǎobù, suǒyǐ shēntǐ hěn hǎo."
+        },
+        {
+          "label": "2",
+          "text": "这些水果很____，是今天早上买的。",
+          "pinyin": "Zhèxiē shuǐguǒ hěn ____, shì jīntiān zǎoshang mǎi de."
+        },
+        {
+          "label": "3",
+          "text": "孩子一个人在外地，妈妈很____他。",
+          "pinyin": "Háizi yí gè rén zài wàidì, māma hěn ____ tā."
+        },
+        {
+          "label": "4",
+          "text": "我们等了半个小时，车____来了。",
+          "pinyin": "Wǒmen děng le bàn gè xiǎoshí, chē ____ lái le."
+        },
+        {
+          "label": "5",
+          "text": "我家____有一个很大的超市。",
+          "pinyin": "Wǒ jiā ____ yǒu yí gè hěn dà de chāoshì."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "新鲜",
+            "终于",
+            "附近",
+            "关于",
+            "经常",
+            "担心"
+          ],
+          "options_pinyin": [
+            "xīnxiān",
+            "zhōngyú",
+            "fùjìn",
+            "guānyú",
+            "jīngcháng",
+            "dānxīn"
+          ],
+          "answer": "E",
+          "explanation_vi": "“经常”表示动作常常发生，和“所以身体很好”相合。 Đáp án: 经常",
+          "evidence": "他____去公园跑步，所以身体很好。",
+          "skill_tag": "zh_word_order"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "新鲜",
+            "终于",
+            "附近",
+            "关于",
+            "经常",
+            "担心"
+          ],
+          "options_pinyin": [
+            "xīnxiān",
+            "zhōngyú",
+            "fùjìn",
+            "guānyú",
+            "jīngcháng",
+            "dānxīn"
+          ],
+          "answer": "A",
+          "explanation_vi": "“新鲜”形容刚买的水果。 Đáp án: 新鲜",
+          "evidence": "这些水果很____，是今天早上买的。",
+          "skill_tag": "collocation"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "新鲜",
+            "终于",
+            "附近",
+            "关于",
+            "经常",
+            "担心"
+          ],
+          "options_pinyin": [
+            "xīnxiān",
+            "zhōngyú",
+            "fùjìn",
+            "guānyú",
+            "jīngcháng",
+            "dānxīn"
+          ],
+          "answer": "F",
+          "explanation_vi": "“担心”表示不放心孩子。 Đáp án: 担心",
+          "evidence": "孩子一个人在外地，妈妈很____他。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "新鲜",
+            "终于",
+            "附近",
+            "关于",
+            "经常",
+            "担心"
+          ],
+          "options_pinyin": [
+            "xīnxiān",
+            "zhōngyú",
+            "fùjìn",
+            "guānyú",
+            "jīngcháng",
+            "dānxīn"
+          ],
+          "answer": "B",
+          "explanation_vi": "“终于”表示等了很久以后。 Đáp án: 终于",
+          "evidence": "我们等了半个小时，车____来了。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "新鲜",
+            "终于",
+            "附近",
+            "关于",
+            "经常",
+            "担心"
+          ],
+          "options_pinyin": [
+            "xīnxiān",
+            "zhōngyú",
+            "fùjìn",
+            "guānyú",
+            "jīngcháng",
+            "dānxīn"
+          ],
+          "answer": "C",
+          "explanation_vi": "“我家附近”表示家旁边的地方。 Đáp án: 附近",
+          "evidence": "我家____有一个很大的超市。",
+          "skill_tag": "collocation"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-a-r-gap-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_gap",
+      "test_id": "zh-hsk3-a",
+      "hsk_level": 3,
+      "level": 3,
+      "status": "reviewed",
+      "title": "Đọc – Chọn từ điền chỗ trống: hội thoại (2)",
+      "topic": "daily_life",
+      "passages": [
+        {
+          "label": "1",
+          "text": "A：我们明天去公园，好吗？B：____明天下雨，我们就不去了。",
+          "pinyin": "Wǒmen míngtiān qù gōngyuán, hǎo ma? ____ míngtiān xiàyǔ, wǒmen jiù bú qù le."
+        },
+        {
+          "label": "2",
+          "text": "A：这件衣服怎么样？B：很漂亮，____有点儿贵。",
+          "pinyin": "Zhè jiàn yīfu zěnmeyàng? hěn piàoliang, ____ yǒudiǎnr guì."
+        },
+        {
+          "label": "3",
+          "text": "A：你学汉语学了多长时间？B：我从小学____学习，现在已经十年了。",
+          "pinyin": "Nǐ xué Hànyǔ xué le duō cháng shíjiān? wǒ cóng xiǎoxué ____ xuéxí, xiànzài yǐjīng shí nián le."
+        },
+        {
+          "label": "4",
+          "text": "A：你的伞呢？B：天____下雨了，我没有带伞。",
+          "pinyin": "Nǐ de sǎn ne? tiān ____ xiàyǔ le, wǒ méiyǒu dài sǎn."
+        },
+        {
+          "label": "5",
+          "text": "A：你觉得这个房间怎么样？B：这个房间____大，也很干净。",
+          "pinyin": "Nǐ juéde zhège fángjiān zěnmeyàng? zhège fángjiān ____ dà, yě hěn gānjìng."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "matching",
+          "prompt": "第1题",
+          "options": [
+            "比较",
+            "如果",
+            "突然",
+            "一直",
+            "但是",
+            "一共"
+          ],
+          "options_pinyin": [
+            "bǐjiào",
+            "rúguǒ",
+            "tūrán",
+            "yìzhí",
+            "dànshì",
+            "yígòng"
+          ],
+          "answer": "B",
+          "explanation_vi": "“如果……就……”表示假设。 Đáp án: 如果",
+          "evidence": "____明天下雨，我们就不去了。",
+          "skill_tag": "grammar_conjunction"
+        },
+        {
+          "id": "q2",
+          "type": "matching",
+          "prompt": "第2题",
+          "options": [
+            "比较",
+            "如果",
+            "突然",
+            "一直",
+            "但是",
+            "一共"
+          ],
+          "options_pinyin": [
+            "bǐjiào",
+            "rúguǒ",
+            "tūrán",
+            "yìzhí",
+            "dànshì",
+            "yígòng"
+          ],
+          "answer": "E",
+          "explanation_vi": "前后意思相反，要用“但是”。 Đáp án: 但是",
+          "evidence": "很漂亮，____有点儿贵。",
+          "skill_tag": "grammar_conjunction"
+        },
+        {
+          "id": "q3",
+          "type": "matching",
+          "prompt": "第3题",
+          "options": [
+            "比较",
+            "如果",
+            "突然",
+            "一直",
+            "但是",
+            "一共"
+          ],
+          "options_pinyin": [
+            "bǐjiào",
+            "rúguǒ",
+            "tūrán",
+            "yìzhí",
+            "dànshì",
+            "yígòng"
+          ],
+          "answer": "D",
+          "explanation_vi": "“一直”表示从那时到现在没有停。 Đáp án: 一直",
+          "evidence": "我从小学____学习，现在已经十年了。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "第4题",
+          "options": [
+            "比较",
+            "如果",
+            "突然",
+            "一直",
+            "但是",
+            "一共"
+          ],
+          "options_pinyin": [
+            "bǐjiào",
+            "rúguǒ",
+            "tūrán",
+            "yìzhí",
+            "dànshì",
+            "yígòng"
+          ],
+          "answer": "C",
+          "explanation_vi": "“突然”表示没想到，很快发生。 Đáp án: 突然",
+          "evidence": "天____下雨了，我没有带伞。",
+          "skill_tag": "vocabulary_in_context"
+        },
+        {
+          "id": "q5",
+          "type": "matching",
+          "prompt": "第5题",
+          "options": [
+            "比较",
+            "如果",
+            "突然",
+            "一直",
+            "但是",
+            "一共"
+          ],
+          "options_pinyin": [
+            "bǐjiào",
+            "rúguǒ",
+            "tūrán",
+            "yìzhí",
+            "dànshì",
+            "yígòng"
+          ],
+          "answer": "A",
+          "explanation_vi": "“比较大”表示有点儿大，“比较”放在形容词前。 Đáp án: 比较",
+          "evidence": "这个房间____大，也很干净。",
+          "skill_tag": "zh_word_order"
+        }
+      ]
+    }
+  ]
+}

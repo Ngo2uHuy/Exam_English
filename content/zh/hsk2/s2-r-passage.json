@@ -1,0 +1,164 @@
+{
+  "items": [
+    {
+      "id": "zh-hsk2-s2-r-passage-1",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 1,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Gia đình Tiểu Hồng",
+      "topic": "family",
+      "passages": [
+        {
+          "text": "我叫小红，今年十二岁。我家有五口人：爷爷、奶奶、爸爸、妈妈和我。我的爷爷爱唱歌，奶奶爱跳舞，他们每天都很快乐。",
+          "pinyin": "Wǒ jiào Xiǎohóng, jīnnián shí'èr suì. Wǒ jiā yǒu wǔ kǒu rén: yéye, nǎinai, bàba, māma hé wǒ. Wǒ de yéye ài chànggē, nǎinai ài tiàowǔ, tāmen měitiān dōu hěn kuàilè."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "小红家有几口人？",
+          "prompt_pinyin": "Xiǎohóng jiā yǒu jǐ kǒu rén?",
+          "options": [
+            "四口",
+            "五口",
+            "六口"
+          ],
+          "options_pinyin": [
+            "sì kǒu",
+            "wǔ kǒu",
+            "liù kǒu"
+          ],
+          "answer": "B",
+          "explanation_vi": "Câu 我家有五口人 cho biết nhà có 5 người (kể cả em).",
+          "evidence": "我家有五口人",
+          "skill_tag": "zh_numbers_time"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "奶奶喜欢做什么？",
+          "prompt_pinyin": "Nǎinai xǐhuan zuò shénme?",
+          "options": [
+            "唱歌",
+            "看电视",
+            "跳舞"
+          ],
+          "options_pinyin": [
+            "chànggē",
+            "kàn diànshì",
+            "tiàowǔ"
+          ],
+          "answer": "C",
+          "explanation_vi": "Bà thích 跳舞 (nhảy múa); ông mới thích hát.",
+          "evidence": "奶奶爱跳舞",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-r-passage-2",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Đi trung tâm thương mại",
+      "topic": "shopping",
+      "passages": [
+        {
+          "text": "今天我和朋友去商场。那里的衣服很漂亮，但是都很贵，所以我们没有买衣服。我们喝了两杯奶茶，就回家了。",
+          "pinyin": "Jīntiān wǒ hé péngyou qù shāngchǎng. Nàlǐ de yīfu hěn piàoliang, dànshì dōu hěn guì, suǒyǐ wǒmen méiyǒu mǎi yīfu. Wǒmen hē le liǎng bēi nǎichá, jiù huíjiā le."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "他们为什么没有买衣服？",
+          "prompt_pinyin": "Tāmen wèishénme méiyǒu mǎi yīfu?",
+          "options": [
+            "太贵了",
+            "不漂亮",
+            "没有时间"
+          ],
+          "options_pinyin": [
+            "tài guì le",
+            "bú piàoliang",
+            "méiyǒu shíjiān"
+          ],
+          "answer": "A",
+          "explanation_vi": "Quần áo đẹp nhưng 都很贵 (đều rất đắt) nên không mua.",
+          "evidence": "但是都很贵，所以我们没有买衣服",
+          "skill_tag": "detail"
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "他们喝了什么？",
+          "prompt_pinyin": "Tāmen hē le shénme?",
+          "options": [
+            "奶茶",
+            "咖啡",
+            "红茶"
+          ],
+          "options_pinyin": [
+            "nǎichá",
+            "kāfēi",
+            "hóngchá"
+          ],
+          "answer": "A",
+          "explanation_vi": "Câu 喝了两杯奶茶: họ uống trà sữa.",
+          "evidence": "我们喝了两杯奶茶",
+          "skill_tag": "detail"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-s2-r-passage-3",
+      "exam": "hsk",
+      "skill": "reading",
+      "section": "r_passage",
+      "test_id": "zh-hsk2-set2",
+      "hsk_level": 2,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đọc hiểu: Thông báo khai giảng",
+      "topic": "school",
+      "passages": [
+        {
+          "text": "下星期一学校开学。请大家早上七点半到学校，别忘了你的书和本子。",
+          "pinyin": "Xià xīngqīyī xuéxiào kāixué. Qǐng dàjiā zǎoshang qī diǎn bàn dào xuéxiào, bié wàng le nǐ de shū hé běnzi."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "星期一大家几点到学校？",
+          "prompt_pinyin": "Xīngqīyī dàjiā jǐ diǎn dào xuéxiào?",
+          "options": [
+            "八点半",
+            "七点",
+            "七点半"
+          ],
+          "options_pinyin": [
+            "bā diǎn bàn",
+            "qī diǎn",
+            "qī diǎn bàn"
+          ],
+          "answer": "C",
+          "explanation_vi": "Thông báo ghi 早上七点半 (7 giờ rưỡi sáng).",
+          "evidence": "请大家早上七点半到学校",
+          "skill_tag": "zh_numbers_time"
+        }
+      ]
+    }
+  ]
+}

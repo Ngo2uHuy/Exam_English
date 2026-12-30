@@ -1,0 +1,4186 @@
+{
+ "_provenance": {
+  "note_vi": "Sinh bằng scripts/en/build_irregular.cjs. Hạng và đối chiếu biến tố: NGSL (CC BY-SA 4.0). Nghĩa và xác nhận dạng từ: Wiktionary tiếng Việt qua kaikki.org (CC BY-SA 4.0). Câu ví dụ: Tatoeba (CC BY 2.0 FR). Trường src = ai do AI soạn, chờ rà. Tệp phát hành theo CC BY-SA 4.0."
+ },
+ "irregular_groups": [
+  {
+   "id": "aaa",
+   "name_vi": "AAA · cut – cut – cut",
+   "rule_vi": "Ba dạng giống hệt nhau. Nhìn trợ động từ và trạng từ thời gian để biết câu đang ở thì nào; read viết giống nhau nhưng V2/V3 đọc là /red/.",
+   "order": 1,
+   "src": {
+    "name_vi": "ai",
+    "rule_vi": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "abb-ought",
+   "name_vi": "ABB · -ought / -aught",
+   "rule_vi": "V2 và V3 giống nhau, kết thúc bằng -ought hoặc -aught: buy – bought – bought, teach – taught – taught.",
+   "order": 2,
+   "src": {
+    "name_vi": "ai",
+    "rule_vi": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "abb-td",
+   "name_vi": "ABB · đuôi -t / -d",
+   "rule_vi": "V2 và V3 giống nhau, thêm hoặc đổi sang -t/-d: send – sent – sent, make – made – made. Một số từ có thêm dạng -ed đều đặn (learnt/learned).",
+   "order": 3,
+   "src": {
+    "name_vi": "ai",
+    "rule_vi": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "abb-vowel",
+   "name_vi": "ABB · đổi nguyên âm",
+   "rule_vi": "V2 và V3 giống nhau, chủ yếu đổi nguyên âm giữa từ: find – found – found, sit – sat – sat.",
+   "order": 4,
+   "src": {
+    "name_vi": "ai",
+    "rule_vi": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "aba",
+   "name_vi": "ABA · come – came – come",
+   "rule_vi": "V3 quay về đúng dạng nguyên mẫu; chỉ V2 khác: run – ran – run.",
+   "order": 5,
+   "src": {
+    "name_vi": "ai",
+    "rule_vi": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "abc-iau",
+   "name_vi": "ABC · i – a – u",
+   "rule_vi": "Nguyên âm đổi theo chuỗi i → a → u: sing – sang – sung. V2 có a, V3 có u.",
+   "order": 6,
+   "src": {
+    "name_vi": "ai",
+    "rule_vi": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "abc-en",
+   "name_vi": "ABC · V3 đuôi -n/-en",
+   "rule_vi": "Ba dạng khác nhau (hoặc V2 đều), V3 kết thúc bằng -n/-en: take – took – taken, know – knew – known.",
+   "order": 7,
+   "src": {
+    "name_vi": "ai",
+    "rule_vi": "ai"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "other",
+   "name_vi": "Khác · học thuộc riêng",
+   "rule_vi": "Các động từ không theo mẫu trên, lại rất hay gặp: be, do, go, lie, bear.",
+   "order": 8,
+   "src": {
+    "name_vi": "ai",
+    "rule_vi": "ai"
+   },
+   "status": "draft"
+  }
+ ],
+ "irregular_verbs": [
+  {
+   "id": "irr:be",
+   "base": "be",
+   "past": [
+    "was",
+    "were"
+   ],
+   "participle": [
+    "been"
+   ],
+   "group": "other",
+   "rank": 2,
+   "meaning_vi": "thì, là, ở",
+   "example_en": "What do you think I've been doing?",
+   "example_form": "been",
+   "example_vi": "Bạn nghĩ tôi đang làm gì?",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1460",
+    "example_vi": "tatoeba-vie:5734",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:have",
+   "base": "have",
+   "past": [
+    "had"
+   ],
+   "participle": [
+    "had"
+   ],
+   "group": "abb-vowel",
+   "rank": 8,
+   "meaning_vi": "có; nhận được, biết được",
+   "example_en": "We have had a very busy week.",
+   "example_form": "had",
+   "example_vi": "Chúng tôi đã có một tuần rất bận rộn.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:have",
+    "participle": "kaikki-viwiktionary:had",
+    "past": "kaikki-viwiktionary:had",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:do",
+   "base": "do",
+   "past": [
+    "did"
+   ],
+   "participle": [
+    "done"
+   ],
+   "group": "other",
+   "rank": 21,
+   "meaning_vi": "làm",
+   "example_en": "You did not come to school yesterday.",
+   "example_form": "did",
+   "example_vi": "Hôm qua bạn không đi học.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:16115",
+    "example_vi": "tatoeba-vie:1542034",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "kaikki-viwiktionary:did",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:say",
+   "base": "say",
+   "past": [
+    "said"
+   ],
+   "participle": [
+    "said"
+   ],
+   "group": "abb-td",
+   "rank": 30,
+   "meaning_vi": "nói",
+   "example_en": "That's the stupidest thing I've ever said.",
+   "example_form": "said",
+   "example_vi": "Đó là điều ngu nhất mà tôi đã từng nói",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1335",
+    "example_vi": "tatoeba-vie:12529255",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:go",
+   "base": "go",
+   "past": [
+    "went"
+   ],
+   "participle": [
+    "gone"
+   ],
+   "group": "other",
+   "rank": 31,
+   "meaning_vi": "đi",
+   "example_en": "Though it was raining, she went out.",
+   "example_form": "went",
+   "example_vi": "Mặc dù trời mưa nhưng cô ấy vẫn đi ra ngoài.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:26936",
+    "example_vi": "tatoeba-vie:9734234",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:gone",
+    "past": "kaikki-viwiktionary:went",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:know",
+   "base": "know",
+   "past": [
+    "knew"
+   ],
+   "participle": [
+    "known"
+   ],
+   "group": "abc-en",
+   "rank": 41,
+   "meaning_vi": "biết; hiểu biết; biết, nhận biết; phân biệt được",
+   "example_en": "I knew that today would be fun.",
+   "example_form": "knew",
+   "example_vi": "Tôi đã biết rằng hôm này sẽ rất vui",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:2068",
+    "example_vi": "tatoeba-vie:12565565",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:know",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:get",
+   "base": "get",
+   "past": [
+    "got"
+   ],
+   "participle": [
+    "got",
+    "gotten"
+   ],
+   "group": "abb-vowel",
+   "rank": 43,
+   "meaning_vi": "có được, nhận được; trở nên",
+   "example_en": "I got up at six this morning.",
+   "example_form": "got",
+   "example_vi": "Sáng nay tôi thức dậy lúc 6 giờ.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:257525",
+    "example_vi": "tatoeba-vie:1564336",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:got",
+    "past": "kaikki-viwiktionary:got",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:think",
+   "base": "think",
+   "past": [
+    "thought"
+   ],
+   "participle": [
+    "thought"
+   ],
+   "group": "abb-ought",
+   "rank": 47,
+   "meaning_vi": "nghĩ, suy nghĩ, ngẫm nghĩ",
+   "example_en": "He isn't any older than I thought.",
+   "example_form": "thought",
+   "example_vi": "Anh ấy không già như tớ nghĩ.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:297289",
+    "example_vi": "tatoeba-vie:6275301",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:think",
+    "participle": "kaikki-viwiktionary:thought",
+    "past": "kaikki-viwiktionary:thought",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:make",
+   "base": "make",
+   "past": [
+    "made"
+   ],
+   "participle": [
+    "made"
+   ],
+   "group": "abb-td",
+   "rank": 48,
+   "meaning_vi": "làm, chế tạo",
+   "example_en": "Is it made of wood or metal?",
+   "example_form": "made",
+   "example_vi": "Cái này là làm từ gỗ hay là làm từ sắt?",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:42058",
+    "example_vi": "tatoeba-vie:9012112",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:make",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:see",
+   "base": "see",
+   "past": [
+    "saw"
+   ],
+   "participle": [
+    "seen"
+   ],
+   "group": "abc-en",
+   "rank": 50,
+   "meaning_vi": "thấy, trông thấy, nhìn thấy; xem, quan sát, xem xét",
+   "example_en": "I saw a light in the distance.",
+   "example_form": "saw",
+   "example_vi": "Ở đằng xa, tôi nhìn thấy một ngọn lửa.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:25824",
+    "example_vi": "tatoeba-vie:11584772",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:see",
+    "participle": "ngsl",
+    "past": "kaikki-viwiktionary:saw",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:take",
+   "base": "take",
+   "past": [
+    "took"
+   ],
+   "participle": [
+    "taken"
+   ],
+   "group": "abc-en",
+   "rank": 59,
+   "meaning_vi": "cầm, nắm, giữ; bắt, chiếm",
+   "example_en": "He took it from her by force.",
+   "example_form": "took",
+   "example_vi": "Anh ta ép cô ấy để giành lấy nó.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:291523",
+    "example_vi": "tatoeba-vie:5772376",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:take",
+    "participle": "kaikki-viwiktionary:taken",
+    "past": "kaikki-viwiktionary:took",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:come",
+   "base": "come",
+   "past": [
+    "came"
+   ],
+   "participle": [
+    "come"
+   ],
+   "group": "aba",
+   "rank": 65,
+   "meaning_vi": "đến, tới, đi đến, đi tới, đi lại; sắp đến, sắp tới",
+   "example_en": "I didn't know where it came from.",
+   "example_form": "came",
+   "example_vi": "Tôi đã không biết nó đã đến từ đâu",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1383",
+    "example_vi": "tatoeba-vie:12534035",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:come",
+    "participle": "ai",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:give",
+   "base": "give",
+   "past": [
+    "gave"
+   ],
+   "participle": [
+    "given"
+   ],
+   "group": "abc-en",
+   "rank": 77,
+   "meaning_vi": "cho, biếu, tặng, ban; cho, sinh ra, đem lại",
+   "example_en": "He gave his life for his country.",
+   "example_form": "gave",
+   "example_vi": "Anh ấy đã dành cả cuộc đời mình cho đất nước mình.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:296421",
+    "example_vi": "tatoeba-vie:13726784",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:give",
+    "participle": "kaikki-viwiktionary:given",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:find",
+   "base": "find",
+   "past": [
+    "found"
+   ],
+   "participle": [
+    "found"
+   ],
+   "group": "abb-vowel",
+   "rank": 81,
+   "meaning_vi": "tìm, tìm thấy, tìm ra, bắt được; nhận, nhận được, được",
+   "example_en": "I've found out what Tom is doing.",
+   "example_form": "found",
+   "example_vi": "Mình mới biết Tom đang làm cái gì",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1444743",
+    "example_vi": "tatoeba-vie:6262358",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:find",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:mean",
+   "base": "mean",
+   "past": [
+    "meant"
+   ],
+   "participle": [
+    "meant"
+   ],
+   "group": "abb-td",
+   "rank": 95,
+   "meaning_vi": "nghĩa là, có nghĩa là, tức là; muốn nói",
+   "example_en": "Humans were never meant to live forever.",
+   "example_form": "meant",
+   "example_vi": "Con người không bao giờ sống mãi mãi",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1376",
+    "example_vi": "tatoeba-vie:12534032",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:mean",
+    "participle": "kaikki-viwiktionary:meant",
+    "past": "kaikki-viwiktionary:meant",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:tell",
+   "base": "tell",
+   "past": [
+    "told"
+   ],
+   "participle": [
+    "told"
+   ],
+   "group": "abb-td",
+   "rank": 103,
+   "meaning_vi": "nói, nói với, nói lên, nói ra; nói cho biết, bảo",
+   "example_en": "But you've never told me about this!",
+   "example_form": "told",
+   "example_vi": "Nhưng bạn chưa nói tôi về chuyện này mà!",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:2031",
+    "example_vi": "tatoeba-vie:5885",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:tell",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:show",
+   "base": "show",
+   "past": [
+    "showed"
+   ],
+   "participle": [
+    "shown",
+    "showed"
+   ],
+   "group": "abc-en",
+   "rank": 110,
+   "meaning_vi": "cho xem, chỉ ra",
+   "example_en": "That movie was shown on television.",
+   "example_form": "shown",
+   "example_vi": "Phim này đã được phát trên truyền hình.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:49554",
+    "example_vi": "tatoeba-vie:515272",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "kaikki-viwiktionary:showed",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:feel",
+   "base": "feel",
+   "past": [
+    "felt"
+   ],
+   "participle": [
+    "felt"
+   ],
+   "group": "abb-td",
+   "rank": 117,
+   "meaning_vi": "cảm thấy; sờ",
+   "example_en": "I felt cold and uneasy all night.",
+   "example_form": "felt",
+   "example_vi": "Tôi cảm thấy lạnh và khó chịu suốt đêm.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:27294",
+    "example_vi": "tatoeba-vie:523160",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:write",
+   "base": "write",
+   "past": [
+    "wrote"
+   ],
+   "participle": [
+    "written"
+   ],
+   "group": "abc-en",
+   "rank": 121,
+   "meaning_vi": "viết; viết thư, giao dịch thư từ",
+   "example_en": "I wrote a letter to my teacher.",
+   "example_form": "wrote",
+   "example_vi": "Tôi đã viết một lá thư cho giáo viên của mình.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:2827412",
+    "example_vi": "tatoeba-vie:13726751",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:write",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:leave",
+   "base": "leave",
+   "past": [
+    "left"
+   ],
+   "participle": [
+    "left"
+   ],
+   "group": "abb-td",
+   "rank": 126,
+   "meaning_vi": "để lại, bỏ lại, bỏ quên; để lại (sau khi chết), di tặng",
+   "example_en": "I left my briefcase on the bus.",
+   "example_form": "left",
+   "example_vi": "Tôi để quên cái cặp táp trên xe buýt.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:554211",
+    "example_vi": "tatoeba-vie:5772397",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:leave",
+    "participle": "kaikki-viwiktionary:left",
+    "past": "kaikki-viwiktionary:left",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:meet",
+   "base": "meet",
+   "past": [
+    "met"
+   ],
+   "participle": [
+    "met"
+   ],
+   "group": "abb-vowel",
+   "rank": 135,
+   "meaning_vi": "gặp, gặp gỡ; đi đón",
+   "example_en": "I met a student from America yesterday.",
+   "example_form": "met",
+   "example_vi": "Tôi từng gặp một học sinh đến từ Mĩ ngày hôm qua.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:244362",
+    "example_vi": "tatoeba-vie:5147705",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:meet",
+    "participle": "kaikki-viwiktionary:met",
+    "past": "kaikki-viwiktionary:met",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:put",
+   "base": "put",
+   "past": [
+    "put"
+   ],
+   "participle": [
+    "put"
+   ],
+   "group": "aaa",
+   "rank": 139,
+   "meaning_vi": "đặt, để",
+   "example_en": "I haven't put on the jacket yet.",
+   "example_form": "put",
+   "example_vi": "Tôi chưa mặc áo khoác vào.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:32666",
+    "example_vi": "tatoeba-vie:2857867",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:become",
+   "base": "become",
+   "past": [
+    "became"
+   ],
+   "participle": [
+    "become"
+   ],
+   "group": "aba",
+   "rank": 141,
+   "meaning_vi": "trở nên, trở thành; vừa, hợp, thích hợp, xứng",
+   "example_en": "She behaves differently since she became famous.",
+   "example_form": "became",
+   "example_vi": "Cô ấy hành xử khác đi từ khi cô trở nên nổi tiếng.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:13886933",
+    "example_vi": "tatoeba-vie:13888068",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:become",
+    "participle": "ai",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:let",
+   "base": "let",
+   "past": [
+    "let"
+   ],
+   "participle": [
+    "let"
+   ],
+   "group": "aaa",
+   "rank": 174,
+   "meaning_vi": "để cho, cho phép; cho thuê",
+   "example_en": "My manager has let me leave early.",
+   "example_form": "let",
+   "example_vi": "Quản lý đã cho phép tôi về sớm.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:let",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:keep",
+   "base": "keep",
+   "past": [
+    "kept"
+   ],
+   "participle": [
+    "kept"
+   ],
+   "group": "abb-td",
+   "rank": 177,
+   "meaning_vi": "giữ, giữ lại; giữ, tuân theo, y theo, thi hành, đúng",
+   "example_en": "Although Tom was tired, he kept working.",
+   "example_form": "kept",
+   "example_vi": "Mặc dù Tom đã mệt, anh ấy vẫn làm việc.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:13971630",
+    "example_vi": "tatoeba-vie:13982869",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:keep",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:hear",
+   "base": "hear",
+   "past": [
+    "heard"
+   ],
+   "participle": [
+    "heard"
+   ],
+   "group": "abb-td",
+   "rank": 178,
+   "meaning_vi": "nghe; nghe theo, chấp nhận, đồng ý",
+   "example_en": "I heard the news on the radio.",
+   "example_form": "heard",
+   "example_vi": "Tôi đã nghe tin đó trên đài.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:hear",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:set",
+   "base": "set",
+   "past": [
+    "set"
+   ],
+   "participle": [
+    "set"
+   ],
+   "group": "aaa",
+   "rank": 185,
+   "meaning_vi": "đặt, để; thiết lập",
+   "example_en": "We have set a date for the meeting.",
+   "example_form": "set",
+   "example_vi": "Chúng tôi đã ấn định ngày họp.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:begin",
+   "base": "begin",
+   "past": [
+    "began"
+   ],
+   "participle": [
+    "begun"
+   ],
+   "group": "abc-iau",
+   "rank": 189,
+   "meaning_vi": "bắt đầu, khởi đầu, mở đầu",
+   "example_en": "The listeners had already begun to yawn.",
+   "example_form": "begun",
+   "example_vi": "Những người nghe đã bắt đầu ngáp.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:3610847",
+    "example_vi": "tatoeba-vie:3610975",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:begin",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:run",
+   "base": "run",
+   "past": [
+    "ran"
+   ],
+   "participle": [
+    "run"
+   ],
+   "group": "aba",
+   "rank": 192,
+   "meaning_vi": "chạy; chạy vội, vội vã",
+   "example_en": "We ran into each other at the station.",
+   "example_form": "ran",
+   "example_vi": "Chúng tôi đã bỗng nhiên gặp nhau ở nhà ga.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:26095",
+    "example_vi": "tatoeba-vie:9126449",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:run",
+    "participle": "ai",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:bring",
+   "base": "bring",
+   "past": [
+    "brought"
+   ],
+   "participle": [
+    "brought"
+   ],
+   "group": "abb-ought",
+   "rank": 196,
+   "meaning_vi": "mang lại, đem đến",
+   "example_en": "The prisoner was brought before a judge.",
+   "example_form": "brought",
+   "example_vi": "Phạm nhân được đưa đến trước thẩm phán.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:317887",
+    "example_vi": "tatoeba-vie:5148059",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:read",
+   "base": "read",
+   "past": [
+    "read"
+   ],
+   "participle": [
+    "read"
+   ],
+   "group": "aaa",
+   "rank": 207,
+   "meaning_vi": "đọc; học, nghiên cứu",
+   "example_en": "You may have read this book already.",
+   "example_form": "read",
+   "example_vi": "Có thể bạn đã đọc cuốn này rồi.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:15921",
+    "example_vi": "tatoeba-vie:5767794",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:read",
+    "participle": "ai",
+    "past": "kaikki-viwiktionary:read",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:pay",
+   "base": "pay",
+   "past": [
+    "paid"
+   ],
+   "participle": [
+    "paid"
+   ],
+   "group": "abb-td",
+   "rank": 220,
+   "meaning_vi": "trả tiền, thanh toán",
+   "example_en": "Tom asked how much we had paid.",
+   "example_form": "paid",
+   "example_vi": "Tom hỏi chúng tôi đã trả bao nhiêu.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:2541733",
+    "example_vi": "tatoeba-vie:3468150",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:build",
+   "base": "build",
+   "past": [
+    "built"
+   ],
+   "participle": [
+    "built"
+   ],
+   "group": "abb-td",
+   "rank": 221,
+   "meaning_vi": "xây, xây dựng, xây cất; dựng nên, lập nên, làm nên",
+   "example_en": "Rome wasn't built in a day.",
+   "example_form": "built",
+   "example_vi": "Rome đã không được xây trong 1 ngày",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1777",
+    "example_vi": "tatoeba-vie:12557821",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:build",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:hold",
+   "base": "hold",
+   "past": [
+    "held"
+   ],
+   "participle": [
+    "held"
+   ],
+   "group": "abb-vowel",
+   "rank": 222,
+   "meaning_vi": "cầm, nắm, giữ, nắm giữ, giữ vững",
+   "example_en": "Classes are held seven days a week.",
+   "example_form": "held",
+   "example_vi": "Tiết học được tổ chức 7 ngày 1 tuần",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:10935460",
+    "example_vi": "tatoeba-vie:12576927",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:hold",
+    "participle": "kaikki-viwiktionary:held",
+    "past": "kaikki-viwiktionary:held",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:lead",
+   "base": "lead",
+   "past": [
+    "led"
+   ],
+   "participle": [
+    "led"
+   ],
+   "group": "abb-vowel",
+   "rank": 241,
+   "meaning_vi": "dẫn đầu, lãnh đạo; dẫn đến",
+   "example_en": "She led the team for five years.",
+   "example_form": "led",
+   "example_vi": "Cô ấy đã dẫn dắt nhóm trong năm năm.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:buy",
+   "base": "buy",
+   "past": [
+    "bought"
+   ],
+   "participle": [
+    "bought"
+   ],
+   "group": "abb-ought",
+   "rank": 242,
+   "meaning_vi": "mua",
+   "example_en": "Will you show me what you bought?",
+   "example_form": "bought",
+   "example_vi": "Ông cho tôi xem ông đã mua gì.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:71328",
+    "example_vi": "tatoeba-vie:510411",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:buy",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:understand",
+   "base": "understand",
+   "past": [
+    "understood"
+   ],
+   "participle": [
+    "understood"
+   ],
+   "group": "abb-vowel",
+   "rank": 243,
+   "meaning_vi": "hiểu, nắm được ý, biết",
+   "example_en": "I don't think you've understood me.",
+   "example_form": "understood",
+   "example_vi": "Tôi không nghĩ bạn đã hiểu tôi.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:13898714",
+    "example_vi": "tatoeba-vie:13899208",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:understand",
+    "participle": "kaikki-viwiktionary:understood",
+    "past": "kaikki-viwiktionary:understood",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:cost",
+   "base": "cost",
+   "past": [
+    "cost"
+   ],
+   "participle": [
+    "cost"
+   ],
+   "group": "aaa",
+   "rank": 252,
+   "meaning_vi": "trị giá, tốn (bao nhiêu tiền)",
+   "example_en": "The repairs have cost us a lot of money.",
+   "example_form": "cost",
+   "example_vi": "Việc sửa chữa đã làm chúng tôi tốn nhiều tiền.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:spend",
+   "base": "spend",
+   "past": [
+    "spent"
+   ],
+   "participle": [
+    "spent"
+   ],
+   "group": "abb-td",
+   "rank": 258,
+   "meaning_vi": "tiêu, tiêu pha; dùng (thì giờ ), tốn",
+   "example_en": "I spent twelve hours on the train.",
+   "example_form": "spent",
+   "example_vi": "Tôi dành 12 tiếng trên tàu",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:2085",
+    "example_vi": "tatoeba-vie:12565579",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:spend",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:learn",
+   "base": "learn",
+   "past": [
+    "learnt",
+    "learned"
+   ],
+   "participle": [
+    "learnt",
+    "learned"
+   ],
+   "group": "abb-td",
+   "rank": 261,
+   "meaning_vi": "học, học tập, nghiên cứu, tìm hiểu",
+   "example_en": "I learned to live without her.",
+   "example_form": "learned",
+   "example_vi": "Tôi đã học cách để sống không có cô ấy",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1485",
+    "example_vi": "tatoeba-vie:12543194",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:learn",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:speak",
+   "base": "speak",
+   "past": [
+    "spoke"
+   ],
+   "participle": [
+    "spoken"
+   ],
+   "group": "abc-en",
+   "rank": 284,
+   "meaning_vi": "nói, phát biểu",
+   "example_en": "I never spoke to him after that.",
+   "example_form": "spoke",
+   "example_vi": "Kể từ đó, tôi không còn nói chuyện với anh ấy nữa.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:48099",
+    "example_vi": "tatoeba-vie:9712325",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:lose",
+   "base": "lose",
+   "past": [
+    "lost"
+   ],
+   "participle": [
+    "lost"
+   ],
+   "group": "abb-td",
+   "rank": 305,
+   "meaning_vi": "mất; thua",
+   "example_en": "Thanks to you I've lost my appetite.",
+   "example_form": "lost",
+   "example_vi": "Nhờ ơn của bạn tôi hết còn thèm ăn.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1679",
+    "example_vi": "tatoeba-vie:5808",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:lost",
+    "past": "kaikki-viwiktionary:lost",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:stand",
+   "base": "stand",
+   "past": [
+    "stood"
+   ],
+   "participle": [
+    "stood"
+   ],
+   "group": "abb-vowel",
+   "rank": 309,
+   "meaning_vi": "đứng; có, ở, đứng",
+   "example_en": "She just stood there looking at him.",
+   "example_form": "stood",
+   "example_vi": "Cô ấy chỉ đứng đó nhìn anh ta.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:8516449",
+    "example_vi": "tatoeba-vie:8962061",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:stand",
+    "participle": "kaikki-viwiktionary:stood",
+    "past": "kaikki-viwiktionary:stood",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:fall",
+   "base": "fall",
+   "past": [
+    "fell"
+   ],
+   "participle": [
+    "fallen"
+   ],
+   "group": "abc-en",
+   "rank": 320,
+   "meaning_vi": "rơi, rơi xuống, rơi vào ((nghĩa đen) & (nghĩa bóng))",
+   "example_en": "Suddenly, he fell down on his back.",
+   "example_form": "fell",
+   "example_vi": "Bất thần, nó té ngửa ra sau.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:280715",
+    "example_vi": "tatoeba-vie:1572634",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:fall",
+    "participle": "ngsl",
+    "past": "kaikki-viwiktionary:fell",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:deal",
+   "base": "deal",
+   "past": [
+    "dealt"
+   ],
+   "participle": [
+    "dealt"
+   ],
+   "group": "abb-td",
+   "rank": 321,
+   "meaning_vi": "giải quyết, giao dịch; chia (bài)",
+   "example_en": "She has dealt with many difficult customers.",
+   "example_form": "dealt",
+   "example_vi": "Cô ấy đã xử lý nhiều khách hàng khó tính.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:dealt",
+    "past": "kaikki-viwiktionary:dealt",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:send",
+   "base": "send",
+   "past": [
+    "sent"
+   ],
+   "participle": [
+    "sent"
+   ],
+   "group": "abb-td",
+   "rank": 323,
+   "meaning_vi": "gửi",
+   "example_en": "He sent her a friend request.",
+   "example_form": "sent",
+   "example_vi": "Anh ấy đã gửi cho cô ấy một lời mời kết bạn.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1848913",
+    "example_vi": "tatoeba-vie:9510568",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:grow",
+   "base": "grow",
+   "past": [
+    "grew"
+   ],
+   "participle": [
+    "grown"
+   ],
+   "group": "abc-en",
+   "rank": 335,
+   "meaning_vi": "mọc, mọc lên (cây cối); mọc mầm, đâm chồi nẩy nở",
+   "example_en": "Sami and I grew up in Egypt.",
+   "example_form": "grew",
+   "example_vi": "Sami và tôi lớn lên ở Ai Cập.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:7990368",
+    "example_vi": "tatoeba-vie:9009937",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:grow",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:light",
+   "base": "light",
+   "past": [
+    "lit",
+    "lighted"
+   ],
+   "participle": [
+    "lit",
+    "lighted"
+   ],
+   "group": "abb-vowel",
+   "rank": 349,
+   "meaning_vi": "đốt, thắp, châm, nhóm; soi sáng, chiếu sáng",
+   "example_en": "Tom lit the candles.",
+   "example_form": "lit",
+   "example_vi": "Tom đã thắp nến lên.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:2647466",
+    "example_vi": "tatoeba-vie:8996694",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:light",
+    "participle": "kaikki-viwiktionary:lit",
+    "past": "kaikki-viwiktionary:lit",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:sit",
+   "base": "sit",
+   "past": [
+    "sat"
+   ],
+   "participle": [
+    "sat"
+   ],
+   "group": "abb-vowel",
+   "rank": 356,
+   "meaning_vi": "ngồi; đậu (chim)",
+   "example_en": "We sat in the front row.",
+   "example_form": "sat",
+   "example_vi": "Chúng tôi đã ngồi ở hàng ghế đầu.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:sit",
+    "participle": "kaikki-viwiktionary:sat",
+    "past": "kaikki-viwiktionary:sat",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:break",
+   "base": "break",
+   "past": [
+    "broke"
+   ],
+   "participle": [
+    "broken"
+   ],
+   "group": "abc-en",
+   "rank": 368,
+   "meaning_vi": "làm gãy, bẻ gãy, làm đứt, làm vỡ, đập vỡ",
+   "example_en": "The vase she broke is my aunt's.",
+   "example_form": "broke",
+   "example_vi": "Bình hoa mà nó làm bể là của dì tôi.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1437567",
+    "example_vi": "tatoeba-vie:1558409",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:break",
+    "participle": "ngsl",
+    "past": "kaikki-viwiktionary:broke",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:win",
+   "base": "win",
+   "past": [
+    "won"
+   ],
+   "participle": [
+    "won"
+   ],
+   "group": "abb-vowel",
+   "rank": 377,
+   "meaning_vi": "thắng, giành được",
+   "example_en": "Yes! I won twice in a row!",
+   "example_form": "won",
+   "example_vi": "Hay quá! Tôi thắng hai lần liền!",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:2128",
+    "example_vi": "tatoeba-vie:5914",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:drive",
+   "base": "drive",
+   "past": [
+    "drove"
+   ],
+   "participle": [
+    "driven"
+   ],
+   "group": "abc-en",
+   "rank": 387,
+   "meaning_vi": "lái xe",
+   "example_en": "Tom drove his truck up the hill.",
+   "example_form": "drove",
+   "example_vi": "Tom lái chiếc xe tải của anh ta lên ngọn đồi.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:7543694",
+    "example_vi": "tatoeba-vie:13791108",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:sell",
+   "base": "sell",
+   "past": [
+    "sold"
+   ],
+   "participle": [
+    "sold"
+   ],
+   "group": "abb-td",
+   "rank": 418,
+   "meaning_vi": "bán",
+   "example_en": "The milk is sold in glass bottles.",
+   "example_form": "sold",
+   "example_vi": "Sữa được bán theo chai thuỷ tinh.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:13585366",
+    "example_vi": "tatoeba-vie:13587395",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:choose",
+   "base": "choose",
+   "past": [
+    "chose"
+   ],
+   "participle": [
+    "chosen"
+   ],
+   "group": "abc-en",
+   "rank": 447,
+   "meaning_vi": "chọn, lựa chọn, kén chọn; thách muốn",
+   "example_en": "We chose Henry captain of our team.",
+   "example_form": "chose",
+   "example_vi": "Tụi tao đã chọn Henry làm đội trưởng của đội của tụi tao rồi.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:248288",
+    "example_vi": "tatoeba-vie:1550254",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:choose",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:bear",
+   "base": "bear",
+   "past": [
+    "bore"
+   ],
+   "participle": [
+    "borne",
+    "born"
+   ],
+   "group": "other",
+   "rank": 455,
+   "meaning_vi": "chịu đựng; sinh (con)",
+   "example_en": "Al Gore was born in Washington, DC.",
+   "example_form": "born",
+   "example_vi": "Al Gore được sinh ra ở Washington, D.C.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:804269",
+    "example_vi": "tatoeba-vie:1542944",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:cut",
+   "base": "cut",
+   "past": [
+    "cut"
+   ],
+   "participle": [
+    "cut"
+   ],
+   "group": "aaa",
+   "rank": 456,
+   "meaning_vi": "cắt; cắt giảm",
+   "example_en": "He is collecting the grass that he had cut with a sickle.",
+   "example_form": "cut",
+   "example_vi": "Anh ấy đang lượm cỏ vừa gặt bằng liềm.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:13875696",
+    "example_vi": "tatoeba-vie:13875739",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:rise",
+   "base": "rise",
+   "past": [
+    "rose"
+   ],
+   "participle": [
+    "risen"
+   ],
+   "group": "abc-en",
+   "rank": 462,
+   "meaning_vi": "dậy, trở dậy, đứng dậy, đứng lên; mọc (mặt trời, mặt trăng )",
+   "example_en": "Prices have risen sharply this year.",
+   "example_form": "risen",
+   "example_vi": "Giá cả đã tăng mạnh trong năm nay.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:rise",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:eat",
+   "base": "eat",
+   "past": [
+    "ate"
+   ],
+   "participle": [
+    "eaten"
+   ],
+   "group": "abc-en",
+   "rank": 476,
+   "meaning_vi": "ăn",
+   "example_en": "You shouldn't have eaten the fish raw.",
+   "example_form": "eaten",
+   "example_vi": "Đáng lẽ bạn không nên ăn cá sống.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:16606",
+    "example_vi": "tatoeba-vie:1547264",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "kaikki-viwiktionary:ate",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:draw",
+   "base": "draw",
+   "past": [
+    "drew"
+   ],
+   "participle": [
+    "drawn"
+   ],
+   "group": "abc-en",
+   "rank": 481,
+   "meaning_vi": "kéo; kéo, lôi kéo, thu hút, lôi cuốn",
+   "example_en": "Mary drew a house and a tree.",
+   "example_form": "drew",
+   "example_vi": "Mary vẽ một ngôi nhà và một cái cây.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:3562521",
+    "example_vi": "tatoeba-vie:13342813",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:draw",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:wear",
+   "base": "wear",
+   "past": [
+    "wore"
+   ],
+   "participle": [
+    "worn"
+   ],
+   "group": "abc-en",
+   "rank": 526,
+   "meaning_vi": "mang, đeo; mặc; để (râu, tóc); đội (mũ)",
+   "example_en": "He wore a cap on his head.",
+   "example_form": "wore",
+   "example_vi": "Anh ấy đã đội một chiếc mũ lưỡi trai trên đầu.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:11295351",
+    "example_vi": "tatoeba-vie:11295354",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:wear",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:teach",
+   "base": "teach",
+   "past": [
+    "taught"
+   ],
+   "participle": [
+    "taught"
+   ],
+   "group": "abb-ought",
+   "rank": 539,
+   "meaning_vi": "dạy, dạy học; dạy bảo, dạy dỗ",
+   "example_en": "Tom taught Mary how to drive.",
+   "example_form": "taught",
+   "example_vi": "Tom đã dạy Mary cách lái ô tô.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:2821370",
+    "example_vi": "tatoeba-vie:9867703",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:teach",
+    "participle": "kaikki-viwiktionary:taught",
+    "past": "kaikki-viwiktionary:taught",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:lie",
+   "base": "lie",
+   "past": [
+    "lay"
+   ],
+   "participle": [
+    "lain"
+   ],
+   "group": "other",
+   "rank": 582,
+   "meaning_vi": "nằm (V2 lay, V3 lain)",
+   "example_en": "He lay down next to me.",
+   "example_form": "lay",
+   "example_vi": "Anh ấy nằm xuống ngay cạnh tôi.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:8994987",
+    "example_vi": "tatoeba-vie:8995766",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:fight",
+   "base": "fight",
+   "past": [
+    "fought"
+   ],
+   "participle": [
+    "fought"
+   ],
+   "group": "abb-ought",
+   "rank": 595,
+   "meaning_vi": "đấu tranh, chiến đấu, đánh nhau",
+   "example_en": "They fought hard for equal pay.",
+   "example_form": "fought",
+   "example_vi": "Họ đã đấu tranh quyết liệt đòi trả lương bình đẳng.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:fight",
+    "participle": "kaikki-viwiktionary:fought",
+    "past": "kaikki-viwiktionary:fought",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:forget",
+   "base": "forget",
+   "past": [
+    "forgot"
+   ],
+   "participle": [
+    "forgotten"
+   ],
+   "group": "abc-en",
+   "rank": 651,
+   "meaning_vi": "quên",
+   "example_en": "I almost forgot to do my homework.",
+   "example_form": "forgot",
+   "example_vi": "Tôi suýt quên làm bài tập.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1887075",
+    "example_vi": "tatoeba-vie:5772439",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:forgotten",
+    "past": "kaikki-viwiktionary:forgot",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:drink",
+   "base": "drink",
+   "past": [
+    "drank"
+   ],
+   "participle": [
+    "drunk"
+   ],
+   "group": "abc-iau",
+   "rank": 655,
+   "meaning_vi": "uống (rượu, nước )",
+   "example_en": "He drank orange juice instead of lemonade.",
+   "example_form": "drank",
+   "example_vi": "Anh ấy uống nước cam ép thay vì nước chanh đường.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:13656736",
+    "example_vi": "tatoeba-vie:13657107",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:drink",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:catch",
+   "base": "catch",
+   "past": [
+    "caught"
+   ],
+   "participle": [
+    "caught"
+   ],
+   "group": "abb-ought",
+   "rank": 683,
+   "meaning_vi": "bắt, chụp lấy; kịp (tàu, xe)",
+   "example_en": "I caught the last bus home.",
+   "example_form": "caught",
+   "example_vi": "Tôi đã kịp chuyến xe buýt cuối về nhà.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:caught",
+    "past": "kaikki-viwiktionary:caught",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:hit",
+   "base": "hit",
+   "past": [
+    "hit"
+   ],
+   "participle": [
+    "hit"
+   ],
+   "group": "aaa",
+   "rank": 695,
+   "meaning_vi": "đánh, đập trúng; va phải",
+   "example_en": "The company was hit hard by the recession.",
+   "example_form": "hit",
+   "example_vi": "Công ty bị cuộc suy thoái tác động nặng nề.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:fit",
+   "base": "fit",
+   "past": [
+    "fit",
+    "fitted"
+   ],
+   "participle": [
+    "fit",
+    "fitted"
+   ],
+   "group": "aaa",
+   "rank": 700,
+   "meaning_vi": "hợp, vừa; làm cho hợp, làm cho vừa",
+   "example_en": "The new shelf fitted perfectly in the corner.",
+   "example_form": "fitted",
+   "example_vi": "Chiếc kệ mới vừa khít ở góc phòng.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:fit",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:prove",
+   "base": "prove",
+   "past": [
+    "proved"
+   ],
+   "participle": [
+    "proven",
+    "proved"
+   ],
+   "group": "abc-en",
+   "rank": 748,
+   "meaning_vi": "chứng minh; hóa ra là",
+   "example_en": "The plan has proven successful.",
+   "example_form": "proven",
+   "example_vi": "Kế hoạch đã chứng tỏ là thành công.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:proven",
+    "past": "kaikki-viwiktionary:proved",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:strike",
+   "base": "strike",
+   "past": [
+    "struck"
+   ],
+   "participle": [
+    "struck"
+   ],
+   "group": "abb-vowel",
+   "rank": 776,
+   "meaning_vi": "đánh, đập; đánh, điểm",
+   "example_en": "He struck a match.",
+   "example_form": "struck",
+   "example_vi": "Anh ấy đã quẹt diêm.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:292918",
+    "example_vi": "tatoeba-vie:9003271",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:strike",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:seek",
+   "base": "seek",
+   "past": [
+    "sought"
+   ],
+   "participle": [
+    "sought"
+   ],
+   "group": "abb-ought",
+   "rank": 778,
+   "meaning_vi": "tìm, đi tìm, tìm kiếm, cố tìm cho được",
+   "example_en": "We have sought advice from a lawyer.",
+   "example_form": "sought",
+   "example_vi": "Chúng tôi đã xin tư vấn của luật sư.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:seek",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:sleep",
+   "base": "sleep",
+   "past": [
+    "slept"
+   ],
+   "participle": [
+    "slept"
+   ],
+   "group": "abb-td",
+   "rank": 827,
+   "meaning_vi": "ngủ; ngủ giấc ngàn thu",
+   "example_en": "The movie was boring so I slept.",
+   "example_form": "slept",
+   "example_vi": "Bộ phim tẻ nhạt quá nên tôi đã ngủ thiếp đi.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:11273270",
+    "example_vi": "tatoeba-vie:11273274",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:sleep",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:throw",
+   "base": "throw",
+   "past": [
+    "threw"
+   ],
+   "participle": [
+    "thrown"
+   ],
+   "group": "abc-en",
+   "rank": 853,
+   "meaning_vi": "ném, vứt, quăng, quẳng, liệng, lao; vật ngã",
+   "example_en": "He was thrown in prison for robbery.",
+   "example_form": "thrown",
+   "example_vi": "Anh ta bị bỏ tù vì ăn trộm.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1948402",
+    "example_vi": "tatoeba-vie:516973",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:throw",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:sing",
+   "base": "sing",
+   "past": [
+    "sang"
+   ],
+   "participle": [
+    "sung"
+   ],
+   "group": "abc-iau",
+   "rank": 873,
+   "meaning_vi": "hát, ca hát; ca ngợi",
+   "example_en": "We sang as we walked.",
+   "example_form": "sang",
+   "example_vi": "Chúng tôi đã vừa đi bộ vừa hát.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:263272",
+    "example_vi": "tatoeba-vie:8978276",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:sing",
+    "participle": "ngsl",
+    "past": "kaikki-viwiktionary:sang",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:fly",
+   "base": "fly",
+   "past": [
+    "flew"
+   ],
+   "participle": [
+    "flown"
+   ],
+   "group": "abc-en",
+   "rank": 881,
+   "meaning_vi": "bay; đi máy bay, đáp máy bay",
+   "example_en": "This is the second time I've flown.",
+   "example_form": "flown",
+   "example_vi": "Đây là lần thứ hai tôi bay.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:318013",
+    "example_vi": "tatoeba-vie:3839324",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:fly",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:ring",
+   "base": "ring",
+   "past": [
+    "rang"
+   ],
+   "participle": [
+    "rung"
+   ],
+   "group": "abc-iau",
+   "rank": 945,
+   "meaning_vi": "rung chuông; gọi điện",
+   "example_en": "Someone rang the doorbell.",
+   "example_form": "rang",
+   "example_vi": "Ai đó đã bấm chuông cửa.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:dream",
+   "base": "dream",
+   "past": [
+    "dreamt",
+    "dreamed"
+   ],
+   "participle": [
+    "dreamt",
+    "dreamed"
+   ],
+   "group": "abb-td",
+   "rank": 966,
+   "meaning_vi": "mơ, nằm mơ thấy; mơ màng, mơ mộng, vẩn vơ",
+   "example_en": "I dreamt about you.",
+   "example_form": "dreamt",
+   "example_vi": "Tôi mơ đến bạn.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:2022",
+    "example_vi": "tatoeba-vie:5882",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:dream",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:shoot",
+   "base": "shoot",
+   "past": [
+    "shot"
+   ],
+   "participle": [
+    "shot"
+   ],
+   "group": "abb-vowel",
+   "rank": 1003,
+   "meaning_vi": "bắn; chụp (ảnh), quay (phim)",
+   "example_en": "The photographer shot the whole event.",
+   "example_form": "shot",
+   "example_vi": "Nhiếp ảnh gia đã chụp toàn bộ sự kiện.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:stick",
+   "base": "stick",
+   "past": [
+    "stuck"
+   ],
+   "participle": [
+    "stuck"
+   ],
+   "group": "abb-vowel",
+   "rank": 1010,
+   "meaning_vi": "dán, dính; đâm, cắm",
+   "example_en": "A fish bone has stuck in my throat.",
+   "example_form": "stuck",
+   "example_vi": "Một chiếc xương cá mắc kẹt trong cổ họng của tôi.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1602365",
+    "example_vi": "tatoeba-vie:11414447",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:wind",
+   "base": "wind",
+   "past": [
+    "wound"
+   ],
+   "participle": [
+    "wound"
+   ],
+   "group": "abb-vowel",
+   "rank": 1013,
+   "meaning_vi": "lên dây, quấn; (đường) uốn lượn",
+   "example_en": "He wound the clock before going to bed.",
+   "example_form": "wound",
+   "example_vi": "Ông ấy lên dây đồng hồ trước khi đi ngủ.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:wound",
+    "past": "kaikki-viwiktionary:wound",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:beat",
+   "base": "beat",
+   "past": [
+    "beat"
+   ],
+   "participle": [
+    "beaten"
+   ],
+   "group": "abc-en",
+   "rank": 1035,
+   "meaning_vi": "đánh bại; đánh, đập",
+   "example_en": "Our team has beaten the champions.",
+   "example_form": "beaten",
+   "example_vi": "Đội chúng tôi đã đánh bại nhà vô địch.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:ride",
+   "base": "ride",
+   "past": [
+    "rode"
+   ],
+   "participle": [
+    "ridden"
+   ],
+   "group": "abc-en",
+   "rank": 1050,
+   "meaning_vi": "đi ngựa, cưỡi ngựa; cưỡi lên",
+   "example_en": "Tom rode his motorcycle to church.",
+   "example_form": "rode",
+   "example_vi": "Tom lái xe máy đến nhà thờ.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:10099992",
+    "example_vi": "tatoeba-vie:13897625",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:ride",
+    "participle": "kaikki-viwiktionary:ridden",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:hang",
+   "base": "hang",
+   "past": [
+    "hung"
+   ],
+   "participle": [
+    "hung"
+   ],
+   "group": "abb-vowel",
+   "rank": 1085,
+   "meaning_vi": "treo",
+   "example_en": "The fronts of the houses were hung with flags.",
+   "example_form": "hung",
+   "example_vi": "mặt tiền các ngôi nhà đều đã được treo cờ.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:24109",
+    "example_vi": "tatoeba-vie:1510566",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:lay",
+   "base": "lay",
+   "past": [
+    "laid"
+   ],
+   "participle": [
+    "laid"
+   ],
+   "group": "abb-td",
+   "rank": 1105,
+   "meaning_vi": "đặt, để; đẻ (trứng)",
+   "example_en": "The workers have laid a new floor.",
+   "example_form": "laid",
+   "example_vi": "Công nhân đã lát sàn mới.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:speed",
+   "base": "speed",
+   "past": [
+    "sped",
+    "speeded"
+   ],
+   "participle": [
+    "sped",
+    "speeded"
+   ],
+   "group": "abb-vowel",
+   "rank": 1106,
+   "meaning_vi": "chạy nhanh, tăng tốc",
+   "example_en": "The new system has sped up delivery.",
+   "example_form": "sped",
+   "example_vi": "Hệ thống mới đã đẩy nhanh việc giao hàng.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:feed",
+   "base": "feed",
+   "past": [
+    "fed"
+   ],
+   "participle": [
+    "fed"
+   ],
+   "group": "abb-vowel",
+   "rank": 1149,
+   "meaning_vi": "cho ăn, nuôi",
+   "example_en": "Tom fed his leftovers to his dog.",
+   "example_form": "fed",
+   "example_vi": "Tom đã cho chó ăn đồ thừa của mình",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:237380",
+    "example_vi": "tatoeba-vie:6484687",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:mistake",
+   "base": "mistake",
+   "past": [
+    "mistook"
+   ],
+   "participle": [
+    "mistaken"
+   ],
+   "group": "abc-en",
+   "rank": 1152,
+   "meaning_vi": "phạm sai lầm, phạm lỗi; hiểu sai, hiểu lầm",
+   "example_en": "I mistook him for his brother.",
+   "example_form": "mistook",
+   "example_vi": "Tôi đã nhầm anh ấy với anh trai anh ấy.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:mistake",
+    "participle": "ai",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:spread",
+   "base": "spread",
+   "past": [
+    "spread"
+   ],
+   "participle": [
+    "spread"
+   ],
+   "group": "aaa",
+   "rank": 1197,
+   "meaning_vi": "trải ra; lan truyền",
+   "example_en": "The news has spread quickly.",
+   "example_form": "spread",
+   "example_vi": "Tin tức đã lan truyền nhanh chóng.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:hide",
+   "base": "hide",
+   "past": [
+    "hid"
+   ],
+   "participle": [
+    "hidden"
+   ],
+   "group": "abc-en",
+   "rank": 1247,
+   "meaning_vi": "giấu, trốn",
+   "example_en": "The money was hidden beneath the floorboards.",
+   "example_form": "hidden",
+   "example_vi": "Tiền đã bị giấu dưới ván sàn.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:18584",
+    "example_vi": "tatoeba-vie:10712851",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:hidden",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:burn",
+   "base": "burn",
+   "past": [
+    "burnt",
+    "burned"
+   ],
+   "participle": [
+    "burnt",
+    "burned"
+   ],
+   "group": "abb-td",
+   "rank": 1280,
+   "meaning_vi": "đốt, cháy",
+   "example_en": "The house was burnt to ashes.",
+   "example_form": "burnt",
+   "example_vi": "Ngôi nhà đã cháy thành tro.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:49358",
+    "example_vi": "tatoeba-vie:13870211",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:spring",
+   "base": "spring",
+   "past": [
+    "sprang"
+   ],
+   "participle": [
+    "sprung"
+   ],
+   "group": "abc-iau",
+   "rank": 1332,
+   "meaning_vi": "nhảy bật; nảy sinh",
+   "example_en": "He sprang out of bed when the alarm rang.",
+   "example_form": "sprang",
+   "example_vi": "Anh ấy bật dậy khỏi giường khi chuông báo reo.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:blow",
+   "base": "blow",
+   "past": [
+    "blew"
+   ],
+   "participle": [
+    "blown"
+   ],
+   "group": "abc-en",
+   "rank": 1363,
+   "meaning_vi": "thổi",
+   "example_en": "His hat was blown off by the strong wind.",
+   "example_form": "blown",
+   "example_vi": "Cơn gió mạnh thổi bay chiếc mũ của anh ấy.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:12273306",
+    "example_vi": "tatoeba-vie:13173244",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:blown",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:swim",
+   "base": "swim",
+   "past": [
+    "swam"
+   ],
+   "participle": [
+    "swum"
+   ],
+   "group": "abc-iau",
+   "rank": 1391,
+   "meaning_vi": "bơi; nổi",
+   "example_en": "Tom has never swum in our pool.",
+   "example_form": "swum",
+   "example_vi": "Tom chưa bao giờ bơi tại bể bơi của chúng tôi.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:3474594",
+    "example_vi": "tatoeba-vie:9010330",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:swim",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:bind",
+   "base": "bind",
+   "past": [
+    "bound"
+   ],
+   "participle": [
+    "bound"
+   ],
+   "group": "abb-vowel",
+   "rank": 1411,
+   "meaning_vi": "buộc, trói; ràng buộc",
+   "example_en": "We are bound to obey laws.",
+   "example_form": "bound",
+   "example_vi": "Chúng tôi buộc phải tuân theo luật.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:249366",
+    "example_vi": "tatoeba-vie:4611325",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:hurt",
+   "base": "hurt",
+   "past": [
+    "hurt"
+   ],
+   "participle": [
+    "hurt"
+   ],
+   "group": "aaa",
+   "rank": 1421,
+   "meaning_vi": "làm đau, làm bị thương; bị đau",
+   "example_en": "I hurt my shoulder yesterday.",
+   "example_form": "hurt",
+   "example_vi": "Hôm qua tôi bị đau vai.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:5597141",
+    "example_vi": "tatoeba-vie:11325128",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:tear",
+   "base": "tear",
+   "past": [
+    "tore"
+   ],
+   "participle": [
+    "torn"
+   ],
+   "group": "abc-en",
+   "rank": 1470,
+   "meaning_vi": "xé, làm rách",
+   "example_en": "I tore the paper into pieces.",
+   "example_form": "tore",
+   "example_vi": "Tôi đã xé tờ giấy đó ra thành từng mảnh.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:258834",
+    "example_vi": "tatoeba-vie:10235852",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:shake",
+   "base": "shake",
+   "past": [
+    "shook"
+   ],
+   "participle": [
+    "shaken"
+   ],
+   "group": "abc-en",
+   "rank": 1474,
+   "meaning_vi": "rung, lắc, làm rung, lúc lắc, lung lay, lay động; giũ",
+   "example_en": "We shook hands after the meeting.",
+   "example_form": "shook",
+   "example_vi": "Chúng tôi bắt tay sau cuộc họp.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:shake",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:wake",
+   "base": "wake",
+   "past": [
+    "woke"
+   ],
+   "participle": [
+    "woken"
+   ],
+   "group": "abc-en",
+   "rank": 1508,
+   "meaning_vi": "thức giấc, thức dậy, tỉnh dậy; đánh thức",
+   "example_en": "I went swimming after I woke up.",
+   "example_form": "woke",
+   "example_vi": "Tôi đi bơi sau khi thức dậy.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:453333",
+    "example_vi": "tatoeba-vie:1551870",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:wake",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:cast",
+   "base": "cast",
+   "past": [
+    "cast"
+   ],
+   "participle": [
+    "cast"
+   ],
+   "group": "aaa",
+   "rank": 1618,
+   "meaning_vi": "quăng, ném, liệng, thả; lột, tuột, mất, bỏ, thay",
+   "example_en": "The members have cast their votes.",
+   "example_form": "cast",
+   "example_vi": "Các thành viên đã bỏ phiếu.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:cast",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:arise",
+   "base": "arise",
+   "past": [
+    "arose"
+   ],
+   "participle": [
+    "arisen"
+   ],
+   "group": "abc-en",
+   "rank": 1629,
+   "meaning_vi": "phát sinh, nảy sinh",
+   "example_en": "A problem has arisen with your order.",
+   "example_form": "arisen",
+   "example_vi": "Đơn hàng của bạn đã phát sinh một vấn đề.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:arisen",
+    "past": "kaikki-viwiktionary:arose",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:steal",
+   "base": "steal",
+   "past": [
+    "stole"
+   ],
+   "participle": [
+    "stolen"
+   ],
+   "group": "abc-en",
+   "rank": 1707,
+   "meaning_vi": "ăn cắp, ăn trộm",
+   "example_en": "Tom is saying we stole his dog.",
+   "example_form": "stole",
+   "example_vi": "Tom đang nói rằng chúng tôi đã trộm con chó của anh ấy.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:5497099",
+    "example_vi": "tatoeba-vie:10311871",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:steal",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:shut",
+   "base": "shut",
+   "past": [
+    "shut"
+   ],
+   "participle": [
+    "shut"
+   ],
+   "group": "aaa",
+   "rank": 1775,
+   "meaning_vi": "đóng, khép",
+   "example_en": "The factory was shut last year.",
+   "example_form": "shut",
+   "example_vi": "Nhà máy đã đóng cửa vào năm ngoái.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:smell",
+   "base": "smell",
+   "past": [
+    "smelt",
+    "smelled"
+   ],
+   "participle": [
+    "smelt",
+    "smelled"
+   ],
+   "group": "abb-td",
+   "rank": 1791,
+   "meaning_vi": "ngửi; có mùi",
+   "example_en": "I smelled something burning in the kitchen.",
+   "example_form": "smelled",
+   "example_vi": "Tôi ngửi thấy có gì đó đang cháy trong bếp.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:smelt",
+    "past": "kaikki-viwiktionary:smelt",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:freeze",
+   "base": "freeze",
+   "past": [
+    "froze"
+   ],
+   "participle": [
+    "frozen"
+   ],
+   "group": "abc-en",
+   "rank": 1856,
+   "meaning_vi": "đóng băng; đông lại (vì lạnh), lạnh cứng",
+   "example_en": "The lake has frozen over.",
+   "example_form": "frozen",
+   "example_vi": "Mặt hồ đã đóng băng.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:freeze",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:slide",
+   "base": "slide",
+   "past": [
+    "slid"
+   ],
+   "participle": [
+    "slid"
+   ],
+   "group": "abb-vowel",
+   "rank": 1897,
+   "meaning_vi": "trượt, tuột, chuyển động nhẹ nhàng; lướt qua, đi lướt",
+   "example_en": "He slid the document across the desk.",
+   "example_form": "slid",
+   "example_vi": "Anh ấy đẩy tài liệu trượt qua bàn.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:slide",
+    "participle": "kaikki-viwiktionary:slid",
+    "past": "kaikki-viwiktionary:slid",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:split",
+   "base": "split",
+   "past": [
+    "split"
+   ],
+   "participle": [
+    "split"
+   ],
+   "group": "aaa",
+   "rank": 1936,
+   "meaning_vi": "chia, tách",
+   "example_en": "Tom and Mary split up last week.",
+   "example_form": "split",
+   "example_vi": "Tom và Mary đã chia tay vào tuần trước.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:7347605",
+    "example_vi": "tatoeba-vie:9849967",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:swing",
+   "base": "swing",
+   "past": [
+    "swung"
+   ],
+   "participle": [
+    "swung"
+   ],
+   "group": "abb-vowel",
+   "rank": 1937,
+   "meaning_vi": "đu đưa, vung",
+   "example_en": "The door swung open slowly.",
+   "example_form": "swung",
+   "example_vi": "Cánh cửa từ từ mở ra.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:bet",
+   "base": "bet",
+   "past": [
+    "bet",
+    "betted"
+   ],
+   "participle": [
+    "bet",
+    "betted"
+   ],
+   "group": "aaa",
+   "rank": 1958,
+   "meaning_vi": "đánh cược, cá cược",
+   "example_en": "I bet him ten dollars that it would rain.",
+   "example_form": "bet",
+   "example_vi": "Tôi đã cá với anh ấy mười đô là trời sẽ mưa.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:spell",
+   "base": "spell",
+   "past": [
+    "spelt",
+    "spelled"
+   ],
+   "participle": [
+    "spelt",
+    "spelled"
+   ],
+   "group": "abb-td",
+   "rank": 1972,
+   "meaning_vi": "đánh vần",
+   "example_en": "You have spelled my name correctly.",
+   "example_form": "spelled",
+   "example_vi": "Bạn đã đánh vần đúng tên tôi.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:lean",
+   "base": "lean",
+   "past": [
+    "leant",
+    "leaned"
+   ],
+   "participle": [
+    "leant",
+    "leaned"
+   ],
+   "group": "abb-td",
+   "rank": 1974,
+   "meaning_vi": "dựa, nghiêng",
+   "example_en": "She leaned against the wall and waited.",
+   "example_form": "leaned",
+   "example_vi": "Cô ấy dựa vào tường và chờ.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:upset",
+   "base": "upset",
+   "past": [
+    "upset"
+   ],
+   "participle": [
+    "upset"
+   ],
+   "group": "aaa",
+   "rank": 2025,
+   "meaning_vi": "làm buồn lòng; làm đổ, làm đảo lộn",
+   "example_en": "She was upset by his remarks.",
+   "example_form": "upset",
+   "example_vi": "Cô ấy buồn vì những lời nhận xét của anh ta.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:undertake",
+   "base": "undertake",
+   "past": [
+    "undertook"
+   ],
+   "participle": [
+    "undertaken"
+   ],
+   "group": "abc-en",
+   "rank": 2036,
+   "meaning_vi": "làm, thực hiện; đảm nhiệm, nhận làm, cam kết, kiêm nhiệm",
+   "example_en": "She undertook the responsibility for the project.",
+   "example_form": "undertook",
+   "example_vi": "Cô ấy nhận trách nhiệm về dự án đó.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:311186",
+    "example_vi": "tatoeba-vie:3839325",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:undertake",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:sink",
+   "base": "sink",
+   "past": [
+    "sank"
+   ],
+   "participle": [
+    "sunk"
+   ],
+   "group": "abc-iau",
+   "rank": 2105,
+   "meaning_vi": "chìm; làm chìm",
+   "example_en": "The boat sank near the harbor.",
+   "example_form": "sank",
+   "example_vi": "Chiếc thuyền chìm gần bến cảng.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:sweep",
+   "base": "sweep",
+   "past": [
+    "swept"
+   ],
+   "participle": [
+    "swept"
+   ],
+   "group": "abb-td",
+   "rank": 2136,
+   "meaning_vi": "quét",
+   "example_en": "Tom swept the kitchen floor while Mary washed the dishes.",
+   "example_form": "swept",
+   "example_vi": "Lúc đó, Tom quét sàn phòng bếp trong khi Mary rửa bát.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1092845",
+    "example_vi": "tatoeba-vie:9033705",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:swept",
+    "past": "kaikki-viwiktionary:swept",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:withdraw",
+   "base": "withdraw",
+   "past": [
+    "withdrew"
+   ],
+   "participle": [
+    "withdrawn"
+   ],
+   "group": "abc-en",
+   "rank": 2163,
+   "meaning_vi": "rút, rút khỏi; rút, rút lui",
+   "example_en": "Tom withdrew three hundred dollars from his personal account yesterday.",
+   "example_form": "withdrew",
+   "example_vi": "Tom đã rút ba trăm đô từ tài khoản cá nhân của anh ấy ngày hôm qua.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:2537061",
+    "example_vi": "tatoeba-vie:13841634",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:withdraw",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:bid",
+   "base": "bid",
+   "past": [
+    "bid"
+   ],
+   "participle": [
+    "bid"
+   ],
+   "group": "aaa",
+   "rank": 2197,
+   "meaning_vi": "đặt giá, đấu thầu",
+   "example_en": "They have bid for the contract.",
+   "example_form": "bid",
+   "example_vi": "Họ đã đấu thầu hợp đồng đó.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:breed",
+   "base": "breed",
+   "past": [
+    "bred"
+   ],
+   "participle": [
+    "bred"
+   ],
+   "group": "abb-vowel",
+   "rank": 2198,
+   "meaning_vi": "nhân giống, chăn nuôi; sinh sản",
+   "example_en": "These horses were bred for racing.",
+   "example_form": "bred",
+   "example_vi": "Những con ngựa này được nhân giống để đua.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:bred",
+    "past": "kaikki-viwiktionary:bred",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:overcome",
+   "base": "overcome",
+   "past": [
+    "overcame"
+   ],
+   "participle": [
+    "overcome"
+   ],
+   "group": "aba",
+   "rank": 2222,
+   "meaning_vi": "thắng, chiến thắng; vượt qua, khắc phục (khó khăn )",
+   "example_en": "She has overcome many difficulties.",
+   "example_form": "overcome",
+   "example_vi": "Cô ấy đã vượt qua nhiều khó khăn.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:overcome",
+    "participle": "ai",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:broadcast",
+   "base": "broadcast",
+   "past": [
+    "broadcast"
+   ],
+   "participle": [
+    "broadcast"
+   ],
+   "group": "aaa",
+   "rank": 2260,
+   "meaning_vi": "phát sóng, phát thanh, truyền hình",
+   "example_en": "The match was broadcast live on television.",
+   "example_form": "broadcast",
+   "example_vi": "Trận đấu đã được truyền hình trực tiếp.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:bend",
+   "base": "bend",
+   "past": [
+    "bent"
+   ],
+   "participle": [
+    "bent"
+   ],
+   "group": "abb-td",
+   "rank": 2268,
+   "meaning_vi": "cúi xuống; cong xuống; uốn cong, làm cong",
+   "example_en": "I bent over to take the pen.",
+   "example_form": "bent",
+   "example_vi": "Tôi cúi xuống để nhặt cái bút.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:3835270",
+    "example_vi": "tatoeba-vie:3839508",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:bend",
+    "participle": "kaikki-viwiktionary:bent",
+    "past": "kaikki-viwiktionary:bent",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:lend",
+   "base": "lend",
+   "past": [
+    "lent"
+   ],
+   "participle": [
+    "lent"
+   ],
+   "group": "abb-td",
+   "rank": 2305,
+   "meaning_vi": "cho vay, cho mượn; thêm phần, thêm vào",
+   "example_en": "He lent me the money quite willingly.",
+   "example_form": "lent",
+   "example_vi": "Anh ta rất sẵn lòng cho tôi vay tiền.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:303827",
+    "example_vi": "tatoeba-vie:1542996",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:lend",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:dig",
+   "base": "dig",
+   "past": [
+    "dug"
+   ],
+   "participle": [
+    "dug"
+   ],
+   "group": "abb-vowel",
+   "rank": 2331,
+   "meaning_vi": "đào bới, xới, cuốc (đất ); thúc, ấn sâu, thọc sâu",
+   "example_en": "He dug a hole.",
+   "example_form": "dug",
+   "example_vi": "Anh ấy đã đào một cái hố.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:295871",
+    "example_vi": "tatoeba-vie:9739502",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:dig",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:forecast",
+   "base": "forecast",
+   "past": [
+    "forecast"
+   ],
+   "participle": [
+    "forecast"
+   ],
+   "group": "aaa",
+   "rank": 2369,
+   "meaning_vi": "dự đoán, đoán trước; dự báo",
+   "example_en": "Analysts had forecast a rise in sales.",
+   "example_form": "forecast",
+   "example_vi": "Các nhà phân tích đã dự báo doanh số tăng.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:forecast",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:rid",
+   "base": "rid",
+   "past": [
+    "rid"
+   ],
+   "participle": [
+    "rid"
+   ],
+   "group": "aaa",
+   "rank": 2403,
+   "meaning_vi": "loại bỏ, giải thoát",
+   "example_en": "We have finally rid the office of mice.",
+   "example_form": "rid",
+   "example_vi": "Cuối cùng chúng tôi đã diệt hết chuột trong văn phòng.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:burst",
+   "base": "burst",
+   "past": [
+    "burst"
+   ],
+   "participle": [
+    "burst"
+   ],
+   "group": "aaa",
+   "rank": 2436,
+   "meaning_vi": "nổ, vỡ tung",
+   "example_en": "The pipe burst during the night.",
+   "example_form": "burst",
+   "example_vi": "Đường ống đã vỡ trong đêm.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:shine",
+   "base": "shine",
+   "past": [
+    "shone"
+   ],
+   "participle": [
+    "shone"
+   ],
+   "group": "abb-vowel",
+   "rank": 2632,
+   "meaning_vi": "chiếu sáng, toả sáng, soi sáng; sáng, bóng",
+   "example_en": "The sun shone all afternoon.",
+   "example_form": "shone",
+   "example_vi": "Mặt trời chiếu sáng suốt buổi chiều.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:shine",
+    "participle": "kaikki-viwiktionary:shone",
+    "past": "kaikki-viwiktionary:shone",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:bite",
+   "base": "bite",
+   "past": [
+    "bit"
+   ],
+   "participle": [
+    "bitten"
+   ],
+   "group": "abc-en",
+   "rank": 2663,
+   "meaning_vi": "cắn",
+   "example_en": "I was bitten by a lot of insects in the forest.",
+   "example_form": "bitten",
+   "example_vi": "Tôi bị nhiều côn trùng cắn trong rừng.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:1163545",
+    "example_vi": "tatoeba-vie:8998934",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ngsl",
+    "past": "ai",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:leap",
+   "base": "leap",
+   "past": [
+    "leapt",
+    "leaped"
+   ],
+   "participle": [
+    "leapt",
+    "leaped"
+   ],
+   "group": "abb-td",
+   "rank": 2730,
+   "meaning_vi": "nhảy qua, vượt qua; bắt nhảy qua; nhảy xuống, lao xuống",
+   "example_en": "Share prices leapt after the announcement.",
+   "example_form": "leapt",
+   "example_vi": "Giá cổ phiếu tăng vọt sau thông báo.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:leap",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:swear",
+   "base": "swear",
+   "past": [
+    "swore"
+   ],
+   "participle": [
+    "sworn"
+   ],
+   "group": "abc-en",
+   "rank": 2735,
+   "meaning_vi": "thề, thề nguyền, tuyên thệ; bắt thề",
+   "example_en": "I swore I'd never tell anyone.",
+   "example_form": "swore",
+   "example_vi": "Tôi đã thề là sẽ không kể cho bất kỳ ai.",
+   "src": {
+    "base": "ngsl",
+    "example_en": "tatoeba-eng:2407162",
+    "example_vi": "tatoeba-vie:5172061",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:swear",
+    "participle": "ngsl",
+    "past": "ngsl",
+    "rank": "ngsl"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:quit",
+   "base": "quit",
+   "past": [
+    "quit",
+    "quitted"
+   ],
+   "participle": [
+    "quit",
+    "quitted"
+   ],
+   "group": "aaa",
+   "rank": 2736,
+   "meaning_vi": "nghỉ việc; bỏ, thôi",
+   "example_en": "If they had made Tom my boss I would have quit.",
+   "example_form": "quit",
+   "example_vi": "Nếu họ mà cho Tom lên làm sếp tôi thì tôi sẽ bỏ việc.",
+   "src": {
+    "base": "ai",
+    "example_en": "tatoeba-eng:13614776",
+    "example_vi": "tatoeba-vie:13615196",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:kneel",
+   "base": "kneel",
+   "past": [
+    "knelt",
+    "kneeled"
+   ],
+   "participle": [
+    "knelt",
+    "kneeled"
+   ],
+   "group": "abb-td",
+   "rank": 2737,
+   "meaning_vi": "quỳ, quỳ xuống ((cũng) to kneel down)",
+   "example_en": "We knelt down to pray.",
+   "example_form": "knelt",
+   "example_vi": "Chúng tôi đã quỳ xuống cầu nguyện.",
+   "src": {
+    "base": "ai",
+    "example_en": "tatoeba-eng:304885",
+    "example_vi": "tatoeba-vie:9011046",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:kneel",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:spill",
+   "base": "spill",
+   "past": [
+    "spilt",
+    "spilled"
+   ],
+   "participle": [
+    "spilt",
+    "spilled"
+   ],
+   "group": "abb-td",
+   "rank": 2738,
+   "meaning_vi": "làm tràn, làm đổ, đánh đổ (nước )",
+   "example_en": "I'm afraid I spilled coffee on the tablecloth.",
+   "example_form": "spilled",
+   "example_vi": "Xin lỗi, tôi đã làm đổ cà phê lên bàn mất rồi.",
+   "src": {
+    "base": "ai",
+    "example_en": "tatoeba-eng:56378",
+    "example_vi": "tatoeba-vie:9023385",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:spill",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:spoil",
+   "base": "spoil",
+   "past": [
+    "spoilt",
+    "spoiled"
+   ],
+   "participle": [
+    "spoilt",
+    "spoiled"
+   ],
+   "group": "abb-td",
+   "rank": 2739,
+   "meaning_vi": "làm hỏng; bị ôi thiu; nuông chiều",
+   "example_en": "Opening the refrigerator, I noticed the meat had spoiled.",
+   "example_form": "spoiled",
+   "example_vi": "Lúc mở tủ lạnh ra, tôi để ý thấy thịt trong tủ lạnh đã thiu rồi.",
+   "src": {
+    "base": "ai",
+    "example_en": "tatoeba-eng:326085",
+    "example_vi": "tatoeba-vie:9034193",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:creep",
+   "base": "creep",
+   "past": [
+    "crept"
+   ],
+   "participle": [
+    "crept"
+   ],
+   "group": "abb-td",
+   "rank": 2740,
+   "meaning_vi": "bò, trườn; đi rón rén, lén, lẻn ((nghĩa đen) & (nghĩa bóng))",
+   "example_en": "He crept into the room without a sound.",
+   "example_form": "crept",
+   "example_vi": "Anh ấy rón rén vào phòng không một tiếng động.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:creep",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:weep",
+   "base": "weep",
+   "past": [
+    "wept"
+   ],
+   "participle": [
+    "wept"
+   ],
+   "group": "abb-td",
+   "rank": 2741,
+   "meaning_vi": "khóc; có cành rủ xuống (cây)",
+   "example_en": "She wept all the night.",
+   "example_form": "wept",
+   "example_vi": "Cô ấy đã khóc suốt đêm.",
+   "src": {
+    "base": "ai",
+    "example_en": "tatoeba-eng:395913",
+    "example_vi": "tatoeba-vie:9778065",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:weep",
+    "participle": "kaikki-viwiktionary:wept",
+    "past": "kaikki-viwiktionary:wept",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:bleed",
+   "base": "bleed",
+   "past": [
+    "bled"
+   ],
+   "participle": [
+    "bled"
+   ],
+   "group": "abb-vowel",
+   "rank": 2742,
+   "meaning_vi": "chảy máu, mất máu; rỉ nhựa (cây cối)",
+   "example_en": "His finger bled for a few minutes.",
+   "example_form": "bled",
+   "example_vi": "Ngón tay anh ấy chảy máu vài phút.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:bleed",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:flee",
+   "base": "flee",
+   "past": [
+    "fled"
+   ],
+   "participle": [
+    "fled"
+   ],
+   "group": "abb-vowel",
+   "rank": 2743,
+   "meaning_vi": "chạy trốn, bỏ chạy; lẩn trốn; biến mất; qua đi, trôi qua",
+   "example_en": "At the age of seventeen, he fled his native village.",
+   "example_form": "fled",
+   "example_vi": "Năm 17 tuổi, anh ấy chạy trốn khỏi ngôi làng mà anh ấy được sinh ra.",
+   "src": {
+    "base": "ai",
+    "example_en": "tatoeba-eng:288390",
+    "example_vi": "tatoeba-vie:8976387",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:flee",
+    "participle": "ai",
+    "past": "kaikki-viwiktionary:fled",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:grind",
+   "base": "grind",
+   "past": [
+    "ground"
+   ],
+   "participle": [
+    "ground"
+   ],
+   "group": "abb-vowel",
+   "rank": 2744,
+   "meaning_vi": "xay, tán, nghiền; mài, giũa",
+   "example_en": "The coffee beans are ground every morning.",
+   "example_form": "ground",
+   "example_vi": "Hạt cà phê được xay mỗi sáng.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:grind",
+    "participle": "kaikki-viwiktionary:ground",
+    "past": "kaikki-viwiktionary:ground",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:sting",
+   "base": "sting",
+   "past": [
+    "stung"
+   ],
+   "participle": [
+    "stung"
+   ],
+   "group": "abb-vowel",
+   "rank": 2745,
+   "meaning_vi": "châm, chích, đốt; làm đau nhói; làm cay",
+   "example_en": "A bee stung me on the arm.",
+   "example_form": "stung",
+   "example_vi": "Một con ong đã đốt vào tay tôi.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:sting",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:withhold",
+   "base": "withhold",
+   "past": [
+    "withheld"
+   ],
+   "participle": [
+    "withheld"
+   ],
+   "group": "abb-vowel",
+   "rank": 2746,
+   "meaning_vi": "giữ lại, từ chối cấp",
+   "example_en": "The bank has withheld the payment.",
+   "example_form": "withheld",
+   "example_vi": "Ngân hàng đã giữ lại khoản thanh toán.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "kaikki-viwiktionary:withheld",
+    "past": "kaikki-viwiktionary:withheld",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:withstand",
+   "base": "withstand",
+   "past": [
+    "withstood"
+   ],
+   "participle": [
+    "withstood"
+   ],
+   "group": "abb-vowel",
+   "rank": 2747,
+   "meaning_vi": "chịu đựng, chống chọi",
+   "example_en": "The building has withstood several storms.",
+   "example_form": "withstood",
+   "example_vi": "Tòa nhà đã chịu được nhiều cơn bão.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:uphold",
+   "base": "uphold",
+   "past": [
+    "upheld"
+   ],
+   "participle": [
+    "upheld"
+   ],
+   "group": "abb-vowel",
+   "rank": 2748,
+   "meaning_vi": "ủng hộ, giữ nguyên (phán quyết, truyền thống)",
+   "example_en": "The court upheld the original decision.",
+   "example_form": "upheld",
+   "example_vi": "Tòa án đã giữ nguyên phán quyết ban đầu.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:overrun",
+   "base": "overrun",
+   "past": [
+    "overran"
+   ],
+   "participle": [
+    "overrun"
+   ],
+   "group": "aba",
+   "rank": 2749,
+   "meaning_vi": "tràn ngập; vượt quá (thời gian, ngân sách)",
+   "example_en": "The meeting overran by thirty minutes.",
+   "example_form": "overran",
+   "example_vi": "Cuộc họp kéo dài quá ba mươi phút.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:shrink",
+   "base": "shrink",
+   "past": [
+    "shrank",
+    "shrunk"
+   ],
+   "participle": [
+    "shrunk"
+   ],
+   "group": "abc-iau",
+   "rank": 2750,
+   "meaning_vi": "co lại, rút lại, ngắn lại; co vào, rút vào",
+   "example_en": "My sweater shrank in the wash.",
+   "example_form": "shrank",
+   "example_vi": "Áo len của tôi bị co lại khi giặt.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:shrink",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:stink",
+   "base": "stink",
+   "past": [
+    "stank",
+    "stunk"
+   ],
+   "participle": [
+    "stunk"
+   ],
+   "group": "abc-iau",
+   "rank": 2751,
+   "meaning_vi": "bốc mùi hôi",
+   "example_en": "The garbage stank in the summer heat.",
+   "example_form": "stank",
+   "example_vi": "Rác bốc mùi trong cái nóng mùa hè.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:awake",
+   "base": "awake",
+   "past": [
+    "awoke"
+   ],
+   "participle": [
+    "awoken"
+   ],
+   "group": "abc-en",
+   "rank": 2752,
+   "meaning_vi": "thức dậy; đánh thức",
+   "example_en": "When she awoke, the family was there.",
+   "example_form": "awoke",
+   "example_vi": "Khi cô tỉnh dậy, gia đình cô đã ở đó.",
+   "src": {
+    "base": "ai",
+    "example_en": "tatoeba-eng:323778",
+    "example_vi": "tatoeba-vie:9867664",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:forbid",
+   "base": "forbid",
+   "past": [
+    "forbade",
+    "forbad"
+   ],
+   "participle": [
+    "forbidden"
+   ],
+   "group": "abc-en",
+   "rank": 2753,
+   "meaning_vi": "cấm",
+   "example_en": "Smoking is forbidden in this building.",
+   "example_form": "forbidden",
+   "example_vi": "Cấm hút thuốc trong tòa nhà này.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "ai",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:forgive",
+   "base": "forgive",
+   "past": [
+    "forgave"
+   ],
+   "participle": [
+    "forgiven"
+   ],
+   "group": "abc-en",
+   "rank": 2754,
+   "meaning_vi": "tha, tha thứ; miễn nợ (cho ai), miễn (nợ)",
+   "example_en": "She has forgiven him for being late.",
+   "example_form": "forgiven",
+   "example_vi": "Cô ấy đã tha thứ cho anh ấy vì đến muộn.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:forgive",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:swell",
+   "base": "swell",
+   "past": [
+    "swelled"
+   ],
+   "participle": [
+    "swollen",
+    "swelled"
+   ],
+   "group": "abc-en",
+   "rank": 2755,
+   "meaning_vi": "phồng lên, sưng lên, to lên, căng ra",
+   "example_en": "His ankle has swollen badly.",
+   "example_form": "swollen",
+   "example_vi": "Mắt cá chân của anh ấy sưng to.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:swell",
+    "participle": "ai",
+    "past": "kaikki-viwiktionary:swelled",
+    "rank": "auto"
+   },
+   "status": "draft"
+  },
+  {
+   "id": "irr:weave",
+   "base": "weave",
+   "past": [
+    "wove"
+   ],
+   "participle": [
+    "woven"
+   ],
+   "group": "abc-en",
+   "rank": 2756,
+   "meaning_vi": "dệt; đan, kết lại",
+   "example_en": "The baskets are woven by hand.",
+   "example_form": "woven",
+   "example_vi": "Những chiếc giỏ được đan bằng tay.",
+   "src": {
+    "base": "ai",
+    "example_en": "ai",
+    "example_vi": "ai",
+    "group": "ai",
+    "meaning_vi": "kaikki-viwiktionary:weave",
+    "participle": "ai",
+    "past": "ai",
+    "rank": "auto"
+   },
+   "status": "draft"
+  }
+ ]
+}

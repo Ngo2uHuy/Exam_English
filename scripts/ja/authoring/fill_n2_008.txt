@@ -1,0 +1,302 @@
+# Lô 008 N2 · AI (Claude) · 2026-12-25 · đầu vào: scripts/ja/data/import/n2.tsv.
+# Bản dịch Việt của câu ví dụ Tatoeba: AI dịch từ câu Nhật, đối chiếu bản Anh (draft, chờ rà).
+ja:限度:げんど|ja.examples.0.vi|Sự tiến bộ của con người không có giới hạn.|tatoeba-eng:270222~ai
+ja:顕微鏡:けんびきょう|ja.examples.0.vi|Anh ấy xem phiến kính đó bằng kính hiển vi.|tatoeba-eng:290500~ai
+ja:原理:げんり|ja.examples.0.vi|Ông ấy đã nghĩ ra một nguyên lý.|tatoeba-eng:292555~ai
+ja:原料:げんりょう|ja.examples.0.vi|Nhật Bản phụ thuộc vào nhập khẩu nguyên liệu.|tatoeba-eng:281526~ai
+ja:碁:ご|ja.examples.0.vi|Chơi cờ vây là thú giải trí duy nhất của tôi.|tatoeba-eng:240238~ai
+ja:請う:こう|ja.examples.0.vi|Công chúa đã cầu xin hoàng đế khoan thứ.|tatoeba-eng:327977~ai
+ja:工員:こういん|ja.examples.0.vi|Ông ấy đã tuyển công nhân mới.|tatoeba-eng:1044068~ai
+ja:強引:ごういん|ja.examples.0.vi|Đảng cầm quyền đã cưỡng ép thông qua dự luật thuế.|tatoeba-eng:324783~ai
+ja:公害:こうがい|ja.examples.0.vi|Cuốn sách mới nhất của cô ấy viết về ô nhiễm.|tatoeba-eng:309303~ai
+ja:高級:こうきゅう|ja.examples.0.vi|Ông của anh ấy từng là sĩ quan cao cấp.|tatoeba-eng:287033~ai
+ja:公共:こうきょう|ja.examples.0.vi|Hãy giữ sạch nơi công cộng.|tatoeba-eng:240465~ai
+ja:工芸:こうげい|ja.examples.0.vi|Người thợ thủ công giỏi tự hào về tác phẩm của mình.|tatoeba-eng:326599~ai
+ja:孝行:こうこう|ja.examples.0.vi|Đến lúc muốn báo hiếu thì cha mẹ không còn.|tatoeba-eng:240729~ai
+ja:交差:こうさ|ja.examples.0.vi|Mấy cây gậy được đặt bắt chéo nhau.|tatoeba-eng:43971~ai
+ja:講師:こうし|ja.examples.0.vi|Nói chính xác thì tôi là giảng viên đại học.|tatoeba-eng:271604~ai
+ja:工事:こうじ|ja.examples.0.vi|Công trình thi công đã chặn lối vào con đường.|tatoeba-eng:680384~ai
+ja:公式:こうしき|ja.examples.0.vi|Chức danh chính thức của ông ấy là Bộ trưởng Môi trường.|tatoeba-eng:286189~ai
+ja:公衆:こうしゅう|ja.examples.0.vi|Phải tôn trọng sự tiện lợi của công chúng.|tatoeba-eng:240471~ai
+ja:香水:こうすい|ja.examples.0.vi|Cô ấy xức nước hoa nặng mùi quá.|tatoeba-eng:313616~ai
+ja:公正:こうせい|ja.examples.0.vi|Nhìn một cách công bằng thì anh ấy chăm chỉ và tốt bụng.|tatoeba-eng:240477~ai
+ja:功績:こうせき|ja.examples.0.vi|Quản lý đã khen ngợi công lao của anh ấy.|tatoeba-eng:32500~ai
+ja:光線:こうせん|ja.examples.0.vi|Đèn này phát ra tia sáng mạnh.|tatoeba-eng:60358~ai
+ja:交通機関:こうつうきかん|ja.examples.0.vi|Bạn dùng phương tiện giao thông gì?|tatoeba-eng:240313~ai
+ja:校庭:こうてい|ja.examples.0.vi|Sân trường rất nhỏ.|tatoeba-eng:240912~ai
+ja:高度:こうど|ja.examples.0.vi|Ở Nhật, nghề trồng lúa đã phát triển ở trình độ cao.|tatoeba-eng:281212~ai
+ja:高等:こうとう|ja.examples.0.vi|Con người là động vật có vú bậc cao.|tatoeba-eng:270654~ai
+ja:後輩:こうはい|ja.examples.0.vi|Mình cũng đến tuổi khuyên bảo đàn em rồi sao.|tatoeba-eng:25492~ai
+ja:公表:こうひょう|ja.examples.0.vi|Anh ấy đã công bố việc đính hôn với cô ấy.|tatoeba-eng:302612~ai
+ja:鉱物:こうぶつ|ja.examples.0.vi|Úc có nhiều khoáng sản.|tatoeba-eng:65148~ai
+ja:公務:こうむ|ja.examples.0.vi|Công vụ chiếm mất nhiều thời gian.|tatoeba-eng:240505~ai
+ja:項目:こうもく|ja.examples.0.vi|Cuốn sách này thuộc mục nào?|tatoeba-eng:56987~ai
+ja:交流:こうりゅう|ja.examples.0.vi|Họ đã mất đi phần nào biểu tượng của sự giao lưu xã hội.|tatoeba-eng:306809~ai
+ja:合流:ごうりゅう|ja.examples.0.vi|Tôi mất công mới nhập bọn được với bạn bè.|tatoeba-eng:11749740~ai
+ja:効力:こうりょく|ja.examples.0.vi|Đạo luật đó đã hết hiệu lực.|tatoeba-eng:43993~ai
+ja:コース:コース|ja.examples.0.vi|Đây là đường ngắn nhất đến Paris.|tatoeba-eng:1537882~ai
+ja:コーラス:コーラス|ja.examples.0.vi|Ai sẽ chỉ huy dàn hợp xướng?|tatoeba-eng:276187~ai
+ja:焦がす:こがす|ja.examples.0.vi|Tôi lỡ làm cháy bánh mì nướng.|tatoeba-eng:38294~ai
+ja:国王:こくおう|ja.examples.0.vi|Quốc vương hiện nay đang dự cuộc họp.|tatoeba-eng:241761~ai
+ja:国籍:こくせき|ja.examples.0.vi|Chúng tôi nhận bất cứ ai, không phân biệt quốc tịch.|tatoeba-eng:241432~ai
+ja:国立:こくりつ|ja.examples.0.vi|Đáng ra phải có nhiều bệnh viện công lập cho người già hơn.|tatoeba-eng:326422~ai
+ja:焦げる:こげる|ja.examples.0.vi|Nắng gắt đến mức người như bị thiêu.|tatoeba-eng:265683~ai
+ja:凍える:こごえる|ja.examples.0.vi|Đầu ngón chân cóng mất thôi.|tatoeba-eng:3793302~ai
+ja:心当たり:こころあたり|ja.examples.0.vi|Bạn có biết chỗ nào Tom có thể đang trốn không?|tatoeba-eng:4567800~ai
+ja:心得る:こころえる|ja.examples.0.vi|Cô ấy biết cách đối xử với trẻ con.|tatoeba-eng:313980~ai
+ja:腰掛け:こしかけ|ja.examples.0.vi|Sơn trên cái ghế bạn đang ngồi vẫn còn ướt đấy.|tatoeba-eng:17852~ai
+ja:腰掛ける:こしかける|ja.examples.0.vi|Annie, mình ra kia ngồi đi.|tatoeba-eng:68755~ai
+ja:胡椒:こしょう|ja.examples.0.vi|Tôi đã nêm cá bằng muối và tiêu.|tatoeba-eng:19360~ai
+ja:擦る:こする|ja.examples.0.vi|Chà gót chân bằng đá bọt cho mịn.|tatoeba-eng:1678938~ai
+ja:小遣い:こづかい|ja.examples.0.vi|Tôi đã thương lượng với bố để tăng tiền tiêu vặt.|tatoeba-eng:267597~ai
+ja:こっそり:こっそり|ja.examples.0.vi|Tôi lén đưa cho anh ấy một bức thư.|tatoeba-eng:260281~ai
+ja:古典:こてん|ja.examples.0.vi|Cô ấy đang được giáo dục về cổ điển.|tatoeba-eng:313518~ai
+ja:言葉遣い:ことばづかい|ja.examples.0.vi|Lúc nào cũng nên chú ý cách ăn nói.|tatoeba-eng:239794~ai
+ja:御免:ごめん|ja.examples.0.vi|Xin lỗi vì lúc nãy đã nói quá lời.|tatoeba-eng:4717515~ai
+ja:小指:こゆび|ja.examples.0.vi|Cái thân cây đó to hơn ngón út của bạn một chút.|tatoeba-eng:48568~ai
+ja:娯楽:ごらく|ja.examples.0.vi|Chơi cờ vây là thú giải trí duy nhất của tôi.|tatoeba-eng:240238~ai
+ja:コレクション:コレクション|ja.examples.0.vi|Anh ấy cho tôi xem bộ sưu tập tem.|tatoeba-eng:297669~ai
+ja:転がす:ころがす|ja.examples.0.vi|Bọn trẻ đang lăn một quả cầu tuyết to.|tatoeba-eng:245696~ai
+ja:転がる:ころがる|ja.examples.0.vi|Bánh xe bắt đầu lăn chậm rãi.|tatoeba-eng:265647~ai
+ja:紺:こん|ja.examples.0.vi|Bác sĩ mặc áo blouse trắng ngoài bộ vest xanh đậm.|tatoeba-eng:27985~ai
+ja:コンクール:コンクール|ja.examples.0.vi|Tôi đã tham gia cuộc thi đó.|tatoeba-eng:254141~ai
+ja:混合:こんごう|ja.examples.0.vi|Trộn các chất này với nhau rất nguy hiểm.|tatoeba-eng:55100~ai
+ja:コンセント:コンセント|ja.examples.0.vi|Anh ấy cắm radio vào ổ điện.|tatoeba-eng:293338~ai
+ja:献立:こんだて|ja.examples.0.vi|Lên thực đơn món ăn cho nhiều người như thế thật khó.|tatoeba-eng:42029~ai
+ja:在学:ざいがく|ja.examples.0.vi|Con trai ông ấy đang học đại học.|tatoeba-eng:287057~ai
+ja:再三:さいさん|ja.examples.0.vi|Anh ta đã gọi điện cho tôi nhiều lần.|tatoeba-eng:297445~ai
+ja:祭日:さいじつ|ja.examples.0.vi|Ngày lễ sắp tới trùng vào Chủ nhật.|tatoeba-eng:242309~ai
+ja:催促:さいそく|ja.examples.0.vi|Chẳng lẽ đúng là đòi nợ thật à?|tatoeba-eng:327306~ai
+ja:裁縫:さいほう|ja.examples.0.vi|Bạn may vá giỏi thật đấy.|tatoeba-eng:68933~ai
+ja:材木:ざいもく|ja.examples.0.vi|Một lượng lớn gỗ được dùng để sản xuất giấy.|tatoeba-eng:276000~ai
+ja:サイレン:サイレン|ja.examples.0.vi|Tiếng còi báo động đã báo hiệu có biến.|tatoeba-eng:329563~ai
+ja:逆さ:さかさ|ja.examples.0.vi|Anh ấy cầm ngược cây bút bi.|tatoeba-eng:292704~ai
+ja:遡る:さかのぼる|ja.examples.0.vi|Mối bất hòa của chúng tôi bắt nguồn từ tận thời thơ ấu.|tatoeba-eng:262630~ai
+ja:酒場:さかば|ja.examples.0.vi|Anh ta đã giả làm nha sĩ ở quán rượu đó.|tatoeba-eng:290993~ai
+ja:先程:さきほど|ja.examples.0.vi|Bố tôi vừa mới ra ngoài.|tatoeba-eng:319023~ai
+ja:索引:さくいん|ja.examples.0.vi|Cuốn sách đó có mục lục tra cứu không?|tatoeba-eng:43953~ai
+ja:作者:さくしゃ|ja.examples.0.vi|Tác giả cuốn tiểu thuyết đó là ai nhỉ?|tatoeba-eng:46531~ai
+ja:作成:さくせい|ja.examples.0.vi|Luật sư đã soạn di chúc cho tôi.|tatoeba-eng:320432~ai
+ja:探る:さぐる|ja.examples.0.vi|Sự thật nằm dưới đáy giếng nên khó dò tìm.|tatoeba-eng:269593~ai
+ja:囁く:ささやく|ja.examples.0.vi|Anh ấy thì thầm câu trả lời vào tai tôi.|tatoeba-eng:297872~ai
+ja:刺さる:ささる|ja.examples.0.vi|Ngón tay này bị dằm đâm, không lấy ra được.|tatoeba-eng:59071~ai
+ja:差し支え:さしつかえ|ja.examples.0.vi|Ngôi nhà đó không thể gọi là lý tưởng, nhưng cũng không có gì trở ngại.|tatoeba-eng:49323~ai
+ja:刺身:さしみ|ja.examples.0.vi|Chọn đĩa nào để bày sashimi đây?|tatoeba-eng:12089782~ai
+ja:刺す:さす|ja.examples.0.vi|Tôi bị muỗi đốt kinh khủng.|tatoeba-eng:34698~ai
+ja:挿す:さす|ja.examples.0.vi|Anh ấy cài một bông hoa vào khuyết áo.|tatoeba-eng:292740~ai
+ja:注す:さす|ja.examples.0.vi|Bánh xe vừa mới được tra dầu.|tatoeba-eng:265645~ai
+ja:射す:さす|ja.examples.0.vi|Cây nhiều quá thì ánh sáng không lọt được vào nhà.|tatoeba-eng:323573~ai
+ja:流石:さすが|ja.examples.0.vi|Quả không hổ là anh ấy, không phụ sự kỳ vọng.|tatoeba-eng:54132~ai
+ja:撮影:さつえい|ja.examples.0.vi|Tôi có hứng thú với nhiếp ảnh.|tatoeba-eng:258380~ai
+ja:雑音:ざつおん|ja.examples.0.vi|Vì tạp âm nên tôi không tập trung làm việc được.|tatoeba-eng:244948~ai
+ja:錆:さび|ja.examples.0.vi|Anh ấy dùng giũa để cạo gỉ.|tatoeba-eng:293171~ai
+ja:錆びる:さびる|ja.examples.0.vi|Nhà xe bị gỉ sét.|tatoeba-eng:63492~ai
+ja:座布団:ざぶとん|ja.examples.0.vi|Hãy phơi cái đệm ngồi này giúp tôi.|tatoeba-eng:59225~ai
+ja:冷ます:さます|ja.examples.0.vi|Để nguội một chút, đừng ăn khi còn nóng.|tatoeba-eng:39942~ai
+ja:妨げる:さまたげる|ja.examples.0.vi|Sương mù khiến máy bay không cất cánh được.|tatoeba-eng:322856~ai
+ja:冷める:さめる|ja.examples.0.vi|Tình yêu dành cho anh ấy đã nguội lạnh rồi.|tatoeba-eng:304886~ai
+ja:再来週:さらいしゅう|ja.examples.0.vi|Thứ Năm tuần sau nữa thì sao?|tatoeba-eng:243676~ai
+ja:再来年:さらいねん|ja.examples.0.vi|Ông tôi dự định nghỉ hưu vào năm sau nữa.|tatoeba-eng:273853~ai
+ja:サラリーマン:サラリーマン|ja.examples.0.vi|Anh ấy là một nhân viên công ty bình thường.|tatoeba-eng:303274~ai
+ja:三角:さんかく|ja.examples.0.vi|Làm thế nào để nắm được cơm hình tam giác? Làm bao nhiêu lần cũng chỉ ra cơm tròn.|tatoeba-eng:1556974~ai
+ja:算数:さんすう|ja.examples.0.vi|Đến phép tính đơn giản anh ấy cũng không làm được.|tatoeba-eng:294940~ai
+ja:酸性:さんせい|ja.examples.0.vi|Những quả có tính axit như dứa hay chanh thì chua.|tatoeba-eng:35526~ai
+ja:産地:さんち|ja.examples.0.vi|Vùng đó là nơi sản xuất trà.|tatoeba-eng:13714014~ai
+ja:サンプル:サンプル|ja.examples.0.vi|Nếu cần hàng mẫu, xin hãy liên hệ.|tatoeba-eng:53910~ai
+ja:仕上がる:しあがる|ja.examples.0.vi|Đồ giặt đã xong chưa?|tatoeba-eng:273368~ai
+ja:シーズン:シーズン|ja.examples.0.vi|Tôi đã nghỉ chơi bóng chày từ mùa trước.|tatoeba-eng:257704~ai
+ja:シーツ:シーツ|ja.examples.0.vi|Tôi đã phơi hết ga giường lên sào.|tatoeba-eng:409163~ai
+ja:塩辛い:しおからい|ja.examples.0.vi|Mắm lòng cá ngừ này mặn quá.|tatoeba-eng:61237~ai
+ja:司会:しかい|ja.examples.0.vi|Cuộc họp đó do Thủ tướng Mori chủ trì.|tatoeba-eng:49166~ai
+ja:四角:しかく|ja.examples.0.vi|Hộp thường có hình vuông.|tatoeba-eng:282635~ai
+ja:四角い:しかくい|ja.examples.0.vi|Cái cần là bàn vuông, không phải bàn tròn.|tatoeba-eng:318260~ai
+ja:時間割:じかんわり|ja.examples.0.vi|Chúng tôi học theo thời khóa biểu.|tatoeba-eng:248798~ai
+ja:四季:しき|ja.examples.0.vi|Trong bốn mùa, tôi thích mùa hè nhất.|tatoeba-eng:257933~ai
+ja:敷地:しきち|ja.examples.0.vi|Khuôn viên trường kéo dài đến tận hàng rào này.|tatoeba-eng:21555~ai
+ja:至急:しきゅう|ja.examples.0.vi|Tôi có chuyện cần nói gấp.|tatoeba-eng:263370~ai
+ja:敷く:しく|ja.examples.0.vi|Tôi đã trải thảm dưới bàn.|tatoeba-eng:20591~ai
+ja:茂る:しげる|ja.examples.0.vi|Cây cối trong công viên mọc um tùm.|tatoeba-eng:240447~ai
+ja:持参:じさん|ja.examples.0.vi|Tuần này tôi sẽ mang cơm hộp theo.|tatoeba-eng:242109~ai
+ja:磁石:じしゃく|ja.examples.0.vi|Nguyên nhân là nam châm ở trên đầu.|tatoeba-eng:280144~ai
+ja:四捨五入:ししゃごにゅう|ja.examples.0.vi|Số lẻ dưới một yên có thể làm tròn.|tatoeba-eng:27844~ai
+ja:始終:しじゅう|ja.examples.0.vi|Hạt của thực vật hô hấp liên tục.|tatoeba-eng:268568~ai
+ja:自習:じしゅう|ja.examples.0.vi|"Hôm nay thầy Richard nghỉ nên giờ tiếng Anh tự học." "Tuyệt vời!"|tatoeba-eng:10124565~ai
+ja:静まる:しずまる|ja.examples.0.vi|Âm thanh lắng xuống rồi dần dần biến mất.|tatoeba-eng:5057963~ai
+ja:自然科学:しぜんかがく|ja.examples.0.vi|Vật lý là một ngành khoa học tự nhiên cơ bản.|tatoeba-eng:487654~ai
+ja:時速:じそく|ja.examples.0.vi|Đoàn tàu đó đang chạy với tốc độ năm mươi dặm một giờ.|tatoeba-eng:43428~ai
+ja:子孫:しそん|ja.examples.0.vi|Tôi muốn để lại cho con cháu một trái đất xanh sạch.|tatoeba-eng:246098~ai
+ja:死体:したい|ja.examples.0.vi|Cô ấy thấy xác chết thì run lẩy bẩy.|tatoeba-eng:314031~ai
+ja:下書き:したがき|ja.examples.0.vi|Tôi đang viết nháp bài phát biểu.|tatoeba-eng:254018~ai
+ja:下町:したまち|ja.examples.0.vi|Cô ấy sinh ra và lớn lên ở khu phố bình dân.|tatoeba-eng:312769~ai
+ja:自治:じち|ja.examples.0.vi|Thầy giáo đó đã ủng hộ quyết định của ủy ban tự quản sinh viên.|tatoeba-eng:48684~ai
+ja:実習:じっしゅう|ja.examples.0.vi|Thông thường những người thợ này thực tập lâu dài dưới sự dẫn dắt của thợ làm súng.|tatoeba-eng:11121495~ai
+ja:実績:じっせき|ja.examples.0.vi|Là một doanh nhân, ông ấy đạt được thành tích tốt.|tatoeba-eng:298969~ai
+ja:湿度:しつど|ja.examples.0.vi|Trời nóng, đã vậy độ ẩm còn cao.|tatoeba-eng:267097~ai
+ja:執筆:しっぴつ|ja.examples.0.vi|Ông ấy đang viết phần tiếp theo của cuốn tiểu thuyết.|tatoeba-eng:299553~ai
+ja:実物:じつぶつ|ja.examples.0.vi|Bức chân dung đó giống hệt người thật.|tatoeba-eng:46264~ai
+ja:実用:じつよう|ja.examples.0.vi|Công nghệ như vậy có lẽ có nhiều ứng dụng thực tiễn.|tatoeba-eng:49814~ai
+ja:実力:じつりょく|ja.examples.0.vi|Thu nhập của chúng tôi tỷ lệ với thực lực.|tatoeba-eng:23448~ai
+ja:実例:じつれい|ja.examples.0.vi|Anh ấy đã cho tôi một ví dụ thực tế.|tatoeba-eng:297627~ai
+ja:失恋:しつれん|ja.examples.0.vi|Việc anh ấy tự sát là hậu quả của thất tình.|tatoeba-eng:286541~ai
+ja:指定:してい|ja.examples.0.vi|Bạn có thể chỉ định một ngày khác không?|tatoeba-eng:320307~ai
+ja:児童:じどう|ja.examples.0.vi|Tất cả học sinh đều quý thầy cô giáo mới đó.|tatoeba-eng:263818~ai
+ja:縛る:しばる|ja.examples.0.vi|Tên cướp đã dùng dây trói tay tôi ra sau lưng.|tatoeba-eng:19200~ai
+ja:紙幣:しへい|ja.examples.0.vi|Thứ bên trong chỉ là những mẩu giấy cắt bằng cỡ tiền giấy.|tatoeba-eng:281896~ai
+ja:絞る:しぼる|ja.examples.0.vi|Tôi đã vắt nước cam.|tatoeba-eng:253255~ai
+ja:縞:しま|ja.examples.0.vi|Cái áo sơ mi sọc xanh lá đó đang giặt à?|tatoeba-eng:328929~ai
+ja:地味:じみ|ja.examples.0.vi|Cô ấy thích màu giản dị.|tatoeba-eng:315778~ai
+ja:氏名:しめい|ja.examples.0.vi|Hãy ghi địa chỉ và họ tên lên phong bì này.|tatoeba-eng:57290~ai
+ja:締め切る:しめきる|ja.examples.0.vi|Chúng tôi xin phép ngừng nhận gọi món.|ai
+ja:湿る:しめる|ja.examples.0.vi|Anh ấy làm ẩm khăn bằng nước.|tatoeba-eng:288032~ai
+ja:ジャーナリスト:ジャーナリスト|ja.examples.0.vi|Bạn trai tôi là nhà báo.|tatoeba-eng:251588~ai
+ja:社会科学:しゃかいかがく|ja.examples.0.vi|Chương trình học của trường đại học đó gồm khoa học tự nhiên và khoa học xã hội.|tatoeba-eng:45507~ai
+ja:蛇口:じゃぐち|ja.examples.0.vi|Nước phun ra từ cái vòi bị hỏng.|tatoeba-eng:270743~ai
+ja:弱点:じゃくてん|ja.examples.0.vi|Tôi sẽ không để anh tìm ra điểm yếu của tôi.|tatoeba-eng:321509~ai
+ja:車庫:しゃこ|ja.examples.0.vi|Bố đã cải tạo nhà xe thành phòng đọc sách.|tatoeba-eng:319259~ai
+ja:車掌:しゃしょう|ja.examples.0.vi|Bác soát vé ơi, thị trấn tiếp theo là đâu ạ?|tatoeba-eng:265638~ai
+ja:社説:しゃせつ|ja.examples.0.vi|Bạn đã đọc bài xã luận trên báo sáng nay chưa?|tatoeba-eng:242173~ai
+ja:シャッター:シャッター|ja.examples.0.vi|Bạn bấm máy giúp tôi được không?|tatoeba-eng:53086~ai
+ja:しゃぶる:しゃぶる|ja.examples.0.vi|Mùa hè tôi thích mút kem que đông lạnh.|tatoeba-eng:256463~ai
+ja:車輪:しゃりん|ja.examples.0.vi|Bánh xe bắt đầu lăn chậm rãi.|tatoeba-eng:265647~ai
+ja:洒落:しゃれ|ja.examples.0.vi|Chúng tôi phát ngán câu nói đùa mà vị giáo sư đó kể mãi.|tatoeba-eng:248080~ai
+ja:集会:しゅうかい|ja.examples.0.vi|Nhiều người đã tham dự cuộc hội họp đó.|tatoeba-eng:46695~ai
+ja:住居:じゅうきょ|ja.examples.0.vi|Ông ấy đã dựng nhà ở Jamaica.|tatoeba-eng:290142~ai
+ja:集合:しゅうごう|ja.examples.0.vi|Tập hợp số thực đóng với phép cộng.|tatoeba-eng:529040~ai
+ja:習字:しゅうじ|ja.examples.0.vi|Tôi vừa nhìn mẫu vừa tập viết chữ.|tatoeba-eng:13714034~ai
+ja:修繕:しゅうぜん|ja.examples.0.vi|Cái ghế này cần được sửa.|tatoeba-eng:60289~ai
+ja:終点:しゅうてん|ja.examples.0.vi|Ga cuối của tuyến này ở đâu?|tatoeba-eng:58103~ai
+ja:重点:じゅうてん|ja.examples.0.vi|Trọng tâm của cuộc thảo luận là vấn đề thất nghiệp.|tatoeba-eng:280093~ai
+ja:就任:しゅうにん|ja.examples.0.vi|Họ đã đưa ông ấy lên làm chủ tịch ủy ban.|tatoeba-eng:307398~ai
+ja:周辺:しゅうへん|ja.examples.0.vi|Anh ấy đã thám hiểm khu vực quanh Nam Cực.|tatoeba-eng:302138~ai
+ja:重役:じゅうやく|ja.examples.0.vi|Ông ấy là lãnh đạo cấp cao của công ty bảo hiểm.|tatoeba-eng:303602~ai
+ja:終了:しゅうりょう|ja.examples.0.vi|Hôm nay chúng tôi đã hết giờ làm việc.|tatoeba-eng:10071753~ai
+ja:重量:じゅうりょう|ja.examples.0.vi|Sức nặng của két sắt làm sàn nhà sụt xuống.|tatoeba-eng:266579~ai
+ja:重力:じゅうりょく|ja.examples.0.vi|Trọng lực kéo vật về phía tâm Trái Đất.|tatoeba-eng:266605~ai
+ja:熟語:じゅくご|ja.examples.0.vi|Thành ngữ bốn chữ là từ ghép gồm bốn chữ Hán.|tatoeba-eng:10765281~ai
+ja:縮小:しゅくしょう|ja.examples.0.vi|Kinh tế đã thu hẹp do suy thoái nghiêm trọng.|tatoeba-eng:237993~ai
+ja:受験:じゅけん|ja.examples.0.vi|Tôi đã đi thi nhưng chỉ thất bại.|tatoeba-eng:266189~ai
+ja:主語:しゅご|ja.examples.0.vi|Câu thường có chủ ngữ và động từ.|tatoeba-eng:320022~ai
+ja:出勤:しゅっきん|ja.examples.0.vi|Hôm nay tôi đi làm ca sớm đấy.|tatoeba-eng:1305667~ai
+ja:出張:しゅっちょう|ja.examples.0.vi|Bố tôi thường đi công tác ở Paris.|tatoeba-eng:319066~ai
+ja:寿命:じゅみょう|ja.examples.0.vi|Tuổi thọ của ông ấy sắp hết.|tatoeba-eng:286652~ai
+ja:主役:しゅやく|ja.examples.0.vi|Em gái tôi đã đóng vai chính.|tatoeba-eng:251890~ai
+ja:受話器:じゅわき|ja.examples.0.vi|Cô ấy lặng lẽ đặt ống nghe xuống.|tatoeba-eng:317177~ai
+ja:巡査:じゅんさ|ja.examples.0.vi|Người ta lập tức cử người đi gọi cảnh sát.|tatoeba-eng:52150~ai
+ja:順々:じゅんじゅん|ja.examples.0.vi|Các cậu bé lần lượt nói.|tatoeba-eng:267948~ai
+ja:順序:じゅんじょ|ja.examples.0.vi|Làm việc gì cũng phải theo trình tự.|tatoeba-eng:24727~ai
+ja:純情:じゅんじょう|ja.examples.0.vi|Cậu ngây thơ hơn tôi tưởng đấy.|tatoeba-eng:16320~ai
+ja:純粋:じゅんすい|ja.examples.0.vi|Đứa trẻ đó có tâm hồn trong sáng.|tatoeba-eng:47473~ai
+ja:消化:しょうか|ja.examples.0.vi|Thực phẩm tự nhiên phù hợp với hệ tiêu hóa của con người.|tatoeba-eng:264468~ai
+ja:小学生:しょうがくせい|ja.examples.0.vi|Hồi đó họ còn là học sinh tiểu học.|tatoeba-eng:305706~ai
+ja:将棋:しょうぎ|ja.examples.0.vi|Tôi thích chơi cờ shogi.|tatoeba-eng:258620~ai
+ja:蒸気:じょうき|ja.examples.0.vi|Hơi nước làm mờ kính mắt của tôi.|tatoeba-eng:268556~ai
+ja:定規:じょうぎ|ja.examples.0.vi|Thước kẻ có ích khi vẽ đường thẳng.|tatoeba-eng:278454~ai
+ja:上級:じょうきゅう|ja.examples.0.vi|Từ điển này hữu ích cho người mới học, thậm chí cả người trình độ cao.|tatoeba-eng:58824~ai
+ja:商業:しょうぎょう|ja.examples.0.vi|Osaka là trung tâm thương mại của Nhật Bản.|tatoeba-eng:275690~ai
+ja:賞金:しょうきん|ja.examples.0.vi|Người hợp tác sẽ được trả tiền thưởng.|tatoeba-eng:19240~ai
+ja:上下:じょうげ|ja.examples.0.vi|Cái xích đu đang chuyển động lên xuống.|tatoeba-eng:34189~ai
+ja:障子:しょうじ|ja.examples.0.vi|Tường có tai, cửa giấy có mắt.|tatoeba-eng:320256~ai
+ja:商社:しょうしゃ|ja.examples.0.vi|Chú tôi điều hành một công ty thương mại.|tatoeba-eng:250259~ai
+ja:乗車:じょうしゃ|ja.examples.0.vi|Cảm ơn quý khách đã đi xe.|tatoeba-eng:54349~ai
+ja:生ずる:しょうずる|ja.examples.0.vi|Việc tái phát triển sẽ mang lại lợi ích cho khu vực.|tatoeba-eng:243670~ai
+ja:小数:しょうすう|ja.examples.0.vi|Đổi các phân số sau thành số thập phân.|tatoeba-eng:9235196~ai
+ja:商店:しょうてん|ja.examples.0.vi|Các cửa hàng cũng không muốn nhận anh ta.|tatoeba-eng:267421~ai
+ja:焦点:しょうてん|ja.examples.0.vi|Trọng tâm câu chuyện đặt ở nội dung.|tatoeba-eng:326558~ai
+ja:勝敗:しょうはい|ja.examples.0.vi|Thắng thua không phải là vấn đề.|tatoeba-eng:267364~ai
+ja:蒸発:じょうはつ|ja.examples.0.vi|Nước sẽ bay hơi khi bị làm nóng.|tatoeba-eng:270934~ai
+ja:賞品:しょうひん|ja.examples.0.vi|Thầy giáo đã trao phần thưởng cho John.|tatoeba-eng:272874~ai
+ja:小便:しょうべん|ja.examples.0.vi|"Nếu bị bảo nước tiểu có màu hổ phách thì đó là dấu hiệu mất nước."|tatoeba-eng:8757876~ai
+ja:消防署:しょうぼうしょ|ja.examples.0.vi|Trạm cứu hỏa ở cạnh đồn cảnh sát.|tatoeba-eng:268172~ai
+ja:正面:しょうめん|ja.examples.0.vi|Cửa chính diện vẫn khóa.|tatoeba-eng:271702~ai
+ja:消耗:しょうもう|ja.examples.0.vi|Trông thì đơn giản nhưng khá là tốn sức.|tatoeba-eng:11248526~ai
+ja:省略:しょうりゃく|ja.examples.0.vi|Chương cuối của cuốn sách đó có thể bỏ qua.|tatoeba-eng:43944~ai
+ja:初級:しょきゅう|ja.examples.0.vi|Từ điển này hữu ích cho người mới học, thậm chí cả người trình độ cao.|tatoeba-eng:58824~ai
+ja:助教授:じょきょうじゅ|ja.examples.0.vi|Tôi là giáo sư, nói chính xác hơn là phó giáo sư.|tatoeba-eng:256938~ai
+ja:食塩:しょくえん|ja.examples.0.vi|Phiền bạn lấy giúp tôi lọ muối được không?|tatoeba-eng:31750~ai
+ja:書籍:しょせき|ja.examples.0.vi|Tôi phụ trách quầy bán sách.|tatoeba-eng:258593~ai
+ja:食器:しょっき|ja.examples.0.vi|Tay tôi bị mẩn vì nước rửa bát.|tatoeba-eng:268682~ai
+ja:ショップ:ショップ|ja.examples.0.vi|Đây là cửa hiệu Wonder Music.|tatoeba-eng:61488~ai
+ja:書店:しょてん|ja.examples.0.vi|Địa chỉ hiệu sách mới ở đâu?|tatoeba-eng:269186~ai
+ja:書道:しょどう|ja.examples.0.vi|Học thư pháp rất vui.|tatoeba-eng:267148~ai
+ja:私立:しりつ|ja.examples.0.vi|Trường tư thì như thế nào?|tatoeba-eng:263335~ai
+ja:資料:しりょう|ja.examples.0.vi|Hãy xin tài liệu từ cục du lịch của chính phủ.|tatoeba-eng:271507~ai
+ja:汁:しる|ja.examples.0.vi|Cô ấy nhỏ vài giọt nước chanh vào trà.|tatoeba-eng:313547~ai
+ja:素人:しろうと|ja.examples.0.vi|Phần lớn thuật ngữ pháp lý khó hiểu với người ngoài ngành.|tatoeba-eng:321068~ai
+ja:芯:しん|ja.examples.0.vi|Tôi lạnh thấu đến tận xương tủy.|tatoeba-eng:275227~ai
+ja:新幹線:しんかんせん|ja.examples.0.vi|Tàu Shinkansen xuất phát từ Hakata đã đến đúng giờ.|tatoeba-eng:282544~ai
+ja:真空:しんくう|ja.examples.0.vi|Thí nghiệm đó cần chân không.|tatoeba-eng:46904~ai
+ja:信ずる:しんずる|ja.examples.0.vi|Tôi đã hành động theo điều mình tin tưởng.|tatoeba-eng:268834~ai
+ja:心身:しんしん|ja.examples.0.vi|Tuổi thanh niên là lúc thể chất và tinh thần phát triển rõ rệt.|tatoeba-eng:272023~ai
+ja:申請:しんせい|ja.examples.0.vi|Đơn xin nghỉ phép của cô ấy bị từ chối.|tatoeba-eng:309181~ai
+ja:人造:じんぞう|ja.examples.0.vi|Da nhân tạo không sánh được với da thật.|tatoeba-eng:270627~ai
+ja:寝台:しんだい|ja.examples.0.vi|Anh ấy đo chiều dài cái giường.|tatoeba-eng:288201~ai
+ja:診断:しんだん|ja.examples.0.vi|Tom được chẩn đoán mắc bệnh bạch cầu.|tatoeba-eng:8245878~ai
+ja:侵入:しんにゅう|ja.examples.0.vi|Tên trộm đã đột nhập vào nhà đó qua cửa sổ.|tatoeba-eng:36822~ai
+ja:人文科学:じんぶんかがく|ja.examples.0.vi|Sử học là một ngành của khoa học nhân văn.|tatoeba-eng:326128~ai
+ja:人命:じんめい|ja.examples.0.vi|Tiền nhiều đến đâu cũng không đổi được mạng người.|tatoeba-eng:36590~ai
+ja:深夜:しんや|ja.examples.0.vi|Tôi thường nghe radio lúc đêm khuya.|tatoeba-eng:255878~ai
+ja:森林:しんりん|ja.examples.0.vi|Cháy rừng đã bùng phát và thiêu rụi khu rừng.|tatoeba-eng:245086~ai
+ja:神話:しんわ|ja.examples.0.vi|Ông ấy đã viết tiểu thuyết dựa trên thần thoại cổ đại.|tatoeba-eng:296138~ai
+ja:酢:す|ja.examples.0.vi|Giấm có vị chua.|tatoeba-eng:270671~ai
+ja:水蒸気:すいじょうき|ja.examples.0.vi|Nước sôi sẽ biến thành hơi nước.|tatoeba-eng:270835~ai
+ja:水素:すいそ|ja.examples.0.vi|Nước được cấu tạo từ oxy và hydro.|tatoeba-eng:270780~ai
+ja:垂直:すいちょく|ja.examples.0.vi|Cây cột đó không thẳng đứng.|tatoeba-eng:45096~ai
+ja:推定:すいてい|ja.examples.0.vi|Sản lượng thép năm ngoái ước đạt khoảng trăm triệu tấn.|tatoeba-eng:244696~ai
+ja:水滴:すいてき|ja.examples.0.vi|Nếu cửa sổ không kín thì sẽ đọng giọt nước.|tatoeba-eng:20271~ai
+ja:水筒:すいとう|ja.examples.0.vi|Trong bình gần như không còn nước.|tatoeba-eng:270914~ai
+ja:随筆:ずいひつ|ja.examples.0.vi|Cô ấy bắt đầu viết tùy bút.|tatoeba-eng:310559~ai
+ja:水分:すいぶん|ja.examples.0.vi|Hãy uống nhiều nước.|tatoeba-eng:270935~ai
+ja:水平:すいへい|ja.examples.0.vi|Nước luôn có xu hướng cân bằng mặt ngang.|tatoeba-eng:270817~ai
+ja:水平線:すいへいせん|ja.examples.0.vi|Bạn có thấy buồm thuyền ở đường chân trời không?|tatoeba-eng:270940~ai
+ja:水曜:すいよう|ja.examples.0.vi|Chiều thứ Tư không có tiết học.|tatoeba-eng:270946~ai
+ja:末っ子:すえっこ|ja.examples.0.vi|Steve, nghe nói bạn là con út nhỉ.|tatoeba-eng:51935~ai
+ja:スカーフ:スカーフ|ja.examples.0.vi|Cô ấy quàng khăn quanh cổ.|tatoeba-eng:314901~ai
+ja:図鑑:ずかん|ja.examples.0.vi|Ngày xưa tôi thản nhiên cầm côn trùng, giờ chỉ nhìn sách tranh thôi cũng không chịu nổi.|tatoeba-eng:272157~ai
+ja:好き嫌い:すききらい|ja.examples.0.vi|Bạn kén chọn quá đấy.|tatoeba-eng:322187~ai
+ja:好き好き:すきずき|ja.examples.0.vi|Sở thích mỗi người mỗi khác.|tatoeba-eng:40811~ai
+ja:隙間:すきま|ja.examples.0.vi|Răng rụng để lại một khe hở.|tatoeba-eng:263586~ai
+ja:スクール:スクール|ja.examples.0.vi|Tôi đang tìm trường dạy vẽ chân dung.|tatoeba-eng:329512~ai
+ja:図形:ずけい|ja.examples.0.vi|Hãy xoay hình quanh trục là đường thẳng này.|tatoeba-eng:13714016~ai
+ja:スケジュール:スケジュール|ja.examples.0.vi|Lịch trình có dày đặc không?|tatoeba-eng:4013415~ai
+ja:鈴:すず|ja.examples.0.vi|Vấn đề là ai sẽ đeo chuông cho mèo.|tatoeba-eng:323899~ai
+ja:涼む:すずむ|ja.examples.0.vi|Chỗ này thoáng gió, rất lý tưởng để hóng mát.|tatoeba-eng:9461403~ai
+ja:スタート:スタート|ja.examples.0.vi|Vận động viên đó đã xuất phát tốt.|tatoeba-eng:45602~ai
+ja:スチュワーデス:スチュワーデス|ja.examples.0.vi|Anh ấy đã cưới một nữ tiếp viên hàng không.|tatoeba-eng:290277~ai
+ja:すっきり:すっきり|ja.examples.0.vi|Tôi đi dạo cho đầu óc tỉnh táo đây.|tatoeba-eng:40006~ai
+ja:ステージ:ステージ|ja.examples.0.vi|Cô ấy đang hát trên sân khấu.|tatoeba-eng:311010~ai
+ja:ストッキング:ストッキング|ja.examples.0.vi|Đôi tất da này rất đắt.|tatoeba-eng:60961~ai
+ja:ストップ:ストップ|ja.examples.0.vi|Chiến tranh khiến nghiên cứu của họ phải dừng lại.|tatoeba-eng:273281~ai
+ja:素直:すなお|ja.examples.0.vi|Anh ấy thẳng thắn chỉ ra khuyết điểm của tôi.|tatoeba-eng:300807~ai
+ja:頭脳:ずのう|ja.examples.0.vi|Ông ấy là một trong những bộ óc hàng đầu của nước ta.|tatoeba-eng:294531~ai
+ja:スピーカー:スピーカー|ja.examples.0.vi|Cô ấy có thể nói là cái loa di động.|tatoeba-eng:310514~ai
+ja:スマート:スマート|ja.examples.0.vi|Giá mà mặc được bộ váy như thế. Mình phải thon thả hơn nữa.|tatoeba-eng:66940~ai
+ja:澄む:すむ|ja.examples.0.vi|Nước sông rất trong.|tatoeba-eng:273197~ai
+ja:相撲:すもう|ja.examples.0.vi|Họ là các võ sĩ sumo của Nhật Bản đấy.|tatoeba-eng:281320~ai
+ja:スライド:スライド|ja.examples.0.vi|Anh ấy xem phiến kính đó bằng kính hiển vi.|tatoeba-eng:290500~ai
+ja:ずらり:ずらり|ja.examples.0.vi|Giày xếp thành một hàng dài ở cửa ra vào.|tatoeba-eng:13714006~ai
+ja:掏摸:すり|ja.examples.0.vi|Hắn bị bắt quả tang đang móc túi.|tatoeba-eng:290378~ai
+ja:狡い:ずるい|ja.examples.0.vi|Chạy trước là ăn gian đấy.|tatoeba-eng:272658~ai
+ja:寸法:すんぽう|ja.examples.0.vi|Thưa bà, để tôi lấy số đo cho bà.|tatoeba-eng:25693~ai
+ja:姓:せい|ja.examples.0.vi|Tôi không nghe rõ họ của bạn.|tatoeba-eng:71042~ai
+ja:税関:ぜいかん|ja.examples.0.vi|Nhân viên hải quan đã kiểm tra cái hộp.|tatoeba-eng:272080~ai
+ja:製作:せいさく|ja.examples.0.vi|Đây là bộ phim được làm dựa trên tiểu thuyết.|tatoeba-eng:924077~ai
+ja:性質:せいしつ|ja.examples.0.vi|Suối nước nóng này có tính chất chữa lành vết thương.|tatoeba-eng:60217~ai
+ja:清書:せいしょ|ja.examples.0.vi|Bản thảo đó được chép sạch bằng tay.|tatoeba-eng:48193~ai
+ja:青少年:せいしょうねん|ja.examples.0.vi|Tôi không hiểu tâm lý của thanh thiếu niên.|tatoeba-eng:249939~ai
+ja:清掃:せいそう|ja.examples.0.vi|Dùng nhà vệ sinh rửa mặt xong thì hãy dọn sạch.|tatoeba-eng:9980067~ai
+ja:生存:せいぞん|ja.examples.0.vi|Con người không thể sống được trên sao Hỏa.|tatoeba-eng:270261~ai
+ja:生長:せいちょう|ja.examples.0.vi|Sự sinh trưởng và năng suất của cây phản ứng nhạy với mối quan hệ phức tạp giữa nhiệt độ và độ ẩm.|tatoeba-eng:268569~ai
+ja:政党:せいとう|ja.examples.0.vi|Ông ấy đã nắm quyền lãnh đạo chính đảng đó.|tatoeba-eng:291080~ai
+ja:生年月日:せいねんがっぴ|ja.examples.0.vi|Hãy viết ngày tháng năm sinh của bạn.|tatoeba-eng:70428~ai
+ja:成分:せいぶん|ja.examples.0.vi|Nghe nói nước ối trong tử cung có thành phần gần giống nước biển.|tatoeba-eng:542955~ai
+ja:性別:せいべつ|ja.examples.0.vi|Không nên phân biệt đối xử theo giới tính.|tatoeba-eng:271270~ai
+ja:正方形:せいほうけい|ja.examples.0.vi|Thầy vẽ hai hình vuông lên bảng.|tatoeba-eng:296449~ai
+ja:正門:せいもん|ja.examples.0.vi|Trước cổng chính vẫn chưa thấy bóng người.|tatoeba-eng:328226~ai
+ja:成立:せいりつ|ja.examples.0.vi|Muốn chốt thương vụ thì làm ngay bây giờ.|tatoeba-eng:241613~ai
+ja:背負う:せおう|ja.examples.0.vi|Tôi không muốn gánh rủi ro như vậy.|tatoeba-eng:5688252~ai
+ja:赤道:せきどう|ja.examples.0.vi|Xích đạo chia Trái Đất thành hai bán cầu.|tatoeba-eng:272449~ai
+ja:接近:せっきん|ja.examples.0.vi|Có thông báo rằng bão đang đến gần.|tatoeba-eng:325255~ai
+ja:接続:せつぞく|ja.examples.0.vi|Kết nối Internet đã bị cắt.|tatoeba-eng:326868~ai
+ja:迫る:せまる|ja.examples.0.vi|Họ đang ép tôi trả tiền.|tatoeba-eng:306681~ai
+ja:せめて:せめて|ja.examples.0.vi|Ít ra thì cũng nên xin lỗi chứ.|tatoeba-eng:51284~ai
+ja:攻める:せめる|ja.examples.0.vi|Quân địch tấn công từ phía sau.|tatoeba-eng:2268110~ai

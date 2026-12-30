@@ -1,0 +1,181 @@
+# Ngữ pháp TOPIK cấp 2 (danh sách tự soạn, draft; chưa đối chiếu std2017). Định dạng: xem build_grammar.cjs.
+@neunde|V/A-(으)ㄴ/는데|Động từ + 는데; tính từ + (으)ㄴ데; N + 인데|Bối cảnh, đối lập nhẹ: "… mà", "… nhưng".|Nêu tình huống trước khi hỏi, đề nghị hoặc nói điều tương phản.|Dùng 는데 với tính từ (예쁘는데).
+비가 [오는데] 우산이 있어요?|Trời đang mưa, bạn có ô không?|온은데/오은데/와는데
+이 옷은 [예쁜데] 좀 비싸요.|Áo này đẹp nhưng hơi đắt.|예쁘는데/예뻐는데/예쁘은데
+저는 [학생인데] 할인이 돼요?|Tôi là học sinh, có được giảm giá không?|학생는데/학생은데/학생이는데
+@dongsa-neun|V-는 N|Động từ + 는 + danh từ|Định ngữ hiện tại: "N mà (đang) V".|Mệnh đề định ngữ đứng trước danh từ, ngược với tiếng Việt.|Đặt danh từ trước mệnh đề như tiếng Việt.
+제가 [좋아하는] 음식은 비빔밥이에요.|Món tôi thích là bibimbap.|좋아한은/좋아하은/좋아해는
+저기에서 [노래하는] 사람이 누구예요?|Người đang hát đằng kia là ai?|노래하은/노래해는/노래하을
+서울에 [사는] 친구가 왔어요.|Người bạn sống ở Seoul đã đến.|살는/살은/사는은
+@dongsa-eun|V-(으)ㄴ N|Động từ + (으)ㄴ + danh từ|Định ngữ quá khứ: "N mà đã V".|Hành động đã hoàn thành.|Dùng 았/었는 để nói quá khứ.
+이것은 어제 [산] 옷이에요.|Đây là áo mua hôm qua.|샀는/사은/샀은
+아까 [먹은] 음식이 뭐예요?|Món ăn lúc nãy là gì?|먹었는/먹ㄴ/먹었은
+지난주에 [본] 영화가 재미있었어요.|Phim xem tuần trước rất hay.|봤는/보은/봤은
+@eul-n|V-(으)ㄹ N|Động từ + (으)ㄹ + danh từ|Định ngữ tương lai/dự định: "N sẽ V", "N để V".|Hay gặp với 시간, 것, 일, 곳.|Viết 먹ㄹ, hoặc dùng 는 cho việc chưa xảy ra.
+오늘은 [할] 일이 많아요.|Hôm nay có nhiều việc phải làm.|하을/했을는/하를
+냉장고에 [먹을] 것이 없어요.|Trong tủ lạnh không có gì để ăn.|먹ㄹ/먹를/먹었는
+내일 [입을] 옷을 준비했어요.|Tôi đã chuẩn bị áo để mặc ngày mai.|입ㄹ/입를/입었는
+@hyeong-eun|A-(으)ㄴ N|Tính từ + (으)ㄴ + danh từ|Định ngữ tính từ: "N đẹp/nhỏ…".|Tính từ đứng trước danh từ; 있다/없다 dùng 는.|Viết 예쁘는 꽃, 맛있은.
+정말 [예쁜] 꽃이네요.|Hoa đẹp thật.|예쁘는/예뻐/예쁘은
+저는 [작은] 가방을 샀어요.|Tôi đã mua cái cặp nhỏ.|작는/작ㄴ/작아
+어제 [맛있는] 케이크를 먹었어요.|Hôm qua tôi ăn bánh ngon.|맛있은/맛있ㄴ/맛있어
+@eun-geot|V-는 것|Động từ + 는 것|Danh từ hóa: "việc V".|Biến động từ thành chủ ngữ/tân ngữ; khẩu ngữ: 는 게, 는 걸.|Để nguyên 다 rồi gắn trợ từ (읽다를).
+제 취미는 책을 [읽는 것]이에요.|Sở thích của tôi là đọc sách.|읽다 것/읽은 것다/읽 것
+저는 [요리하는 것]을 좋아해요.|Tôi thích nấu ăn.|요리하다 것/요리해 것/요리하 것
+아침에 일찍 [일어나는 것]은 힘들어요.|Dậy sớm buổi sáng thật khó.|일어나다 것/일어나 것/일어나서 것
+@gi-joayo|V-기 (좋다/싫다/쉽다/어렵다)|Động từ + 기 + tính từ đánh giá|Việc V thì dễ/khó/hay.|Dùng với 쉽다, 어렵다, 좋다, 싫다, 편하다, 시작하다.|Dùng 다 nguyên dạng trước tính từ.
+이 책은 글씨가 커서 [읽기] 편해요.|Sách này chữ to nên dễ đọc.|읽다/읽은/읽아
+한국어는 [말하기]가 어려워요.|Tiếng Hàn khó ở phần nói.|말하다/말해/말한
+오늘은 날씨가 좋아서 [산책하기] 좋아요.|Hôm nay đẹp trời, thích hợp đi dạo.|산책하다/산책한/산책해
+@ttaemune|N 때문에 / V-기 때문에|N + 때문에; V/A + 기 때문에|Vì, do.|Lý do rõ ràng, hơi trang trọng; không dùng với câu mệnh lệnh.|Gắn 때문에 thẳng vào thân động từ.
+[감기 때문에] 학교에 못 갔어요.|Vì bị cảm nên không đến trường được.|감기를 때문에/감기기 때문에/감기에 때문에
+눈이 [오기 때문에] 길이 미끄러워요.|Vì tuyết rơi nên đường trơn.|오 때문에/온 때문에/와 때문에
+시험이 [있기 때문에] 바빠요.|Vì có thi nên bận.|있 때문에/있은 때문에/있어 때문에
+@eul-ttae|V/A-(으)ㄹ 때|Gốc + (으)ㄹ 때; N + 때|Khi.|Quá khứ: 았/었을 때.|Viết 먹는 때, 갈 때에서.
+저는 [심심할 때] 음악을 들어요.|Khi buồn chán tôi nghe nhạc.|심심하는 때/심심한 때/심심해 때
+밥을 [먹을 때] 휴대 전화를 보지 마세요.|Khi ăn đừng xem điện thoại.|먹ㄹ 때/먹은 때/먹어 때
+[어렸을 때] 부산에 살았어요.|Hồi nhỏ tôi sống ở Busan.|어리는 때/어린 때/어려 때
+@myeonseo|V-(으)면서|Gốc + (으)면서|Vừa … vừa ….|Hai hành động đồng thời của cùng một chủ ngữ.|Dùng khi hai chủ ngữ khác nhau; viết 먹면서.
+음악을 [들으면서] 공부해요.|Vừa nghe nhạc vừa học.|듣면서/듣으면서/들면서서
+아버지는 밥을 [먹으면서] 뉴스를 봐요.|Bố vừa ăn vừa xem tin.|먹면서/먹어면서/먹서면서
+동생은 [웃으면서] 인사했어요.|Em vừa cười vừa chào.|웃면서/웃어면서/우으면서
+@n-jung|N 중 / V-는 중|N + 중; V + 는 중|Đang trong quá trình.|Nhấn mạnh việc đang dở.|Dùng 중 với thân động từ.
+지금은 [회의 중]이에요.|Bây giờ đang họp.|회의는 중/회의하 중/회의에 중
+저는 밥을 [먹는 중]이에요.|Tôi đang ăn cơm.|먹 중/먹어 중/먹고 중
+친구에게 [가는 중]이에요.|Tôi đang trên đường đến chỗ bạn.|가 중/가서 중/가고 중
+@n-dongan|N 동안 / V-는 동안|N + 동안; V + 는 동안|Trong suốt (khoảng thời gian).|N chỉ khoảng thời gian.|Dùng 동안 với mốc thời điểm.
+[방학 동안] 고향에 있었어요.|Suốt kỳ nghỉ tôi ở quê.|방학에 동안/방학는 동안/방학을 동안
+[세 시간 동안] 공부했어요.|Tôi học suốt ba tiếng.|세 시 동안/세 시간에 동안/세 시간을 동안
+제가 [청소하는 동안] 동생은 잤어요.|Trong lúc tôi dọn dẹp thì em ngủ.|청소하 동안/청소해 동안/청소하고 동안
+@n-mada|N마다|N + 마다|Mỗi N.|Gắn trực tiếp sau danh từ.|Đặt 마다 trước danh từ.
+저는 [아침마다] 운동해요.|Sáng nào tôi cũng tập.|아침에마다에/마다 아침/아침을마다
+[사람마다] 생각이 달라요.|Mỗi người một suy nghĩ.|마다 사람/사람은마다/사람을마다
+버스가 [십 분마다] 와요.|Cứ 10 phút có một chuyến xe.|마다 십 분/십 분을마다/십 분이마다
+@boda|N보다|N + 보다 (더)|So với N.|Gắn sau đối tượng đem so.|Gắn 보다 vào chủ thể thay vì đối tượng so sánh.
+여름이 [겨울보다] 좋아요.|Tôi thích mùa hè hơn mùa đông.|겨울에/겨울처럼 더/겨울마다
+동생이 [저보다] 키가 커요.|Em cao hơn tôi.|저가보다/저는보다/저를보다
+지하철이 [버스보다] 빨라요.|Tàu điện nhanh hơn xe buýt.|버스가보다/버스는보다/버스를보다
+@cheoreom|N처럼 / 같이|N + 처럼 / 같이|Giống như N.|So sánh ví von.|Dùng 같은 trước động từ thay vì 처럼.
+아이가 [인형처럼] 예뻐요.|Em bé xinh như búp bê.|인형같은/인형보다가/인형을처럼
+저도 [선생님처럼] 한국어를 잘하고 싶어요.|Tôi cũng muốn giỏi tiếng Hàn như thầy.|선생님같은/선생님이처럼/선생님을처럼
+친구가 [가수처럼] 노래해요.|Bạn tôi hát như ca sĩ.|가수같은/가수를처럼/가수가처럼
+@bakke|N밖에|N + 밖에 + phủ định|Chỉ còn/chỉ có N.|Bắt buộc đi với câu phủ định.|Dùng 밖에 với câu khẳng định.
+지갑에 [천 원밖에] 없어요.|Trong ví chỉ có 1.000 won.|천 원만에/천 원부터/천 원마다
+저는 [한 시간밖에] 못 잤어요.|Tôi chỉ ngủ được một tiếng.|한 시간만에 안/한 시간도만/한 시간까지밖
+교실에 학생이 [두 명밖에] 없어요.|Trong lớp chỉ có hai học sinh.|두 명만에/두 명부터/두 명마다
+@ina|N(이)나 (lựa chọn)|N + 이나 (có 받침) / 나 (không 받침)|N hoặc …; hay là.|Nối hai lựa chọn hoặc gợi ý.|Viết 빵나, 커피이나.
+아침에는 [빵이나] 과일을 먹어요.|Buổi sáng tôi ăn bánh mì hoặc hoa quả.|빵나/빵거나/빵또는나
+[커피나] 차를 드릴까요?|Mời dùng cà phê hay trà?|커피이나/커피거나/커피하거나
+시간이 있으니까 [영화나] 봅시다.|Có thời gian, xem phim hay gì đó đi.|영화이나/영화거나/영화하나
+@geona|V/A-거나|Gốc + 거나|Hoặc (nối động/tính từ).|Danh từ dùng (이)나, động từ dùng 거나.|Dùng (이)나 để nối động từ.
+주말에는 책을 [읽거나] 산책해요.|Cuối tuần tôi đọc sách hoặc đi dạo.|읽이나/읽나/읽어나
+[아프거나] 피곤하면 쉬세요.|Ốm hoặc mệt thì nghỉ đi.|아프이나/아파거나/아프나거
+저녁에는 음악을 [듣거나] 텔레비전을 봐요.|Buổi tối tôi nghe nhạc hoặc xem TV.|들거나/듣이나/들어거나
+@a-boda|V-아/어 보다|Gốc + 아/어 보다|Thử làm V; đã từng.|Đề nghị thử hoặc kể kinh nghiệm.|Dùng 고 보다 để nói "thử".
+이 옷을 [입어 보세요].|Mời mặc thử áo này.|입고 보세요/입아 보세요/입 보세요
+저는 김치를 [만들어 봤어요].|Tôi đã thử làm kimchi.|만들고 봤어요/만들아 봤어요/만드 봤어요
+제주도에 한번 [가 보고 싶어요].|Tôi muốn thử đến Jeju một lần.|가고 보고 싶어요/가어 보고 싶어요/갈 보고 싶어요
+@eun-jeok|V-(으)ㄴ 적이 있다/없다|V + (으)ㄴ 적이 있다/없다|Đã từng / chưa từng.|Nói về kinh nghiệm.|Viết 갔은 적, 가는 적.
+저는 한국에 [간 적이 있어요].|Tôi đã từng đến Hàn.|가는 적이 있어요/갔은 적이 있어요/갈 적이 있어요
+그 노래를 [들은 적이 없어요].|Tôi chưa từng nghe bài đó.|듣은 적이 없어요/듣는 적이 없어요/들었은 적이 없어요
+한복을 [입은 적이 있어요]?|Bạn đã mặc hanbok bao giờ chưa?|입는 적이 있어요/입었은 적이 있어요/입기 적이 있어요
+@eun-ji|V-(으)ㄴ 지|V + (으)ㄴ 지 + khoảng thời gian + 되다/지나다|Đã … được bao lâu kể từ khi.|Đi với 되다, 지나다, 넘다.|Dùng 는 지 hoặc 고 나서 để đếm thời gian.
+한국어를 [배운 지] 일 년이 됐어요.|Tôi học tiếng Hàn được một năm.|배우는 지/배울 지/배우고 지
+점심을 [먹은 지] 한 시간이 지났어요.|Ăn trưa được một tiếng rồi.|먹는 지/먹을 지/먹었은 지
+고향을 [떠난 지] 오래됐어요.|Xa quê đã lâu.|떠나는 지/떠날 지/떠났은 지
+@eul-jul|V-(으)ㄹ 줄 알다/모르다|V + (으)ㄹ 줄 알다/모르다|Biết / không biết cách làm.|Kỹ năng đã học.|Viết 수영하는 줄 알아요 khi muốn nói "biết bơi".
+저는 [수영할 줄 알아요].|Tôi biết bơi.|수영하 줄 알아요/수영해 줄 알아요/수영하기 줄 알아요
+동생은 아직 운전을 [할 줄 몰라요].|Em tôi chưa biết lái xe.|하 줄 몰라요/해 줄 몰라요/하기 줄 몰라요
+김치를 [만들 줄 아세요]?|Bạn biết làm kimchi không?|만들을 줄 아세요/만들어 줄 아세요/만들기 줄 아세요
+@eun-geot-gatda|V/A-(으)ㄴ/는/(으)ㄹ 것 같다|Định ngữ + 것 같다|Hình như, có lẽ.|Phỏng đoán hoặc nói giảm.|Gắn 것 같아요 sau câu đã chia đuôi.
+밖에 비가 [오는 것 같아요].|Hình như ngoài trời đang mưa.|와요 것 같아요/오다 것 같아요/오 것 같아요
+이 신발은 저한테 [큰 것 같아요].|Đôi giày này có vẻ rộng với tôi.|크는 것 같아요/커요 것 같아요/크다 것 같아요
+내일은 날씨가 [추울 것 같아요].|Mai có lẽ trời lạnh.|춥을 것 같아요/추워 것 같아요/춥ㄹ 것 같아요
+@eul-tende|V/A-(으)ㄹ 텐데|Gốc + (으)ㄹ 텐데|Chắc là … đấy (nên…).|Phỏng đoán rồi nêu lo ngại hoặc đề nghị.|Viết 춥ㄹ 텐데.
+밖이 [추울 텐데] 옷을 더 입으세요.|Ngoài trời chắc lạnh, mặc thêm đi.|춥을 텐데/춥ㄹ 텐데/추워 텐데
+길이 [막힐 텐데] 지하철을 탑시다.|Đường chắc tắc, đi tàu điện đi.|막히 텐데/막혀 텐데/막히는 텐데
+[피곤할 텐데] 먼저 주무세요.|Chắc mệt rồi, đi ngủ trước đi.|피곤하 텐데/피곤해 텐데/피곤하는 텐데
+@ne-yo|V/A-네요|Gốc + 네요|Cảm thán khi vừa nhận ra: "… nhỉ, … quá".|Chỉ dùng cho điều mới biết.|Viết 예쁘는네요.
+한국말을 정말 [잘하시네요].|Anh/chị nói tiếng Hàn giỏi quá.|잘하시는네요/잘하셔네요/잘하시다네요
+벌써 [열두 시네요].|Đã 12 giờ rồi cơ à.|열두 시는네요/열두 시이는네요/열두 시에네요
+이 방은 아주 [넓네요].|Phòng này rộng thật.|넓는네요/넓어네요/넓다네요
+@gunyo|V/A-군요|Tính từ + 군요; động từ + 는군요; N + (이)군요|Cảm thán, nhận ra điều mới.|Trang trọng hơn 네요 một chút.|Dùng 는군요 với tính từ.
+꽃이 정말 [아름답군요].|Hoa đẹp thật đấy.|아름답는군요/아름다워군요/아름답다군요
+매일 운동을 [하는군요].|Ra là ngày nào bạn cũng tập.|하군는요/해군요/한군요
+두 분이 [형제군요].|Ra hai người là anh em.|형제는군요/형제다군요/형제에군요
+@ji-yo|V/A-지요?|Gốc + 지요(죠)?|… đúng không? (xác nhận).|Dùng khi nghĩ người nghe đồng ý.|Dùng 지요 để hỏi điều hoàn toàn chưa biết.
+오늘 날씨가 [좋지요]?|Hôm nay trời đẹp nhỉ?|좋아지요/좋은지요다/좋다지요
+내일 시험이 [있지요]?|Mai có thi đúng không?|있어지요/있는지요다/있다지요
+이 식당은 냉면이 [유명하지요]?|Quán này nổi tiếng món mì lạnh nhỉ?|유명해지요다/유명한지요다/유명하다지요
+@eulge-yo|V-(으)ㄹ게요|V + (으)ㄹ게요|Tôi sẽ … (hứa, quyết định vì người nghe).|Chủ ngữ chỉ là người nói; không dùng trong câu hỏi.|Dùng cho ngôi thứ ba, hoặc viết 할께요.
+제가 내일 [전화할게요].|Mai tôi sẽ gọi cho bạn.|전화할께요/전화하을게요/전화한게요
+이번에는 제가 [살게요].|Lần này để tôi trả.|살께요/살을게요/사을게요
+여기에서 [기다릴게요].|Tôi sẽ đợi ở đây.|기다릴께요/기다리을게요/기다린게요
+@eullae-yo|V-(으)ㄹ래요|V + (으)ㄹ래요|Muốn (ý định); rủ thân mật.|Văn nói thân mật; không dùng với người trên.|Viết 먹ㄹ래요.
+저는 비빔밥을 [먹을래요].|Tôi ăn bibimbap.|먹ㄹ래요/먹를래요/먹어래요
+우리 같이 [갈래요]?|Đi cùng không?|가을래요/가를래요/가래을요
+여기에 [앉을래요]?|Ngồi đây không?|앉ㄹ래요/앉를래요/앉아래요
+@giro|V-기로 하다|V + 기로 하다|Quyết định, hẹn sẽ làm V.|Thường dùng 기로 했어요.|Viết 가려기로, 갈기로.
+주말에 친구와 [만나기로 했어요].|Tôi hẹn gặp bạn cuối tuần.|만날기로 했어요/만나기를 했어요/만난기로 했어요
+올해부터 담배를 [끊기로 했어요].|Tôi quyết định bỏ thuốc từ năm nay.|끊을기로 했어요/끊는기로 했어요/끊어기로 했어요
+저녁은 집에서 [먹기로 해요].|Tối ăn ở nhà nhé.|먹을기로 해요/먹는기로 해요/먹어기로 해요
+@ge-doeda|V-게 되다|V + 게 되다|Trở nên, được (do hoàn cảnh).|Nói thay đổi ngoài ý muốn chủ động.|Dùng 아/어 되다 với động từ.
+한국 회사에서 [일하게 됐어요].|Tôi được làm ở công ty Hàn.|일해 됐어요/일하기 됐어요/일하는 됐어요
+이제 김치를 [먹게 됐어요].|Giờ tôi đã ăn được kimchi.|먹어 됐어요/먹기 됐어요/먹는 됐어요
+다음 달에 [이사하게 됐어요].|Tháng sau tôi phải chuyển nhà.|이사해 됐어요/이사하기 됐어요/이사하는 됐어요
+@a-jida|A-아/어지다|Tính từ + 아/어지다|Trở nên (thay đổi).|Chỉ dùng với tính từ để chỉ biến đổi.|Dùng 게 되다 hoặc để nguyên tính từ.
+날씨가 점점 [따뜻해져요].|Trời ấm dần.|따뜻하져요/따뜻해 줘요/따뜻하게져요
+운동을 해서 몸이 [좋아졌어요].|Nhờ tập luyện cơ thể khỏe lên.|좋어졌어요/좋졌어요/좋게졌어요
+요즘 채소값이 [비싸졌어요].|Dạo này rau đắt lên.|비싸아졌어요/비싸어졌어요/비싸게졌어요
+@ge|A-게|Tính từ + 게|Phó từ hóa: "một cách …".|Đứng trước động từ.|Dùng nguyên tính từ định ngữ trước động từ (예쁜 써요).
+글씨를 [예쁘게] 쓰세요.|Viết chữ cho đẹp.|예쁜/예쁘/예쁘다
+머리를 [짧게] 잘랐어요.|Tôi cắt tóc ngắn.|짧은/짧/짧다
+어제는 친구들과 [재미있게] 놀았어요.|Hôm qua chơi với bạn rất vui.|재미있는/재미있/재미있다
+@a-juda|V-아/어 주다|V + 아/어 주다 (kính: 드리다)|Làm V cho ai.|Nhờ vả: 아/어 주세요.|Dùng 주다 ngay sau thân động từ.
+창문 좀 [열어 주세요].|Mở giúp cửa sổ.|열 주세요/열고 주세요/열아 주세요
+제가 짐을 [들어 드릴게요].|Để tôi xách đồ giúp.|들 드릴게요/들고 드릴게요/들아 드릴게요
+친구가 사진을 [찍어 줬어요].|Bạn chụp ảnh cho tôi.|찍 줬어요/찍고 줬어요/찍아 줬어요
+@si|V/A-(으)시-|Gốc + (으)시 + đuôi|Kính ngữ chủ thể.|Dùng khi chủ ngữ đáng kính; không dùng cho bản thân.|Dùng -시- cho chính mình.
+할아버지께서 신문을 [읽으십니다].|Ông đang đọc báo.|읽십니다/읽어십니다/읽시습니다
+선생님은 지금 [바쁘세요].|Thầy giáo đang bận.|바쁘으세요/바빠세요/바쁜세요
+부모님은 시골에 [사세요].|Bố mẹ tôi sống ở quê.|살세요/살으세요/사으세요
+@kkeseo|N께서 / 께|N + 께서 (chủ ngữ kính); 께 (cho ai, kính)|Trợ từ kính ngữ.|께서 thay 이/가, 께 thay 에게.|Dùng 에게 hoặc 이/가 với người trên khi cần kính.
+[어머니께서] 저녁을 만드세요.|Mẹ đang nấu bữa tối.|어머니에게서가/어머니께가/어머니를
+저는 [선생님께] 메일을 보냈어요.|Tôi gửi thư cho thầy.|선생님께서를/선생님을/선생님에
+[사장님께서] 곧 오십니다.|Giám đốc sắp đến.|사장님께/사장님을/사장님에게
+@eumyeon-joketda|V/A-았/었으면 좋겠다|Gốc + 았/었으면 좋겠다|Ước gì, mong là.|Diễn tả mong muốn.|Dùng -(으)러 hoặc bỏ 았/었 rồi nối 좋았어요.
+내일은 날씨가 [좋았으면 좋겠어요].|Mong mai trời đẹp.|좋았러 좋겠어요/좋아서 좋겠어요/좋았고 좋겠어요
+방학이 빨리 [왔으면 좋겠어요].|Mong kỳ nghỉ đến nhanh.|와서 좋겠어요/오러 좋겠어요/왔고 좋겠어요
+저도 키가 [컸으면 좋겠어요].|Ước gì tôi cao hơn.|커서 좋겠어요/크러 좋겠어요/컸고 좋겠어요
+@daga|V-다가|Gốc + 다가|Đang V thì (chuyển sang việc khác).|Cùng chủ ngữ; hành động trước bị ngắt.|Dùng 고 khi muốn nói bị ngắt giữa chừng.
+텔레비전을 [보다가] 잠이 들었어요.|Đang xem TV thì ngủ quên.|봐다가/본다가/볼다가
+학교에 [가다가] 친구를 만났어요.|Đang đi đến trường thì gặp bạn.|간다가/갈다가/가아다가
+책을 [읽다가] 전화를 받았어요.|Đang đọc sách thì nghe điện thoại.|읽는다가/읽을다가/읽아다가
+@ryeomyeon|V-(으)려면|V + (으)려면|Nếu muốn V thì.|Vế sau nêu điều cần làm.|Viết 가으려면, 먹려면.
+서울역에 [가려면] 몇 번 버스를 타요?|Muốn đến ga Seoul thì đi xe số mấy?|가으려면/가려고면/갈려면
+한국어를 [잘하려면] 많이 연습해야 해요.|Muốn giỏi tiếng Hàn phải luyện nhiều.|잘하으려면/잘하려고면/잘할려면
+표를 [사려면] 줄을 서야 해요.|Muốn mua vé phải xếp hàng.|사으려면/사려고면/살려면
+@n-raseo|N(이)라서|N + 이라서 (có 받침) / 라서 (không 받침)|Vì là N.|Nêu lý do bằng danh từ.|Dùng 이어서라서 hoặc 아서 trực tiếp sau danh từ.
+[주말이라서] 사람이 많아요.|Vì là cuối tuần nên đông người.|주말라서/주말아서/주말해서
+저는 [외국인이라서] 한국말이 서툴러요.|Vì là người nước ngoài nên tiếng Hàn chưa thạo.|외국인라서/외국인아서/외국인해서
+[휴가라서] 집에 있어요.|Vì đang nghỉ phép nên ở nhà.|휴가이라서다/휴가아서/휴가해서
+@n-daesin|N 대신(에)|N + 대신(에)|Thay cho N.|Gắn sau danh từ bị thay.|Đặt 대신 trước danh từ, hoặc gắn sau thứ được chọn.
+저는 [커피 대신] 차를 마셔요.|Tôi uống trà thay cà phê.|대신 커피/커피를 대신/커피에 대신
+[선생님 대신에] 제가 설명하겠습니다.|Tôi xin giải thích thay thầy.|대신에 선생님/선생님을 대신에/선생님이 대신에
+오늘은 [밥 대신] 빵을 먹었어요.|Hôm nay tôi ăn bánh mì thay cơm.|대신 밥/밥을 대신/밥에 대신
+@n-ege-seo|N에게서 / 한테서|Người + 에게서 / 한테서|Từ (ai đó).|Chỉ nguồn là người; nơi chốn dùng 에서.|Dùng 에서 với người.
+저는 [친구에게서] 선물을 받았어요.|Tôi nhận quà từ bạn.|친구에서/친구부터에/친구로서
+[동생한테서] 전화가 왔어요.|Em tôi gọi điện đến.|동생에서/동생부터에/동생으로
+한국어를 [선배한테서] 배웠어요.|Tôi học tiếng Hàn từ tiền bối.|선배에서/선배부터에/선배로서
+@a-boida|V/A-아/어 보이다|Tính từ + 아/어 보이다|Trông có vẻ.|Nhận xét qua vẻ ngoài.|Dùng nguyên tính từ trước 보이다.
+오늘 아주 [행복해 보여요].|Hôm nay trông bạn rất vui.|행복하 보여요/행복한 보여요/행복하다 보여요
+그 가방은 조금 [무거워 보여요].|Cái cặp đó trông hơi nặng.|무겁어 보여요/무겁 보여요/무거운 보여요
+머리를 자르니까 더 [젊어 보여요].|Cắt tóc trông trẻ hơn.|젊 보여요/젊은 보여요/젊다 보여요
+@dorok|V-도록|V + 도록|Để cho; đến mức.|Nêu mục tiêu của vế sau.|Dùng 러 với chủ ngữ khác.
+모두 [볼 수 있도록] 크게 써 주세요.|Hãy viết to để mọi người thấy được.|볼 수 있으러/볼 수 있려고/볼 수 있어서
+감기에 [걸리지 않도록] 조심하세요.|Cẩn thận để không bị cảm.|걸리지 않으러/걸리지 않러/걸리지 않아
+늦지 [않도록] 일찍 출발합시다.|Đi sớm để không muộn.|않러/않으러/않려
+@eumyeon-doeda|V/A-(으)면 되다|Gốc + (으)면 되다|Chỉ cần … là được.|Chỉ dẫn cách làm đơn giản.|Dùng 면 되다 để xin phép (đúng là 아/어도 되다).
+여기에 이름만 [쓰면 돼요].|Chỉ cần viết tên vào đây.|쓰으면 돼요/써면 돼요/쓰러 돼요
+시청에 가려면 버스를 [타면 돼요].|Muốn đến tòa thị chính thì đi xe buýt là được.|타으면 돼요/탈면 돼요/타러 돼요
+이 약은 하루에 한 번만 [먹으면 됩니다].|Thuốc này chỉ uống ngày một lần là được.|먹면 됩니다/먹어면 됩니다/먹러 됩니다

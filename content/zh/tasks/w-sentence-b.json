@@ -1,0 +1,164 @@
+{
+  "tasks": [
+    {
+      "id": "zh-w-sentence-06",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đặt câu: 下雨",
+      "topic": "weather",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: trời mưa, hai người đứng trước cửa nhà.",
+      "keywords": [
+        "下雨"
+      ],
+      "min_chars": 6,
+      "time_minutes": 3,
+      "tips_vi": "下雨 đã gồm động từ + tân ngữ, không thêm tân ngữ sau nó. Có thể dùng 因为…所以 hoặc 了.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "下雨了，我们别去公园了。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "今天下雨，我没带伞。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-w-sentence-07",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đặt câu: 旅游",
+      "topic": "travel",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: cả nhà kéo vali ở sân bay.",
+      "keywords": [
+        "旅游"
+      ],
+      "min_chars": 6,
+      "time_minutes": 3,
+      "tips_vi": "旅游 là động từ: 去…旅游. Thêm thời gian hoặc địa điểm cho câu đủ ý.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "我打算明年去中国旅游。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "他们一家人一起去旅游。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-w-sentence-08",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đặt câu: 打扫",
+      "topic": "daily_life",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: một cô gái đang quét dọn phòng khách.",
+      "keywords": [
+        "打扫"
+      ],
+      "min_chars": 6,
+      "time_minutes": 3,
+      "tips_vi": "打扫 cần tân ngữ: 打扫房间. Có thể dùng 正在 hoặc 在 để chỉ việc đang làm.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "周末我在家打扫房间。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "他正在打扫教室。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-w-sentence-09",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đặt câu: 相信",
+      "topic": "daily_life",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: hai người bạn bắt tay nhau.",
+      "keywords": [
+        "相信"
+      ],
+      "min_chars": 6,
+      "time_minutes": 3,
+      "tips_vi": "相信 + người/ câu: 相信你, 相信他说的话. Không dùng 很 trước 相信 như tính từ.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "我相信你一定能做好。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "我相信他说的话。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    },
+    {
+      "id": "zh-w-sentence-10",
+      "exam": "hsk",
+      "skill": "writing",
+      "section": "w_sentence",
+      "hsk_level": 3,
+      "level": 2,
+      "status": "reviewed",
+      "title": "Đặt câu: 安静",
+      "topic": "school",
+      "prompt": "Nhìn tranh (mô tả bằng chữ) và viết MỘT câu tiếng Trung có dùng từ cho sẵn.",
+      "data": "Tranh: học sinh đang làm bài trong lớp, một em ra dấu im lặng.",
+      "keywords": [
+        "安静"
+      ],
+      "min_chars": 6,
+      "time_minutes": 3,
+      "tips_vi": "安静 là tính từ: 很安静 / 安静一点儿. Nhớ có 很 khi làm vị ngữ.",
+      "samples": [
+        {
+          "score": "Mẫu 1",
+          "text": "图书馆里很安静。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 2",
+          "text": "请你安静一点儿。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        },
+        {
+          "score": "Mẫu 3",
+          "text": "教室里很安静，大家都在考试。",
+          "comment_vi": "Một câu đầy đủ, có từ cho sẵn, kết thúc bằng dấu câu toàn độ."
+        }
+      ]
+    }
+  ]
+}

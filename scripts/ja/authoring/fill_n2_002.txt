@@ -1,0 +1,302 @@
+# Lô 002 N2 · AI (Claude) · 2026-12-25 · đầu vào: scripts/ja/data/import/n2.tsv.
+# Nghĩa Việt AI dịch từ nghĩa Anh JMdict cho từ không có mục kaikki-viwiktionary khớp (draft, chờ rà).
+ja:鐘:かね|meaning_vi|chuông|jmdict-e:1352030~ai
+ja:加熱:かねつ|meaning_vi|làm nóng; đun nóng|jmdict-e:1190470~ai
+ja:兼ねる:かねる|meaning_vi|khó mà, không thể|jmdict-e:1256520~ai
+ja:カバー:カバー|meaning_vi|bìa, vỏ bọc; hát lại (cover)|jmdict-e:1037960~ai
+ja:過半数:かはんすう|meaning_vi|quá bán; đa số|jmdict-e:1196380~ai
+ja:被せる:かぶせる|meaning_vi|đậy, trùm; đội cho|jmdict-e:1484320~ai
+ja:釜:かま|meaning_vi|nồi sắt|jmdict-e:1209080~ai
+ja:紙屑:かみくず|meaning_vi|giấy vụn|jmdict-e:1609610~ai
+ja:神様:かみさま|meaning_vi|thần thánh; ông trời|jmdict-e:1364920~ai
+ja:剃刀:かみそり|meaning_vi|dao cạo|jmdict-e:1435180~ai
+ja:ガム:ガム|meaning_vi|kẹo cao su|jmdict-e:1040350~ai
+ja:貨物:かもつ|meaning_vi|hàng hóa vận chuyển|jmdict-e:1195890~ai
+ja:かゆい:かゆい|meaning_vi|ngứa|jmdict-e:1569570~ai
+ja:歌謡:かよう|meaning_vi|bài ca; ca khúc|jmdict-e:1193450~ai
+ja:殻:から|meaning_vi|vỏ (trứng, hạt, ốc)|jmdict-e:1205740~ai
+ja:カラー:カラー|meaning_vi|màu sắc; nét đặc trưng|jmdict-e:1038500~ai
+ja:からかう:からかう|meaning_vi|trêu chọc|jmdict-e:1567650~ai
+ja:空っぽ:からっぽ|meaning_vi|trống rỗng|jmdict-e:1245380~ai
+ja:かるた:かるた|meaning_vi|bộ bài karuta Nhật Bản|jmdict-e:1590710~ai
+ja:枯れる:かれる|meaning_vi|héo, khô|jmdict-e:1267220~ai
+ja:カロリー:カロリー|meaning_vi|ca-lo|jmdict-e:1039300~ai
+ja:かわいがる:かわいがる|meaning_vi|cưng chiều; yêu mến|jmdict-e:1190730~ai
+ja:乾かす:かわかす|meaning_vi|phơi khô, sấy khô|jmdict-e:1209630~ai
+ja:渇く:かわく|meaning_vi|khát; khao khát|jmdict-e:1208520~ai
+ja:為替:かわせ|meaning_vi|hối phiếu; hối đoái|jmdict-e:1157330~ai
+ja:瓦:かわら|meaning_vi|ngói|jmdict-e:1209580~ai
+ja:代る:かわる|meaning_vi|thay thế; thay phiên|jmdict-e:1590820~ai
+ja:間隔:かんかく|meaning_vi|khoảng cách; quãng|jmdict-e:1215380~ai
+ja:換気:かんき|meaning_vi|thông gió|jmdict-e:1212780~ai
+ja:感激:かんげき|meaning_vi|cảm kích; xúc động|jmdict-e:1212360~ai
+ja:関西:かんさい|meaning_vi|vùng Kansai|jmdict-e:1215910~ai
+ja:鑑賞:かんしょう|meaning_vi|thưởng thức (nghệ thuật)|jmdict-e:1215200~ai
+ja:感ずる:かんずる|meaning_vi|cảm thấy|jmdict-e:1609650~ai
+ja:間接:かんせつ|meaning_vi|gián tiếp|jmdict-e:1215520~ai
+ja:乾燥:かんそう|meaning_vi|khô; sự sấy khô|jmdict-e:1209920~ai
+ja:感想:かんそう|meaning_vi|cảm tưởng|jmdict-e:1212480~ai
+ja:観測:かんそく|meaning_vi|quan trắc; dự đoán|jmdict-e:1214980~ai
+ja:寒帯:かんたい|meaning_vi|hàn đới|jmdict-e:1210460~ai
+ja:官庁:かんちょう|meaning_vi|cơ quan nhà nước|jmdict-e:1211730~ai
+ja:勘違い:かんちがい|meaning_vi|hiểu lầm; nhầm tưởng|jmdict-e:1210620~ai
+ja:缶詰:かんづめ|meaning_vi|đồ hộp|jmdict-e:1214560~ai
+ja:乾電池:かんでんち|meaning_vi|pin khô|jmdict-e:1210100~ai
+ja:関東:かんとう|meaning_vi|vùng Kanto|jmdict-e:1216010~ai
+ja:観念:かんねん|meaning_vi|quan niệm; ý niệm|jmdict-e:1215010~ai
+ja:乾杯:かんぱい|meaning_vi|cạn chén; nâng ly|jmdict-e:1590950~ai
+ja:看板:かんばん|meaning_vi|biển hiệu|jmdict-e:1213990~ai
+ja:看病:かんびょう|meaning_vi|chăm sóc người bệnh|jmdict-e:1214030~ai
+ja:冠:かんむり|meaning_vi|mũ miện|jmdict-e:1577620~ai
+ja:漢和:かんわ|meaning_vi|Trung - Nhật; Hán - Nhật|jmdict-e:1213260~ai
+ja:器械:きかい|meaning_vi|máy móc; dụng cụ|jmdict-e:1220810~ai
+ja:着替え:きがえ|meaning_vi|việc thay quần áo|jmdict-e:1423160~ai
+ja:機関車:きかんしゃ|meaning_vi|đầu máy xe lửa|jmdict-e:1220880~ai
+ja:飢饉:ききん|meaning_vi|nạn đói|jmdict-e:1591080~ai
+ja:器具:きぐ|meaning_vi|dụng cụ|jmdict-e:1218920~ai
+ja:期限:きげん|meaning_vi|thời hạn|jmdict-e:1220560~ai
+ja:記号:きごう|meaning_vi|ký hiệu|jmdict-e:1223210~ai
+ja:刻む:きざむ|meaning_vi|thái nhỏ; chạm khắc|jmdict-e:1285890~ai
+ja:儀式:ぎしき|meaning_vi|nghi thức; nghi lễ|jmdict-e:1224700~ai
+ja:基準:きじゅん|meaning_vi|tiêu chuẩn|jmdict-e:1591210~ai
+ja:規準:きじゅん|meaning_vi|quy chuẩn|jmdict-e:1591210~ai
+ja:起床:きしょう|meaning_vi|thức dậy|jmdict-e:1223820~ai
+ja:着せる:きせる|meaning_vi|mặc quần áo cho; phủ lên|jmdict-e:1422990~ai
+ja:基礎:きそ|meaning_vi|cơ sở; nền tảng|jmdict-e:1219060~ai
+ja:気体:きたい|meaning_vi|thể khí|jmdict-e:1222460~ai
+ja:基地:きち|meaning_vi|căn cứ|jmdict-e:1219110~ai
+ja:きっかけ:きっかけ|meaning_vi|cơ hội; nguyên cớ|jmdict-e:1591290~ai
+ja:ぎっしり:ぎっしり|meaning_vi|chật ních; dày đặc|jmdict-e:1003590~ai
+ja:基盤:きばん|meaning_vi|nền tảng|jmdict-e:1219170~ai
+ja:客席:きゃくせき|meaning_vi|ghế khách; khán đài|jmdict-e:1226760~ai
+ja:客間:きゃくま|meaning_vi|phòng khách|jmdict-e:1226710~ai
+ja:ギャング:ギャング|meaning_vi|băng đảng|jmdict-e:1043150~ai
+ja:キャンパス:キャンパス|meaning_vi|khuôn viên đại học|jmdict-e:1042150~ai
+ja:休業:きゅうぎょう|meaning_vi|tạm ngừng kinh doanh|jmdict-e:1227700~ai
+ja:休講:きゅうこう|meaning_vi|nghỉ giảng|jmdict-e:1227780~ai
+ja:休息:きゅうそく|meaning_vi|nghỉ ngơi|jmdict-e:1227940~ai
+ja:給与:きゅうよ|meaning_vi|lương; tiền lương|jmdict-e:1230350~ai
+ja:休養:きゅうよう|meaning_vi|nghỉ dưỡng|jmdict-e:1228100~ai
+ja:清い:きよい|meaning_vi|trong sạch; thanh khiết|jmdict-e:1378140~ai
+ja:強化:きょうか|meaning_vi|tăng cường|jmdict-e:1236200~ai
+ja:境界:きょうかい|meaning_vi|ranh giới|jmdict-e:1235960~ai
+ja:行事:ぎょうじ|meaning_vi|sự kiện; lễ hội|jmdict-e:1281930~ai
+ja:恐縮:きょうしゅく|meaning_vi|cảm kích; áy náy|jmdict-e:1236740~ai
+ja:教養:きょうよう|meaning_vi|văn hóa; học vấn|jmdict-e:1237370~ai
+ja:行列:ぎょうれつ|meaning_vi|hàng người; đoàn diễu hành; ma trận|jmdict-e:1282220~ai
+ja:漁業:ぎょぎょう|meaning_vi|ngư nghiệp|jmdict-e:1232990~ai
+ja:曲線:きょくせん|meaning_vi|đường cong|jmdict-e:1239970~ai
+ja:規律:きりつ|meaning_vi|kỷ luật; quy củ|jmdict-e:1223120~ai
+ja:斬る:きる|meaning_vi|chém|jmdict-e:1304400~ai
+ja:気を付ける:きをつける|meaning_vi|cẩn thận; chú ý|jmdict-e:1591990~ai
+ja:金魚:きんぎょ|meaning_vi|cá vàng|jmdict-e:1242750~ai
+ja:区域:くいき|meaning_vi|khu vực|jmdict-e:1244090~ai
+ja:偶数:ぐうすう|meaning_vi|số chẵn|jmdict-e:1246250~ai
+ja:空想:くうそう|meaning_vi|mơ mộng; tưởng tượng|jmdict-e:1245730~ai
+ja:空中:くうちゅう|meaning_vi|không trung|jmdict-e:1245790~ai
+ja:クーラー:クーラー|meaning_vi|máy lạnh|jmdict-e:1043310~ai
+ja:釘:くぎ|meaning_vi|cái đinh|jmdict-e:1436840~ai
+ja:区切る:くぎる|meaning_vi|ngăn chia; ngắt câu|jmdict-e:1592130~ai
+ja:櫛:くし|meaning_vi|cái lược|jmdict-e:1246490~ai
+ja:くしゃみ:くしゃみ|meaning_vi|hắt hơi|jmdict-e:1003710~ai
+ja:苦情:くじょう|meaning_vi|phàn nàn; khiếu nại|jmdict-e:1244520~ai
+ja:苦心:くしん|meaning_vi|khổ tâm; dày công|jmdict-e:1244530~ai
+ja:屑:くず|meaning_vi|rác vụn; đồ cặn bã|jmdict-e:1246510~ai
+ja:崩す:くずす|meaning_vi|phá đổ; làm xáo trộn|jmdict-e:1516260~ai
+ja:薬指:くすりゆび|meaning_vi|ngón áp út|jmdict-e:1538250~ai
+ja:崩れる:くずれる|meaning_vi|sụp đổ; mất dáng|jmdict-e:1516270~ai
+ja:砕く:くだく|meaning_vi|đập vụn; nghiền nát|jmdict-e:1295170~ai
+ja:砕ける:くだける|meaning_vi|vỡ vụn|jmdict-e:1295190~ai
+ja:くたびれる:くたびれる|meaning_vi|mệt rã rời; cũ mòn|jmdict-e:1003810~ai
+ja:くだらない:くだらない|meaning_vi|vớ vẩn; nhảm nhí|jmdict-e:1184360~ai
+ja:下る:くだる|meaning_vi|đi xuống; được ban xuống|jmdict-e:1184450~ai
+ja:唇:くちびる|meaning_vi|môi|jmdict-e:1359940~ai
+ja:口紅:くちべに|meaning_vi|son môi|jmdict-e:1276110~ai
+ja:くっつく:くっつく|meaning_vi|dính vào; bám theo|jmdict-e:1003860~ai
+ja:くっつける:くっつける|meaning_vi|gắn dính; ghép sát|jmdict-e:1003870~ai
+ja:くどい:くどい|meaning_vi|dài dòng; nặng mùi vị|jmdict-e:1572760~ai
+ja:句読点:くとうてん|meaning_vi|dấu chấm câu|jmdict-e:1244050~ai
+ja:配る:くばる|meaning_vi|phân phát|jmdict-e:1472990~ai
+ja:工夫:くふう|meaning_vi|tìm cách; sáng kiến|jmdict-e:1278220~ai
+ja:区分:くぶん|meaning_vi|phân chia; phân loại|jmdict-e:1244230~ai
+ja:組合せ:くみあわせ|meaning_vi|sự kết hợp; ghép cặp|jmdict-e:1592290~ai
+ja:組み立てる:くみたてる|meaning_vi|lắp ráp; dựng nên|jmdict-e:1397580~ai
+ja:汲む:くむ|meaning_vi|múc (nước); rót|jmdict-e:1229610~ai
+ja:酌む:くむ|meaning_vi|rót rượu; thông cảm|jmdict-e:1324210~ai
+ja:悔しい:くやしい|meaning_vi|tức tối, cay cú|jmdict-e:1592350~ai
+ja:悔やむ:くやむ|meaning_vi|hối tiếc; than khóc|jmdict-e:1200450~ai
+ja:クリーニング:クリーニング|meaning_vi|giặt khô; giặt là|jmdict-e:1044440~ai
+ja:くるむ:くるむ|meaning_vi|bọc, quấn|jmdict-e:2831360~ai
+ja:くれぐれも:くれぐれも|meaning_vi|hết sức (dặn dò); nhiều lần|jmdict-e:1269140~ai
+ja:咥える:くわえる|meaning_vi|ngậm (trong miệng)|jmdict-e:1609730~ai
+ja:郡:ぐん|meaning_vi|quận, huyện (gun)|jmdict-e:1249230~ai
+ja:稽古:けいこ|meaning_vi|luyện tập|jmdict-e:1250990~ai
+ja:敬語:けいご|meaning_vi|kính ngữ|jmdict-e:1250750~ai
+ja:蛍光灯:けいこうとう|meaning_vi|đèn huỳnh quang|jmdict-e:1592540~ai
+ja:形式:けいしき|meaning_vi|hình thức|jmdict-e:1250310~ai
+ja:継続:けいぞく|meaning_vi|sự tiếp tục|jmdict-e:1251810~ai
+ja:毛糸:けいと|meaning_vi|sợi len|jmdict-e:1533860~ai
+ja:経度:けいど|meaning_vi|kinh độ|jmdict-e:1251630~ai
+ja:系統:けいとう|meaning_vi|hệ thống; dòng dõi|jmdict-e:1251030~ai
+ja:芸能:げいのう|meaning_vi|nghệ thuật giải trí|jmdict-e:1253130~ai
+ja:競馬:けいば|meaning_vi|đua ngựa|jmdict-e:1234210~ai
+ja:警備:けいび|meaning_vi|canh gác; bảo vệ|jmdict-e:1252490~ai
+ja:形容詞:けいようし|meaning_vi|tính từ đuôi i|jmdict-e:1250430~ai
+ja:形容動詞:けいようどうし|meaning_vi|tính từ đuôi na|jmdict-e:1250450~ai
+ja:外科:げか|meaning_vi|ngoại khoa|jmdict-e:1203380~ai
+ja:毛皮:けがわ|meaning_vi|bộ lông thú|jmdict-e:1533930~ai
+ja:激増:げきぞう|meaning_vi|tăng vọt|jmdict-e:1253690~ai
+ja:下車:げしゃ|meaning_vi|xuống xe|jmdict-e:1185170~ai
+ja:下旬:げじゅん|meaning_vi|hạ tuần (10 ngày cuối tháng)|jmdict-e:1185330~ai
+ja:下水:げすい|meaning_vi|cống thoát nước; nước thải|jmdict-e:1185510~ai
+ja:削る:けずる|meaning_vi|gọt, bào; cắt giảm|jmdict-e:1298090~ai
+ja:桁:けた|meaning_vi|xà, rầm; hàng (chữ số)|jmdict-e:1253800~ai
+ja:下駄:げた|meaning_vi|guốc gỗ geta|jmdict-e:1185780~ai
+ja:血液:けつえき|meaning_vi|máu|jmdict-e:1255120~ai
+ja:月給:げっきゅう|meaning_vi|lương tháng|jmdict-e:1255560~ai
+ja:傑作:けっさく|meaning_vi|kiệt tác|jmdict-e:1253840~ai
+ja:月末:げつまつ|meaning_vi|cuối tháng|jmdict-e:1255840~ai
+ja:気配:けはい|meaning_vi|dấu hiệu; cảm giác có gì đó|jmdict-e:1222510~ai
+ja:下品:げひん|meaning_vi|thô tục|jmdict-e:1186230~ai
+ja:煙い:けむい|meaning_vi|đầy khói; cay mắt vì khói|jmdict-e:1177190~ai
+ja:蹴る:ける|meaning_vi|đá; từ chối|jmdict-e:1333400~ai
+ja:険しい:けわしい|meaning_vi|hiểm trở; nghiêm khắc|jmdict-e:1260530~ai
+ja:見学:けんがく|meaning_vi|tham quan học tập; ngồi xem|jmdict-e:1259440~ai
+ja:謙虚:けんきょ|meaning_vi|khiêm tốn|jmdict-e:1260190~ai
+ja:原稿:げんこう|meaning_vi|bản thảo|jmdict-e:1261340~ai
+ja:原産:げんさん|meaning_vi|nơi sản xuất gốc|jmdict-e:1261470~ai
+ja:原始:げんし|meaning_vi|nguyên thủy|jmdict-e:1261500~ai
+ja:研修:けんしゅう|meaning_vi|tu nghiệp; đào tạo tại chức|jmdict-e:1258660~ai
+ja:厳重:げんじゅう|meaning_vi|nghiêm ngặt|jmdict-e:1262660~ai
+ja:謙遜:けんそん|meaning_vi|sự khiêm nhường|jmdict-e:1260240~ai
+ja:県庁:けんちょう|meaning_vi|trụ sở hành chính tỉnh|jmdict-e:1258880~ai
+ja:限度:げんど|meaning_vi|giới hạn|jmdict-e:1264690~ai
+ja:現に:げんに|meaning_vi|thực tế là|jmdict-e:1263500~ai
+ja:顕微鏡:けんびきょう|meaning_vi|kính hiển vi|jmdict-e:1260660~ai
+ja:原理:げんり|meaning_vi|nguyên lý|jmdict-e:1262460~ai
+ja:原料:げんりょう|meaning_vi|nguyên liệu|jmdict-e:1262490~ai
+ja:碁:ご|meaning_vi|cờ vây|jmdict-e:1270870~ai
+ja:恋しい:こいしい|meaning_vi|nhớ nhung|jmdict-e:1558760~ai
+ja:請う:こう|meaning_vi|xin; cầu xin|jmdict-e:1592920~ai
+ja:工員:こういん|meaning_vi|công nhân nhà máy|jmdict-e:1277980~ai
+ja:強引:ごういん|meaning_vi|ép buộc; cưỡng ép|jmdict-e:1236170~ai
+ja:公害:こうがい|meaning_vi|ô nhiễm; công hại|jmdict-e:1273420~ai
+ja:高級:こうきゅう|meaning_vi|cao cấp|jmdict-e:1283400~ai
+ja:公共:こうきょう|meaning_vi|công cộng|jmdict-e:1273510~ai
+ja:工芸:こうげい|meaning_vi|thủ công mỹ nghệ|jmdict-e:1278090~ai
+ja:孝行:こうこう|meaning_vi|hiếu thảo|jmdict-e:1277880~ai
+ja:交差:こうさ|meaning_vi|giao nhau|jmdict-e:1271970~ai
+ja:講師:こうし|meaning_vi|giảng viên; diễn giả|jmdict-e:1282280~ai
+ja:工事:こうじ|meaning_vi|công trình thi công|jmdict-e:1278130~ai
+ja:公式:こうしき|meaning_vi|chính thức; công thức|jmdict-e:1273820~ai
+ja:口実:こうじつ|meaning_vi|cái cớ|jmdict-e:1276220~ai
+ja:こうして:こうして|meaning_vi|như thế này; nhờ vậy|jmdict-e:2008040~ai
+ja:校舎:こうしゃ|meaning_vi|tòa nhà trường học|jmdict-e:1279540~ai
+ja:公衆:こうしゅう|meaning_vi|công chúng|jmdict-e:1273900~ai
+ja:香水:こうすい|meaning_vi|nước hoa|jmdict-e:1283060~ai
+ja:公正:こうせい|meaning_vi|công bằng; công chính|jmdict-e:1274120~ai
+ja:光線:こうせん|meaning_vi|tia sáng|jmdict-e:1273030~ai
+ja:高層:こうそう|meaning_vi|cao tầng|jmdict-e:1283690~ai
+ja:構造:こうぞう|meaning_vi|cấu trúc|jmdict-e:1279790~ai
+ja:交替:こうたい|meaning_vi|thay phiên; luân phiên|jmdict-e:1592990~ai
+ja:耕地:こうち|meaning_vi|đất canh tác|jmdict-e:1280990~ai
+ja:交通機関:こうつうきかん|meaning_vi|phương tiện giao thông|jmdict-e:1272320~ai
+ja:校庭:こうてい|meaning_vi|sân trường|jmdict-e:1279600~ai
+ja:肯定:こうてい|meaning_vi|khẳng định|jmdict-e:1281180~ai
+ja:高度:こうど|meaning_vi|độ cao; trình độ cao|jmdict-e:1283830~ai
+ja:高等:こうとう|meaning_vi|cao đẳng; cao cấp|jmdict-e:1283850~ai
+ja:合同:ごうどう|meaning_vi|hợp nhất; chung|jmdict-e:1285140~ai
+ja:後輩:こうはい|meaning_vi|đàn em; hậu bối|jmdict-e:1270010~ai
+ja:公表:こうひょう|meaning_vi|công bố|jmdict-e:1274550~ai
+ja:鉱物:こうぶつ|meaning_vi|khoáng vật|jmdict-e:1282650~ai
+ja:公務:こうむ|meaning_vi|công vụ|jmdict-e:1274810~ai
+ja:項目:こうもく|meaning_vi|hạng mục; đề mục|jmdict-e:1283000~ai
+ja:紅葉:こうよう|meaning_vi|lá đỏ mùa thu|jmdict-e:1578780~ai
+ja:合理:ごうり|meaning_vi|sự hợp lý|jmdict-e:1285330~ai
+ja:交流:こうりゅう|meaning_vi|giao lưu; dòng điện xoay chiều|jmdict-e:1272580~ai
+ja:合流:ごうりゅう|meaning_vi|hợp lưu; nhập đoàn|jmdict-e:1285390~ai
+ja:効力:こうりょく|meaning_vi|hiệu lực|jmdict-e:1275250~ai
+ja:超える:こえる|meaning_vi|vượt qua; vượt quá|jmdict-e:1593070~ai
+ja:コース:コース|meaning_vi|lộ trình; khóa học|jmdict-e:1048830~ai
+ja:コーラス:コーラス|meaning_vi|hợp xướng|jmdict-e:1049340~ai
+ja:焦がす:こがす|meaning_vi|làm cháy xém|jmdict-e:1350710~ai
+ja:国王:こくおう|meaning_vi|quốc vương|jmdict-e:1286160~ai
+ja:国籍:こくせき|meaning_vi|quốc tịch|jmdict-e:1286780~ai
+ja:国立:こくりつ|meaning_vi|quốc lập|jmdict-e:1287180~ai
+ja:ごくろうさま:ごくろうさま|meaning_vi|anh chị vất vả rồi|jmdict-e:1005030~ai
+ja:焦げる:こげる|meaning_vi|bị cháy xém|jmdict-e:1350730~ai
+ja:凍える:こごえる|meaning_vi|cóng, tê cứng vì lạnh|jmdict-e:1446180~ai
+ja:心当たり:こころあたり|meaning_vi|manh mối; điều nghĩ tới được|jmdict-e:1360890~ai
+ja:心得る:こころえる|meaning_vi|hiểu rõ; ghi nhớ|jmdict-e:1360920~ai
+ja:腰掛け:こしかけ|meaning_vi|ghế ngồi; việc làm tạm|jmdict-e:1288370~ai
+ja:五十音:ごじゅうおん|meaning_vi|bảng 50 âm|jmdict-e:1268300~ai
+ja:胡椒:こしょう|meaning_vi|hạt tiêu|jmdict-e:1267600~ai
+ja:こしらえる:こしらえる|meaning_vi|làm ra; chế tạo|jmdict-e:1567390~ai
+ja:超す:こす|meaning_vi|vượt qua; vượt quá|jmdict-e:1175300~ai
+ja:擦る:こする|meaning_vi|chà, cọ xát|jmdict-e:1298910~ai
+ja:個体:こたい|meaning_vi|cá thể|jmdict-e:1264980~ai
+ja:御馳走:ごちそう|meaning_vi|bữa đãi; món ngon|jmdict-e:1593590~ai
+ja:ごちそうさま:ごちそうさま|meaning_vi|cảm ơn vì bữa ăn|jmdict-e:1270520~ai
+ja:こちらこそ:こちらこそ|meaning_vi|chính tôi mới phải nói vậy|jmdict-e:1004510~ai
+ja:小遣い:こづかい|meaning_vi|tiền tiêu vặt|jmdict-e:1348030~ai
+ja:コック:コック|meaning_vi|đầu bếp|jmdict-e:1050310~ai
+ja:こっそり:こっそり|meaning_vi|lén lút|jmdict-e:1004520~ai
+ja:古典:こてん|meaning_vi|tác phẩm cổ điển|jmdict-e:1265860~ai
+ja:琴:こと|meaning_vi|đàn koto|jmdict-e:1241450~ai
+ja:言付ける:ことづける|meaning_vi|nhắn gửi; gửi nhờ|jmdict-e:1593330~ai
+ja:言葉遣い:ことばづかい|meaning_vi|cách dùng từ; ăn nói|jmdict-e:1264560~ai
+ja:こないだ:こないだ|meaning_vi|hôm nọ|jmdict-e:1004610~ai
+ja:御無沙汰:ごぶさた|meaning_vi|lâu ngày không liên lạc|jmdict-e:1270650~ai
+ja:こぼす:こぼす|meaning_vi|làm đổ, đánh rơi; càu nhàu|jmdict-e:1557640~ai
+ja:こぼれる:こぼれる|meaning_vi|bị đổ; tràn ra|jmdict-e:1557650~ai
+ja:ゴム:ゴム|meaning_vi|cao su; cục tẩy|jmdict-e:1054570~ai
+ja:御免:ごめん|meaning_vi|xin lỗi; xin phép|jmdict-e:1270670~ai
+ja:ごめんください:ごめんください|meaning_vi|có ai ở nhà không; xin lỗi|jmdict-e:1270690~ai
+ja:小指:こゆび|meaning_vi|ngón út|jmdict-e:1348170~ai
+ja:こらえる:こらえる|meaning_vi|chịu đựng; kìm nén|jmdict-e:2827352~ai
+ja:娯楽:ごらく|meaning_vi|giải trí|jmdict-e:1269290~ai
+ja:御覧:ごらん|meaning_vi|xin mời xem; thử xem|jmdict-e:1270760~ai
+ja:コレクション:コレクション|meaning_vi|bộ sưu tập|jmdict-e:1051540~ai
+ja:転がす:ころがす|meaning_vi|lăn; làm đổ|jmdict-e:1440980~ai
+ja:転がる:ころがる|meaning_vi|lăn; ngã lăn|jmdict-e:1441000~ai
+ja:紺:こん|meaning_vi|màu xanh chàm đậm|jmdict-e:1290590~ai
+ja:コンクール:コンクール|meaning_vi|cuộc thi|jmdict-e:1051840~ai
+ja:コンクリート:コンクリート|meaning_vi|bê tông|jmdict-e:1051860~ai
+ja:混合:こんごう|meaning_vi|trộn lẫn; hỗn hợp|jmdict-e:1290360~ai
+ja:コンセント:コンセント|meaning_vi|ổ cắm điện|jmdict-e:1052330~ai
+ja:献立:こんだて|meaning_vi|thực đơn; kế hoạch|jmdict-e:1258500~ai
+ja:こんばんは:こんばんは|meaning_vi|chào buổi tối|jmdict-e:1289480~ai
+ja:サークル:サークル|meaning_vi|câu lạc bộ; nhóm sở thích|jmdict-e:1054850~ai
+ja:在学:ざいがく|meaning_vi|đang theo học|jmdict-e:1296440~ai
+ja:再三:さいさん|meaning_vi|nhiều lần|jmdict-e:1292760~ai
+ja:祭日:さいじつ|meaning_vi|ngày lễ|jmdict-e:1295310~ai
+ja:催促:さいそく|meaning_vi|thúc giục|jmdict-e:1292200~ai
+ja:採点:さいてん|meaning_vi|chấm điểm|jmdict-e:1294850~ai
+ja:災難:さいなん|meaning_vi|tai nạn; tai họa|jmdict-e:1295110~ai
+ja:裁縫:さいほう|meaning_vi|may vá|jmdict-e:1296200~ai
+ja:材木:ざいもく|meaning_vi|gỗ xẻ|jmdict-e:1296660~ai
+ja:サイレン:サイレン|meaning_vi|còi báo động|jmdict-e:1056150~ai
+ja:逆さ:さかさ|meaning_vi|lộn ngược|jmdict-e:1226970~ai
+ja:逆様:さかさま|meaning_vi|ngược đầu; đảo ngược|jmdict-e:1593650~ai
+ja:捜す:さがす|meaning_vi|tìm kiếm|jmdict-e:1593670~ai
+ja:遡る:さかのぼる|meaning_vi|đi ngược dòng; ngược về quá khứ|jmdict-e:1397830~ai
+ja:酒場:さかば|meaning_vi|quán rượu|jmdict-e:1329110~ai
+ja:さきおととい:さきおととい|meaning_vi|hôm kìa|jmdict-e:1576030~ai
+ja:先程:さきほど|meaning_vi|lúc nãy|jmdict-e:1388170~ai
+ja:裂く:さく|meaning_vi|xé; chẻ, mổ|jmdict-e:1207730~ai
+ja:索引:さくいん|meaning_vi|mục lục tra cứu|jmdict-e:1298320~ai
+ja:作者:さくしゃ|meaning_vi|tác giả|jmdict-e:1297710~ai
+ja:削除:さくじょ|meaning_vi|xóa bỏ|jmdict-e:1298120~ai
+ja:作成:さくせい|meaning_vi|soạn, lập (tài liệu)|jmdict-e:1297760~ai
+ja:作製:さくせい|meaning_vi|chế tác; sản xuất|jmdict-e:1297790~ai
+ja:探る:さぐる|meaning_vi|mò tìm; thăm dò|jmdict-e:1418260~ai
+ja:囁く:ささやく|meaning_vi|thì thầm|jmdict-e:1565670~ai
+ja:刺さる:ささる|meaning_vi|cắm vào; đâm vào|jmdict-e:1306390~ai
+ja:匙:さじ|meaning_vi|cái thìa|jmdict-e:1585630~ai
+ja:座敷:ざしき|meaning_vi|phòng trải chiếu tatami|jmdict-e:1291990~ai
+ja:差し支え:さしつかえ|meaning_vi|trở ngại|jmdict-e:1593780~ai
+ja:差し引き:さしひき|meaning_vi|khấu trừ; số dư|jmdict-e:1291090~ai
+ja:刺身:さしみ|meaning_vi|món cá sống sashimi|jmdict-e:1306570~ai
+ja:挿す:さす|meaning_vi|cắm vào; giâm cành|jmdict-e:1399830~ai
+ja:注す:さす|meaning_vi|rót, châm thêm|jmdict-e:1609820~ai
+ja:射す:さす|meaning_vi|chiếu rọi (ánh sáng)|jmdict-e:1322170~ai

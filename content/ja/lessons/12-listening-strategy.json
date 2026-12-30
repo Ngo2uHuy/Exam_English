@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-ja-listening-strategy",
+      "exam": "jlpt",
+      "skill": "general",
+      "section": null,
+      "title": "Chiến lược phần Nghe (聴解)",
+      "level_min": 1,
+      "order": 12,
+      "body_md": "## Các dạng câu\n- **課題理解**: nghe nhiệm vụ, chọn việc người đó sẽ làm trước.\n- **ポイント理解**: nghe hội thoại, trả lời điểm chính (lý do, thời gian, đồ vật).\n- **発話表現**: nhìn tranh, chọn câu nói phù hợp tình huống.\n- **即時応答**: nghe một câu, chọn câu trả lời thích hợp trong ba lựa chọn.\n\n## Chiến lược chung\n1. Đọc nhanh các lựa chọn trong lúc đoạn hướng dẫn phát, nếu có.\n2. Ghi chú từ khóa (số, thứ tự, thời gian) chứ không ghi cả câu.\n3. Với 課題理解, nghe các từ chỉ thứ tự: まず, それから, あとで. Câu hỏi thường hỏi bước đầu tiên.\n4. Với 即時応答, nghe ngữ điệu và nhận biết kiểu câu (hỏi, mời, xin lỗi), rồi chọn câu trả lời hợp.\n5. Nếu lỡ mất, bỏ câu đó và tập trung vào câu tiếp.\n\n## Cách luyện\n- Nghe hội thoại chậm trước, có phụ đề, sau đó nghe không phụ đề.\n- Chép chính tả câu ngắn để rèn tai (có luyện trong ứng dụng).\n- Luyện cặp âm dễ nhầm: trường âm, っ, âm đục. Đây cũng là chỗ bẫy của câu nghe.\n\n## Lưu ý\nĐiểm sàn của phần nghe là điều kiện đỗ, nên đừng bỏ nghe để dành thời gian cho ngữ pháp."
+    }
+  ]
+}
