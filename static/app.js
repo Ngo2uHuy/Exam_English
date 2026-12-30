@@ -661,7 +661,6 @@ async function renderDashboard() {
     const tools = el('div',undefined,'home-tools');
     const shortcuts = [['grammar','Game ngữ pháp','Xếp câu, chọn đáp án và sửa lỗi'],['relations','Đồng nghĩa · trái nghĩa · tục ngữ','Tra cứu cụm từ có nguồn']];
     if (profile.exam === 'toeic') shortcuts.push(['tests/source','Đề TOEIC theo bộ','Làm đề với audio gốc và xem kết quả']);
-    if (profile.exam === 'ielts') shortcuts.push(['tests/source','Đề IELTS Academic','Chọn đề Nghe hoặc Đọc trọn kỹ năng']);
     for (const [route,title,description] of shortcuts) {
       const link = el('a',undefined,'home-tool'); link.href = `#/${route}`;
       link.append(el('strong',title),el('span',description,'muted')); tools.append(link);

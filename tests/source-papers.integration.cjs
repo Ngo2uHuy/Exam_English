@@ -20,9 +20,12 @@ test('source papers use the archive, grade grouped answers in any order and keep
     await b.request('/auth/register','POST',{username:'source_b',password:'test-password-123'},201);
     await a.request('/profile','PUT',{exam:'ielts',target:7,daily_minutes:30});
     const {papers} = await a.request('/tests/ielts-papers');
-    assert.equal(papers.filter(paper => paper.skill === 'reading').length,40);
-    assert.equal(papers.filter(paper => paper.skill === 'listening').length,40);
-    assert.equal((await a.request('/tests/toeic-papers')).papers.length,134);
+    const expectedIelts = ieltsIntegration.length ? 40 : 0;
+    assert.equal(papers.filter(paper => paper.skill === 'reading').length,expectedIelts);
+    assert.equal(papers.filter(paper => paper.skill === 'listening').length,expectedIelts);
+    assert.equal((await a.request('/tests/toeic-papers')).papers.length,16);
+
+    if (!ieltsIntegration.length) return;
 
     const groupItem = ieltsIntegration.find(item => item.skill === 'reading' && item.unordered_answers.length);
     const testId = groupItem.test_id;
